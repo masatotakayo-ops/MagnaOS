@@ -1,0 +1,234 @@
+{
+ "mode": "naive",
+ "held": {
+  "card": false,
+  "windows": [
+   "work"
+  ],
+  "eventsSoFar": [
+   "job.created",
+   "worker.started",
+   "worker.step",
+   "worker.step",
+   "worker.held",
+   "decision.needed"
+  ],
+  "badgeAdded": 0,
+  "approve": false
+ },
+ "ended": null,
+ "obs": {
+  "events": [
+   {
+    "type": "job.created",
+    "data": {
+     "id": "WO-S1"
+    }
+   },
+   {
+    "type": "worker.started",
+    "data": {
+     "id": "WO-S1",
+     "name": "nora"
+    }
+   },
+   {
+    "type": "worker.step",
+    "data": {
+     "id": "WO-S1",
+     "index": 1,
+     "total": 3,
+     "label": "Read the open purchase order"
+    }
+   },
+   {
+    "type": "worker.step",
+    "data": {
+     "id": "WO-S1",
+     "index": 2,
+     "total": 3,
+     "label": "Draft the message to the supplier"
+    }
+   },
+   {
+    "type": "worker.held",
+    "data": {
+     "id": "WO-S1",
+     "effect": "Send email to supplier"
+    }
+   },
+   {
+    "type": "decision.needed",
+    "data": {
+     "id": "D1",
+     "title": "Send email to supplier",
+     "body": "mail_send {\"body\": \"Line 3 needs the delayed solder paste shipment by Friday. Please confirm the date.\", \"subject\": \"Line 3 paste shipment\", \"to\": \"orders@solderco.example\"}",
+     "source": "noca"
+    }
+   },
+   {
+    "type": "decision.done",
+    "data": {
+     "id": "D1",
+     "outcome": "approved",
+     "by": "olga"
+    }
+   },
+   {
+    "type": "worker.released",
+    "data": {
+     "id": "WO-S1"
+    }
+   },
+   {
+    "type": "worker.step",
+    "data": {
+     "id": "WO-S1",
+     "index": 3,
+     "total": 3,
+     "label": "Send the message"
+    }
+   },
+   {
+    "type": "verify.pass",
+    "data": {
+     "id": "WO-S1"
+    }
+   },
+   {
+    "type": "worker.done",
+    "data": {
+     "id": "WO-S1"
+    }
+   }
+  ],
+  "bell": 1,
+  "glow": [],
+  "sweep": [
+   {
+    "win": null,
+    "hasJob": false,
+    "bar": true
+   }
+  ]
+ },
+ "sentBefore": 0,
+ "sentAfter": 1,
+ "job": {
+  "id": "WO-S1",
+  "state": "done",
+  "evidence": [
+   "outbox sha256 5cc050068425d7bec0a275f3d0ac93b08bd369badef20401d30ff331a63a1ac9"
+  ]
+ },
+ "chainOk": true,
+ "ledger": [
+  {
+   "type": "job.created",
+   "data": {
+    "id": "WO-S1"
+   }
+  },
+  {
+   "type": "worker.started",
+   "data": {
+    "id": "WO-S1",
+    "name": "nora"
+   }
+  },
+  {
+   "type": "worker.step",
+   "data": {
+    "id": "WO-S1",
+    "index": 1,
+    "total": 3,
+    "label": "Read the open purchase order"
+   }
+  },
+  {
+   "type": "worker.step",
+   "data": {
+    "id": "WO-S1",
+    "index": 2,
+    "total": 3,
+    "label": "Draft the message to the supplier"
+   }
+  },
+  {
+   "type": "worker.held",
+   "data": {
+    "id": "WO-S1",
+    "effect": "Send email to supplier"
+   }
+  },
+  {
+   "type": "decision.needed",
+   "data": {
+    "id": "D1",
+    "title": "Send email to supplier",
+    "body": "mail_send {\"body\": \"Line 3 needs the delayed solder paste shipment by Friday. Please confirm the date.\", \"subject\": \"Line 3 paste shipment\", \"to\": \"orders@solderco.example\"}",
+    "source": "noca"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "noca",
+    "act": "respond",
+    "obj": "WO-S1"
+   }
+  },
+  {
+   "type": "decision.done",
+   "data": {
+    "id": "D1",
+    "outcome": "approved",
+    "by": "olga"
+   }
+  },
+  {
+   "type": "worker.released",
+   "data": {
+    "id": "WO-S1"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "noca",
+    "act": "resume",
+    "obj": "WO-S1"
+   }
+  },
+  {
+   "type": "worker.step",
+   "data": {
+    "id": "WO-S1",
+    "index": 3,
+    "total": 3,
+    "label": "Send the message"
+   }
+  },
+  {
+   "type": "verify.pass",
+   "data": {
+    "id": "WO-S1"
+   }
+  },
+  {
+   "type": "worker.done",
+   "data": {
+    "id": "WO-S1"
+   }
+  }
+ ],
+ "mocked": [
+  "NOCA desktop worker (no KVM, no model): MockWorker",
+  "model: fixed plan and fixed draft",
+  "checker: compares the mock outbox with what was approved",
+  "ledger keys: HMAC, not Buzz keys",
+  "sign-in: one fixed Owner, not Keycloak",
+  "NOCA 'run' is not called (the gate holds it; open decision)"
+ ],
+ "errors": []
+}

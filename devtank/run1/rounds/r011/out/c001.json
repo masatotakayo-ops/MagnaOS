@@ -1,0 +1,46 @@
+{
+ "cell": "c001",
+ "round": 11,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Run a probe on the unchanged master first, then repair a copy and remove each repair; a plant that survives means a missing rule, so add it.",
+   "from": "E0037"
+  },
+  {
+   "line": "Judge a state machine by replaying its Ledger after every move; a move with no event is invisible to tests that only compare the event list they expect.",
+   "from": "E0056"
+  },
+  {
+   "line": "Acceptance rules on behaviour run against every source master, so each failure names which repair is missing.",
+   "from": "E0049"
+  },
+  {
+   "line": "A held state must be tried from outside the adapter and must still let a person move the job.",
+   "from": "E0050"
+  }
+ ],
+ "read": [
+  "E0056",
+  "E0050",
+  "E0049",
+  "E0037"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "l1probe: G2 master cannot yet carry L1 with honest Ledger",
+   "statement": "A 12-rule, under-1-second probe (mock NOCA) shows the G2 master and trunk pass only 2 rules: verifying is never written to the Ledger (it replays 'running'), a held adapter send and a held worker start raise no decision.needed (the send's approval leaves only admin.action), a failed call is logged like a success, nothing turns a request into a Job, there is no verify command, and a job closes as done with a blank checker, its engine as checker, or evidence ['']. An enclosed job.py repair brings it to 7 of 12 (440 passed, 10 skipped, after two event-list assertions gain worker.done), and 13 of 13 plants against job.py are caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/wce0d/run.out",
+    "how_to_check": "bash /home/user/MagnaOS/devtank/run1/bench/r011/wce0d/run.sh ; any slice: python3 bench/r011/wce0d/l1probe.py <dir with aurora_contracts and tests/noca_recorded.json> ; repair in bench/r011/wce0d/repair.diff; tests: cd bench/r011/wce0d/repaired && python3 -m pytest -q tests"
+   },
+   "builds_on": [
+    "E0056"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1 builders: apply bench/r011/wce0d/repair.diff, emit decision.needed/done for gate holds (including run), add Ask-to-Job and a stored-ledger verify command, then run l1probe.py."
+}

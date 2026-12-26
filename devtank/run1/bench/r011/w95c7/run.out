@@ -1,0 +1,89 @@
+== state changes with no Ledger entry ==
+create job                         changed=['job._warned', 'job.agents', 'job.asked_by', 'job.budget_money', 'job.budget_requests', 'job.desktop', 'job.engines', 'job.evidence', 'job.held_effect', 'job.id', 'job.project', 'job.result', 'job.spent_money', 'job.spent_requests', 'job.state', 'job.trust'] entries=['job.created']
+worker step                        changed=['job.state', 'job.steps'] entries=['worker.started', 'worker.step']
+spend 0.40                         changed=['job.spent_money', 'job.spent_requests'] entries=[]
+worker asks, job held              changed=['gate.pending', 'job.held_effect', 'job.state'] entries=['worker.held', 'decision.needed']
+approve and resume                 changed=['gate.pending', 'job.result', 'job.state'] entries=['admin.action', 'decision.done', 'worker.released', 'admin.action']
+checker passes with evidence       changed=['job.evidence', 'job.state', 'job.steps'] entries=['verify.pass']
+job state: done
+gate holds a send                  changed=['gate.pending'] entries=[]
+gate approval                      changed=['gate.approved', 'gate.pending'] entries=[]
+silent state changes: story 1 of 6 steps, gate 2 of 2 steps
+  silent: spend 0.40 ['job.spent_money', 'job.spent_requests']
+  silent: gate holds a send ['gate.pending']
+  silent: gate approval ['gate.approved', 'gate.pending']
+values in no entry: ['evidence', 'result']
+entry between worker.released and verify.pass that says the job was submitted: []
+entries with time 0.0: 10 of 10
+entries written for a call that failed: ['admin.action']
+
+== E0056 check() as called by default ==
+refused   data value changed
+refused   actor changed
+refused   desktop changed
+refused   time changed
+refused   signature changed
+ACCEPTED  unsigned field added
+refused   middle entry removed
+refused   two entries swapped
+refused   last entry repeated
+ACCEPTED  tail cut off
+ACCEPTED  ledger emptied
+ACCEPTED  shadow key in the text
+ACCEPTED  re-signed with the built-in test secret
+ACCEPTED  same, and the head file rewritten
+6 of 14 tampered ledgers accepted
+
+== E0056 check(head) ==
+refused   data value changed
+refused   actor changed
+refused   desktop changed
+refused   time changed
+refused   signature changed
+ACCEPTED  unsigned field added
+refused   middle entry removed
+refused   two entries swapped
+refused   last entry repeated
+refused   tail cut off
+refused   ledger emptied
+ACCEPTED  shadow key in the text
+refused   re-signed with the built-in test secret
+ACCEPTED  same, and the head file rewritten
+3 of 14 tampered ledgers accepted
+
+== reference verify command ==
+refused   data value changed
+refused   actor changed
+refused   desktop changed
+refused   time changed
+refused   signature changed
+refused   unsigned field added
+refused   middle entry removed
+refused   two entries swapped
+refused   last entry repeated
+refused   tail cut off
+refused   ledger emptied
+refused   shadow key in the text
+refused   re-signed with the built-in test secret
+refused   same, and the head file rewritten
+0 of 14 tampered ledgers accepted
+
+== reference with guard head off ==
+ACCEPTED  tail cut off
+ACCEPTED  ledger emptied
+2 of 14 tampered ledgers accepted
+
+== reference with guard fields off ==
+ACCEPTED  unsigned field added
+refused   tail cut off
+1 of 14 tampered ledgers accepted
+
+== reference with guard dupkey off ==
+refused   tail cut off
+ACCEPTED  shadow key in the text
+1 of 14 tampered ledgers accepted
+
+== built-in test secret (guard key off) ==
+refused   tail cut off
+ACCEPTED  same, and the head file rewritten
+1 of 14 tampered ledgers accepted

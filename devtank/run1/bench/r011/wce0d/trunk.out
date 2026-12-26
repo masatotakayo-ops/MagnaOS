@@ -1,0 +1,13 @@
+PASS story                  held=held after-approval=verifying end=done (mock NOCA)
+GAP  L2-replay              after submit job is verifying, Ledger replays running
+GAP  L2-silent-change       unrecorded: ['submit']
+GAP  L1-ask-makes-job       nothing in the package creates a Job from a request
+GAP  L1-run-hold-shown      run held as D1, decision.needed NOT emitted
+GAP  L1-send-held           sent=1 after approval, Ledger holds only ['admin.action']
+GAP  L2-failed-call         transport failed; 1 admin.action for it, failure NOT recorded
+GAP  check-blank-checker    job closed as done
+GAP  check-engine-as-checker job closed as done
+GAP  check-blank-evidence   job closed as done
+PASS check-agent-as-checker refused
+GAP  L2-verify-command      no command and no stored Ledger to verify
+2 of 12 rules pass

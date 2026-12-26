@@ -1473,39 +1473,135 @@
    "status": "rejected",
    "gain": 1,
    "reason": "redundant with E0059. Rebuilt the patched copy from E0053 with edit.py: probe 7 of 7 allowed before and 0 of 7 after with the cleared control admitted, suite 396 passed and 8 skipped, and the buzz break 'if not area and level' that run.out missed is now caught (8 of 8 on check.py --only adapters/buzz), as breaks.out says; my own check ran E0059's 10-case probe on this patch and got 0 of 10, so it is sound but states th"
+  },
+  "E0061": {
+   "id": "E0061",
+   "kind": "probe",
+   "title": "l1probe: G2 master cannot yet carry L1 with honest Ledger",
+   "statement": "A 12-rule, under-1-second probe (mock NOCA) shows the G2 master and trunk pass only 2 rules: verifying is never written to the Ledger (it replays 'running'), a held adapter send and a held worker start raise no decision.needed (the send's approval leaves only admin.action), a failed call is logged like a success, nothing turns a request into a Job, there is no verify command, and a job closes as done with a blank checker, its engine as checker, or evidence ['']. An enclosed job.py repair brings it to 7 of 12 (440 passed, 10 skipped, after two event-list assertions gain worker.done), and 13 of 13 plants against job.py are caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/wce0d/run.out",
+    "how_to_check": "bash /home/user/MagnaOS/devtank/run1/bench/r011/wce0d/run.sh ; any slice: python3 bench/r011/wce0d/l1probe.py <dir with aurora_contracts and tests/noca_recorded.json> ; repair in bench/r011/wce0d/repair.diff; tests: cd bench/r011/wce0d/repaired && python3 -m pytest -q tests"
+   },
+   "builds_on": [
+    "E0056"
+   ],
+   "challenges": [],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 11,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0062": {
+   "id": "E0062",
+   "kind": "probe",
+   "title": "L2 ledger probe: silent state changes and tamper suite",
+   "statement": "On the E0056 contracts with a mock NOCA, holding and approving in the gate change state with no Ledger entry (2 of 2), as does spend below 80 percent; the submit move, the job result, and the evidence are in no entry, all 10 entries have time 0.0, and a failed NOCA call is still logged as done. No verify command exists, and Ledger.check accepts 6 of 14 tampered ledgers by default and 3 of 14 given the head (unsigned added field, shadow JSON key, forgery with the built-in test secret). The enclosed reusable suite takes any verify command, and the enclosed reference verifier accepts 0 of 14, with each of its four guards seen to matter.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w95c7/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r011/w95c7/run.sh (about 3 s, one core, standard library, mock NOCA)"
+   },
+   "builds_on": [
+    "E0056"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 11,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0063": {
+   "id": "E0063",
+   "kind": "data",
+   "title": "L2: signed Work Ledger records every state change; 8 silent operations closed",
+   "statement": "In a manufacturing story on the E0056 contracts with real NOCA (stub model), events alone leave 8 operations that change state with no ledger entry (3 gate approvals, holds of runs and sends, a budget spend); aurora_slice's Work Ledger (on disk, Ed25519, state deltas beside the 28 events, 98 entries) replays to the live state at every step, and `verify` needs only the public key and rejects 488 of 488 edited, deleted, repeated, swapped, or truncated files. 454 tests pass with clones (7 skips) and 450 on an empty HOME (11 skips); the approved call writes its file and the denied one does not. Limits: only registered objects are watched; rollback to an older signed head, or theft of the key file, is not detected; state entries hold confidential content; a send held by the gate still emits no decision.needed event.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w6d51/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r011/w6d51 && sh run.sh   (about 3 min); clones: AURORA_CLONES=/tmp/claude-0/s/810509977660/bench python3 -m pytest -q -p no:cacheprovider tests; live: SLICE_LIVE=1 python3 -m pytest -q tests/test_slice_ledger.py -k live"
+   },
+   "builds_on": [
+    "E0056"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 11,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0064": {
+   "id": "E0064",
+   "kind": "data",
+   "title": "L3 slice passes in Chromium: 11 events, bell, glow, sweep",
+   "statement": "A slice on the E0056 contracts (mock NOCA worker behind the Noca adapter) passes 8 of 8 tests from an empty HOME copy: typing in the mockup's command bar yields the hand-written 11 events in order, the send stays unsent until Approve, and the mockup's own handlers swing the bell, glow amber and sweep on the job's window. Events alone are not enough: with no job window there is no glow and the sweep falls to the top bar, and opening Decide on hold also loses the sweep because Work and Decide share one window. The mockup exposes only AUR to outside scripts (the bridge is injected into the served copy's code block), and two demo pop-ups that emit decision.needed without an id are switched off in that copy.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w389f/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r011/w389f && sh run.sh -v   (about 30 s; needs node Playwright at /opt/node22; browser observations land in out/*.json)"
+   },
+   "builds_on": [
+    "E0056",
+    "E0040"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 11,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0065": {
+   "id": "E0065",
+   "kind": "law",
+   "title": "Workers draft, AURORA sends the approved bytes: L1 slice runs",
+   "statement": "Law: a worker never sends; AURORA's adapter sends the exact bytes held in Decide, and Done needs the group read back to show one new message with the approved digest and the source facts. One command (python3 -m aurora_slice, contracts unchanged, mocks named) runs ask, start approval, worker steps, held send, approval, check, Done with a 13-entry ledger that verifies; 21 tests pass and 14 of 14 planted breaks are caught. On the G2 NocaBridge path the same approval binds only NOCA's request id: a mock worker shows one text, sends another, and the job still moves to verifying. Limits: the checker matches facts, not meaning (a negated sentence passes, shown in a test); no real NOCA or Buzz was run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w8c76/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r011/w8c76/run.sh (about 5 seconds; needs Python 3 and pytest); separating test: tests/test_slice.py::test_design_a_binds_the_request_id_not_the_bytes"
+   },
+   "builds_on": [
+    "E0059",
+    "E0054",
+    "E0056",
+    "E0008",
+    "E0023"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 11,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0066": {
+   "id": "E0066",
+   "kind": "law",
+   "title": "Mock only the transport; sign the mock list into the Ledger",
+   "statement": "Law for L4: a mock replaces only an adapter's transport, any adapter without one refuses, the mocked and not-run list is read back from signed Ledger entries with observed call counts, and a fence blocks sockets and child processes in the engine. Run here on the unchanged E0056 adapters: the manufacturing request holds, then ends done on approve (failed on deny) with NOCA (replaying real recorded output), Buzz, and Hover stood in and seven adapters sealed; 18 of 18 tests pass and 14 of 14 planted breaks are caught. Limits: no browser, no Ask intake, a one-line checker, and the fence does not cover the browser or C extensions.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w57d2/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r011/w57d2/run.sh (about 5 seconds; python3 with pytest; also run from a copy of the folder, output in empty.out). Code: aurora_slice/mocks.py, aurora_slice/demo.py, tests/test_mocks.py, breaks_mocks.py."
+   },
+   "builds_on": [
+    "E0056",
+    "E0042"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 11,
+   "gate": "G3",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 4,
-   "role": "MICRO",
-   "text": "Merger: take the deskagent row from bench/r004/w608a/build.py. Next: give the safety gate the two MCP tool lists as declared capabilities; Skyfall marks every non-read tool destructive."
-  },
-  {
-   "round": 4,
-   "role": "MICRO",
-   "text": "Slot 1 done. Next: pin the NOCA services version and read its licences (default is latest, service_packages.go:161); record Incus, Caddy, Tailscale, Headscale, code-server licences."
-  },
-  {
-   "round": 4,
-   "role": "EXP",
-   "text": "Slot 3 done; merger applies bench/r004/wf96e/CHANGES.txt. Next: fix mockup source labels, and replace ElevenLabs voice (cloud, not adopted) with a local one."
-  },
-  {
-   "round": 4,
-   "role": "EXP",
-   "text": "Slot 1 done. Limits: lint checks licence family, not legal meaning; NOCA package licences rest on NOCA's CSV; transitive Rust, npm, Go still unscanned."
-  },
-  {
-   "round": 4,
-   "role": "THEO",
-   "text": "Slot 2 done. Merger: replace the deskagent row with bench/r004/w395c/row.md (do not rerun build.py over it); fix architecture tool list (add drag, screenshot) and 'streams its plan' wording."
-  },
-  {
-   "round": 4,
-   "role": "THEO",
-   "text": "Slot 4 done in wf0b5/master. Limits: relay has no TLS and no real Rust client; Skyfall, Mac app not run. Next: Device Bridge with auth; join wall records."
-  },
   {
    "round": 5,
    "role": "MICRO",
@@ -1685,6 +1781,36 @@
    "round": 10,
    "role": "THEO",
    "text": "Slot 2 done: merger runs bench/r010/wf871/edit.py on E0053 (other r009 masters lack its anchors). Next: label Keycloak add_to_group, pass job.hold its data."
+  },
+  {
+   "round": 11,
+   "role": "MICRO",
+   "text": "Slot 1 builders: apply bench/r011/wce0d/repair.diff, emit decision.needed/done for gate holds (including run), add Ask-to-Job and a stored-ledger verify command, then run l1probe.py."
+  },
+  {
+   "round": 11,
+   "role": "MICRO",
+   "text": "Slot 2 (L2) slice owner: log gate hold and approve, submit with result and evidence, spend, real ts; persist head; run ledger_tamper.py on your verify command."
+  },
+  {
+   "round": 11,
+   "role": "EXP",
+   "text": "Slot 2: merger takes aurora_slice/{ed25519,ledger,verify}.py and watches every object; slot 3: gate-held sends emit no decision.needed, and the UI must read ledger.feed()."
+  },
+  {
+   "round": 11,
+   "role": "EXP",
+   "text": "L3 closed in w389f. L2 gap: Job 'submit' changes state with no Ledger event. L1: NOCA 'run' is itself gate-held, so decide whether asking approves it."
+  },
+  {
+   "round": 11,
+   "role": "THEO",
+   "text": "Merger: add aurora_slice/ and tests/test_slice.py from bench/r011/w8c76 (contracts untouched); L3 can replay --events. Owner decision: does asking also approve the worker start (now 2 approvals)?"
+  },
+  {
+   "round": 11,
+   "role": "THEO",
+   "text": "Slice merger: take aurora_slice/mocks.py. Fix next: master base.call ledgers admin.action before the transport, so a refused call is recorded as done (python3 -B probe_ledger.py)."
   }
  ]
 }

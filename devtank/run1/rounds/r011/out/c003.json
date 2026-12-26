@@ -1,0 +1,45 @@
+{
+ "cell": "c003",
+ "round": 11,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Run the component's own code with only the model faked (real NOCA takes ~25 s a job here); stand-ins hide missing commands.",
+   "from": "E0027"
+  },
+  {
+   "line": "Check that an approval changes something on disk and a denial does not; an ok reply proves neither.",
+   "from": "E0040"
+  },
+  {
+   "line": "Run the suite from an empty HOME as well as with clones, and report both counts.",
+   "from": "E0046"
+  },
+  {
+   "line": "Test a record's completeness by replaying it against live state after every step, and run the same story without the fix to count what it missed.",
+   "from": "E0057"
+  }
+ ],
+ "read": [
+  "E0056",
+  "E0027",
+  "E0040"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "L2: signed Work Ledger records every state change; 8 silent operations closed",
+   "statement": "In a manufacturing story on the E0056 contracts with real NOCA (stub model), events alone leave 8 operations that change state with no ledger entry (3 gate approvals, holds of runs and sends, a budget spend); aurora_slice's Work Ledger (on disk, Ed25519, state deltas beside the 28 events, 98 entries) replays to the live state at every step, and `verify` needs only the public key and rejects 488 of 488 edited, deleted, repeated, swapped, or truncated files. 454 tests pass with clones (7 skips) and 450 on an empty HOME (11 skips); the approved call writes its file and the denied one does not. Limits: only registered objects are watched; rollback to an older signed head, or theft of the key file, is not detected; state entries hold confidential content; a send held by the gate still emits no decision.needed event.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w6d51/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r011/w6d51 && sh run.sh   (about 3 min); clones: AURORA_CLONES=/tmp/claude-0/s/810509977660/bench python3 -m pytest -q -p no:cacheprovider tests; live: SLICE_LIVE=1 python3 -m pytest -q tests/test_slice_ledger.py -k live"
+   },
+   "builds_on": [
+    "E0056"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2: merger takes aurora_slice/{ed25519,ledger,verify}.py and watches every object; slot 3: gate-held sends emit no decision.needed, and the UI must read ledger.feed()."
+}

@@ -1,0 +1,49 @@
+--- /home/user/MagnaOS/devtank/run1/bench/r010/w4b5e/master/aurora_contracts/job.py	2026-12-26 04:05:05.143142557 +0000
++++ repaired/aurora_contracts/job.py	2026-12-26 05:23:04.750777437 +0000
+@@ -8,7 +8,7 @@
+     ("queued", "start"): ("running", "worker.started"),
+     ("running", "hold"): ("held", "worker.held"),
+     ("held", "release"): ("running", "worker.released"),
+-    ("running", "submit"): ("verifying", None),
++    ("running", "submit"): ("verifying", "worker.done"),
+     ("verifying", "pass"): ("done", "verify.pass"),
+     ("verifying", "fail"): ("running", "verify.fail"),
+ }
+@@ -101,9 +101,11 @@
+ 
+     def check(self, checker, ok, evidence, verified_steps=()):
+         """The checker is never one of the job's own agents. Verified steps survive a replan."""
++        if not str(checker).strip() or checker in self.engines:
++            raise BadMove("a job is checked by a named checker, never by its engine")
+         if checker in self.agents:
+             raise BadMove("an agent cannot check its own job")
+-        if ok and not evidence:
++        if ok and not any(str(x).strip() for x in evidence):
+             raise BadMove("done needs evidence")
+         if self.state != "verifying":
+             raise BadMove("nothing to check")
+Common subdirectories: /home/user/MagnaOS/devtank/run1/bench/r010/w4b5e/master/tests/__pycache__ and repaired/tests/__pycache__
+diff -u /home/user/MagnaOS/devtank/run1/bench/r010/w4b5e/master/tests/test_adapters.py repaired/tests/test_adapters.py
+--- /home/user/MagnaOS/devtank/run1/bench/r010/w4b5e/master/tests/test_adapters.py	2026-12-26 04:05:38.117955018 +0000
++++ repaired/tests/test_adapters.py	2026-12-26 05:23:47.777299046 +0000
+@@ -496,7 +496,7 @@
+     rid = item["request_id"]
+     assert worker.sent("respond") == [["noca-agent", "respond", "--task-id=t1", "--request-id=" + rid, "--decision=approve"]]
+     assert worker.sent("resume") == [["noca-agent", "resume", "--task-id=t1"]]
+-    assert names(ledger)[5:] == ["decision.done", "worker.released"]
++    assert names(ledger)[5:] == ["decision.done", "worker.released", "worker.done"]
+     done = [e for e in ledger.events if e["type"] == "decision.done"][0]["data"]
+     assert done == {"id": item["id"], "outcome": "approved", "by": owner.id}
+     assert b.job.state == "verifying" and b.job.result == "Report written"     # a claim; no checker yet
+diff -u /home/user/MagnaOS/devtank/run1/bench/r010/w4b5e/master/tests/test_job.py repaired/tests/test_job.py
+--- /home/user/MagnaOS/devtank/run1/bench/r010/w4b5e/master/tests/test_job.py	2026-12-26 04:02:34.463559073 +0000
++++ repaired/tests/test_job.py	2026-12-26 05:23:47.775235014 +0000
+@@ -21,7 +21,7 @@
+     j.start("worker"); j.step("worker", "a", 2); j.hold("worker", "Send email")
+     j.release(perm.Principal("mo", "Member", desktops=frozenset({"plant"}))); j.submit("worker", "r"); j.check("checker", True, ["log"])
+     assert types(ledger) == ["job.created", "worker.started", "worker.step", "worker.held",
+-                             "worker.released", "verify.pass"]
++                             "worker.released", "worker.done", "verify.pass"]
+     assert j.state == "done" and ledger.check()
+ 
+ def test_only_the_checker_marks_done_and_only_with_evidence(ledger):

@@ -1,0 +1,41 @@
+{
+ "cell": "c004",
+ "round": 11,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Write a UI test against the bare event path as a control; it must show what silently goes missing (run the new test on the base first).",
+   "from": "E0046"
+  },
+  {
+   "line": "Hand-write the expected event stream and compare the whole stream: a filter by id hides the duplicates and strays the UI emits itself.",
+   "from": "E0034"
+  },
+  {
+   "line": "Prove tests from a throwaway copy with an empty HOME and stripped env; assert a change in a counter, not its presence, since demo data may preset it.",
+   "from": "E0022"
+  }
+ ],
+ "read": [
+  "E0056",
+  "E0040"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "L3 slice passes in Chromium: 11 events, bell, glow, sweep",
+   "statement": "A slice on the E0056 contracts (mock NOCA worker behind the Noca adapter) passes 8 of 8 tests from an empty HOME copy: typing in the mockup's command bar yields the hand-written 11 events in order, the send stays unsent until Approve, and the mockup's own handlers swing the bell, glow amber and sweep on the job's window. Events alone are not enough: with no job window there is no glow and the sweep falls to the top bar, and opening Decide on hold also loses the sweep because Work and Decide share one window. The mockup exposes only AUR to outside scripts (the bridge is injected into the served copy's code block), and two demo pop-ups that emit decision.needed without an id are switched off in that copy.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w389f/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r011/w389f && sh run.sh -v   (about 30 s; needs node Playwright at /opt/node22; browser observations land in out/*.json)"
+   },
+   "builds_on": [
+    "E0056",
+    "E0040"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "L3 closed in w389f. L2 gap: Job 'submit' changes state with no Ledger event. L1: NOCA 'run' is itself gate-held, so decide whether asking approves it."
+}

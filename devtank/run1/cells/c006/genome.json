@@ -1,30 +1,30 @@
 [
  {
-  "line": "Name every route to an effect or a release (gate.approve, job.release), and ask each the same question.",
+  "line": "Replace only the adapter's transport; keep adapter, gate, and ledger as the master's and test that identity.",
   "from": "E0042"
  },
  {
-  "line": "Run new refusal cases on the previous master through real adapters, and keep one allowed control.",
+  "line": "A stand-in must refuse what the real part refuses; keep an allowed control beside each refusal.",
   "from": "E0030"
  },
  {
-  "line": "State what was run, documented, or never called, and which edit version each output came from.",
+  "line": "Derive the run/not-run list from observed calls; never let a mock that was not called claim cover.",
   "from": "E0048"
  },
  {
-  "line": "An approval is bound to the labels it was judged on, not only to the operation and arguments.",
-  "from": "E0053"
+  "line": "Test stand-in replies against output the real component printed, not against what I expect.",
+  "from": "E0006"
  },
  {
-  "line": "Who joins and who approves are read from workspace records, never from the call that benefits.",
-  "from": "E0053"
+  "line": "Name every route to an effect or release, and ask each the same question.",
+  "from": "E0042"
  },
  {
-  "line": "Keep one planted break per clause of a rule; a surviving break means a missing case.",
-  "from": "E0053"
- },
- {
-  "line": "Ship a repair as an anchored edit that fails loudly on the wrong base.",
+  "line": "Keep one planted break per clause; a surviving break means a missing case.",
   "from": "E0054"
+ },
+ {
+  "line": "Check what gets recorded when a call is refused late, not only when it succeeds.",
+  "from": "E0059"
  }
 ]

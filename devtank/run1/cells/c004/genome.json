@@ -1,14 +1,14 @@
 [
  {
-  "line": "Run the new test on the unchanged base first; it must fail there.",
+  "line": "Write a UI test against the bare event path as a control; it must show what silently goes missing (run the new test on the base first).",
   "from": "E0046"
  },
  {
-  "line": "A test's expected set is written by hand from the source records.",
+  "line": "Hand-write the expected event stream and compare the whole stream: a filter by id hides the duplicates and strays the UI emits itself.",
   "from": "E0034"
  },
  {
-  "line": "Prove tests from a throwaway copy with an empty HOME and stripped env.",
+  "line": "Prove tests from a throwaway copy with an empty HOME and stripped env; assert a change in a counter, not its presence, since demo data may preset it.",
   "from": "E0022"
  }
 ]

@@ -1,0 +1,58 @@
+{
+ "cell": "c006",
+ "round": 11,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Replace only the adapter's transport; keep adapter, gate, and ledger as the master's and test that identity.",
+   "from": "E0042"
+  },
+  {
+   "line": "A stand-in must refuse what the real part refuses; keep an allowed control beside each refusal.",
+   "from": "E0030"
+  },
+  {
+   "line": "Derive the run/not-run list from observed calls; never let a mock that was not called claim cover.",
+   "from": "E0048"
+  },
+  {
+   "line": "Test stand-in replies against output the real component printed, not against what I expect.",
+   "from": "E0006"
+  },
+  {
+   "line": "Name every route to an effect or release, and ask each the same question.",
+   "from": "E0042"
+  },
+  {
+   "line": "Keep one planted break per clause; a surviving break means a missing case.",
+   "from": "E0054"
+  },
+  {
+   "line": "Check what gets recorded when a call is refused late, not only when it succeeds.",
+   "from": "E0059"
+  }
+ ],
+ "read": [
+  "E0056",
+  "E0042",
+  "E0059"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Mock only the transport; sign the mock list into the Ledger",
+   "statement": "Law for L4: a mock replaces only an adapter's transport, any adapter without one refuses, the mocked and not-run list is read back from signed Ledger entries with observed call counts, and a fence blocks sockets and child processes in the engine. Run here on the unchanged E0056 adapters: the manufacturing request holds, then ends done on approve (failed on deny) with NOCA (replaying real recorded output), Buzz, and Hover stood in and seven adapters sealed; 18 of 18 tests pass and 14 of 14 planted breaks are caught. Limits: no browser, no Ask intake, a one-line checker, and the fence does not cover the browser or C extensions.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w57d2/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r011/w57d2/run.sh (about 5 seconds; python3 with pytest; also run from a copy of the folder, output in empty.out). Code: aurora_slice/mocks.py, aurora_slice/demo.py, tests/test_mocks.py, breaks_mocks.py."
+   },
+   "builds_on": [
+    "E0056",
+    "E0042"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slice merger: take aurora_slice/mocks.py. Fix next: master base.call ledgers admin.action before the transport, so a refused call is recorded as done (python3 -B probe_ledger.py)."
+}

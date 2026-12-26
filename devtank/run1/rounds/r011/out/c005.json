@@ -1,0 +1,60 @@
+{
+ "cell": "c005",
+ "round": 11,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Bind an approval to every label it was judged on, or a later call spends it on higher data.",
+   "from": "E0059"
+  },
+  {
+   "line": "Approval must cover the exact bytes that leave: let workers draft, let an AURORA adapter send.",
+   "from": "E0059"
+  },
+  {
+   "line": "A check that reads the world back beats a success claim: compare with the approved digest, exactly once.",
+   "from": "E0054"
+  },
+  {
+   "line": "Check who receives or approves against the same label list as who asks, including agent taint.",
+   "from": "E0053"
+  },
+  {
+   "line": "Break the failure path at each component call, not only the send: the read before it failed too.",
+   "from": "E0054"
+  },
+  {
+   "line": "Plant breaks in your own check; a surviving break often means two conditions say the same thing.",
+   "from": "E0048"
+  },
+  {
+   "line": "Run one separating test on the old path and the new; an old pass may encode the hole.",
+   "from": "E0047"
+  }
+ ],
+ "read": [
+  "E0054",
+  "E0059"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Workers draft, AURORA sends the approved bytes: L1 slice runs",
+   "statement": "Law: a worker never sends; AURORA's adapter sends the exact bytes held in Decide, and Done needs the group read back to show one new message with the approved digest and the source facts. One command (python3 -m aurora_slice, contracts unchanged, mocks named) runs ask, start approval, worker steps, held send, approval, check, Done with a 13-entry ledger that verifies; 21 tests pass and 14 of 14 planted breaks are caught. On the G2 NocaBridge path the same approval binds only NOCA's request id: a mock worker shows one text, sends another, and the job still moves to verifying. Limits: the checker matches facts, not meaning (a negated sentence passes, shown in a test); no real NOCA or Buzz was run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r011/w8c76/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r011/w8c76/run.sh (about 5 seconds; needs Python 3 and pytest); separating test: tests/test_slice.py::test_design_a_binds_the_request_id_not_the_bytes"
+   },
+   "builds_on": [
+    "E0059",
+    "E0054",
+    "E0056",
+    "E0008",
+    "E0023"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: add aurora_slice/ and tests/test_slice.py from bench/r011/w8c76 (contracts untouched); L3 can replay --events. Owner decision: does asking also approve the worker start (now 2 approvals)?"
+}

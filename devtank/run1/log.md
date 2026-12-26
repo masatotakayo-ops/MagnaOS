@@ -67,3 +67,4 @@
 - 2026-12-26 05:21  charter amended: G3 opened: base master, slice package, mocks
 - 2026-12-26 05:21  framed gate G3 SLICE
 - 2026-12-26 05:21  round 11 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 05:33  round 11 collected: 6 candidates pending, 0 cells silent

@@ -1,0 +1,14 @@
+drop event worker.started    CAUGHT L2-replay L2-silent-change
+drop event worker.held       CAUGHT L2-replay L2-silent-change
+drop event worker.released   CAUGHT L2-replay L2-silent-change
+drop event worker.done       CAUGHT L2-replay L2-silent-change
+drop event verify.pass       CAUGHT L2-replay L2-silent-change
+drop event verify.fail       CAUGHT L2-replay L2-silent-change
+reverse event verify.pass    CAUGHT L2-replay
+drop event job.cancelled     CAUGHT L2-replay L2-silent-change
+drop event job.failed        CAUGHT L2-replay L2-silent-change
+drop blank-checker           CAUGHT check-blank-checker
+drop engine-checker          CAUGHT check-engine-as-checker
+drop blank-evidence          CAUGHT check-blank-evidence
+drop agent-checker           CAUGHT check-agent-as-checker
+13 of 13 plants caught

@@ -1,22 +1,22 @@
 [
  {
-  "line": "After a merge, compare the test count with each parent: a bad union silently dropped tests while everything stayed green.",
-  "from": "E0043"
- },
- {
-  "line": "A new refusal test must be seen to fail with its guard off; a wrong argument name refused mine for free.",
+  "line": "A refusal test must be seen to fail with its guard off, one guard at a time; an attack my suite cannot express hides a guard.",
   "from": "E0049"
  },
  {
-  "line": "When two entries merge, run one's new objects through the other's rule: Buzz groups were unknown places.",
-  "from": "E0038"
- },
- {
-  "line": "After an adapter sends an approval, count whether the component did the work, and map its stopped states too.",
+  "line": "To test a record, rebuild the state from it: snapshot before and after each call and flag changes with no entry.",
   "from": "E0008"
  },
  {
-  "line": "Try every gate rule with an agent caller and with an approver below the label, not only the default owner.",
+  "line": "After a merge, compare the test count with each parent: a bad union drops tests while staying green.",
+  "from": "E0043"
+ },
+ {
+  "line": "Run one entry's new objects through the other's rule; unknown places surface there.",
+  "from": "E0038"
+ },
+ {
+  "line": "Try every gate rule with an agent caller and an approver below the label, not only the default owner.",
   "from": "E0044"
  }
 ]

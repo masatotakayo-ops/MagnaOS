@@ -1,14 +1,18 @@
 [
  {
-  "line": "Write acceptance tests on behaviour and run them against every source master, so each failure names which repair is missing.",
+  "line": "Run a probe on the unchanged master first, then repair a copy and remove each repair; a plant that survives means a missing rule, so add it.",
+  "from": "E0037"
+ },
+ {
+  "line": "Judge a state machine by replaying its Ledger after every move; a move with no event is invisible to tests that only compare the event list they expect.",
+  "from": "E0056"
+ },
+ {
+  "line": "Acceptance rules on behaviour run against every source master, so each failure names which repair is missing.",
   "from": "E0049"
  },
  {
-  "line": "Test a held state by changing it from outside the adapter (component CLI), live where possible, and check a person can still move the job.",
+  "line": "A held state must be tried from outside the adapter and must still let a person move the job.",
   "from": "E0050"
- },
- {
-  "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches.",
-  "from": "E0037"
  }
 ]

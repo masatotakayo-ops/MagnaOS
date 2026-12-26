@@ -1,0 +1,37 @@
+..................                                                       [100%]
+18 passed in 0.07s
+held: held | ends: done | ledger verifies: True
+job.created > worker.started > worker.step > worker.held > decision.needed > decision.done > worker.released > verify.pass
+MOCK noca: stands in for NOCA worker, its desktop, and its model (no KVM or GPU here; replays real NOCA 0807956 output recorded with a stub model). Calls: 7
+MOCK buzz: stands in for Buzz relay (the slice is one process with no server). Calls: 0
+MOCK hover: stands in for Hover safety check (its code is not part of the slice package). Calls: 7
+NOT RUN HERE GPU: stood in by noca
+NOT RUN HERE KVM: stood in by noca
+NOT RUN HERE real NOCA desktops: stood in by noca
+NOT RUN HERE Incus: not used by this slice
+NOT RUN HERE macOS: not used by this slice
+held: held | ends: failed | ledger verifies: True
+job.created > worker.started > worker.step > worker.held > decision.needed > decision.done > worker.released > job.failed
+MOCK noca: stands in for NOCA worker, its desktop, and its model (no KVM or GPU here; replays real NOCA 0807956 output recorded with a stub model). Calls: 7
+MOCK buzz: stands in for Buzz relay (the slice is one process with no server). Calls: 0
+MOCK hover: stands in for Hover safety check (its code is not part of the slice package). Calls: 7
+NOT RUN HERE GPU: stood in by noca
+NOT RUN HERE KVM: stood in by noca
+NOT RUN HERE real NOCA desktops: stood in by noca
+NOT RUN HERE Incus: not used by this slice
+NOT RUN HERE macOS: not used by this slice
+caught: unwired adapter answers
+caught: adapter rule overridden
+caught: no signed declaration
+caught: calls not counted
+caught: tampered ledger accepted
+caught: a not-run item dropped
+caught: idle stand-in claims cover
+caught: reply field invented
+caught: resume without an answer
+caught: any request id taken
+caught: second run taken
+caught: fence leaves sockets
+caught: fence leaves programs
+caught: story outside fence
+14 of 14 planted breaks caught

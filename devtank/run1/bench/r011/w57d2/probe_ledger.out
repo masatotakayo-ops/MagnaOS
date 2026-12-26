@@ -1,0 +1,2 @@
+refused: openshell is not wired in this slice: no stand-in, no live component
+ledger entries added: [('admin.action', {'cat': 'openshell', 'act': 'create', 'obj': 'box'})]

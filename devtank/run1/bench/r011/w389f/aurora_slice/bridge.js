@@ -1,0 +1,40 @@
+/* Feeds the signed Ledger events into the mockup, in seq order, and uses the mockup's own handlers:
+   AUR (bell, edge glow, sweep), its Work window (data-wo gives the handlers a window to find),
+   its Decide window, toast (badge), and its command bar (answer). The mockup file is not edited. */
+(function(){
+ const MODE=new URLSearchParams(location.search).get('bridge'); // two controls for the test:
+ const NAIVE=MODE==='naive', AUTO=MODE==='autodecide';          // events only, and open Decide on hold
+ const HELD={}; let seen=-1, job=null, text='', busy=Promise.resolve();
+ const post=(path,body)=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(async r=>{ if(!r.ok) toast('AURORA refused',(await r.json()).error,{quiet:true}); return pull(); });
+ const card=()=>WORK.find(o=>o.id===job);
+ function paint(s){ const o=card(); if(!o) return; if(s) o.s=s; if(st.wins.work) upd('work'); }
+ /* the 'Now' view drops a finished job, so show all work */
+ const showWork=()=>{ open('work'); st.wf='all'; upd('work'); };
+ function show(e){ if(e.type!=='job.created') return;
+  job=e.job; const o=JSON.parse(JSON.stringify(WORK[0],(k,v)=>k==='det'?undefined:v));
+  Object.assign(o,{id:job,t:text,own:'Olga',s:'running',upd:'now',due:'Today',b:[0,1],dec:null,det:WORK[0].det,now:'Running in the slice (mock worker).'});
+  WORK.splice(0,0,o);                      // not unshift: the mockup would emit work.started itself
+  showWork(); }
+ function apply(e){
+  if(!NAIVE) show(e);
+  AUR.emit(e.type,e.data);                 // the Ledger entry, unchanged
+  if(NAIVE) return;
+  if(e.type==='decision.needed'){ HELD[e.data.id]=e.data; toast(e.data.title,e.data.body,{quiet:true}); drawDecide(); }
+  if(e.type==='decision.done'){ delete HELD[e.data.id]; drawDecide(); }
+  if(e.type==='worker.held') paint('held');
+  if(e.type==='worker.released') paint('running');
+  if(e.type==='worker.done') paint('done'); }
+ /* one pull at a time, so two answers can never replay an event twice */
+ function pull(){ return busy=busy.then(async()=>{ const s=await (await fetch('/state?after='+seen)).json(); text=s.text;
+   for(const e of s.events){ if(e.seq!==seen+1) break; seen=e.seq; apply(e); } }).catch(e=>console.error(e)); }
+ /* Decide: our cards go on top of the mockup's own. Not st.pending: its watcher and approve() emit events of their own. */
+ const _body=APPS.decide.body;
+ APPS.decide.body=function(){ return Object.values(HELD).map(d=>`<div class="card need" data-slice="${esc(d.id)}"><b>${esc(d.title)}</b><p style="white-space:pre-wrap">${esc(d.body)}</p><button class="btn" type="button" data-slice-ok="${esc(d.id)}">Approve</button></div>`).join('')+_body.apply(this,arguments); };
+ /* Work and Decide share one window in the mockup, so opening Decide closes the job's window. Never open it unasked. */
+ function drawDecide(){ if(st.wins.decide) upd('decide'); else if(AUTO&&Object.keys(HELD).length) open('decide'); }
+ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-slice-ok]'); if(b){ b.disabled=true; if(!AUTO) showWork(); post('/decide',{id:b.dataset.sliceOk,decision:'approve'}); } });
+ /* Ask: text typed in the mockup's command bar that matches no command reaches answer() */
+ if(!NAIVE) answer=function(q){ q=String(q||'').trim(); if(q) post('/ask',{text:q}); };
+ window.SLICE={ask:t=>{ return post('/ask',{text:t}); },approve:id=>post('/decide',{id,decision:'approve'}),pull};
+})();

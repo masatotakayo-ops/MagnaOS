@@ -1,0 +1,37 @@
+== real NOCA, events only (baseline)
+MOCKED: model, mail server, Buzz | REAL: contracts, NOCA agent
+jobs: {'t1': 'verify.pass', 't2': 'job.failed'}
+outbox: ['sent.txt'] | worker files: ['report.txt']
+BASELINE (events only): 8 operations changed state and left no ledger entry: ['nocat1.call', 'gate.approve', 'jobt1.spend', 'nocat2.call', 'gate.approve', 'mockmail.call', 'gate.approve', 'mockmail.call']
+== real NOCA, Work Ledger
+MOCKED: model, mail server, Buzz | REAL: contracts, NOCA agent
+jobs: {'t1': 'verify.pass', 't2': 'job.failed'}
+outbox: ['sent.txt'] | worker files: ['report.txt']
+98 entries (28 events, 70 state records): VERIFIED
+== one byte changed in entry 10
+98 entries (28 events, 70 state records): FAILED: entry 9: bad signature
+exit 1
+== tests
+....tampered ledgers caught: 488
+......s
+10 passed, 1 skipped in 3.78s
+== planted missing wrappers
+methods called: 44 | unwrapping caught: 6 | not noticed (no own state, or recorded by a later commit): ['bridget1.pull', 'bridget2.pull', 'buzz.admit', 'buzz.build', 'buzz.call', 'buzz.new_label', 'buzz.record', 'buzz.screen', 'buzz.validate', 'gate.pass_through', 'gate.verdict', 'jobt1.check', 'jobt1.hold', 'jobt1.release', 'jobt1.start', 'jobt1.step', 'jobt1.submit', 'jobt2.give_up', 'jobt2.hold', 'jobt2.release', 'jobt2.start', 'jobt2.step', 'mockmail.build', 'mockmail.call', 'mockmail.screen', 'mockmail.validate', 'nocat1.build', 'nocat1.call', 'nocat1.screen', 'nocat1.validate', 'nocat2.build', 'nocat2.call', 'nocat2.screen', 'nocat2.validate', 'settings.admit', 'settings.set', 'settings.undo', 'settings.undoable']
+== all tests, empty HOME
+........................................................................ [ 93%]
+......................s......                                            [100%]
+450 passed, 11 skipped in 38.57s
+== live NOCA test
+.                                                                        [100%]
+1 passed, 10 deselected in 53.78s
+== all tests with clones
+........................................................................ [ 93%]
+......................s......                                            [100%]
+454 passed, 7 skipped in 88.47s (0:01:28)
+== verify time
+98 entries (28 events, 70 state records): VERIFIED
+
+real	0m0.314s
+user	0m0.303s
+sys	0m0.009s
+46333 /tmp/claude-0/s/810509977660/scratchpad/c003/all/real/ledger.jsonl

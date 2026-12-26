@@ -1,6 +1,6 @@
 [
  {
-  "line": "Run the component's own code with only the model faked; stand-ins hide missing commands.",
+  "line": "Run the component's own code with only the model faked (real NOCA takes ~25 s a job here); stand-ins hide missing commands.",
   "from": "E0027"
  },
  {
@@ -10,5 +10,9 @@
  {
   "line": "Run the suite from an empty HOME as well as with clones, and report both counts.",
   "from": "E0046"
+ },
+ {
+  "line": "Test a record's completeness by replaying it against live state after every step, and run the same story without the fix to count what it missed.",
+  "from": "E0057"
  }
 ]
