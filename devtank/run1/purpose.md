@@ -6,3 +6,8 @@ The three pillars, judged before round 1, at the end of every gate and whenever 
 1. Transformative Impact: **MET**. agents as working members operating any app by request, under one gate, sovereign
 2. Scientific and Technological Feasibility: **OPEN**. G1 tests whether every feature has a credible route through adopted components or AURORA services
 3. Commercial Value and Market Opportunity: **OPEN**. licences of the nine components are checked in G1
+
+## 2026-12-26 00:55, gate G2, round 5
+1. Transformative Impact: **MET**. agents as working members operating any app by request, under one gate, sovereign on the company's server
+2. Scientific and Technological Feasibility: **MET**. every one of 55 features has a pathway: 10 covered by adopted parts, 30 partly, 15 as named AURORA services, each checked against a reuse-first search
+3. Commercial Value and Market Opportunity: **MET**. licences allow selling once NOCA's GPL service archives are fetched at install and Redis is pinned to 7.2; legal review of NOCA pending

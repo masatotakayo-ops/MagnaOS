@@ -30,3 +30,9 @@
 - 2026-12-26 00:50  round 5 verdicts applied: +6 accepted, 0 rejected, 2 retired
 - 2026-12-26 00:50  leading master set to E0030 by the orchestrator
 - 2026-12-26 00:52  round 5 settled: +6 accepted, 0 rejected, 2 retired, score 83.3 - GATE DUE
+- 2026-12-26 00:55  gate G1 review 2: PASSED (6/7)
+- 2026-12-26 00:55  purpose test at G2: 1 met, 2 met, 3 met
+- 2026-12-26 00:55  sealed checks for G2: 4 lab, 6 validation, 7 sealed
+- 2026-12-26 00:55  charter amended: G2 opened: constitution, code home, carried risks
+- 2026-12-26 00:55  framed gate G2 CONTRACTS
+- 2026-12-26 00:55  round 6 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

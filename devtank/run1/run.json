@@ -5,10 +5,10 @@
  "seed": 101,
  "mode": "full",
  "cells": 6,
- "gate": 0,
- "round": 5,
- "gate_round": 2,
- "phase": "gate",
+ "gate": 1,
+ "round": 6,
+ "gate_round": 1,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -115,14 +115,9 @@
   }
  ],
  "explore_left": 0,
- "charter_sha": "8cbd3a7d0a82d421",
- "open_questions": [
-  "The current master's licence section says Rust and npm dependency licences were not scanned and gives BLOCKED counts on 23 rows, while a separate scan of 4662 lock-file packages found buzz-voice statically linking GPL-3.0 espeak-ng through sherpa-onnx-sys and gave BLOCKED=2 of 68 rows. Which is right? Carry the package scan, the buzz-voice finding with path:line, and one reconciled bill of materials count into the master's licence tables.",
-  "The vscode row is partial but names no AURORA service and only a Coder module declaration as its interface. Which AURORA service, or which adopted part, delivers VS Code in project tools, including an air-gapped install where code-server and its extensions cannot be fetched? Name the service, the outside interface it builds on with path:line, and what exactly is missing.",
-  "Covered rows such as projects, files, terminal, mcp, flows, updates, and backups rest on source chains only, never executed, while the published AgentVerse v0.2.0 binary lacks most source routes. Can one shared, cached build of cloudd, agents, and agentd at the pinned commit be made here so at least three of these covered rows are shown by a real call to a running service? Save the commands and outputs, or state precisely what blocks the build.",
-  "Several partial rows (personal, wall, deskagent, settings, admincenter) list an interface without a line-checked outside call that the AURORA service would use. For each of these five rows, give the exact adopted route, RPC, or tool it calls, with path:line in the bench clones, and say whether that interface sits behind the default-deny role proxy."
- ],
- "gate_fails": 1,
+ "charter_sha": "71326249b48e2f72",
+ "open_questions": [],
+ "gate_fails": 0,
  "next_id": 31,
  "lab": {
   "G1": [
@@ -140,6 +135,24 @@
    },
    {
     "check": "Every row marked not run here names the source file and line that shows the capability, and why it cannot run here",
+    "id": "L4"
+   }
+  ],
+  "G2": [
+   {
+    "check": "A constitution exists in bench/spec/constitution.md made from the Spec Kit template and holds the owner's working rules, brand rules, standing orders, adopt first, operable by asking, and one safety gate",
+    "id": "L1"
+   },
+   {
+    "check": "Each contract (job model, event contract, settings schema, permission model, and one adapter interface per adopted component) is code in the contracts master with at least one test that fails when the contract is broken",
+    "id": "L2"
+   },
+   {
+    "check": "Every feature in bench/spec/features.json has specs/<id>/spec.md, plan.md, and tasks.md made from the Spec Kit templates, and each plan names the contract it uses",
+    "id": "L3"
+   },
+   {
+    "check": "The test suite runs with one command from an empty checkout of the contracts master and prints pass counts",
     "id": "L4"
    }
   ]
@@ -164,6 +177,28 @@
      "rule": 3,
      "verdict": "open",
      "why": "licences of the nine components are checked in G1"
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "round": 5,
+   "when": "2026-12-26 00:55",
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "met",
+     "why": "agents as working members operating any app by request, under one gate, sovereign on the company's server"
+    },
+    {
+     "rule": 2,
+     "verdict": "met",
+     "why": "every one of 55 features has a pathway: 10 covered by adopted parts, 30 partly, 15 as named AURORA services, each checked against a reuse-first search"
+    },
+    {
+     "rule": 3,
+     "verdict": "met",
+     "why": "licences allow selling once NOCA's GPL service archives are fetched at install and Redis is pinned to 7.2; legal review of NOCA pending"
     }
    ]
   }

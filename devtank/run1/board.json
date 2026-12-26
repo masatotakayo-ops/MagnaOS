@@ -16,7 +16,7 @@
    "role": "MICRO",
    "round": 1,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran selftest.py on a copy: matrixlint flags all 9 planted defects and gapfind changes its count only for the removed row, downgrades a valid path:line row to partial, and lets a later table overwrite a row, as claimed (moves V6); my own check, matrixlint on the E0003 matrix, gives 18 errors, but most are L4LINE false positives because it reads only a column named 'evidence' and E0003 keeps sour"
   },
@@ -97,7 +97,7 @@
    "role": "THEO",
    "round": 1,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran boundary.py on a copy and the output is identical to boundary.out, ending 'CONTRACT OK'; my own parse of cloudd/src/api.rs gives 33 OpenAPI path entries and 163 .route calls, and a recursive line count gives 16573 lines of cloudd, which matches. It corrects the architecture's 'only through cloudd' boundary (agents service, relay, and apps bypass at caddy.rs:198) and names the AURORA proxy t"
   },
@@ -117,7 +117,7 @@
    "role": "MICRO",
    "round": 1,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh with TMPDIR set to scratch: Hover browser guard tests passed 2 of 2, and its matchers held 9 of 32 effects and caught 2 of 6 injections, with YOLO returning Allow at guard.rs:616-617; my own recount of the English-only subset gives 9 of 23 held, as claimed. This moves the safety row from 'lift Hover's rules' to an AURORA capability-based gate. Caveat: the corpus is the author's own, "
   },
@@ -140,7 +140,7 @@
    "role": "MICRO",
    "round": 2,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: 20 of 20 anchors, 14 of 38 weak rows for the r001 matrix and 11 of 38 for the repaired one, as claimed; MAX_DM_PEOPLE = 9 at buzz-db/src/store/dm.rs:69 counts the caller (command_executor.rs:607-614) and the mockup shows '9 picked' of others, so the DM gap holds (agents do not count toward it); my own variation, replacing the people row's citations with kind.rs:9 and READM"
   },
@@ -164,7 +164,7 @@
    "role": "MICRO",
    "round": 2,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran check.sh on a copy (63 s): approve gives succeeded with 1 effect, deny failed with 0, ls held then 1, --approve-tools ran rm -rf with 1 effect and no pause, and NOCA cmd/task.go:367-368 refuses --approve-tools for Codex, as claimed; my own check, linting the w163b matrix beside the r001 evidence folder, gave 16 errors, and the 2 extra are its own noca_probe files, so the stated 18 to 14 hol"
   },
@@ -214,7 +214,7 @@
    "role": "EXP",
    "round": 2,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (7 s): buzz 82f5941, 167 migrations applied with 0 failures, the person and bot agent held in one private channel, remove leaves 1 active member, and an orphan agent owner row accepted, output identical to the saved one but for timestamps; opened groups.rs:51 and 331, which refuse a bot or owned agent in a group; my own check of migration 0102 shows the owner foreign key wa"
   },
@@ -236,7 +236,7 @@
    "role": "THEO",
    "round": 2,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (under 1 s): 13 of 13 planted cases pass, BLOCKED=0 over 19 BOM rows, NOCA and OpenShell LICENSE differ from Buzz Apache-2.0 only in the appendix copyright line, 978 manifests with 0 licence keys, Komodo tag \"2\", and the livekit-local-inference dependency at pyproject.toml:33, all as claimed; my own variation, setting skyfall-espeak-data to linked, gave BLOCKED=1, so the ga"
   },
@@ -260,7 +260,7 @@
    "role": "MICRO",
    "round": 2,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: check.out, master.out, selftest.out, and interfaces.tsv came out identical, 41 non-covered rows, 71 entries, 0 errors, 9 of 41 citing an interface before, 34 behind the proxy, 6 of 6 planted defects caught; I opened 3 entries (router.rs:625 moderation audit, tauri app.rs:639 plugin, cloudd api.rs:203 usage export) and each line matches; my own grep over all clones, not onl"
   },
@@ -316,7 +316,7 @@
    "role": "MICRO",
    "round": 3,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy in 0.9 s: 16 of 16 chains held (2, 3, 2, 2, 2, 2, 3), the verbatim safe_join plus host write let 1 file be written outside the root through a dangling symlink, the watchdog restored the OLD binary when the new one gave 0 answers, rollback restored 0 Store manifests, and the wall VMView has 6 fields with 0 agent or task fields, all as claimed. This closes the rerunnable-proo"
   },
@@ -341,7 +341,7 @@
    "role": "EXP",
    "round": 3,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh with its existing venv in 11 s, and it matches run.out except for line order: pyproject.toml:33 pins livekit-local-inference>=0.3.0,<0.4, the override resolves 69 packages with 0 local-inference, the stub AgentSession answered a text turn, silero VAD found start=1 on 2 of 2 WAVs, the BSD 7.0.15 Redis check had 0 missing commands of 31 and 0 of 6 scripts failed to load, and the gate g"
   },
@@ -365,7 +365,7 @@
    "role": "EXP",
    "round": 3,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: 24 of 24 anchors OK, 0 headscale or login-server mentions, the widget probe throws TypeError for aurora.ledger at the WIDGETS[w.type].title expression (Widgets.svelte:44, confirmed by sed), and lint and gapfind both give 13, 27, 15 with 0 errors. My own checks: agents/src/push.rs:112 drops the oldest subscription when the list goes past 20, and cloudd/src/setup.rs:263 runs"
   },
@@ -389,7 +389,7 @@
    "role": "THEO",
    "round": 3,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh: 19 of 19 PASS, and make_master.py plus matrixlint give 13, 27, 15 with 0 errors. My own check: I read dm.rs:104-106, where count_people filters out only keys in the agents set (users with an owner), so 9 people plus agents are allowed and an unowned agent counts as a person, as claimed. groups.rs:51 holds the 'members must be people, not agents' refusal. This settles the Buzz mappin"
   },
@@ -444,7 +444,7 @@
    "role": "MICRO",
    "round": 4,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (4 s): toolcheck 0 broken chains, selftest 10 of 10, Freefall lists 9 tools, cases A, B, and C match spike.txt, and MASTER is 12, 28, 15 with 0 lint errors in place (1 NOTRUN only in my copy, because matrixlint checks the absolute run folder); my own count of AgentRelay.swift gives 9 Skyfall tools including drag and screenshot, while architecture.md:382 lists 7, so it close"
   },
@@ -471,7 +471,7 @@
    "role": "MICRO",
    "round": 4,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (0.4 s): liccheck 434 facts, 0 errors, selftest 8 of 8, E0018 master 55 of 55 rows without a licence, gate 19 rows BLOCKED=0 and 1 with the NOCA service archives, matrix 11, 29, 15; I confirmed the outbound-terms sentence at NOCA FULL_RELEASE_REVIEW.md:76 and MouseInfo GPL-3.0-or-later at stage_package.py:33, so the archive finding is new and real. Still in conflict: deskag"
   },
@@ -494,7 +494,7 @@
    "role": "EXP",
    "round": 4,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (14 s): openapi sha256 OK, 92 settings, 13 pages, held 8, partly 13, AURORA 71, 59 checks, 0 failed, selftest 3 of 3; my own count of split.tsv verdicts gives H 8, P 13, A 71, and the saved UserRepresentation has 29 properties with no manager, so it closes the settings and Admin center slot. One caveat lowers the org chart point: that schema has a free 'attributes' map that"
   },
@@ -548,7 +548,7 @@
    "role": "THEO",
    "round": 4,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (1.4 s): exit 0, FAILS [], 11 refused calls reached the app 0 times, 5 allowed calls arrived unchanged, the socket bypass was accepted, and 36 parser verbs, identical to probe.txt. My own test fed Freefall's real parse_line into contract.decide: a chained line 'click 1 2; type hi' and a two-line type were both refused and 'click 640 360' was forwarded, so the one-step law h"
   },
@@ -574,7 +574,7 @@
    "role": "THEO",
    "round": 4,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (1.2 s): the relay reply was session.created, the client rule refused ws://192.0.2.2 and wss and accepted 127.0.0.1, the plant flipped to ACCEPT, the re-check found 2 of 8 rows failing on E0018 and 0 of 8 after the fix, and the planted shift failed 8 of 8; transport.rs:4 says 'remote brain over wss is a later, opt-in step'. When I changed the re-check seed from 4 to 7 it cr"
   },
@@ -600,7 +600,7 @@
    "role": "MICRO",
    "round": 5,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (18 s): 4662 rows, stock BLOCKED=2 of 68, override BLOCKED=1, PLANTS 8/8, 92 licence facts 0 unsupported, GAPS 10/30/15, and the saved sherpa-onnx-sys build.rs lists espeak-ng with Static as the default link mode, and buzz-voice is a workspace member no other crate uses; my own recount of transitive.tsv by eco, name, and version gives 3873 distinct packages (2257 shipped, 4"
   },
@@ -623,7 +623,7 @@
    "role": "MICRO",
    "round": 5,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: 252 of 309 citations bad before linking and 0 of 309 (0 of 405 all columns) after, 10 of 10 covered rows resolving, 5 of 5 plants, r003 master 0 to 11 covered; my own resolver over the E0022 evidence column also found 309 path citations, 252 missing from the master folder and 0 missing against the clone folder; closes the plain-gapfind open slot, and E0028 reaches the same"
   },
@@ -646,7 +646,7 @@
    "role": "EXP",
    "round": 5,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh as root (download and sha256 passed): 60 cloudd routes present, 103 absent, and 66 agents routes absent (169 total), /api/setup and /api/backups answered, and the files round trip read back 'hello'; as my own check, strings on the release cloudd show 0 'routines' or 'skills' and 'ptys' only inside sigemptyset, which agrees that the terminal and flows routes are not in v0.2.0; limit: "
   },
@@ -670,7 +670,7 @@
    "role": "EXP",
    "round": 5,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: 252 references made absolute, matrix alone 0/40/15 before and 10/30/15 after, 0 unresolved, idempotent, planted break back to 0 covered, and the in-place lint gives 0 errors; the plain gapfind on a lone copy of this master gives 10/30/15, but the copies of E0029 and E0030 give 0/40/15. It is the E0022 content with paths fixed (89 facts, no MouseInfo, Readline, or Device Br"
   },
@@ -698,7 +698,7 @@
    "role": "THEO",
    "round": 5,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 3,
    "reason": "Re-ran run.sh on a copy (1.4 s): ide() opened 1 of 1 URL (p1) and 0 for p2, contract 7/7, round 3 proof caught 5 and missed 2, 88 licence facts 0 unsupported, GAPS 11/29/15, and in-place lint 0 errors; I opened main.tf:207, install.sh:536, service.rs:613, and Agents.svelte:149, and they show the declaration, push, URL, and open steps as claimed, which settles the vscode, wall, and deskagent disput"
   },
@@ -727,7 +727,7 @@
    "role": "MICRO",
    "round": 5,
    "gate": "G1",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "LEAD: this master should lead because it carries the most accepted content (141 facts, NOCA archives, Device Bridge, settings split, and both tool lists) with a 17-of-17 merge check. Re-ran run.sh on a copy (31 s): 10/30/15, 141 licence facts 0 unsupported, stock BLOCKED=2 and override 1, merge check 17/17 kept against 1/17 for E0022, 13/13 chains, 54/54 selftest, 42 tests passed, and in-place lin"
   }
