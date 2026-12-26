@@ -1,0 +1,4 @@
+FIND grep -rniE 'One WebSocket per session' freefall/protocol/README.md -> 1 shown
+  freefall/protocol/README.md:4: (draft 2020-12). One WebSocket per session at `ws://127.0.0.1:8765/v1/session`.
+FIND grep -rniE 'macOS\(\.v27\)' skyfall/swift/Package.swift -> 1 shown
+  skyfall/swift/Package.swift:7: platforms: [.macOS(.v27)],

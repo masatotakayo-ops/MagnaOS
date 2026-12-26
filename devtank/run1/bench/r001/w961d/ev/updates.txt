@@ -1,0 +1,3 @@
+FIND grep -rniE 'rollback to `\.prev`' AgentVerse-OS/cloudd/src/updates.rs -> 2 shown
+  AgentVerse-OS/cloudd/src/updates.rs:6: //! systemd transient unit with a watchdog: if the core did not answer within 45 s — rollback to `.prev`;
+  AgentVerse-OS/cloudd/src/updates.rs:603: /// Restart cloudd in the background; with a watchdog — rollback to `.prev` if the core did

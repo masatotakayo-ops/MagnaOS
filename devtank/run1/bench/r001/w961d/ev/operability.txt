@@ -1,0 +1,2 @@
+FIND grep -rniE 'system itself is not voice-controlled' AgentVerse-OS/README.md -> 1 shown
+  AgentVerse-OS/README.md:315: | core, projects, workspaces, capabilities, gate | voice: dictation, read-aloud and a few spoken commands in the Agents app; the system itself is not voice-cont

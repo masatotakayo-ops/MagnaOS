@@ -1,0 +1,2 @@
+ABSENCE grep -rniE 'graph\.microsoft|zoom\.us|webexapis' AgentVerse-OS/cloudd -> 0 hits in 80 files
+ABSENCE grep -rniE 'graph\.microsoft|zoom\.us|webexapis' buzz/crates/ -> 0 hits in 1216 files

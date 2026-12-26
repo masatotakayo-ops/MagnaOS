@@ -1,0 +1,2 @@
+FIND grep -rniE 'personal server for one person' AgentVerse-OS/README.md -> 1 shown
+  AgentVerse-OS/README.md:34: > The project is in alpha and lives on a single test box. It works as a personal server for one person; there are no user accounts or

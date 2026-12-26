@@ -1,0 +1,6 @@
+FIND grep -rniE 'API has no authorization' AgentVerse-OS/cloudd/src/api.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/api.rs:3: //! API has no authorization.
+FIND grep -rniE 'keycloak' AgentVerse-OS/store/keycloak-coolify/manifest.yaml -> 3 shown
+  AgentVerse-OS/store/keycloak-coolify/manifest.yaml:6: - tank/apps/keycloak-coolify
+  AgentVerse-OS/store/keycloak-coolify/manifest.yaml:7: description: Keycloak is an open-source Identity and Access Management tool.
+  AgentVerse-OS/store/keycloak-coolify/manifest.yaml:10: service: keycloak

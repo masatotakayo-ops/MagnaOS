@@ -1,0 +1,161 @@
+{
+ "id": "integrations",
+ "clones": [
+  "run1/bench/reuse/repos/Vexa-ai__vexa"
+ ],
+ "queries": [
+  "microsoft teams bot",
+  "zoom meeting bot"
+ ],
+ "fetched": "2026-12-25 23:57",
+ "results": [
+  {
+   "full_name": "Vexa-ai/vexa",
+   "url": "https://github.com/Vexa-ai/vexa",
+   "description": "Open-source meeting transcription API for Google Meet, Microsoft Teams & Zoom. Auto-join bots, real-time WebSocket transcripts, MCP server for AI agents. Self-host or use hosted SaaS.",
+   "stars": 3116,
+   "pushed_at": "2026-12-25T22:47:10Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.96,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "microsoft teams bot"
+  },
+  {
+   "full_name": "CopilotKit/OpenTag",
+   "url": "https://github.com/CopilotKit/OpenTag",
+   "description": "OpenTag: The Channels SDK starter application, a self-hosted AI on-call triage bot for Slack and Microsoft Teams, built with AG-UI and LangGraph. Fork it and ship your own.",
+   "stars": 1349,
+   "pushed_at": "2026-12-22T20:39:57Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.941,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "microsoft teams bot"
+  },
+  {
+   "full_name": "microsoft/Agents",
+   "url": "https://github.com/microsoft/Agents",
+   "description": "The Microsoft 365 Agent SDK simplifies building full stack, multichannel, trusted agents for platforms including M365, Teams, Copilot Studio, and Webchat.",
+   "stars": 1133,
+   "pushed_at": "2026-12-18T17:27:15Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.923,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "microsoft teams bot"
+  },
+  {
+   "full_name": "microsoft/teams-sdk",
+   "url": "https://github.com/microsoft/teams-sdk",
+   "description": "SDK focused on building AI based applications and extensions for Microsoft Teams and other Bot Framework channels",
+   "stars": 745,
+   "pushed_at": "2026-12-22T21:01:16Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.918,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "microsoft teams bot"
+  },
+  {
+   "full_name": "juinwei7/Shiyin",
+   "url": "https://github.com/juinwei7/Shiyin",
+   "description": "Free, open-source meeting notes app for Mac: records Zoom, Meet and Teams without a bot, transcribes on-device (whisper.cpp + Breeze ASR 25), identifies speakers, and writes timestamped notes with your own Claude or ChatGPT. \u62fe\u97f3",
+   "stars": 250,
+   "pushed_at": "2026-12-25T14:56:43Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.897,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "C#",
+   "query": "zoom meeting bot"
+  },
+  {
+   "full_name": "Valtora/Nojoin",
+   "url": "https://github.com/Valtora/Nojoin",
+   "description": "Self-hosted meeting notes with no bot in the call. Records Meet, Teams and Zoom from the browser, transcribes on your own hardware, and lets Claude or ChatGPT read and edit your library over MCP.",
+   "stars": 89,
+   "pushed_at": "2026-12-25T08:34:57Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.865,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "zoom meeting bot"
+  },
+  {
+   "full_name": "screenappai/meeting-bot",
+   "url": "https://github.com/screenappai/meeting-bot",
+   "description": "Universal meeting  bot to record Google Meet, Zoom, and Microsoft Teams \u2014 with a single API. Runs in production. Free to use, extend, and scale.",
+   "stars": 200,
+   "pushed_at": "2026-08-28T09:18:43Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.836,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "microsoft teams bot"
+  },
+  {
+   "full_name": "Digisensus/digisensus-recorder",
+   "url": "https://github.com/Digisensus/digisensus-recorder",
+   "description": "Free, open source call recorder and bot-free AI meeting note taker for Mac: record Zoom, Meet, Teams, FaceTime, WhatsApp and phone calls, get transcripts and meeting notes.",
+   "stars": 20,
+   "pushed_at": "2026-12-23T16:23:37Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.832,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Swift",
+   "query": "zoom meeting bot"
+  },
+  {
+   "full_name": "zoom/arlo",
+   "url": "https://github.com/zoom/arlo",
+   "description": " Arlo is an open-source Zoom Apps reference using RTMS for real-time transcription. No bots required. Features voice commands, AI notes, Dynamic Indicator, and 6 meeting modes. Built for developers creating meeting intelligence tools.",
+   "stars": 16,
+   "pushed_at": "2026-12-16T14:37:45Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.811,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "zoom meeting bot"
+  },
+  {
+   "full_name": "voximir-p/zoom-flooder-bot",
+   "url": "https://github.com/voximir-p/zoom-flooder-bot",
+   "description": "A bot that automatically join a Zoom meeting on browser, This used python and selenium webdriver",
+   "stars": 14,
+   "pushed_at": "2026-01-04T02:05:09Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.649,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "zoom meeting bot"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

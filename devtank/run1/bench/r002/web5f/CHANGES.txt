@@ -1,0 +1,4 @@
+matrix.md: rows people, groups, agents only; behaviour lines replace constants
+ev/people.txt: enforcing source lines
+ev/groups.txt: enforcing source lines
+ev/agents.txt: enforcing source lines

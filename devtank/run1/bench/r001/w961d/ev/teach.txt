@@ -1,0 +1,4 @@
+FIND grep -rniE 'Portable steps from an acknowledged task' freefall/src/freefall/tasks/routines.py -> 1 shown
+  freefall/src/freefall/tasks/routines.py:1: """Portable steps from an acknowledged task. Never serialize a raw command or AX value."""
+FIND grep -rniE 'Exercise routine replay' freefall/tests/test_routine_capture.py -> 1 shown
+  freefall/tests/test_routine_capture.py:1: """Exercise routine replay against synthetic Session frames and command results."""

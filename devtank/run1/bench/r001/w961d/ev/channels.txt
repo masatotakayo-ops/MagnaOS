@@ -1,0 +1,3 @@
+FIND grep -rniE 'Telegram, Slack, Discord' AgentVerse-OS/agents/src/channels.rs -> 2 shown
+  AgentVerse-OS/agents/src/channels.rs:1: //! Notification channels (docs/agents-ux.md §9.12): Telegram, Slack, Discord and a plain webhook — the first way a
+  AgentVerse-OS/agents/src/channels.rs:1423: /// secret store, journals, workspace files, permission answers) and the services outside (Telegram, Slack, Discord, a

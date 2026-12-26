@@ -1,0 +1,13 @@
+case                                       matrixlint             gapfind.py
+clean                                      pass                   ask=covered; covered=55 partial=0 missing=0
+row removed                                NOROW                  ask=missing; covered=54 partial=0 missing=1
+duplicate row, second says missing first   DUPLICATE              ask=covered; covered=55 partial=0 missing=0
+status 'not covered'                       STATUS                 ask=covered; covered=55 partial=0 missing=0
+no component                               NOCOMPONENT            ask=covered; covered=55 partial=0 missing=0
+partial with no evidence                   NOEVIDENCE             ask=partial; covered=54 partial=1 missing=0
+line number past end of file               BADLINE,L4LINE         ask=covered; covered=55 partial=0 missing=0
+URL that was never opened                  NOEVIDENCE,NOTRUN      ask=covered; covered=55 partial=0 missing=0
+covered, never run, not labelled           NOTRUN                 ask=covered; covered=55 partial=0 missing=0
+not run here without a line                L4LINE                 ask=covered; covered=55 partial=0 missing=0
+valid row citing only path:line            pass                   ask=partial; covered=54 partial=1 missing=0
+later summary table overwrites a row       pass                   ask=partial; covered=54 partial=1 missing=0

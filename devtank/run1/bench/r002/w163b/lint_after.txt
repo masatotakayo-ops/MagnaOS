@@ -1,0 +1,15 @@
+L4LINE       projects       not run here, but no clone file:line
+L4LINE       vscode         not run here, but no clone file:line
+L4LINE       mcp            not run here, but no clone file:line
+L4LINE       store          not run here, but no clone file:line
+L4LINE       wall           not run here, but no clone file:line
+L4LINE       flows          not run here, but no clone file:line
+L4WHY        flows          not run here, but no reason (write 'because', 'needs', or 'requires')
+NOGAP        ledger         partial row must name what is missing ('lacks ...' or 'missing: ...')
+L4LINE       deskagent      not run here, but no clone file:line
+L4LINE       updates        not run here, but no clone file:line
+L4LINE       backups        not run here, but no clone file:line
+L4LINE       channels       not run here, but no clone file:line
+L4WHY        channels       not run here, but no reason (write 'because', 'needs', or 'requires')
+NOGAP        widgets        partial row must name what is missing ('lacks ...' or 'missing: ...')
+LINT rows=55 features=55 covered=14 partial=24 missing=17 errors=14

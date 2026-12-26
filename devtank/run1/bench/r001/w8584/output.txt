@@ -1,0 +1,54 @@
+CLONE AgentVerse-OS 9cf7afae6797ba0024f9730846f993fae5367f8b
+CLONE NOCA 0807956d52a0da2664259973ceb5d1e9122dd00f
+CLONE OpenShell f43e07019faaf3c22d90b8bc7719358c64be8669
+CLONE agents a1e3c415fa81fb5f2dee61e68ea5eca2fa58fe61
+CLONE buzz 82f594193b9c3bd485b5ca884335c0b30203a6c7
+CLONE freefall a85dec96ac00fbbd59b36a1f308a3b57c9a1c16a
+CLONE hover de6046f774b049f9bd3f4b0a071c3c3bdb0378a9
+CLONE livekit dc8dcc1492c2f2119b03fedb964a9cc3f4fcb974
+CLONE skyfall 04da3e61e0dccfdb36538f21469e06a00a274afe
+CLONE tauri 3da58562fd5bf671610d2d71d169665b44710498
+ENV present: {'kvm': False, 'incus': False, 'multipass': False, 'zfs': False, 'systemd': False, 'docker_daemon': False, 'gpu': False, 'macos': False}
+OK  NRH      projects     AgentVerse-OS/templates/incus/main.tf:324  resource "incus_instance" "workspace" {
+OK  NRH      projects     AgentVerse-OS/cloudd/src/api.rs:133  .route("/projects", get(list_projects).post(apply_project))
+    projects: blocked here=True; needs kvm,incus
+OK  NRH      vscode       AgentVerse-OS/templates/incus/main.tf:207  module "code-server" {
+    vscode: blocked here=True; needs incus
+OK  NRH      workers      NOCA/internal/vm/manager.go:43  type Multipass interface {
+    workers: blocked here=True; needs kvm,multipass
+OK  NRH      wall         NOCA/internal/vmdashboard/server.go:55  s.mux.HandleFunc("/api/vms", s.handleVMs)
+    wall: blocked here=True; needs kvm,multipass
+OK  NRH      backups      AgentVerse-OS/cloudd/src/backup.rs:148  for ds in datasets { run("zfs", &["snapshot", "-r", &format!("{ds}@{name}")]).await?; }
+    backups: blocked here=True; needs zfs
+OK  NRH      updates      AgentVerse-OS/cloudd/src/updates.rs:373  let ok = Command::new("systemd-run").args(["--quiet", "--collect", "--unit", &unit, "/bin/
+OK  NRH      updates      AgentVerse-OS/cloudd/src/updates.rs:585  pub async fn rollback_update(&self) -> Result<()> {
+    updates: blocked here=True; needs systemd
+OK  NRH      store        AgentVerse-OS/cloudd/src/api.rs:242  .route("/apps/{name}/install", post(install_app))
+OK  NRH      store        AgentVerse-OS/cloudd/src/docker.rs:36  let docker = Docker::connect_with_unix(socket.to_str().unwrap_or("/var/run/docker.sock"), 
+    store: blocked here=True; needs docker_daemon
+OK  NRH      deskagent    skyfall/swift/Package.swift:7  platforms: [.macOS(.v27)],
+OK  NRH      deskagent    skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:161  "look", "Read the screen",
+OK  NRH      deskagent    skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:248  tool("stop", "Stop", "Stop the step Skyfall is doing for a coding agent.", readOnly: false
+    deskagent: blocked here=True; needs macos (Skyfall half only; Freefall core imports and runs on Linux)
+OK  NRH      models       AgentVerse-OS/cloudd/src/llm.rs:2  //! key (OpenRouter, OpenAI, Anthropic via an OpenAI-compatible address, a custom address 
+OK  NRH      models       AgentVerse-OS/cloudd/src/tests.rs:857  let text = gate::render_caddyfile("beta", &[gate::GateRoute { capability: "llm", upstream:
+    models: blocked here=True; needs gpu (large local models; the gate route itself is testable)
+OK  RUNNABLE terminal     AgentVerse-OS/agentd/src/pty.rs:73  let pty = native_pty_system();
+    terminal: agentd is Rust with a Linux pty; only the Incus placement is blocked
+OK  RUNNABLE files        AgentVerse-OS/cloudd/src/api.rs:274  .route("/files/{root}/list", get(files_list))
+    files: plain HTTP routes over host directories
+OK  RUNNABLE gate         AgentVerse-OS/cloudd/src/gate.rs:1  //! Project gate (2.5, ADR-002/005): a Caddy container on the macvlan in `net-<project>`; 
+    gate: route generation is Rust code; only the live Caddy container needs Docker
+OK  RUNNABLE network      AgentVerse-OS/bootstrap/host/install-host.sh:72  install_tailscale() {
+    network: Tailscale or Headscale need no GPU or KVM; no tailnet account here; Headscale has no source in any clone
+OK  RUNNABLE teach        freefall/src/freefall/tasks/routines.py:166  class Recording:
+OK  RUNNABLE teach        freefall/src/freefall/server/dispatch.py:773  self.recording.acknowledge(cmd, hit)
+    teach: records the agent's own commands, not a person's demonstration (teach_probe.py)
+    integrations: no Teams, Zoom meetings, or Webex client in any clone
+    calendar: no Outlook or Google calendar client in any clone
+ABSENCE integrations: 0 files match []
+ABSENCE calendar: 0 files match []
+COUNTS {'NRH': 9, 'RUNNABLE': 5, 'NOSOURCE': 2} FAILED_CHECKS 0
+---
+click only                   eligible=True steps_kept=1
+click, type text, click      eligible=False steps_kept=1

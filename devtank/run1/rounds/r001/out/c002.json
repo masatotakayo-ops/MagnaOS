@@ -1,0 +1,22 @@
+{
+ "cell": "c002",
+ "round": 1,
+ "role": "EXP",
+ "genome": [],
+ "read": [],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Not-run-here audit: 9 rows qualify, 5 do not, 2 lack source",
+   "statement": "Of 16 hard-to-test feature rows, 9 may be marked not run here with a verified file and line plus an absent prerequisite (projects, vscode, workers, wall, backups, updates, store, deskagent, models), 5 have no hardware block that justifies the label (terminal, files, gate, network, teach), and integrations and calendar have no adopted source to cite so must be 'missing'. Teach is at best partial: Freefall's recorder saves the agent's own commands, not a person's demonstration, and one ordinary typing step makes the task ineligible to save (run here: eligible=True without typing, False with it).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r001/w8584/output.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r001/w8584 && python3 -I check.py && python3 -I teach_probe.py   (FAILED_CHECKS 0; rows and line numbers in rows.py; under 30 s)"
+   },
+   "builds_on": [],
+   "challenges": []
+  }
+ ],
+ "note": "Matrix authors: reuse rows.py for L4; next try running cloudd (files, gate) and agentd (pty) here, and find a different source for human-demonstration recording and M365/Google calendar."
+}

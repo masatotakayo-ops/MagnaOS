@@ -1,0 +1,2 @@
+FIND grep -rniE 'First-run wizard' AgentVerse-OS/cloudd/src/setup.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/setup.rs:1: //! First-run wizard (docs/first-run.md): Tailscale state on the host, the Entry Point address and its

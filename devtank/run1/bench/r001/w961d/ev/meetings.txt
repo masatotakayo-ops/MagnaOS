@@ -1,0 +1,6 @@
+FIND grep -rniE 'func \(s \*RoomService\) CreateRoom' livekit/pkg/service/roomservice.go -> 1 shown
+  livekit/pkg/service/roomservice.go:82: func (s *RoomService) CreateRoom(ctx context.Context, req *livekit.CreateRoomRequest) (*livekit.Room, error) {
+FIND grep -rniE 'StartEgress' livekit/pkg/service/roommanager.go -> 1 shown
+  livekit/pkg/service/roommanager.go:775: if _, err = r.egressLauncher.StartEgress(ctx, req); err != nil {
+FIND grep -rniE '^class AgentSession\b' agents/livekit-agents/livekit/agents/voice/agent_session.py -> 1 shown
+  agents/livekit-agents/livekit/agents/voice/agent_session.py:405: class AgentSession(rtc.EventEmitter[EventTypes], Generic[Userdata_T]):

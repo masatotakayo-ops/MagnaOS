@@ -1,0 +1,4 @@
+FIND grep -rniE 'serviceWorker\.register' AgentVerse-OS/desktop/src/App.svelte -> 1 shown
+  AgentVerse-OS/desktop/src/App.svelte:30: navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((e: unknown) => { const m = String(e); if (m.includes('SSL') || m.includes('certificate') || m.
+FIND grep -rniE 'Android\s*\|' tauri/README.md -> 1 shown
+  tauri/README.md:52: | Android    | 7 and above (currently 8 and above)                                                                             |

@@ -1,0 +1,8 @@
+buzz/crates/buzz-cli/src/commands/agents.rs:945: let keys = nostr::Keys::generate();
+buzz/crates/buzz-db/src/store/user.rs:319: pub async fn set_agent_owner(
+buzz/crates/buzz-core/src/channel.rs:598: pub enum MemberRole {
+buzz/crates/buzz-cli/src/commands/channels.rs:1952: Some("bot") => Some(buzz_sdk::MemberRole::Bot),
+buzz/crates/buzz-sdk/src/builders.rs:869: pub fn build_add_member(
+buzz/crates/buzz-sdk/src/nip_oa.rs:268: pub fn verify_auth_tag(
+buzz/schema/types/member_role.sql:1: CREATE TYPE member_role AS ENUM ('owner', 'admin', 'member', 'guest', 'bot', 'writer');
+RUN bench/r002/w9809/output.txt: 167 Buzz migrations on PostgreSQL 16, schema probes T1 to T7 (database only, relay not run)

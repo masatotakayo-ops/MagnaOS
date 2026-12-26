@@ -1,0 +1,5 @@
+buzz/crates/buzz-core/src/verification.rs:11: pub fn verify_event(event: &Event) -> Result<(), VerificationError> {
+buzz/crates/buzz-relay/src/handlers/ingest.rs:3168: tokio::task::spawn_blocking(move || verify_event(&event_for_verify)).await;
+buzz/crates/buzz-auth/src/nip42.rs:56: buzz_core::verify_event(event).map_err(|_| AuthError::InvalidSignature)?;
+buzz/crates/buzz-relay/src/router.rs:518: .route("/events", post(api::bridge::submit_event))
+RUN bench/r002/w9809/output.txt: 167 Buzz migrations on PostgreSQL 16, schema probes T1 to T7 (database only, relay not run)

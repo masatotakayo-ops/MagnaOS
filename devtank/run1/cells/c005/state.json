@@ -1,0 +1,28 @@
+{
+ "id": "c005",
+ "traits": {
+  "boldness": 0.4902,
+  "build": 0.5166,
+  "depth": 0.452,
+  "rigor": 0.496,
+  "abstraction": 0.5702,
+  "novelty": 0.5515,
+  "synthesis": 0.453,
+  "skepticism": 0.5196
+ },
+ "wins": {
+  "EXP": 0.0,
+  "MICRO": 0.0,
+  "THEO": 3.8,
+  "PRED": 0.0
+ },
+ "roles": [
+  "THEO",
+  "THEO"
+ ],
+ "accepted": [
+  "E0005",
+  "E0011"
+ ],
+ "idle": 0
+}

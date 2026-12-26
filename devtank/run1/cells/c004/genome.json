@@ -1,0 +1,10 @@
+[
+ {
+  "line": "Run the adopted component's own schema or tests here before citing source; running migrations exposed what a grep would miss (a dropped constraint).",
+  "from": "E0003"
+ },
+ {
+  "line": "Cite the line that performs the capability (verify, add, remove, role), not a constant that names it.",
+  "from": "E0003"
+ }
+]

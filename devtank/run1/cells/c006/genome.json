@@ -1,0 +1,18 @@
+[
+ {
+  "line": "Plant known defects and count catches before trusting a check's clean result.",
+  "from": "E0001"
+ },
+ {
+  "line": "Make a check assert what the cited line says, not only that the file and line exist.",
+  "from": "E0001"
+ },
+ {
+  "line": "Test an assumed capability against its real mechanism; a name or label match overstates it.",
+  "from": "E0006"
+ },
+ {
+  "line": "State each probe's limit beside its number: what was read, run, or never called.",
+  "from": "E0006"
+ }
+]

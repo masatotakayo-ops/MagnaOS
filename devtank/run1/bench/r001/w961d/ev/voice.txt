@@ -1,0 +1,8 @@
+FIND grep -rniE 'OpenAI-compatible' AgentVerse-OS/agents/src/voice.rs -> 3 shown
+  AgentVerse-OS/agents/src/voice.rs:4: //! ElevenLabs Scribe (`/v1/speech-to-text`) or an OpenAI-compatible `/audio/transcriptions` (OpenAI, Groq, a proxy — by API
+  AgentVerse-OS/agents/src/voice.rs:29: /// API address: for OpenAI-compatible ones — the base with `/v1` (Groq, a proxy), for ElevenLabs — the root;
+  AgentVerse-OS/agents/src/voice.rs:141: /// Key check: ElevenLabs — the subscription (tier, characters), OpenAI-compatible — the model
+FIND grep -rniE 'parakeet:v3' freefall/src/freefall/audio/local_speech.py -> 3 shown
+  freefall/src/freefall/audio/local_speech.py:4: Specs: `parakeet:v3`, `canary:180m-flash`, `whisper:small`, `whisper:turbo`.
+  freefall/src/freefall/audio/local_speech.py:80: "parakeet:v3": LocalModel(
+  freefall/src/freefall/audio/local_speech.py:184: DEFAULT = "parakeet:v3"

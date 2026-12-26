@@ -1,0 +1,43 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 0.5,
+  "V3": 0.5,
+  "V4": 0.5,
+  "V5": 0.5,
+  "V6": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0003",
+   "what": "sh run.sh on a copy of bench/r001/w961d: freefall pytest summary",
+   "got": "1209 tests, 0 failures, 12 skipped"
+  },
+  {
+   "entry": "E0003",
+   "what": "gapfind.py matrix on bench/r001/w961d/matrix.md, plus my own awk count of the status column",
+   "got": "covered=14 partial=24 missing=17 (55 rows, both methods agree)"
+  },
+  {
+   "entry": "E0001",
+   "what": "matrixlint.py on the E0003 matrix",
+   "got": "18 errors"
+  },
+  {
+   "entry": "E0003",
+   "what": "re-ran six covered-row greps (projects, files, terminal, vscode, mcp, wall) in the bench clones",
+   "got": "6 of 6 reproduce with hit counts 1, 2, 3, 1, 2, 2"
+  },
+  {
+   "entry": "E0003",
+   "what": "head of LICENSE in all ten bench clones",
+   "got": "2 clones (NOCA, OpenShell) open with 'All rights reserved', not a named open licence"
+  }
+ ],
+ "open_questions": [
+  "Licences are settled only for AgentVerse. Open the LICENSE file and package manifests of NOCA, OpenShell, Freefall, Skyfall, Hover, Buzz, LiveKit server, LiveKit agents, and Tauri in the bench clones. NOCA and OpenShell LICENSE files begin with 'All rights reserved': read the full text and say whether commercial use is allowed. Name every copyleft part (for example AGPL store apps such as OnlyOffice) and say whether using it would force AURORA's own code open.",
+  "The people, groups, and agents rows cite Buzz kind constants that show a profile kind and a group chat message kind, not the capability. Find Buzz source lines that show identity keys (key pairs or signed events), group membership (add or remove member, roles), and agents joining a group as members, and give path and line for each so a referee can open them.",
+  "Several partial and missing rows (inbox, calendar, decide, admincenter, and others) name an AURORA service but no adopted public interface it builds on, and some say 'absence only'. For every non-covered row, name the exact interface (route, API, event kind, or config) the service would use, with path and line, and carry in the authorization proxy finding for AgentVerse's unauthenticated cloudd and agents APIs.",
+  "The workers row cites only NOCA and OpenShell README lines and omits the approval pause. Find NOCA and OpenShell source (not only READMEs) that shows a task run inside a sandbox and a pause that waits for a person's approval, give path and line, and label what needs KVM or a GPU as not run here with the reason. Also settle the conflict on terminal, files, and gate: one audit says the 'not run here' label lacks a hardware reason there."
+ ]
+}

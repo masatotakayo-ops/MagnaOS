@@ -1,0 +1,14 @@
+NOCA words differing from AgentVerse Apache-2.0 terms: 0
+OpenShell words differing from AgentVerse Apache-2.0 terms: 0
+agents words differing from AgentVerse Apache-2.0 terms: 0
+buzz words differing from AgentVerse Apache-2.0 terms: 0
+livekit words differing from AgentVerse Apache-2.0 terms: 0
+freefall: MIT License
+hover: MIT License
+skyfall: MIT License
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+coder/coder/v2.37.14:  GNU AFFERO GENERAL PUBLIC LICENSE  Version 3, 19 November 2007 
+moghtech/komodo/main:  GNU GENERAL PUBLIC LICENSE  Version 3, 29 June 2007 
+mickael-kerjean/filestash/master:  GNU AFFERO GENERAL PUBLIC LICENSE  Version 3, 19 November 2007 
+ONLYOFFICE/DocumentServer/master:  GNU AFFERO GENERAL PUBLIC LICENSE  Version 3, 19 November 2007 

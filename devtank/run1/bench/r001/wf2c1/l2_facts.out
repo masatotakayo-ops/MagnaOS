@@ -1,0 +1,18 @@
+
+                                 Apache License
+                           Version 2.0, January 2004
+agentd/Cargo.toml:6:license = "MIT"
+cloudd/Cargo.toml:6:license = "Apache-2.0"
+10:  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+261:cd desktop && npm install && npm run build && cd ..        # Desktop → cloudd/static
+262:cd agentd && cargo build --release && cd ..                # the daemon for workspaces, embedded into the core
+263:cd agents/ui && npm install && npm run build && cd ../..   # the Agents app → agents/ui/dist
+264:cd agents && cargo build --release && cd ..                # the Agents service with the app embedded
+265:cd cloudd && cargo build --release && cd ..                # core with the Desktop, agentd and the service embedded
+283:| [`desktop/`](desktop/) | the Desktop in Svelte 5 and Vite, PWA: windows, widgets, Store, Files, Passwords, Settings; dictionaries for four languages in `src/lib/i18n/`; `npm run build` outputs to `cloudd/static/` |
+306:The Desktop is embedded into the core binary with rust-embed: after `npm run build`, rebuild `cloudd`. The Agents app is embedded
+323:Apache-2.0. The apps in the Store belong to their authors and ship under their own licenses; this repository only holds manifests and
+25:    image: ghcr.io/coder/coder:v2.37.14                   # a patch line, not `latest`: a new minor is taken on purpose, after the template is checked against it
+16:      komodo.skip: # Prevent Komodo from stopping with StopAllContainers
+32:      komodo.skip: # Prevent Komodo from stopping with StopAllContainers
+44:    image: ghcr.io/moghtech/komodo-core:${COMPOSE_KOMODO_IMAGE_TAG:-2}

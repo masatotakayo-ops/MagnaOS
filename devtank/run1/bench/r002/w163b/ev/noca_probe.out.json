@@ -1,0 +1,318 @@
+{
+ "scenarios": [
+  {
+   "task": "t-approve",
+   "command": "rm -rf /data/invoices",
+   "approve_tools": false,
+   "after_run": {
+    "status": "awaiting_input",
+    "error": null,
+    "effects": 0
+   },
+   "pending_payload": {
+    "request_id": "request-ced753b8ffb24c05b4faa4f650d6d96c",
+    "question": "Approve or deny these tool calls before continuing.",
+    "approvals": [
+     {
+      "call_id": "call-terminal",
+      "tool": "terminal",
+      "args": {
+       "command": "run",
+       "shell_command": "rm -rf /data/invoices"
+      },
+      "step_id": "a",
+      "profile": "terminal_use"
+     }
+    ]
+   },
+   "after_respond": {
+    "ok": true,
+    "effects": 0
+   },
+   "after_resume": {
+    "status": "succeeded",
+    "error": null,
+    "effects": 1,
+    "bodies": [
+     "{\"command\":\"rm -rf /data/invoices\",\"timeout\":300,\"working_directory\":null}"
+    ]
+   },
+   "event_types": [
+    "created",
+    "runner_acquired",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "progress",
+    "progress",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "request_queued",
+    "progress",
+    "progress",
+    "progress",
+    "response_recorded",
+    "runner_acquired",
+    "request_consumed",
+    "progress",
+    "progress",
+    "audit",
+    "audit",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "progress",
+    "progress"
+   ]
+  },
+  {
+   "task": "t-deny",
+   "command": "rm -rf /data/invoices",
+   "approve_tools": false,
+   "after_run": {
+    "status": "awaiting_input",
+    "error": null,
+    "effects": 0
+   },
+   "pending_payload": {
+    "request_id": "request-38c099ee4de1442e867f83d2e02c492a",
+    "question": "Approve or deny these tool calls before continuing.",
+    "approvals": [
+     {
+      "call_id": "call-terminal",
+      "tool": "terminal",
+      "args": {
+       "command": "run",
+       "shell_command": "rm -rf /data/invoices"
+      },
+      "step_id": "a",
+      "profile": "terminal_use"
+     }
+    ]
+   },
+   "after_respond": {
+    "ok": true,
+    "effects": 0
+   },
+   "after_resume": {
+    "status": "failed",
+    "error": null,
+    "effects": 0,
+    "bodies": []
+   },
+   "event_types": [
+    "created",
+    "runner_acquired",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "progress",
+    "progress",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "request_queued",
+    "progress",
+    "progress",
+    "progress",
+    "response_recorded",
+    "runner_acquired",
+    "request_consumed",
+    "progress",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "progress",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "model_request_started",
+    "audit",
+    "audit",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "progress",
+    "progress"
+   ]
+  },
+  {
+   "task": "t-harmless",
+   "command": "ls /tmp",
+   "approve_tools": false,
+   "after_run": {
+    "status": "awaiting_input",
+    "error": null,
+    "effects": 0
+   },
+   "pending_payload": {
+    "request_id": "request-5c3b8ba86f3a4dae8e4f8deb38cff54b",
+    "question": "Approve or deny these tool calls before continuing.",
+    "approvals": [
+     {
+      "call_id": "call-terminal",
+      "tool": "terminal",
+      "args": {
+       "command": "run",
+       "shell_command": "ls /tmp"
+      },
+      "step_id": "a",
+      "profile": "terminal_use"
+     }
+    ]
+   },
+   "after_respond": {
+    "ok": true,
+    "effects": 0
+   },
+   "after_resume": {
+    "status": "succeeded",
+    "error": null,
+    "effects": 1,
+    "bodies": [
+     "{\"command\":\"ls /tmp\",\"timeout\":300,\"working_directory\":null}"
+    ]
+   },
+   "event_types": [
+    "created",
+    "runner_acquired",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "progress",
+    "progress",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "request_queued",
+    "progress",
+    "progress",
+    "progress",
+    "response_recorded",
+    "runner_acquired",
+    "request_consumed",
+    "progress",
+    "progress",
+    "audit",
+    "audit",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "progress",
+    "progress"
+   ]
+  },
+  {
+   "task": "t-approveall",
+   "command": "rm -rf /data/invoices",
+   "approve_tools": true,
+   "after_run": {
+    "status": "succeeded",
+    "error": null,
+    "effects": 1
+   },
+   "event_types": [
+    "created",
+    "runner_acquired",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "progress",
+    "progress",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "audit",
+    "model_request_started",
+    "audit",
+    "audit",
+    "audit",
+    "progress",
+    "model_request_started",
+    "audit",
+    "audit",
+    "progress",
+    "progress"
+   ]
+  }
+ ],
+ "needs_approval": [
+  [
+   "computer",
+   {},
+   false
+  ],
+  [
+   "computer_action",
+   {
+    "actions": [
+     {
+      "action": "move_pointer"
+     }
+    ]
+   },
+   true
+  ],
+  [
+   "accessibility",
+   {},
+   false
+  ],
+  [
+   "terminal",
+   {
+    "command": "run",
+    "shell_command": "ls"
+   },
+   true
+  ],
+  [
+   "terminal",
+   {
+    "command": "read_file"
+   },
+   false
+  ],
+  [
+   "local_file",
+   {
+    "command": "write"
+   },
+   true
+  ],
+  [
+   "browser",
+   {
+    "command": "content"
+   },
+   true
+  ]
+ ]
+}

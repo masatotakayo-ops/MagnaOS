@@ -1,0 +1,14 @@
+[
+ {
+  "line": "Test a checker on planted defects and report what it cannot see; a count alone is not a score basis.",
+  "from": "E0001"
+ },
+ {
+  "line": "A reference that resolves is not proof: require an enforcing line outside tests, comments, and declarations.",
+  "from": "E0001"
+ },
+ {
+  "line": "When a part cannot be built, read the code that acts and state exactly which spec items it does not meet.",
+  "from": "E0006"
+ }
+]

@@ -1,0 +1,7 @@
+82f594193b9c3bd485b5ca884335c0b30203a6c7
+$ cargo metadata --offline --locked
+error: failed to load source for dependency `sqlx`
+
+Caused by:
+  unable to update https://github.com/launchbadge/sqlx?rev=c3735abf034689bb1fab9d7bf9f040e492de28cf#c3735abf
+

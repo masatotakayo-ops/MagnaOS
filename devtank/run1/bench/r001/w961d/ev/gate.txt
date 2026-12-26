@@ -1,0 +1,5 @@
+FIND grep -rniE 'no grant' AgentVerse-OS/cloudd/src/gate.rs -> 2 shown
+  AgentVerse-OS/cloudd/src/gate.rs:3: //! (`type: external`) — to their https address with key insertion; everything else — 403 "no grant".
+  AgentVerse-OS/cloudd/src/gate.rs:47: out.push_str("http:// {\n  respond \"no grant\" 403\n}\n");
+FIND grep -rniE '"/projects/\{name\}/grants"' AgentVerse-OS/cloudd/src/api.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/api.rs:137: .route("/projects/{name}/grants", post(grant))

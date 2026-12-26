@@ -1,0 +1,5 @@
+FIND grep -rniE 'mcp\.json' AgentVerse-OS/agentd/src/mcp.rs -> 2 shown
+  AgentVerse-OS/agentd/src/mcp.rs:1: //! Workspace MCP servers (slice 36, docs/agents-ux.md §4.3.10): one list in `~/.cloudos/mcp.json`; on save it is rolled out
+  AgentVerse-OS/agentd/src/mcp.rs:28: fn path() -> PathBuf { PathBuf::from(format!("{}/.cloudos/mcp.json", home())) }
+FIND grep -rniE 'Service skills catalog' AgentVerse-OS/agents/src/skills.rs -> 1 shown
+  AgentVerse-OS/agents/src/skills.rs:1: //! Service skills catalog (docs/agents-ux.md §7.1). A skill is a repeatable procedure: when to apply it, the steps, what

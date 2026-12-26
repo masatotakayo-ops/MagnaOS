@@ -1,0 +1,5 @@
+FIND grep -rniE '"/files/\{root\}/(list|upload)"' AgentVerse-OS/cloudd/src/api.rs -> 2 shown
+  AgentVerse-OS/cloudd/src/api.rs:274: .route("/files/{root}/list", get(files_list))
+  AgentVerse-OS/cloudd/src/api.rs:277: .route("/files/{root}/upload", post(files_upload))
+FIND grep -rniE '"/projects/\{name\}/fs"' AgentVerse-OS/cloudd/src/api.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/api.rs:185: .route("/projects/{name}/fs", get(fs_list).delete(fs_remove))

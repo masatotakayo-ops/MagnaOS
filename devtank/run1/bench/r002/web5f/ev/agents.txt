@@ -1,0 +1,7 @@
+python3 anchorcheck.py anchors (capability, path:line under the bench clones root, line)
+agent add policy (anyone, owner_only, nobody) enforced	buzz/crates/buzz-relay/src/handlers/channel_authz.rs:202	pub fn decide_channel_add_policy(
+agent add policy default is anyone	buzz/migrations/0001_initial_schema.sql:169	channel_add_policy  channel_add_policy NOT NULL DEFAULT 'anyone',
+agent is linked to an owner key	buzz/crates/buzz-relay/src/api/mod.rs:754	.set_agent_owner_for_authorization(scope, agent.as_bytes(), owner.as_bytes())
+owner attestation for an agent key is verified	buzz/crates/buzz-sdk/src/nip_oa.rs:268	pub fn verify_auth_tag(
+member role bot exists	buzz/crates/buzz-core/src/channel.rs:627	Self::Bot => "bot",
+agent presence set by owner	buzz/crates/buzz-relay/src/handlers/event.rs:1598	async fn set_agent_presence(

@@ -1,0 +1,267 @@
+[
+ {
+  "id": "title.q",
+  "say": "Can a thought move an object?",
+  "grp": "title"
+ },
+ {
+  "id": "title.setup",
+  "say": "We gave that question to a think tank made of eight identical AI cells, and let it run for forty-two rounds.",
+  "grp": "title"
+ },
+ {
+  "id": "title.plan",
+  "say": "This film walks through how the experiment worked, and what it found.",
+  "grp": "title"
+ },
+ {
+  "id": "method.same",
+  "say": "Every cell started from the same instructions.",
+  "grp": "method.a"
+ },
+ {
+  "id": "method.round",
+  "say": "In each round, a cell ran a calculation or a simulation, and wrote the result on a shared whiteboard.",
+  "grp": "method.a"
+ },
+ {
+  "id": "method.referee",
+  "say": "Then a referee, who had not seen the work being made, ran it again.",
+  "grp": "method.a"
+ },
+ {
+  "id": "method.kept",
+  "say": "If the numbers came out the same, and the result added something new, it stayed.",
+  "grp": "method.a"
+ },
+ {
+  "id": "method.out",
+  "say": "If not, it was thrown out.",
+  "grp": "method.a"
+ },
+ {
+  "id": "method.count",
+  "say": "Over the whole run, the cells submitted six hundred and sixteen pieces of work.",
+  "grp": "method.b"
+ },
+ {
+  "id": "method.keptn",
+  "say": "Three hundred and twenty-seven were kept.",
+  "grp": "method.b"
+ },
+ {
+  "id": "roles.nobody",
+  "say": "Nobody gave the cells jobs.",
+  "grp": "roles"
+ },
+ {
+  "id": "roles.drift",
+  "say": "Each one drifted toward the kind of work it kept winning at.",
+  "grp": "roles"
+ },
+ {
+  "id": "roles.end",
+  "say": "By the end, three had become experimenters, two had become probe makers, who look for weak points, and three wrote the theory.",
+  "grp": "roles"
+ },
+ {
+  "id": "gates.seven",
+  "say": "The idea had to pass seven gates.",
+  "grp": "gates.a"
+ },
+ {
+  "id": "gates.names",
+  "say": "First the ground, meaning what is already known. Then a model, a proof, a design, a build, a hardening stage, and a production package.",
+  "grp": "gates.a"
+ },
+ {
+  "id": "gates.exam",
+  "say": "Each gate ended with an exam the cells had never seen.",
+  "grp": "gates.b"
+ },
+ {
+  "id": "gates.fail",
+  "say": "Two gates failed on the first try.",
+  "grp": "gates.b"
+ },
+ {
+  "id": "gates.retry",
+  "say": "The cells went back to work, and passed on the second.",
+  "grp": "gates.b"
+ },
+ {
+  "id": "gates.end",
+  "say": "In the end, all seven gates passed.",
+  "grp": "gates.b"
+ },
+ {
+  "id": "f1.ask",
+  "say": "So, what did it find?",
+  "grp": "g6"
+ },
+ {
+  "id": "f1.mind",
+  "say": "First, the mind alone cannot do it.",
+  "grp": "g6"
+ },
+ {
+  "id": "f1.field",
+  "say": "The strongest magnetic field a brain makes is at least a billion times too weak to lift a single gram.",
+  "grp": "g6"
+ },
+ {
+  "id": "f1.closed",
+  "say": "That route is closed.",
+  "grp": "g6"
+ },
+ {
+  "id": "f2.but",
+  "say": "But a machine in the middle can.",
+  "grp": "g7"
+ },
+ {
+  "id": "f2.band",
+  "say": "A band on the wrist reads the tiny electrical signals of the forearm muscles.",
+  "grp": "g7"
+ },
+ {
+  "id": "f2.software",
+  "say": "Software turns those signals into move commands.",
+  "grp": "g7"
+ },
+ {
+  "id": "f2.coil",
+  "say": "Above the table, a coil holds a small object in the air with magnetic force.",
+  "grp": "g8"
+ },
+ {
+  "id": "f2.travel",
+  "say": "When the coil travels, the object follows.",
+  "grp": "g8"
+ },
+ {
+  "id": "f2.touch",
+  "say": "Nothing touches it.",
+  "grp": "g8"
+ },
+ {
+  "id": "num.intro",
+  "say": "On paper, here is what it can do.",
+  "grp": "g9"
+ },
+ {
+  "id": "num.object",
+  "say": "The object weighs a tenth of a gram, and carries a magnet two millimetres wide.",
+  "grp": "g9"
+ },
+ {
+  "id": "num.travel",
+  "say": "It moves ten centimetres, left and right, forward and back.",
+  "grp": "g9"
+ },
+ {
+  "id": "num.decide",
+  "say": "The software decides in about a fifth of a second.",
+  "grp": "g10"
+ },
+ {
+  "id": "num.finish",
+  "say": "A full move finishes inside one second for seventy-six percent of sensible commands, and fifty-seven percent of random ones.",
+  "grp": "g10"
+ },
+ {
+  "id": "num.power",
+  "say": "Holding the object takes about four hundred and seventy watts.",
+  "grp": "g11"
+ },
+ {
+  "id": "num.guard",
+  "say": "A guard keeps people forty-five centimetres away, to protect anyone with a medical implant.",
+  "grp": "g11"
+ },
+ {
+  "id": "cost.parts",
+  "say": "The parts list has sixty-five lines, and comes to about thirty-four thousand dollars for one unit.",
+  "grp": "g12"
+ },
+ {
+  "id": "cost.plan",
+  "say": "The plan has sixty-five steps, and takes about thirty-four weeks.",
+  "grp": "g12"
+ },
+ {
+  "id": "cost.risks",
+  "say": "It also lists fifty open risks.",
+  "grp": "g13"
+ },
+ {
+  "id": "cost.open",
+  "say": "Nineteen of them cannot be closed by the test planned for them.",
+  "grp": "g13"
+ },
+ {
+  "id": "catch.intro",
+  "say": "Now, the catches.",
+  "grp": "g14"
+ },
+ {
+  "id": "catch.built",
+  "say": "Nothing has been built.",
+  "grp": "g14"
+ },
+ {
+  "id": "catch.numbers",
+  "say": "Every number is calculated, simulated, or taken from published work.",
+  "grp": "g14"
+ },
+ {
+  "id": "catch.person",
+  "say": "No person has been recorded yet.",
+  "grp": "g15"
+ },
+ {
+  "id": "catch.model",
+  "say": "The wrist signals come from a computer model.",
+  "grp": "g15"
+ },
+ {
+  "id": "catch.magnet",
+  "say": "And the object must carry a magnet.",
+  "grp": "g16"
+ },
+ {
+  "id": "catch.ordinary",
+  "say": "An ordinary object will not move.",
+  "grp": "g16"
+ },
+ {
+  "id": "next.bench",
+  "say": "So the next answer has to come from a bench.",
+  "grp": "g17"
+ },
+ {
+  "id": "next.test",
+  "say": "The first test is small. A quarter scale coil, a precision balance, and the real object, measured at three distances.",
+  "grp": "g17"
+ },
+ {
+  "id": "next.cost",
+  "say": "It takes about four weeks, and about three thousand dollars.",
+  "grp": "g18"
+ },
+ {
+  "id": "next.pass",
+  "say": "If the measured force reaches ninety-five percent of what the model predicts, the project goes on.",
+  "grp": "g18"
+ },
+ {
+  "id": "next.stop",
+  "say": "If not, it stops there.",
+  "grp": "g18"
+ },
+ {
+  "id": "close",
+  "say": "Proven on paper. Not yet in the world.",
+  "grp": "g19"
+ }
+]

@@ -1,0 +1,27 @@
+{
+ "id": "c002",
+ "traits": {
+  "boldness": 0.4794,
+  "build": 0.5186,
+  "depth": 0.5049,
+  "rigor": 0.5793,
+  "abstraction": 0.4578,
+  "novelty": 0.4696,
+  "synthesis": 0.4598,
+  "skepticism": 0.5264
+ },
+ "wins": {
+  "EXP": -0.45,
+  "MICRO": 2.0,
+  "THEO": 0.0,
+  "PRED": 0.0
+ },
+ "roles": [
+  "EXP",
+  "MICRO"
+ ],
+ "accepted": [
+  "E0008"
+ ],
+ "idle": 0
+}

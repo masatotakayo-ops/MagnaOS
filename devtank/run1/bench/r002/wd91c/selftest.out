@@ -1,0 +1,7 @@
+wrong line: exit 1; ERR ask: AgentVerse-OS/cloudd/src/api.rs:1 does not match "/projects/\{name\}/sessions/\{id\}/prompt"
+missing file: exit 1; ERR decide: cannot open AgentVerse-OS/nope.rs:172
+proxy dropped: exit 1; ERR ask: unauthenticated AgentVerse route without proxy
+row removed: exit 1; ERR orgchart: non-covered row with no interface entry
+false none: exit 1; ERR events: "none" claim false, matches in ['AgentVerse-OS/desktop/src/app.css', 'AgentVerse-OS/desktop/src/App.svelte', 'AgentVerse-OS/desktop/src/lib/theme.ts']
+unknown feature: exit 1; ERR nosuch: not a matrix feature
+caught 6 of 6

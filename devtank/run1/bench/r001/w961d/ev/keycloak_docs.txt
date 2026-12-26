@@ -1,0 +1,12 @@
+  Synchronizing LDAP users to Keycloak  
+  Passkey Authentication with Conditional UI or autofill  
+  Managing users and groups through SCIM 
+  Enabling SCIM for a realm 
+  Obtaining the SCIM API base URL  
+  Accessing the SCIM endpoints 
+  Understanding the SCIM endpoints 
+  Accessing the SCIM service provider configuration 
+  Mapping user attributes to SCIM schemas 
+  Attribute permissions and SCIM  
+   Synchronizing LDAP users to Keycloak 
+   Passkey Authentication with Conditional UI or autofill 

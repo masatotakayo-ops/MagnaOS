@@ -1,0 +1,7 @@
+FIND grep -rniE 'sessions/\{id\}/prompt' AgentVerse-OS/cloudd/src/api.rs -> 2 shown
+  AgentVerse-OS/cloudd/src/api.rs:171: .route("/projects/{name}/sessions/{id}/prompt", post(session_prompt))
+  AgentVerse-OS/cloudd/src/api.rs:731: async fn session_prompt(State(s): State<Service>, Path((name, id)): Path<(String, String)>, Json(body): Json<serde_json::Value>) -> R<serde_json::Value> { s.bud
+FIND grep -rniE '^//!' AgentVerse-OS/agents/src/simplechat.rs -> 3 shown
+  AgentVerse-OS/agents/src/simplechat.rs:1: //! Simple chat (docs/agents-ux.md §6.1–6.3): conversations directly over an OpenAI-compatible API through the core's routes
+  AgentVerse-OS/agents/src/simplechat.rs:2: //! (`/api/llm/routes/{id}/chat` — the project gate, OpenRouter and other keys; the keys stay in the core), without a
+  AgentVerse-OS/agents/src/simplechat.rs:3: //! container. A minimum of tools: images and text files as input, `web_search` (SearXNG / Brave / Tavily from the settings)

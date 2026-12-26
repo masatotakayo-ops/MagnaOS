@@ -1,0 +1,39 @@
+{
+ "cell": "c002",
+ "round": 2,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Test a component's pause or guard by driving its real public entry point against local mocks and counting effects that reached the target, not by reading its keyword list or README.",
+   "from": "E0006"
+  },
+  {
+   "line": "Before submitting changed matrix rows, lint them in a copy of the master: path:line refs belong in the evidence column and 'not run here' needs 'needs' or 'requires'.",
+   "from": "E0001"
+  }
+ ],
+ "read": [
+  "E0001",
+  "E0003",
+  "E0006"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "NOCA pause runs here but holds tool calls, not effects",
+   "statement": "Driving NOCA's real agent CLI against a mock model and target: without --approve-tools, 'rm -rf' and 'ls' both stop at awaiting_input with 0 effects and expose tool and args; after the process exits, approve plus resume runs the command once, deny runs it 0 times, and --approve-tools runs 'rm -rf' with no pause. So AURORA can gate native NOCA from outside by answering every held call itself (one decision per request; pointer moves are held too), but not in Codex sandboxes (cmd/task.go:367-368), and OpenShell's approve RPCs cover network policy drafts, not actions. Four master rows (workers, terminal, files, gate) get sources and real not-run reasons (lint errors 18 to 14); terminal and host-root files have no hardware blocker, only unfetched Rust crates.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r002/w163b/noca_probe.py",
+    "how_to_check": "sh bench/r002/w163b/check.sh (about 70 s; prints status and effect count per scenario and the needs_approval table; saved output bench/r002/w163b/ev/noca_probe.out.json). Rows: bench/r002/w163b/matrix.md, list in CHANGES.txt; lint_before.txt and lint_after.txt."
+   },
+   "builds_on": [
+    "E0003",
+    "E0006",
+    "E0001"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: take 4 rows plus 2 files per bench/r002/w163b/CHANGES.txt. Next: build agentd once, shared, to run pty; I put a 121 MB Python venv in scratchpad for the NOCA probe."
+}

@@ -1,0 +1,6 @@
+FIND grep -rniE 'humans and AI agents' buzz/README.md -> 1 shown
+  buzz/README.md:28: Buzz is a self-hostable workspace where humans and AI agents share the same rooms.
+FIND grep -rniE 'struct .*Persona' buzz/crates/buzz-persona -> 3 shown
+  buzz/crates/buzz-persona/src/pack.rs:77: pub struct LoadedPersona {
+  buzz/crates/buzz-persona/src/persona.rs:101: pub struct PersonaConfig {
+  buzz/crates/buzz-persona/src/resolve.rs:23: pub struct ResolvedPersona {

@@ -1,0 +1,159 @@
+{
+ "id": "fidelity",
+ "clones": [
+  "run1/bench/reuse/repos/americanexpress__jest-image-snapshot"
+ ],
+ "queries": [
+  "visual regression testing",
+  "screenshot diff testing"
+ ],
+ "fetched": "2026-12-25 23:57",
+ "results": [
+  {
+   "full_name": "americanexpress/jest-image-snapshot",
+   "url": "https://github.com/americanexpress/jest-image-snapshot",
+   "description": "\u2728 Jest matcher for image comparisons. Most commonly used for visual regression testing.",
+   "stars": 3921,
+   "pushed_at": "2026-12-09T15:28:06Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.965,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "visual regression testing"
+  },
+  {
+   "full_name": "reg-viz/reg-suit",
+   "url": "https://github.com/reg-viz/reg-suit",
+   "description": ":recycle: Visual Regression Testing tool",
+   "stars": 1315,
+   "pushed_at": "2026-12-21T19:10:14Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.935,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "visual regression testing"
+  },
+  {
+   "full_name": "cypress-visual-regression/cypress-visual-regression",
+   "url": "https://github.com/cypress-visual-regression/cypress-visual-regression",
+   "description": "Module for adding visual regression testing to Cypress",
+   "stars": 661,
+   "pushed_at": "2026-12-19T02:08:23Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.922,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "visual regression testing"
+  },
+  {
+   "full_name": "mojoaxel/awesome-regression-testing",
+   "url": "https://github.com/mojoaxel/awesome-regression-testing",
+   "description": "\ud83d\udd76\ufe0f A curated list of resources around the topic: visual regression testing",
+   "stars": 2430,
+   "pushed_at": "2026-10-02T17:55:10Z",
+   "license": "CC-BY-SA-4.0",
+   "license_note": "unreviewed license CC-BY-SA-4.0: check its terms",
+   "score": 0.918,
+   "confidence": 1.0,
+   "excluded": [
+    "license: unreviewed license CC-BY-SA-4.0: check its terms"
+   ],
+   "language": null,
+   "query": "visual regression testing"
+  },
+  {
+   "full_name": "oblador/loki",
+   "url": "https://github.com/oblador/loki",
+   "description": "\ud83d\udc41 Visual Regression Testing for Storybook",
+   "stars": 1915,
+   "pushed_at": "2026-10-29T15:59:42Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.916,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "visual regression testing"
+  },
+  {
+   "full_name": "reg-viz/reg-cli",
+   "url": "https://github.com/reg-viz/reg-cli",
+   "description": "\ud83d\udcf7  Visual regression test tool.",
+   "stars": 441,
+   "pushed_at": "2026-12-25T04:03:38Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.907,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "visual regression testing"
+  },
+  {
+   "full_name": "Visual-Regression-Tracker/Visual-Regression-Tracker",
+   "url": "https://github.com/Visual-Regression-Tracker/Visual-Regression-Tracker",
+   "description": "Backend and Frontend application for tracking differences via image comparison",
+   "stars": 733,
+   "pushed_at": "2026-11-13T07:23:23Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.899,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Shell",
+   "query": "visual regression testing"
+  },
+  {
+   "full_name": "happo/happo",
+   "url": "https://github.com/happo/happo",
+   "description": "Visual regression testing and accessibility testing",
+   "stars": 516,
+   "pushed_at": "2026-10-26T12:53:27Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.891,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "visual regression testing"
+  },
+  {
+   "full_name": "samihalawa/visual-ui-debug-agent-mcp",
+   "url": "https://github.com/samihalawa/visual-ui-debug-agent-mcp",
+   "description": "Visual UI testing and debugging MCP server with Playwright, screenshots, DOM inspection, workflow validation, and visual diffs.",
+   "stars": 85,
+   "pushed_at": "2026-12-13T10:07:27Z",
+   "license": "ISC",
+   "license_note": "permissive",
+   "score": 0.861,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "screenshot diff testing"
+  },
+  {
+   "full_name": "snap-diff/snap_diff-capybara",
+   "url": "https://github.com/snap-diff/snap_diff-capybara",
+   "description": "Visual regression testing for Rails \u2014 screenshot diffs in your Capybara tests, baselines in git, no SaaS needed",
+   "stars": 66,
+   "pushed_at": "2026-11-19T09:10:20Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.837,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Ruby",
+   "query": "screenshot diff testing"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

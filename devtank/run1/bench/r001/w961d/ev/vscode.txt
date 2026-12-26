@@ -1,0 +1,2 @@
+FIND grep -rniE 'module "code-server"' AgentVerse-OS/templates/incus/main.tf -> 1 shown
+  AgentVerse-OS/templates/incus/main.tf:207: module "code-server" {

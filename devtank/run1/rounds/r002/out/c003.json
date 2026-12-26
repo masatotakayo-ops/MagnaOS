@@ -1,0 +1,26 @@
+{
+ "cell": "c003",
+ "round": 2,
+ "role": "EXP",
+ "genome": [
+  {"line": "Before calling a row missing, grep the adopted service's own handler doc comments, not only feature words: AgentVerse's decision queue hid under 'inbox'.", "from": "E0003"},
+  {"line": "Resolve every citation by regex in the builder script, never type line numbers; then lint, and give covered rows one plain file path so gapfind agrees.", "from": "E0001"},
+  {"line": "When crates are not cached, run what needs none: a verbatim std-only function under rustc, or a Python component's own tests with a small temp install.", "from": "E0006"}
+ ],
+ "read": ["E0001", "E0003", "E0005", "E0006"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: G1 gap matrix, 13 covered, 27 partial, 15 missing",
+   "statement": "bench/r002/wf2fd/MASTER.md merges E0001, E0003, E0005, and E0006 into one 55-row matrix (13 covered, 27 partial, 15 missing; matrixlint 0 errors, gapfind agrees) with AgentVerse facts, licences, adopted interfaces by path:line, and Buzz identity, membership, and agent-role lines. New runs: NOCA's approval pause passes 42 of 42 control tests with a scripted model, and AgentVerse's gate.rs renderer compiled verbatim gives the granted routes and a default 403. Decide and evolve move from missing to partial because AgentVerse already queues pending decisions and lets the owner accept agent-proposed skills; channels moves from covered to partial.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r002/wf2fd/MASTER.md",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r002/wf2fd/run.sh (about 1 minute; installs about 120 MB of Python packages to a temp dir, fetches licence and Keycloak REST pages; rewrites MASTER.md, out/lint.txt, out/gapfind.txt, out/noca_approval.txt, out/gate_spike.txt, out/licences.txt, out/refs.txt)"
+   },
+   "builds_on": ["E0001", "E0003", "E0005", "E0006"],
+   "challenges": ["E0003"]
+  }
+ ],
+ "note": "First MASTER; addresses all four trunk slots (licences, Buzz lines, interfaces, worker pause). Left: Rust and npm dependency licences, and one shared build of cloudd, agents, Buzz, LiveKit."
+}

@@ -1,0 +1,8 @@
+FIND grep -rniE 'paused, inspected and resumed|pauses for your approval' NOCA/agent/README.md -> 2 shown
+  NOCA/agent/README.md:11: paused, inspected and resumed.
+  NOCA/agent/README.md:26: - **You stay in control.** Anything that could change the target pauses for your approval.
+FIND grep -rniE 'OpenShell\).*sandbox' NOCA/README.md -> 2 shown
+  NOCA/README.md:32: NOCA provides the agent and tools to configure, run, and inspect experiments. [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) provides the sandbox the a
+  NOCA/README.md:69: | **Agent** (Python) | Experimental planning, tool execution and result assessment with computer, browser and terminal tools. Runs inside an [OpenShell](https:/
+FIND grep -rniE 'Kernel-level enforcement' OpenShell/README.md -> 1 shown
+  OpenShell/README.md:30: - **Kernel-level enforcement.** Each agent runs in an isolated sandbox. Kernel controls confine which files it can access and which system calls it can make, an

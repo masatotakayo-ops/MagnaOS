@@ -1,0 +1,4 @@
+FIND grep -rniE 'tailscale status --json' AgentVerse-OS/cloudd/src/setup.rs -> 2 shown
+  AgentVerse-OS/cloudd/src/setup.rs:3: //! Tailscale is the CLI `tailscale status --json` (cloudd runs as root, so it starts the `tailscale login`
+  AgentVerse-OS/cloudd/src/setup.rs:94: /// Parsing `tailscale status --json` (needed fields only; an unknown state → NoState).
+ABSENCE grep -rniE 'headscale|login.server' AgentVerse-OS/cloudd/src -> 0 hits in 36 files

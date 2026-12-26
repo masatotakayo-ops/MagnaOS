@@ -1,0 +1,52 @@
+== crates/buzz-cli/src/commands/agents.rs:945
+        let keys = nostr::Keys::generate();
+== crates/buzz-cli/src/lib.rs:141
+  BUZZ_PRIVATE_KEY   Nostr private key (hex or nsec)  [unless a Buzz desktop provides it]
+== crates/buzz-core/src/verification.rs:11
+pub fn verify_event(event: &Event) -> Result<(), VerificationError> {
+== crates/buzz-core/src/verification.rs:27
+    if !event.verify_signature() {
+== crates/buzz-relay/src/handlers/ingest.rs:3168
+            tokio::task::spawn_blocking(move || verify_event(&event_for_verify)).await;
+== crates/buzz-auth/src/nip42.rs:56
+    buzz_core::verify_event(event).map_err(|_| AuthError::InvalidSignature)?;
+== crates/buzz-relay/src/router.rs:518
+        .route("/events", post(api::bridge::submit_event))
+== crates/buzz-sdk/src/nip_oa.rs:268
+pub fn verify_auth_tag(
+== crates/buzz-db/src/store/user.rs:319
+pub async fn set_agent_owner(
+== crates/buzz-core/src/channel.rs:598
+pub enum MemberRole {
+== crates/buzz-core/src/channel.rs:415
+pub fn decide_member_put(put: MemberPut<'_>) -> Result<MemberRole, MemberPutDenial> {
+== crates/buzz-core/src/kind.rs:426
+pub const KIND_NIP29_PUT_USER: u32 = 9000;
+== crates/buzz-core/src/kind.rs:428
+pub const KIND_NIP29_REMOVE_USER: u32 = 9001;
+== crates/buzz-sdk/src/builders.rs:869
+pub fn build_add_member(
+== crates/buzz-sdk/src/builders.rs:917
+pub fn build_remove_member(
+== crates/buzz-cli/src/commands/channels.rs:1952
+        Some("bot") => Some(buzz_sdk::MemberRole::Bot),
+== crates/buzz-relay/src/handlers/side_effects.rs:2084
+pub(crate) async fn validate_put_user(
+== crates/buzz-relay/src/handlers/side_effects.rs:2460
+pub(crate) async fn persist_remove_user(
+== crates/buzz-relay/src/handlers/side_effects.rs:3253
+pub(crate) async fn join_channel_as_self(
+== crates/buzz-db/src/store/channel_members.rs:661
+pub async fn add_member(
+== crates/buzz-db/src/store/channel_members.rs:1270
+pub async fn remove_member(
+== schema/types/member_role.sql:1
+CREATE TYPE member_role AS ENUM ('owner', 'admin', 'member', 'guest', 'bot', 'writer');
+== crates/buzz-relay/src/handlers/groups.rs:51
+pub(crate) const GROUP_PEOPLE_ONLY: &str = "a group's members must be people, not agents";
+== crates/buzz-relay/src/handlers/groups.rs:331
+    (requested == Some(MemberRole::Bot) || agent_owner.is_some()).then_some(GROUP_PEOPLE_ONLY)
+== migrations/0121_group_channel_type.sql:4
+-- and its members are people, never agents. Like a system channel it is
+== migrations/0102_drop_tenant_reference_fks.sql:65
+ALTER TABLE users DROP CONSTRAINT users_community_id_agent_owner_pubkey_fkey;

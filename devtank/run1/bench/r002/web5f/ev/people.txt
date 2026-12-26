@@ -1,0 +1,7 @@
+python3 anchorcheck.py anchors (capability, path:line under the bench clones root, line)
+identity: key pair is generated	buzz/crates/buzz-admin/src/main.rs:256	let keys = Keys::generate();
+identity: relay rejects an event with a bad signature	buzz/crates/buzz-relay/src/handlers/ingest.rs:3168	tokio::task::spawn_blocking(move || verify_event(&event_for_verify)).await;
+direct messages: relay opens a DM	buzz/crates/buzz-relay/src/handlers/command_executor.rs:573	async fn handle_dm_open(
+direct messages: 9 people cap, caller included	buzz/crates/buzz-relay/src/handlers/command_executor.rs:614	if people > MAX_DM_PEOPLE {
+profile event is applied	buzz/crates/buzz-relay/src/handlers/side_effects.rs:404	0 => handle_kind0_profile(tenant, event, state).await,
+presence is stored	buzz/crates/buzz-relay/src/handlers/event.rs:1506	.set_presence(&conn.tenant, &auth_pubkey, &status)

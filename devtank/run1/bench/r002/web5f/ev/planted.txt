@@ -1,0 +1,3 @@
+ABSENT	agents	owner attestation for an agent key is verified	buzz/crates/buzz-sdk/src/nip_oa.rs
+OK	people	profile event is applied	buzz/crates/buzz-relay/src/handlers/side_effects.rs:404	0 => handle_kind0_profile(tenant, event, state).await,
+19 of 20 anchors found

@@ -1,0 +1,1 @@
+ABSENCE grep -rniE 'capability.?card|coverage.?score|fully.?operable' AgentVerse-OS/cloudd/src -> 0 hits in 36 files

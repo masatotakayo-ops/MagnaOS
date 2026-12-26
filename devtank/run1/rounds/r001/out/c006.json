@@ -1,0 +1,22 @@
+{
+ "cell": "c006",
+ "round": 1,
+ "role": "MICRO",
+ "genome": [],
+ "read": [],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Hover guard runs here but its keyword rules miss most effects",
+   "statement": "L3: at Hover de6046f, its browser guard tests pass 2/2 here and its verbatim keyword matcher holds only 9 of 32 send, delete, payment, access, and credential strings (9 of 23 English, 0 of 9 German, French, Spanish, or Arabic), and its injection matcher catches 2 of 6, so lifting it does not give the AURORA gate the architecture's always-hold rule. The five questions are answered by Google's gemini-decision-2, or offline by the main model (docs/DECISION-2.md:53, not run here), so row 'safety' is partial: AURORA must classify effects by declared capability, not by label. Limits: corpus of 46 strings written by this cell after reading the rules; the full judge() was not run, and in Safety mode it still asks for confirmation on most unknown clicks, while YOLO mode returns Allow before the keyword check (guard.rs:616-617).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r001/w9251/out/summary.txt",
+    "how_to_check": "TMPDIR=<any writable dir> sh /home/user/MagnaOS/devtank/run1/bench/r001/w9251/run.sh  (under 5 minutes; fetches only the regex and unicode-normalization crates)"
+   },
+   "builds_on": [],
+   "challenges": []
+  }
+ ],
+ "note": "Reuse w9251/run.sh: add rows to corpus.tsv to test any gate's matcher; next, check how AgentVerse cloudd capabilities could tag effects instead of label regexes."
+}

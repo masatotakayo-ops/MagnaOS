@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Think tank run film</title>
+<style>
+@font-face{font-family:"InterVar";src:url(node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#stage{width:1920px;height:1080px;overflow:hidden;background:#F6F4EF}
+body{font-family:Inter,InterVar,sans-serif;color:#14161A;-webkit-font-smoothing:antialiased}
+#stage{position:relative}
+.shot{position:absolute;inset:0;visibility:hidden;opacity:0}
+.shot svg.cv{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.abs{position:absolute;white-space:nowrap}
+.kick{left:110px;top:58px;font-size:26px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:#1E5BFF}
+.head{left:108px;top:98px;font-family:"Inter Display",Inter,InterVar,sans-serif;font-size:58px;font-weight:700;letter-spacing:-1.2px;color:#14161A}
+.hero{font-family:"Inter Display",Inter,InterVar,sans-serif;font-weight:800;letter-spacing:-3px;line-height:1.02}
+.lab{font-size:26px;font-weight:600;color:#14161A}
+.sub{font-size:26px;font-weight:500;color:#6A6F78}
+.num{font-family:"Inter Display",Inter,InterVar,sans-serif;font-weight:800;letter-spacing:-2px}
+.card{position:absolute;background:#fff;border:2px solid #E2DED5;border-radius:22px}
+.chip{position:absolute;white-space:nowrap;background:#fff;border:2px solid #E2DED5;border-radius:999px;padding:14px 28px;font-size:28px;font-weight:600}
+.ic{position:absolute}.ic svg{width:100%;height:100%;display:block}
+#cap{position:absolute;left:0;top:972px;width:1920px;height:60px}
+#cap div{position:absolute;left:0;width:1920px;text-align:center;font-size:34px;font-weight:500;color:#3B4048;visibility:hidden;opacity:0;white-space:nowrap}
+#prog{position:absolute;left:110px;top:1052px;width:1700px;height:4px;background:#E2DED5;border-radius:2px}
+#prog i{position:absolute;left:0;top:0;height:4px;width:1700px;background:#1E5BFF;border-radius:2px;transform-origin:0 50%;transform:scaleX(0)}
+text{font-family:Inter,InterVar,sans-serif}
+</style></head><body><div id="stage"></div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="data.js"></script><script src="engine.js"></script><script src="story.js"></script>
+</body></html>

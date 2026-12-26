@@ -1,0 +1,7 @@
+FIND grep -rniE 'Engine \{ id: "' AgentVerse-OS/agentd/src/engines.rs -> 6 shown
+  AgentVerse-OS/agentd/src/engines.rs:42: Engine { id: "claude", title: "Claude Code", bin: "claude", extra_bins: &[], npm: &["@anthropic-ai/claude-code"], protocol: "claude", acp: &[], tui: &["claude"]
+  AgentVerse-OS/agentd/src/engines.rs:43: Engine { id: "codex", title: "Codex", bin: "codex", extra_bins: &[], npm: &["@openai/codex"], protocol: "codex", acp: &[], tui: &["codex"], model_flag: Some("-m
+  AgentVerse-OS/agentd/src/engines.rs:44: Engine { id: "gemini", title: "Gemini CLI", bin: "gemini", extra_bins: &[], npm: &["@google/gemini-cli"], protocol: "acp", acp: &["gemini", "--experimental-acp"
+  AgentVerse-OS/agentd/src/engines.rs:45: Engine { id: "pi", title: "pi", bin: "pi", extra_bins: &["pi-acp"], npm: &["@earendil-works/pi-coding-agent", "pi-acp"], protocol: "acp", acp: &["pi-acp"], tui:
+  AgentVerse-OS/agentd/src/engines.rs:49: Engine { id: "omp", title: "Oh My Pi", bin: "omp", extra_bins: &[], npm: &[], protocol: "acp", acp: &["omp", "acp"], tui: &["omp"], model_flag: Some("--model"),
+  AgentVerse-OS/agentd/src/engines.rs:55: Engine { id: "antigravity", title: "Antigravity", bin: "agy", extra_bins: &[], npm: &[], protocol: "agy", acp: &[], tui: &["agy"], model_flag: Some("-m"), icon:

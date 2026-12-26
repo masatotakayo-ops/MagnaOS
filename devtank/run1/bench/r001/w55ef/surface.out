@@ -1,0 +1,70 @@
+## commit 9cf7afae6797ba0024f9730846f993fae5367f8b
+
+## licence
+LICENSE:1-2 Apache License Version 2.0, January 2004
+cloudd/Cargo.toml 6 license = "Apache-2.0"
+agents/Cargo.toml no licence field (root LICENSE applies)
+agentd/Cargo.toml 6 license = "MIT"
+desktop/package-lock.json packages: 409 GPL-or-unstated: none
+agents/ui/package-lock.json packages: 524 GPL-or-unstated: {'elkjs': 'EPL-2.0 OR GPL-3.0-or-later', 'khroma': None}
+Rust crate licences: NOT SCANNED (no cargo registry on the bench)
+
+## language (lines in tracked files)
+cloudd Rust 16612
+agents Rust 10384, Svelte 6316, Python 4847, TypeScript 4345, JavaScript 156, Shell 77
+agentd Rust 8755, Python 99
+desktop Svelte 5177, TypeScript 2903, Python 1781, JavaScript 2
+
+## build (source install)
+README.md:254 sudo DISKS="/dev/disk/by-id/<disk for ZFS>" bootstrap/install.sh
+README.md:261 cd desktop && npm install && npm run build && cd ..        # Desktop → cloudd/static
+README.md:262 cd agentd && cargo build --release && cd ..                # the daemon for workspaces, embedded into the core
+README.md:263 cd agents/ui && npm install && npm run build && cd ../..   # the Agents app → agents/ui/dist
+README.md:264 cd agents && cargo build --release && cd ..                # the Agents service with the app embedded
+README.md:265 cd cloudd && cargo build --release && cd ..                # core with the Desktop, agentd and the service embedded
+README.md:266 sudo DISKS="/dev/disk/by-id/<disk for ZFS>" bootstrap/install.sh
+README.md:296 cd cloudd && cargo test                       # core unit tests: contracts, gate and edge rendering, storage, accounts, updates
+README.md:297 cd agentd && cargo test                       # daemon unit tests
+README.md:298 cd agents && cargo test                       # Agents service unit tests: routines, channels, voice
+README.md:299 cd agents/ui && npm run dev                   # the Agents app (Vite)
+README.md:300 cd desktop && npm run dev                     # Vite with /api proxied to cloudd (CLOUDD_URL)
+README.md:301 cd desktop && npm run check                   # svelte-check, including dictionary keys across the four languages
+
+## API surface (method+path pairs)
+cloudd public /api: 161 paths, 191 operations
+cloudd internal (loopback+key): 2 paths, 3 operations
+agents /agents/*: 66 paths, 84 operations
+agentd /v1 (in workspace): 75 paths, 84 operations
+cloudd OpenAPI lists 33 handlers (29 paths); public paths absent from it: 132 of 161
+cloudd/src/api.rs:3 //! API has no authorization.
+cloudd/src/api.rs:44 struct ApiDoc;
+cloudd/src/api.rs:298 .route("/openapi.json", get(|| async { Json(ApiDoc::openapi()) }));
+
+## capability -> which service serves it (route counts)
+keyword      cloudd agents agentd
+projects          4      0      0
+grants(gate)      2      0      0
+sessions         28      0     28
+permission        2      0      2
+apps(store)      19      0      0
+usage             4      0      1
+budgets           2      0      0
+backups           3      0      0
+updates          10      0      0
+routines          0      7      0
+inbox             0      2      0
+search            1      1      1
+skills            0      4      0
+chat              1     13      0
+voice             0      6      0
+push/notify       1     13      1
+users/roles       0      0      0
+
+## extension points
+cloudd/src/model.rs:115 pub provides: Vec<String>,
+cloudd/src/gate.rs:15 External { url: String, key: Option<String> },
+cloudd/src/gate.rs:34 Upstream::External { url, key } => {
+agents/src/routines.rs:142 /// schedule | webhook | event | manual
+agents/src/routines.rs:145 /// kind of the core feed event (agent, app, update, workspace, project, grant, system, host); empty —
+agents/src/main.rs:136 .route("/agents/api/hooks/{token}", axum::routing::post(routines::hook))
+README.md:315 | core, projects, workspaces, capabilities, gate | voice: dictation, read-aloud and a few spoken commands in t

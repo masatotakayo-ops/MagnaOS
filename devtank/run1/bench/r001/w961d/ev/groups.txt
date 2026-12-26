@@ -1,0 +1,4 @@
+FIND grep -rniE 'KIND_CANVAS|KIND_STREAM_MESSAGE\b|KIND_FORUM' buzz/crates/buzz-core/src/kind.rs -> 3 shown
+  buzz/crates/buzz-core/src/kind.rs:611: pub const KIND_STREAM_MESSAGE: u32 = 9;
+  buzz/crates/buzz-core/src/kind.rs:633: KIND_STREAM_MESSAGE,
+  buzz/crates/buzz-core/src/kind.rs:636: KIND_FORUM_POST,

@@ -1,0 +1,56 @@
+partial  ask            Ask AURORA: one conversation that answers with evidence and acts  [ev/ask.txt]
+missing  inbox          Unified inbox sorted by an agent (Outlook, Gmail, Teams, Zoom, Webex,   [ev/inbox.txt]
+missing  decide         Decide: one approval queue with evidence and undo  [ev/decide.txt]
+missing  artifacts      Artifacts: documents, sheets, decks, apps, code, media with versions  [ev/artifacts.txt]
+partial  people         People: direct messages, profiles, presence  [ev/people.txt]
+partial  agents         Agents as members: chat, mention, categories  [ev/agents.txt]
+partial  groups         Groups: chat, threads, forums, canvases  [ev/groups.txt]
+partial  meetings       Meetings: start now, schedule, agents join, captions, notes  [ev/meetings.txt]
+missing  calendar       Calendar sync and find a time across people and agents  [ev/calendar.txt]
+partial  activity       Activity: now, live, scheduled, done, improved  [ev/activity.txt]
+covered  projects       Projects as sealed containers with project tools
+covered  files          Files across projects
+covered  terminal       Terminal in project tools
+covered  vscode         VS Code in project tools
+partial  engines        Six engines plus the company's own model  [ev/engines.txt]
+covered  mcp            MCP servers and skills
+covered  store          App Store of 978 apps with install, links, snapshots, repair
+covered  gate           The gate: capabilities instead of addresses
+missing  opcap          Operability layer: capability cards, coverage score, fully operable ba  [ev/opcap.txt]
+covered  workers        Screen workers in sealed sandboxes with Watch
+covered  wall           Workforce wall of all workers
+partial  teach          Teach by showing: record, turn into routine, replay check  [ev/teach.txt]
+covered  flows          Workflows and routines by schedule, webhook, or event
+missing  evolve         Evolve: notice repeats, improve under locked tests, admin approval  [ev/evolve.txt]
+partial  ledger         Work Ledger and spend ledger  [ev/ledger.txt]
+partial  budgets        Budgets per job, agent, and desktop with warnings  [ev/budgets.txt]
+missing  autonomy       Earned autonomy: Propose, Act with review, Act and report  [ev/autonomy.txt]
+partial  safety         Five-question safety gate on every effect  [ev/safety.txt]
+covered  deskagent      Desktop agent: Freefall connected, Skyfall offline
+partial  voice          Voice: hold to talk, read aloud, on the server  [ev/voice.txt]
+missing  settings       One Settings app: scopes, locks, search, history and undo, by asking  [ev/settings.txt]
+partial  setup          First-run wizard, company and just me paths  [ev/setup.txt]
+missing  admincenter    Admin center: people, roles, permissions, desktops, agents, devices, p  [ev/admincenter.txt]
+partial  identity       Sign-in: email with passkeys, Entra ID, Active Directory, Google; dire  [ev/identity.txt]
+partial  compliance     Compliance: retention, legal holds, eDiscovery, consent, audit export  [ev/compliance.txt]
+missing  orgchart       Org chart from the directory  [ev/orgchart.txt]
+missing  integrations   Teams, Zoom, and Webex connectors  [ev/integrations.txt]
+partial  passwords      Passwords and access: keys agents never see  [ev/passwords.txt]
+covered  updates        Updates with rollback
+covered  backups        Backups: ZFS snapshots and restic
+covered  channels       Notification channels
+partial  devices        Devices and the phone app  [ev/devices.txt]
+partial  network        Private network: Tailscale, Headscale when air-gapped  [ev/network.txt]
+partial  airgap         Air-gapped mode with signed offline bundles  [ev/airgap.txt]
+missing  workspace      Workspace named after the company, renamable live  [ev/workspace.txt]
+missing  desktops       Desktops (Plant, Finance, Personal) with their own apps, agents, group  [ev/desktops.txt]
+partial  personal       Personal mode: the person is the Owner  [ev/personal.txt]
+partial  widgets        Desktop widgets  [ev/widgets.txt]
+missing  scapes         11 Scapes and HUMAIN Signature theme, Pro mode  [ev/scapes.txt]
+missing  events         Event contract: sounds and visuals for every engine event  [ev/events.txt]
+missing  fidelity       Interface matches Design Master v1 screen by screen  [ev/fidelity.txt]
+partial  languages      Languages: English, Arabic right to left, Russian, Ukrainian, Spanish  [ev/languages.txt]
+missing  operability    Every app fully operable by asking AURORA and by voice  [ev/operability.txt]
+partial  search         One search over messages, meetings, files, artifacts, people, and jobs  [ev/search.txt]
+partial  models         Local models by default; cloud only for unclassified work, labelled, p  [ev/models.txt]
+GAPS covered=14 partial=24 missing=17

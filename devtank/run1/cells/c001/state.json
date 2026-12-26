@@ -1,0 +1,28 @@
+{
+ "id": "c001",
+ "traits": {
+  "boldness": 0.5078,
+  "build": 0.4696,
+  "depth": 0.6123,
+  "rigor": 0.6075,
+  "abstraction": 0.497,
+  "novelty": 0.5156,
+  "synthesis": 0.4716,
+  "skepticism": 0.4726
+ },
+ "wins": {
+  "EXP": 0.0,
+  "MICRO": 3.8,
+  "THEO": 0.0,
+  "PRED": 0.0
+ },
+ "roles": [
+  "MICRO",
+  "MICRO"
+ ],
+ "accepted": [
+  "E0001",
+  "E0007"
+ ],
+ "idle": 0
+}

@@ -1,0 +1,2 @@
+FIND grep -rniE 'ZFS snapshots and restic' AgentVerse-OS/cloudd/src/backup.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/backup.rs:1: //! Stage 4 — backups (docs/backups.md): scheduled ZFS snapshots and restic from a snapshot into

@@ -1,0 +1,2 @@
+FIND grep -rniE 'export type WidgetType' AgentVerse-OS/desktop/src/lib/widgets.svelte.ts -> 1 shown
+  AgentVerse-OS/desktop/src/lib/widgets.svelte.ts:7: export type WidgetType = 'monitor' | 'news' | 'clock' | 'projects' | 'health' | 'events' | 'notes' | 'apps' | 'weather';

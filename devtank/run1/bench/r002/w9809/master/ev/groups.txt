@@ -1,0 +1,9 @@
+buzz/crates/buzz-core/src/kind.rs:426: pub const KIND_NIP29_PUT_USER: u32 = 9000;
+buzz/crates/buzz-core/src/kind.rs:428: pub const KIND_NIP29_REMOVE_USER: u32 = 9001;
+buzz/crates/buzz-relay/src/handlers/side_effects.rs:2084: pub(crate) async fn validate_put_user(
+buzz/crates/buzz-relay/src/handlers/side_effects.rs:2460: pub(crate) async fn persist_remove_user(
+buzz/crates/buzz-relay/src/handlers/side_effects.rs:3253: pub(crate) async fn join_channel_as_self(
+buzz/crates/buzz-core/src/channel.rs:415: pub fn decide_member_put(put: MemberPut<'_>) -> Result<MemberRole, MemberPutDenial> {
+buzz/crates/buzz-relay/src/handlers/groups.rs:331: (requested == Some(MemberRole::Bot) || agent_owner.is_some()).then_some(GROUP_PEOPLE_ONLY)
+buzz/migrations/0121_group_channel_type.sql:4: -- and its members are people, never agents. Like a system channel it is
+RUN bench/r002/w9809/output.txt: 167 Buzz migrations on PostgreSQL 16, schema probes T1 to T7 (database only, relay not run)

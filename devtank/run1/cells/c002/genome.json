@@ -1,0 +1,10 @@
+[
+ {
+  "line": "Test a component's pause or guard by driving its real public entry point against local mocks and counting effects that reached the target, not by reading its keyword list or README.",
+  "from": "E0006"
+ },
+ {
+  "line": "Before submitting changed matrix rows, lint them in a copy of the master: path:line refs belong in the evidence column and 'not run here' needs 'needs' or 'requires'.",
+  "from": "E0001"
+ }
+]

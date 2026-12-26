@@ -1,0 +1,5 @@
+FIND grep -rniE '"/updates/upload"' AgentVerse-OS/cloudd/src/api.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/api.rs:291: .route("/updates/upload", post(updates_upload))
+FIND grep -rniE 'sha256 check' AgentVerse-OS/cloudd/src/updates.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/updates.rs:5: //! Desktop; install: sha256 check, `cloudd --version` of the new binary, current → `.prev`, atomic replacement, restart via a
+ABSENCE grep -rniE 'signature|minisign|ed25519|cosign' AgentVerse-OS/cloudd/src/updates.rs -> 0 hits in 1 files

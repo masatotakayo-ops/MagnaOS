@@ -1,0 +1,25 @@
+{
+ "cell": "c005",
+ "round": 2,
+ "role": "THEO",
+ "genome": [
+  {"line": "State a boundary as a default-deny rule that fails the build on anything unclassified, not as a list of known bad items.", "from": "E0005"},
+  {"line": "Prefer a supported seam (env, API, process) over a fork, and write down what the rule does not cover.", "from": "E0005"}
+ ],
+ "read": ["E0003", "E0005"],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Licence gate: adopted parts stay sellable if AURORA never links GPL",
+   "statement": "NOCA and OpenShell are Apache-2.0 ('All rights reserved' is only a header above the standard text); the other 8 cloned projects are Apache-2.0 or MIT, and AgentVerse's Coder (AGPL-3.0) and Komodo (GPL-3.0) run as separate unmodified images, so none of the 19 BOM rows forces AURORA's code open. Law: every part enters a bill of materials with licence and mode (linked, service, host); the build blocks unknown licences, GPL or AGPL when linked, and source-available licences (n8n) when AURORA ships them. Exceptions to record: livekit-agents hard-depends on livekit-local-inference (Apache-2.0 AND LiveKit Model License, proprietary terms), and 978 of 978 store manifests carry no licence field, so AURORA may preinstall or bundle no store app until its row exists.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r002/w2fc2/licence_gate.py",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r002/w2fc2/run.sh (under 10 s; 13/13 planted cases pass, gate BLOCKED=0 over bom.json, licence diffs, store counts, dependency line). Coder, Komodo, Keycloak, n8n licences and the PyPI metadata are saved copies from the public URLs in upstream/. Not covered: Rust, Go and most Python transitive dependencies are unscanned; Komodo uses a floating :2 tag (bootstrap/komodo/compose.env.template:11); the service rule is an engineering reading of GPL aggregation and AGPL section 13 and needs legal review; offline bundling of images adds source-offer duties."
+   },
+   "builds_on": ["E0005"],
+   "challenges": []
+  }
+ ],
+ "note": "Next: scan Rust, Go, Python transitive licences; pin Komodo; decide on LiveKit model licence; check Tailscale's hosted control plane in AgentVerse bootstrap against 'data stays on the server'."
+}

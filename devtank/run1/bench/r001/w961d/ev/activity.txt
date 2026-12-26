@@ -1,0 +1,4 @@
+FIND grep -rniE 'path = "/api/events"' AgentVerse-OS/cloudd/src/api.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/api.rs:372: #[utoipa::path(get, path = "/api/events", responses((status = 200, body = Vec<Event>)))]
+FIND grep -rniE 'runs. table' AgentVerse-OS/agents/src/routines.rs -> 1 shown
+  AgentVerse-OS/agents/src/routines.rs:5: //! the `runs` table (store.rs). The scheduler is a background task with a 15 s tick: cron is checked against the host time

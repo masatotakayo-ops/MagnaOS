@@ -1,0 +1,4 @@
+FIND grep -rniE 'LANGS' AgentVerse-OS/desktop/src/lib/i18n/define.ts -> 2 shown
+  AgentVerse-OS/desktop/src/lib/i18n/define.ts:7: export type LangSetting = 'auto' | Lang;
+  AgentVerse-OS/desktop/src/lib/i18n/define.ts:8: export const LANGS: readonly Lang[] = ['en', 'ru', 'uk', 'es'];
+ABSENCE grep -rniE 'dir=.rtl|arabic' AgentVerse-OS/desktop/src -> 0 hits in 78 files

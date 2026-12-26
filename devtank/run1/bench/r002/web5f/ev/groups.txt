@@ -1,0 +1,9 @@
+python3 anchorcheck.py anchors (capability, path:line under the bench clones root, line)
+create group	buzz/crates/buzz-relay/src/handlers/side_effects.rs:2984	async fn handle_create_group(
+add member: checked	buzz/crates/buzz-relay/src/handlers/ingest.rs:3696	crate::handlers::side_effects::validate_put_user(tenant, &event, state)
+add member: stored	buzz/crates/buzz-relay/src/handlers/side_effects.rs:2260	pub(crate) async fn persist_put_user(
+remove member	buzz/crates/buzz-relay/src/handlers/ingest.rs:4545	crate::handlers::side_effects::persist_remove_user(tenant, &event, state, thread
+roles: owner, admin, member, guest, bot, writer	buzz/crates/buzz-core/src/channel.rs:598	pub enum MemberRole {
+threads: reply stored with thread metadata	buzz/crates/buzz-relay/src/handlers/ingest.rs:4745	.insert_event_with_thread_metadata(
+canvas write path	buzz/crates/buzz-relay/src/handlers/ingest.rs:3232	if kind_u32 == KIND_CANVAS {
+forum votes handled	buzz/crates/buzz-relay/src/handlers/ingest.rs:3839	if kind_u32 == KIND_FORUM_VOTE {

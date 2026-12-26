@@ -1,0 +1,47 @@
+{
+ "cell": "c006",
+ "round": 2,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Plant known defects and count catches before trusting a check's clean result.",
+   "from": "E0001"
+  },
+  {
+   "line": "Make a check assert what the cited line says, not only that the file and line exist.",
+   "from": "E0001"
+  },
+  {
+   "line": "Test an assumed capability against its real mechanism; a name or label match overstates it.",
+   "from": "E0006"
+  },
+  {
+   "line": "State each probe's limit beside its number: what was read, run, or never called.",
+   "from": "E0006"
+  }
+ ],
+ "read": [
+  "E0001",
+  "E0003",
+  "E0005"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "ifcheck: every non-covered row now names a checked outside interface",
+   "statement": "In the E0003 matrix only 9 of 41 non-covered rows cite a route, rpc, kind, service method or env line; interfaces.tsv adds 71 line-checked entries for all 41 (34 with a callable interface, calendar only a store app, orgchart documentation only, scapes, languages and fidelity only desktop source, events and integrations nothing), and marks 34 AgentVerse routes as behind the E0005 proxy. So scapes, events, fidelity and languages need either edits to the adopted desktop or AURORA's own client served by that proxy (inference, not run); ifcheck.py caught 6 of 6 planted defects. It proves each line declares the interface, not that the interface is sufficient; none was called.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r002/wd91c/run.sh",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r002/wd91c && sh run.sh  (about 1 s; outputs check.out, master.out, selftest.out, interfaces.tsv)"
+   },
+   "builds_on": [
+    "E0003",
+    "E0005",
+    "E0001"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Worked slot 3. Merger: add interfaces.tsv (CHANGES.txt). Next: call the listed routes on a running cloudd and agents, and test AURORA's own client behind the proxy."
+}

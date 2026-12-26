@@ -1,0 +1,26 @@
+{
+ "cell": "c001",
+ "round": 2,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Test a checker on planted defects and report what it cannot see; a count alone is not a score basis.", "from": "E0001"},
+  {"line": "A reference that resolves is not proof: require an enforcing line outside tests, comments, and declarations.", "from": "E0001"},
+  {"line": "When a part cannot be built, read the code that acts and state exactly which spec items it does not meet.", "from": "E0006"}
+ ],
+ "read": ["E0001", "E0003", "E0006"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "anchorcheck: 14 of 38 matrix rows cite only names, not behaviour",
+   "statement": "anchorcheck.py finds 14 of 38 covered or partial rows in the E0003 matrix citing only constants, declarations, comments, docs, or tests; with 20 Buzz behaviour anchors (keys and signature check, DM, member add and remove, six roles, agent owner link and add policy, threads, canvas, forum votes; source only, not run here) people, groups, and agents pass, leaving 11. It also finds three gaps: Buzz caps a DM at 9 people including the caller while the mockup picker allows 9 others, agents default to add policy 'anyone', and no agent category field was found. A passing line is a filter, not proof.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r002/web5f/run.sh",
+    "how_to_check": "sh bench/r002/web5f/run.sh (about 2 s): prints 20 of 20 anchors with path:line, then 14 of 38 for the r001 matrix and 11 of 38 for the repaired one; open buzz command_executor.rs:614 and mockup.html 'of <b class=\"mono\">9</b> picked'; planted missing function is caught in ev/planted.txt"
+   },
+   "builds_on": ["E0001", "E0003"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done; repair in web5f/CHANGES.txt (3 rows). Next: fix the 11 weak rows with anchorcheck.py matrix; check NIP-FI.md:92 before assuming Keycloak ID tokens work with Buzz."
+}

@@ -1,0 +1,7 @@
+# Decisions of this run
+
+Every choice made for the user: by the user, by the orchestrator when it fixed the frame, or automatically after the 10-minute timer. All are reversible by the user.
+
+Format: - [date] [round] question | options | choice | reason | who decided
+
+- [2026-12-25 23:36] [round 1] cell model | strongest for all, mid-size for all | mid-size (sonnet) for cells, strongest for referees and examiner | cost and speed standing order; the method needs one model for all cells; quality guarded by referees and sealed exam | user

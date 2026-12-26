@@ -1,0 +1,21 @@
+OK	people	identity: key pair is generated	buzz/crates/buzz-admin/src/main.rs:256	let keys = Keys::generate();
+OK	people	identity: relay rejects an event with a bad signature	buzz/crates/buzz-relay/src/handlers/ingest.rs:3168	tokio::task::spawn_blocking(move || verify_event(&event_for_verify)).await;
+OK	people	direct messages: relay opens a DM	buzz/crates/buzz-relay/src/handlers/command_executor.rs:573	async fn handle_dm_open(
+OK	people	direct messages: 9 people cap, caller included	buzz/crates/buzz-relay/src/handlers/command_executor.rs:614	if people > MAX_DM_PEOPLE {
+OK	groups	create group	buzz/crates/buzz-relay/src/handlers/side_effects.rs:2984	async fn handle_create_group(
+OK	groups	add member: checked	buzz/crates/buzz-relay/src/handlers/ingest.rs:3696	crate::handlers::side_effects::validate_put_user(tenant, &event, state)
+OK	groups	add member: stored	buzz/crates/buzz-relay/src/handlers/side_effects.rs:2260	pub(crate) async fn persist_put_user(
+OK	groups	remove member	buzz/crates/buzz-relay/src/handlers/ingest.rs:4545	crate::handlers::side_effects::persist_remove_user(tenant, &event, state, thread
+OK	groups	roles: owner, admin, member, guest, bot, writer	buzz/crates/buzz-core/src/channel.rs:598	pub enum MemberRole {
+OK	agents	agent add policy (anyone, owner_only, nobody) enforced	buzz/crates/buzz-relay/src/handlers/channel_authz.rs:202	pub fn decide_channel_add_policy(
+OK	agents	agent add policy default is anyone	buzz/migrations/0001_initial_schema.sql:169	channel_add_policy  channel_add_policy NOT NULL DEFAULT 'anyone',
+OK	agents	agent is linked to an owner key	buzz/crates/buzz-relay/src/api/mod.rs:754	.set_agent_owner_for_authorization(scope, agent.as_bytes(), owner.as_bytes())
+OK	agents	owner attestation for an agent key is verified	buzz/crates/buzz-sdk/src/nip_oa.rs:268	pub fn verify_auth_tag(
+OK	agents	member role bot exists	buzz/crates/buzz-core/src/channel.rs:627	Self::Bot => "bot",
+OK	people	profile event is applied	buzz/crates/buzz-relay/src/handlers/side_effects.rs:404	0 => handle_kind0_profile(tenant, event, state).await,
+OK	people	presence is stored	buzz/crates/buzz-relay/src/handlers/event.rs:1506	.set_presence(&conn.tenant, &auth_pubkey, &status)
+OK	groups	threads: reply stored with thread metadata	buzz/crates/buzz-relay/src/handlers/ingest.rs:4745	.insert_event_with_thread_metadata(
+OK	groups	canvas write path	buzz/crates/buzz-relay/src/handlers/ingest.rs:3232	if kind_u32 == KIND_CANVAS {
+OK	groups	forum votes handled	buzz/crates/buzz-relay/src/handlers/ingest.rs:3839	if kind_u32 == KIND_FORUM_VOTE {
+OK	agents	agent presence set by owner	buzz/crates/buzz-relay/src/handlers/event.rs:1598	async fn set_agent_presence(
+20 of 20 anchors found

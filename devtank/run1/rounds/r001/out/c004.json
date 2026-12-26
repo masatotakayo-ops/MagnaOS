@@ -1,0 +1,22 @@
+{
+ "cell": "c004",
+ "round": 1,
+ "role": "MICRO",
+ "genome": [],
+ "read": [],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "AgentVerse surface probe: L2 facts, and two-service API",
+   "statement": "AgentVerse 9cf7afa is Apache-2.0 (LICENSE; agentd/Cargo.toml says MIT), has a Rust core (cloudd, 16612 lines), and builds with npm for desktop and agents/ui plus cargo build --release for agentd, agents, and cloudd (README.md:261-265, not run here). cloudd/src/api.rs serves 161 public paths (191 operations) with no authorization (api.rs:1-3) and no users or roles routes, but its OpenAPI file covers only 29 of them. The architecture rule 'AURORA talks to AgentVerse only through cloudd's public API and the gate' does not hold: routines, inbox, skills, and voice have 0 cloudd routes and are served by cloudos-agents /agents/api (66 paths in agents/src/main.rs), so AURORA must adapt to both services and enforce identity itself in front of them.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r001/w55ef/surface.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1 && python3 -I bench/r001/w55ef/surface_probe.py /tmp/claude-0/s/810509977660/bench/AgentVerse-OS  (about 1 s; output matches surface.out; an optional second argument writes the route table, saved as bench/r001/w55ef/routes.tsv)"
+   },
+   "builds_on": [],
+   "challenges": []
+  }
+ ],
+ "note": "Cite AgentVerse rows from w55ef/routes.tsv (service, method, path, line). Next: Rust crate licences are unscanned; check whether the gate or edge can host AURORA's safety check, since cloudd has no auth hook."
+}

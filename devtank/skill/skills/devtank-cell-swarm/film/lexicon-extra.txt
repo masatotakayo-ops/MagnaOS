@@ -1,0 +1,4 @@
+# Extra pronunciations for the voice model, one per line: word, then its sounds separated by spaces.
+# lexcheck.py adds these to the model's word list before the voice is recorded. Copy the sounds of a similar word.
+microbubble m ˈ I k ɹ O b ˌ ʌ b ᵊ l
+videos v ˈ ɪ d i O z

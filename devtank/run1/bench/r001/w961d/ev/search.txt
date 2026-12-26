@@ -1,0 +1,6 @@
+FIND grep -rniE 'pub async fn search' buzz/crates/buzz-search/src/lib.rs -> 3 shown
+  buzz/crates/buzz-search/src/lib.rs:175: pub async fn search(&self, query: &SearchQuery) -> Result<SearchResult, SearchError> {
+  buzz/crates/buzz-search/src/lib.rs:181: pub async fn search_with_git_reader(
+  buzz/crates/buzz-search/src/lib.rs:272: pub async fn search_scored(&self, query: &SearchQuery) -> Result<ScoredResult, SearchError> {
+FIND grep -rniE '"/projects/\{name\}/search"' AgentVerse-OS/cloudd/src/api.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/api.rs:167: .route("/projects/{name}/search", get(project_search))

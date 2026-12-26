@@ -1,0 +1,5 @@
+FIND grep -rniE 'image: onlyoffice/documentserver' AgentVerse-OS/store/filestash/compose.yaml -> 1 shown
+  AgentVerse-OS/store/filestash/compose.yaml:25: image: onlyoffice/documentserver:10.0.0.1
+FIND grep -rniE 'name|id' AgentVerse-OS/store/drawio/manifest.yaml -> 2 shown
+  AgentVerse-OS/store/drawio/manifest.yaml:23: name: drawio
+  AgentVerse-OS/store/drawio/manifest.yaml:26: provides: []

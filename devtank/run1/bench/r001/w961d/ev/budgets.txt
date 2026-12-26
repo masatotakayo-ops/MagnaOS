@@ -1,0 +1,4 @@
+FIND grep -rniE '`total` or a workspace name' AgentVerse-OS/cloudd/src/budgets.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/budgets.rs:23: /// `total` or a workspace name
+FIND grep -rniE 'action != "warn"' AgentVerse-OS/cloudd/src/budgets.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/budgets.rs:69: for b in list { if b.scope.trim().is_empty() { bail!("лимит требует scope (total или workspace)"); } if b.action != "warn" && b.action != "stop" { bail!("действ

@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "idea": "AURORA OS can be built by adopting AgentVerse OS, NOCA with OpenShell, Freefall, Hover, Skyfall, Buzz, LiveKit, Keycloak, and Tauri, writing only the glue and the AURORA services, so that every feature in the specification maps to a real component or a named AURORA service",
+ "created": "2026-12-25 23:34",
+ "seed": 101,
+ "mode": "full",
+ "cells": 6,
+ "gate": 0,
+ "round": 2,
+ "gate_round": 2,
+ "phase": "score",
+ "config": {
+  "accept_gain_min": 2,
+  "max_candidates": 1,
+  "run_seconds": 300,
+  "caps": {
+   "probe": 10,
+   "law": 10,
+   "forecast": 6
+  },
+  "stale_after": 6,
+  "trunk_keep": 20,
+  "trunk_open": 4,
+  "genome_max": 8,
+  "sim_threshold": 0.85,
+  "rounds_per_gate_max": 4,
+  "gate_ready_score": 80,
+  "gate_min_rounds": 2,
+  "gate_pass_fraction": 0.75,
+  "plateau_rounds": 3,
+  "explore_rounds": 2,
+  "referee_batch": 12,
+  "guild_ratio": [
+   3,
+   1,
+   3,
+   1
+  ]
+ },
+ "history": [
+  {
+   "round": 1,
+   "gate": "G1",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 3,
+    "THEO": 1,
+    "PRED": 0
+   },
+   "accepted": 4,
+   "rejected": 2,
+   "retired": 0,
+   "score": 50.0,
+   "explore": false
+  }
+ ],
+ "explore_left": 0,
+ "charter_sha": "7eb9e505a286ca28",
+ "open_questions": [
+  "Licences are settled only for AgentVerse. Open the LICENSE file and package manifests of NOCA, OpenShell, Freefall, Skyfall, Hover, Buzz, LiveKit server, LiveKit agents, and Tauri in the bench clones. NOCA and OpenShell LICENSE files begin with 'All rights reserved': read the full text and say whether commercial use is allowed. Name every copyleft part (for example AGPL store apps such as OnlyOffice) and say whether using it would force AURORA's own code open.",
+  "The people, groups, and agents rows cite Buzz kind constants that show a profile kind and a group chat message kind, not the capability. Find Buzz source lines that show identity keys (key pairs or signed events), group membership (add or remove member, roles), and agents joining a group as members, and give path and line for each so a referee can open them.",
+  "Several partial and missing rows (inbox, calendar, decide, admincenter, and others) name an AURORA service but no adopted public interface it builds on, and some say 'absence only'. For every non-covered row, name the exact interface (route, API, event kind, or config) the service would use, with path and line, and carry in the authorization proxy finding for AgentVerse's unauthenticated cloudd and agents APIs.",
+  "The workers row cites only NOCA and OpenShell README lines and omits the approval pause. Find NOCA and OpenShell source (not only READMEs) that shows a task run inside a sandbox and a pause that waits for a person's approval, give path and line, and label what needs KVM or a GPU as not run here with the reason. Also settle the conflict on terminal, files, and gate: one audit says the 'not run here' label lacks a hardware reason there."
+ ],
+ "gate_fails": 0,
+ "next_id": 13,
+ "lab": {
+  "G1": [
+   {
+    "check": "Every one of the 55 feature ids in bench/spec/features.json has exactly one row in the gap matrix with status, component or AURORA service, and evidence",
+    "id": "L1"
+   },
+   {
+    "check": "AgentVerse OS's licence, core language, build command, and public API surface are stated with source paths in the clone",
+    "id": "L2"
+   },
+   {
+    "check": "For at least one component, a command was run here and its saved output shows the capability claimed",
+    "id": "L3"
+   },
+   {
+    "check": "Every row marked not run here names the source file and line that shows the capability, and why it cannot run here",
+    "id": "L4"
+   }
+  ]
+ },
+ "purpose": [
+  {
+   "gate": "G1",
+   "round": 0,
+   "when": "2026-12-25 23:35",
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "met",
+     "why": "agents as working members operating any app by request, under one gate, sovereign"
+    },
+    {
+     "rule": 2,
+     "verdict": "open",
+     "why": "G1 tests whether every feature has a credible route through adopted components or AURORA services"
+    },
+    {
+     "rule": 3,
+     "verdict": "open",
+     "why": "licences of the nine components are checked in G1"
+    }
+   ]
+  }
+ ],
+ "late": [],
+ "_round_problems": [
+  "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ],
+ "_settle": {
+  "accepted": [
+   "E0007",
+   "E0008",
+   "E0009",
+   "E0010",
+   "E0011",
+   "E0012"
+  ],
+  "rejected": [],
+  "killed": [
+   "E0003"
+  ],
+  "pruned": []
+ }
+}

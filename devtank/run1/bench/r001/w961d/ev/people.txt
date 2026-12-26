@@ -1,0 +1,4 @@
+FIND grep -rniE 'KIND_PROFILE\b|KIND_DM_OPEN|KIND_PRESENCE_UPDATE' buzz/crates/buzz-core/src/kind.rs -> 3 shown
+  buzz/crates/buzz-core/src/kind.rs:9: pub const KIND_PROFILE: u32 = 0;
+  buzz/crates/buzz-core/src/kind.rs:586: pub const KIND_PRESENCE_UPDATE: u32 = 20001;
+  buzz/crates/buzz-core/src/kind.rs:652: pub const KIND_DM_OPEN: u32 = 41010;

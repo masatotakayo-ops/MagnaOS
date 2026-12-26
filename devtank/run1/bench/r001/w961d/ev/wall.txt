@@ -1,0 +1,6 @@
+FIND grep -rniE 'grid-selector|novnc' NOCA/internal/vmdashboard/assets/index.html -> 3 shown
+  NOCA/internal/vmdashboard/assets/index.html:19: <label for="grid-selector">Grid</label>
+  NOCA/internal/vmdashboard/assets/index.html:20: <select id="grid-selector" aria-label="Choose dashboard grid density">
+  NOCA/internal/vmdashboard/assets/index.html:34: <script src="/vendor/novnc/core/rfb.js"></script>
+FIND grep -rniE '^package vmdashboard' NOCA/internal/vmdashboard/server.go -> 1 shown
+  NOCA/internal/vmdashboard/server.go:4: package vmdashboard

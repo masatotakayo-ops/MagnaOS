@@ -1,0 +1,6 @@
+FIND grep -rniE '"/llm/routes"' AgentVerse-OS/cloudd/src/api.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/api.rs:196: .route("/llm/routes", get(llm_routes))
+FIND grep -rniE 'ollama' AgentVerse-OS/store/ollama-cpu/manifest.yaml -> 3 shown
+  AgentVerse-OS/store/ollama-cpu/manifest.yaml:6: - tank/apps/ollama-cpu
+  AgentVerse-OS/store/ollama-cpu/manifest.yaml:10: service: ollama-cpu
+  AgentVerse-OS/store/ollama-cpu/manifest.yaml:23: name: ollama-cpu

@@ -1,0 +1,10 @@
+[
+ {
+  "line": "State a boundary as a default-deny rule that fails the build on anything unclassified, not as a list of known bad items.",
+  "from": "E0005"
+ },
+ {
+  "line": "Prefer a supported seam (env, API, process) over a fork, and write down what the rule does not cover.",
+  "from": "E0005"
+ }
+]

@@ -1,0 +1,4 @@
+FIND grep -rniE '"/apps/\{name\}/(install|repair|snapshots|links)"' AgentVerse-OS/cloudd/src/api.rs -> 3 shown
+  AgentVerse-OS/cloudd/src/api.rs:242: .route("/apps/{name}/install", post(install_app))
+  AgentVerse-OS/cloudd/src/api.rs:252: .route("/apps/{name}/links", post(app_link))
+  AgentVerse-OS/cloudd/src/api.rs:257: .route("/apps/{name}/repair", post(repair_app))

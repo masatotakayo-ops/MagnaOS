@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0001",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran selftest.py on a copy: matrixlint flags all 9 planted defects and gapfind changes its count only for the removed row, downgrades a valid path:line row to partial, and lets a later table overwrite a row, as claimed (moves V6); my own check, matrixlint on the E0003 matrix, gives 18 errors, but most are L4LINE false positives because it reads only a column named 'evidence' and E0003 keeps source lines in a separate column, so the linter is schema-brittle and needs that fixed before it scores real matrices."
+  },
+  {
+   "id": "E0002",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Re-ran check.py and teach_probe.py on a copy: FAILED_CHECKS 0, counts NRH 9, RUNNABLE 5, NOSOURCE 2, and eligible=True without typing, False with typing, as claimed; but the 'runnable here' label for terminal and gate does not survive my check, because docker info shows no daemon socket and the Rust crates are not cached (cargo offline exit 101), and its calendar absence regex searches only code files, so it misses the Baikal CalDAV server app in the AgentVerse store; the teach, integrations, and calendar findings are already in E0003."
+  },
+  {
+   "id": "E0003",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy in 31 s: freefall pytest gave 1209 tests, 0 failures, 12 skipped, the gate demo held cmd+delete and the password text, and gapfind gave covered=14 partial=24 missing=17, all as claimed; I also opened buzz-audit action.rs and counted 17 enum variants with no external write path, and found gemini-decision-2 at hover decision.rs:61. This is the gate's one full 55-row matrix (V2, V4, V6). Weak points: all 14 covered rows rest on source only, so V5 is not yet met, and ledger and widgets do not name their gap in the required form."
+  },
+  {
+   "id": "E0004",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Re-ran surface_probe.py on a copy and the output is byte-identical to surface.out (agents main.rs has 66 route lines, cloudd has 0 skills and voice routes); when I recounted with my own parse I got 33 OpenAPI handlers (not 29, the count differs because some handlers share a path) and 16573 cloudd lines (not 16612). Its finding that AgentVerse exposes two services with no authorization is carried more completely, with a runnable contract, by E0005 in this same batch."
+  },
+  {
+   "id": "E0005",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran boundary.py on a copy and the output is identical to boundary.out, ending 'CONTRACT OK'; my own parse of cloudd/src/api.rs gives 33 OpenAPI path entries and 163 .route calls, and a recursive line count gives 16573 lines of cloudd, which matches. It corrects the architecture's 'only through cloudd' boundary (agents service, relay, and apps bypass at caddy.rs:198) and names the AURORA proxy that builds on supported env vars (V4). The proxy itself was not run."
+  },
+  {
+   "id": "E0006",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh with TMPDIR set to scratch: Hover browser guard tests passed 2 of 2, and its matchers held 9 of 32 effects and caught 2 of 6 injections, with YOLO returning Allow at guard.rs:616-617; my own recount of the English-only subset gives 9 of 23 held, as claimed. This moves the safety row from 'lift Hover's rules' to an AURORA capability-based gate. Caveat: the corpus is the author's own, written after reading the rules, and judge() was not run end to end."
+  }
+ ]
+}

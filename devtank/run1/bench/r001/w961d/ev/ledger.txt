@@ -1,0 +1,8 @@
+FIND grep -rniE '"/usage/(record|export\.csv)"' AgentVerse-OS/cloudd/src/api.rs -> 2 shown
+  AgentVerse-OS/cloudd/src/api.rs:200: .route("/usage/record", post(usage_record))
+  AgentVerse-OS/cloudd/src/api.rs:203: .route("/usage/export.csv", get(usage_csv))
+FIND grep -rniE 'pub enum AuditAction' buzz/crates/buzz-audit/src/action.rs -> 1 shown
+  buzz/crates/buzz-audit/src/action.rs:8: pub enum AuditAction {
+FIND grep -rniE 'restricted: unknown event kind' buzz/crates/buzz-relay/src/handlers/ingest.rs -> 1 shown
+  buzz/crates/buzz-relay/src/handlers/ingest.rs:760: _ => Err("restricted: unknown event kind"),
+ABSENCE grep -rniE '\.route\("[^"]*audit[^"]*",\s*(post|put)' buzz/crates/buzz-relay/src/router.rs -> 0 hits in 1 files

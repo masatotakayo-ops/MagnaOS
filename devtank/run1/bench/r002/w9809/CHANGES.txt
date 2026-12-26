@@ -1,0 +1,4 @@
+matrix.md rows people, agents, groups only (replace those 3 lines from master/matrix.md): capability line refs
+ev/people.txt replaced by master/ev/people.txt: identity key evidence
+ev/agents.txt replaced by master/ev/agents.txt: agent membership evidence
+ev/groups.txt replaced by master/ev/groups.txt: membership, roles evidence

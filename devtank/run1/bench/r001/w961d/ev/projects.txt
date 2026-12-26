@@ -1,0 +1,5 @@
+FIND grep -rniE '"/projects/\{name\}/workspace/start"' AgentVerse-OS/cloudd/src/api.rs -> 1 shown
+  AgentVerse-OS/cloudd/src/api.rs:135: .route("/projects/{name}/workspace/start", post(workspace_start))
+FIND grep -rniE 'security\.nesting' AgentVerse-OS/templates/incus/main.tf -> 2 shown
+  AgentVerse-OS/templates/incus/main.tf:5: # section 3.4, Docker inside via security.nesting, VS Code Web via the code-server module.
+  AgentVerse-OS/templates/incus/main.tf:340: "security.nesting"                     = "true"

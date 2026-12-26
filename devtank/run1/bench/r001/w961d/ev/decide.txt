@@ -1,0 +1,5 @@
+FIND grep -rniE 'sessions/\{id\}/permission' AgentVerse-OS/cloudd/src/api.rs -> 2 shown
+  AgentVerse-OS/cloudd/src/api.rs:172: .route("/projects/{name}/sessions/{id}/permission", post(session_permission))
+  AgentVerse-OS/cloudd/src/api.rs:732: async fn session_permission(State(s): State<Service>, Path((name, id)): Path<(String, String)>, Json(body): Json<serde_json::Value>) -> R<serde_json::Value> { O
+FIND grep -rniE 'respond.*--decision approve' NOCA/agent/README.md -> 1 shown
+  NOCA/agent/README.md:90: noca-agent --config agent.toml respond --task-id demo --request-id <id> --decision approve

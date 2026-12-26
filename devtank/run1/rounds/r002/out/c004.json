@@ -1,0 +1,35 @@
+{
+ "cell": "c004",
+ "round": 2,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Run the adopted component's own schema or tests here before citing source; running migrations exposed what a grep would miss (a dropped constraint).",
+   "from": "E0003"
+  },
+  {
+   "line": "Cite the line that performs the capability (verify, add, remove, role), not a constant that names it.",
+   "from": "E0003"
+  }
+ ],
+ "read": [
+  "E0003"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Buzz agents join channels as bot members, not Buzz groups",
+   "statement": "Buzz 82f5941 gives people and agents signed-event identity keys and channel add, remove, join and roles (an agent is a key with an owner and role bot), and its 167 migrations ran here on PostgreSQL 16 with 0 failures, holding a person and a bot agent in one private channel. But the Buzz channel type 'group' refuses agents (groups.rs:51,331), so AURORA Groups must map to Buzz channels; the latest schema also has no foreign key on agent owner (an owner key absent from that community was accepted). Relay code was not run here (Rust crates not available), so people, agents and groups stay partial.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r002/w9809/output.txt",
+    "how_to_check": "sh bench/r002/w9809/run.sh (about 10 s); compare output.txt, and refs.out prints each cited Buzz source line (list in refs.txt; corrected rows in master/matrix.md)"
+   },
+   "builds_on": [
+    "E0003"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done: map AURORA Groups to Buzz channels, never Buzz type 'group' (people only); Buzz schema runs on the local PostgreSQL 16, relay still needs crates."
+}
