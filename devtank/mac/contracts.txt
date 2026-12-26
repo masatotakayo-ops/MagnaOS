@@ -1,0 +1,51 @@
+# sh aurora/test.sh, 26 December 2026, on the Mac
+# Python 3.12.13, pytest 9.2.0, CHECK_JOBS=8 (default 2). Exit code 0, 178 seconds.
+
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters        99       9 of 9
+adapters/base              test_adapters        99       6 of 6
+adapters/buzz              test_adapters        99      14 of 14
+adapters/freefall          test_adapters        99       3 of 3
+adapters/hover             test_adapters        99       2 of 2
+adapters/keycloak          test_adapters        99       2 of 2
+adapters/livekit           test_adapters        99       3 of 3
+adapters/livekit_agents    test_adapters        99       1 of 1
+adapters/nemo              test_adapters        99       1 of 1
+adapters/noca              test_adapters        99      21 of 21
+adapters/openshell         test_adapters        99       2 of 2
+adapters/skyfall           test_adapters        99       2 of 2
+adapters/tauri             test_adapters        99       2 of 2
+ask                        test_ask             13       8 of 8
+constitution               test_constitution      1       1 of 1
+events                     test_events          68      13 of 13
+front                      test_front           33       1 of 1
+gate                       test_permissions     42       3 of 3
+identity                   test_identity        44      25 of 25
+job                        test_job              9       7 of 7
+permissions                test_permissions     42      20 of 20
+settings                   test_settings       125      20 of 20
+specs                      test_specs            6       5 of 5
+tests passed: 440 of 450; contracts: 21; breaks caught: 171 of 171
+RESULT: PASS
+
+# The tests that did not pass were skipped, not failed. A separate run of tests/test_drift.py says why:
+ssssssssss                                                               [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_drift.py:11: set AURORA_CLONES and AURORA_RUN
+SKIPPED [1] tests/test_drift.py:16: set AURORA_RUN
+SKIPPED [1] tests/test_drift.py:20: set AURORA_CLONES
+SKIPPED [1] tests/test_drift.py:34: set AURORA_CLONES
+SKIPPED [1] tests/test_drift.py:38: set AURORA_RUN
+SKIPPED [1] tests/test_drift.py:46: set AURORA_RUN
+SKIPPED [1] tests/test_drift.py:57: set AURORA_RUN; needs node and playwright
+SKIPPED [1] tests/test_drift.py:66: set AURORA_RUN; needs node and playwright
+SKIPPED [1] tests/test_drift.py:80: set AURORA_CLONES
+SKIPPED [1] tests/test_drift.py:91: set AURORA_CLONES; needs NOCA's Python packages in the uv cache
+10 skipped in 0.01s
+
+# Extra run of tests/test_drift.py with AURORA_RUN set to devtank/run1: 2 passed, 1 failed, 7 skipped.
+# Passed: events and settings match the spec, and the mockup emits match.
+# Failed: test_reuse_decisions_still_match_the_search_records. Cause: FileNotFoundError on
+#   devtank/run1/bench/reuse/repos/leeguooooo__mail-use. Those clones are not in git, so this checkout lacks them.
+#   The reuse records themselves were therefore not checked here.
+# Skipped: 5 need AURORA_CLONES (the pinned clones), and 2 need a global Playwright install.
