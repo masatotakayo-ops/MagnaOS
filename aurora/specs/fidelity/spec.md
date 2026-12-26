@@ -49,7 +49,7 @@ A person asks AURORA for any action of Interface matches Design Master v1 screen
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Interface matches Design Master v1 screen by screen: Interface matches Design Master v1 screen by screen.
+- **FR-001**: System MUST provide Interface matches Design Master v1 screen by screen.
 - **FR-002**: System MUST deliver Interface matches Design Master v1 screen by screen through this interface from the gap matrix: Own client over cloudd and agents HTTP APIs. Checked: desktop UI is compiled into cloudd (internal) `AgentVerse-OS/cloudd/src/api.rs:17`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Restyling the AgentVerse desktop in place would fork it; a separate client over the APIs does not. That client is large work.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

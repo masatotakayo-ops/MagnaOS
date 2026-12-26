@@ -49,7 +49,7 @@ A person asks AURORA for any action of Devices and the phone app without opening
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Devices and the phone app: Devices and the phone app.
+- **FR-001**: System MUST provide Devices and the phone app.
 - **FR-002**: System MUST deliver Devices and the phone app through this interface from the gap matrix: Push subscribe; Tauri invoke_handler; AURORA service calls `AgentVerse-OS/agents/src/main.rs:161`. Checked: Tauri plugin API (public) `tauri/crates/tauri/src/app.rs:639`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: Tauri shell, phone app packaging, and a device list.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

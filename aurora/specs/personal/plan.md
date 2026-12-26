@@ -2,7 +2,7 @@
 
 **Branch**: `047-personal` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.settings`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.settings`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Personal mode is delivered by AgentVerse single user + AURORA. Today the gap mat
 
 **Evidence** (from the gap matrix): `AgentVerse-OS/cloudd/src/config.rs:135`; `AgentVerse-OS/cloudd/src/config.rs:136`; `AgentVerse-OS/README.md:34`
 
+**Search record**: `bench/reuse/personal.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AgentVerse single user + AURORA, pinned and adapted from outside.
+- II Adopt first: AgentVerse single user + AURORA; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

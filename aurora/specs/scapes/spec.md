@@ -49,7 +49,7 @@ A person asks AURORA for any action of 11 Scapes and HUMAIN Signature theme, Pro
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide 11 Scapes and HUMAIN Signature theme, Pro mode: 11 Scapes and HUMAIN Signature theme, Pro mode.
+- **FR-001**: System MUST provide 11 Scapes and HUMAIN Signature theme, Pro mode.
 - **FR-002**: System MUST deliver 11 Scapes and HUMAIN Signature theme, Pro mode through this interface from the gap matrix: Own theme; stored through `/api/settings/desktop`. Checked: wallpaper list compiled into theme.ts (internal) `AgentVerse-OS/desktop/src/lib/theme.ts:56`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. The 11 Scapes and the Signature theme do not exist.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

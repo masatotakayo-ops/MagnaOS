@@ -49,7 +49,7 @@ A person asks AURORA for any action of Calendar sync and find a time across peop
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Calendar sync and find a time across people and agents: Calendar sync and find a time across people and agents.
+- **FR-001**: System MUST provide Calendar sync and find a time across people and agents.
 - **FR-002**: System MUST deliver Calendar sync and find a time across people and agents through this interface from the gap matrix: Connector as MCP server; vendor calendar APIs (not in any clone). Checked: Baikal CalDAV server (store app) (app) `AgentVerse-OS/store/baikal/manifest.yaml:23`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Store has a CalDAV server app only; no sync or find-a-time.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

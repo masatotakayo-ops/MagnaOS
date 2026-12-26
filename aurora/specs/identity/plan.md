@@ -2,7 +2,7 @@
 
 **Branch**: `034-identity` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.settings`, `aurora_contracts.adapters.keycloak`
+**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.settings`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.keycloak`
 
 ## Summary
 
@@ -24,7 +24,7 @@ Sign-in is delivered by Keycloak + AURORA sign-in and role proxy. Today the gap 
 
 **Performance Goals**: No number is set by the owner or the specification
 
-**Constraints**: Adopted parts are not forked; data stays on the server
+**Constraints**: Adopted parts are not forked; only unclassified data goes to outside services, through the gate
 
 **Scale/Scope**: One workspace
 
@@ -32,13 +32,15 @@ Sign-in is delivered by Keycloak + AURORA sign-in and role proxy. Today the gap 
 
 **Evidence** (from the gap matrix): `AgentVerse-OS/cloudd/src/config.rs:135`; `AgentVerse-OS/cloudd/src/config.rs:136`; `AgentVerse-OS/cloudd/src/api.rs:3`; `AgentVerse-OS/store/keycloak-coolify/manifest.yaml:33`; `AgentVerse-OS/store/keycloak-coolify/manifest.yaml:6`
 
+**Search record**: `bench/reuse/identity.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: Keycloak + AURORA sign-in and role proxy, pinned and adapted from outside.
+- II Adopt first: Keycloak + AURORA sign-in and role proxy; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
-- V Sovereign by default: no data leaves the server.
+- V Sovereign by default: outside services are involved (Entra, Google). Only unclassified data goes to them, each send passes the gate, classified data never leaves the server, and air-gapped mode turns them off.
 - VI Licences: no copyleft part is bundled.
 
 ## Project Structure

@@ -49,7 +49,7 @@ A person asks AURORA for any action of Files across projects without opening the
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Files across projects: Files across projects.
+- **FR-001**: System MUST provide Files across projects.
 - **FR-002**: System MUST deliver Files across projects through this interface from the gap matrix: `/api/files/{root}/list`, upload; project fs.
 - **FR-003**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.
 - **FR-004**: Every effect MUST pass the one safety gate, and an unauthenticated call MUST be refused.

@@ -49,7 +49,7 @@ A person asks AURORA for any action of Budgets per job, agent, and desktop with 
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Budgets per job, agent, and desktop with warnings: Budgets per job, agent, and desktop with warnings.
+- **FR-001**: System MUST provide Budgets per job, agent, and desktop with warnings.
 - **FR-002**: System MUST deliver Budgets per job, agent, and desktop with warnings through this interface from the gap matrix: GET and PUT `/api/agents/budgets`, state. Checked: GET,PUT `/api/agents/budgets` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:239`; POST `/api/usage/record` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:200`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: per job, per agent, per desktop.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

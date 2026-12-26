@@ -2,7 +2,7 @@
 
 **Branch**: `038-passwords` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Passwords and access is delivered by AgentVerse vault + gate + AURORA. Today the
 
 **Evidence** (from the gap matrix): `ev/gate_spike.txt`; `AgentVerse-OS/cloudd/src/gate.rs:38`; `AgentVerse-OS/cloudd/src/api.rs:248`; `AgentVerse-OS/cloudd/src/api.rs:249`; `AgentVerse-OS/cloudd/src/api.rs:61`; `OpenShell/proto/openshell.proto:498`
 
+**Search record**: `bench/reuse/passwords.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AgentVerse vault + gate + AURORA, pinned and adapted from outside.
+- II Adopt first: AgentVerse vault + gate + AURORA; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

@@ -199,3 +199,61 @@ def test_locks_survive_a_restart(ledger, owner, member):
         s2.set("me.sound", member, True)
     with pytest.raises(perm.Refused):
         s2.load({"values": [], "locks": {"me.nope": {"value": 1}}})
+
+
+# ---- settings: who may change what, by role and by agent ----
+
+P = perm.Principal
+PLANT = frozenset({"plant"})
+
+def who(role, kind="person", **k):
+    k.setdefault("desktops", PLANT)
+    if role == "Guest":
+        k.setdefault("expires", 4e9)
+    return P("u", role, kind=kind, owner="mo" if kind == "agent" else "", **k)
+
+def ok(f, *a, **k):
+    try:
+        f(*a, **k)
+        return True
+    except perm.Refused:
+        return False
+
+class Keep:
+    def __init__(self):
+        self.d, self.writes = {}, []
+    def read(self, k, w):
+        return self.d.get((k, w))
+    def write(self, k, w, v):
+        self.writes.append((k, w, v))
+        self.d[k, w] = v
+
+SCOPED = {"workspace": ("me.vlocal", None), "desktop": ("app.yield.thr", "plant"), "me": ("me.quiet", None)}
+VALUE = {"workspace": False, "desktop": 90, "me": True}
+CHANGES = {"Owner": {"workspace", "desktop", "me"}, "Admin": {"workspace", "desktop", "me"},
+           "Member": {"me"}, "Viewer": {"me"}, "Guest": {"me"}}
+
+@pytest.mark.parametrize("role", sorted(CHANGES))
+@pytest.mark.parametrize("kind", ["person", "agent"])
+def test_settings_role_scope_table(ledger, role, kind):
+    got = set()
+    for scope, (key, desk) in SCOPED.items():
+        s = Settings(ledger, {"Keycloak": Keep(), "AgentVerse": Keep()}, personal=True)
+        if ok(s.set, key, who(role, kind), VALUE[scope], desk):
+            got.add(scope)
+        else:
+            assert not s.history and not s.values
+    assert got == (CHANGES[role] if kind == "person" else set())
+
+@pytest.mark.parametrize("role", ["Member", "Viewer", "Guest"])
+def test_delegated_desktop_settings(ledger, role):
+    s = Settings(ledger, {}, personal=True)
+    p = who(role, admin_of=PLANT)
+    assert ok(s.set, "app.yield.thr", p, 90, "plant") == (role == "Member")
+    assert not ok(s.set, "me.vlocal", p, False)
+
+def test_ended_guest_reads_and_changes_no_setting(ledger):
+    s = Settings(ledger, {}, personal=True)
+    old = who("Guest", expires=1.0)
+    assert not ok(s.get, "me.quiet", old)
+    assert not ok(s.set, "me.quiet", old, True)

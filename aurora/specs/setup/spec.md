@@ -49,7 +49,7 @@ A person asks AURORA for any action of First-run wizard, company and just me pat
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide First-run wizard, company and just me paths: First-run wizard, company and just me paths.
+- **FR-001**: System MUST provide First-run wizard, company and just me paths.
 - **FR-002**: System MUST deliver First-run wizard, company and just me paths through this interface from the gap matrix: `/api/setup`, tailscale login, edge-host, done. Checked: GET `/api/setup` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:283`; PUT `/api/setup/done` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:286`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: company and just-me paths.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

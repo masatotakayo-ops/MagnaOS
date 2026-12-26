@@ -49,7 +49,7 @@ A person asks AURORA for any action of Unified inbox sorted by an agent (Outlook
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Unified inbox sorted by an agent (Outlook, Gmail, Teams, Zoom, Webex, Buzz): Unified inbox sorted by an agent (Outlook, Gmail, Teams, Zoom, Webex, Buzz).
+- **FR-001**: System MUST provide Unified inbox sorted by an agent (Outlook, Gmail, Teams, Zoom, Webex, Buzz).
 - **FR-002**: System MUST deliver Unified inbox sorted by an agent (Outlook, Gmail, Teams, Zoom, Webex, Buzz) through this interface from the gap matrix: Connectors register as MCP servers; Buzz `/query` for Buzz messages; vendor mail APIs (not in any clone). Checked: GET `/agents/api/inbox` (agent notices only) (public, behind proxy) `AgentVerse-OS/agents/src/main.rs:114`; Buzz POST `/query` (messages) (public) `buzz/crates/buzz-relay/src/router.rs:519`; Stalwart mail server (IMAP, JMAP) (app) `AgentVerse-OS/store/stalwart-mail/manifest.yaml:24`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. No Outlook, Gmail, Teams, Zoom, or Webex client.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

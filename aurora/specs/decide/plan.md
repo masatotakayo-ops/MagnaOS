@@ -2,7 +2,7 @@
 
 **Branch**: `003-decide` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.job`, `aurora_contracts.permissions`, `aurora_contracts.events`, `aurora_contracts.adapters.agentverse`, `aurora_contracts.adapters.noca`, `aurora_contracts.adapters.openshell`
+**Contracts**: `aurora_contracts.job`, `aurora_contracts.permissions`, `aurora_contracts.events`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`, `aurora_contracts.adapters.noca`, `aurora_contracts.adapters.openshell`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Decide is delivered by AgentVerse Inbox + NOCA and OpenShell approvals + AURORA 
 
 **Evidence** (from the gap matrix): `AgentVerse-OS/agents/src/main.rs:114`; `AgentVerse-OS/agents/src/api.rs:71`; `AgentVerse-OS/cloudd/src/api.rs:172`; `OpenShell/proto/openshell.proto:818`; `NOCA/agent/src/noca_agent/executor.py:139`; `NOCA/cmd/task.go:185`; `buzz/crates/buzz-core/src/kind.rs:709`
 
+**Search record**: `bench/reuse/decide.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AgentVerse Inbox + NOCA and OpenShell approvals + AURORA Decide service, pinned and adapted from outside.
+- II Adopt first: AgentVerse Inbox + NOCA and OpenShell approvals + AURORA Decide service; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

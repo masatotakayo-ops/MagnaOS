@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0055",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Re-ran we039/run.sh: trial merge 4 of 9, repaired 7 of 9, 383 of 393 with 144 of 144 breaks, and live NOCA pause then approve ran 1 command and stopped at verifying, as claimed; my own check ran its acceptance_test.py against the E0056 master, which passes S2 (so the forecast that an uncleared Admin still approves is already beaten by E0056, E0059, and E0060) and fails J1 and J2 only because the test calls E0050's follow() rather than E0051's bridge, leaving the Ask-accepts-0-of-57-adapter-phrases operability gap as its one new, useful finding; the merge and repair themselves are superseded by E0056."
+  },
+  {
+   "id": "E0056",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0053", "E0051"],
+   "reason": "Re-ran model.py on an empty copy: 440 of 450 passed (10 drift skips), 21 contracts, 171 of 171 breaks, as claimed; my own checks ran the two independent probes from E0059 and E0060 against this master and got 0 of 10 and 0 of 7 leaks (control still admitted), and the master carries E0048 (identity 25 of 25 breaks), E0044 dot-file refusals, E0049 analyze, E0054 Ask, and E0051 NOCA resume. LEAD: this master should lead because it is the only package that merges the NOCA, analyze, Ask, front, and clearance work and runs clean. Still missing or in conflict: lock() and undo() still stamp src 'settings' (E0057's test fails here and its apply.py fixes it to 454 passed, 10 skipped), unread reuse candidates are not decided (E0058), Ask cannot phrase adapter operations (E0055 O1), state is lost on restart, and no live Buzz, LiveKit, Keycloak, or cloudd ran."
+  },
+  {
+   "id": "E0057",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran wfa64/run.sh: new test fails on unpatched E0054 (1 failed, 6 passed), patched E0054 gives 319 of 328 with 108 of 108 breaks, and the plain merge fails 1 test as the author says (needs the one test line); my own check put test_source.py on the E0056 master, where it also fails because lock() stamps src 'settings', and after apply.py the whole suite gives 454 passed and 10 skipped, so the repair closes the open source slot on the newest master too."
+  },
+  {
+   "id": "E0058",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran w5c05/run.sh: 3 of 4 new tests fail on the base, 0 analyze findings, 1021 of 1021 plants, 305 of 313 with 92 of 92 breaks, 313 of 313 with clones, and each of 4 planted data breaks fails a test, as claimed; my own check opened every cited file in reuse_ev and found 35 of 35 evidence lines match the quoted text at the stated line, and the 5 adopted repositories' licence files read Apache 2.0 or MIT as recorded, which closes the unread-candidates slot and moves V6 (limits stand: verdicts rest on one passage each, no candidate was run)."
+  },
+  {
+   "id": "E0059",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran wfaac/run.sh: E0053 master 10 of 10 reach the relay, repaired 0 of 10, 389 passed and 8 skipped, as claimed; my own check ran E0060's different probe (7 cases plus a cleared control) on this repaired master and got 0 of 7 allowed with the control still reaching the component, so the law survives another author's cases; it closes the clearance slot, though E0060 and the E0056 master land the same rule in parallel."
+  },
+  {
+   "id": "E0060",
+   "reproduced": true,
+   "redundant_with": "E0059",
+   "gain": 1,
+   "kills": [],
+   "reason": "Rebuilt the patched copy from E0053 with edit.py: probe 7 of 7 allowed before and 0 of 7 after with the cleared control admitted, suite 396 passed and 8 skipped, and the buzz break 'if not area and level' that run.out missed is now caught (8 of 8 on check.py --only adapters/buzz), as breaks.out says; my own check ran E0059's 10-case probe on this patch and got 0 of 10, so it is sound but states the same law as E0059 in the same round, with label-voiding as its only extra."
+  }
+ ]
+}

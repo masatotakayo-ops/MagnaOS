@@ -2,7 +2,7 @@
 
 **Branch**: `014-vscode` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -32,10 +32,12 @@ VS Code in project tools is delivered by AgentVerse workspace template (code-ser
 
 **Evidence** (from the gap matrix): `AgentVerse-OS/templates/incus/main.tf:207`; `ev/proof/chains.txt`; `AgentVerse-OS/templates/incus/main.tf:5`
 
+**Search record**: `bench/reuse/vscode.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AgentVerse workspace template (code-server), pinned and adapted from outside.
+- II Adopt first: AgentVerse workspace template (code-server); adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

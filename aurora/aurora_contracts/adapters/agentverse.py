@@ -6,16 +6,24 @@ from .base import Adapter, Op
 
 NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 
+def hidden(parts):
+    # agentd resolves a relative path against the engine's HOME (agentd/src/fs.rs:29), so ".claude/settings.json" is the
+    # same file as "~/.claude/settings.json". Engine permissions, hooks, keys, and shell start files are all dot
+    # names. Refusing every dot name also refuses .gitignore: deny by default.
+    return any(p.startswith(".") and p not in (".", "..") for p in parts)
+
 def safe_path(root, rel):
     """Stay inside the project, following symlinks, including dangling ones (E0014)."""
     # agentd trims the path and expands "~" (agentd/src/fs.rs:27-33), so check what agentd will see.
     if (not isinstance(rel, str) or not rel or rel != rel.strip() or rel.startswith(("/", "~"))
-            or "\0" in rel or ".." in rel.split("/")):
+            or "\0" in rel or ".." in rel.split("/") or hidden(rel.split("/"))):
         raise perm.Refused("path must be relative and inside the project")
     base = os.path.realpath(root)
     full = os.path.realpath(os.path.join(base, rel))
     if full != base and not full.startswith(base + os.sep):
         raise perm.Refused("path leaves the project through a link")
+    if hidden(os.path.relpath(full, base).split(os.sep)):
+        raise perm.Refused("path reaches a hidden file through a link")
     return full
 
 class AgentVerse(Adapter):
@@ -37,11 +45,11 @@ class AgentVerse(Adapter):
 
     def __init__(self, transport, gate, ledger, project_root):
         super().__init__(transport, gate, ledger)
-        self.project_root = project_root   # name -> directory of that project's files
+        self.project_root = project_root   # name -> AURORA's view of that project's agentd HOME, nothing narrower
 
     def validate(self, op, args):
         for k in ("name", "session"):
-            if k in args and not NAME.match(str(args[k])):
+            if k in args and not NAME.fullmatch(str(args[k])):
                 raise perm.Refused("bad %s" % k)
         # remember, scope, and permissions are never accepted: a standing permission would skip the gate.
         if op.name == "answer_permission" and args["behavior"] not in ("allow", "deny"):

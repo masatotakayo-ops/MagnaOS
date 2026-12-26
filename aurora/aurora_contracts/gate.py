@@ -32,7 +32,7 @@ class Gate:
         return max(ours, theirs, key=_ORDER.get)
 
     def pass_through(self, p, op, args, effect, desktop, screen=None, approval=None, **kw):
-        perm.check(p, effect, desktop, **kw)
+        labels = perm.check(p, effect, desktop, **kw)
         v = self.verdict(effect, screen)
         if v == BLOCK:
             raise perm.Refused("blocked by the safety gate")
@@ -44,7 +44,7 @@ class Gate:
                 return
             raise perm.Refused("approval does not match this action, or was already used")
         item = {"id": "D%d" % next(self._n), "summary": op, "effect": effect,
-                "desktop": desktop, "requester": p.id, "owner": p.owner or p.id, "digest": key}
+                "desktop": desktop, "requester": p.id, "owner": p.owner or p.id, "digest": key, "labels": sorted(set(labels))}
         self.pending[item["id"]] = item
         raise Held(item)
 
@@ -54,6 +54,8 @@ class Gate:
             raise perm.Refused("nothing to approve")
         if not perm.may_approve(approver, item["owner"], item["effect"], item["desktop"]):
             raise perm.Refused("this person may not approve it")
+        if not all(perm.cleared(approver, c) for c in item["labels"]):
+            raise perm.Refused("the approver is not cleared for what this action touches")
         del self.pending[item_id]
         token = "ok-" + item_id
         self._approved[token] = (item["digest"], item["requester"], item["desktop"])

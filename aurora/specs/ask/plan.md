@@ -2,7 +2,7 @@
 
 **Branch**: `001-ask` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.job`, `aurora_contracts.events`, `aurora_contracts.permissions`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.job`, `aurora_contracts.events`, `aurora_contracts.permissions`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Ask AURORA is delivered by AgentVerse + AURORA Ask service. Today the gap matrix
 
 **Evidence** (from the gap matrix): `AgentVerse-OS/cloudd/src/api.rs:171`; `AgentVerse-OS/agents/src/main.rs:137`; `AgentVerse-OS/agents/src/main.rs:146`
 
+**Search record**: `bench/reuse/ask.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AgentVerse + AURORA Ask service, pinned and adapted from outside.
+- II Adopt first: AgentVerse + AURORA Ask service; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

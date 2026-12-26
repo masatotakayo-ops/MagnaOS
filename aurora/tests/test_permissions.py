@@ -100,3 +100,108 @@ def test_member_approves_their_own_agents_hold(member):
     with pytest.raises(Held) as h:
         g.pass_through(bot, "mail.send", {}, "send", "plant")
     g.pass_through(bot, "mail.send", {}, "send", "plant", approval=g.approve(h.value.item["id"], member))
+
+
+# ---- every role, people and agents. The expected tables are written out, not derived from the code. ----
+E = "read write send delete pay access credential outside_write".split()
+ALL, NO_ACCESS = set(E), set(E) - {"access"}
+MAY = {("Owner", "person"): ALL, ("Admin", "person"): ALL, ("Member", "person"): NO_ACCESS,
+       ("Viewer", "person"): {"read"}, ("Guest", "person"): {"read", "write"},
+       ("Owner", "agent"): set(), ("Admin", "agent"): set(), ("Member", "agent"): NO_ACCESS,
+       ("Viewer", "agent"): {"read"}, ("Guest", "agent"): {"read", "write"}}
+SOON = 4e9
+
+def who(role, kind="person", **k):
+    k.setdefault("desktops", PLANT)
+    if role == "Guest":
+        k.setdefault("expires", SOON)
+    return P("u", role, kind=kind, owner="mo" if kind == "agent" else "", **k)
+
+def ok(f, *a, **k):
+    try:
+        f(*a, **k)
+        return True
+    except perm.Refused:
+        return False
+
+@pytest.mark.parametrize("role,kind", sorted(MAY))
+def test_role_effect_desktop_table(role, kind):
+    p = who(role, kind)
+    assert {e for e in E if ok(perm.check, p, e, "plant")} == MAY[role, kind]
+    elsewhere = MAY[role, kind] if role == "Owner" else set()
+    assert {e for e in E if ok(perm.check, p, e, "finance")} == elsewhere
+
+@pytest.mark.parametrize("role,extra", [("Member", {"access"}), ("Viewer", set()), ("Guest", set())])
+def test_delegated_admin_never_lifts_a_viewer_or_guest(role, extra):
+    p = who(role, admin_of=PLANT)
+    assert {e for e in E if ok(perm.check, p, e, "plant")} == MAY[role, "person"] | extra
+    assert perm.may_approve(p, "someone", "send", "plant") == (role == "Member")
+
+def test_who_may_approve_table():
+    for role, kind in MAY:
+        got = perm.may_approve(who(role, kind), "u", "send", "plant")
+        assert got == (kind == "person" and role in ("Owner", "Admin", "Member")), (role, kind)
+
+def test_unknown_kind_or_bad_label_is_refused_not_crashed():
+    assert not ok(perm.check, who("Member", "Agent"), "read", "plant")
+    for bad in ("secret", "Personnel: open", ": confidential", None, 3):
+        assert not ok(perm.check, who("Member"), "read", "plant", data_class=bad)
+    assert not ok(perm.check, who("Member", clearance="Personnel: restricted"), "read", "plant", data_class="internal")
+
+def test_an_ended_guest_is_refused_with_no_clock_passed():
+    assert not ok(perm.check, who("Guest", expires=1.0), "read", "plant")
+
+PER, AUDIT = "Personnel: confidential", "Audit: confidential"
+
+def test_areas_do_not_open_each_other():
+    nora = who("Member", clearance="restricted", grants=frozenset({PER}))
+    assert ok(perm.check, nora, "read", "plant", data_class=PER)
+    assert not ok(perm.check, nora, "read", "plant", data_class=AUDIT)
+    both = perm.classify_output(["open", PER, AUDIT])
+    assert both == (AUDIT, PER)
+    cleared_both = who("Member", grants=frozenset({PER, AUDIT}))
+    assert ok(perm.check, cleared_both, "read", "plant", data_class=both)
+    for target in ("open", PER, AUDIT, "restricted"):
+        assert not ok(perm.check, cleared_both, "write", "plant", data_class=both, target_class=target), target
+    assert perm.classify_output(["internal", PER]) == PER
+
+def test_what_an_agent_is_cleared_for_taints_what_it_writes():
+    bot = who("Member", "agent", grants=frozenset({PER}))
+    assert ok(perm.check, bot, "write", "plant", target_class=PER)
+    for target in ("open", "internal", AUDIT, "confidential"):
+        assert not ok(perm.check, bot, "write", "plant", target_class=target), target
+    high = who("Member", "agent", clearance="confidential")
+    assert not ok(perm.check, high, "write", "plant", target_class="open")
+
+def test_a_guest_is_never_cleared_for_anything_classified():
+    g = who("Guest", clearance="restricted", grants=frozenset({PER}))
+    for c in ("internal", "confidential", PER):
+        assert not ok(perm.check, g, "read", "plant", data_class=c), c
+    assert ok(perm.check, g, "read", "plant")
+
+def test_reading_a_place_needs_its_label():
+    assert not ok(perm.check, who("Member"), "read", "plant", target_class=PER)
+    assert ok(perm.check, who("Member", grants=frozenset({PER})), "read", "plant", target_class=PER)
+
+def test_entering_a_place():
+    open_place, private = perm.Place("plant"), perm.Place("plant", private=True)
+    invited = perm.Place("plant", members=frozenset({"u"}))
+    assert ok(perm.enter, who("Member"), "plant", open_place)
+    assert not ok(perm.enter, who("Member"), "plant", None)
+    assert not ok(perm.enter, who("Member"), "plant", perm.Place("finance"))
+    assert not ok(perm.enter, who("Owner"), "plant", private)
+    assert not ok(perm.enter, who("Guest"), "plant", open_place)
+    assert ok(perm.enter, who("Guest"), "plant", invited)
+
+@pytest.mark.parametrize("approver", [perm.Principal("mo", "Member", desktops=frozenset({"plant"})),
+    perm.Principal("boss", "Owner"), perm.Principal("ad", "Admin", desktops=frozenset({"plant"}))], ids=["member", "owner", "admin"])
+def test_the_gate_refuses_an_approver_below_what_the_action_touches(approver):
+    from aurora_contracts.gate import Gate, Held
+    bot = perm.Principal("bot", "Member", kind="agent", owner="mo", desktops=frozenset({"plant"}),
+                         grants=frozenset({"Personnel: confidential"}))
+    g = Gate()
+    with pytest.raises(Held) as h:
+        g.pass_through(bot, "x.send", {}, "send", "plant", data_class="open", target_class="Personnel: confidential")
+    with pytest.raises(perm.Refused):
+        g.approve(h.value.item["id"], approver)
+    assert g._approved == {}

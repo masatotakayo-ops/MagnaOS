@@ -49,7 +49,7 @@ A person asks AURORA for any action of App Store of 978 apps with install, links
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide App Store of 978 apps with install, links, snapshots, repair: App Store of 978 apps with install, links, snapshots, repair.
+- **FR-001**: System MUST provide App Store of 978 apps with install, links, snapshots, repair.
 - **FR-002**: System MUST deliver App Store of 978 apps with install, links, snapshots, repair through this interface from the gap matrix: App install, repair, snapshots, links.
 - **FR-003**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.
 - **FR-004**: Every effect MUST pass the one safety gate, and an unauthenticated call MUST be refused.

@@ -49,7 +49,7 @@ A person asks AURORA for any action of Every app fully operable by asking AURORA
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Every app fully operable by asking AURORA and by voice: Every app fully operable by asking AURORA and by voice.
+- **FR-001**: System MUST provide Every app fully operable by asking AURORA and by voice.
 - **FR-002**: System MUST deliver Every app fully operable by asking AURORA and by voice through this interface from the gap matrix: Drives apps via MCP, NOCA workers, and the HTTP APIs behind the proxy. Checked: GET,POST `/api/projects/{name}/mcp` (registers an AURORA MCP server per project) (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:168`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. AgentVerse states it is not voice controlled.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

@@ -58,3 +58,12 @@
 - 2026-12-26 02:52  round 9 settled: +6 accepted, 0 rejected, 1 retired, score 100.0
 - 2026-12-26 02:52  round 10 planned: {'EXP': 2, 'MICRO': 1, 'THEO': 2, 'PRED': 1}
 - 2026-12-26 04:25  round 10 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 04:57  round 10 verdicts applied: +4 accepted, 2 rejected, 2 retired
+- 2026-12-26 04:57  leading master set to E0056 by the orchestrator
+- 2026-12-26 05:00  round 10 settled: +4 accepted, 2 rejected, 2 retired, score 91.7 - GATE DUE
+- 2026-12-26 05:10  gate G2 review 2: PASSED (7/7)
+- 2026-12-26 05:20  purpose test at G3: 1 met, 2 met, 3 met
+- 2026-12-26 05:21  sealed checks for G3: 4 lab, 12 validation, 12 sealed
+- 2026-12-26 05:21  charter amended: G3 opened: base master, slice package, mocks
+- 2026-12-26 05:21  framed gate G3 SLICE
+- 2026-12-26 05:21  round 11 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

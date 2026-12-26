@@ -49,7 +49,7 @@ A person asks AURORA for any action of Desktops (Plant, Finance, Personal) with 
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Desktops (Plant, Finance, Personal) with their own apps, agents, groups, windows: Desktops (Plant, Finance, Personal) with their own apps, agents, groups, windows.
+- **FR-001**: System MUST provide Desktops (Plant, Finance, Personal) with their own apps, agents, groups, windows.
 - **FR-002**: System MUST deliver Desktops (Plant, Finance, Personal) with their own apps, agents, groups, windows through this interface from the gap matrix: `/api/projects`, `/api/agents/layout`. Checked: GET,PUT `/api/agents/layout` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:238`; GET,POST `/api/projects` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:133`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. No grouping of projects, apps, agents, and windows.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

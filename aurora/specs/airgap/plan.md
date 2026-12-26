@@ -2,7 +2,7 @@
 
 **Branch**: `044-airgap` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.settings`, `aurora_contracts.job`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.settings`, `aurora_contracts.job`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Air-gapped mode with signed offline bundles is delivered by AgentVerse updates +
 
 **Evidence** (from the gap matrix): `AgentVerse-OS/cloudd/src/api.rs:291`
 
+**Search record**: `bench/reuse/airgap.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AgentVerse updates + AURORA air-gap service, pinned and adapted from outside.
+- II Adopt first: AgentVerse updates + AURORA air-gap service; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

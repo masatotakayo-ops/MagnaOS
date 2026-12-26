@@ -2,7 +2,7 @@
 
 **Branch**: `019-opcap` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.events`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.events`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -14,7 +14,7 @@ Operability layer is delivered by AURORA operability service. Today the gap matr
 
 **Primary Dependencies**: AURORA operability service
 
-**Storage**: The store of the adopted part; AURORA records keyed by the job model
+**Storage**: AURORA's own records on the company's server, keyed by the job model
 
 **Testing**: pytest against the contracts named above
 
@@ -44,7 +44,7 @@ Operability layer is delivered by AURORA operability service. Today the gap matr
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AURORA operability service, pinned and adapted from outside.
+- II Adopt first: no adopted part is named for this feature. AURORA writes AURORA operability service only after the reuse-first search is judged.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

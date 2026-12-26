@@ -49,7 +49,7 @@ A person asks AURORA for any action of Five-question safety gate on every effect
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Five-question safety gate on every effect: Five-question safety gate on every effect.
+- **FR-001**: System MUST provide Five-question safety gate on every effect.
 - **FR-002**: System MUST deliver Five-question safety gate on every effect through this interface from the gap matrix: SafetyGate.check; NOCA approval_required; AgentVerse session permission; Hover questions ported to a local model. Checked: OpenShell EvaluateHttpRequest middleware (public) `OpenShell/proto/supervisor_middleware.proto:42`; POST session permission (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:172`; Freefall confirm.request (public) `freefall/protocol/freefall-protocol.v1.json:108`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: one gate on every effect.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

@@ -25,7 +25,7 @@ def test_nocas_own_parser_accepts_every_command_we_build(monkeypatch):
     from aurora_contracts.adapters import Noca
     ad = Noca(None, None, None)
     values = {"task_id": "t1", "query": "-x open mail", "mode": "sequential", "after": 0,
-              "request_id": "r1", "decision": "approve"}
+              "request_id": "r1", "decision": "approve", "answer": "the second one"}
     for op in ad.ops:
         argv = ad.build(op, {k: values[k] for k in op.params})["argv"][1:]
         ns = cli.build_parser().parse_args(argv)
@@ -76,3 +76,27 @@ def test_every_payload_the_running_mockup_emits_passes(tmp_path):
     assert len({e["type"] for e in seen}) >= 25
     for e in seen:
         check_payload(e["type"], e["data"])
+
+@pytest.mark.skipif(not CLONES, reason="set AURORA_CLONES")
+def test_buzz_still_caps_people_not_agents_and_opens_streams_by_default():
+    def read(path):
+        with open(os.path.join(CLONES, "buzz", "crates", path)) as f:
+            return f.read()
+    from aurora_contracts.adapters import buzz
+    dm = read("buzz-db/src/store/dm.rs")
+    assert "pub const MAX_DM_PEOPLE: usize = %d;" % buzz.MAX_DM_PEOPLE in dm
+    assert "!agents.contains(**pk)" in dm and "participants.len() == 2 && participants.contains" in dm
+    assert "a group's members must be people, not agents" in read("buzz-relay/src/handlers/groups.rs")
+    assert "| Self::Group => {\n                ChannelVisibility::Open" in read("buzz-core/src/channel.rs")
+@pytest.mark.skipif(not CLONES, reason="set AURORA_CLONES; needs NOCA's Python packages in the uv cache")
+def test_a_real_noca_worker_asks_is_approved_and_resumes():
+    """Real NOCA agent and CLI, stub model: approve writes the file, deny does not."""
+    path = run_out(os.path.join(HERE, "tools", "nocapath.py")).strip()
+    r = subprocess.run([sys.executable, "-B", "-c", "import noca_agent.store"], capture_output=True,
+                       env=dict(os.environ, PYTHONPATH=path))
+    if r.returncode:
+        pytest.skip("NOCA's packages are not on this machine")
+    run(os.path.join(HERE, "tools", "noca_live.py"), HERE)
+
+def run_out(*argv):
+    return subprocess.run([sys.executable, "-B"] + list(argv), capture_output=True, text=True, check=True).stdout

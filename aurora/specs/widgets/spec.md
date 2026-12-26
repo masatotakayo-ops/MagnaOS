@@ -49,7 +49,7 @@ A person asks AURORA for any action of Desktop widgets without opening the scree
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Desktop widgets: Desktop widgets.
+- **FR-001**: System MUST provide Desktop widgets.
 - **FR-002**: System MUST deliver Desktop widgets through this interface from the gap matrix: GET `/api/widgets/feed`; AURORA service calls `AgentVerse-OS/cloudd/src/api.rs:270`. Checked: Svelte widget registry, no plugin interface (internal) `AgentVerse-OS/desktop/src/lib/widgets.svelte.ts:7`; GET `/api/widgets/feed` (data only) (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:270`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: a run here and the AURORA look.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

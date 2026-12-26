@@ -27,3 +27,26 @@ def test_a_plan_that_claims_an_open_adoption_as_made_fails(tmp_path):
     plan = tmp_path / "s" / "inbox" / "plan.md"
     plan.write_text(plan.read_text().replace("**Decision**: Not adopted.", "**Decision**: Adopted."))
     assert l3(tmp_path / "s").returncode == 1
+
+def tool(*args):
+    return subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", args[0]), *args[1:]], capture_output=True, text=True)
+
+def test_analyze_finds_no_contradiction_and_the_saved_output_is_current():
+    r = tool("analyze.py")
+    assert r.returncode == 0 and "findings: 0; critical: 0" in r.stdout, r.stdout + r.stderr
+    with open(os.path.join(ROOT, "spec", "analyze.txt")) as f:
+        assert f.read() == r.stdout
+
+def test_every_plant_against_analyze_is_caught():
+    r = tool("plant.py")
+    assert r.returncode == 0 and "total caught 1021 of 1021" in r.stdout, r.stdout + r.stderr
+
+def test_the_generator_reproduces_the_specs(tmp_path):
+    r = tool("gen.py", str(tmp_path / "s"))
+    assert r.returncode == 0, r.stderr
+    for base, _, files in os.walk(os.path.join(ROOT, "specs")):
+        for name in files:
+            here = os.path.join(base, name)
+            made = tmp_path / "s" / os.path.relpath(here, os.path.join(ROOT, "specs"))
+            with open(here) as f:
+                assert made.read_text() == f.read(), here

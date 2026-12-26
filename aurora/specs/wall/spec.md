@@ -49,7 +49,7 @@ A person asks AURORA for any action of Workforce wall of all workers without ope
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Workforce wall of all workers: Workforce wall of all workers.
+- **FR-001**: System MUST provide Workforce wall of all workers.
 - **FR-002**: System MUST deliver Workforce wall of all workers through this interface from the gap matrix: GET `/api/vms`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: the AURORA wall service that joins VM, sandbox, and task records.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

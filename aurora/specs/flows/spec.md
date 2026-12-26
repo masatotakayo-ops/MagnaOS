@@ -49,7 +49,7 @@ A person asks AURORA for any action of Workflows and routines by schedule, webho
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Workflows and routines by schedule, webhook, or event: Workflows and routines by schedule, webhook, or event.
+- **FR-001**: System MUST provide Workflows and routines by schedule, webhook, or event.
 - **FR-002**: System MUST deliver Workflows and routines by schedule, webhook, or event through this interface from the gap matrix: GET and POST `/agents/api/routines`, run, token; `/agents/api/hooks/{token}`.
 - **FR-003**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.
 - **FR-004**: Every effect MUST pass the one safety gate, and an unauthenticated call MUST be refused.

@@ -11,8 +11,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ADAPTERS = "base agentverse noca openshell freefall skyfall hover buzz livekit keycloak tauri nemo livekit_agents".split()
 # contract -> the test file that must fail when it breaks. A module not listed here fails the run.
-TESTS = dict({"job": "job", "events": "events", "settings": "settings", "permissions": "permissions", "gate": "permissions",
-              "front": "front", "constitution": "constitution", "specs": "specs"},
+TESTS = dict({"ask": "ask", "job": "job", "events": "events", "settings": "settings", "permissions": "permissions", "gate": "permissions",
+              "front": "front", "identity": "identity", "constitution": "constitution", "specs": "specs"},
              **{"adapters/" + n: "adapters" for n in ADAPTERS})
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST", "PYTHON", "AURORA_"))}
 ENV["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"

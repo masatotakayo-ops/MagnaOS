@@ -12,6 +12,8 @@ SCOPES = ("device", "me", "desktop", "workspace")
 OWNERS = ("AURORA", "AgentVerse", "Keycloak", "Buzz", "LiveKit", "NOCA", "Tauri", "Freefall", "Skyfall")
 PERSONAL = ("me", "device")
 BOSSES = ("Owner", "Admin")
+SOURCES = ("settings", "ask")  # where a person's change came from; history and the ledger keep it
+MINUTES = ("me.quietFrom", "me.quietTo")    # minutes after midnight
 FIXED = {"aur.gate": True}       # one safety gate: no person, lock, or stored state turns it off
 TYPES = {"bool": (bool,), "int": (int,), "float": (int, float), "str": (str,)}
 
@@ -26,6 +28,8 @@ def check_value(key, value):
         raise perm.Refused("%s is one of %s" % (key, s["options"]))
     if "min" in s and not s["min"] <= value <= s["max"]:
         raise perm.Refused("%s is between %s and %s" % (key, s["min"], s["max"]))
+    if key in MINUTES and not 0 <= value <= 1439:
+        raise perm.Refused("%s is a time of day, 0 to 1439 minutes" % key)
     if key in FIXED and value != FIXED[key]:
         raise perm.Refused("the safety gate cannot be turned off")
 
@@ -71,8 +75,7 @@ class Settings:
         s = CATALOG.get(key)
         if s is None:
             raise perm.Refused("unknown setting: %s" % key)
-        if p is None or not p.authenticated:
-            raise perm.Refused("not signed in")
+        perm.signed_in(p)
         if s["scope"] == "desktop":
             where = desktop or (key.split(".")[1] if key.startswith("desk.") else "")
             if not where:
@@ -123,15 +126,15 @@ class Settings:
     def _slot(self, key, p, desktop):
         s, where = self._where(key, p, desktop)
         scope = s["scope"]
-        admin = p.role in BOSSES or (scope == "desktop" and where in p.admin_of)
+        admin = p.role in BOSSES or (scope == "desktop" and perm.delegated(p, where))
         if (s["adminOnly"] or scope in ("workspace", "desktop")) and not admin:
             raise perm.Refused("only an admin changes this")
         if p.kind == "agent":
             raise perm.Refused("an agent asks for a change; a person applies it")
         return s, where
 
-    def set(self, key, p, value, desktop=None):
-        return self._change(key, p, value, desktop, policy=False)
+    def set(self, key, p, value, desktop=None, src="settings"):
+        return self._change(key, p, value, desktop, policy=False, src=src)
 
     def reset(self, key, p, desktop=None):
         s, _where = self._where(key, p, desktop)
@@ -140,7 +143,7 @@ class Settings:
     def lock(self, key, p, value, desktop=None):
         if p is None or p.role not in BOSSES:
             raise perm.Refused("only an admin locks")
-        n = self._change(key, p, value, desktop, policy=True)
+        n = self._change(key, p, value, desktop, policy=True, src="settings")
         self.locks[key] = {"value": value, "by": p.id}
         self._persist()
         return n
@@ -155,7 +158,10 @@ class Settings:
                          data={"key": key, "from": value, "to": value, "src": "unlock"})
         self._persist()
 
-    def _change(self, key, p, value, desktop, policy):
+    def admit(self, key, p, value, desktop=None, src="settings", policy=False):
+        """Every refusal a change can meet before anything is written."""
+        if src not in SOURCES:
+            raise perm.Refused("unknown source: %s" % src)
         s, where = self._slot(key, p, desktop)
         check_value(key, value)
         lk = self.locks.get(key)
@@ -164,6 +170,10 @@ class Settings:
             # setting's lock covers everyone, so it moves only through lock()
             if p.role not in BOSSES or (s["scope"] in PERSONAL and value != lk["value"]):
                 raise perm.Refused("locked by an admin")
+        return s, where, lk
+
+    def _change(self, key, p, value, desktop, policy, src):
+        s, where, lk = self.admit(key, p, value, desktop, src, policy)
         was = lk["value"] if lk else self._held(key, where)
         if s["owner"] == "AURORA":
             self.values[(key, where)] = value
@@ -171,15 +181,22 @@ class Settings:
             self._part(s["owner"]).write(key, where, value)   # a failed write changes nothing
         if lk:
             self.locks[key] = {"value": value, "by": p.id}
-        self.history.append((key, where, was, value))
-        self._note(p.id, key, where, was, value, "settings")
+        self.history.append((key, where, was, value, src))
+        self._note(p.id, key, where, was, value, src)
         self._persist()
         return len(self.history) - 1
 
-    def undo(self, n, p):
-        key, where, old, new = self.history[n]
+    def undoable(self, n, p, src="settings"):
+        """Refuse now what undo(n) would refuse; else (key, old value, desktop)."""
+        key, where, old, new, _src = self.history[n]
         if CATALOG[key]["scope"] in PERSONAL and (p is None or where != p.id):
             raise perm.Refused("only its owner undoes a personal setting")
         if (self.locks[key]["value"] if key in self.locks else self._held(key, where)) != new:
             raise perm.Refused("changed since; undo the later change first")
-        return self.set(key, p, old, where if CATALOG[key]["scope"] == "desktop" else None)
+        desk = where if CATALOG[key]["scope"] == "desktop" else None
+        self.admit(key, p, old, desk, src)
+        return key, old, desk
+
+    def undo(self, n, p, src="settings"):
+        key, old, desk = self.undoable(n, p, src)
+        return self.set(key, p, old, desk, src=src)

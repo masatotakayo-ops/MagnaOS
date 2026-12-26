@@ -49,7 +49,7 @@ A person asks AURORA for any action of Notification channels without opening the
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Notification channels: Notification channels.
+- **FR-001**: System MUST provide Notification channels.
 - **FR-002**: System MUST deliver Notification channels through this interface from the gap matrix: GET and POST `/agents/api/notify/channels`, test; AURORA service calls `AgentVerse-OS/agents/src/main.rs:166`. Checked:.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: a run here.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

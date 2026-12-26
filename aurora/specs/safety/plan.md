@@ -2,7 +2,7 @@
 
 **Branch**: `028-safety` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.adapters.hover`, `aurora_contracts.adapters.noca`, `aurora_contracts.adapters.openshell`, `aurora_contracts.adapters.freefall`, `aurora_contracts.adapters.nemo`
+**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.hover`, `aurora_contracts.adapters.noca`, `aurora_contracts.adapters.openshell`, `aurora_contracts.adapters.freefall`, `aurora_contracts.adapters.nemo`
 
 ## Summary
 
@@ -18,7 +18,7 @@ Five-question safety gate on every effect is delivered by Freefall SafetyGate + 
 
 **Testing**: pytest against the contracts named above
 
-**Target Platform**: The company's Linux server
+**Target Platform**: The company's Linux server, plus the member's own device (macOS and phone parts not run here)
 
 **Project Type**: AURORA service or glue outside the adopted part
 
@@ -32,10 +32,12 @@ Five-question safety gate on every effect is delivered by Freefall SafetyGate + 
 
 **Evidence** (from the gap matrix): `ev/pytest.txt`; `freefall/src/freefall/safety/gate.py:2358`; `freefall/src/freefall/safety/gate.py:2903`; `AgentVerse-OS/cloudd/src/api.rs:172`; `hover/src-rust/src/decision.rs:61`; `OpenShell/proto/supervisor_middleware.proto:42`; `freefall/protocol/freefall-protocol.v1.json:108`
 
+**Search record**: `bench/reuse/safety.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: Freefall SafetyGate + AURORA safety gate, pinned and adapted from outside.
+- II Adopt first: Freefall SafetyGate + AURORA safety gate; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

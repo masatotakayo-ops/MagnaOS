@@ -2,7 +2,7 @@
 
 **Branch**: `022-teach` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.job`, `aurora_contracts.permissions`, `aurora_contracts.adapters.freefall`, `aurora_contracts.adapters.noca`
+**Contracts**: `aurora_contracts.job`, `aurora_contracts.permissions`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.freefall`, `aurora_contracts.adapters.noca`
 
 ## Summary
 
@@ -18,7 +18,7 @@ Teach by showing is delivered by Freefall routines + NOCA replay + AURORA record
 
 **Testing**: pytest against the contracts named above
 
-**Target Platform**: The company's Linux server
+**Target Platform**: The company's Linux server, plus the member's own device (macOS and phone parts not run here)
 
 **Project Type**: AURORA service or glue outside the adopted part
 
@@ -32,10 +32,12 @@ Teach by showing is delivered by Freefall routines + NOCA replay + AURORA record
 
 **Evidence** (from the gap matrix): `ev/pytest.txt`; `freefall/src/freefall/tasks/routines.py:166`; `freefall/src/freefall/server/dispatch.py:773`; `freefall/protocol/freefall-protocol.v1.json:101`; `NOCA/cmd/task.go:101`
 
+**Search record**: `bench/reuse/teach.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: Freefall routines + NOCA replay + AURORA recorder, pinned and adapted from outside.
+- II Adopt first: Freefall routines + NOCA replay + AURORA recorder; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

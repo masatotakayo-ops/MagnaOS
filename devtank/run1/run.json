@@ -5,10 +5,10 @@
  "seed": 101,
  "mode": "full",
  "cells": 6,
- "gate": 1,
- "round": 10,
- "gate_round": 2,
- "phase": "referee",
+ "gate": 2,
+ "round": 11,
+ "gate_round": 1,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -172,17 +172,27 @@
    "retired": 1,
    "score": 100.0,
    "explore": false
+  },
+  {
+   "round": 10,
+   "gate": "G2",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 1,
+    "THEO": 2,
+    "PRED": 1
+   },
+   "accepted": 4,
+   "rejected": 2,
+   "retired": 2,
+   "score": 91.7,
+   "explore": false
   }
  ],
  "explore_left": 0,
- "charter_sha": "71326249b48e2f72",
- "open_questions": [
-  "The current contracts master records a setting change without saying where it came from (the settings app, a request in words, a policy, or an undo). History tuples hold key, place, old, and new only. Add a source to every recorded change and to setting.changed, carry in the request-in-words path that turns 'turn on quiet hours at 10 pm' into an admitted change list, and write a test that fails when the source is dropped or wrong.",
-  "In the current master the safety gate lets a person approve an action without checking that person's clearance for the data the action touches, and adding a member to a group never checks the joiner's clearance. Close both: an approver below the action's label is refused, and a member add into a restricted or confidential group is refused unless the joiner is cleared, with tests for people and agents that reach a socket mock zero times.",
-  "The NOCA adapter in the current master cannot resume a worker after a person approves, because NOCA's respond only records the answer. Merge a working approve, deny, and resume path into the master so a held worker becomes a Decide item, runs nothing until decided, resumes, and stops at verifying, and so paused or interrupted workers map to job states. Show tests that fail on the old adapter.",
-  "Several missing-row plans reject or leave open a partial-fit candidate while other permissive search results were never read (for example six for the Teams, Zoom, and Webex connectors, five for calendar). For the rows with unread results, read the best two candidates in the clones, record licence and what each delivers with file and line evidence, and turn every 'adopting that part is still open' into a decision with a reason."
- ],
- "gate_fails": 1,
+ "charter_sha": "5afd172ae4998f02",
+ "open_questions": [],
+ "gate_fails": 0,
  "next_id": 61,
  "lab": {
   "G1": [
@@ -218,6 +228,24 @@
    },
    {
     "check": "The test suite runs with one command from an empty checkout of the contracts master and prints pass counts",
+    "id": "L4"
+   }
+  ],
+  "G3": [
+   {
+    "check": "One command starts the slice from an empty copy and runs the manufacturing story end to end: a request typed to Ask becomes a job, a worker does the task through the worker adapter, the send is held in Decide, approval resumes it, the checker verifies it, and the job is Done with evidence",
+    "id": "L1"
+   },
+   {
+    "check": "Every state change in the slice is recorded in the Work Ledger as a signed entry, and a verify command checks the chain of signatures",
+    "id": "L2"
+   },
+   {
+    "check": "The slice emits the events of the event contract in order and a headless browser test shows the interface reacting (the decision bell, the held glow, the verified sweep) using the mockup's own handlers",
+    "id": "L3"
+   },
+   {
+    "check": "Everything that could not run here (GPU, KVM, Incus, macOS, real NOCA desktops) is replaced by a labelled mock behind the same adapter, and the run says which parts were mocked",
     "id": "L4"
    }
   ]
@@ -266,6 +294,28 @@
      "why": "licences allow selling once NOCA's GPL service archives are fetched at install and Redis is pinned to 7.2; legal review of NOCA pending"
     }
    ]
+  },
+  {
+   "gate": "G3",
+   "round": 10,
+   "when": "2026-12-26 05:20",
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "met",
+     "why": "the contracts make agents members under one gate, with every action reachable by asking"
+    },
+    {
+     "rule": 2,
+     "verdict": "met",
+     "why": "21 contracts with 440 passing tests and 171 of 171 planted breaks caught; the slice is next"
+    },
+    {
+     "rule": 3,
+     "verdict": "met",
+     "why": "licences unchanged since G1; NOCA archives fetched at install"
+    }
+   ]
   }
  ],
  "late": [],
@@ -273,8 +323,5 @@
  "deferred_why": "Merge E0042's path-escape fix into the master: the AgentVerse file adapter must refuse any write that resolves outside the project, including through a dangling symlink, with a test against a real socket; also reconcile the three mockup event call sites that disagree with the typed payloads. Submit it as MASTER.",
  "handover_round": 8,
  "handovers": 2,
- "lead_master": "E0053",
- "_round_problems": [
-  "6 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ]
+ "lead_master": "E0056"
 }

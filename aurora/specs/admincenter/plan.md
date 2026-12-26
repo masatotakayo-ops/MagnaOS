@@ -2,7 +2,7 @@
 
 **Branch**: `033-admincenter` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.settings`, `aurora_contracts.adapters.keycloak`, `aurora_contracts.adapters.buzz`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.permissions`, `aurora_contracts.settings`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.keycloak`, `aurora_contracts.adapters.buzz`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -44,7 +44,7 @@ Admin center is delivered by AURORA Admin center over Keycloak, Buzz, and AgentV
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AURORA Admin center over Keycloak, Buzz, and AgentVerse, pinned and adapted from outside.
+- II Adopt first: AURORA Admin center over Keycloak, Buzz, and AgentVerse; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

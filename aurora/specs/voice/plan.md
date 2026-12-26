@@ -2,7 +2,7 @@
 
 **Branch**: `030-voice` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.events`, `aurora_contracts.settings`, `aurora_contracts.adapters.livekit`, `aurora_contracts.adapters.tauri`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.events`, `aurora_contracts.settings`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.livekit`, `aurora_contracts.adapters.tauri`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Voice is delivered by AgentVerse voice + local speech server + AURORA. Today the
 
 **Evidence** (from the gap matrix): `AgentVerse-OS/agents/src/main.rs:158`; `AgentVerse-OS/agents/src/main.rs:157`; `freefall/src/freefall/audio/local_speech.py:4`
 
+**Search record**: `bench/reuse/voice.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AgentVerse voice + local speech server + AURORA, pinned and adapted from outside.
+- II Adopt first: AgentVerse voice + local speech server + AURORA; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

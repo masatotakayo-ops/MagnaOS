@@ -49,7 +49,7 @@ A person asks AURORA for any action of Screen workers in sealed sandboxes with W
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Screen workers in sealed sandboxes with Watch: Screen workers in sealed sandboxes with Watch.
+- **FR-001**: System MUST provide Screen workers in sealed sandboxes with Watch.
 - **FR-002**: System MUST deliver Screen workers in sealed sandboxes with Watch through this interface from the gap matrix: NOCA task store respond and resume; openshell sandbox create; gRPC CreateSandbox, ExecSandbox.
 - **FR-003**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.
 - **FR-004**: Every effect MUST pass the one safety gate, and an unauthenticated call MUST be refused.

@@ -49,7 +49,7 @@ A person asks AURORA for any action of Local models by default; cloud only for u
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Local models by default; cloud only for unclassified work, labelled, per desktop: Local models by default; cloud only for unclassified work, labelled, per desktop.
+- **FR-001**: System MUST provide Local models by default; cloud only for unclassified work, labelled, per desktop.
 - **FR-002**: System MUST deliver Local models by default; cloud only for unclassified work, labelled, per desktop through this interface from the gap matrix: `/api/llm/routes`, chat. Checked: POST `/api/llm/routes/{id}/chat` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:198`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: classification rule, cloud labelling, per-desktop policy, NIM.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

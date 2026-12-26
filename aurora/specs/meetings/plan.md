@@ -2,7 +2,7 @@
 
 **Branch**: `008-meetings` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.events`, `aurora_contracts.permissions`, `aurora_contracts.job`, `aurora_contracts.adapters.livekit`, `aurora_contracts.adapters.livekit_agents`
+**Contracts**: `aurora_contracts.events`, `aurora_contracts.permissions`, `aurora_contracts.job`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.livekit`, `aurora_contracts.adapters.livekit_agents`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Meetings is delivered by LiveKit server + LiveKit agents + AURORA meeting servic
 
 **Evidence** (from the gap matrix): `livekit/pkg/service/roomservice.go:82`; `livekit/pkg/service/roomservice.go:194`; `agents/livekit-agents/livekit/agents/voice/agent_session.py:405`; `livekit/pkg/telemetry/events.go:123`
 
+**Search record**: `bench/reuse/meetings.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: LiveKit server + LiveKit agents + AURORA meeting service, pinned and adapted from outside.
+- II Adopt first: LiveKit server + LiveKit agents + AURORA meeting service; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

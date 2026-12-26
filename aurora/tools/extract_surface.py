@@ -22,6 +22,7 @@ for n in ("observe", "tasks", "act", "stop"):
     spec["freefall.freefall_" + n] = ("freefall", "src/freefall/mcp/__init__.py", [r"def freefall_%s\(" % n])
 for n in ("look", "screenshot", "click", "type", "press", "scroll", "drag", "open", "stop"):
     spec["skyfall." + n] = ("skyfall", "swift/Sources/SkyfallSession/AgentLink.swift", [r"enum Tool\b.*\b%s\b" % n])
+spec["buzz.query"] = ("buzz", "crates/buzz-relay/src/router.rs", [r'\.route\("/query", post'])
 spec["hover.judge"] = ("hover", "src-rust/src/guard.rs", [r"^pub fn judge\("])
 K = "crates/buzz-core/src/kind.rs"
 for key, name, num in (("stream_message", "STREAM_MESSAGE", 9), ("reaction", "REACTION", 7), ("create_group", "NIP29_CREATE_GROUP", 9007),

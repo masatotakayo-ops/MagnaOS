@@ -900,7 +900,7 @@
    "role": "MICRO",
    "round": 7,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran wfab7/run.sh on a copy: 55 of 55 clean, original E0032 plans failing 15 of 15, 105 of 105 and 60 of 60 caught, 13 of 13 plants; my own recount from bench/reuse caches (non-excluded results minus cloned candidates) gives 14 of 15 rows and 75 unread, and calendar's candidate natelindev/tsdav has an MIT LICENSE file as stated; closes slot 3 and V6 with a stricter check than the master carries,"
   },
@@ -972,7 +972,7 @@
    "role": "EXP",
    "round": 7,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran w5020/run.sh (77 s): 150 passed and 3 skipped, 218 of 218 payload breaks, 53 of 53 E0033 mutants, bad payloads accepted 355 to 0 of 374, mockup sites 49 of 52, and runtime 22 of 24; my own inputs on budget.warn found True and NaN both refused as num, but an empty id and a negative used of -5 are accepted (types only, no ranges); it closes slot 1 and moves V1, though its setting.changed shap"
   },
@@ -994,7 +994,7 @@
    "role": "THEO",
    "round": 7,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran wa292/run.sh on a copy (29 s): 99 passed and 4 skipped empty, 103 passed with clones, 70 of 70 breaks (settings 23 of 23); my own probe found 6 company locks shipped and 0 for a personal workspace, a Member refused on aur.gate, an Owner change to False kept through a save and reload, so it closes slot 2 and V4, but the Member refusal on workspace keys comes from the admin-only rule before t"
   },
@@ -1017,7 +1017,7 @@
    "role": "THEO",
    "round": 7,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 3,
    "reason": "Re-ran w5753/run.sh (2 min 46 s): 115 passed, the old adapter fails 8 new tests, route table equals the pinned source, the socket mock sees 0 requests for no caller, forged token, and Viewer write, and 12 of 12 breaks caught; I opened agentd/src/fs.rs:27 at 9cf7afa (p.trim(), then '~/' joins home and '/' is absolute) and cloudd/src/api.rs:765 (raw Bytes body), and ran the E0038 master's safe_path "
   },
@@ -1045,7 +1045,7 @@
    "role": "MICRO",
    "round": 8,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran test.sh on an empty copy: 193 of 202 passed, 91 of 91 breaks; 202 passed with clones; model.py gave 405 escapes before and 0 now over 7164 paths, 0 of 30 unsignable values, and 15 of 15 reversed reasons, as claimed. It carries E0037, E0040, E0041, and E0042, but settings carry no value type (0 of 92), so slot 4 stays open. My check with E0044's probe on agentd's compiled resolve(): this adapte"
   },
@@ -1070,7 +1070,7 @@
    "role": "MICRO",
    "round": 8,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran run.sh on a copy: E0038 passed 180 of 200, E0042 20 with 14 dot files, and the repair 6 with 0; 193 of 198 tests and 6 of 6 new breaks caught, as claimed. My own check with the same probe on both new masters: E0043 and E0047 each still pass 20 with 14 dot files, so this repair is not yet merged anywhere. It refines E0042's law without refuting it. Limits stand: agentd and cloudd were not run, "
   },
@@ -1093,7 +1093,7 @@
    "role": "EXP",
    "round": 8,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran run.sh on a copy: wrong-typed refusals rose from 0 to 92 of 92, get() read the part's value ('changed in Keycloak'), undo over an outside change was refused, aur.gate=False was refused, and 174 of 179 passed with 86 of 86 breaks, all as claimed; this closes open slot 4. My own check fed True, 1.5, NaN, '3', and -1 to three choice settings, and fits() refused all 15. That includes bool True whe"
   },
@@ -1118,7 +1118,7 @@
    "role": "EXP",
    "round": 8,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran run.sh on a copied run tree: the old contract refused 5 of 52 literal sites; after mockup_fix.py the page matched, 172 of 179 passed with 71 of 71 breaks, drift gave 73 passed, and the real page gave 31 of 31 events of 24 types, as claimed; this closes slot 3. My own comparison: reaction.add now has three typings across this round's candidates. This one uses group, index, and kind, E0043 uses "
   },
@@ -1170,7 +1170,7 @@
    "role": "THEO",
    "round": 8,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran run.sh on a copy: identity 43 tests with 24 of 24 breaks, 198 of 203 passed, 89 of 89 breaks. old.py run against E0042's front gave 11 of 28 bad tokens not refused cleanly (1 RecursionError), and an ended guest's write_file still sent a PUT, against 0 requests on the new front, as claimed. My own boundary check refused exp equal to now, a wrong issuer, and a string exp, and accepted exp now+1 "
   },
@@ -1195,7 +1195,7 @@
    "role": "MICRO",
    "round": 9,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran probe.sh on a copy: E0047 specs give 372 findings (226 critical), 0 plans name gate or front, E0047's gen.py raises KeyError 'verdict', the fixed specs give 0 findings, 1021 of 1021 plants are caught, the generator output matches, and test.sh on an empty copy gives 301 of 309 with 92 of 92 breaks, which closes the Spec Kit analyze slot. My own check: removing aurora_contracts.gate from one "
   },
@@ -1220,7 +1220,7 @@
    "role": "MICRO",
    "round": 9,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: the E0047 adapter leaves the real NOCA task awaiting_input with 0 commands run, and the new master gives 303 of 312 with 97 of 97 breaks and 9 of 9 real-NOCA drift tests passing in 80 s, which closes the NOCA slot. My own check: a Viewer calling decide is refused ('this person may not approve it'). Deny is tested only against a stand-in, not real NOCA. Still missing: E0044"
   },
@@ -1245,9 +1245,10 @@
    "role": "EXP",
    "round": 9,
    "gate": "G2",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran noca_live.py on a copy with real NOCA: approve leaves the job verifying with 1 file written ('APPROVED-EFFECT'), and deny fails it with 0 files and refuses the Viewer and bot approvers. The empty-HOME suite gives 305 of 314 with 104 of 104 breaks. It is the better NOCA master because it is the only one that runs deny live. Still missing: E0044's path repair, E0048's identity, and the permis"
+   "reason": "refuted or replaced by E0056",
+   "retired_round": 10
   },
   "E0052": {
    "id": "E0052",
@@ -1270,7 +1271,7 @@
    "role": "EXP",
    "round": 9,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: the E0047 master leaks 8 of 9 cases and this master leaks 0 of 9, with 339 of 347 tests and 110 of 110 breaks. My own check: E0053's nine-case probe run on this master shows 2 of 9 allowed, an agent with the Owner role writing on the finance desktop it is not on and a guest reading internal data, so its permission rules are weaker than E0053's. It also lacks E0044 and E004"
   },
@@ -1297,9 +1298,10 @@
    "role": "THEO",
    "round": 9,
    "gate": "G2",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran probe.py on both masters: E0047 allows 9 of 9 cases and this master allows 0 of 9. The empty-copy suite gives 355 of 363 with 111 of 111 breaks; run.sh took more than 2 minutes on the shared machine, so I ran the suite on its own. My own check: E0052's probe on this master gives 1 of 9, an uninvited guest reading a group, but only because this master has no group-record call, so the probe f"
+   "reason": "refuted or replaced by E0056",
+   "retired_round": 10
   },
   "E0054": {
    "id": "E0054",
@@ -1324,7 +1326,7 @@
    "role": "THEO",
    "round": 9,
    "gate": "G2",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran old.py: E0047 accepts quietFrom=5000, records source settings, sends no visibility tag, and names no signer, while this master refuses 5000, tags the group private, and names a signer. test.sh on an empty copy gives 312 of 321 with 103 of 103 breaks, which closes the Ask and Buzz slot. My own check: of 8 new phrasings, 7 are refused cleanly ('0 pm', '22:60', and '10.30 pm' among them), but "
   },
@@ -1349,7 +1351,9 @@
    "role": "PRED",
    "round": 10,
    "gate": "G2",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran we039/run.sh: trial merge 4 of 9, repaired 7 of 9, 383 of 393 with 144 of 144 breaks, and live NOCA pause then approve ran 1 command and stopped at verifying, as claimed; my own check ran its acceptance_test.py against the E0056 master, which passes S2 (so the forecast that an uncleared Admin still approves is already beaten by E0056, E0059, and E0060) and fails J1 and J2 only because the t"
   },
   "E0056": {
    "id": "E0056",
@@ -1376,7 +1380,9 @@
    "role": "MICRO",
    "round": 10,
    "gate": "G2",
-   "status": "pending"
+   "status": "canon",
+   "gain": 2,
+   "reason": "Re-ran model.py on an empty copy: 440 of 450 passed (10 drift skips), 21 contracts, 171 of 171 breaks, as claimed; my own checks ran the two independent probes from E0059 and E0060 against this master and got 0 of 10 and 0 of 7 leaks (control still admitted), and the master carries E0048 (identity 25 of 25 breaks), E0044 dot-file refusals, E0049 analyze, E0054 Ask, and E0051 NOCA resume. LEAD: thi"
   },
   "E0057": {
    "id": "E0057",
@@ -1397,7 +1403,9 @@
    "role": "EXP",
    "round": 10,
    "gate": "G2",
-   "status": "pending"
+   "status": "canon",
+   "gain": 2,
+   "reason": "Re-ran wfa64/run.sh: new test fails on unpatched E0054 (1 failed, 6 passed), patched E0054 gives 319 of 328 with 108 of 108 breaks, and the plain merge fails 1 test as the author says (needs the one test line); my own check put test_source.py on the E0056 master, where it also fails because lock() stamps src 'settings', and after apply.py the whole suite gives 454 passed and 10 skipped, so the rep"
   },
   "E0058": {
    "id": "E0058",
@@ -1418,7 +1426,9 @@
    "role": "EXP",
    "round": 10,
    "gate": "G2",
-   "status": "pending"
+   "status": "canon",
+   "gain": 2,
+   "reason": "Re-ran w5c05/run.sh: 3 of 4 new tests fail on the base, 0 analyze findings, 1021 of 1021 plants, 305 of 313 with 92 of 92 breaks, 313 of 313 with clones, and each of 4 planted data breaks fails a test, as claimed; my own check opened every cited file in reuse_ev and found 35 of 35 evidence lines match the quoted text at the stated line, and the 5 adopted repositories' licence files read Apache 2.0"
   },
   "E0059": {
    "id": "E0059",
@@ -1438,7 +1448,9 @@
    "role": "THEO",
    "round": 10,
    "gate": "G2",
-   "status": "pending"
+   "status": "canon",
+   "gain": 2,
+   "reason": "Re-ran wfaac/run.sh: E0053 master 10 of 10 reach the relay, repaired 0 of 10, 389 passed and 8 skipped, as claimed; my own check ran E0060's different probe (7 cases plus a cleared control) on this repaired master and got 0 of 7 allowed with the control still reaching the component, so the law survives another author's cases; it closes the clearance slot, though E0060 and the E0056 master land the"
   },
   "E0060": {
    "id": "E0060",
@@ -1458,7 +1470,9 @@
    "role": "THEO",
    "round": 10,
    "gate": "G2",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "redundant with E0059. Rebuilt the patched copy from E0053 with edit.py: probe 7 of 7 allowed before and 0 of 7 after with the cleared control admitted, suite 396 passed and 8 skipped, and the buzz break 'if not area and level' that run.out missed is now caught (8 of 8 on check.py --only adapters/buzz), as breaks.out says; my own check ran E0059's 10-case probe on this patch and got 0 of 10, so it is sound but states th"
   }
  },
  "notes": [

@@ -6,7 +6,7 @@ Goal of the gate: Write the contracts as code with tests: the job model, the eve
 
 Read `charter.md`, the canon of earlier gates (`gates/G1-canon.md`) and `gates/G2-active.md` (every entry under review now). The full text and evidence of each entry is in `board/entries/<id>.md`, and the scripts they cite are under `bench/`. Re-run scripts on a copy in /tmp, never in place, one at a time; the machine has 4 processor core(s).
 
-This gate ends in one contracts branch. The artifact under review is the newest accepted MASTER entry: E0047, files under `bench/r008/w7e85/model.py`. Judge that single artifact against every check; the other entries are supporting evidence only, and something that exists only in another entry does not count as being in it.
+This gate ends in one contracts branch. The artifact under review is the newest accepted MASTER entry: E0056, files under `bench/r010/w4b5e/model.py`. Judge that single artifact against every check; the other entries are supporting evidence only, and something that exists only in another entry does not count as being in it.
 
 ## Sealed checks
 

@@ -49,7 +49,7 @@ A person asks AURORA for any action of Air-gapped mode with signed offline bundl
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Air-gapped mode with signed offline bundles: Air-gapped mode with signed offline bundles.
+- **FR-001**: System MUST provide Air-gapped mode with signed offline bundles.
 - **FR-002**: System MUST deliver Air-gapped mode with signed offline bundles through this interface from the gap matrix: POST `/api/updates/upload`. Checked: POST `/api/updates/upload` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:291`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: signatures, offline app images and models.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

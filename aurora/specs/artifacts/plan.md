@@ -2,7 +2,7 @@
 
 **Branch**: `004-artifacts` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.job`, `aurora_contracts.permissions`, `aurora_contracts.adapters.agentverse`, `aurora_contracts.adapters.buzz`
+**Contracts**: `aurora_contracts.job`, `aurora_contracts.permissions`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`, `aurora_contracts.adapters.buzz`
 
 ## Summary
 
@@ -14,7 +14,7 @@ Artifacts is delivered by AURORA Artifacts service + adopted editors. Today the 
 
 **Primary Dependencies**: AURORA Artifacts service + adopted editors
 
-**Storage**: The store of the adopted part; AURORA records keyed by the job model
+**Storage**: AURORA's own records on the company's server, keyed by the job model
 
 **Testing**: pytest against the contracts named above
 
@@ -44,7 +44,7 @@ Artifacts is delivered by AURORA Artifacts service + adopted editors. Today the 
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AURORA Artifacts service + adopted editors, pinned and adapted from outside.
+- II Adopt first: no adopted part is named for this feature. AURORA writes AURORA Artifacts service + adopted editors only after the reuse-first search is judged.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

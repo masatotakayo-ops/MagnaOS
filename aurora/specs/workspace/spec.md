@@ -49,7 +49,7 @@ A person asks AURORA for any action of Workspace named after the company, renama
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Workspace named after the company, renamable live: Workspace named after the company, renamable live.
+- **FR-001**: System MUST provide Workspace named after the company, renamable live.
 - **FR-002**: System MUST deliver Workspace named after the company, renamable live through this interface from the gap matrix: Own store, served behind the same proxy upstreams. Checked: OpenShell CreateWorkspace (sandbox scope only) (public) `OpenShell/proto/openshell.proto:919`; Buzz `/operator/communities` (one per company) (public) `buzz/crates/buzz-relay/src/router.rs:535`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. In AgentVerse 'workspace' means a project container, not the company.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

@@ -61,6 +61,10 @@
   "commit": "82f5941",
   "ref": "buzz/crates/buzz-core/src/kind.rs:426"
  },
+ "buzz.query": {
+  "commit": "82f5941",
+  "ref": "buzz/crates/buzz-relay/src/router.rs:519"
+ },
  "buzz.reaction": {
   "commit": "82f5941",
   "ref": "buzz/crates/buzz-core/src/kind.rs:58"

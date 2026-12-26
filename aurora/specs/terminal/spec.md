@@ -49,7 +49,7 @@ A person asks AURORA for any action of Terminal in project tools without opening
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Terminal in project tools: Terminal in project tools.
+- **FR-001**: System MUST provide Terminal in project tools.
 - **FR-002**: System MUST deliver Terminal in project tools through this interface from the gap matrix: PTY websocket.
 - **FR-003**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.
 - **FR-004**: Every effect MUST pass the one safety gate, and an unauthenticated call MUST be refused.

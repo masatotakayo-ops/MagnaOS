@@ -49,7 +49,7 @@ A person asks AURORA for any action of VS Code in project tools without opening 
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide VS Code in project tools: VS Code in project tools.
+- **FR-001**: System MUST provide VS Code in project tools.
 - **FR-002**: System MUST deliver VS Code in project tools through this interface from the gap matrix: Coder module.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: code-server itself (not in any clone, not run).
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

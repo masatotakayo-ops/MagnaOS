@@ -4,45 +4,10 @@ Token -> Principal -> adapter -> gate -> HTTP. Keycloak access tokens are RS256 
 names realm_access.roles, iss, aud, exp, sub come from Keycloak documentation (not run here).
 The aurora_* claims are ones AURORA must map into the token. Standard library only.
 """
-import base64, hashlib, hmac, http.client, json
+import http.client, json
 from urllib.parse import urlsplit
 from . import permissions as perm
-
-_SHA256 = bytes.fromhex("3031300d060960864801650304020105000420")
-
-def _b64(s):
-    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
-
-def verify_token(token, keys, issuer, audience, now):
-    """keys: {kid: (n, e)} from the realm's key list. Anything not proven is Refused."""
-    try:
-        head, body, sig = token.split(".")
-        h = json.loads(_b64(head))
-        if h["alg"] != "RS256":
-            raise ValueError
-        n, e = keys[h["kid"]]
-        size = (n.bit_length() + 7) // 8
-        raw = _b64(sig)
-        s = int.from_bytes(raw, "big")
-        if len(raw) != size or s >= n:
-            raise ValueError
-        tail = _SHA256 + hashlib.sha256((head + "." + body).encode()).digest()
-        want = b"\x00\x01" + b"\xff" * (size - len(tail) - 3) + b"\x00" + tail
-        if not hmac.compare_digest(pow(s, e, n).to_bytes(size, "big"), want):
-            raise ValueError
-        c = json.loads(_b64(body))
-        aud = c["aud"] if isinstance(c["aud"], list) else [c["aud"]]
-        if c["iss"] != issuer or audience not in aud or not now < c["exp"] or not c["sub"]:
-            raise ValueError
-        roles = [r for r in c["realm_access"]["roles"] if r in perm.ROLES]
-        if len(roles) != 1 or c.get("aurora_kind", "person") not in ("person", "agent"):
-            raise ValueError
-        return perm.Principal(
-            c["sub"], roles[0], kind=c.get("aurora_kind", "person"), owner=c.get("aurora_owner", ""),
-            desktops=frozenset(c.get("aurora_desktops", [])), clearance=c.get("aurora_clearance", "internal"),
-            admin_of=frozenset(c.get("aurora_admin_of", [])), expires=float(c.get("aurora_guest_until", 0)))
-    except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
-        raise perm.Refused("token not accepted")
+from .identity import _SHA256, authenticate as verify_token
 
 def front_call(adapter, token, verify, op, desktop, args=None, **kw):
     """The only way in: the Principal comes from a verified token, never from the caller."""

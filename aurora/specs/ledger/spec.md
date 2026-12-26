@@ -49,7 +49,7 @@ A person asks AURORA for any action of Work Ledger and spend ledger without open
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Work Ledger and spend ledger: Work Ledger and spend ledger.
+- **FR-001**: System MUST provide Work Ledger and spend ledger.
 - **FR-002**: System MUST deliver Work Ledger and spend ledger through this interface from the gap matrix: POST `/api/usage/record`; GET `/api/usage/export.csv`. Checked: GET `/api/usage/export.csv` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:203`; GET session events (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:164`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: the job-step ledger.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

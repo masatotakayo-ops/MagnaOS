@@ -49,7 +49,7 @@ A person asks AURORA for any action of One search over messages, meetings, files
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide One search over messages, meetings, files, artifacts, people, and jobs: One search over messages, meetings, files, artifacts, people, and jobs.
+- **FR-001**: System MUST provide One search over messages, meetings, files, artifacts, people, and jobs.
 - **FR-002**: System MUST deliver One search over messages, meetings, files, artifacts, people, and jobs through this interface from the gap matrix: buzz-search; GET project search and `/agents/api/search`. Checked: GET `/api/projects/{name}/search` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:167`; GET `/agents/api/search` (public, behind proxy) `AgentVerse-OS/agents/src/main.rs:152`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: one index over meetings, files, artifacts, people, and jobs with clearance filtering.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

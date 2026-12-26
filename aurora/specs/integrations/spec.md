@@ -49,7 +49,7 @@ A person asks AURORA for any action of Teams, Zoom, and Webex connectors without
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Teams, Zoom, and Webex connectors: Teams, Zoom, and Webex connectors.
+- **FR-001**: System MUST provide Teams, Zoom, and Webex connectors.
 - **FR-002**: System MUST deliver Teams, Zoom, and Webex connectors through this interface from the gap matrix: Connector as MCP server; vendor APIs (not in any clone). Checked: no interface in any base source (grep teams\.microsoft\.com or graph\.microsoft\.com or api\.zoom\.us or webexapis\.com).
 - **FR-003**: System MUST close this gap recorded in the gap matrix. No connector in any base component.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

@@ -4,6 +4,7 @@ from .base import Adapter, Op
 
 class LiveKit(Adapter):
     component = "livekit"
+    place_param = "room"
     ops = (
         Op("start_meeting", "write", "livekit.CreateRoom", "Start a meeting now", ("name",)),
         Op("who_is_there", "read", "livekit.ListParticipants", "Who is in the meeting", ("room",)),

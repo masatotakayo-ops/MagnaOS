@@ -78,6 +78,18 @@ class Job:
         self._move("hold", agent, {"effect": effect})
         self.held_effect = kind
 
+    def suspend(self, agent, why):
+        """The worker itself stopped (paused or interrupted). Nothing is waiting for approval."""
+        self._move("hold", agent, {"effect": why})
+        self.held_effect = "pause"
+
+    def unsuspend(self, agent):
+        """The worker reports it is running again. Never lifts a hold that waits for a person."""
+        if self.held_effect != "pause":
+            raise BadMove("this job waits for a person")
+        self._move("release", agent)
+        self.held_effect = ""
+
     def release(self, approver):
         if not perm.may_approve(approver, self.asked_by, self.held_effect, self.desktop):
             raise BadMove("this person may not release it")

@@ -49,7 +49,7 @@ A person asks AURORA for any action of Six engines plus the company's own model 
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Six engines plus the company's own model: Six engines plus the company's own model.
+- **FR-001**: System MUST provide Six engines plus the company's own model.
 - **FR-002**: System MUST deliver Six engines plus the company's own model through this interface from the gap matrix: Engine table; GET project engines. Checked: GET `/api/projects/{name}/engines` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:192`; GET `/api/llm/routes` (public, behind proxy) `AgentVerse-OS/cloudd/src/api.rs:196`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. Missing: the company model as a seventh engine and the AURORA engine.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.

@@ -49,7 +49,7 @@ A person asks AURORA for any action of Updates with rollback without opening the
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Updates with rollback: Updates with rollback.
+- **FR-001**: System MUST provide Updates with rollback.
 - **FR-002**: System MUST deliver Updates with rollback through this interface from the gap matrix: `/api/updates/apply`, rollback.
 - **FR-003**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.
 - **FR-004**: Every effect MUST pass the one safety gate, and an unauthenticated call MUST be refused.

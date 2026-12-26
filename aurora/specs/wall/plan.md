@@ -2,7 +2,7 @@
 
 **Branch**: `021-wall` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.job`, `aurora_contracts.events`, `aurora_contracts.adapters.noca`
+**Contracts**: `aurora_contracts.job`, `aurora_contracts.events`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.noca`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Workforce wall of all workers is delivered by NOCA VM dashboard + AURORA wall se
 
 **Evidence** (from the gap matrix): `NOCA/internal/vmdashboard/server.go:55`; `NOCA/internal/vmdashboard/server.go:197`; `ev/proof/chains.txt`; `NOCA/internal/vmdashboard/server.go:197`; `NOCA/internal/vmdashboard/server.go:258`; `NOCA/internal/vmdashboard/types.go:25`; `ev/r5/desk.txt`
 
+**Search record**: `bench/reuse/wall.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: NOCA VM dashboard + AURORA wall service, pinned and adapted from outside.
+- II Adopt first: NOCA VM dashboard + AURORA wall service; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

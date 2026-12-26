@@ -2,7 +2,7 @@
 
 **Branch**: `048-widgets` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Contracts**: `aurora_contracts.events`, `aurora_contracts.settings`, `aurora_contracts.adapters.agentverse`
+**Contracts**: `aurora_contracts.events`, `aurora_contracts.settings`, `aurora_contracts.gate`, `aurora_contracts.front`, `aurora_contracts.adapters.agentverse`
 
 ## Summary
 
@@ -32,10 +32,12 @@ Desktop widgets is delivered by AgentVerse widget feed + AURORA widgets interfac
 
 **Evidence** (from the gap matrix): `AgentVerse-OS/desktop/src/lib/widgets.svelte.ts:7`; `AgentVerse-OS/cloudd/src/api.rs:270`; `ev/slot_interfaces.txt`
 
+**Search record**: `bench/reuse/widgets.json` (cached; results not judged yet)
+
 ## Constitution Check
 
 - I Operable by asking: User Story 2 and FR for asking.
-- II Adopt first: AgentVerse widget feed + AURORA widgets interface, pinned and adapted from outside.
+- II Adopt first: AgentVerse widget feed + AURORA widgets interface; adopted parts are pinned and adapted from outside.
 - III One safety gate: every effect goes through the permission model and the one gate.
 - IV Test first: tasks write the contract test before the code.
 - V Sovereign by default: no data leaves the server.

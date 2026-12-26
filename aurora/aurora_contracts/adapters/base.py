@@ -15,9 +15,22 @@ class Adapter:
     component = ""
     ops = ()
 
-    def __init__(self, transport, gate, ledger):
+    place_param = None    # the argument that names a group or room, for adapters that have places
+
+    def __init__(self, transport, gate, ledger, places=None):
         self.transport, self.gate, self.ledger = transport, gate, ledger
+        self.places = dict(places or {})   # name -> permissions.Place, from the workspace's own records
         self.by_name = {o.name: o for o in self.ops}
+
+    def new_label(self, op, args):
+        """The label of a place this call makes. Only an adapter that records it may say more than open."""
+        return "open"
+
+    def admit(self, p, op, desktop, args, place):
+        """Rules that need the workspace's records. Raise Refused."""
+
+    def record(self, p, op, desktop, args, checks):
+        """Keep the workspace's records after the component took the call."""
 
     def validate(self, op, args):
         """Component rules learned on the bench. Raise Refused."""
@@ -45,10 +58,27 @@ class Adapter:
             self.validate(op, args)
         except (AttributeError, TypeError):
             raise perm.Refused("%s got an argument of the wrong type" % op_name)
+        if self.place_param:
+            if "target_class" in checks:
+                raise perm.Refused("the label of a place comes from the workspace, not the caller")
+            if self.place_param in op.params:
+                name = args[self.place_param]
+                place = self.places.get(name) if isinstance(name, str) else None
+                perm.enter(p, desktop, place)
+                checks["target_class"] = place.label
+                self.admit(p, op, desktop, args, place)
+            elif op.effect != "read":
+                checks["target_class"] = self.new_label(op, args)
+                if checks["target_class"] != "open":
+                    checks.setdefault("data_class", checks["target_class"])
+                self.admit(p, op, desktop, args, None)
         self.gate.pass_through(p, "%s.%s" % (self.component, op_name), args, op.effect, desktop,
                                screen=self.screen(op, args), approval=approval, **checks)
         request = self.build(op, args)
         if op.effect != "read":
             self.ledger.emit("admin.action", p.id, desktop,
                              data={"cat": self.component, "act": op_name, "obj": str(args.get(op.params[0], "")) if op.params else ""})
-        return self.transport(request)
+        reply = self.transport(request)
+        if self.place_param:
+            self.record(p, op, desktop, args, checks)
+        return reply

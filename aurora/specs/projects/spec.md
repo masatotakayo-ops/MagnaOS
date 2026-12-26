@@ -49,7 +49,7 @@ A person asks AURORA for any action of Projects as sealed containers with projec
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Projects as sealed containers with project tools: Projects as sealed containers with project tools.
+- **FR-001**: System MUST provide Projects as sealed containers with project tools.
 - **FR-002**: System MUST deliver Projects as sealed containers with project tools through this interface from the gap matrix: Project and workspace routes.
 - **FR-003**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.
 - **FR-004**: Every effect MUST pass the one safety gate, and an unauthenticated call MUST be refused.

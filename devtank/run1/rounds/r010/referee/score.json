@@ -1,0 +1,43 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0056",
+   "what": "pytest on a copy of bench/r010/w4b5e/master with an empty HOME",
+   "got": "440 passed, 10 skipped"
+  },
+  {
+   "entry": "E0056",
+   "what": "own probe: the 25 architecture event-table events plus setting.changed and setup.done checked against events.json, then 120 malformed payloads (unknown field, unserialisable value per field, missing required field) through check_payload",
+   "got": "27 of 27 present and typed; 120 of 120 malformed refused"
+  },
+  {
+   "entry": "E0056",
+   "what": "own probe: queued job closed by the checker; Member and Admin change the locked aur.gate; Viewer and Owner change workspace setting me.vlocal",
+   "got": "queued to done refused; locked: Member refused, Admin accepted; workspace: Viewer refused, Owner accepted (6 locks in a company workspace)"
+  },
+  {
+   "entry": "E0056",
+   "what": "pytest tests/test_front.py against the socket mock cloudd (no caller, 15 forged tokens, Viewer writes, rewritten paths)",
+   "got": "33 passed"
+  },
+  {
+   "entry": "E0056",
+   "what": "grep of the 15 missing-row plans for the reuse-first decision line",
+   "got": "15 name a candidate; 8 rejected, 7 still open"
+  }
+ ],
+ "open_questions": [
+  "In the merged contracts package, 7 of the 15 missing-row plans still say adopting the candidate is open (for example Vexa for integrations), and several rejected candidates are unrelated search hits (a feedback MCP server for desktops, an opencode plugin for events). For each missing row, which relevant candidate was judged, what single fact in its source or licence decides adopt or reject, and does the plan text and its test carry that decision?",
+  "Group records, pending approvals, NOCA bridge state, and Ask undo stacks are all lost when the AURORA service restarts, so a held job or an approval could vanish or be replayed. What durable store and replay rule keeps each of these across a restart, and which test kills the process mid-hold and shows the job is still held, the approval still single use, and the undo still available afterwards?",
+  "The deny-by-default front and the AgentVerse adapter have only been shown against a socket mock and recorded routes; Keycloak claim names come from documentation. Can cloudd and agentd built from the pinned commit be started here, and does the same front refuse a caller with no token, a forged token, and a Viewer write before any request reaches the real service, with the request log saved as evidence?",
+  "Clearance is checked for joiners and approvers, yet job.release does not itself check clearance, NOCA's gate.hold passes no labels, and a group created with no label is recorded as open. Which of these lets a person below a label release work or read content it touches, and what change and failing-first test closes each, with the count of probed leaks before and after?"
+ ]
+}

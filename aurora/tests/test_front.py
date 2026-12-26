@@ -30,7 +30,7 @@ def enc(b):
     return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
 
 def token(role="Owner", key=REALM, head=None, **claims):
-    c = dict({"iss": ISS, "aud": AUD, "sub": role.lower(), "exp": NOW + 60,
+    c = dict({"iss": ISS, "aud": AUD, "sub": role.lower(), "typ": "Bearer", "exp": NOW + 60,
               "realm_access": {"roles": [role]}, "aurora_desktops": ["plant"]}, **claims)
     msg = enc(json.dumps(head or {"alg": "RS256", "kid": "k1"}).encode()) + "." + enc(json.dumps(c).encode())
     n, _, d = key
@@ -47,6 +47,11 @@ def hs256_with_the_public_key():
 
 def verify(t):
     return verify_token(t, KEYS, ISS, AUD, NOW)
+
+def test_area_grants_come_from_the_token():
+    who = verify(token("Member", aurora_grants=["Personnel: confidential"]))
+    assert who.grants == frozenset({"Personnel: confidential"})
+    assert verify(token("Member")).grants == frozenset()
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):

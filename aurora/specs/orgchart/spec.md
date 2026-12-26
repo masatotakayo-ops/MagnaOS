@@ -49,7 +49,7 @@ A person asks AURORA for any action of Org chart from the directory without open
 
 ### Functional Requirements
 
-- **FR-001**: System MUST provide Org chart from the directory: Org chart from the directory.
+- **FR-001**: System MUST provide Org chart from the directory.
 - **FR-002**: System MUST deliver Org chart from the directory through this interface from the gap matrix: Keycloak Admin REST `/admin/realms/{realm}/groups` and users (documentation). Checked: Keycloak Admin REST groups (not cloned) (doc) `AgentVerse-OS/store/keycloak-coolify/manifest.yaml:6`.
 - **FR-003**: System MUST close this gap recorded in the gap matrix. No chart is drawn by any component.
 - **FR-004**: Users MUST be able to do each of the above by asking AURORA, by text and by voice.
