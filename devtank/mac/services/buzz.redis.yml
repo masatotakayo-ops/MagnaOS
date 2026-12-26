@@ -1,0 +1,4 @@
+# Override for Buzz's own compose file: Redis 7.2, never 7.4.
+services:
+  redis:
+    image: redis:7.2-alpine
