@@ -1,0 +1,8 @@
+Files /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/adapters/base.py and master/aurora_contracts/adapters/base.py differ
+Files /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/adapters/buzz.py and master/aurora_contracts/adapters/buzz.py differ
+Files /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/permissions.py and master/aurora_contracts/permissions.py differ
+Files /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/settings.py and master/aurora_contracts/settings.py differ
+Files /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/breaks.py and master/breaks.py differ
+Files /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_adapters.py and master/tests/test_adapters.py differ
+Files /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_permissions.py and master/tests/test_permissions.py differ
+Files /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_settings.py and master/tests/test_settings.py differ

@@ -1,0 +1,447 @@
+diff -ru /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/adapters/base.py master/aurora_contracts/adapters/base.py
+--- /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/adapters/base.py	2026-12-26 01:30:37.183959664 +0000
++++ master/aurora_contracts/adapters/base.py	2026-12-26 02:11:02.529241568 +0000
+@@ -27,12 +27,15 @@
+ 
+     hover = None          # set to a Hover adapter to have it screen effects
+ 
++    def place(self, p, op, args, desktop, sources):
++        """Where this call lands. An adapter that writes into groups checks classification here."""
++
+     def screen(self, op, args):
+         if self.hover is None or op.effect == "read":
+             return None
+         return self.hover.opinion({"op": op.name, "args": args})
+ 
+-    def call(self, p, op_name, desktop, args=None, approval=None, **checks):
++    def call(self, p, op_name, desktop, args=None, approval=None, sources=None, **checks):
+         args = dict(args or {})
+         if p is None or not p.authenticated:
+             raise perm.Refused("not signed in")
+@@ -45,6 +48,7 @@
+             self.validate(op, args)
+         except (AttributeError, TypeError):
+             raise perm.Refused("%s got an argument of the wrong type" % op_name)
++        self.place(p, op, args, desktop, sources)
+         self.gate.pass_through(p, "%s.%s" % (self.component, op_name), args, op.effect, desktop,
+                                screen=self.screen(op, args), approval=approval, **checks)
+         request = self.build(op, args)
+diff -ru /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/adapters/buzz.py master/aurora_contracts/adapters/buzz.py
+--- /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/adapters/buzz.py	2026-12-26 01:30:37.184034418 +0000
++++ master/aurora_contracts/adapters/buzz.py	2026-12-26 02:11:02.529316586 +0000
+@@ -14,6 +14,20 @@
+     )
+     KINDS = {"post": 9, "react": 7, "create_group": 9007, "add_member": 9000, "open_dm": 41010, "canvas": 40100}
+ 
++    def __init__(self, transport, gate, ledger, groups=None):
++        """groups(channel id) -> perm.Group, AURORA's own record. With none, no group is known."""
++        super().__init__(transport, gate, ledger)
++        self.groups = groups or (lambda channel: None)
++
++    def place(self, p, op, args, desktop, sources):
++        if "channel" not in args:
++            return
++        if not isinstance(args["channel"], str):
++            raise perm.Refused("channel is an id")
++        # adding a member carries no content, so there is nothing to name
++        perm.check_group(p, op.effect, self.groups(args["channel"]), desktop,
++                         [] if op.name == "add_member" else sources)
++
+     def validate(self, op, args):
+         # Buzz's own 'group' channel type refuses agents (E0010), so AURORA Groups are stream or forum.
+         if op.name == "create_group" and args["type"] not in ("stream", "forum"):
+diff -ru /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/permissions.py master/aurora_contracts/permissions.py
+--- /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/permissions.py	2026-12-26 01:30:37.184169233 +0000
++++ master/aurora_contracts/permissions.py	2026-12-26 02:13:35.153393895 +0000
+@@ -1,4 +1,5 @@
+ """Permission model. Deny by default. Every rule here has a test in tests/test_permissions.py."""
++import time
+ from dataclasses import dataclass
+ 
+ ROLES = ("Owner", "Admin", "Member", "Viewer", "Guest")
+@@ -28,42 +29,85 @@
+     expires: float = 0.0            # guests: end date, epoch seconds
+     authenticated: bool = True
+ 
++DELEGABLE = ("Owner", "Admin", "Member")   # a Viewer or Guest is never a delegated admin
++
++@dataclass(frozen=True)
++class Group:
++    """A group as AURORA records it. Its class comes from this record, never from the caller."""
++    id: str
++    desktop: str
++    cls: str
++    private: bool = False
++    members: frozenset = frozenset()
++
+ def rank(c):
++    if c not in CLASSES:
++        raise Refused("unknown classification: %s" % c)
+     return CLASSES.index(c)
+ 
+-def classify_output(sources):
+-    """An artifact takes the highest classification of anything it was made from."""
+-    return max(sources, key=rank, default="open")
+-
+-def check(p, effect, desktop, data_class="open", target_class=None, now=0.0):
+-    """Raise Refused unless the principal may even ask for this effect."""
++def alive(p, now=None):
++    """Refuse a principal that may do nothing at all. No clock given means the real clock."""
+     if p is None or not p.authenticated:
+         raise Refused("not signed in")
+-    if effect not in EFFECTS:
+-        raise Refused("unknown effect: %s" % effect)
+     if p.role not in ROLES:
+         raise Refused("unknown role")
++    if p.kind not in ("person", "agent"):
++        raise Refused("unknown kind")
+     if p.kind == "agent" and not p.owner:
+         raise Refused("agent without an owner")
+-    if p.role == "Guest" and (not p.expires or now >= p.expires):
++    if p.role == "Guest" and (not p.expires or (time.time() if now is None else now) >= p.expires):
+         raise Refused("guest access ended")
+-    if effect not in _ROLE_EFFECTS[p.role] and not (effect == "access" and desktop in p.admin_of):
++
++def delegated(p):
++    return p.admin_of if p.role in DELEGABLE else frozenset()
++
++def classify_output(sources):
++    """An artifact takes the highest classification of anything it was made from."""
++    return max(sources, key=rank, default="open")
++
++def check(p, effect, desktop, data_class="open", target_class=None, now=None):
++    """Raise Refused unless the principal may even ask for this effect."""
++    alive(p, now)
++    if effect not in EFFECTS:
++        raise Refused("unknown effect: %s" % effect)
++    admin_of = delegated(p)
++    if effect not in _ROLE_EFFECTS[p.role] and not (effect == "access" and desktop in admin_of):
+         raise Refused("role %s may not %s" % (p.role, effect))
+-    if p.role != "Owner" and desktop not in p.desktops and desktop not in p.admin_of:
++    if p.role != "Owner" and desktop not in p.desktops and desktop not in admin_of:
+         raise Refused("not on desktop %s" % desktop)
+     if rank(data_class) > rank(p.clearance):
+         raise Refused("clearance too low")
+     if target_class is not None and effect != "read" and rank(data_class) > rank(target_class):
+         raise Refused("classified data may not flow into a lower place")
+ 
++def check_group(p, effect, group, desktop, sources=None, now=None):
++    """Entry to a group, and what may be put into it. sources: the classes of everything the content
++    was made from, as AURORA recorded them; [] means typed fresh; None means unknown and is refused."""
++    if group is None:
++        raise Refused("unknown group")
++    if desktop != group.desktop:
++        raise Refused("that group is not on desktop %s" % desktop)
++    alive(p, now)
++    if (group.private or p.role == "Guest") and p.id not in group.members:
++        raise Refused("not a member of this group")
++    check(p, effect, desktop, data_class=group.cls, now=now)
++    if effect != "read":
++        if sources is None:
++            raise Refused("name what this was made from")
++        check(p, effect, desktop, data_class=classify_output(sources), target_class=group.cls, now=now)
++
+ def may_approve(approver, requester_id, effect, desktop):
+     """Only a signed-in person approves; never an agent; never Viewer or Guest."""
+-    if approver is None or not approver.authenticated or approver.kind != "person":
++    if approver is None or approver.kind != "person":
++        return False
++    try:
++        alive(approver)
++    except Refused:
+         return False
+     if approver.role == "Owner":
+         return True
+-    if approver.role == "Admin" or desktop in approver.admin_of:
+-        return desktop in approver.desktops or desktop in approver.admin_of
++    if approver.role == "Admin" or desktop in delegated(approver):
++        return desktop in approver.desktops or desktop in delegated(approver)
+     if approver.role == "Member":
+         # a member approves their own effects, or their agent's, but never access changes
+         return effect != "access" and desktop in approver.desktops and approver.id == requester_id
+diff -ru /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/settings.py master/aurora_contracts/settings.py
+--- /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/aurora_contracts/settings.py	2026-12-26 01:32:19.886316993 +0000
++++ master/aurora_contracts/settings.py	2026-12-26 02:11:02.528791997 +0000
+@@ -71,8 +71,7 @@
+         s = CATALOG.get(key)
+         if s is None:
+             raise perm.Refused("unknown setting: %s" % key)
+-        if p is None or not p.authenticated:
+-            raise perm.Refused("not signed in")
++        perm.alive(p)
+         if s["scope"] == "desktop":
+             where = desktop or (key.split(".")[1] if key.startswith("desk.") else "")
+             if not where:
+@@ -100,7 +99,7 @@
+     def get(self, key, p, desktop=None):
+         """The value in force."""
+         s, where = self._where(key, p, desktop)
+-        if s["scope"] == "desktop" and p.role not in BOSSES and where not in p.desktops | p.admin_of:
++        if s["scope"] == "desktop" and p.role not in BOSSES and where not in p.desktops | perm.delegated(p):
+             raise perm.Refused("not your desktop")
+         if key not in self.locks:
+             return self._held(key, where)
+@@ -123,7 +122,7 @@
+     def _slot(self, key, p, desktop):
+         s, where = self._where(key, p, desktop)
+         scope = s["scope"]
+-        admin = p.role in BOSSES or (scope == "desktop" and where in p.admin_of)
++        admin = p.role in BOSSES or (scope == "desktop" and where in perm.delegated(p))
+         if (s["adminOnly"] or scope in ("workspace", "desktop")) and not admin:
+             raise perm.Refused("only an admin changes this")
+         if p.kind == "agent":
+diff -ru /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/breaks.py master/breaks.py
+--- /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/breaks.py	2026-12-26 01:33:14.426312195 +0000
++++ master/breaks.py	2026-12-26 02:13:35.153822720 +0000
+@@ -14,10 +14,10 @@
+  ('events', 'aurora_contracts/events.py', 'or not self.verify(e["actor"], _body(e), e["sig"])', ''),
+  ('events', 'aurora_contracts/data/events.json', '"worker.held": {', '"worker.hold": {'),
+  ('permissions', 'aurora_contracts/permissions.py', 'if p is None or not p.authenticated:', 'if p is None:'),
+- ('permissions', 'aurora_contracts/permissions.py', 'if p.role != "Owner" and desktop not in p.desktops and desktop not in p.admin_of:', 'if False:'),
+- ('permissions', 'aurora_contracts/permissions.py', 'now >= p.expires', 'now > p.expires'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if p.role != "Owner" and desktop not in p.desktops and desktop not in admin_of:', 'if False:'),
++ ('permissions', 'aurora_contracts/permissions.py', 'else now) >= p.expires', 'else now) > p.expires'),
+  ('permissions', 'aurora_contracts/permissions.py', 'if rank(data_class) > rank(p.clearance):', 'if False:'),
+- ('permissions', 'aurora_contracts/permissions.py', 'or approver.kind != "person"', ''),
++ ('permissions', 'aurora_contracts/permissions.py', 'approver.kind != "person"', 'False'),
+  ('permissions', 'aurora_contracts/permissions.py', '"send", "delete", "pay", "access", "credential", "outside_write"})\nNEVER', '"delete", "pay", "access", "credential", "outside_write"})\nNEVER'),
+  ('gate', 'aurora_contracts/gate.py', 'self._approved.pop(approval, None)', 'self._approved.get(approval)'),
+  ('gate', 'aurora_contracts/gate.py', 'return max(ours, theirs, key=_ORDER.get)', 'return theirs'),
+@@ -88,4 +88,26 @@
+  ('adapters/agentverse', 'aurora_contracts/adapters/agentverse.py', 'rel.startswith(("/", "~"))', 'rel.startswith("/")'),
+  ('adapters/agentverse', 'aurora_contracts/adapters/agentverse.py', 'if full != base and not full.startswith(base + os.sep):', 'if False:'),
+  ('adapters/agentverse', 'aurora_contracts/adapters/agentverse.py', 'if op.name == "write_file":', 'if False:'),
++ ('permissions', 'aurora_contracts/permissions.py', '(time.time() if now is None else now) >= p.expires', '(now or 0) >= p.expires'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if p.kind == "agent" and not p.owner:', 'if False:'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if p.kind not in ("person", "agent"):', 'if False:'),
++ ('permissions', 'aurora_contracts/permissions.py', 'DELEGABLE = ("Owner", "Admin", "Member")', 'DELEGABLE = ROLES'),
++ ('permissions', 'aurora_contracts/permissions.py', '"Viewer": frozenset({"read"})', '"Viewer": frozenset({"read", "write"})'),
++ ('permissions', 'aurora_contracts/permissions.py', '"Guest": frozenset({"read", "write"})', '"Guest": frozenset({"read", "write", "send"})'),
++ ('permissions', 'aurora_contracts/permissions.py', '"Member": frozenset(EFFECTS) - {"access"}', '"Member": frozenset(EFFECTS)'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if c not in CLASSES:\n        raise', 'if c not in CLASSES:\n        return 0\n        raise'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if group is None:', 'if group is None and False:'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if desktop != group.desktop:', 'if False:'),
++ ('permissions', 'aurora_contracts/permissions.py', '(group.private or p.role == "Guest") and', 'group.private and'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if (group.private or', 'if (False and group.private or'),
++ ('permissions', 'aurora_contracts/permissions.py', 'check(p, effect, desktop, data_class=group.cls, now=now)\n', 'pass\n'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if sources is None:', 'if sources is None and False:'),
++ ('permissions', 'aurora_contracts/permissions.py', 'data_class=classify_output(sources), target_class=group.cls', 'data_class=classify_output(sources), target_class=None'),
++ ('permissions', 'aurora_contracts/permissions.py', 'if approver is None or approver.kind != "person":', 'if approver is None:'),
++ ('permissions', 'aurora_contracts/permissions.py', '        alive(approver)\n', '        pass\n'),
++ ('settings', 'aurora_contracts/settings.py', '        perm.alive(p)\n', '        pass\n'),
++ ('settings', 'aurora_contracts/settings.py', 'where in perm.delegated(p))', 'where in p.admin_of)'),
++ ('adapters/base', 'aurora_contracts/adapters/base.py', 'self.place(p, op, args, desktop, sources)\n', 'pass\n'),
++ ('adapters/buzz', 'aurora_contracts/adapters/buzz.py', 'if "channel" not in args:', 'if True:'),
++ ('adapters/buzz', 'aurora_contracts/adapters/buzz.py', 'self.groups = groups or (lambda channel: None)', 'self.groups = groups or (lambda channel: perm.Group(channel, "plant", "open"))'),
+ ]
+diff -ru /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_adapters.py master/tests/test_adapters.py
+--- /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_adapters.py	2026-12-26 01:33:57.884765826 +0000
++++ master/tests/test_adapters.py	2026-12-26 02:11:34.258473347 +0000
+@@ -161,9 +161,9 @@
+     assert Gate().verdict("pay", A.Hover(lambda r: "Allow", Gate(), ledger).opinion("s")) == "hold"
+ 
+ def test_buzz_events(ledger, owner):
+-    ad, sent = make(A.Buzz, ledger)
++    ad, sent = make(A.Buzz, ledger, groups={"c": perm.Group("c", "plant", "internal")}.get)
+     with pytest.raises(Held):
+-        ad.call(owner, "post", "plant", {"channel": "c", "text": "hi"})
++        ad.call(owner, "post", "plant", {"channel": "c", "text": "hi"}, sources=[])
+     approved(ad, owner, "add_member", "plant", {"channel": "c", "pubkey": "k", "member_kind": "agent"})
+     assert sent[-1] == {"kind": 9000, "tags": [["h", "c"], ["p", "k"], ["role", "bot"]], "content": ""}
+     ad.call(owner, "create_group", "plant", {"name": "q", "type": "forum"})
+@@ -249,3 +249,28 @@
+     assert sent["body"] == b"hi\n"
+     with pytest.raises(perm.Refused):
+         ad.call(owner, "write_file", "plant", {"name": "p", "path": "a.txt", "content": {"a": 1}})
++
++def test_buzz_takes_the_group_class_from_aurora_not_the_caller(ledger, owner):
++    groups = {"lobby": perm.Group("lobby", "plant", "open"), "board": perm.Group("board", "finance", "open"),
++              "hr": perm.Group("hr", "plant", "confidential", True, frozenset({"olga"}))}
++    ad, sent = make(A.Buzz, ledger, groups=groups.get)
++    bot = perm.Principal("bot", "Member", kind="agent", owner="mo", desktops=frozenset({"plant"}),
++                         clearance="confidential")
++    args = {"channel": "lobby", "text": "Q3"}
++    for sources in (["confidential"], None):
++        with pytest.raises(perm.Refused):
++            ad.call(bot, "post", "plant", args, sources=sources)
++    with pytest.raises(perm.Refused):
++        ad.call(bot, "post", "plant", {"channel": "board", "text": "Q3"}, sources=[])
++    for ch in ("nope", ["lobby"]):
++        with pytest.raises(perm.Refused):
++            ad.call(owner, "canvas", "plant", {"channel": ch, "text": "Q3"}, sources=[])
++    with pytest.raises(perm.Refused):
++        ad.call(bot, "canvas", "plant", {"channel": "hr", "text": "Q3"}, sources=[])
++    assert ad.gate.pending == {} and sent == []        # nothing was even held for a person
++    ad.call(owner, "canvas", "plant", {"channel": "hr", "text": "Q3"}, sources=["confidential"])
++    assert len(sent) == 1
++    approved(ad, owner, "add_member", "plant", {"channel": "hr", "pubkey": "k", "member_kind": "person"})
++    assert len(sent) == 2
++    with pytest.raises(perm.Refused):      # with no group record, nothing goes into any channel
++        make(A.Buzz, ledger)[0].call(owner, "canvas", "plant", args, sources=[])
+diff -ru /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_permissions.py master/tests/test_permissions.py
+--- /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_permissions.py	2026-12-26 01:30:37.190732384 +0000
++++ master/tests/test_permissions.py	2026-12-26 02:13:35.154247205 +0000
+@@ -100,3 +100,113 @@
+     with pytest.raises(Held) as h:
+         g.pass_through(bot, "mail.send", {}, "send", "plant")
+     g.pass_through(bot, "mail.send", {}, "send", "plant", approval=g.approve(h.value.item["id"], member))
++
++# --- every role, person and agent. The tables are written by hand, not read from the model. ---
++EVERY = ("read", "write", "send", "delete", "pay", "access", "credential", "outside_write")
++MAY = {
++    "Owner": EVERY,
++    "Admin": EVERY,
++    "Member": ("read", "write", "send", "delete", "pay", "credential", "outside_write"),
++    "Viewer": ("read",),
++    "Guest": ("read", "write"),
++}
++KINDS = ("person", "agent")
++
++def who(role, kind="person", **kw):
++    kw.setdefault("desktops", PLANT)
++    if role == "Guest":
++        kw.setdefault("expires", 4e9)
++    if kind == "agent":
++        kw.setdefault("owner", "mo")
++    return P("u", role, kind=kind, **kw)
++
++def allowed(*a, **k):
++    try:
++        perm.check(*a, **k)
++        return True
++    except perm.Refused:
++        return False
++
++@pytest.mark.parametrize("kind", KINDS)
++@pytest.mark.parametrize("role", list(MAY))
++def test_role_by_effect(role, kind):
++    assert tuple(e for e in EVERY if allowed(who(role, kind), e, "plant")) == MAY[role]
++    assert not any(allowed(who(role, kind), e, "finance") for e in EVERY) or role == "Owner"
++
++@pytest.mark.parametrize("role", list(MAY))
++def test_only_owner_admin_or_member_can_be_a_delegated_admin(role):
++    p = who(role, admin_of=PLANT)
++    assert allowed(p, "access", "plant") == (role in ("Owner", "Admin", "Member"))
++    assert allowed(who(role, desktops=frozenset(), admin_of=PLANT), "read", "plant") == (role in ("Owner", "Admin", "Member"))
++    assert perm.may_approve(p, "someone", "pay", "plant") == (role in ("Owner", "Admin", "Member"))
++
++@pytest.mark.parametrize("kind", KINDS)
++@pytest.mark.parametrize("role", list(MAY))
++def test_role_by_approval(role, kind):
++    p = who(role, kind)
++    others = tuple(e for e in EVERY if perm.may_approve(p, "someone", e, "plant"))
++    own = tuple(e for e in EVERY if perm.may_approve(p, "u", e, "plant"))
++    if kind == "agent":
++        assert others == own == ()
++    elif role in ("Owner", "Admin"):
++        assert others == own == EVERY
++    else:
++        assert others == ()
++        assert own == (MAY["Member"] if role == "Member" else ())
++
++def test_ended_or_unsigned_principals_do_nothing_without_a_clock():
++    ended = who("Guest", expires=1.0)
++    assert not allowed(ended, "read", "plant")
++    assert not perm.may_approve(P("o", "Owner", authenticated=False), "o", "send", "plant")
++    assert not perm.may_approve(P("a", "Admin", desktops=PLANT, kind="robot"), "o", "send", "plant")
++
++OPEN = perm.Group("lobby", "plant", "open")
++SECRET = perm.Group("board", "plant", "confidential")
++PRIVATE = perm.Group("hr", "plant", "internal", True, frozenset({"u"}))
++
++def enter(p, effect, group, sources=(), desktop="plant"):
++    try:
++        perm.check_group(p, effect, group, desktop, None if sources is None else list(sources))
++        return True
++    except perm.Refused:
++        return False
++
++def test_a_guest_never_reads_a_classified_group():
++    for cls in ("confidential", "restricted"):
++        invited = perm.Group("g", "plant", cls, True, frozenset({"u"}))
++        assert not enter(who("Guest"), "read", invited)
++    assert not enter(who("Guest"), "read", SECRET)
++    assert not enter(who("Guest"), "read", OPEN), "a guest sees only what they were invited to"
++    assert enter(who("Guest"), "read", perm.Group("g", "plant", "open", False, frozenset({"u"})))
++
++@pytest.mark.parametrize("role", list(MAY))
++def test_group_entry_by_role(role):
++    agent = who(role, "agent")
++    assert enter(who(role), "read", SECRET) is False           # no clearance above internal by default
++    assert enter(who(role, clearance="confidential"), "read", SECRET) == (role != "Guest")
++    assert enter(agent, "read", OPEN) == (role != "Guest")
++    assert enter(who(role), "read", PRIVATE)
++    assert not enter(P("x", role, desktops=PLANT, expires=4e9, clearance="restricted"), "read", PRIVATE)
++
++def test_an_agent_never_writes_confidential_into_an_open_group():
++    for clearance in perm.CLASSES:
++        bot = who("Member", "agent", clearance=clearance)
++        for effect in ("write", "send"):
++            assert not enter(bot, effect, OPEN, ["confidential"])
++            assert not enter(bot, effect, OPEN, ["open", "restricted", "internal"])
++            assert enter(bot, effect, OPEN, ["open"])
++    bot = who("Member", "agent", clearance="confidential")
++    assert enter(bot, "send", SECRET, ["confidential"])
++    assert not enter(who("Member", "agent"), "send", SECRET, ["open"])
++
++def test_unknown_group_source_or_class_is_refused():
++    p = who("Member", clearance="restricted")
++    assert not enter(p, "read", None)
++    both = who("Owner", desktops=PLANT | {"finance"})
++    assert not enter(both, "read", OPEN, desktop="finance"), "a group is reached only through its own desktop"
++    assert not allowed(who("Member", "robot"), "read", "plant")
++    assert not enter(p, "send", OPEN, sources=None)
++    assert enter(p, "read", OPEN, sources=None)
++    assert not enter(p, "send", OPEN, ["top secret"])
++    assert not enter(p, "send", OPEN, ["open", "top secret"])
++    assert not enter(p, "read", perm.Group("g", "plant", "secret"))
+diff -ru /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_settings.py master/tests/test_settings.py
+--- /home/user/MagnaOS/devtank/run1/bench/r008/w7e85/master/tests/test_settings.py	2026-12-26 01:32:19.886550398 +0000
++++ master/tests/test_settings.py	2026-12-26 02:11:34.254791109 +0000
+@@ -199,3 +199,46 @@
+         s2.set("me.sound", member, True)
+     with pytest.raises(perm.Refused):
+         s2.load({"values": [], "locks": {"me.nope": {"value": 1}}})
++
++# --- every role, person and agent, against each scope. Written by hand. ---
++ROLE_NAMES = ("Owner", "Admin", "Member", "Viewer", "Guest")
++BOOL_ME = "me.quiet"
++BOOL_WS = next(k for k, s in sorted(CATALOG.items())
++               if s["scope"] == "workspace" and s["type"] == "bool" and s["owner"] == "AURORA" and k != "aur.gate")
++
++def person(role, kind="person", **kw):
++    kw.setdefault("desktops", frozenset({"plant"}))
++    kw.setdefault("expires", 4e9 if role == "Guest" else 0.0)
++    return perm.Principal("u", role, kind=kind, owner="mo" if kind == "agent" else "", **kw)
++
++def changes(ledger, who, key, lock=False):
++    s, _part = make(ledger)
++    value = other(CATALOG[key])
++    try:
++        (s.lock if lock else s.set)(key, who, value)
++    except perm.Refused:
++        assert s.values == {} and s.locks == {}
++        return False
++    assert s.get(key, perm.Principal("u", "Owner")) == value
++    return True
++
++@pytest.mark.parametrize("role", ROLE_NAMES)
++def test_who_changes_a_setting(ledger, role):
++    boss = role in ("Owner", "Admin")
++    p = person(role)
++    assert changes(ledger, p, BOOL_WS) == boss
++    assert changes(ledger, p, BOOL_WS, lock=True) == boss
++    assert changes(ledger, p, "desk.plant.cloud") == boss
++    assert changes(ledger, p, BOOL_ME)
++    lead = person(role, admin_of=frozenset({"plant"}))
++    assert changes(ledger, lead, "desk.plant.cloud") == (role in ("Owner", "Admin", "Member"))
++    assert changes(ledger, lead, BOOL_WS) == boss
++    bot = person(role, "agent", admin_of=frozenset({"plant"}))
++    assert not any(changes(ledger, bot, k) for k in (BOOL_ME, BOOL_WS, "desk.plant.cloud"))
++
++def test_an_ended_guest_changes_and_reads_nothing(ledger):
++    ended = person("Guest", expires=1.0)
++    assert not changes(ledger, ended, BOOL_ME)
++    s, _part = make(ledger)
++    with pytest.raises(perm.Refused):
++        s.get(BOOL_ME, ended)

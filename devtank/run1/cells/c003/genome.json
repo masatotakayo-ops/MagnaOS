@@ -1,22 +1,22 @@
 [
  {
-  "line": "Ask the running mockup for each setting's value, type, and choices; the source omits them for bound settings.",
+  "line": "Run the component's own code with only the model faked; hand-written stand-ins hide missing commands, so record stand-in replies from that run.",
+  "from": "E0027"
+ },
+ {
+  "line": "Send every built command to the real parser: an adapter op named answer is not a NOCA command.",
   "from": "E0033"
  },
  {
-  "line": "Break each new contract line on purpose; a surviving mutant may be equivalent on one base and a real guard on another.",
+  "line": "A surviving mutant may be a duplicate of a guard elsewhere; delete the duplicate and break the real one.",
   "from": "E0033"
  },
  {
-  "line": "Generated catalogs need a generator with a --check mode, or nothing notices drift.",
-  "from": "E0033"
- },
- {
-  "line": "Old tests that write junk values (\"a\" into a toggle) show a missing type rule; fix the data, not the rule.",
-  "from": "E0033"
- },
- {
-  "line": "Append a repair as one subclass block, then run it on every competing version of the file before claiming it applies.",
+  "line": "Check that an approval changes something on disk and a denial does not; an ok reply alone proves neither.",
   "from": "E0040"
+ },
+ {
+  "line": "Run the suite from an empty HOME as well as with clones, and report both counts.",
+  "from": "E0046"
  }
 ]

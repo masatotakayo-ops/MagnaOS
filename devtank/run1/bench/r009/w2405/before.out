@@ -1,0 +1,10 @@
+LEAK     ended guest writes a canvas through the Buzz adapter
+LEAK     uninvited guest reads a confidential group
+LEAK     uncleared agent posts confidential text to an open group
+LEAK     cleared agent posts confidential text to an open group
+LEAK     agent posts to another desktop's group by naming its own desktop
+refused  Viewer changes a workspace setting -- only an admin changes this
+LEAK     Viewer named desktop admin changes a desktop setting
+LEAK     Viewer named desktop admin approves a payment
+LEAK     ended guest changes a personal setting
+leaks: 8 of 9

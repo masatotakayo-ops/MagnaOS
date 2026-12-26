@@ -1,0 +1,10 @@
+refused  ended guest writes a canvas through the Buzz adapter -- guest access ended
+refused  uninvited guest reads a confidential group -- not a member of this group
+refused  uncleared agent posts confidential text to an open group -- clearance too low
+refused  cleared agent posts confidential text to an open group -- classified data may not flow into a lower place
+refused  agent posts to another desktop's group by naming its own desktop -- that group is not on desktop plant
+refused  Viewer changes a workspace setting -- only an admin changes this
+refused  Viewer named desktop admin changes a desktop setting -- only an admin changes this
+refused  Viewer named desktop admin approves a payment -- no
+refused  ended guest changes a personal setting -- guest access ended
+leaks: 0 of 9

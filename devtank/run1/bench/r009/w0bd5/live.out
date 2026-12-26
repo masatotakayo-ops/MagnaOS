@@ -1,0 +1,33 @@
+==== LIVE approve
+after pull: job=held items=1 files_written=0
+  item D2: Approve or deny these tool calls before continuing. | local_file {"command": "write", "content": "APPROVED-EFFECT", "path": "report.txt"}
+refused vi: this person may not approve it
+refused bot: this person may not approve it
+after approve: job=verifying result='Report written' files_written=1
+ledger: ['job.created', 'worker.started', 'worker.step', 'worker.held', 'decision.needed', 'decision.done', 'worker.released']
+chain ok: True | pending gate items: 0
+cli:
+  run -> ok=True awaiting_input
+  events -> ok=True 
+  status -> ok=True awaiting_input
+  respond -> ok=True answered
+  resume -> ok=True succeeded
+  events -> ok=True 
+  status -> ok=True succeeded
+written by the approved call: /tmp/noca-agent-0/82fc8c365ab4c1fc3cf92fae114bdd80da2ea6523ae72f7f95b34d1e0e2cd3bf/report.txt 'APPROVED-EFFECT'
+==== LIVE deny
+after pull: job=held items=1 files_written=0
+  item D2: Approve or deny these tool calls before continuing. | local_file {"command": "write", "content": "APPROVED-EFFECT", "path": "report.txt"}
+refused vi: this person may not approve it
+refused bot: this person may not approve it
+after deny: job=failed result='' files_written=0
+ledger: ['job.created', 'worker.started', 'worker.step', 'worker.held', 'decision.needed', 'decision.done', 'worker.released', 'job.failed']
+chain ok: True | pending gate items: 0
+cli:
+  run -> ok=True awaiting_input
+  events -> ok=True 
+  status -> ok=True awaiting_input
+  respond -> ok=True answered
+  resume -> ok=True failed
+  events -> ok=True 
+  status -> ok=True failed

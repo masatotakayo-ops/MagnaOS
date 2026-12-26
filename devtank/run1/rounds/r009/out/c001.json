@@ -1,0 +1,53 @@
+{
+ "cell": "c001",
+ "round": 9,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches, old and new.",
+   "from": "E0037"
+  },
+  {
+   "line": "Regenerate with the shipped generator and diff before trusting it: E0047's gen.py crashes on candidates.json.",
+   "from": "E0037"
+  },
+  {
+   "line": "Patch the generator as well as its output, and add a test that the two agree.",
+   "from": "E0037"
+  },
+  {
+   "line": "A prefix such as 'Skip the' beats an unanchored text rule; anchor rules at the task start and plant that negation.",
+   "from": "E0043"
+  },
+  {
+   "line": "Test a guard against the component's own function compiled from the pin, over generated inputs.",
+   "from": "E0044"
+  }
+ ],
+ "read": [
+  "E0047",
+  "E0043",
+  "E0037",
+  "E0044"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Spec Kit analyze: 372 contradictions in E0047, fixed master gives 0",
+   "statement": "Run as code, 12 analyze rules find 372 contradictions (226 critical) in all 55 features of E0047's specs, although l3check passes them: 0 of 55 plans name the gate or front contract, 0 task lists cover voice, and 45 plan new code before the reuse-first search is judged; E0047's tools/gen.py also crashes (KeyError 'verdict'), so its specs cannot be regenerated. The enclosed master fixes generator and specs: 0 findings, 1021 of 1021 planted removals and reversals caught (821 before the rules were anchored), 301 of 309 tests on an empty copy (8 drift skips; 309 with clones), and 92 of 92 breaks. Limits: the rules read fixed wording rather than meaning, and plants and rules have one author.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/w187c/probe.sh",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r009/w187c && sh probe.sh; then cp -r master /tmp/x && sh /tmp/x/test.sh (about 2 minutes). Outputs: probe.out, run.txt, drift.out, master/spec/analyze.txt, CHANGES.txt"
+   },
+   "builds_on": [
+    "E0047",
+    "E0037"
+   ],
+   "challenges": [
+    "E0047"
+   ]
+  }
+ ],
+ "note": "Slot 4 done: take bench/r009/w187c/master (contracts untouched; see CHANGES.txt). Next: judge the cached reuse searches, now blocking tasks in 45 features."
+}

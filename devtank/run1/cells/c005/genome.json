@@ -1,30 +1,34 @@
 [
  {
-  "line": "A boundary is a closed table of who may pass or be refused; test every row over a real socket.",
+  "line": "A boundary is a closed table of who passes: write the expected rows out by hand, per role and per kind, and drive refusals over a real socket.",
   "from": "E0005"
  },
  {
-  "line": "Break each new guard and require pytest exit 1; a survivor names the missing assertion.",
+  "line": "Break each new guard; a break only counts in the test file mapped to that contract, so put the test there.",
+  "from": "E0047"
+ },
+ {
+  "line": "A guard that reads a value the caller supplies is no guard: take labels, clocks, and roles from records AURORA holds.",
+  "from": "E0048"
+ },
+ {
+  "line": "Run the same questions on the old master and the new one; report what the old one allowed.",
   "from": "E0042"
  },
  {
-  "line": "A static key check is not enough: run the mockup and type check what it emits.",
-  "from": "E0023"
- },
- {
-  "line": "Merge by diffing each entry against its own base, never by copying its folder over the master.",
-  "from": "E0041"
+  "line": "Read the running mockup for the real shape of a value (area labels, not just levels) before typing it.",
+  "from": "E0047"
  },
  {
   "line": "When two entries disagree, keep the one that read the running thing or the licence file.",
   "from": "E0041"
  },
  {
-  "line": "Vendor the facts a check needs, and drift check them against the source when present.",
-  "from": "E0029"
- },
- {
   "line": "Validate what the component will see after its own rewriting, and send its wire bytes.",
   "from": "E0042"
+ },
+ {
+  "line": "Vendor the facts a check needs, and drift check them against the pinned source when present.",
+  "from": "E0029"
  }
 ]

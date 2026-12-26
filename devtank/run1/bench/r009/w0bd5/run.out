@@ -1,0 +1,57 @@
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters        63       8 of 8
+adapters/base              test_adapters        63       2 of 2
+adapters/buzz              test_adapters        63       3 of 3
+adapters/freefall          test_adapters        63       3 of 3
+adapters/hover             test_adapters        63       2 of 2
+adapters/keycloak          test_adapters        63       2 of 2
+adapters/livekit           test_adapters        63       2 of 2
+adapters/livekit_agents    test_adapters        63       1 of 1
+adapters/nemo              test_adapters        63       1 of 1
+adapters/noca              test_adapters        63      18 of 18
+adapters/openshell         test_adapters        63       2 of 2
+adapters/skyfall           test_adapters        63       2 of 2
+adapters/tauri             test_adapters        63       2 of 2
+constitution               test_constitution      1       1 of 1
+events                     test_events          68      13 of 13
+front                      test_front           32       8 of 8
+gate                       test_permissions     18       2 of 2
+job                        test_job              9       7 of 7
+permissions                test_permissions     18       6 of 6
+settings                   test_settings       111      18 of 18
+specs                      test_specs            3       1 of 1
+tests passed: 305 of 314; contracts: 19; breaks caught: 104 of 104
+RESULT: PASS
+==== LIVE approve
+after pull: job=held items=1 files_written=0
+  item D2: Approve or deny these tool calls before continuing. | local_file {"command": "write", "content": "APPROVED-EFFECT", "path": "report.txt"}
+refused vi: this person may not approve it
+refused bot: this person may not approve it
+after approve: job=verifying result='Report written' files_written=1
+ledger: ['job.created', 'worker.started', 'worker.step', 'worker.held', 'decision.needed', 'decision.done', 'worker.released']
+chain ok: True | pending gate items: 0
+cli:
+  run -> ok=True awaiting_input
+  events -> ok=True 
+  status -> ok=True awaiting_input
+  respond -> ok=True answered
+  resume -> ok=True succeeded
+  events -> ok=True 
+  status -> ok=True succeeded
+written by the approved call: /tmp/noca-agent-0/6085578734816d7bf402b1d0385df9444032f45fc32903f8119a0ac9faed371e/report.txt 'APPROVED-EFFECT'
+==== LIVE deny
+after pull: job=held items=1 files_written=0
+  item D2: Approve or deny these tool calls before continuing. | local_file {"command": "write", "content": "APPROVED-EFFECT", "path": "report.txt"}
+refused vi: this person may not approve it
+refused bot: this person may not approve it
+after deny: job=failed result='' files_written=0
+ledger: ['job.created', 'worker.started', 'worker.step', 'worker.held', 'decision.needed', 'decision.done', 'worker.released', 'job.failed']
+chain ok: True | pending gate items: 0
+cli:
+  run -> ok=True awaiting_input
+  events -> ok=True 
+  status -> ok=True awaiting_input
+  respond -> ok=True answered
+  resume -> ok=True failed
+  events -> ok=True 
+  status -> ok=True failed

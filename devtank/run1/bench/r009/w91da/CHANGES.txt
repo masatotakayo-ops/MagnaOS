@@ -1,0 +1,13 @@
+Files ../../r008/w7e85/master/aurora_contracts/adapters/base.py and master/aurora_contracts/adapters/base.py differ
+Files ../../r008/w7e85/master/aurora_contracts/adapters/buzz.py and master/aurora_contracts/adapters/buzz.py differ
+Files ../../r008/w7e85/master/aurora_contracts/adapters/livekit.py and master/aurora_contracts/adapters/livekit.py differ
+Files ../../r008/w7e85/master/aurora_contracts/data/surface.json and master/aurora_contracts/data/surface.json differ
+Files ../../r008/w7e85/master/aurora_contracts/front.py and master/aurora_contracts/front.py differ
+Files ../../r008/w7e85/master/aurora_contracts/permissions.py and master/aurora_contracts/permissions.py differ
+Files ../../r008/w7e85/master/aurora_contracts/settings.py and master/aurora_contracts/settings.py differ
+Files ../../r008/w7e85/master/breaks.py and master/breaks.py differ
+Files ../../r008/w7e85/master/tests/test_adapters.py and master/tests/test_adapters.py differ
+Files ../../r008/w7e85/master/tests/test_front.py and master/tests/test_front.py differ
+Files ../../r008/w7e85/master/tests/test_permissions.py and master/tests/test_permissions.py differ
+Files ../../r008/w7e85/master/tests/test_settings.py and master/tests/test_settings.py differ
+Files ../../r008/w7e85/master/tools/extract_surface.py and master/tools/extract_surface.py differ

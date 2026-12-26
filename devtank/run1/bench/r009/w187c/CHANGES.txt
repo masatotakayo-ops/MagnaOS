@@ -1,0 +1,5 @@
+Base: bench/r008/w7e85/master (E0047). Complete new master: bench/r009/w187c/master.
+Changed: tools/gen.py, tests/test_specs.py, breaks.py, specs/*/plan.md and tasks.md (spec.md where a name repeated).
+Added: tools/analyze.py, tools/plant.py, spec/analyze.txt.
+Merger: aurora_contracts is untouched. If another change edits specs or candidates.json, rerun
+  python3 tools/gen.py specs && python3 tools/analyze.py > spec/analyze.txt

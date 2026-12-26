@@ -1,0 +1,263 @@
+{
+ "agentverse.fs_file": {
+  "commit": "9cf7afa",
+  "ref": "AgentVerse-OS/cloudd/src/api.rs:186"
+ },
+ "agentverse.grants": {
+  "commit": "9cf7afa",
+  "optional": [
+   "app"
+  ],
+  "ref": "AgentVerse-OS/cloudd/src/api.rs:137",
+  "required": [
+   "capability"
+  ]
+ },
+ "agentverse.permission": {
+  "commit": "9cf7afa",
+  "optional": [
+   "answers",
+   "message",
+   "permissions",
+   "remember",
+   "scope",
+   "updated_input"
+  ],
+  "ref": "AgentVerse-OS/cloudd/src/api.rs:172",
+  "required": [
+   "behavior",
+   "request_id"
+  ]
+ },
+ "agentverse.project": {
+  "commit": "9cf7afa",
+  "ref": "AgentVerse-OS/cloudd/src/api.rs:134"
+ },
+ "agentverse.projects": {
+  "commit": "9cf7afa",
+  "ref": "AgentVerse-OS/cloudd/src/api.rs:133"
+ },
+ "agentverse.prompt": {
+  "commit": "9cf7afa",
+  "optional": [],
+  "ref": "AgentVerse-OS/cloudd/src/api.rs:171",
+  "required": [
+   "content"
+  ]
+ },
+ "buzz.canvas": {
+  "commit": "82f5941",
+  "ref": "buzz/crates/buzz-core/src/kind.rs:640"
+ },
+ "buzz.create_group": {
+  "commit": "82f5941",
+  "ref": "buzz/crates/buzz-core/src/kind.rs:434"
+ },
+ "buzz.dm_open": {
+  "commit": "82f5941",
+  "ref": "buzz/crates/buzz-core/src/kind.rs:652"
+ },
+ "buzz.put_user": {
+  "commit": "82f5941",
+  "ref": "buzz/crates/buzz-core/src/kind.rs:426"
+ },
+ "buzz.reaction": {
+  "commit": "82f5941",
+  "ref": "buzz/crates/buzz-core/src/kind.rs:58"
+ },
+ "buzz.stream_message": {
+  "commit": "82f5941",
+  "ref": "buzz/crates/buzz-core/src/kind.rs:611"
+ },
+ "freefall.freefall_act": {
+  "commit": "a85dec9",
+  "ref": "freefall/src/freefall/mcp/__init__.py:188"
+ },
+ "freefall.freefall_observe": {
+  "commit": "a85dec9",
+  "ref": "freefall/src/freefall/mcp/__init__.py:146"
+ },
+ "freefall.freefall_stop": {
+  "commit": "a85dec9",
+  "ref": "freefall/src/freefall/mcp/__init__.py:213"
+ },
+ "freefall.freefall_tasks": {
+  "commit": "a85dec9",
+  "ref": "freefall/src/freefall/mcp/__init__.py:181"
+ },
+ "hover.judge": {
+  "commit": "de6046f",
+  "ref": "hover/src-rust/src/guard.rs:501"
+ },
+ "keycloak.create_user": {
+  "commit": "documentation",
+  "ref": "Keycloak OpenAPI POST /admin/realms/{realm}/users"
+ },
+ "keycloak.join_group": {
+  "commit": "documentation",
+  "ref": "Keycloak OpenAPI PUT /admin/realms/{realm}/users/{user-id}/groups/{groupId}"
+ },
+ "keycloak.list_users": {
+  "commit": "documentation",
+  "ref": "Keycloak OpenAPI GET /admin/realms/{realm}/users"
+ },
+ "keycloak.logout_user": {
+  "commit": "documentation",
+  "ref": "Keycloak OpenAPI POST /admin/realms/{realm}/users/{user-id}/logout"
+ },
+ "keycloak.update_user": {
+  "commit": "documentation",
+  "ref": "Keycloak OpenAPI PUT /admin/realms/{realm}/users/{user-id}"
+ },
+ "livekit.CreateRoom": {
+  "commit": "dc8dcc1",
+  "ref": "livekit/pkg/service/roomservice.go:82"
+ },
+ "livekit.DeleteRoom": {
+  "commit": "dc8dcc1",
+  "ref": "livekit/pkg/service/roomservice.go:160"
+ },
+ "livekit.ListParticipants": {
+  "commit": "dc8dcc1",
+  "ref": "livekit/pkg/service/roomservice.go:194"
+ },
+ "livekit.RemoveParticipant": {
+  "commit": "dc8dcc1",
+  "ref": "livekit/pkg/service/roomservice.go:248"
+ },
+ "livekit.SendData": {
+  "commit": "dc8dcc1",
+  "ref": "livekit/pkg/service/roomservice.go:381"
+ },
+ "livekit.UpdateParticipant": {
+  "commit": "dc8dcc1",
+  "ref": "livekit/pkg/service/roomservice.go:321"
+ },
+ "noca.commands": {
+  "commit": "0807956",
+  "ref": "NOCA/agent/src/noca_agent/cli.py:132"
+ },
+ "noca.respond": {
+  "commit": "0807956",
+  "ref": "NOCA/agent/src/noca_agent/cli.py:146"
+ },
+ "openshell.CreateSandbox": {
+  "commit": "f43e070",
+  "ref": "OpenShell/proto/openshell.proto:48"
+ },
+ "openshell.DeleteSandbox": {
+  "commit": "f43e070",
+  "ref": "OpenShell/proto/openshell.proto:180"
+ },
+ "openshell.ExecSandbox": {
+  "commit": "f43e070",
+  "ref": "OpenShell/proto/openshell.proto:290"
+ },
+ "openshell.ListSandboxes": {
+  "commit": "f43e070",
+  "ref": "OpenShell/proto/openshell.proto:87"
+ },
+ "openshell.StopSandbox": {
+  "commit": "f43e070",
+  "ref": "OpenShell/proto/openshell.proto:190"
+ },
+ "skyfall.click": {
+  "commit": "04da3e6",
+  "optional": [],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": [
+   "id"
+  ]
+ },
+ "skyfall.drag": {
+  "commit": "04da3e6",
+  "optional": [],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": [
+   "id",
+   "lines"
+  ]
+ },
+ "skyfall.look": {
+  "commit": "04da3e6",
+  "optional": [
+   "app",
+   "find"
+  ],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": []
+ },
+ "skyfall.open": {
+  "commit": "04da3e6",
+  "optional": [
+   "app",
+   "url"
+  ],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": []
+ },
+ "skyfall.press": {
+  "commit": "04da3e6",
+  "optional": [],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": [
+   "keys"
+  ]
+ },
+ "skyfall.screenshot": {
+  "commit": "04da3e6",
+  "optional": [
+   "app"
+  ],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": []
+ },
+ "skyfall.scroll": {
+  "commit": "04da3e6",
+  "optional": [
+   "amount",
+   "id"
+  ],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": [
+   "direction"
+  ]
+ },
+ "skyfall.stop": {
+  "commit": "04da3e6",
+  "optional": [],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": []
+ },
+ "skyfall.type": {
+  "commit": "04da3e6",
+  "optional": [
+   "submit"
+  ],
+  "ref": "skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19",
+  "required": [
+   "id",
+   "text"
+  ]
+ },
+ "tauri.emit": {
+  "commit": "3da5856",
+  "ref": "tauri/crates/tauri/permissions/event/autogenerated/reference.md:24"
+ },
+ "tauri.hide": {
+  "commit": "3da5856",
+  "ref": "tauri/crates/tauri/permissions/window/autogenerated/reference.md:282"
+ },
+ "tauri.set_focus": {
+  "commit": "3da5856",
+  "ref": "tauri/crates/tauri/permissions/window/autogenerated/reference.md:1296"
+ },
+ "tauri.set_title": {
+  "commit": "3da5856",
+  "ref": "tauri/crates/tauri/permissions/window/autogenerated/reference.md:1816"
+ },
+ "tauri.show": {
+  "commit": "3da5856",
+  "ref": "tauri/crates/tauri/permissions/window/autogenerated/reference.md:1894"
+ }
+}

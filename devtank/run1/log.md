@@ -49,3 +49,7 @@
 - 2026-12-26 01:49  round 8 collected: 6 candidates pending, 0 cells silent
 - 2026-12-26 01:59  round 8 verdicts applied: +6 accepted, 0 rejected, 1 retired
 - 2026-12-26 01:59  leading master set to E0047 by the orchestrator
+- 2026-12-26 02:03  round 8 settled: +6 accepted, 0 rejected, 1 retired, score 91.7 - GATE DUE
+- 2026-12-26 02:07  gate G2 review 1: FAILED (2/7)
+- 2026-12-26 02:07  round 9 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 02:29  round 9 collected: 6 candidates pending, 0 cells silent

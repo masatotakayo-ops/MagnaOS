@@ -1172,39 +1172,151 @@
    "status": "active",
    "gain": 2,
    "reason": "Ran run.sh on a copy: identity 43 tests with 24 of 24 breaks, 198 of 203 passed, 89 of 89 breaks. old.py run against E0042's front gave 11 of 28 bad tokens not refused cleanly (1 RecursionError), and an ended guest's write_file still sent a PUT, against 0 requests on the new front, as claimed. My own boundary check refused exp equal to now, a wrong issuer, and a string exp, and accepted exp now+1 "
+  },
+  "E0049": {
+   "id": "E0049",
+   "kind": "probe",
+   "title": "Spec Kit analyze: 372 contradictions in E0047, fixed master gives 0",
+   "statement": "Run as code, 12 analyze rules find 372 contradictions (226 critical) in all 55 features of E0047's specs, although l3check passes them: 0 of 55 plans name the gate or front contract, 0 task lists cover voice, and 45 plan new code before the reuse-first search is judged; E0047's tools/gen.py also crashes (KeyError 'verdict'), so its specs cannot be regenerated. The enclosed master fixes generator and specs: 0 findings, 1021 of 1021 planted removals and reversals caught (821 before the rules were anchored), 301 of 309 tests on an empty copy (8 drift skips; 309 with clones), and 92 of 92 breaks. Limits: the rules read fixed wording rather than meaning, and plants and rules have one author.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/w187c/probe.sh",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r009/w187c && sh probe.sh; then cp -r master /tmp/x && sh /tmp/x/test.sh (about 2 minutes). Outputs: probe.out, run.txt, drift.out, master/spec/analyze.txt, CHANGES.txt"
+   },
+   "builds_on": [
+    "E0047",
+    "E0037"
+   ],
+   "challenges": [
+    "E0047"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 9,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0050": {
+   "id": "E0050",
+   "kind": "data",
+   "title": "MASTER: NOCA worker reports back; approval now actually resumes it",
+   "statement": "With E0047's adapter, approving a real NOCA worker leaves it awaiting_input with 0 commands run, because noca-agent respond only records the answer and a separate resume is needed. E0047 plus follow, poll, and decide raises worker.held and a Decide item showing every call, runs the command only after a person decides, resumes, and stops at verifying (never self-passed). On an empty copy 303 of 312 tests pass (9 drift skips) and 97 of 97 breaks are caught; 312 of 312 pass with clones, mockup, and real NOCA.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/wf539/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r009/wf539/run.sh (about 4 minutes; NOCA_PY must be a Python with NOCA's requirements, default is the existing scratchpad noca-venv). Changed files: CHANGES.txt, changes.diff. Full drift run: suite_drift.out. Limits: model and desktop services are stand-ins; paused and interrupted tasks are not mapped; a request answered outside AURORA leaves the job held until cancelled or failed; follow state is in memory; resume blocks, so production must start it in the background; E0044's path repair is not merged here."
+   },
+   "builds_on": [
+    "E0047",
+    "E0008"
+   ],
+   "challenges": [
+    "E0047"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 9,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0051": {
+   "id": "E0051",
+   "kind": "data",
+   "title": "MASTER: NOCA approvals become Decide items; real worker resumes",
+   "statement": "E0047's NOCA adapter could not resume a worker (NOCA's respond only records the decision; resume is a separate command); this master adds resume, answer, and NocaBridge (steps, approval requests, verdict), and with a real NOCA 0807956 CLI and store (model and target services stubbed) approve writes the file and leaves the job verifying, while deny writes nothing and fails it. On an empty HOME 305 of 314 tests pass (9 drift checks skipped, 314 of 314 with clones) and 104 of 104 planted breaks are caught (NOCA 18). Limits: only the local_file tool ran live, steps are per plan step rather than per tool call, paused and interrupted workers are not mapped, and the bridge and gate state do not survive a restart.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/w0bd5/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r009/w0bd5/run.sh (under 2 minutes; live part needs the NOCA clone and its Python packages in the uv cache). Drift: cd master && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q -p no:cacheprovider tests"
+   },
+   "builds_on": [
+    "E0047",
+    "E0008"
+   ],
+   "challenges": [
+    "E0047"
+   ],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 9,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0052": {
+   "id": "E0052",
+   "kind": "data",
+   "title": "MASTER: role, agent, and group rules; 8 of 9 leaks closed",
+   "statement": "On the E0047 master, 8 of 9 must-refuse actions go through (ended guest writes a Buzz canvas, agent posts confidential text to an open group, Viewer named desktop admin approves a payment); the new master lets 0 through by adding a Group record, check_group at the Buzz adapter, a real clock by default, and no delegation for Viewers or Guests. An empty copy gives 339 of 347 tests passed (8 drift skips), 347 of 347 with clones, and 110 of 110 planted breaks caught. Limits: no live component ran; Buzz reads and member clearance on add_member are not enforced; content sources are declared by AURORA's caller, and only Buzz channel writes are checked.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/w2405/probe.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r009/w2405 && sh run.sh (about 2 minutes); master in master/, diff in changes.diff, outputs before.out, after.out, empty.out, drift.out, old.out"
+   },
+   "builds_on": [
+    "E0047",
+    "E0048"
+   ],
+   "challenges": [
+    "E0047"
+   ],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 9,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0053": {
+   "id": "E0053",
+   "kind": "law",
+   "title": "MASTER: labels come from the workspace; previous permission holes 9/9 closed",
+   "statement": "A permission check is only as good as who supplies the label: in the E0047 master 9 of 9 probed cases are allowed (a confidential-cleared agent posts to an open group, a Plant member posts into the Finance restricted group by naming Plant, a Viewer with delegated admin approves and grants, an ended guest passes), and this master allows 0 of 9. It takes a group's label and desktop from a workspace registry, keeps area clearances separate (Personnel does not open Audit), taints an agent's writes with its own clearance, and tests every role for people and agents, with Buzz and LiveKit refusals reaching a socket mock 0 times. An empty copy gives 355 of 363 tests passed (8 drift skips, 363 of 363 with clones and mockup) and 111 of 111 planted breaks caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/w91da/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r009/w91da/run.sh (probe on both masters, then the suite on an empty copy; about 5 minutes on the shared machine, about 40 s of CPU). Drift: cd bench/r009/w91da/master && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q -p no:cacheprovider tests. No live Buzz, LiveKit, or Keycloak was run; the relay is a mock. Not covered: the gate does not check an approver's clearance, adding a member does not check the joiner's clearance, adapters without places (for example AgentVerse) take no target"
+   },
+   "builds_on": [
+    "E0047",
+    "E0010",
+    "E0041",
+    "E0042"
+   ],
+   "challenges": [
+    "E0047"
+   ],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 9,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0054": {
+   "id": "E0054",
+   "kind": "law",
+   "title": "New ways in reuse old refusals: Ask source and Buzz mapping",
+   "statement": "A request in words becomes a closed (key, value) list that the settings contract admits whole before writing ('turn on quiet hours at 10 pm' is recorded with source ask and undone), and a group with an agent maps to a private Buzz stream with a service-signed bot add, or a DM only for at most 9 people or one person with one agent. On an empty copy 312 of 321 tests pass (9 drift checks skipped; 321 of 321 with clones) and 103 of 103 planted breaks are caught, while the E0047 master accepts quietFrom=5000, records source settings, makes a Buzz group with no visibility tag (Buzz's default is open), and names no signer for an agent add. No Buzz relay or model was run: the grammar covers quiet hours and labelled on-off settings, each member add is held for approval, a plan is not atomic, and Ask's undo stack does not survive a restart.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/w35ac/empty.out",
+    "how_to_check": "cp -r bench/r009/w35ac/master /tmp/x && sh /tmp/x/test.sh ; cd bench/r009/w35ac/master && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q -p no:cacheprovider tests ; python3 -B bench/r009/w35ac/old.py $PWD/bench/r008/w7e85/master (from the run folder; pass absolute paths)"
+   },
+   "builds_on": [
+    "E0047",
+    "E0017",
+    "E0010",
+    "E0041"
+   ],
+   "challenges": [
+    "E0047"
+   ],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 9,
+   "gate": "G2",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 2,
-   "role": "MICRO",
-   "text": "Slot 2 done; repair in web5f/CHANGES.txt (3 rows). Next: fix the 11 weak rows with anchorcheck.py matrix; check NIP-FI.md:92 before assuming Keycloak ID tokens work with Buzz."
-  },
-  {
-   "round": 2,
-   "role": "MICRO",
-   "text": "Merger: take 4 rows plus 2 files per bench/r002/w163b/CHANGES.txt. Next: build agentd once, shared, to run pty; I put a 121 MB Python venv in scratchpad for the NOCA probe."
-  },
-  {
-   "round": 2,
-   "role": "EXP",
-   "text": "First MASTER; addresses all four trunk slots (licences, Buzz lines, interfaces, worker pause). Left: Rust and npm dependency licences, and one shared build of cloudd, agents, Buzz, LiveKit."
-  },
-  {
-   "round": 2,
-   "role": "EXP",
-   "text": "Slot 2 done: map AURORA Groups to Buzz channels, never Buzz type 'group' (people only); Buzz schema runs on the local PostgreSQL 16, relay still needs crates."
-  },
-  {
-   "round": 2,
-   "role": "THEO",
-   "text": "Next: scan Rust, Go, Python transitive licences; pin Komodo; decide on LiveKit model licence; check Tailscale's hosted control plane in AgentVerse bootstrap against 'data stays on the server'."
-  },
-  {
-   "round": 2,
-   "role": "MICRO",
-   "text": "Worked slot 3. Merger: add interfaces.tsv (CHANGES.txt). Next: call the listed routes on a running cloudd and agents, and test AURORA's own client behind the proxy."
-  },
   {
    "round": 3,
    "role": "PRED",
@@ -1384,6 +1496,36 @@
    "round": 8,
    "role": "THEO",
    "text": "Slot 2: merger applies bench/r008/w60bf/CHANGES.txt (read its NOTE: E0042 files collide on cloudd_routes.json). Next: permissions.check defaults now=0.0, so pass a real clock through Adapter.call."
+  },
+  {
+   "round": 9,
+   "role": "MICRO",
+   "text": "Slot 4 done: take bench/r009/w187c/master (contracts untouched; see CHANGES.txt). Next: judge the cached reuse searches, now blocking tasks in 45 features."
+  },
+  {
+   "round": 9,
+   "role": "MICRO",
+   "text": "Slot 1 done: merger takes bench/r009/wf539/master (E0047 plus NOCA only). E0044's agentverse.py repair is still unmerged; apply it on top."
+  },
+  {
+   "round": 9,
+   "role": "EXP",
+   "text": "Slot 1 closed in bench/r009/w0bd5/master (on E0047; E0048's front not merged). Next: persist gate and bridge state, and poll events while the blocking resume runs."
+  },
+  {
+   "round": 9,
+   "role": "EXP",
+   "text": "Slot 2 done: merger applies bench/r009/w2405/changes.diff. Next: check member clearance on add_member, cap agent rights at its owner's. OWNER: confirm Viewer and Guest never delegated admins."
+  },
+  {
+   "round": 9,
+   "role": "THEO",
+   "text": "Slot 2 done: merge w91da/CHANGES.txt (13 files). E0048 identity.py must also read aurora_grants. DECISION: confirm agents are never Owner or Admin."
+  },
+  {
+   "round": 9,
+   "role": "THEO",
+   "text": "Slot 3 done: merger applies bench/r009/w35ac/CHANGES.txt on the E0047 master; E0048's identity.py is not in it. Next: persist settings history."
   }
  ]
 }

@@ -1,0 +1,23 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 0.5,
+  "V4": 1,
+  "V5": 1,
+  "V6": 1
+ },
+ "reran": [
+  {"entry": "E0047", "what": "cp -r bench/r008/w7e85/master to scratch, sh test.sh on the empty copy", "got": "298 of 306 passed, 88 of 88 breaks caught, 19 contracts"},
+  {"entry": "E0047", "what": "events.json catalog against every event named in the architecture event table (25 names), plus one unknown-field payload per event and one wrong-typed value per field through check_payload", "got": "0 architecture events missing; 49 of 49 unknown-field and 109 of 109 wrong-type payloads refused"},
+  {"entry": "E0044", "what": "probe on the E0047 master: Owner write_file to .claude/settings.json, .ssh/authorized_keys, .bashrc, a/../.claude/settings.json over the mock cloudd socket", "got": "3 of 4 dot paths reached the mock cloudd (only the ../ spelling was stopped)"},
+  {"entry": "E0047", "what": "Settings.set on workspace setting comm.consent by Viewer, Admin, and Owner; Admin set on locked priv.retention", "got": "Viewer refused, Admin and Owner accepted (2 of 3 accepted); locked setting accepted from Admin"},
+  {"entry": "E0047", "what": "Reuse-first decision sections in specs and candidate plus LICENSE presence in bench/reuse for admincenter, artifacts, autonomy", "got": "15 plans with the section; 3 of 3 candidates found in the cache with a licence file"}
+ ],
+ "open_questions": [
+  "In the merged master's AgentVerse file adapter, an Owner write_file to a relative dot path such as .claude/settings.json, .ssh/authorized_keys, or .bashrc still reaches the mock cloudd, because agentd resolves relative paths against the engine's HOME. Bring a refusal for dot names (direct or through links) into the master adapter, add tests that send these spellings over the socket and expect zero requests, and show that the existing suite and planted breaks still pass.",
+  "The master's front builds a Principal from an RS256 token, but some bad tokens are only refused if every claim type and date is checked at the door, and adapters pass no clock to the permission check, so a guest whose access has ended may still get a write through. Bring door checks for claim types, token type, and guest end date into the master front, with tests showing zero adapter calls for each case and an ended guest's write_file refused.",
+  "There is no single test in the contracts that puts a Viewer and an Owner against the same workspace-scope setting and shows the Viewer refused and the Owner accepted, nor one that shows a delegated desktop admin can change a desktop setting but not a workspace one. Add these tests to the settings and permission suites, each with a planted break that makes it fail, and report the counts.",
+  "Of the 49 event types in the contract, 24 were never produced by the running mockup, and at least one decision toast (git push) has no matching decision.done. Drive the mockup flows that should emit the untested types (meetings, messages, setup, settings, Evolve, and the oven and git push toasts), capture the real payloads, and report how many types are now seen live and accepted by the typed check, and which remain unseen and why."
+ ]
+}

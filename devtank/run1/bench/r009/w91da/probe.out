@@ -1,0 +1,22 @@
+== previous master (E0047)
+confidential-cleared agent posts to an open group                        ALLOWED
+member of Plant posts into the Finance restricted group, naming plant    ALLOWED
+viewer with delegated admin changes a desktop setting                    ALLOWED
+viewer with delegated admin grants access                                ALLOWED
+viewer with delegated admin approves a send                              ALLOWED
+guest reads internal classified data                                     ALLOWED
+ended guest passes check with no clock given                             ALLOWED
+ended guest changes a setting                                            ALLOWED
+agent with Owner role writes on a desktop it is not on                   ALLOWED
+allowed: 9 of 9
+== this master
+confidential-cleared agent posts to an open group                        refused
+member of Plant posts into the Finance restricted group, naming plant    refused
+viewer with delegated admin changes a desktop setting                    refused
+viewer with delegated admin grants access                                refused
+viewer with delegated admin approves a send                              refused
+guest reads internal classified data                                     refused
+ended guest passes check with no clock given                             refused
+ended guest changes a setting                                            refused
+agent with Owner role writes on a desktop it is not on                   refused
+allowed: 0 of 9

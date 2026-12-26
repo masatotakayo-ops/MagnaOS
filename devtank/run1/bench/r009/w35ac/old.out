@@ -1,0 +1,4 @@
+quietFrom=5000 accepted: 5000
+recorded source: settings | history fields: 4
+create_group tags: [['name', 'Restricted'], ['channel_type', 'stream']]
+agent add names a signer: False

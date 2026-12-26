@@ -1,0 +1,28 @@
+{
+ "cell": "c003",
+ "round": 9,
+ "role": "EXP",
+ "genome": [
+  {"line": "Run the component's own code with only the model faked; hand-written stand-ins hide missing commands, so record stand-in replies from that run.", "from": "E0027"},
+  {"line": "Send every built command to the real parser: an adapter op named answer is not a NOCA command.", "from": "E0033"},
+  {"line": "A surviving mutant may be a duplicate of a guard elsewhere; delete the duplicate and break the real one.", "from": "E0033"},
+  {"line": "Check that an approval changes something on disk and a denial does not; an ok reply alone proves neither.", "from": "E0040"},
+  {"line": "Run the suite from an empty HOME as well as with clones, and report both counts.", "from": "E0046"}
+ ],
+ "read": ["E0047", "E0048", "E0008"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: NOCA approvals become Decide items; real worker resumes",
+   "statement": "E0047's NOCA adapter could not resume a worker (NOCA's respond only records the decision; resume is a separate command); this master adds resume, answer, and NocaBridge (steps, approval requests, verdict), and with a real NOCA 0807956 CLI and store (model and target services stubbed) approve writes the file and leaves the job verifying, while deny writes nothing and fails it. On an empty HOME 305 of 314 tests pass (9 drift checks skipped, 314 of 314 with clones) and 104 of 104 planted breaks are caught (NOCA 18). Limits: only the local_file tool ran live, steps are per plan step rather than per tool call, paused and interrupted workers are not mapped, and the bridge and gate state do not survive a restart.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/w0bd5/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r009/w0bd5/run.sh (under 2 minutes; live part needs the NOCA clone and its Python packages in the uv cache). Drift: cd master && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q -p no:cacheprovider tests"
+   },
+   "builds_on": ["E0047", "E0008"],
+   "challenges": ["E0047"]
+  }
+ ],
+ "note": "Slot 1 closed in bench/r009/w0bd5/master (on E0047; E0048's front not merged). Next: persist gate and bridge state, and poll events while the blocking resume runs."
+}

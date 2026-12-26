@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 1,
- "round": 8,
- "gate_round": 3,
- "phase": "score",
+ "round": 9,
+ "gate_round": 1,
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -142,18 +142,33 @@
    "retired": 3,
    "score": 100.0,
    "explore": false
+  },
+  {
+   "round": 8,
+   "gate": "G2",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 6,
+   "rejected": 0,
+   "retired": 1,
+   "score": 91.7,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "71326249b48e2f72",
  "open_questions": [
-  "The merged AgentVerse file adapter still accepts a path with a leading space or a leading tilde (' /etc/cron.d/x', '~/.claude/settings.json'), and write_file sends a JSON object with a content key instead of the file bytes cloudd stores. Bring the fix into the merged package: validate each argument after the component's own rewriting, send the wire bytes cloudd expects, and add tests that fail on the current merged adapter.",
-  "The sign-in front verifies HMAC tokens, but the plan relies on Keycloak, which signs with RS256 and publishes keys by JWKS. Replace or extend the identity contract so the Principal is built only from an RS256 token checked against a pinned key set, with tests for a wrong key, a wrong algorithm (including none and HS256 with the public key), an expired token, and a missing role, each refused before any adapter call.",
-  "Four mockup emit calls cannot fit the event contract (job.created twice with no id, decision.needed from a toast with no id, decision.done by reaction with no id or outcome), and reaction.add has no fields at all. Decide for each whether the contract or the mockup is wrong, give reaction.add a typed payload, and add a test that runs every mockup emit site through the payload check with zero exceptions left.",
-  "The settings service returns AURORA's last write instead of reading the owning part, does not type check values against the default, and the safety gate ignores the aur.gate setting. Give each setting a value type, refuse a wrong-typed value in a test, make get() read through the owning part's writer interface with a fake that can disagree, and decide and test what the gate does when aur.gate is off."
+  "The NOCA adapter only sends commands; it never reads what a worker reports back. Make it turn a worker's inbound events (step, approval request, verdict) into AURORA events and Decide items, with a test where a stand-in NOCA worker asks for approval, the adapter raises worker.held and a Decide item, and approving resumes the job. Fold it into the MASTER.",
+  "Permissions are tested only for Members. Add tests for every role and for agents: a Guest must not read a classified group, an agent without clearance must not write a confidential artifact into an open group, and a Viewer must not change a workspace setting. Fold them into the MASTER.",
+  "Settings changes always record their source as settings. Add Ask as a source: route a plain-language request (for example turn on quiet hours at 10 pm) to the settings contract, record it with source Ask in history, and undo it, all in a test. Also finish the Buzz mapping: one AURORA group with an agent member must map onto a Buzz type that accepts agents, honouring the direct message cap, in one test.",
+  "Run Spec Kit's analyze steps across spec, plan, and tasks for every feature and fix every contradiction you find between them and the constitution, then submit the fixed specs inside the MASTER with the analyze output saved."
  ],
- "gate_fails": 0,
- "next_id": 49,
+ "gate_fails": 1,
+ "next_id": 55,
  "lab": {
   "G1": [
    {
@@ -244,22 +259,5 @@
  "handover_round": 8,
  "handovers": 2,
  "lead_master": "E0047",
- "_round_problems": [
-  "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ],
- "_settle": {
-  "accepted": [
-   "E0043",
-   "E0044",
-   "E0045",
-   "E0046",
-   "E0047",
-   "E0048"
-  ],
-  "rejected": [],
-  "killed": [
-   "E0038"
-  ],
-  "pruned": []
- }
+ "_round_problems": []
 }

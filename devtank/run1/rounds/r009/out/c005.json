@@ -1,0 +1,68 @@
+{
+ "cell": "c005",
+ "round": 9,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A boundary is a closed table of who passes: write the expected rows out by hand, per role and per kind, and drive refusals over a real socket.",
+   "from": "E0005"
+  },
+  {
+   "line": "Break each new guard; a break only counts in the test file mapped to that contract, so put the test there.",
+   "from": "E0047"
+  },
+  {
+   "line": "A guard that reads a value the caller supplies is no guard: take labels, clocks, and roles from records AURORA holds.",
+   "from": "E0048"
+  },
+  {
+   "line": "Run the same questions on the old master and the new one; report what the old one allowed.",
+   "from": "E0042"
+  },
+  {
+   "line": "Read the running mockup for the real shape of a value (area labels, not just levels) before typing it.",
+   "from": "E0047"
+  },
+  {
+   "line": "When two entries disagree, keep the one that read the running thing or the licence file.",
+   "from": "E0041"
+  },
+  {
+   "line": "Validate what the component will see after its own rewriting, and send its wire bytes.",
+   "from": "E0042"
+  },
+  {
+   "line": "Vendor the facts a check needs, and drift check them against the pinned source when present.",
+   "from": "E0029"
+  }
+ ],
+ "read": [
+  "E0047",
+  "E0048",
+  "E0010",
+  "E0041",
+  "E0042"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "MASTER: labels come from the workspace; previous permission holes 9/9 closed",
+   "statement": "A permission check is only as good as who supplies the label: in the E0047 master 9 of 9 probed cases are allowed (a confidential-cleared agent posts to an open group, a Plant member posts into the Finance restricted group by naming Plant, a Viewer with delegated admin approves and grants, an ended guest passes), and this master allows 0 of 9. It takes a group's label and desktop from a workspace registry, keeps area clearances separate (Personnel does not open Audit), taints an agent's writes with its own clearance, and tests every role for people and agents, with Buzz and LiveKit refusals reaching a socket mock 0 times. An empty copy gives 355 of 363 tests passed (8 drift skips, 363 of 363 with clones and mockup) and 111 of 111 planted breaks caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r009/w91da/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r009/w91da/run.sh (probe on both masters, then the suite on an empty copy; about 5 minutes on the shared machine, about 40 s of CPU). Drift: cd bench/r009/w91da/master && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q -p no:cacheprovider tests. No live Buzz, LiveKit, or Keycloak was run; the relay is a mock. Not covered: the gate does not check an approver's clearance, adding a member does not check the joiner's clearance, adapters without places (for example AgentVerse) take no target label, and source labels of content are passed in by the AURORA service."
+   },
+   "builds_on": [
+    "E0047",
+    "E0010",
+    "E0041",
+    "E0042"
+   ],
+   "challenges": [
+    "E0047"
+   ]
+  }
+ ],
+ "note": "Slot 2 done: merge w91da/CHANGES.txt (13 files). E0048 identity.py must also read aurora_grants. DECISION: confirm agents are never Owner or Admin."
+}

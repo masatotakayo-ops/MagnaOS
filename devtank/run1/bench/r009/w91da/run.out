@@ -1,0 +1,46 @@
+== previous master (E0047)
+confidential-cleared agent posts to an open group                        ALLOWED
+member of Plant posts into the Finance restricted group, naming plant    ALLOWED
+viewer with delegated admin changes a desktop setting                    ALLOWED
+viewer with delegated admin grants access                                ALLOWED
+viewer with delegated admin approves a send                              ALLOWED
+guest reads internal classified data                                     ALLOWED
+ended guest passes check with no clock given                             ALLOWED
+ended guest changes a setting                                            ALLOWED
+agent with Owner role writes on a desktop it is not on                   ALLOWED
+allowed: 9 of 9
+== this master
+confidential-cleared agent posts to an open group                        refused
+member of Plant posts into the Finance restricted group, naming plant    refused
+viewer with delegated admin changes a desktop setting                    refused
+viewer with delegated admin grants access                                refused
+viewer with delegated admin approves a send                              refused
+guest reads internal classified data                                     refused
+ended guest passes check with no clock given                             refused
+ended guest changes a setting                                            refused
+agent with Owner role writes on a desktop it is not on                   refused
+allowed: 0 of 9
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters        77       8 of 8
+adapters/base              test_adapters        77       6 of 6
+adapters/buzz              test_adapters        77       4 of 4
+adapters/freefall          test_adapters        77       3 of 3
+adapters/hover             test_adapters        77       2 of 2
+adapters/keycloak          test_adapters        77       2 of 2
+adapters/livekit           test_adapters        77       3 of 3
+adapters/livekit_agents    test_adapters        77       1 of 1
+adapters/nemo              test_adapters        77       1 of 1
+adapters/noca              test_adapters        77       2 of 2
+adapters/openshell         test_adapters        77       2 of 2
+adapters/skyfall           test_adapters        77       2 of 2
+adapters/tauri             test_adapters        77       2 of 2
+constitution               test_constitution      1       1 of 1
+events                     test_events          68      13 of 13
+front                      test_front           33       9 of 9
+gate                       test_permissions     39       2 of 2
+job                        test_job              9       7 of 7
+permissions                test_permissions     39      20 of 20
+settings                   test_settings       125      20 of 20
+specs                      test_specs            3       1 of 1
+tests passed: 355 of 363; contracts: 19; breaks caught: 111 of 111
+RESULT: PASS

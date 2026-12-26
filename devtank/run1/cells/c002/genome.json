@@ -1,18 +1,18 @@
 [
  {
-  "line": "Compile the component's own path or parse function and run it against the adapter on a generated corpus; hand-picked bad inputs miss spellings.",
+  "line": "Make the stand-in from the real worker: real CLI and store, fake only the model and services; then replay its recorded output in the suite.",
   "from": "E0038"
  },
  {
-  "line": "Cross-check an accepted fix for the same target under another spelling (~/.claude vs .claude), not only the reported string.",
+  "line": "After an adapter sends an approval, count whether the component actually did the work; accepted is not resumed.",
+  "from": "E0008"
+ },
+ {
+  "line": "Read what the component does with each command before judging a contract.",
   "from": "E0038"
  },
  {
-  "line": "Generate from the real thing and compare: read the component source for what it does with each argument before judging a contract.",
-  "from": "E0038"
- },
- {
-  "line": "Cross-check generated artifacts against the accepted matrix and cache: names, licences, and verdicts must match.",
-  "from": "E0026"
+  "line": "Try every gate rule with the relaxed list set and with an agent caller, not only the default owner.",
+  "from": "E0044"
  }
 ]

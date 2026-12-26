@@ -1,0 +1,487 @@
+{
+ "calls": [
+  {
+   "command": "status",
+   "data": {
+    "final": null,
+    "plan": {
+     "requirements": [
+      "do"
+     ],
+     "steps": [
+      {
+       "dependencies": [],
+       "description": "Run echo a and verify output",
+       "id": "a",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      },
+      {
+       "dependencies": [],
+       "description": "Run echo b and verify output",
+       "id": "b",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      }
+     ]
+    },
+    "requests": [
+     {
+      "id": "request-132a549325a44c5e80a9496c6320d94c",
+      "kind": "input",
+      "payload": {
+       "approvals": [
+        {
+         "args": {
+          "command": "run",
+          "shell_command": "echo a"
+         },
+         "call_id": "call-terminal-2",
+         "profile": "terminal_use",
+         "step_id": "a",
+         "tool": "terminal"
+        }
+       ],
+       "question": "Approve or deny these tool calls before continuing.",
+       "request_id": "request-132a549325a44c5e80a9496c6320d94c"
+      },
+      "response": null,
+      "status": "pending"
+     }
+    ],
+    "status": "awaiting_input",
+    "steps": [
+     {
+      "status": "awaiting_input",
+      "step_id": "a"
+     }
+    ],
+    "task_id": "t1"
+   },
+   "ok": true,
+   "task_id": "t1"
+  },
+  {
+   "command": "status",
+   "data": {
+    "final": null,
+    "plan": {
+     "requirements": [
+      "do"
+     ],
+     "steps": [
+      {
+       "dependencies": [],
+       "description": "Run echo a and verify output",
+       "id": "a",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      },
+      {
+       "dependencies": [],
+       "description": "Run echo b and verify output",
+       "id": "b",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      }
+     ]
+    },
+    "requests": [
+     {
+      "id": "request-132a549325a44c5e80a9496c6320d94c",
+      "kind": "input",
+      "payload": {
+       "approvals": [
+        {
+         "args": {
+          "command": "run",
+          "shell_command": "echo a"
+         },
+         "call_id": "call-terminal-2",
+         "profile": "terminal_use",
+         "step_id": "a",
+         "tool": "terminal"
+        }
+       ],
+       "question": "Approve or deny these tool calls before continuing.",
+       "request_id": "request-132a549325a44c5e80a9496c6320d94c"
+      },
+      "response": {
+       "decision": "approve"
+      },
+      "status": "consumed"
+     },
+     {
+      "id": "request-0a564c7fba13451480c6654cc677e675",
+      "kind": "input",
+      "payload": {
+       "approvals": [
+        {
+         "args": {
+          "command": "run",
+          "shell_command": "echo b"
+         },
+         "call_id": "call-terminal-2",
+         "profile": "terminal_use",
+         "step_id": "b",
+         "tool": "terminal"
+        }
+       ],
+       "question": "Approve or deny these tool calls before continuing.",
+       "request_id": "request-0a564c7fba13451480c6654cc677e675"
+      },
+      "response": null,
+      "status": "pending"
+     }
+    ],
+    "status": "awaiting_input",
+    "steps": [
+     {
+      "status": "completed",
+      "step_id": "a"
+     },
+     {
+      "status": "awaiting_input",
+      "step_id": "b"
+     }
+    ],
+    "task_id": "t1"
+   },
+   "ok": true,
+   "task_id": "t1"
+  },
+  {
+   "command": "status",
+   "data": {
+    "final": {
+     "conclusion": "Output verified",
+     "requirements": [
+      {
+       "evidence": [
+        {
+         "observation_id": "obs-b3dca28bc9554e6181f783c4c0b7ae41",
+         "step_id": "a"
+        }
+       ],
+       "reason": "Observed command output",
+       "requirement": "do",
+       "requirement_id": "r1",
+       "status": "satisfied"
+      }
+     ]
+    },
+    "plan": {
+     "requirements": [
+      "do"
+     ],
+     "steps": [
+      {
+       "dependencies": [],
+       "description": "Run echo a and verify output",
+       "id": "a",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      },
+      {
+       "dependencies": [],
+       "description": "Run echo b and verify output",
+       "id": "b",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      }
+     ]
+    },
+    "requests": [
+     {
+      "id": "request-132a549325a44c5e80a9496c6320d94c",
+      "kind": "input",
+      "payload": {
+       "approvals": [
+        {
+         "args": {
+          "command": "run",
+          "shell_command": "echo a"
+         },
+         "call_id": "call-terminal-2",
+         "profile": "terminal_use",
+         "step_id": "a",
+         "tool": "terminal"
+        }
+       ],
+       "question": "Approve or deny these tool calls before continuing.",
+       "request_id": "request-132a549325a44c5e80a9496c6320d94c"
+      },
+      "response": {
+       "decision": "approve"
+      },
+      "status": "consumed"
+     },
+     {
+      "id": "request-0a564c7fba13451480c6654cc677e675",
+      "kind": "input",
+      "payload": {
+       "approvals": [
+        {
+         "args": {
+          "command": "run",
+          "shell_command": "echo b"
+         },
+         "call_id": "call-terminal-2",
+         "profile": "terminal_use",
+         "step_id": "b",
+         "tool": "terminal"
+        }
+       ],
+       "question": "Approve or deny these tool calls before continuing.",
+       "request_id": "request-0a564c7fba13451480c6654cc677e675"
+      },
+      "response": {
+       "decision": "approve"
+      },
+      "status": "consumed"
+     }
+    ],
+    "status": "succeeded",
+    "steps": [
+     {
+      "status": "completed",
+      "step_id": "a"
+     },
+     {
+      "status": "completed",
+      "step_id": "b"
+     }
+    ],
+    "task_id": "t1"
+   },
+   "ok": true,
+   "task_id": "t1"
+  }
+ ],
+ "question": [
+  {
+   "command": "status",
+   "data": {
+    "final": null,
+    "plan": {
+     "requirements": [
+      "do"
+     ],
+     "steps": [
+      {
+       "dependencies": [],
+       "description": "Run echo a and verify output",
+       "id": "a",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      },
+      {
+       "dependencies": [],
+       "description": "Run echo b and verify output",
+       "id": "b",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      }
+     ]
+    },
+    "requests": [
+     {
+      "id": "request-9f988dc89274493da536efbf4bf6e250",
+      "kind": "input",
+      "payload": {
+       "approvals": [],
+       "question": "Which release?",
+       "request_id": "request-9f988dc89274493da536efbf4bf6e250"
+      },
+      "response": null,
+      "status": "pending"
+     }
+    ],
+    "status": "awaiting_input",
+    "steps": [
+     {
+      "status": "awaiting_input",
+      "step_id": "a"
+     }
+    ],
+    "task_id": "t1"
+   },
+   "ok": true,
+   "task_id": "t1"
+  },
+  {
+   "command": "status",
+   "data": {
+    "final": null,
+    "plan": {
+     "requirements": [
+      "do"
+     ],
+     "steps": [
+      {
+       "dependencies": [],
+       "description": "Run echo a and verify output",
+       "id": "a",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      },
+      {
+       "dependencies": [],
+       "description": "Run echo b and verify output",
+       "id": "b",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      }
+     ]
+    },
+    "requests": [
+     {
+      "id": "request-9f988dc89274493da536efbf4bf6e250",
+      "kind": "input",
+      "payload": {
+       "approvals": [],
+       "question": "Which release?",
+       "request_id": "request-9f988dc89274493da536efbf4bf6e250"
+      },
+      "response": {
+       "answer": "v2"
+      },
+      "status": "consumed"
+     },
+     {
+      "id": "request-6ae8fba78ba143eebc7dbf10c5552044",
+      "kind": "input",
+      "payload": {
+       "approvals": [],
+       "question": "Which release?",
+       "request_id": "request-6ae8fba78ba143eebc7dbf10c5552044"
+      },
+      "response": null,
+      "status": "pending"
+     }
+    ],
+    "status": "awaiting_input",
+    "steps": [
+     {
+      "status": "failed",
+      "step_id": "a"
+     },
+     {
+      "status": "awaiting_input",
+      "step_id": "b"
+     }
+    ],
+    "task_id": "t1"
+   },
+   "ok": true,
+   "task_id": "t1"
+  },
+  {
+   "command": "status",
+   "data": {
+    "final": {
+     "blocked_steps": [],
+     "conclusion": "step_id_already_attempted",
+     "requirements": [
+      {
+       "evidence": [],
+       "reason": "step_id_already_attempted",
+       "requirement": "do",
+       "requirement_id": "r1",
+       "status": "unknown"
+      },
+      {
+       "evidence": [],
+       "reason": "step_id_already_attempted",
+       "requirement": "User response to Which release?: v2",
+       "requirement_id": "r2",
+       "status": "unknown"
+      },
+      {
+       "evidence": [],
+       "reason": "step_id_already_attempted",
+       "requirement": "User response to Which release?: v2",
+       "requirement_id": "r3",
+       "status": "unknown"
+      }
+     ]
+    },
+    "plan": {
+     "requirements": [
+      "do"
+     ],
+     "steps": [
+      {
+       "dependencies": [],
+       "description": "Run echo a and verify output",
+       "id": "a",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      },
+      {
+       "dependencies": [],
+       "description": "Run echo b and verify output",
+       "id": "b",
+       "profile": "terminal_use",
+       "reuse": false,
+       "skills": []
+      }
+     ]
+    },
+    "requests": [
+     {
+      "id": "request-9f988dc89274493da536efbf4bf6e250",
+      "kind": "input",
+      "payload": {
+       "approvals": [],
+       "question": "Which release?",
+       "request_id": "request-9f988dc89274493da536efbf4bf6e250"
+      },
+      "response": {
+       "answer": "v2"
+      },
+      "status": "consumed"
+     },
+     {
+      "id": "request-6ae8fba78ba143eebc7dbf10c5552044",
+      "kind": "input",
+      "payload": {
+       "approvals": [],
+       "question": "Which release?",
+       "request_id": "request-6ae8fba78ba143eebc7dbf10c5552044"
+      },
+      "response": {
+       "answer": "v2"
+      },
+      "status": "consumed"
+     }
+    ],
+    "status": "failed",
+    "steps": [
+     {
+      "status": "failed",
+      "step_id": "a"
+     },
+     {
+      "status": "failed",
+      "step_id": "b"
+     }
+    ],
+    "task_id": "t1"
+   },
+   "ok": true,
+   "task_id": "t1"
+  }
+ ]
+}

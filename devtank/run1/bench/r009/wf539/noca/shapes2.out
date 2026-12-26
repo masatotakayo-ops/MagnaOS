@@ -1,0 +1,27 @@
+== approve
+status awaiting_input [('pending', ['echo a'], 'Approve or deny these tool cal')] [{'step_id': 'a', 'status': 'awaiting_input'}] calls [] None
+resume ok True None
+status awaiting_input [('consumed', ['echo a'], 'Approve or deny these tool cal'), ('pending', ['echo b'], 'Approve or deny these tool cal')] [{'step_id': 'a', 'status': 'completed'}, {'step_id': 'b', 'status': 'awaiting_input'}] calls ['/command/execute'] None
+resume ok True None
+status succeeded [('consumed', ['echo a'], 'Approve or deny these tool cal'), ('consumed', ['echo b'], 'Approve or deny these tool cal')] [{'step_id': 'a', 'status': 'completed'}, {'step_id': 'b', 'status': 'completed'}] calls ['/command/execute', '/command/execute'] Output verified
+55 events; kinds: {'audit': 20, 'created': 1, 'model_request_started': 6, 'progress': 19, 'request_consumed': 2, 'request_queued': 2, 'response_recorded': 2, 'runner_acquired': 3}
+progress: [('planning', 'initial_plan', [], None), ('planning', 'planning_returned', [], None), ('running', 'plan_activated', [], None), ('running', 'steps_started', [], ['a']), ('running', 'steps_settled', ['a'], None), ('pausing', 'human_input_needed', [], None), ('awaiting_input', 'human_input_needed', [], None), ('running', 'responses_accepted', [], None), ('running', 'steps_started', [], ['a']), ('running', 'steps_settled', ['a'], None), ('running', 'steps_started', [], ['b']), ('running', 'steps_settled', ['b'], None), ('pausing', 'human_input_needed', [], None), ('awaiting_input', 'human_input_needed', [], None)]
+in first page of 100: 55
+== deny
+status awaiting_input [('pending', ['echo a'], 'Approve or deny these tool cal')] [{'step_id': 'a', 'status': 'awaiting_input'}] calls [] None
+resume ok True None
+status awaiting_input [('consumed', ['echo a'], 'Approve or deny these tool cal'), ('pending', ['echo b'], 'Approve or deny these tool cal')] [{'step_id': 'a', 'status': 'failed'}, {'step_id': 'b', 'status': 'awaiting_input'}] calls [] None
+resume ok True None
+status failed [('consumed', ['echo a'], 'Approve or deny these tool cal'), ('consumed', ['echo b'], 'Approve or deny these tool cal')] [{'step_id': 'a', 'status': 'failed'}, {'step_id': 'b', 'status': 'failed'}] calls [] step_id_already_attempted
+59 events; kinds: {'audit': 21, 'created': 1, 'model_request_started': 8, 'progress': 20, 'request_consumed': 2, 'request_queued': 2, 'response_recorded': 2, 'runner_acquired': 3}
+progress: [('planning', 'initial_plan', [], None), ('planning', 'planning_returned', [], None), ('running', 'plan_activated', [], None), ('running', 'steps_started', [], ['a']), ('running', 'steps_settled', ['a'], None), ('pausing', 'human_input_needed', [], None), ('awaiting_input', 'human_input_needed', [], None), ('running', 'responses_accepted', [], None), ('running', 'steps_started', [], ['a']), ('running', 'steps_settled', ['a'], None), ('running', 'steps_started', [], ['b']), ('running', 'steps_settled', ['b'], None), ('pausing', 'human_input_needed', [], None), ('awaiting_input', 'human_input_needed', [], None)]
+in first page of 100: 59
+== answer
+status awaiting_input [('pending', [], 'Which release?')] [{'step_id': 'a', 'status': 'awaiting_input'}] calls [] None
+resume ok True None
+status awaiting_input [('consumed', [], 'Which release?'), ('pending', [], 'Which release?')] [{'step_id': 'a', 'status': 'failed'}, {'step_id': 'b', 'status': 'awaiting_input'}] calls [] None
+resume ok True None
+status failed [('consumed', [], 'Which release?'), ('consumed', [], 'Which release?')] [{'step_id': 'a', 'status': 'failed'}, {'step_id': 'b', 'status': 'failed'}] calls [] step_id_already_attempted
+59 events; kinds: {'audit': 21, 'created': 1, 'model_request_started': 8, 'progress': 20, 'request_consumed': 2, 'request_queued': 2, 'response_recorded': 2, 'runner_acquired': 3}
+progress: [('planning', 'initial_plan', [], None), ('planning', 'planning_returned', [], None), ('running', 'plan_activated', [], None), ('running', 'steps_started', [], ['a']), ('running', 'steps_settled', ['a'], None), ('pausing', 'human_input_needed', [], None), ('awaiting_input', 'human_input_needed', [], None), ('running', 'responses_accepted', [], None), ('running', 'steps_started', [], ['a']), ('running', 'steps_settled', ['a'], None), ('running', 'steps_started', [], ['b']), ('running', 'steps_settled', ['b'], None), ('pausing', 'human_input_needed', [], None), ('awaiting_input', 'human_input_needed', [], None)]
+in first page of 100: 59

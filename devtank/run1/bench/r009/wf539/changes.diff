@@ -1,0 +1,421 @@
+diff -ru -x __pycache__ -x data ../../r008/w7e85/master/aurora_contracts/adapters/noca.py master/aurora_contracts/adapters/noca.py
+--- ../../r008/w7e85/master/aurora_contracts/adapters/noca.py	2026-12-26 01:30:37.183985777 +0000
++++ master/aurora_contracts/adapters/noca.py	2026-12-26 02:14:14.737058362 +0000
+@@ -1,9 +1,14 @@
+ """NOCA is driven by its own command line. It pauses before tool calls, not effects (E0008)."""
+-import re
++import json, re
+ from .. import permissions as perm
+ from .base import Adapter, Op
+ 
++class NocaError(Exception):
++    pass
++
+ class Noca(Adapter):
++    """Sends commands (call) and reads back what a followed worker reports (follow, poll, decide).
++    The transport runs the argv and returns what noca-agent printed."""
+     component = "noca"
+     ops = (
+         # A run can do anything on screen, so it is held as an access-level effect before it starts.
+@@ -13,8 +18,16 @@
+         Op("pause", "write", "noca.commands", "Pause the worker", ("task_id",)),
+         Op("stop", "write", "noca.commands", "Stop the worker", ("task_id",)),
+         Op("respond", "outside_write", "noca.respond", "Approve the worker step", ("task_id", "request_id", "decision")),
++        # NOCA only records an answer. The task stays stopped until resume runs.
++        Op("resume", "outside_write", "noca.commands", "Let the worker carry on", ("task_id",)),
++        Op("answer", "outside_write", "noca.commands", "Answer the worker question", ("task_id", "request_id", "answer")),
+     )
+ 
++    def __init__(self, transport, gate, ledger):
++        super().__init__(transport, gate, ledger)
++        self.followed = {}      # task_id -> job, asker, steps already told
++        self.open = {}          # gate item id -> task_id, request_id, the request as shown
++
+     def validate(self, op, args):
+         for k in ("task_id", "request_id"):
+             if k in args and not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]*$", str(args[k])):
+@@ -23,10 +36,138 @@
+             raise perm.Refused("mode is sequential or parallel, and the query is not empty")
+         if op.name == "respond" and args["decision"] not in ("approve", "deny"):
+             raise perm.Refused("decision is approve or deny")
++        if op.name == "answer" and not args["answer"].strip():
++            raise perm.Refused("the answer is not empty")
+ 
+     def build(self, op, args):
+         # --approve-tools is never passed: that would authorize every tool for the run.
+-        argv = ["noca-agent", op.name]
++        argv = ["noca-agent", "respond" if op.name == "answer" else op.name]
+         for k in op.params:
+             argv.append("--%s=%s" % (k.replace("_", "-"), args[k]))
+         return {"argv": argv}
++
++    def call(self, p, op_name, desktop, args=None, approval=None, **checks):
++        if op_name in ("respond", "answer"):
++            # No rule, relaxed or not, lets an agent answer a worker that waits for a person.
++            if p is not None and p.kind != "person":
++                raise perm.Refused("only a person answers a worker")
++            if str((args or {}).get("task_id")) in self.followed:
++                raise perm.Refused("answer a followed task through its Decide item")
++        return super().call(p, op_name, desktop, args, approval=approval, **checks)
++
++    # What the worker reports back.
++    def follow(self, task_id, job, asker):
++        if asker.id != job.asked_by or asker.kind != "person":
++            raise perm.Refused("a job is followed for the person who asked")
++        self.followed[task_id] = {"job": job, "asker": asker, "told": set()}
++
++    def _cli(self, op_name, args):
++        op = self.by_name[op_name]
++        self.validate(op, args)
++        try:
++            out = json.loads(self.transport(self.build(op, args)))
++            if not out["ok"]:
++                raise NocaError(out["error"]["code"])
++            return out["data"]
++        except (ValueError, KeyError, TypeError):
++            raise NocaError("unreadable reply to %s" % op_name)
++
++    def _status(self, task_id):
++        f = self.followed[task_id]
++        perm.check(f["asker"], "read", f["job"].desktop)
++        return self._cli("status", {"task_id": task_id})
++
++    def _resume(self, task_id, who):
++        try:
++            self._cli("resume", {"task_id": task_id})
++        except NocaError as e:
++            if str(e) != "runner_active":       # a live runner reads the answer itself
++                raise
++        self.ledger.emit("admin.action", who, self.followed[task_id]["job"].desktop,
++                         data={"cat": "noca", "act": "resume", "obj": task_id})
++
++    def _items(self, task_id):
++        return {i: o for i, o in self.open.items() if o["task"] == task_id}
++
++    def _done(self, item_id, job, who, outcome):
++        self.gate.drop(item_id)
++        del self.open[item_id]
++        self.ledger.emit("decision.done", who, job.desktop, job=job.id, data={"id": item_id, "outcome": outcome})
++
++    def poll(self, task_id):
++        """Turn the worker's state into job events and Decide items. Safe to call again and again."""
++        f = self.followed[task_id]
++        job, asker, agent = f["job"], f["asker"], f["job"].agents[0]
++        state = self._status(task_id)
++        if job.state in ("done", "failed", "cancelled", "verifying"):
++            return state["status"]
++        if job.state == "queued":
++            job.start(agent)
++        plan = state.get("plan") or {}
++        plan = plan.get("steps", []) if isinstance(plan, dict) else plan
++        order = [s["id"] for s in plan]
++        for s in state["steps"]:
++            sid = s["step_id"]
++            if job.state == "running" and sid in order and sid not in f["told"]:
++                f["told"].add(sid)
++                job.step(agent, plan[order.index(sid)]["description"], len(order))
++        waiting = {r["id"]: r for r in state["requests"] if r["kind"] == "input" and r["status"] == "pending"}
++        for item_id, o in self._items(task_id).items():
++            if o["request"] not in waiting:     # replaced by the worker, or answered around AURORA
++                self._done(item_id, job, "aurora", "withdrawn")
++        shown = {o["request"] for o in self._items(task_id).values()}
++        for rid, r in waiting.items():
++            if rid in shown:
++                continue
++            calls = r["payload"].get("approvals") or []
++            # Every call is shown in full: one decision covers them all.
++            body = "\n".join("%s %s" % (c["tool"], json.dumps(c["args"], sort_keys=True)) for c in calls) \
++                or r["payload"]["question"]
++            item = self.gate.hold(asker, "noca.respond", {"task_id": task_id, "request_id": rid, "calls": calls},
++                                  "outside_write", job.desktop, via="noca")
++            self.open[item["id"]] = {"task": task_id, "request": rid, "payload": r["payload"], "body": body}
++            if job.state == "running":
++                job.hold(agent, "the worker waits for a person", "outside_write")
++            self.ledger.emit("decision.needed", agent, job.desktop, job=job.id,
++                             data={"id": item["id"], "title": "Approve the worker step" if calls else "Answer the worker",
++                                   "body": body, "source": "noca"})
++        if state["status"] == "succeeded":
++            # NOCA's own verdict is the worker's claim. Only AURORA's checker closes the job.
++            if job.state == "running":
++                job.submit(agent, (state.get("final") or {}).get("conclusion", ""))
++            else:
++                job.give_up("aurora")   # finished while AURORA held it: someone answered around the gate
++        elif state["status"] == "failed":
++            job.give_up(agent)
++        elif state["status"] == "stopped":
++            job.cancel(asker.id)
++        elif state["status"] == "awaiting_input" and not waiting and job.state == "running":
++            self._resume(task_id, "aurora")     # an earlier resume did not take
++        return state["status"]
++
++    def decide(self, item_id, approver, decision=None, answer=None):
++        """A person answers a Decide item: approve or deny the calls, or answer the question."""
++        o = self.open.get(item_id)
++        if o is None:
++            raise perm.Refused("nothing to approve")
++        self.gate.may_close(item_id, approver)
++        task_id, job = o["task"], self.followed[o["task"]]["job"]
++        perm.check(approver, "outside_write", job.desktop)
++        if bool(o["payload"].get("approvals")) != (decision is not None) or (decision is None) == (answer is None):
++            raise perm.Refused("calls take approve or deny, a question takes an answer")
++        now = {r["id"]: r for r in self._status(task_id)["requests"] if r["status"] == "pending"}
++        if o["request"] not in now or now[o["request"]]["payload"] != o["payload"]:
++            raise perm.Refused("the worker no longer asks this: poll again")
++        args = {"task_id": task_id, "request_id": o["request"]}
++        if decision is not None:
++            self._cli("respond", dict(args, decision=decision))
++        else:
++            self._cli("answer", dict(args, answer=answer))
++        self.ledger.emit("admin.action", approver.id, job.desktop,
++                         data={"cat": "noca", "act": "respond", "obj": o["request"]})
++        self._done(item_id, job, approver.id,
++                   {"approve": "approved", "deny": "denied", None: "answered"}[decision])
++        if not self._items(task_id):     # NOCA refuses to resume while another question is open
++            if job.state == "held":
++                job.release(approver)
++            self._resume(task_id, approver.id)
+diff -ru -x __pycache__ -x data ../../r008/w7e85/master/aurora_contracts/gate.py master/aurora_contracts/gate.py
+--- ../../r008/w7e85/master/aurora_contracts/gate.py	2026-12-26 01:30:37.184179062 +0000
++++ master/aurora_contracts/gate.py	2026-12-26 02:14:14.736778236 +0000
+@@ -43,17 +43,31 @@
+             if self._approved.pop(approval, None) == (key, p.id, desktop):
+                 return
+             raise perm.Refused("approval does not match this action, or was already used")
+-        item = {"id": "D%d" % next(self._n), "summary": op, "effect": effect,
+-                "desktop": desktop, "requester": p.id, "owner": p.owner or p.id, "digest": key}
++        raise Held(self.hold(p, op, args, effect, desktop))
++
++    def hold(self, p, op, args, effect, desktop, via=None):
++        """Put an item in front of a person, whatever the rules say. via names the adapter that
++        must carry the answer out, so a bare approve() cannot use it up."""
++        item = {"id": "D%d" % next(self._n), "summary": op, "effect": effect, "via": via,
++                "desktop": desktop, "requester": p.id, "owner": p.owner or p.id, "digest": digest(op, args)}
+         self.pending[item["id"]] = item
+-        raise Held(item)
++        return item
+ 
+-    def approve(self, item_id, approver):
++    def may_close(self, item_id, approver):
+         item = self.pending.get(item_id)
+         if item is None:
+             raise perm.Refused("nothing to approve")
+         if not perm.may_approve(approver, item["owner"], item["effect"], item["desktop"]):
+             raise perm.Refused("this person may not approve it")
++        return item
++
++    def drop(self, item_id):
++        self.pending.pop(item_id, None)
++
++    def approve(self, item_id, approver):
++        item = self.may_close(item_id, approver)
++        if item["via"]:
++            raise perm.Refused("answer this item through %s" % item["via"])
+         del self.pending[item_id]
+         token = "ok-" + item_id
+         self._approved[token] = (item["digest"], item["requester"], item["desktop"])
+diff -ru -x __pycache__ -x data ../../r008/w7e85/master/breaks.py master/breaks.py
+--- ../../r008/w7e85/master/breaks.py	2026-12-26 01:33:14.426312195 +0000
++++ master/breaks.py	2026-12-26 02:17:31.701087019 +0000
+@@ -27,7 +27,16 @@
+  ('adapters/agentverse', 'aurora_contracts/adapters/agentverse.py', '("DELETE", "/api/projects/{name}")', '("DELETE", "/api/project/{name}")'),
+  ('adapters/agentverse', 'aurora_contracts/adapters/agentverse.py', '("name", "session", "content")', '("name", "session", "text")'),
+  ('adapters/agentverse', 'aurora_contracts/adapters/agentverse.py', '("message",)),', '("message", "remember")),'),
+- ('adapters/noca', 'aurora_contracts/adapters/noca.py', '["noca-agent", op.name]', '["noca-agent", op.name, "--approve-tools"]'),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'self._resume(task_id, approver.id)', 'pass'),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'job.hold(agent, "the worker waits for a person", "outside_write")', 'pass'),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'if p is not None and p.kind != "person":', 'if False:'),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'if str((args or {}).get("task_id")) in self.followed:', 'if False:'),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', ' or now[o["request"]]["payload"] != o["payload"]', ''),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'job.submit(agent, (state.get("final") or {}).get("conclusion", ""))', 'job.submit(agent, ""); job.check("aurora", True, ["noca"])'),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'if o["request"] not in waiting:', 'if False:'),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'self.gate.may_close(item_id, approver)\n', 'pass\n'),
++ ('gate', 'aurora_contracts/gate.py', 'if item["via"]:', 'if False:'),
++ ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'argv = ["noca-agent", "respond" if op.name == "answer" else op.name]', 'argv = ["noca-agent", "respond" if op.name == "answer" else op.name, "--approve-tools"]'),
+  ('adapters/noca', 'aurora_contracts/adapters/noca.py', 'Op("run", "outside_write"', 'Op("run", "write"'),
+  ('adapters/openshell', 'aurora_contracts/adapters/openshell.py', 'Op("exec", "outside_write"', 'Op("exec", "write"'),
+  ('adapters/openshell', 'aurora_contracts/adapters/openshell.py', '"list": "ListSandboxes"', '"list": "ListSandbox"'),
+diff -ru -x __pycache__ -x data ../../r008/w7e85/master/tests/test_adapters.py master/tests/test_adapters.py
+--- ../../r008/w7e85/master/tests/test_adapters.py	2026-12-26 01:33:57.884765826 +0000
++++ master/tests/test_adapters.py	2026-12-26 02:15:49.785493789 +0000
+@@ -1,7 +1,8 @@
+ import json, os
+ import pytest
+ import aurora_contracts
+-from aurora_contracts import adapters as A, permissions as perm
++from aurora_contracts import adapters as A, events, permissions as perm
++from aurora_contracts.job import BadMove, Job
+ from aurora_contracts.events import CATALOG
+ from aurora_contracts.gate import Gate, Held
+ 
+@@ -249,3 +250,111 @@
+     assert sent["body"] == b"hi\n"
+     with pytest.raises(perm.Refused):
+         ad.call(owner, "write_file", "plant", {"name": "p", "path": "a.txt", "content": {"a": 1}})
++
++# A worker that reports back. The stand-in replays what the real noca-agent printed (tests/data/noca_flow.json,
++# recorded by the real CLI); like the real one, respond only records and only resume moves the task on.
++class Replay:
++    def __init__(self, flow="calls"):
++        with open(os.path.join(os.path.dirname(__file__), "data", "noca_flow.json")) as f:
++            self.shots = json.load(f)[flow]
++        self.i, self.answered, self.sent = 0, {}, []
++
++    def state(self):
++        s = json.loads(json.dumps(self.shots[self.i]))
++        for r in s["data"]["requests"]:
++            if r["status"] == "pending" and r["id"] in self.answered:
++                r["status"], r["response"] = "answered", self.answered[r["id"]]
++        return s
++
++    def __call__(self, req):
++        cmd, opts = req["argv"][1], dict(a[2:].split("=", 1) for a in req["argv"][2:])
++        self.sent.append(cmd)
++        data = {}
++        if cmd == "status":
++            return json.dumps(self.state())
++        if cmd == "respond":
++            self.answered[opts["request-id"]] = {k: v for k, v in opts.items() if k in ("decision", "answer")}
++        if cmd == "resume":
++            waiting = [r for r in self.state()["data"]["requests"] if r["status"] == "pending"]
++            if waiting:
++                return json.dumps({"ok": False, "error": {"code": "unanswered_input"}})
++            self.i = min(self.i + 1, len(self.shots) - 1)
++        return json.dumps({"ok": True, "data": data})
++
++def watched(ledger, owner, worker, gate=None):
++    ad = A.Noca(worker, gate or Gate(), ledger)
++    job = Job("WO-1", owner.id, "plant", "line2", ("agent:noca",), ("noca",), 1.0, 40, ledger=ledger)
++    ad.follow("t1", job, owner)
++    ad.poll("t1")
++    return ad, job
++
++def kinds(ledger):
++    return [e["type"] for e in ledger.events]
++
++def test_noca_worker_asks_is_held_and_approval_resumes(ledger, owner):
++    w = Replay()
++    ad, job = watched(ledger, owner, w)
++    assert job.state == "held" and "worker.held" in kinds(ledger)
++    (item,) = ad.open
++    need = [e for e in ledger.events if e["type"] == "decision.needed"][-1]["data"]
++    assert need["id"] == item and "echo a" in need["body"]      # the person sees the call itself
++    ad.poll("t1")
++    assert list(ad.open) == [item]                              # polling again asks nothing twice
++    ad.decide(item, owner, "approve")
++    assert w.sent[-3:] == ["status", "respond", "resume"]       # an answer without resume changes nothing
++    assert job.state == "running" and "worker.released" in kinds(ledger)
++    ad.poll("t1")
++    (second,) = ad.open
++    ad.decide(second, owner, "approve")
++    ad.poll("t1")
++    assert job.state == "verifying" and "verify.pass" not in kinds(ledger)   # NOCA's verdict is a claim
++    assert [e["data"]["index"] for e in ledger.events if e["type"] == "worker.step"] == [1, 2]
++    with pytest.raises(BadMove):
++        job.check("agent:noca", True, ["said so"])
++    job.check("aurora-checker", True, ["observation"])
++    assert job.state == "done" and ledger.check()
++
++def test_noca_deny_and_question(ledger, owner):
++    w = Replay()
++    ad, job = watched(ledger, owner, w)
++    ad.decide(next(iter(ad.open)), owner, "deny")
++    assert list(w.answered.values()) == [{"decision": "deny"}]
++    assert ledger.events[-3]["data"]["outcome"] == "denied"
++    w = Replay("question")
++    ad, job = watched(events.Ledger(*events.hmac_keys()), owner, w)
++    item = next(iter(ad.open))
++    with pytest.raises(perm.Refused):
++        ad.decide(item, owner, "approve")
++    ad.decide(item, owner, answer="v2")
++    assert list(w.answered.values()) == [{"answer": "v2"}] and w.sent[-1] == "resume"
++
++def test_noca_only_a_person_answers_even_when_the_rule_is_relaxed(ledger, owner):
++    agent = perm.Principal("agent:noca", "Member", "agent", frozenset({"plant"}), owner=owner.id)
++    viewer = perm.Principal("vi", "Viewer", desktops=frozenset({"plant"}))
++    w = Replay()
++    ad, job = watched(ledger, owner, w, Gate(relaxed=("outside_write",)))
++    assert job.state == "held"                                   # relaxing never skips the worker's question
++    item = next(iter(ad.open))
++    args = {"task_id": "other", "request_id": "r", "decision": "approve"}
++    for who, op, a in ((agent, "respond", args), (owner, "respond", dict(args, task_id="t1"))):
++        with pytest.raises(perm.Refused):
++            ad.call(who, op, "plant", a)
++    for who in (agent, viewer, None):
++        with pytest.raises(perm.Refused):
++            ad.decide(item, who, "approve")
++    with pytest.raises(perm.Refused):
++        ad.gate.approve(item, owner)
++    assert "respond" not in w.sent and item in ad.open
++
++def test_noca_changed_or_withdrawn_request_is_not_approved(ledger, owner):
++    w = Replay()
++    ad, job = watched(ledger, owner, w)
++    item = next(iter(ad.open))
++    req = w.shots[0]["data"]["requests"][0]
++    req["payload"]["approvals"][0]["args"]["shell_command"] = "rm -rf /"
++    with pytest.raises(perm.Refused):
++        ad.decide(item, owner, "approve")
++    req["id"] = "request-new"
++    ad.poll("t1")
++    assert item not in ad.open and len(ad.open) == 1 and "respond" not in w.sent
++    assert any(e["data"].get("outcome") == "withdrawn" for e in ledger.events)
+diff -ru -x __pycache__ -x data ../../r008/w7e85/master/tests/test_drift.py master/tests/test_drift.py
+--- ../../r008/w7e85/master/tests/test_drift.py	2026-12-26 01:33:14.257597575 +0000
++++ master/tests/test_drift.py	2026-12-26 02:15:49.806381248 +0000
+@@ -24,7 +24,7 @@
+     from noca_agent import cli
+     from aurora_contracts.adapters import Noca
+     ad = Noca(None, None, None)
+-    values = {"task_id": "t1", "query": "-x open mail", "mode": "sequential", "after": 0,
++    values = {"task_id": "t1", "query": "-x open mail", "mode": "sequential", "after": 0, "answer": "-x v2",
+               "request_id": "r1", "decision": "approve"}
+     for op in ad.ops:
+         argv = ad.build(op, {k: values[k] for k in op.params})["argv"][1:]
+@@ -76,3 +76,33 @@
+     assert len({e["type"] for e in seen}) >= 25
+     for e in seen:
+         check_payload(e["type"], e["data"])
++
++@pytest.mark.skipif(not (CLONES and os.environ.get("NOCA_PY")), reason="set AURORA_CLONES and NOCA_PY (a Python with NOCA's requirements)")
++def test_real_noca_worker_is_held_and_approval_resumes(monkeypatch):
++    """The real CLI, orchestrator, and store; stand-in model and desktop services. About one minute."""
++    monkeypatch.setenv("NOCA_SRC", os.path.join(CLONES, "NOCA", "agent", "src"))
++    monkeypatch.syspath_prepend(os.path.join(HERE, "tools"))
++    from noca_standin import Worker
++    from aurora_contracts import events, permissions as perm
++    from aurora_contracts.adapters import Noca
++    from aurora_contracts.gate import Gate
++    from aurora_contracts.job import Job
++    ledger = events.Ledger(*events.hmac_keys())
++    owner = perm.Principal("olga", "Owner", clearance="restricted")
++    w = Worker(steps=("a", "b"))
++    try:
++        w({"argv": ["noca-agent", "run", "--task-id=t1", "--query=do", "--mode=sequential"]})
++        ad = Noca(w, Gate(), ledger)
++        job = Job("WO-1", owner.id, "plant", "line2", ("agent:noca",), ("noca",), 1.0, 40, ledger=ledger)
++        ad.follow("t1", job, owner)
++        for command in ("echo a", "echo b"):
++            ran = w.calls.count("/command/execute")
++            ad.poll("t1")
++            (item,) = ad.open
++            assert job.state == "held" and command in ad.open[item]["body"]
++            assert w.calls.count("/command/execute") == ran          # nothing ran while held
++            ad.decide(item, owner, "approve")
++            assert w.calls.count("/command/execute") == ran + 1      # approval resumed the worker
++        assert ad.poll("t1") == "succeeded" and job.state == "verifying"
++    finally:
++        w.close()
+diff -ru -x __pycache__ -x data ../../r008/w7e85/master/tests/test_permissions.py master/tests/test_permissions.py
+--- ../../r008/w7e85/master/tests/test_permissions.py	2026-12-26 01:30:37.190732384 +0000
++++ master/tests/test_permissions.py	2026-12-26 02:15:49.800855659 +0000
+@@ -100,3 +100,9 @@
+     with pytest.raises(Held) as h:
+         g.pass_through(bot, "mail.send", {}, "send", "plant")
+     g.pass_through(bot, "mail.send", {}, "send", "plant", approval=g.approve(h.value.item["id"], member))
++
++def test_an_adapters_item_cannot_be_used_up_by_a_bare_approve(g, owner):
++    item = g.hold(owner, "noca.respond", {}, "outside_write", "plant", via="noca")
++    with pytest.raises(perm.Refused):
++        g.approve(item["id"], owner)
++    assert item["id"] in g.pending
+Only in master/tools: noca_standin.py

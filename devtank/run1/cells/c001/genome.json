@@ -1,22 +1,22 @@
 [
  {
-  "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches, on the old version and the new.",
+  "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches, old and new.",
   "from": "E0037"
  },
  {
-  "line": "Before merging two repairs, run one probe on both and keep the winner by its misses, not its claim.",
-  "from": "E0038"
- },
- {
-  "line": "Test a guard against the component's own function compiled from the pin, over generated inputs, not hand-picked ones.",
-  "from": "E0038"
- },
- {
-  "line": "A static read of emit sites is not the program: run it too, since payloads built from tables escape the read.",
+  "line": "Regenerate with the shipped generator and diff before trusting it: E0047's gen.py crashes on candidates.json.",
   "from": "E0037"
  },
  {
-  "line": "Patch the generator as well as its output, or the next regeneration drops the repair.",
-  "from": "E0032"
+  "line": "Patch the generator as well as its output, and add a test that the two agree.",
+  "from": "E0037"
+ },
+ {
+  "line": "A prefix such as 'Skip the' beats an unanchored text rule; anchor rules at the task start and plant that negation.",
+  "from": "E0043"
+ },
+ {
+  "line": "Test a guard against the component's own function compiled from the pin, over generated inputs.",
+  "from": "E0044"
  }
 ]

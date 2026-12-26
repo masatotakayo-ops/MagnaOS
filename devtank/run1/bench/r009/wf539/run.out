@@ -1,0 +1,12 @@
+== before: E0047 master
+task status after approve: awaiting_input
+commands run by the worker: 0
+events AURORA got: ['admin.action']
+adapter reads worker state: False
+== after: one command on a copy
+specs                      test_specs            3       1 of 1
+tests passed: 303 of 312; contracts: 19; breaks caught: 97 of 97
+RESULT: PASS
+== real NOCA worker, held then approved
+.........                                                                [100%]
+9 passed in 81.88s (0:01:21)

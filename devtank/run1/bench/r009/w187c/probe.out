@@ -1,0 +1,27 @@
+== analyze on E0047 specs (final rules)
+|----|----------|------|----------|---------|
+| D1 | CRITICAL | D-III-contract | 55: ask inbox decide artifacts people agents groups mee
+| D2 | CRITICAL | D-III-task | 55: ask inbox decide artifacts people agents groups meeting
+| D3 | CRITICAL | D-I-voice | 55: ask inbox decide artifacts people agents groups meetings
+| D4 | CRITICAL | D-II-adapted | 10: inbox artifacts calendar opcap autonomy integrations 
+| D5 | CRITICAL | D-II-reuse | 45: ask inbox decide artifacts people agents groups meeting
+| D6 | CRITICAL | D-V-leaves | 6: inbox calendar identity integrations network models | V:
+| D7 | HIGH | D-VI-setup | 1: setup | VI: setup has no task to download NOCA's GPL archive
+| E8 | HIGH | E-gap-test | 45: ask inbox decide artifacts people agents groups meetings ca
+| E9 | MEDIUM | E-interface | 55: ask inbox decide artifacts people agents groups meetings
+| F10 | HIGH | F-store | 10: inbox artifacts calendar opcap autonomy integrations workspac
+| F11 | HIGH | F-device | 5: teach safety deskagent devices fidelity | plan targets only t
+| A12 | LOW | A-repeat | 30: inbox calendar projects files terminal vscode engines mcp sto
+
+findings: 372; critical: 226; features with a finding: 55 of 55
+== independent greps on E0047: plans naming gate or front; tasks mentioning voice
+0
+0
+== E0047 generator run
+KeyError: 'verdict'
+== new: analyze
+findings: 0; critical: 0; features with a finding: 0 of 55
+== new: plants
+total caught 1021 of 1021
+== new: generator equals specs
+identical
