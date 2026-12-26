@@ -1,0 +1,15 @@
+1 fresh stack, nobody approved anything      relay[channels=0 members=0 create_or_member_events=0] plant_ledger[needed=1 done=0 setup_group=0 set_budget=0 budget_set=0]
+open items: {'D1': 'Set up the private group plant-leads in Buzz'}
+lena (member) approves D1 (409, {'error': 'this person may not approve it'})
+pete (finance member) approves D1 (403, {'error': 'not on desktop plant'})
+lena asks budget 0: (409, {'error': 'role Member may not access'})
+admin asks budget 0: (200, {'held': 'D2'})
+2 after unapproved attempts                  relay[channels=0 members=0 create_or_member_events=0] plant_ledger[needed=2 done=0 setup_group=0 set_budget=0 budget_set=0]
+lena asks for work: 200
+job start while the budget 0 is unapproved: 200 started
+admin approves D1 (Set up the private group plant-leads in Buzz): 200
+admin approves D1 again: (409, {'error': 'nothing to decide'})
+admin approves D2 (Set the plant budget to 0): 200
+admin approves D2 again: (409, {'error': 'nothing to decide'})
+3 after one approval each                    relay[channels=1 members=5 create_or_member_events=5] plant_ledger[needed=4 done=4 setup_group=1 set_budget=1 budget_set=1]
+job start after the budget 0: 409 desktop budget: cost 1, left 0; nothing was run

@@ -1,0 +1,162 @@
+ Network r18c004_default Creating 
+ Volume r18c004_ledger Creating 
+ Volume r18c004_pg Creating 
+ Volume r18c004_pg Created 
+ Volume r18c004_ledger Created 
+ Network r18c004_default Created 
+ Container r18c004-redis-1 Creating 
+ Container r18c004-model-1 Creating 
+ Container r18c004-postgres-1 Creating 
+ Container r18c004-keycloak-1 Creating 
+ Container r18c004-livekit-1 Creating 
+ Container r18c004-livekit-1 Created 
+ Container r18c004-keycloak-1 Created 
+ Container r18c004-contracts-1 Creating 
+ Container r18c004-model-1 Created 
+ Container r18c004-redis-1 Created 
+ Container r18c004-postgres-1 Created 
+ Container r18c004-buzz-1 Creating 
+ Container r18c004-contracts-1 Created 
+ Container r18c004-buzz-1 Created 
+ Container r18c004-slice-1 Creating 
+ Container r18c004-slice-1 Created 
+ Container r18c004-keycloak-1 Starting 
+ Container r18c004-livekit-1 Starting 
+ Container r18c004-model-1 Starting 
+ Container r18c004-postgres-1 Starting 
+ Container r18c004-redis-1 Starting 
+ Container r18c004-keycloak-1 Started 
+ Container r18c004-keycloak-1 Waiting 
+ Container r18c004-livekit-1 Started 
+ Container r18c004-livekit-1 Waiting 
+ Container r18c004-model-1 Started 
+ Container r18c004-model-1 Waiting 
+ Container r18c004-postgres-1 Started 
+ Container r18c004-postgres-1 Waiting 
+ Container r18c004-redis-1 Started 
+ Container r18c004-redis-1 Waiting 
+ Container r18c004-livekit-1 Healthy 
+ Container r18c004-postgres-1 Healthy 
+ Container r18c004-model-1 Healthy 
+ Container r18c004-redis-1 Healthy 
+ Container r18c004-buzz-1 Starting 
+ Container r18c004-buzz-1 Started 
+ Container r18c004-buzz-1 Waiting 
+ Container r18c004-buzz-1 Healthy 
+ Container r18c004-keycloak-1 Healthy 
+ Container r18c004-contracts-1 Starting 
+ Container r18c004-contracts-1 Started 
+ Container r18c004-contracts-1 Waiting 
+ Container r18c004-contracts-1 Healthy 
+ Container r18c004-slice-1 Starting 
+ Container r18c004-slice-1 Started 
+ Container r18c004-contracts-1 Waiting 
+ Container r18c004-slice-1 Waiting 
+ Container r18c004-postgres-1 Waiting 
+ Container r18c004-redis-1 Waiting 
+ Container r18c004-buzz-1 Waiting 
+ Container r18c004-keycloak-1 Waiting 
+ Container r18c004-livekit-1 Waiting 
+ Container r18c004-model-1 Waiting 
+ Container r18c004-postgres-1 Healthy 
+ Container r18c004-livekit-1 Healthy 
+ Container r18c004-redis-1 Healthy 
+ Container r18c004-model-1 Healthy 
+ Container r18c004-contracts-1 Healthy 
+ Container r18c004-keycloak-1 Healthy 
+ Container r18c004-buzz-1 Healthy 
+ Container r18c004-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+== A: calls, run 1
+PASS budget: member 409, other desktop 403, admin 200 (409, 403, 200)
+PASS job below 80 percent: no warning spent 1 of 2.5 = 40.0%, warnings 0
+PASS asked, not yet started: no new warning 
+PASS exactly one new budget.warn in the Ledger [(65, 'J2', {'cap': 1.0, 'id': 'J2', 'used': 0.8})]
+PASS it names job two, used 0.8, actor aurora, signed spent 2 of 2.5
+PASS warned before the worker started (65, [71])
+PASS lena's interface feed carries the same entry 1
+PASS finance sees no plant warning (0, 403)
+PASS the signed chain verifies 96 entries (36 events, 60 state records): VERIFIED
+PASS a copy with the warning edited fails to verify 96 entries (36 events, 60 state records): FAILED: entry 65: bad signature
+PASS job two still finishes done
+PASS admin lifts the budget again 
+warn_check all: 12 of 12 passed
+exit 0
+== B: calls, run 2 on the same stack
+PASS budget: member 409, other desktop 403, admin 200 (409, 403, 200)
+PASS job below 80 percent: no warning spent 3 of 5 = 60.0%, warnings 0
+PASS asked, not yet started: no new warning 
+PASS exactly one new budget.warn in the Ledger [(150, 'J4', {'cap': 1.0, 'id': 'J4', 'used': 0.8})]
+PASS it names job two, used 0.8, actor aurora, signed spent 4 of 5
+PASS warned before the worker started (150, [156])
+PASS lena's interface feed carries the same entry 1
+PASS finance sees no plant warning (0, 403)
+PASS the signed chain verifies 181 entries (67 events, 114 state records): VERIFIED
+PASS a copy with the warning edited fails to verify 181 entries (67 events, 114 state records): FAILED: entry 150: bad signature
+PASS job two still finishes done
+PASS admin lifts the budget again 
+warn_check all: 12 of 12 passed
+exit 0
+== C: browser
+PASS budget: member 409, other desktop 403, admin 200 (409, 403, 200)
+PASS job below 80 percent: no warning spent 5 of 7.5 = 66.7%, warnings 0
+warn_check prep: 2 of 2 passed
+FAIL Decide shows one new warning card after the start approval {"before":0,"asked":2,"after":2,"fresh":["Budget at 80 percent J2 is close to its budget.","Budget at 80 percent J4 is close to its budget."]}
+PASS a toast says it too ["Budget at 80 percent J4 is close to its budget. Agents keep working, and you can raise the cap.","Budget at 80 percent J2 is close to its budget. Agents keep working, and you can raise the cap."]
+PASS no page error []
+NOTE warning cards on a freshly opened page before the person does anything: 0
+warn_view: 1 failed
+PASS exactly one new budget.warn in the Ledger [(235, 'J6', {'cap': 1.0, 'id': 'J6', 'used': 0.8})]
+PASS it names job two, used 0.8, actor aurora, signed spent 6 of 7.5
+PASS warned before the worker started (235, [241])
+PASS lena's interface feed carries the same entry 1
+PASS finance sees no plant warning (0, 403)
+PASS the signed chain verifies 266 entries (98 events, 168 state records): VERIFIED
+PASS a copy with the warning edited fails to verify 266 entries (98 events, 168 state records): FAILED: entry 235: bad signature
+PASS job two still finishes done
+PASS admin lifts the budget again 
+warn_check after: 9 of 9 passed
+== D: planted, warning only above 80 percent
+1
+PASS budget: member 409, other desktop 403, admin 200 (409, 403, 200)
+PASS job below 80 percent: no warning spent 7 of 10 = 70.0%, warnings 0
+PASS asked, not yet started: no new warning 
+FAIL exactly one new budget.warn in the Ledger []
+PASS the signed chain verifies 351 entries (129 events, 222 state records): VERIFIED
+PASS job two still finishes done
+PASS admin lifts the budget again 
+warn_check all: 6 of 7 passed
+exit 1
+== E: planted, interface drops the warning
+1
+PASS budget: member 409, other desktop 403, admin 200 (409, 403, 200)
+PASS job below 80 percent: no warning spent 9 of 12.5 = 72.0%, warnings 0
+warn_check prep: 2 of 2 passed
+FAIL Decide shows one new warning card after the start approval {"before":0,"asked":0,"after":0,"fresh":[]}
+FAIL a toast says it too []
+PASS no page error []
+NOTE warning cards on a freshly opened page before the person does anything: 0
+warn_view: 2 failed
+FAIL exactly one new budget.warn in the Ledger []
+PASS the signed chain verifies 435 entries (159 events, 276 state records): VERIFIED
+PASS job two still finishes done
+PASS admin lifts the budget again 
+warn_check after: 3 of 4 passed
+== F: repaired again
+PASS budget: member 409, other desktop 403, admin 200 (409, 403, 200)
+PASS job below 80 percent: no warning spent 11 of 15 = 73.3%, warnings 0
+PASS asked, not yet started: no new warning 
+FAIL exactly one new budget.warn in the Ledger []
+PASS the signed chain verifies 519 entries (189 events, 330 state records): VERIFIED
+PASS job two still finishes done
+PASS admin lifts the budget again 
+warn_check all: 6 of 7 passed
+exit 1
+down -v done

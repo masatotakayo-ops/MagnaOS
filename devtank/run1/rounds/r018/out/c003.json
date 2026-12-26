@@ -1,0 +1,51 @@
+{
+ "cell": "c003",
+ "round": 18,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Run the new probe on the unchanged base and count in the component's own store (relay database, signed Ledger file).",
+   "from": "E0082"
+  },
+  {
+   "line": "Plant a break in the new set-up (make the held effect unheld) and list which old tests catch it.",
+   "from": "E0081"
+  },
+  {
+   "line": "A refusal proves a rule only if its message names the rule; check the message, not just the status code.",
+   "from": "E0087"
+  },
+  {
+   "line": "A new approval step changes start-up order: rerun every live check that assumed the thing already existed.",
+   "from": "E0096"
+  },
+  {
+   "line": "On a shared 4-core machine split long live runs into parts under 300 s, and confirm the stack is removed after a timeout.",
+   "from": "E0097"
+  }
+ ],
+ "read": [
+  "E0094",
+  "E0096"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Group set-up and budget changes now pass the safety gate",
+   "statement": "Both are now gated adapter calls (effect access, held, approved once, in the Ledger): on a fresh live stack, after refused member and other-desktop attempts, Buzz's database holds 0 channels and a job still starts despite a requested budget of 0, and one admin approval each gives 1 Plant channel with 5 members, 1 set-up and 1 budget entry, and 409 on a second approval (unchanged E0094 master: 2 channels and the budget changed with no approval). smoke.sh gives 37 passed, 0 failed (33 on the second run), held jobs complete after a down and up, the suite gives 710 passed, 10 skipped, and unholding both effects fails 6 tests; limits: the restart check was finished in a second command on a loaded machine, set-up cut off part way is not tested against real Buzz, live breaks not rerun, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/w63bf/master_probe.log",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r018/w63bf && sh run_base.sh && sh run_master.sh (each starts and removes its own stack; saved base_probe.log, master_probe.log); sh run_smoke.sh (saved smoke.log: two smoke runs); sh run_restart.sh, then sh run_finish.sh only if cut off (restart.log, finish.log); offline: cd master && python3 -m pytest -q tests/test_gated_admin.py tests/test_staging.py"
+   },
+   "builds_on": [
+    "E0094",
+    "E0096"
+   ],
+   "challenges": [
+    "E0094"
+   ]
+  }
+ ],
+ "note": "Slot 4 closed: apply bench/r018/w63bf/CHANGES.txt. Open (from reading, not run): approving any other unexpected gate hold in Decide has no action and would crash core._run."
+}

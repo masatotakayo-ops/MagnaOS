@@ -1,0 +1,3 @@
+>       assert problems() == []
+E       assert ['budgets: fa...ection named'] == []
+E         Left contains one more item: "budgets: failure mode 'Two jobs spend one allowance at once': no detection named"

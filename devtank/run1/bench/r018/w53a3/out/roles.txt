@@ -1,0 +1,6 @@
+PASS  same desktop needs the right role on plant (plant: 60 refused attempts changed nothing; paul accepted 5)
+PASS  same desktop needs the right role on finance (finance: 60 refused attempts changed nothing; ina accepted 5)
+roles: refused 120 (member 40, viewer 40, other-desktop admin 40), accepted 10 (approve 6, deny 4)
+PROBE-END
+--- second run on the same ledger
+

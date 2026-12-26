@@ -1,0 +1,8 @@
+unbroken: 6 passed in 2.12s
+CAUGHT a budget raise applies at once: 2 failed, 4 passed in 0.94s
+CAUGHT the group skips the gate: 3 failed, 3 passed in 1.29s
+CAUGHT the yes is not used up: 1 failed, 5 passed in 0.97s
+CAUGHT part-made group starts over: 1 failed, 5 passed in 1.21s
+CAUGHT an open raise survives a lower budget: 1 failed, 5 passed in 1.00s
+CAUGHT admin sentence reaches one desktop only: 1 failed, 5 passed in 1.73s
+6 of 6 planted faults caught

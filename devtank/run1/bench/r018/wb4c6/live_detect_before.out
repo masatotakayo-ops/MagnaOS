@@ -1,0 +1,19 @@
+start: model=running healthy slice=running healthy
+--- break 1: the model process dies
+after 6 s: model=exited unhealthy slice=running healthy
+rows that 'docker compose ps' (no -a) shows for model: 0
+restart policy of model: no
+--- break 2: one byte of the signed plant ledger changes on disk
+the health command itself, run now: exit 1
+  t=1 s: running healthy
+  t=60 s: running healthy
+  t=64 s: running healthy
+  t=123 s: running healthy
+  t=182 s: running healthy
+docker shows slice unhealthy after 224 s
+--- who was told
+slice log lines: 0
+after a restart: slice=exited unhealthy
+    raise events.BadEvent("ledger does not verify: %s" % problems[0])
+DONE
+torn down

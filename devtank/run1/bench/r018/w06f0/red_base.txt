@@ -1,0 +1,4 @@
+FAIL  gate: the plant Buzz group is made only after an admin approves: AssertionError ('no approval in the Ledger for this group', [], 5)
+FAIL  gate: the finance Buzz group is made only after an admin approves: AssertionError ('no approval in the Ledger for this group', [], 5)
+FAIL  gate: a budget raise changes nothing until approved, once: KeyError 'item'
+PROBE-END

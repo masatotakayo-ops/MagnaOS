@@ -1,22 +1,26 @@
 [
  {
-  "line": "A held yes is policed where used: after restart test reuse, a refused job, and a new hold's number.",
+  "line": "A held yes is policed where used: spend it on a digest of the exact plan, once, and retest after restart.",
   "from": "E0042"
  },
  {
-  "line": "Plant one break per clause; a break that survives means two layers guard it, so break both.",
+  "line": "A planted break that survives means two layers guard the clause: break both.",
   "from": "E0054"
  },
  {
-  "line": "A health or verify check proves what it reads: compare with an anchor held outside the thing checked.",
+  "line": "Compare what a check reads with an anchor held outside the thing checked (host, relay database, token).",
+  "from": "E0099"
+ },
+ {
+  "line": "Before merging round copies, diff each: many are rival solutions of one slot, so adopt one and carry only its new assertions.",
+  "from": "E0098"
+ },
+ {
+  "line": "Gating an effect breaks every script that assumed it was done: list set-up callers and run a fresh stack.",
   "from": "E0092"
  },
  {
   "line": "After adding files, run the old suite's directory walkers.",
   "from": "E0030"
- },
- {
-  "line": "A stand-in must keep what the real component keeps across restarts, or say it does not.",
-  "from": "E0006"
  }
 ]

@@ -1,0 +1,10 @@
+1 fresh stack, nobody approved anything      relay[channels=2 members=10 create_or_member_events=10] plant_ledger[needed=0 done=0 setup_group=0 set_budget=0 budget_set=0]
+open items: {}
+lena asks budget 0: (409, {'error': 'role Member may not access'})
+admin asks budget 0: (200, {})
+2 after unapproved attempts                  relay[channels=2 members=10 create_or_member_events=10] plant_ledger[needed=0 done=0 setup_group=0 set_budget=0 budget_set=1]
+lena asks for work: 200
+job start while the budget 0 is unapproved: 409 desktop budget: cost 1, left 0; nothing was run
+
+3 after one approval each                    relay[channels=2 members=10 create_or_member_events=10] plant_ledger[needed=1 done=1 setup_group=0 set_budget=0 budget_set=1]
+job start after the budget 0: 409 desktop budget: cost 1, left 0; nothing was run

@@ -1,23 +1,19 @@
 [
  {
-  "line": "Write predictions, then run the merged whole on real parts: every seam bug shows on the first run.",
-  "from": "E0049"
+  "line": "Trace the planted test and see the named signal fire; a signal named in a document is only a claim.",
+  "from": "E0088"
+ },
+ {
+  "line": "Time how late a health state flips on the live stack; a failing health command is not a visible failure.",
+  "from": "E0088"
  },
  {
   "line": "Count a planted break only when the named check prints FAIL and the probe reaches its end.",
   "from": "E0049"
  },
  {
-  "line": "A stand-in is replaced only when the product calls the real part; re-run the register after each swap.",
-  "from": "E0088"
- },
- {
-  "line": "Test inside the deployment containers; a host pass says nothing about the stack.",
-  "from": "E0088"
- },
- {
-  "line": "Restart with a new process and real outside state: names held only in memory vanish there.",
-  "from": "E0086"
+  "line": "Before counting a miss, check the instrument: Python stops tracing inside audit hooks and subprocesses.",
+  "from": "E0049"
  },
  {
   "line": "Generate the document's counts from the files it describes, never by hand.",

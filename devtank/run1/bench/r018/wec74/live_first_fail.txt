@@ -1,0 +1,85 @@
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+relay channels in PostgreSQL before any yes: 0
+===== first smoke run
+PASS  service redis: healthy
+PASS  service keycloak: healthy
+PASS  service contracts: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service postgres: healthy
+PASS  service buzz: healthy
+PASS  service slice: healthy
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+PASS  keycloak refuses a wrong password
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  buzz relay ready
+PASS  buzz relay information (Buzz Relay)
+PASS  model answers (stand-in at http://model:11434)
+PROBE-END
+FAIL  Buzz group set-up is held and runs on one admin yes: FileNotFoundError [Errno 2] No such file or directory: '/data/ledger/plant/ledger.jsonl'
+FAIL  a budget change is held and runs on one admin yes: FileNotFoundError [Errno 2] No such file or directory: '/data/ledger/plant/ledger.jsonl'
+FAIL  80 percent warning, and same-desktop people without the right cannot decide: AssertionError ('lena', 'approve', 'D4', 503)
+COUNT refused=0 accepted=2
+PROBE-END
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is cancelled, J2 is queued | waiting: D6: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is cancelled, J2 is held | waiting: D7: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'})
+FAIL lena says: approve the send (503, {'error': 'Buzz refused kind 9: 400 {"error":"restricted: not a channel member"}'})
+FAIL job done, one message, chain ok ('held', 0, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+7 of 9 passed
+FAIL  up_check.py did not finish cleanly (exit 1)
+Exception in thread Thread-2 (<lambda>):
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/app/deploy/staging/live_check.py", line 71, in <lambda>
+    ts = [threading.Thread(target=lambda d=d: got.__setitem__(d, start(d))) for d in STORY]
+                                                                 ^^^^^^^^
+  File "/app/deploy/staging/live_check.py", line 59, in start
+    need(len(st["open"]) == 1, st["open"])
+  File "/app/deploy/staging/live_check.py", line 39, in need
+    raise AssertionError(str(seen)[:300])
+AssertionError: ['D1', 'D2']
+FAIL  two users on two desktops at once, each held approval only for its desktop: AssertionError {'plant': ('J3', 'D9')}
+FAIL  real Buzz: the AURORA group's message is read back from the relay: AssertionError the agent's message is not on the relay: 0 events
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+FAIL  budget stops a job before its first effect and raising it lets it continue: AssertionError approve after raise
+PROBE-END
+smoke: 28 passed, 9 failed, 0 skipped
+relay channels in PostgreSQL after: 0
+===== second smoke run
+FAIL  Buzz group set-up is held and runs on one admin yes: FileNotFoundError [Errno 2] No such file or directory: '/data/ledger/plant/ledger.jsonl'
+FAIL  a budget change is held and runs on one admin yes: FileNotFoundError [Errno 2] No such file or directory: '/data/ledger/plant/ledger.jsonl'
+FAIL  80 percent warning, and same-desktop people without the right cannot decide: AssertionError ('lena', 'approve', 'D17', 503)
+COUNT refused=0 accepted=2
+PASS lena says: approve the start (200, {'said': 'J1 is cancelled, J2 is cancelled, J3 is cancelled, J4 is cancelled, J5 is cancelled, J6 is held | waiting: D20: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'})
+FAIL lena says: approve the send (503, {'error': 'Buzz refused kind 9: 400 {"error":"restricted: not a channel member"}'})
+FAIL job done, one message, chain ok ('held', 0, True)
+FAIL  up_check.py did not finish cleanly (exit 1)
+FAIL  two users on two desktops at once, each held approval only for its desktop: AssertionError {'plant': ('J7', 'D22')}
+FAIL  real Buzz: the AURORA group's message is read back from the relay: AssertionError the agent's message is not on the relay: 0 events
+FAIL  budget stops a job before its first effect and raising it lets it continue: AssertionError approve after raise
+smoke: 28 passed, 9 failed, 0 skipped
+===== restart check
+FAIL  jobs held before the restart: AssertionError ['D1', 'D4']
+PROBE-END
+left: 0 containers

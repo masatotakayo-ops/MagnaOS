@@ -1,18 +1,18 @@
 [
  {
-  "line": "Run the new check on the unchanged base and count the effect in the component's own store, not in the slice's report: the base said 'group messages: 1' while the relay held 0.",
-  "from": "E0082"
- },
- {
-  "line": "Plant a break in the new set-up (drop one member) and see which old check catches it.",
+  "line": "Plant a break in the new set-up (make the held effect unheld) and list which old tests catch it.",
   "from": "E0081"
  },
  {
-  "line": "A refusal proves a rule only if its message names that rule; 'not a member' meant my set-up had failed.",
+  "line": "A refusal proves a rule only if its message names the rule; check the message, not just the status code.",
   "from": "E0087"
  },
  {
-  "line": "Test interface tables against the running component: names the adapter passes through may not be what it accepts.",
-  "from": "E0087"
+  "line": "A new approval step changes start-up order: rerun every live check that assumed the thing already existed.",
+  "from": "E0096"
+ },
+ {
+  "line": "On a shared 4-core machine split long live runs into parts under 300 s, and confirm the stack is removed after a timeout.",
+  "from": "E0097"
  }
 ]

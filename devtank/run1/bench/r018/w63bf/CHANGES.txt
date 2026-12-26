@@ -1,0 +1,15 @@
+changed DESIGN.md: regenerated, new numbers
+added aurora_slice/admin_effects.py: gated adapter calls
+changed aurora_slice/core.py: hold then execute
+changed deploy/staging/live_check.py: budget needs approval
+changed deploy/staging/slice_service.py: group needs approval
+changed deploy/staging/up_check.py: approve groups once
+changed specs/ask/design.md: regenerated design doc
+changed specs/budgets/design.md: regenerated design doc
+changed specs/buzz/design.md: regenerated design doc
+changed specs/decide/design.md: regenerated design doc
+changed specs/model-gate/design.md: regenerated design doc
+added tests/test_gated_admin.py: new gate tests
+changed tests/test_staging.py: approve budget changes
+changed tools/design_head.md: result and numbers
+changed tools/make_designs.py: design failure modes

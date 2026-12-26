@@ -1,0 +1,3 @@
+Base: the E0094 master (bench/r017/w7810/master).
+added   deploy/staging/warn_check.py   live 80% check
+changed DESIGN.md                      warning numbers, limits (two bullets added: end of section 4, section 5)

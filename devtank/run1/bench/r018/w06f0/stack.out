@@ -1,0 +1,214 @@
+ Network r18c002_default Creating 
+ Volume r18c002_kc Creating 
+ Volume r18c002_ledger Creating 
+ Volume r18c002_pg Creating 
+ Volume r18c002_kc Created 
+ Volume r18c002_pg Created 
+ Volume r18c002_ledger Created 
+ Network r18c002_default Created 
+ Container r18c002-redis-1 Creating 
+ Container r18c002-livekit-1 Creating 
+ Container r18c002-postgres-1 Creating 
+ Container r18c002-keycloak-1 Creating 
+ Container r18c002-model-1 Creating 
+ Container r18c002-keycloak-1 Created 
+ Container r18c002-contracts-1 Creating 
+ Container r18c002-livekit-1 Created 
+ Container r18c002-model-1 Created 
+ Container r18c002-redis-1 Created 
+ Container r18c002-postgres-1 Created 
+ Container r18c002-buzz-1 Creating 
+ Container r18c002-contracts-1 Created 
+ Container r18c002-buzz-1 Created 
+ Container r18c002-slice-1 Creating 
+ Container r18c002-slice-1 Created 
+ Container r18c002-keycloak-1 Starting 
+ Container r18c002-livekit-1 Starting 
+ Container r18c002-postgres-1 Starting 
+ Container r18c002-model-1 Starting 
+ Container r18c002-redis-1 Starting 
+ Container r18c002-keycloak-1 Started 
+ Container r18c002-keycloak-1 Waiting 
+ Container r18c002-livekit-1 Started 
+ Container r18c002-livekit-1 Waiting 
+ Container r18c002-postgres-1 Started 
+ Container r18c002-postgres-1 Waiting 
+ Container r18c002-model-1 Started 
+ Container r18c002-model-1 Waiting 
+ Container r18c002-redis-1 Started 
+ Container r18c002-redis-1 Waiting 
+ Container r18c002-livekit-1 Healthy 
+ Container r18c002-postgres-1 Healthy 
+ Container r18c002-redis-1 Healthy 
+ Container r18c002-buzz-1 Starting 
+ Container r18c002-model-1 Healthy 
+ Container r18c002-buzz-1 Started 
+ Container r18c002-buzz-1 Waiting 
+ Container r18c002-buzz-1 Healthy 
+ Container r18c002-keycloak-1 Healthy 
+ Container r18c002-contracts-1 Starting 
+ Container r18c002-contracts-1 Started 
+ Container r18c002-contracts-1 Waiting 
+ Container r18c002-contracts-1 Healthy 
+ Container r18c002-slice-1 Starting 
+ Container r18c002-slice-1 Started 
+ Container r18c002-postgres-1 Waiting 
+ Container r18c002-redis-1 Waiting 
+ Container r18c002-buzz-1 Waiting 
+ Container r18c002-keycloak-1 Waiting 
+ Container r18c002-livekit-1 Waiting 
+ Container r18c002-model-1 Waiting 
+ Container r18c002-contracts-1 Waiting 
+ Container r18c002-slice-1 Waiting 
+ Container r18c002-buzz-1 Healthy 
+ Container r18c002-model-1 Healthy 
+ Container r18c002-contracts-1 Healthy 
+ Container r18c002-redis-1 Healthy 
+ Container r18c002-livekit-1 Healthy 
+ Container r18c002-postgres-1 Healthy 
+ Container r18c002-keycloak-1 Healthy 
+ Container r18c002-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+PASS  service redis: healthy
+PASS  service postgres: healthy
+PASS  service buzz: healthy
+PASS  service keycloak: healthy
+PASS  service contracts: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service slice: healthy
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+PASS  keycloak refuses a wrong password
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  buzz relay ready
+PASS  buzz relay information (Buzz Relay)
+PASS  model answers (stand-in at http://model:11434)
+PROBE-END
+PASS  gate: the plant Buzz group is made only after an admin approves (D1: 0 members while held, 3 attempts refused, approved once, then 5 members, 5 adapter calls in the Ledger, second yes 409)
+PASS  gate: the finance Buzz group is made only after an admin approves (D1: 0 members while held, 3 attempts refused, approved once, then 5 members, 5 adapter calls in the Ledger, second yes 409)
+PASS  gate: a budget raise changes nothing until approved, once (D6: still 0 while held and after 3 refused attempts, 1000 after one yes, second yes 409)
+PROBE-END
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is queued | waiting: D7: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is held | waiting: D8: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 1, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+PASS  two users on two desktops at once, each held approval only for its desktop (pete refused on plant; lena refused on finance; both jobs done, items {'finance': 'D6', 'plant': 'D9'})
+PASS  real Buzz: the AURORA group's message is read back from the relay (2 message(s) read back from a private stream, agent is bot, outsider gets 200)
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+PASS  budget stops a job before its first effect and raising it lets it continue (J3 stopped before its first effect, Decide said 'Stopped by budget: desktop budget: cost 1, left 0. Nothing w', done after the raise)
+PROBE-END
+smoke: 36 passed, 0 failed, 0 skipped
+PASS  service keycloak: healthy
+PASS  service contracts: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service postgres: healthy
+PASS  service redis: healthy
+PASS  service buzz: healthy
+PASS  service slice: healthy
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+PASS  keycloak refuses a wrong password
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  buzz relay ready
+PASS  buzz relay information (Buzz Relay)
+PASS  model answers (stand-in at http://model:11434)
+PROBE-END
+PASS  gate: the plant Buzz group is made only after an admin approves (already approved earlier; 5 members on the relay)
+PASS  gate: the finance Buzz group is made only after an admin approves (already approved earlier; 5 members on the relay)
+PASS  gate: a budget raise changes nothing until approved, once (D14: still 0 while held and after 3 refused attempts, 1000 after one yes, second yes 409)
+PROBE-END
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is done, J2 is done, J3 is done, J4 is queued | waiting: D15: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 3 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is done, J2 is done, J3 is done, J4 is held | waiting: D16: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 3 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done, J2 is done, J3 is done, J4 is done | waiting: nothing | group messages: 4 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 4, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+PASS  two users on two desktops at once, each held approval only for its desktop (pete refused on plant; lena refused on finance; both jobs done, items {'finance': 'D8', 'plant': 'D17'})
+PASS  real Buzz: the AURORA group's message is read back from the relay (5 message(s) read back from a private stream, agent is bot, outsider gets 200)
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+PASS  budget stops a job before its first effect and raising it lets it continue (J6 stopped before its first effect, Decide said 'Stopped by budget: desktop budget: cost 1, left 0. Nothing w', done after the raise)
+PROBE-END
+smoke: 36 passed, 0 failed, 0 skipped
+BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=358 sent=6 chain_ok=True relay_messages=6
+BEFORE finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=150 sent=2 chain_ok=True relay_messages=2
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=359 sent=6 chain_ok=True relay_messages=6
+AFTER finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=151 sent=2 chain_ok=True relay_messages=2
+DONE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done'} open=0 ledger_entries=372 sent=7 chain_ok=True relay_messages=7
+DONE finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done'} open=0 ledger_entries=164 sent=3 chain_ok=True relay_messages=3
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END
+PASS  plant matches the counts seen before the stack went down (358 then 359 entries)
+PASS  finance matches the counts seen before the stack went down (150 then 151 entries)
+PASS  service keycloak: healthy
+PASS  service contracts: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service postgres: healthy
+PASS  service redis: healthy
+PASS  service buzz: healthy
+PASS  service slice: healthy
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+PASS  keycloak refuses a wrong password
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  buzz relay ready
+PASS  buzz relay information (Buzz Relay)
+PASS  model answers (stand-in at http://model:11434)
+PROBE-END
+PASS  gate: the plant Buzz group is made only after an admin approves (already approved earlier; 5 members on the relay)
+PASS  gate: the finance Buzz group is made only after an admin approves (already approved earlier; 5 members on the relay)
+PASS  gate: a budget raise changes nothing until approved, once (D24: still 0 while held and after 3 refused attempts, 1000 after one yes, second yes 409)
+PROBE-END
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is done, J2 is done, J3 is done, J4 is done, J5 is done, J6 is done, J7 is done, J8 is queued | waiting: D25: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 7 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is done, J2 is done, J3 is done, J4 is done, J5 is done, J6 is done, J7 is done, J8 is held | waiting: D26: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 7 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done, J2 is done, J3 is done, J4 is done, J5 is done, J6 is done, J7 is done, J8 is done | waiting: nothing | group messages: 8 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 8, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+PASS  two users on two desktops at once, each held approval only for its desktop (pete refused on plant; lena refused on finance; both jobs done, items {'finance': 'D12', 'plant': 'D27'})
+PASS  real Buzz: the AURORA group's message is read back from the relay (9 message(s) read back from a private stream, agent is bot, outsider gets 200)
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+PASS  budget stops a job before its first effect and raising it lets it continue (J10 stopped before its first effect, Decide said 'Stopped by budget: desktop budget: cost 1, left 0. Nothing w', done after the raise)
+PROBE-END
+smoke: 36 passed, 0 failed, 0 skipped

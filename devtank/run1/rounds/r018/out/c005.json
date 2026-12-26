@@ -1,0 +1,54 @@
+{
+ "cell": "c005",
+ "round": 18,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Probe each held item with same-desktop Member, Viewer and other desktop's Admin, at every door (button call and typed sentence), then let the right Admin act.",
+   "from": "E0098"
+  },
+  {
+   "line": "A refusal counts only with its reason asserted and items, jobs, messages and Ledger unchanged.",
+   "from": "E0099"
+  },
+  {
+   "line": "Plant one break per guard (approve and deny have separate ones); keep dependencies up, restart only the changed service, end green.",
+   "from": "E0092"
+  },
+  {
+   "line": "On a loaded machine cache sign-ins: one password grant per call pushes a live check past its time limit.",
+   "from": "E0092"
+  },
+  {
+   "line": "Add a new check as its own file plus one smoke.sh line, leaving engine files unchanged for the merger.",
+   "from": "E0093"
+  }
+ ],
+ "read": [
+  "E0094",
+  "E0098",
+  "E0092",
+  "E0097",
+  "E0099",
+  "E0093"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Only the asker or desktop Admin releases a held item",
+   "statement": "On the live staging stack, 10 held items on two desktops met a same-desktop Member who did not ask, a Viewer, and the other desktop's Admin trying approve and deny through both /decide and /say: 120 of 120 attempts refused (40 each) with no change to items, jobs, messages or Ledger entries, and the desktop's own Admin was accepted 10 of 10 (6 approve, 4 deny). Three planted breaks (gate skips may_approve, deny skips it, any Member may approve) turn both desktops red for that reason, the restored stack passes, and smoke.sh with the check gives 35 passed, 0 failed. Limits: a refused attempt leaves no Ledger entry, only start and send items occur (no worker-request items), Guest and delegated admin not tried, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/w53a3/out",
+    "how_to_check": "cd bench/r018/w53a3 && sh run.sh smoke (325 s at load 6 to 9; out/smoke.txt); sh run.sh breaks (415 s at load up to 17; out/breaks.txt); without Docker: cd master && python3 -m pytest -q tests/test_roles.py (3 passed). Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0094",
+    "E0098",
+    "E0092"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 3 closed (bench/r018/w53a3, apply CHANGES.txt). Next: record refused approve and deny attempts in the Ledger; today they leave no trace."
+}

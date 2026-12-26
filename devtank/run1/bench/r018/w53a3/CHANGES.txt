@@ -1,0 +1,6 @@
+Base: the E0094 master (bench/r017/w7810/master). No aurora_slice or aurora_contracts code changes.
+deploy/staging/role_check.py - added: same desktop roles
+deploy/staging/realm.json - changed: six test users (mara, fred, vic, val, paul, ina; if another change already adds one, keep the roles and desktops given here)
+deploy/smoke.sh - changed: runs role_check.py
+tests/test_roles.py - added: no-Docker role test
+DESIGN.md - changed: section 4 results (smoke count 35 is for this change alone; add 2 to any other new count)

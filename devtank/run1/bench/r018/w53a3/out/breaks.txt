@@ -1,0 +1,20 @@
+--- plant P1-gate-approves-anyone
+FAIL  same desktop needs the right role on plant: AssertionError ('plant', 'start', 'mara', 'decide', 'approve', 200, {})
+FAIL  same desktop needs the right role on finance: AssertionError ('finance', 'start', 'fred', 'decide', 'approve', 200, {})
+roles: refused 0 (member 0, viewer 0, other-desktop admin 0), accepted 0 (approve 0, deny 0)
+PROBE-END
+--- plant P2-deny-unchecked
+FAIL  same desktop needs the right role on plant: AssertionError ('plant', 'start', 'mara', 'decide', 'deny', 200, {})
+FAIL  same desktop needs the right role on finance: AssertionError ('finance', 'start', 'fred', 'decide', 'deny', 200, {})
+roles: refused 4 (member 4, viewer 0, other-desktop admin 0), accepted 0 (approve 0, deny 0)
+PROBE-END
+--- plant P3-any-member-approves
+FAIL  same desktop needs the right role on plant: AssertionError ('plant', 'start', 'mara', 'decide', 'approve', 200, {})
+FAIL  same desktop needs the right role on finance: AssertionError ('finance', 'start', 'fred', 'decide', 'approve', 200, {})
+roles: refused 0 (member 0, viewer 0, other-desktop admin 0), accepted 0 (approve 0, deny 0)
+PROBE-END
+--- restored
+PASS  same desktop needs the right role on plant (plant: 60 refused attempts changed nothing; paul accepted 5)
+PASS  same desktop needs the right role on finance (finance: 60 refused attempts changed nothing; ina accepted 5)
+roles: refused 120 (member 40, viewer 40, other-desktop admin 40), accepted 10 (approve 6, deny 4)
+PROBE-END

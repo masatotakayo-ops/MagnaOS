@@ -8,7 +8,7 @@
  "gate": 3,
  "round": 18,
  "gate_round": 3,
- "phase": "dispatch",
+ "phase": "gate",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -292,18 +292,33 @@
    "retired": 0,
    "score": 81.2,
    "explore": false
+  },
+  {
+   "round": 18,
+   "gate": "G4",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 5,
+   "rejected": 1,
+   "retired": 1,
+   "score": 93.8,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "d421d7a99baf9b22",
  "open_questions": [
-  "Each service design lists failure modes as what breaks, what AURORA does, and a test, but none says how the failure is noticed while running (which signal, check, event, or alarm fires, and who sees it). Add a detection column to every failure-mode table in specs/<service>/design.md and make the design test refuse a row without one, then carry the count of rows with a named detection into the master document.",
-  "The staging run shows a budget stop and raise, but the warning at 80 percent of a desktop budget is only in unit tests. On the live stack, drive a desktop to 80 percent of its budget, show that budget.warn lands in the signed Ledger and that the person sees the warning in Decide or the interface, and carry the numbers into the one design document.",
-  "The live two-desktop check proves a user cannot approve on the other desktop, but not that approval on the same desktop needs the right role. On the staging stack, add a same-desktop user without approval rights who tries to approve and deny each held item, and an Admin of the right desktop who can; report counts of refused and accepted attempts in the master document.",
-  "Two effects skip the safety gate in staging: setting up the Buzz private stream for a group, and raising a desktop budget. Route both through the gate as gated adapter calls (held, approved once, recorded in the Ledger), show on the live stack that an unapproved attempt changes nothing, and state the result and its numbers in the design document."
+  "Every failure-mode table in the 40 service designs in the master still has only what breaks, what AURORA does, and a test; none says how the failure is noticed while running. A separate entry (E0100) built a 'Detected by' column for 133 rows, but it never reached the master tree. Merge that column into all 136 rows of the master's specs, make the design test refuse a row without it, and carry the counts (signal today, build-time, still to build) into the one design document.",
+  "When a failure is detected on staging today, nothing is logged or pushed to any person: a tampered Ledger only turns Docker's health red. Design and build the alarm path for the design's live signals: which event goes where, who is told (a Decide item, a Buzz message to the desktop Admin, or a log line), and in what time. Show it live for at least three failure modes on the staging stack, with times and counts.",
+  "An admin who asks for an access change (Buzz group set-up or a budget raise) may approve it herself, so one person alone can widen access. Decide and build the rule (for example a second approver, or the workspace owner for budget raises above a limit), show on the live stack that the asker's own yes is refused and another right person's yes is accepted, with counts, and record the rule as an open decision if the owner must choose.",
+  "Staging keeps one Ledger per desktop, while the architecture names one Work Ledger for the workspace, so workspace-wide settings have no single holder. Design how desktop Ledgers roll up into, or are replaced by, one workspace Ledger without letting one desktop read another's entries; build it or a spike, and show on the stack that a workspace setting is held once, seen by both desktops, and that isolation between desktops still holds."
  ],
  "gate_fails": 0,
- "next_id": 100,
+ "next_id": 106,
  "lab": {
   "G1": [
    {
@@ -473,5 +488,5 @@
  "deferred_why": "ONE JOB for the merge cell only: carry E0095 to E0099 into E0094 and route the two effects that skip the safety gate (setting up a Buzz private stream for a group, and raising a desktop budget) through the gate as held, approved once, and Ledger-recorded adapter calls, proven on the live stack; submit it as MASTER. Other cells: one change with its test (detection column in every failure-mode table; the 80 percent warning on the live stack; same-desktop role checks for approval).",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0094"
+ "lead_master": "E0105"
 }

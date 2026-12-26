@@ -1,26 +1,22 @@
 [
  {
-  "line": "A health check is a law only if a planted break turns it red; a 'ready' page can stay green without the data.",
-  "from": "E0065"
+  "line": "Probe each held item with same-desktop Member, Viewer and other desktop's Admin, at every door (button call and typed sentence), then let the right Admin act.",
+  "from": "E0098"
  },
  {
-  "line": "Confirm each red is for the intended reason: a start-up timeout on a loaded machine is not a caught fault; read the log.",
-  "from": "E0065"
+  "line": "A refusal counts only with its reason asserted and items, jobs, messages and Ledger unchanged.",
+  "from": "E0099"
  },
  {
-  "line": "Keep slow dependencies up between planted breaks; recreate only the service and its volume.",
+  "line": "Plant one break per guard (approve and deny have separate ones); keep dependencies up, restart only the changed service, end green.",
   "from": "E0092"
  },
  {
-  "line": "Probe the front with a tampered token, a same-desktop colleague, and another desktop's admin, not only the owner.",
-  "from": "E0053"
+  "line": "On a loaded machine cache sign-ins: one password grant per call pushes a live check past its time limit.",
+  "from": "E0092"
  },
  {
-  "line": "Before calling a restart-safe law, run the flow twice with the restart between asking and approving.",
-  "from": "E0084"
- },
- {
-  "line": "Prefer an adapter boundary that leaves engine files unchanged; then list what that boundary does not share.",
+  "line": "Add a new check as its own file plus one smoke.sh line, leaving engine files unchanged for the merger.",
   "from": "E0093"
  }
 ]

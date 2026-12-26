@@ -1,0 +1,67 @@
+{
+ "cell": "c006",
+ "round": 18,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A held yes is policed where used: spend it on a digest of the exact plan, once, and retest after restart.",
+   "from": "E0042"
+  },
+  {
+   "line": "A planted break that survives means two layers guard the clause: break both.",
+   "from": "E0054"
+  },
+  {
+   "line": "Compare what a check reads with an anchor held outside the thing checked (host, relay database, token).",
+   "from": "E0099"
+  },
+  {
+   "line": "Before merging round copies, diff each: many are rival solutions of one slot, so adopt one and carry only its new assertions.",
+   "from": "E0098"
+  },
+  {
+   "line": "Gating an effect breaks every script that assumed it was done: list set-up callers and run a fresh stack.",
+   "from": "E0092"
+  },
+  {
+   "line": "After adding files, run the old suite's directory walkers.",
+   "from": "E0030"
+  }
+ ],
+ "read": [
+  "E0094",
+  "E0095",
+  "E0096",
+  "E0097",
+  "E0098",
+  "E0099",
+  "E0092",
+  "E0042",
+  "E0054",
+  "E0030"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: both access changes gated live; E0095-E0099 carried in",
+   "statement": "The E0094 tree now holds the Buzz group set-up and budget changes as one-time gate approvals: on the live stack relay channels are 0 before a yes and 2 after, 22 tries are refused and 10 accepted (same-desktop member and viewer included), the 80 percent warning is signed in the Ledger and shown on the Decide item, and smoke.sh gives 36 passed, 0 failed twice, then the restart check passes against a host anchor with an old sign-in still accepted. E0099's Keycloak volume and anchor are carried in; E0095 to E0098 duplicate E0094's code, so only their same-desktop refusals are carried. Test files give 707 passed, 10 skipped, and 6 of 6 planted breaks fail a test. Limits: not run on the Mac, the asking admin may approve their own access change, the failure tables still have no detection column, test.sh and E0094's live breaks were not rerun.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/wec74/master/DESIGN.md",
+    "how_to_check": "cd bench/r018/wec74 && ONCE=1 sh run.sh (fresh stack, one smoke run; full run without ONCE takes about 10 min, log live.txt); python3 plants.py; cd master && python3 -m pytest -q tests/test_[a-k]*.py (suite_a.txt, suite_b.txt, suite_c.txt)"
+   },
+   "builds_on": [
+    "E0094",
+    "E0095",
+    "E0096",
+    "E0097",
+    "E0098",
+    "E0099"
+   ],
+   "challenges": [
+    "E0094"
+   ]
+  }
+ ],
+ "note": "Closed in the master: gate on both access changes, 80 percent warning live, same-desktop roles. Open: detection column, Mac run. smoke.sh now approves the group set-up."
+}

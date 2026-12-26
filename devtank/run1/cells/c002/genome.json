@@ -1,14 +1,14 @@
 [
  {
-  "line": "Green counts only with red beside it: plant a wrong secret, and run the same check on the unrepaired build.",
+  "line": "Green counts only with red beside it: run the new check on the unrepaired build; mine first passed there because an existing group looked approved.",
   "from": "E0086"
  },
  {
-  "line": "Do not accept a signed token as proof: join the real server and read the participant list it keeps.",
+  "line": "An effect on the component proves no approval: require the Ledger's decision for it, then read the component's own member list.",
   "from": "E0074"
  },
  {
-  "line": "After a repair changes state, restart and read it again from the Ledger.",
-  "from": "E0085"
+  "line": "When parallel entries built the same thing, keep the one run on real parts and port only the narrower right or the missing rule.",
+  "from": "E0094"
  }
 ]

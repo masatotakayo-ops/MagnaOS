@@ -1,18 +1,18 @@
 {
  "id": "c002",
  "traits": {
-  "boldness": 0.4824,
-  "build": 0.5156,
-  "depth": 0.9364,
+  "boldness": 0.4826,
+  "build": 0.5154,
+  "depth": 0.9653,
   "rigor": 1.0,
-  "abstraction": 0.4638,
-  "novelty": 0.4741,
-  "synthesis": 0.4657,
-  "skepticism": 0.5229
+  "abstraction": 0.4642,
+  "novelty": 0.4744,
+  "synthesis": 0.466,
+  "skepticism": 0.5227
  },
  "wins": {
-  "EXP": -0.0928,
-  "MICRO": 13.3801,
+  "EXP": -0.0835,
+  "MICRO": 14.0421,
   "THEO": 0.0,
   "PRED": 0.0
  },
@@ -50,7 +50,8 @@
   "E0068",
   "E0074",
   "E0086",
-  "E0095"
+  "E0095",
+  "E0101"
  ],
  "idle": 0
 }

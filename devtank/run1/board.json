@@ -2297,9 +2297,10 @@
    "role": "MICRO",
    "round": 17,
    "gate": "G4",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran up.sh, smoke.sh, and restart_check.sh on a copy (project rf17a, 1 min 53 s): smoke 33 passed, 0 failed, 0 skipped, and on a fresh stack with different history (plant 167 entries before, 181 after, not the author's 294) both held jobs completed after a full down and up with the chain verifying, so the restart claim survives a changed input; docker compose config shows 8 services, all with he"
+   "reason": "refuted or replaced by E0101",
+   "retired_round": 18
   },
   "E0095": {
    "id": "E0095",
@@ -2418,39 +2419,164 @@
    "status": "active",
    "gain": 2,
    "reason": "Re-ran plants.py and the stack restart on a copy (project rf17e, 1 min 35 s): 12 of 12 checks, 142 entries before down, 143 after up, 159 after approval, 3 jobs, 2 open Decide items, 1 then 2 messages, chain verified throughout, and the rolled-back ledger still passes R2 while failing 9 other checks, as claimed; but one of its own plants, 'front door desktop check removed only', is not caught (fai"
+  },
+  "E0100": {
+   "id": "E0100",
+   "kind": "probe",
+   "title": "Failure detection: 133 rows named, 46 live; ledger alarm 224 to 18 s",
+   "statement": "All 133 failure-mode rows now carry a 'Detected by' cell that the design test refuses to lose: only 46 have a signal today (33 refusals seen by the caller alone, 8 Ledger events, 3 start refusals, 2 health checks), 7 are build-time checks, and 80 are still to build; a tracer running each row's own test sees the named signal fire in 40 of 41 (the other runs in a subprocess). On a live slim stack a tampered Ledger failed the health command at once but Docker showed the slice unhealthy only after 224 s; with start_period 180s and retries 3 it takes 18 s, and in both runs nothing was logged or pushed to anyone.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/wb4c6/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r018/wb4c6/master && python3 -B -m pytest -q -p no:cacheprovider tests/test_designs.py tests/test_specs.py (10 passed, 5 s) && python3 -B ../fire.py (about 130 s, output ../fire.out); live: cd .. && sh live_detect.sh (about 200 s, output live_detect.out; before the compose fix: live_detect_before.out, 224 s); missing cell refused: plant.out; merge list CHANGES.txt"
+   },
+   "builds_on": [
+    "E0093",
+    "E0094",
+    "E0092"
+   ],
+   "challenges": [],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 18,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran test_designs.py and test_specs.py on a copy: 10 passed, and my own count of the 40 design tables gives 133 rows (46 now, 7 build, 80 to build), as claimed; my own plant (a blank detection cell in livekit, not the author's budgets row) fails 2 tests naming that row, so slot 1 is closed, but 80 of 133 detections are still only planned and the 224 to 18 s live run was not repeated by me."
+  },
+  "E0101": {
+   "id": "E0101",
+   "kind": "data",
+   "title": "MASTER: G4 design merged, group setup and budget raise gated",
+   "statement": "One DESIGN.md and tree merge E0094 to E0099, and the two effects that skipped the safety gate (Buzz group setup, budget raise) are now held, approved once, and Ledger-recorded: live, 0 members while held, 3 attempts refused, then 5 members, smoke 36 passed 0 failed twice, restart matches earlier counts. The same gate check on E0094 fails 3 of 3, 6 of 6 planted faults are caught, and the test folder gives 711 passed, 10 skipped. Limits: Mac not run, contract break run and E0094's live breaks not repeated, the requester may approve their own set-up, admin-wide sentences not tested live.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/w06f0/master/DESIGN.md",
+    "how_to_check": "cd bench/r018/w06f0/master && sh deploy/up.sh P && sh deploy/smoke.sh P && sh deploy/smoke.sh P && sh deploy/restart_check.sh P; docker compose -p P -f deploy/compose.yaml --env-file deploy/.env down -v. Red: copy deploy/staging/gate_check.py into a copy of bench/r017/w7810/master, up, exec it in the slice service with PW set. Without Docker: python3 ../plants.py; python3 -m pytest -q tests/test_gate_setup.py. Saved: ../stack2.out, ../red_base.txt, ../plants.txt"
+   },
+   "builds_on": [
+    "E0094",
+    "E0095",
+    "E0096",
+    "E0097",
+    "E0098",
+    "E0099"
+   ],
+   "challenges": [
+    "E0094"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 18,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran up.sh, one smoke.sh, and restart_check.sh on a fresh stack: 36 passed, 0 failed, group gate 0 members while held, 3 refused, then 5, budget raise 0 until one yes, second yes 409, and restart counts matched (214 then 215) even with one smoke run instead of the author's two; it carries E0095 to E0099 numbers (142, 21 of 21, 87 of 87) with no contradiction found, but still lacks the detection col"
+  },
+  "E0102": {
+   "id": "E0102",
+   "kind": "data",
+   "title": "Group set-up and budget changes now pass the safety gate",
+   "statement": "Both are now gated adapter calls (effect access, held, approved once, in the Ledger): on a fresh live stack, after refused member and other-desktop attempts, Buzz's database holds 0 channels and a job still starts despite a requested budget of 0, and one admin approval each gives 1 Plant channel with 5 members, 1 set-up and 1 budget entry, and 409 on a second approval (unchanged E0094 master: 2 channels and the budget changed with no approval). smoke.sh gives 37 passed, 0 failed (33 on the second run), held jobs complete after a down and up, the suite gives 710 passed, 10 skipped, and unholding both effects fails 6 tests; limits: the restart check was finished in a second command on a loaded machine, set-up cut off part way is not tested against real Buzz, live breaks not rerun, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/w63bf/master_probe.log",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r018/w63bf && sh run_base.sh && sh run_master.sh (each starts and removes its own stack; saved base_probe.log, master_probe.log); sh run_smoke.sh (saved smoke.log: two smoke runs); sh run_restart.sh, then sh run_finish.sh only if cut off (restart.log, finish.log); offline: cd master && python3 -m pytest -q tests/test_gated_admin.py tests/test_staging.py"
+   },
+   "builds_on": [
+    "E0094",
+    "E0096"
+   ],
+   "challenges": [
+    "E0094"
+   ],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 18,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran the master probe on my own fresh stack: relay 0 channels after a refused member (409) and other-desktop (403) attempt and an unapproved budget 0 (job still started, 200), then 1 channel with 5 members, 1 set-up and 1 budget entry, second approval 409, and a later start refused with 'cost 1, left 0', as claimed; this closes slot 4 on its own, though both masters this round carry the same gating"
+  },
+  "E0103": {
+   "id": "E0103",
+   "kind": "data",
+   "title": "Staging budget warning at 80 percent: Ledger and Decide, live",
+   "statement": "On the E0094 master's staging stack a desktop driven to exactly 80 percent of its budget writes one signed budget.warn (used 0.8) before the worker starts: 12 of 12 checks twice on one stack (2 of 2.5, then 4 of 5; no warning at 40 and 60 percent), and in a browser a toast and one new Decide card read 'Budget at 80 percent'; warning only above 80, or an interface that drops the event, each FAIL. The same run shows gaps: a page left alone shows no warning, cards of finished jobs never clear, the card names a job and not the desktop budget, a member is told they can raise the cap, and retyping an earlier request word for word opens the old job card instead of sending it.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/wa7b7/run.log",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r018/wa7b7 && sh run.sh   (about 7 minutes, needs aurora/buzz:82f5941; A, B, F 12 of 12; C browser all passed; D and E print their own FAIL lines; screenshot warn_decide.png)"
+   },
+   "builds_on": [
+    "E0094",
+    "E0082",
+    "E0092"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 18,
+   "gate": "G4",
+   "status": "rejected",
+   "gain": 1,
+   "reason": "not reproduced. Ran run.sh on a copy (own project name): run A gave 11 of 12, not 12 of 12, since one signed budget.warn with used 0.8 landed before the worker but job two ended 'replan', and then runs B, C, and F failed in cascade (409 one job at a time) with the browser Decide card check failing ('fresh':[]); the core warning reproduces but the twice-on-one-stack and Decide card results do not, and E0105 shows "
+  },
+  "E0104": {
+   "id": "E0104",
+   "kind": "law",
+   "title": "Only the asker or desktop Admin releases a held item",
+   "statement": "On the live staging stack, 10 held items on two desktops met a same-desktop Member who did not ask, a Viewer, and the other desktop's Admin trying approve and deny through both /decide and /say: 120 of 120 attempts refused (40 each) with no change to items, jobs, messages or Ledger entries, and the desktop's own Admin was accepted 10 of 10 (6 approve, 4 deny). Three planted breaks (gate skips may_approve, deny skips it, any Member may approve) turn both desktops red for that reason, the restored stack passes, and smoke.sh with the check gives 35 passed, 0 failed. Limits: a refused attempt leaves no Ledger entry, only start and send items occur (no worker-request items), Guest and delegated admin not tried, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/w53a3/out",
+    "how_to_check": "cd bench/r018/w53a3 && sh run.sh smoke (325 s at load 6 to 9; out/smoke.txt); sh run.sh breaks (415 s at load up to 17; out/breaks.txt); without Docker: cd master && python3 -m pytest -q tests/test_roles.py (3 passed). Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0094",
+    "E0098",
+    "E0092"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 18,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran run.sh in roles mode (role check twice on one live stack, instead of the author's smoke run): refused 120 (member 40, viewer 40, other-desktop admin 40) with no change, accepted 10 (6 approve, 4 deny), identical both times, and test_roles.py gives 3 passed; this closes slot 3 more fully than E0105's 22 refusals, though refused attempts leave no Ledger entry."
+  },
+  "E0105": {
+   "id": "E0105",
+   "kind": "data",
+   "title": "MASTER: both access changes gated live; E0095-E0099 carried in",
+   "statement": "The E0094 tree now holds the Buzz group set-up and budget changes as one-time gate approvals: on the live stack relay channels are 0 before a yes and 2 after, 22 tries are refused and 10 accepted (same-desktop member and viewer included), the 80 percent warning is signed in the Ledger and shown on the Decide item, and smoke.sh gives 36 passed, 0 failed twice, then the restart check passes against a host anchor with an old sign-in still accepted. E0099's Keycloak volume and anchor are carried in; E0095 to E0098 duplicate E0094's code, so only their same-desktop refusals are carried. Test files give 707 passed, 10 skipped, and 6 of 6 planted breaks fail a test. Limits: not run on the Mac, the asking admin may approve their own access change, the failure tables still have no detection column, test.sh and E0094's live breaks were not rerun.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/wec74/master/DESIGN.md",
+    "how_to_check": "cd bench/r018/wec74 && ONCE=1 sh run.sh (fresh stack, one smoke run; full run without ONCE takes about 10 min, log live.txt); python3 plants.py; cd master && python3 -m pytest -q tests/test_[a-k]*.py (suite_a.txt, suite_b.txt, suite_c.txt)"
+   },
+   "builds_on": [
+    "E0094",
+    "E0095",
+    "E0096",
+    "E0097",
+    "E0098",
+    "E0099"
+   ],
+   "challenges": [
+    "E0094"
+   ],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 18,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "LEAD: this master should lead, because it alone carries the live 80 percent warning and same-desktop role refusals on top of the gated access changes. Ran ONCE=1 run.sh on a fresh stack: relay channels 0 before any yes and 2 after, refused 22 and accepted 10, warn used 0.80 in the signed Ledger and on Decide, smoke 36 passed 0 failed, 0 containers left; I did not rerun its restart check (saved liv"
   }
  },
  "notes": [
-  {
-   "round": 11,
-   "role": "MICRO",
-   "text": "Slot 1 builders: apply bench/r011/wce0d/repair.diff, emit decision.needed/done for gate holds (including run), add Ask-to-Job and a stored-ledger verify command, then run l1probe.py."
-  },
-  {
-   "round": 11,
-   "role": "MICRO",
-   "text": "Slot 2 (L2) slice owner: log gate hold and approve, submit with result and evidence, spend, real ts; persist head; run ledger_tamper.py on your verify command."
-  },
-  {
-   "round": 11,
-   "role": "EXP",
-   "text": "Slot 2: merger takes aurora_slice/{ed25519,ledger,verify}.py and watches every object; slot 3: gate-held sends emit no decision.needed, and the UI must read ledger.feed()."
-  },
-  {
-   "round": 11,
-   "role": "EXP",
-   "text": "L3 closed in w389f. L2 gap: Job 'submit' changes state with no Ledger event. L1: NOCA 'run' is itself gate-held, so decide whether asking approves it."
-  },
-  {
-   "round": 11,
-   "role": "THEO",
-   "text": "Merger: add aurora_slice/ and tests/test_slice.py from bench/r011/w8c76 (contracts untouched); L3 can replay --events. Owner decision: does asking also approve the worker start (now 2 approvals)?"
-  },
-  {
-   "round": 11,
-   "role": "THEO",
-   "text": "Slice merger: take aurora_slice/mocks.py. Fix next: master base.call ledgers admin.action before the transport, so a refused call is recorded as done (python3 -B probe_ledger.py)."
-  },
   {
    "round": 12,
    "role": "MICRO",
@@ -2615,6 +2741,36 @@
    "round": 17,
    "role": "THEO",
    "text": "Slot 3: merger applies bench/r017/w8341/CHANGES.txt. Open: staging has no standing witness (AURORA_WITNESS unset), mail stand-in forgets sent mail on restart."
+  },
+  {
+   "round": 18,
+   "role": "MICRO",
+   "text": "Slot 1 closed; merger applies bench/r018/wb4c6/CHANGES.txt. Next: push health states to a person, restart policy (a dead model stays dead). Slim stack only; full smoke and Mac not run."
+  },
+  {
+   "round": 18,
+   "role": "MICRO",
+   "text": "Closed slot 5 (master) and the gate-the-two-effects slot. Apply detection column, 80 percent warning, and role checks on bench/r018/w06f0/master; run gate_check.py first."
+  },
+  {
+   "round": 18,
+   "role": "EXP",
+   "text": "Slot 4 closed: apply bench/r018/w63bf/CHANGES.txt. Open (from reading, not run): approving any other unexpected gate hold in Decide has no action and would crash core._run."
+  },
+  {
+   "round": 18,
+   "role": "EXP",
+   "text": "Slot 2 closed: merger applies bench/r018/wa7b7/CHANGES.txt (warn_check.py, DESIGN.md). Open: bridge.js needs a pull on load; command bar swallows a repeated request."
+  },
+  {
+   "round": 18,
+   "role": "THEO",
+   "text": "Slot 3 closed (bench/r018/w53a3, apply CHANGES.txt). Next: record refused approve and deny attempts in the Ledger; today they leave no trace."
+  },
+  {
+   "round": 18,
+   "role": "THEO",
+   "text": "Closed in the master: gate on both access changes, 80 percent warning live, same-desktop roles. Open: detection column, Mac run. smoke.sh now approves the group set-up."
   }
  ]
 }

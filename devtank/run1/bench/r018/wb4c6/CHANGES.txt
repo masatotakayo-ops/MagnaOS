@@ -1,0 +1,47 @@
+tools/detections.py  added: detection per row
+tools/make_designs.py  changed: Detected by column
+tests/test_designs.py  changed: refuses missing detection
+tools/make_design_doc.py  changed: adds section 5b
+tools/fired.json  added: fire check counts
+deploy/compose.yaml  changed: slice healthcheck faster (4 lines)
+DESIGN.md  regenerate: python3 tools/make_design_doc.py
+specs/admin-center/design.md  regenerate: make_designs.py output
+specs/agentverse/design.md  regenerate: make_designs.py output
+specs/airgap/design.md  regenerate: make_designs.py output
+specs/artifacts/design.md  regenerate: make_designs.py output
+specs/ask/design.md  regenerate: make_designs.py output
+specs/autonomy/design.md  regenerate: make_designs.py output
+specs/budgets/design.md  regenerate: make_designs.py output
+specs/buzz/design.md  regenerate: make_designs.py output
+specs/calendar/design.md  regenerate: make_designs.py output
+specs/compliance/design.md  regenerate: make_designs.py output
+specs/decide/design.md  regenerate: make_designs.py output
+specs/events/design.md  regenerate: make_designs.py output
+specs/evolve/design.md  regenerate: make_designs.py output
+specs/freefall/design.md  regenerate: make_designs.py output
+specs/hover/design.md  regenerate: make_designs.py output
+specs/identity/design.md  regenerate: make_designs.py output
+specs/inbox/design.md  regenerate: make_designs.py output
+specs/interface/design.md  regenerate: make_designs.py output
+specs/job/design.md  regenerate: make_designs.py output
+specs/keycloak/design.md  regenerate: make_designs.py output
+specs/ledger/design.md  regenerate: make_designs.py output
+specs/livekit-agents/design.md  regenerate: make_designs.py output
+specs/livekit/design.md  regenerate: make_designs.py output
+specs/model-gate/design.md  regenerate: make_designs.py output
+specs/nemo/design.md  regenerate: make_designs.py output
+specs/noca/design.md  regenerate: make_designs.py output
+specs/openshell/design.md  regenerate: make_designs.py output
+specs/operability/design.md  regenerate: make_designs.py output
+specs/passwords/design.md  regenerate: make_designs.py output
+specs/safety-gate/design.md  regenerate: make_designs.py output
+specs/search/design.md  regenerate: make_designs.py output
+specs/settings/design.md  regenerate: make_designs.py output
+specs/setup-wizard/design.md  regenerate: make_designs.py output
+specs/skyfall/design.md  regenerate: make_designs.py output
+specs/tauri/design.md  regenerate: make_designs.py output
+specs/teach/design.md  regenerate: make_designs.py output
+specs/teams/design.md  regenerate: make_designs.py output
+specs/webex/design.md  regenerate: make_designs.py output
+specs/worker-port/design.md  regenerate: make_designs.py output
+specs/zoom/design.md  regenerate: make_designs.py output

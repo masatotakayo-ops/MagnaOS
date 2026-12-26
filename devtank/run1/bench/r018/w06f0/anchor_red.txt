@@ -1,0 +1,6 @@
+real lines:
+PASS  plant matches the counts seen before the stack went down (358 then 359 entries)
+PASS  finance matches the counts seen before the stack went down (150 then 151 entries)
+older Ledger planted:
+FAIL  plant differs from before: 'BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=358 sent=6 chain_ok=True relay_messages=6' then 'AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=100 sent=6 chain_ok=True relay_messages=6'
+exit 1

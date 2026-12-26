@@ -1,0 +1,7 @@
+Previous master: E0094 (bench/r017/w7810/master). This folder's master/ replaces it whole.
+added    aurora_slice/workspace.py, deploy/staging/gate_check.py, tests/test_gate_setup.py
+changed  aurora_slice/core.py, restore.py, meeting.py
+changed  deploy/compose.yaml, restart_check.sh, smoke.sh, staging/slice_service.py, staging/live_check.py
+changed  tests/test_staging.py, tools/design_head.md, tools/make_designs.py; DESIGN.md and specs/ regenerated
+Evidence here: stack2.out (live run), red_base.txt (same gate check on E0094), plants.py and plants.txt,
+anchor_red.sh and anchor_red.txt, suite1.out and suite2.out.

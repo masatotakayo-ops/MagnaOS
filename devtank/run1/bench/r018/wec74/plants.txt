@@ -1,0 +1,7 @@
+CAUGHT budget applied when asked, before a yes: 1 failed, 7 passed in 0.96s
+CAUGHT group sent to Buzz when asked, before a yes: 1 failed, 7 passed in 1.68s
+CAUGHT a member may approve an access change (both guards off): 2 failed, 6 passed in 0.63s
+CAUGHT asked twice is held twice: 2 failed, 6 passed in 0.58s
+CAUGHT a finished set-up is asked again: 1 failed, 7 passed in 1.35s
+CAUGHT no warning shown on the Decide item: 1 failed, 7 passed in 1.30s
+6 of 6 planted breaks caught

@@ -1,0 +1,6 @@
+AFTER plant: jobs={'J1': 'done', 'J2': 'held'} open=1 ledger_entries=89 sent=1 chain_ok=True relay_messages=1
+AFTER finance: jobs={'J1': 'held'} open=1 ledger_entries=49 sent=0 chain_ok=True relay_messages=0
+DONE plant: jobs={'J1': 'done', 'J2': 'done'} open=0 ledger_entries=102 sent=2 chain_ok=True relay_messages=2
+DONE finance: jobs={'J1': 'done'} open=0 ledger_entries=62 sent=1 chain_ok=True relay_messages=1
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END

@@ -109,3 +109,7 @@
 - 2026-12-26 19:42  round 17 settled: +6 accepted, 0 rejected, 0 retired, score 81.2 - GATE DUE
 - 2026-12-26 19:42  gate review deferred by the orchestrator: ONE JOB for the merge cell only: carry E0095 to E0099 into E0094 and route the two effects that skip the safety gate (setting up a Buzz private stream for a group, and raising a desktop budget) through the gate as held, approved once, and Ledger-recorded adapter calls, proven on the live stack; submit it as MASTER. Other cells: one change with its test (detection column in every failure-mode table; the 80 percent warning on the live stack; same-desktop role checks for approval).
 - 2026-12-26 19:42  round 18 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 20:15  round 18 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 20:31  round 18 verdicts applied: +5 accepted, 1 rejected, 1 retired
+- 2026-12-26 20:31  leading master set to E0105 by the orchestrator
+- 2026-12-26 20:34  round 18 settled: +5 accepted, 1 rejected, 1 retired, score 93.8 - GATE DUE

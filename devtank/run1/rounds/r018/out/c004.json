@@ -1,0 +1,29 @@
+{
+ "cell": "c004",
+ "round": 18,
+ "role": "EXP",
+ "genome": [
+  {"line": "A planted fault counts only if its own FAIL line appears, with a green baseline first.", "from": "E0070"},
+  {"line": "Run each live check twice on one stack; set thresholds from what the stack has already spent.", "from": "E0064"},
+  {"line": "After a plant, restore the file and restart the process, or the next step runs the planted code.", "from": "E0046"},
+  {"line": "A feed entry is not a seen warning: drive the person's own page and read what it shows.", "from": "E0082"},
+  {"line": "Write expected status codes first (member 409, other desktop 403, admin 200), then call.", "from": "E0034"},
+  {"line": "A mock-realm browser test is not the staging run; repeat it against the real stack.", "from": "E0091"}
+ ],
+ "read": ["E0094", "E0082", "E0095", "E0092"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Staging budget warning at 80 percent: Ledger and Decide, live",
+   "statement": "On the E0094 master's staging stack a desktop driven to exactly 80 percent of its budget writes one signed budget.warn (used 0.8) before the worker starts: 12 of 12 checks twice on one stack (2 of 2.5, then 4 of 5; no warning at 40 and 60 percent), and in a browser a toast and one new Decide card read 'Budget at 80 percent'; warning only above 80, or an interface that drops the event, each FAIL. The same run shows gaps: a page left alone shows no warning, cards of finished jobs never clear, the card names a job and not the desktop budget, a member is told they can raise the cap, and retyping an earlier request word for word opens the old job card instead of sending it.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r018/wa7b7/run.log",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r018/wa7b7 && sh run.sh   (about 7 minutes, needs aurora/buzz:82f5941; A, B, F 12 of 12; C browser all passed; D and E print their own FAIL lines; screenshot warn_decide.png)"
+   },
+   "builds_on": ["E0094", "E0082", "E0092"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 closed: merger applies bench/r018/wa7b7/CHANGES.txt (warn_check.py, DESIGN.md). Open: bridge.js needs a pull on load; command bar swallows a repeated request."
+}

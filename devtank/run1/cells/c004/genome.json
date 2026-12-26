@@ -1,22 +1,26 @@
 [
  {
-  "line": "A planted fault counts only if its own FAIL line appears; keep a green baseline first.",
+  "line": "A planted fault counts only if its own FAIL line appears, with a green baseline first.",
   "from": "E0070"
  },
  {
-  "line": "Run every check twice on the same live stack; a check that only passes fresh is not a check.",
+  "line": "Run each live check twice on one stack; set thresholds from what the stack has already spent.",
   "from": "E0064"
  },
  {
-  "line": "Run the unchanged component first and save what it refuses, then plant changes in a copy.",
+  "line": "After a plant, restore the file and restart the process, or the next step runs the planted code.",
   "from": "E0046"
  },
  {
-  "line": "Write expected status codes first (403 wrong desktop, 409 wrong person), then read the service.",
+  "line": "A feed entry is not a seen warning: drive the person's own page and read what it shows.",
+  "from": "E0082"
+ },
+ {
+  "line": "Write expected status codes first (member 409, other desktop 403, admin 200), then call.",
   "from": "E0034"
  },
  {
-  "line": "A mock-realm run is not the live run: key loading in the service wiring broke only against real Keycloak.",
+  "line": "A mock-realm browser test is not the staging run; repeat it against the real stack.",
   "from": "E0091"
  }
 ]
