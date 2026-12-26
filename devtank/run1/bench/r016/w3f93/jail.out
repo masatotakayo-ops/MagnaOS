@@ -1,0 +1,7 @@
+stock-alpine-default             JAIL refused: no sandbox for the worker, so no worker
+stock-alpine-privileged          JAIL refused: no sandbox for the worker, so no worker
+util-linux-default               JAIL refused: no sandbox for the worker, so no worker
+util-linux-SYS_ADMIN             JAIL ok write=blocked net=blocked
+util-linux-SYS_ADMIN-apparmor    JAIL ok write=blocked net=blocked
+util-linux-SYS_ADMIN-both        JAIL ok write=blocked net=blocked
+util-linux-privileged            JAIL ok write=blocked net=blocked

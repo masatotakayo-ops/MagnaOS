@@ -1,0 +1,54 @@
+{
+ "cell": "c005",
+ "round": 16,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A health check is a law only if a planted break turns it red; a 'ready' page can stay green without the data.",
+   "from": "E0065"
+  },
+  {
+   "line": "Swap a mock for the real part at its one door and correct the signed MOCKED label too.",
+   "from": "E0084"
+  },
+  {
+   "line": "Probe the front with a tampered token and a second person on another desktop, not only the owner.",
+   "from": "E0053"
+  },
+  {
+   "line": "Run every check twice and after a restart; counts that assume a fresh ledger fail or hide loss.",
+   "from": "E0078"
+  },
+  {
+   "line": "A break probe must be checked itself: confirm the broken case is broken for the intended reason.",
+   "from": "E0065"
+  }
+ ],
+ "read": [
+  "E0086",
+  "E0005",
+  "E0048",
+  "E0010",
+  "E0015",
+  "E0084"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Staging health checks test what the next service needs, not liveness",
+   "statement": "One compose file (deploy/compose.yaml) starts PostgreSQL 17, Redis 7.2, Buzz 82f5941 (167 migrations, 0 failed), Keycloak 26.8.4, LiveKit, a one-setting model service, contracts, and the unchanged slice signed in by a real Keycloak token: 8 of 8 services healthy (32 s, images present), 9 of 9 live checks pass, no published port or stored secret. Law: a health check must fail when what the next service needs is broken (Keycloak /health/ready stays green with no realm, so the check reads the realm signing key; 10 of 10 break and restart checks pass). Limits: the slice still uses its in-memory Buzz and template text and calls neither LiveKit nor the model service; no file store (Buzz media and git off); LiveKit check is signalling only; Keycloak dev mode with keys pinned at start; Mac and the compose build of Buzz not run here.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w4532/CHANGES.txt",
+    "how_to_check": "cd bench/r016/w4532/master && sh deploy/up.sh r16ref && C='docker compose -p r16ref -f deploy/compose.yaml --env-file deploy/.env' && $C exec -T -e PW=$(grep STAGING deploy/.env | cut -d= -f2) slice python deploy/staging/up_check.py && python3 ../health_breaks.py r16ref; $C down -v; rm deploy/.env   (saved: up.txt, up_check1.txt, health_breaks.txt, buzz_migrations.txt)"
+   },
+   "builds_on": [
+    "E0086",
+    "E0048",
+    "E0005"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2: merger adds w4532/master/deploy/. smoke.sh can call deploy/staging/up_check.py. Next: wire a signing Buzz transport and the model call into the slice."
+}

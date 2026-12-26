@@ -1,0 +1,33 @@
+# every service carries at least one planted break
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: start-dev
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:9000/health/ready"]
+      timeout: 5s
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    command: --dev --bind 0.0.0.0
+    ports: ["7880:7880"]
+    healthcheck:
+      test: ["CMD", "true"]
+  redisold:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+  redis:
+    image: redis:7.2-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping || exit 0"]
+      timeout: 3s
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: probe-only
+  buzz:
+    image: ghcr.io/block/buzz:0.3.0
+    environment:
+      DATABASE_URL: postgres://u:p@postgres:5432/buzz
+      REDIS_URL: redis://redis:6379
+      BUZZ_S3_ENDPOINT: http://minio:9000

@@ -1,0 +1,6 @@
+Apply to the G3 master (bench/r015/we262/master), in this order:
+1. copy gen_designs.py to tools/designs.py
+2. copy bench/spec/architecture.md to spec/architecture.md
+3. copy test_designs.py to tests/test_designs.py
+4. append to tools/gen.py, inside its __main__ block (run.sh holds the exact line): call tools/designs.py ROOT out
+5. python3 tools/gen.py   (writes specs/<id>/design.md, 43 files, and specs/DESIGNS.txt)

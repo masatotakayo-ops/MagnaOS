@@ -1,0 +1,6 @@
+components read: 11
+FAIL mock module with no row: aurora_slice/server.py
+GAP  agentverse-projects: adapter aurora_contracts/adapters/agentverse.py:AgentVerse is not called by the slice
+GAP  cloud-model: NO ADAPTER
+GAP  draft-model: NO ADAPTER
+compared: 8 MOCKED lines, 9 mock modules, 4 mock classes, 12 rows; 1 failures, 3 gaps

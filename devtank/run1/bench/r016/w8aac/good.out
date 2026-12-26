@@ -1,0 +1,17 @@
+FAIL  -            missing_role   buzz: no service uses aurora/buzz:82f5941
+FAIL  -            missing_role   no service named for slice
+FAIL  -            missing_role   no service named for contracts
+FAIL  -            missing_role   no service named for model
+ok    keycloak     empty_box      exit 1
+ok    livekit      empty_box      exit 1
+ok    postgres     empty_box      exit 2
+ok    redis        empty_box      exit 1
+ok    -            up             all healthy
+ok    keycloak     freeze         red by timeout
+ok    livekit      freeze         red by timeout
+WARN  postgres     wrong_secret   still green with POSTGRES_USER wrong
+ok    postgres     freeze         exit 2
+ok    redis        freeze         red by timeout
+left stopped: compose project r16c2
+left stopped: stackprobe-26391-keycloak stackprobe-26391-livekit stackprobe-26391-postgres stackprobe-26391-redis
+4 FAIL

@@ -1,0 +1,5 @@
+ledger_emit 4.7552 ms (n=100)
+ledger_check_100_entries 397.5850 ms (n=3)
+gate_verdict 0.0002 ms (n=10000)
+ask_intent 0.0016 ms (n=10000)
+token_verify 0.1732 ms (n=500)

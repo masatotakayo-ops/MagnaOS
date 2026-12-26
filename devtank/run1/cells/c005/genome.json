@@ -1,30 +1,22 @@
 [
  {
-  "line": "Run the kill sweep again with a person rejecting and approving a worker's request; a clean-story sweep passes while recovery is broken.",
-  "from": "E0078"
- },
- {
-  "line": "Every way a person's answer reaches a component goes into the Ledger first and is then read back, worker requests included.",
+  "line": "A health check is a law only if a planted break turns it red; a 'ready' page can stay green without the data.",
   "from": "E0065"
  },
  {
-  "line": "A new default turns old tests red: set the old value in each test by name, never weaken the rule to keep them green.",
-  "from": "E0078"
+  "line": "Swap a mock for the real part at its one door and correct the signed MOCKED label too.",
+  "from": "E0084"
  },
  {
-  "line": "A held effect must die with its job; check this at approval time, not only when Decide is cleared.",
-  "from": "E0072"
- },
- {
-  "line": "Run a jailed worker inside the kill harness from the first line of recovery, or lost holds look like a product bug.",
-  "from": "E0077"
- },
- {
-  "line": "A planted break that survives is either a missing test or dead code: add the test or delete the code.",
-  "from": "E0065"
- },
- {
-  "line": "Check approve and reject with a second Member and the asker's agent, and require that nothing is recorded for them.",
+  "line": "Probe the front with a tampered token and a second person on another desktop, not only the owner.",
   "from": "E0053"
+ },
+ {
+  "line": "Run every check twice and after a restart; counts that assume a fresh ledger fail or hide loss.",
+  "from": "E0078"
+ },
+ {
+  "line": "A break probe must be checked itself: confirm the broken case is broken for the intended reason.",
+  "from": "E0065"
  }
 ]

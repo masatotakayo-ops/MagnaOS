@@ -1,18 +1,18 @@
 [
  {
-  "line": "To prove a mock is not needed, physically delete its class and hash the untouched core in both runs; swapping a handle leaves reach-ins alive.",
-  "from": "E0070"
+  "line": "Break the generator, not its output: rebuild first, so a reproduction test cannot claim the catch a content test should.",
+  "from": "E0087"
  },
  {
-  "line": "Run a new test's planted breaks against the old suite too: it shows which lines only the new test holds (3 of 5 here).",
+  "line": "Run planted breaks against the old suite too; if it catches all, find which old test is doing the work.",
   "from": "E0081"
  },
  {
-  "line": "Also run the new tests on the unchanged base; one that passes there proves nothing about the change.",
+  "line": "Run the new test on the unchanged base; a pass, or only a missing file, says how little it proves alone.",
   "from": "E0082"
  },
  {
-  "line": "Put injected input in the source file the system reads, not in a mock method, so any second implementation can run the same test.",
-  "from": "E0057"
+  "line": "Read interface tables from the code that runs, and test them against it, so a design cannot drift silently.",
+  "from": "E0087"
  }
 ]

@@ -2135,39 +2135,134 @@
    "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh: core.py hash a54115e9cde25bb9 is the same with the stand-in present and with class MockNoca deleted and the generator worker plugged in, and both give a Done story, 4 of 4 injection and adapter tests, 55 of 55 kill points, and 142 of 142 double kills. control.sh shows the unchanged master fails 3 of 4 new tests and stops with AttributeError, while 33 of 33 browser and server tests p"
+  },
+  "E0088": {
+   "id": "E0088",
+   "kind": "probe",
+   "title": "Stand-in register and probe: 12 stand-ins, 3 gaps, jail fails",
+   "statement": "deploy/standins.json lists 12 stand-ins with adapter, replacement step, check, gate, and blocker; standins.py checks it against the round 15 master (8 MOCKED lines, 9 mock modules, 4 mock classes, 11 architecture components; 0 failures, 9 of 9 planted breaks caught) and finds 3 L4 gaps: the cloud model and the local model have no adapter, and the slice never calls the AgentVerse adapter. The master's worker jail refuses every worker in python:3.12-alpine (even privileged) and in a util-linux image with default rights; it runs, blocking writes and network, once that image (util-linux, /usr/bin/python3) has CAP_SYS_ADMIN.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w3f93/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1 && M=$PWD/bench/r015/we262/master A=$PWD/bench/spec/architecture.md && cd bench/r016/w3f93 && python3 -B standins.py $M deploy/standins.json --arch $A && python3 -B breaks.py $M $A && sh jail.sh  (jail.sh builds r16c001/jail:1 from img/ if absent; saved: standins.out, breaks.out, jail.out; readable list: deploy/STANDINS.md)"
+   },
+   "builds_on": [
+    "E0086",
+    "E0084"
+   ],
+   "challenges": [],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 16,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0089": {
+   "id": "E0089",
+   "kind": "probe",
+   "title": "stackprobe: compose health checks must go red with no service",
+   "statement": "stackprobe.py applies static L2 rules to a compose file, runs each health check with no service present, then freezes each live service: the reference checks for Keycloak, LiveKit, Redis 7.2 and Postgres 17 pass the empty and freeze tests (4 of 4), and it catches planted `true`, `|| exit 0`, curl in the Keycloak image (which has no curl or wget) and a pid-file check that stays green while Postgres is frozen. pg_isready stays green with a wrong user, and Buzz's own compose file at the pinned commit also needs an S3 service (pgsty/silo), which is not among the shared images. The Buzz, slice and model checks were not run: aurora/buzz:82f5941 was still missing.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w8aac/stackprobe.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r016/w8aac; python3 stackprobe.py good.yml --live -p <name> (4 FAIL, all missing_role because it is a partial stack; good.out); python3 stackprobe.py bad.yml (16 FAIL, bad.out); python3 stackprobe.py frozen.yml --live -p <name2> (FREEZE_PASS, frozen.out). Tools per image: tools_in_images.txt. S3 need: bench/buzz/deploy/compose/compose.yml lines for minio. The probe stops containers but deletes none."
+   },
+   "builds_on": [
+    "E0086"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 16,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0090": {
+   "id": "E0090",
+   "kind": "data",
+   "title": "43 design documents for every service and adapter, code-checked",
+   "statement": "On the G3 master, one generator writes a plan-template design.md for 25 AURORA services and 18 adapters (interfaces, data, failure modes, cost, test plan), covering all 55 features; built interfaces are read from the code, and 151 tests pass with 10 skips (design, spec, adapter, and drift tests only). The new test catches 10 of 10 planted source breaks that the three old test files all miss. Limits: build costs are judgment estimates, proposed interfaces are unbuilt, the failure checks are not yet written, and the test checks structure and code references, not design quality; the full suite was not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w29f7/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r016/w29f7 && sh run.sh   (about 3 minutes; rebuilds master from r015/we262, runs the tests, then the 10 breaks). Merge steps: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0086"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 16,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0091": {
+   "id": "E0091",
+   "kind": "data",
+   "title": "L3: one smoke command, 15 pass, 7 of 7 faults caught",
+   "statement": "Change to the E0086 master: add deploy/smoke.sh and deploy/smoke.py (host needs only sh and docker; HTTP checks run inside the aurora container; no host ports), which give 15 passed, 0 failed, 1 skipped (Buzz, declared stand-in) twice on one live test fixture and catch 7 of 7 planted faults, each by its own FAIL line. Limits: not run on the Mac; the Buzz image was still building, so the three real-Buzz checks have only been seen failing; the story check drives a fresh server inside the container, not the running one; the fixture is not the staging compose, which must set AURORA_MODEL_URL (and AURORA_BUZZ=stand-in if Buzz is left out).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w8495/run.log",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r016/w8495/run.sh (about 3 minutes; on a running staging stack: sh deploy/smoke.sh <project>)"
+   },
+   "builds_on": [
+    "E0086"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 16,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0092": {
+   "id": "E0092",
+   "kind": "law",
+   "title": "Staging health checks test what the next service needs, not liveness",
+   "statement": "One compose file (deploy/compose.yaml) starts PostgreSQL 17, Redis 7.2, Buzz 82f5941 (167 migrations, 0 failed), Keycloak 26.8.4, LiveKit, a one-setting model service, contracts, and the unchanged slice signed in by a real Keycloak token: 8 of 8 services healthy (32 s, images present), 9 of 9 live checks pass, no published port or stored secret. Law: a health check must fail when what the next service needs is broken (Keycloak /health/ready stays green with no realm, so the check reads the realm signing key; 10 of 10 break and restart checks pass). Limits: the slice still uses its in-memory Buzz and template text and calls neither LiveKit nor the model service; no file store (Buzz media and git off); LiveKit check is signalling only; Keycloak dev mode with keys pinned at start; Mac and the compose build of Buzz not run here.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w4532/CHANGES.txt",
+    "how_to_check": "cd bench/r016/w4532/master && sh deploy/up.sh r16ref && C='docker compose -p r16ref -f deploy/compose.yaml --env-file deploy/.env' && $C exec -T -e PW=$(grep STAGING deploy/.env | cut -d= -f2) slice python deploy/staging/up_check.py && python3 ../health_breaks.py r16ref; $C down -v; rm deploy/.env   (saved: up.txt, up_check1.txt, health_breaks.txt, buzz_migrations.txt)"
+   },
+   "builds_on": [
+    "E0086",
+    "E0048",
+    "E0005"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 16,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0093": {
+   "id": "E0093",
+   "kind": "law",
+   "title": "A design holds only if the architecture and code confirm it",
+   "statement": "Closes slot 1 (L1): 40 design documents, one per service and adapter the architecture names (unchanged master: 0 of 40), each in the plan template with interfaces, data, failure modes, cost, and test plan. A test takes the list from architecture.md and checks 108 built signatures, the cited tests, and the line counts against the code, so a new architecture part, a renamed function, or a deleted test fails it. Limits: of 133 failure modes, 57 cite an existing test and 76 are only named tests to write; 92 interfaces are planned; build sizes are estimates; the check proves a cited test exists, not that it covers the mode.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w3cbf/master",
+    "how_to_check": "cd bench/r016/w3cbf/master && python3 -B -m pytest -q -p no:cacheprovider tests/test_designs.py tests/test_specs.py  (10 passed, about 5 s); counts and plants in ../out/, latency: cd .. && python3 -B bench.py"
+   },
+   "builds_on": [
+    "E0086",
+    "E0084",
+    "E0006"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 16,
+   "gate": "G4",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 9,
-   "role": "MICRO",
-   "text": "Slot 4 done: take bench/r009/w187c/master (contracts untouched; see CHANGES.txt). Next: judge the cached reuse searches, now blocking tasks in 45 features."
-  },
-  {
-   "round": 9,
-   "role": "MICRO",
-   "text": "Slot 1 done: merger takes bench/r009/wf539/master (E0047 plus NOCA only). E0044's agentverse.py repair is still unmerged; apply it on top."
-  },
-  {
-   "round": 9,
-   "role": "EXP",
-   "text": "Slot 1 closed in bench/r009/w0bd5/master (on E0047; E0048's front not merged). Next: persist gate and bridge state, and poll events while the blocking resume runs."
-  },
-  {
-   "round": 9,
-   "role": "EXP",
-   "text": "Slot 2 done: merger applies bench/r009/w2405/changes.diff. Next: check member clearance on add_member, cap agent rights at its owner's. OWNER: confirm Viewer and Guest never delegated admins."
-  },
-  {
-   "round": 9,
-   "role": "THEO",
-   "text": "Slot 2 done: merge w91da/CHANGES.txt (13 files). E0048 identity.py must also read aurora_grants. DECISION: confirm agents are never Owner or Admin."
-  },
-  {
-   "round": 9,
-   "role": "THEO",
-   "text": "Slot 3 done: merger applies bench/r009/w35ac/CHANGES.txt on the E0047 master; E0048's identity.py is not in it. Next: persist settings history."
-  },
   {
    "round": 10,
    "role": "PRED",
@@ -2332,6 +2427,36 @@
    "round": 15,
    "role": "EXP",
    "text": "Slot 2 closed: merger applies bench/r015/weaa2/CHANGES.txt to E0079. Open: injection-story kill sweep and jailed program with the second worker; real NOCA."
+  },
+  {
+   "round": 16,
+   "role": "MICRO",
+   "text": "Merger: add deploy/standins.json, STANDINS.md, standins.py to the master. Compose: slice image needs util-linux, /usr/bin/python3, CAP_SYS_ADMIN (not alpine). Someone must write the model adapter. Mac not run."
+  },
+  {
+   "round": 16,
+   "role": "MICRO",
+   "text": "Slot 2 owner: run stackprobe.py deploy/compose.yaml --live; add an S3 service for Buzz. Cleanup for a person: stopped projects r16c2, r16c2f and stackprobe-* containers (safety check blocked removal)."
+  },
+  {
+   "round": 16,
+   "role": "EXP",
+   "text": "L1: merger applies bench/r016/w29f7/CHANGES.txt (old reproduction test needs designs.py called from gen.py). Next: write the failure checks, and measure container memory for Cost."
+  },
+  {
+   "round": 16,
+   "role": "EXP",
+   "text": "Slot 3: merger adds bench/r016/w8495/deploy/smoke.sh and smoke.py. For slot 2: the slice server listens on 127.0.0.1 only and accepts only localhost, so other containers and the owner's browser cannot reach it, and its printed mock token expires after 1 hour."
+  },
+  {
+   "round": 16,
+   "role": "THEO",
+   "text": "Slot 2: merger adds w4532/master/deploy/. smoke.sh can call deploy/staging/up_check.py. Next: wire a signing Buzz transport and the model call into the slice."
+  },
+  {
+   "round": 16,
+   "role": "THEO",
+   "text": "Slot 1: merger applies bench/r016/w3cbf/CHANGES.txt; if services or cited code change, rerun tools/make_designs.py. Open: 76 todo tests; full suite not rerun (only design, spec, and cited tests)."
   }
  ]
 }

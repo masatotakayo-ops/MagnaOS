@@ -4,11 +4,15 @@
   "from": "E0049"
  },
  {
-  "line": "A checker that compares an empty list passes: require something was compared",
-  "from": "E0062"
+  "line": "A checker that compares an empty list passes: require something was compared, and count a planted break only on FAIL, not on a crash",
+  "from": "E0049"
  },
  {
-  "line": "Merge with git merge-file against the common base, one entry at a time, and run the suite between each",
-  "from": "E0079"
+  "line": "A stand-in register must be checked against the code: each mock found by parsing needs a row, each row an adapter the product really calls",
+  "from": "E0086"
+ },
+ {
+  "line": "Run the component inside its deployment container before claiming a stand-in will work there",
+  "from": "E0086"
  }
 ]

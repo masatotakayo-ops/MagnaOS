@@ -8,7 +8,7 @@
  "gate": 3,
  "round": 16,
  "gate_round": 1,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -268,7 +268,7 @@
  "charter_sha": "d421d7a99baf9b22",
  "open_questions": [],
  "gate_fails": 0,
- "next_id": 88,
+ "next_id": 94,
  "lab": {
   "G1": [
    {
@@ -433,23 +433,11 @@
    ]
   }
  ],
- "late": [
-  {
-   "round": 15,
-   "cell": "c004"
-  },
-  {
-   "round": 15,
-   "cell": "c005"
-  },
-  {
-   "round": 15,
-   "cell": "c006"
-  }
- ],
+ "late": [],
  "deferred_at": 14,
  "deferred_why": "ONE JOB for the merge cell only: carry into E0079 the reject-recovery fix from E0083 and the checker repair from E0084, each with its tests, and run the full slice and contract checks from an empty copy; submit it as MASTER. Other cells: one change with its test, or check the merge and report what is missing.",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0086"
+ "lead_master": "E0086",
+ "_round_problems": []
 }

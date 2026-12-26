@@ -1,0 +1,10 @@
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 1, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed

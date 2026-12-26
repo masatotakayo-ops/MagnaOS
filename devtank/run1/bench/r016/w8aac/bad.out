@@ -1,0 +1,18 @@
+FAIL  buzz         no_check       no health check in the compose file
+FAIL  buzz         buzz_image     published image ghcr.io/block/buzz:0.3.0, not the pinned source build
+FAIL  livekit      fixed_port     publishes host port 7880
+FAIL  postgres     no_check       no health check in the compose file
+FAIL  redisold     redis_pin      redis:7-alpine
+FAIL  -            missing_role   buzz: no service uses aurora/buzz:82f5941
+FAIL  -            missing_role   no service named for slice
+FAIL  -            missing_role   no service named for contracts
+FAIL  -            missing_role   no service named for model
+FAIL  buzz         buzz_order     does not wait for 'postgres'
+FAIL  buzz         buzz_order     does not wait for 'redis'
+FAIL  buzz         buzz_dep       BUZZ_S3_ENDPOINT host 'minio' is not a service here
+FAIL  keycloak     NO_TOOL        /bin/sh: line 1: curl: command not found
+FAIL  livekit      EMPTY_PASS     healthy with no service running
+FAIL  redis        EMPTY_PASS     healthy with no service running
+FAIL  redisold     UNPROVEN       image redis:7-alpine not present, check never run
+left stopped: stackprobe-6524-keycloak stackprobe-6524-livekit stackprobe-6524-redis
+16 FAIL

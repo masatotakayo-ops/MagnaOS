@@ -1,0 +1,1 @@
+Copy into the master: specs/<40 services>/design.md, tools/make_designs.py, tests/test_designs.py, spec/architecture.md, and tests/test_specs.py (skips design.md, which test_designs.py regenerates).

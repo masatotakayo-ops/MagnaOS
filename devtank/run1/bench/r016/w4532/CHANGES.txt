@@ -1,0 +1,12 @@
+Merger: copy w4532/master/deploy/ into the master as deploy/. New files only; no existing file changes.
+Files: deploy/compose.yaml, deploy/up.sh, deploy/.gitignore, deploy/staging/{realm.json, model.py, keycloak.py,
+contracts_service.py, slice_service.py, up_check.py, README.txt}. deploy/smoke.sh (L3) can call staging/up_check.py.
+Image needed here: aurora/buzz:82f5941 (on the Mac compose builds it from the pinned commit; not run here).
+
+Re-run, from w4532/master (about 3 minutes, all images present):
+  sh deploy/up.sh r16ref
+  C="docker compose -p r16ref -f deploy/compose.yaml --env-file deploy/.env"
+  $C exec -T -e PW=$(grep STAGING deploy/.env | cut -d= -f2) slice python deploy/staging/up_check.py
+  $C exec -T postgres psql -U buzz -d buzz -Atc "select count(*) from _sqlx_migrations"     # 167
+  python3 ../health_breaks.py r16ref
+  $C down -v; rm deploy/.env

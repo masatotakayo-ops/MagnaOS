@@ -1,0 +1,11 @@
+# planted break that only the freeze test can see: the check reads a file, not the service
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: probe-only
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /var/lib/postgresql/data/postmaster.pid"]
+      interval: 3s
+      timeout: 3s
+      retries: 30

@@ -1,0 +1,76 @@
+===== clean run 1 (sh)
+PASS  service aurora: healthy
+PASS  service keycloak: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service postgres: healthy
+PASS  service redis: healthy
+SKIP  Buzz: stand-in (AURORA_BUZZ=stand-in), the real relay is NOT tested
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+FAIL  keycloak refuses a wrong password: AssertionError wrong password -> 400
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  model answers (stand-in:latest at http://model:11434)
+PROBE-END
+smoke: 14 passed, 1 failed, 1 skipped
+exit 1
+===== clean run 2, same stack (bash --posix)
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service postgres: healthy
+PASS  service redis: healthy
+PASS  service aurora: healthy
+PASS  service keycloak: healthy
+SKIP  Buzz: stand-in (AURORA_BUZZ=stand-in), the real relay is NOT tested
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+FAIL  keycloak refuses a wrong password: AssertionError wrong password -> 400
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  model answers (stand-in:latest at http://model:11434)
+PROBE-END
+smoke: 14 passed, 1 failed, 1 skipped
+exit 1
+== fault: livekit stopped -> CAUGHT (exit 1)
+FAIL  service livekit: exited 0 unhealthy
+FAIL  keycloak refuses a wrong password: AssertionError wrong password -> 400
+FAIL  livekit room calls with the server key: URLError <urlopen error [Errno -2] Name does not resolve>
+FAIL  livekit refuses a forged token: URLError <urlopen error [Errno -2] Name does not resolve>
+smoke: 11 passed, 4 failed, 1 skipped
+== fault: redis has no health check -> CAUGHT (exit 1)
+FAIL  service redis: running 0 no-healthcheck
+FAIL  keycloak refuses a wrong password: AssertionError wrong password -> 400
+smoke: 13 passed, 2 failed, 1 skipped
+== fault: model setting points nowhere -> CAUGHT (exit 1)
+FAIL  keycloak refuses a wrong password: AssertionError wrong password -> 400
+FAIL  model answers: URLError <urlopen error [Errno -2] Name does not resolve>
+smoke: 13 passed, 2 failed, 1 skipped
+== fault: Buzz missing and not declared a stand-in -> CAUGHT (exit 1)
+FAIL  required service buzz is not in the compose file
+FAIL  buzz image 'none', want the build of commit 82f5941
+FAIL  keycloak refuses a wrong password: AssertionError wrong password -> 400
+FAIL  buzz relay ready: URLError <urlopen error [Errno -5] Name has no usable address>
+FAIL  buzz relay information: URLError <urlopen error [Errno -5] Name has no usable address>
+smoke: 14 passed, 5 failed, 0 skipped
+== fault: keycloak password wrong -> CAUGHT (exit 1)
+FAIL  keycloak issues a signed token: AssertionError token request -> 400
+FAIL  keycloak refuses a wrong password: AssertionError wrong password -> 400
+smoke: 13 passed, 2 failed, 1 skipped
+== fault: probe dies part way with exit 0 -> CAUGHT (exit 1)
+FAIL  behaviour probe did not finish (exit 0)
+smoke: 8 passed, 1 failed, 1 skipped
+== fault: slice code in the image broken (every signed-in read refused) -> CAUGHT (exit 1)
+FAIL  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice): AssertionError say 'Chase the delayed shipment in line3_ship
+FAIL  keycloak refuses a wrong password: AssertionError wrong password -> 400
+smoke: 13 passed, 2 failed, 1 skipped
+planted faults caught: 7 of 7
+== control: repaired stack
+smoke: 14 passed, 1 failed, 1 skipped
+left running: 0

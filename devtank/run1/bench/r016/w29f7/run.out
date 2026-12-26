@@ -1,0 +1,22 @@
+wrote 165 files to /home/user/MagnaOS/devtank/run1/bench/r016/w29f7/master/specs
+43 designs: 25 services 18 adapters
+........................................................................ [ 44%]
+........................................................................ [ 89%]
+.......ssssssssss                                                        [100%]
+151 passed, 10 skipped in 22.17s
+--- same test on the unchanged master
+ERROR tests/test_designs.py - FileNotFoundError: [Errno 2] No such file or di...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+--- planted breaks
+service left out                     new test caught, old suite missed
+Data text empty                      new test caught, old suite missed
+one failure only                     new test caught, old suite missed
+cost missing                         new test caught, old suite missed
+stale line numbers                   new test caught, old suite missed
+wrong effect in op table             new test caught, old suite missed
+template placeholder left            new test caught, old suite missed
+feature orphaned                     new test caught, old suite missed
+phrase not in architecture           new test caught, old suite missed
+test plan loses rows                 new test caught, old suite missed
+new test caught 10 of 10; old suite caught 0 of 10

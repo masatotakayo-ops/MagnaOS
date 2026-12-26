@@ -1,0 +1,103 @@
+ Image r16c004-aurora Building 
+ Image r16c004-model Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.05kB done
+#1 DONE 0.0s
+
+#2 [model internal] load build definition from smoke-fixture.Dockerfile
+#2 transferring dockerfile: 240B done
+#2 DONE 0.0s
+
+#3 [aurora internal] load metadata for docker.io/library/python:3.12-alpine
+#3 DONE 0.0s
+
+#4 [aurora internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [model internal] load build context
+#5 transferring context: 2.88kB done
+#5 DONE 0.0s
+
+#6 [aurora 1/5] FROM docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+#6 resolve docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc 0.0s done
+#6 DONE 0.0s
+
+#7 [aurora 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [aurora 3/5] COPY aurora_slice aurora_slice
+#8 CACHED
+
+#9 [aurora 4/5] COPY aurora_contracts aurora_contracts
+#9 CACHED
+
+#10 [aurora 5/5] COPY deploy/model_standin.py .
+#10 CACHED
+
+#11 [model] exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:95cce7185fc6eebd678b2b696c29a70b0327fb7df4c92953295e9bf4b3f7c838 done
+#11 exporting config sha256:cf98b51e995fd1bdcb008e6fdc144e74a476658fa2addcebdde49b6306151ac8 done
+#11 exporting attestation manifest sha256:74ac1dc1ceb43ee0a76180434f01682096f1013e1a55141bda34b92658e5df57
+#11 exporting attestation manifest sha256:74ac1dc1ceb43ee0a76180434f01682096f1013e1a55141bda34b92658e5df57 done
+#11 exporting manifest list sha256:360c353158a2c4207e19fdc97edf699a8aa307465bedb077200c3150025ba70b done
+#11 naming to docker.io/library/r16c004-model:latest done
+#11 unpacking to docker.io/library/r16c004-model:latest done
+#11 DONE 0.1s
+
+#12 [aurora] exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:ffaa58e2b14534d6e34410af4ec996eee86d4ca4d71e4289b7832f1ff6feaadd done
+#12 exporting config sha256:c50b7e85fe412dde9abf8f662c44fedb33d411030e830a0f8d9feb0a5e6b921a done
+#12 exporting attestation manifest sha256:d04df8e77640f9a58fda6b4a061f413f44b467e638a67467ea6eea77243c1e6f done
+#12 exporting manifest list sha256:cc8ac2792e0af2568fd9b2312118432ff89ea7ba25342d04f463df52a05fe8e1 0.0s done
+#12 naming to docker.io/library/r16c004-aurora:latest done
+#12 unpacking to docker.io/library/r16c004-aurora:latest done
+#12 DONE 0.1s
+
+#13 [model] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#14 [aurora] resolving provenance for metadata file
+#14 DONE 0.0s
+ Image r16c004-aurora Built 
+ Image r16c004-model Built 
+ Network r16c004_default Creating 
+ Network r16c004_default Created 
+ Container r16c004-redis-1 Creating 
+ Container r16c004-model-1 Creating 
+ Container r16c004-postgres-1 Creating 
+ Container r16c004-keycloak-1 Creating 
+ Container r16c004-aurora-1 Creating 
+ Container r16c004-livekit-1 Creating 
+ Container r16c004-keycloak-1 Created 
+ Container r16c004-model-1 Created 
+ Container r16c004-redis-1 Created 
+ Container r16c004-livekit-1 Created 
+ Container r16c004-aurora-1 Created 
+ Container r16c004-postgres-1 Created 
+ Container r16c004-redis-1 Starting 
+ Container r16c004-livekit-1 Starting 
+ Container r16c004-aurora-1 Starting 
+ Container r16c004-keycloak-1 Starting 
+ Container r16c004-model-1 Starting 
+ Container r16c004-postgres-1 Starting 
+ Container r16c004-redis-1 Started 
+ Container r16c004-livekit-1 Started 
+ Container r16c004-aurora-1 Started 
+ Container r16c004-keycloak-1 Started 
+ Container r16c004-model-1 Started 
+ Container r16c004-postgres-1 Started 
+ Container r16c004-aurora-1 Waiting 
+ Container r16c004-model-1 Waiting 
+ Container r16c004-keycloak-1 Waiting 
+ Container r16c004-livekit-1 Waiting 
+ Container r16c004-redis-1 Waiting 
+ Container r16c004-postgres-1 Waiting 
+ Container r16c004-redis-1 Healthy 
+ Container r16c004-livekit-1 Healthy 
+ Container r16c004-aurora-1 Healthy 
+ Container r16c004-postgres-1 Healthy 
+ Container r16c004-model-1 Healthy 
+ Container r16c004-keycloak-1 Healthy 

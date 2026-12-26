@@ -1,0 +1,55 @@
+# TEST FIXTURE for smoke.sh, not the staging stack: no Buzz (stand-in), no host ports.
+name: aurora
+services:
+  aurora:
+    build: {context: .., dockerfile: deploy/smoke-fixture.Dockerfile}
+    command: ["python3", "-m", "aurora_slice", "--serve"]
+    environment:
+      AURORA_BUZZ: stand-in
+      AURORA_MODEL_URL: ${AURORA_MODEL_URL:-http://model:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket;socket.create_connection(('127.0.0.1',8765),2)"]
+      interval: 3s
+      retries: 20
+  model:
+    build: {context: .., dockerfile: deploy/smoke-fixture.Dockerfile}
+    command: ["python3", "model_standin.py"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:11434/api/tags')"]
+      interval: 3s
+      retries: 20
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: ["start-dev", "--health-enabled=true"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: staging-only-password
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000; printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3; grep -q UP <&3"]
+      interval: 5s
+      retries: 40
+      start_period: 30s
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    command: ["--bind", "0.0.0.0"]
+    environment:
+      LIVEKIT_KEYS: "aurora: staging-only-secret-0123456789abcdef"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:7880/"]
+      interval: 3s
+      retries: 20
+  redis:
+    image: redis:7.2-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: staging-only-password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20

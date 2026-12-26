@@ -1,0 +1,11 @@
+PASS redis: wrong password                                          broken exit 1, good exit 0
+PASS postgres: socket-only server (plain pg_isready exits 0)        broken exit 2, good exit 0
+PASS model: Ollama is not running                                   broken exit 1, good exit 0
+PASS model: the named model is not pulled                           broken exit 1, good exit 0
+PASS keycloak: no realm (its own /health/ready exits 0)             broken exit 1, good exit 0
+PASS slice: one changed byte in the Ledger                          broken exit 1, good exit 0
+PASS contracts: process not serving                                 broken exit 1, good exit 0
+PASS livekit: process not serving                                   broken exit 1, good exit 0
+PASS buzz: process not serving                                      broken exit 1, good exit 0
+PASS slice restart: healthy again, job records before 1 and after 1
+10 of 10 passed

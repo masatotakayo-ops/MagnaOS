@@ -1,0 +1,5 @@
+Written before the first run of standins.py on the unchanged round 15 master.
+P1 every mocks.MOCKED line, MOCK module, and Mock class maps to a register row: 0 failures.
+P2 rows with no adapter at all: cloud-model, draft-model (2).
+P3 agentverse-projects: the AgentVerse adapter exists but the slice never imports it (1 gap).
+P4 each of 7 planted breaks makes the probe exit non-zero; the unchanged register exits 0.

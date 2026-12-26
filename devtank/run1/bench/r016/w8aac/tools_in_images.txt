@@ -1,0 +1,8 @@
+== quay.io/keycloak/keycloak:26.8.4
+curl=n wget=n bash=y nc=n redis-cli=n pg_isready=n python3=n 
+== livekit/livekit-server:v1.14.1
+curl=n wget=y bash=n nc=y redis-cli=n pg_isready=n python3=n 
+== redis:7.2-alpine
+curl=n wget=y bash=n nc=y redis-cli=y pg_isready=n python3=n 
+== postgres:17
+curl=n wget=n bash=y nc=n redis-cli=n pg_isready=y python3=n 

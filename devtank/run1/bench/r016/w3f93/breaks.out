@@ -1,0 +1,11 @@
+unchanged: exit 0
+row deleted (buzz)                   exit 1 caught
+required row deleted (cloud-model)   exit 1 caught
+register emptied                     exit 1 caught
+new Mock class, unlisted             exit 1 caught
+new MOCKED line, unlisted            exit 1 caught
+slice code gone                      exit 1 caught
+adapter renamed                      exit 1 caught
+replacement check blank              exit 1 caught
+component dropped from register      exit 1 caught
+caught 9 of 9

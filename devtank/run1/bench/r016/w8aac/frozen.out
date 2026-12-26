@@ -1,0 +1,13 @@
+FAIL  -            missing_role   keycloak: no service uses keycloak
+FAIL  -            missing_role   livekit: no service uses livekit-server
+FAIL  -            missing_role   redis: no service uses redis:7.2
+FAIL  -            missing_role   buzz: no service uses aurora/buzz:82f5941
+FAIL  -            missing_role   no service named for slice
+FAIL  -            missing_role   no service named for contracts
+FAIL  -            missing_role   no service named for model
+ok    postgres     empty_box      exit 1
+ok    -            up             all healthy
+FAIL  postgres     FREEZE_PASS    green while the service is frozen
+left stopped: compose project r16c2f
+left stopped: stackprobe-7993-postgres
+8 FAIL

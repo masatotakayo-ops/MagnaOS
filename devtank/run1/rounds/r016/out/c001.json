@@ -1,0 +1,44 @@
+{
+ "cell": "c001",
+ "round": 16,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Probe the unchanged master for each way evidence can vanish, and write predictions before the first run",
+   "from": "E0049"
+  },
+  {
+   "line": "A checker that compares an empty list passes: require something was compared, and count a planted break only on FAIL, not on a crash",
+   "from": "E0049"
+  },
+  {
+   "line": "A stand-in register must be checked against the code: each mock found by parsing needs a row, each row an adapter the product really calls",
+   "from": "E0086"
+  },
+  {
+   "line": "Run the component inside its deployment container before claiming a stand-in will work there",
+   "from": "E0086"
+  }
+ ],
+ "read": [
+  "E0086"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Stand-in register and probe: 12 stand-ins, 3 gaps, jail fails",
+   "statement": "deploy/standins.json lists 12 stand-ins with adapter, replacement step, check, gate, and blocker; standins.py checks it against the round 15 master (8 MOCKED lines, 9 mock modules, 4 mock classes, 11 architecture components; 0 failures, 9 of 9 planted breaks caught) and finds 3 L4 gaps: the cloud model and the local model have no adapter, and the slice never calls the AgentVerse adapter. The master's worker jail refuses every worker in python:3.12-alpine (even privileged) and in a util-linux image with default rights; it runs, blocking writes and network, once that image (util-linux, /usr/bin/python3) has CAP_SYS_ADMIN.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w3f93/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1 && M=$PWD/bench/r015/we262/master A=$PWD/bench/spec/architecture.md && cd bench/r016/w3f93 && python3 -B standins.py $M deploy/standins.json --arch $A && python3 -B breaks.py $M $A && sh jail.sh  (jail.sh builds r16c001/jail:1 from img/ if absent; saved: standins.out, breaks.out, jail.out; readable list: deploy/STANDINS.md)"
+   },
+   "builds_on": [
+    "E0086",
+    "E0084"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: add deploy/standins.json, STANDINS.md, standins.py to the master. Compose: slice image needs util-linux, /usr/bin/python3, CAP_SYS_ADMIN (not alpine). Someone must write the model adapter. Mac not run."
+}

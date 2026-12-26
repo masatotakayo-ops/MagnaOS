@@ -1,26 +1,18 @@
 [
  {
-  "line": "Run one control script on the unchanged base and the changed copy, and print what leaves in each.",
-  "from": "E0046"
+  "line": "A planted fault counts only if its own FAIL line appears; keep a green baseline first, or an old red hides survivors.",
+  "from": "E0070"
  },
  {
-  "line": "Kill after every ledger line with the new feature switched on; the default-story sweep cannot see it.",
-  "from": "E0075"
- },
- {
-  "line": "A watched object's method call writes a ledger entry: make pay-once an idempotent method, not a flag set beside it.",
-  "from": "E0063"
- },
- {
-  "line": "Hand-write the expected Ledger stream and states before running; where wrong, read what the code really orders.",
-  "from": "E0034"
- },
- {
-  "line": "A rule needs a named test per path to yes, a change while the item is open, and a second run.",
+  "line": "Run every check twice on the same live stack; a check that only passes fresh is not a check.",
   "from": "E0064"
  },
  {
-  "line": "A surviving plant is a missing test or an equivalent change; decide which, then add the test or say why.",
-  "from": "E0070"
+  "line": "Test the unchanged component as it ships, then plant the change in a copy and print what differs.",
+  "from": "E0046"
+ },
+ {
+  "line": "Write the expected answer first, then read what the service really returns (Keycloak 26.8.4 says 400, not 401).",
+  "from": "E0034"
  }
 ]

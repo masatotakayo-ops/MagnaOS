@@ -1,0 +1,61 @@
+{
+ "cell": "c006",
+ "round": 16,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A held yes is policed where used: test a second use and a use after stop.",
+   "from": "E0042"
+  },
+  {
+   "line": "Run the new test on the unchanged master first; each baseline failure names a clause to add.",
+   "from": "E0065"
+  },
+  {
+   "line": "A document is a contract only if a checker reads its signatures and tests from the code.",
+   "from": "E0072"
+  },
+  {
+   "line": "Take the required list from the upstream text, never from the files being checked.",
+   "from": "E0084"
+  },
+  {
+   "line": "Plant one break per clause, including breaks in the code the document describes.",
+   "from": "E0054"
+  },
+  {
+   "line": "Run the old suite's directory walkers after adding files; a generated-file drift test may reject them.",
+   "from": "E0030"
+  },
+  {
+   "line": "A stand-in must refuse what the real component refuses; read its source and recorded output.",
+   "from": "E0006"
+  }
+ ],
+ "read": [
+  "E0086",
+  "E0006",
+  "E0072",
+  "E0084",
+  "E0077"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "A design holds only if the architecture and code confirm it",
+   "statement": "Closes slot 1 (L1): 40 design documents, one per service and adapter the architecture names (unchanged master: 0 of 40), each in the plan template with interfaces, data, failure modes, cost, and test plan. A test takes the list from architecture.md and checks 108 built signatures, the cited tests, and the line counts against the code, so a new architecture part, a renamed function, or a deleted test fails it. Limits: of 133 failure modes, 57 cite an existing test and 76 are only named tests to write; 92 interfaces are planned; build sizes are estimates; the check proves a cited test exists, not that it covers the mode.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w3cbf/master",
+    "how_to_check": "cd bench/r016/w3cbf/master && python3 -B -m pytest -q -p no:cacheprovider tests/test_designs.py tests/test_specs.py  (10 passed, about 5 s); counts and plants in ../out/, latency: cd .. && python3 -B bench.py"
+   },
+   "builds_on": [
+    "E0086",
+    "E0084",
+    "E0006"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1: merger applies bench/r016/w3cbf/CHANGES.txt; if services or cited code change, rerun tools/make_designs.py. Open: 76 todo tests; full suite not rerun (only design, spec, and cited tests)."
+}

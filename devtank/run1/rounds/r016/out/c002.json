@@ -1,0 +1,28 @@
+{
+ "cell": "c002",
+ "round": 16,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Kill at every write on each branch (yes, no, jailed), not only the clean one.", "from": "E0085"},
+  {"line": "Before trusting a swap or a health signal, take the real thing away: a stand-in or a vacuous check hides the gap.", "from": "E0074"},
+  {"line": "A planted-break run must count a timeout or a never-run check as not caught.", "from": "E0086"},
+  {"line": "Break the input after the producer reports success, then see whether the checker still says done.", "from": "E0073"},
+  {"line": "A green check proves nothing until one planted fault turns it red; show both runs.", "from": "E0086"}
+ ],
+ "read": ["E0086"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "stackprobe: compose health checks must go red with no service",
+   "statement": "stackprobe.py applies static L2 rules to a compose file, runs each health check with no service present, then freezes each live service: the reference checks for Keycloak, LiveKit, Redis 7.2 and Postgres 17 pass the empty and freeze tests (4 of 4), and it catches planted `true`, `|| exit 0`, curl in the Keycloak image (which has no curl or wget) and a pid-file check that stays green while Postgres is frozen. pg_isready stays green with a wrong user, and Buzz's own compose file at the pinned commit also needs an S3 service (pgsty/silo), which is not among the shared images. The Buzz, slice and model checks were not run: aurora/buzz:82f5941 was still missing.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w8aac/stackprobe.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r016/w8aac; python3 stackprobe.py good.yml --live -p <name> (4 FAIL, all missing_role because it is a partial stack; good.out); python3 stackprobe.py bad.yml (16 FAIL, bad.out); python3 stackprobe.py frozen.yml --live -p <name2> (FREEZE_PASS, frozen.out). Tools per image: tools_in_images.txt. S3 need: bench/buzz/deploy/compose/compose.yml lines for minio. The probe stops containers but deletes none."
+   },
+   "builds_on": ["E0086"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 owner: run stackprobe.py deploy/compose.yaml --live; add an S3 service for Buzz. Cleanup for a person: stopped projects r16c2, r16c2f and stackprobe-* containers (safety check blocked removal)."
+}

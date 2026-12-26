@@ -1,0 +1,3 @@
+PLANT aurora_contracts/gate.py: 2 ['decide: no such code: aurora_contracts/gate.py:Gate.approve', 'safety-gate: no such code: aurora_contracts/gate.py:Gate.approve']
+PLANT tests/test_settings.py: 2 ['settings: failure mode names a test that does not exist: test_settings.py::test_the_safety_gate_cannot_be_turned_off', 'settings: test plan names a test that does not exist: test_settings.py::test_the_safety_gate_cannot_be_turned_off']
+PLANT aurora_contracts/job.py: 4 ['autonomy: cost counts 169 lines in aurora_contracts/job.py, file has 170', 'budgets: cost counts 169 lines in aurora_contracts/job.py, file has 170']

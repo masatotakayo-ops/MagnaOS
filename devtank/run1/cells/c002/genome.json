@@ -1,22 +1,22 @@
 [
  {
-  "line": "Kill at every write on each branch of the story (yes, no, jailed), not only the clean one: a clean sweep passed while the reject path lost 13 points.",
-  "from": "E0008"
+  "line": "Kill at every write on each branch (yes, no, jailed), not only the clean one.",
+  "from": "E0085"
  },
  {
-  "line": "Parallel fixes on one base: three-way merge against that base, re-run all tests after each entry, and treat two answers to one rule as a choice to name.",
-  "from": "E0068"
- },
- {
-  "line": "When an entry replaces a setting or key, run the old master's fault probe unchanged: it finds names that are now silently ignored.",
-  "from": "E0079"
- },
- {
-  "line": "Before trusting a swap test, delete the thing swapped out: a stand-in still present hides direct reach-ins.",
+  "line": "Before trusting a swap or a health signal, take the real thing away: a stand-in or a vacuous check hides the gap.",
   "from": "E0074"
  },
  {
-  "line": "A planted-break run must count a timeout as not caught, or slow tests inflate the score.",
-  "from": "E0079"
+  "line": "A planted-break run must count a timeout or a never-run check as not caught.",
+  "from": "E0086"
+ },
+ {
+  "line": "Break the input after the producer reports success, then see whether the checker still says done.",
+  "from": "E0073"
+ },
+ {
+  "line": "A green check proves nothing until one planted fault turns it red; show both runs.",
+  "from": "E0086"
  }
 ]

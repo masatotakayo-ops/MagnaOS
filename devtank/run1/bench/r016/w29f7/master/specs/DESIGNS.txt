@@ -1,0 +1,43 @@
+job|service|A job is any piece of work AURORA does
+ledger|service|### Work Ledger
+decide|service|### Decide
+autonomy|service|### Earned autonomy
+budgets|service|### Budget Economy
+gate|service|### The safety gate
+operability|service|### Operability layer
+evolve|service|### Evolve
+ask|service|Ask as one place to reach all of them
+engines|service|A seventh engine
+desktops|service|Desktops (Plant, Finance, Personal)
+teach|service|Teach by showing records
+inbox|service|### Inbox and Calendar
+artifacts|service|Classification follows data
+search|service|One index for messages
+compliance|service|Retention per type
+settings|service|### One Settings app
+admincenter|service|### Admin center
+wizard|service|### First-run wizard
+identity|service|## Identity and directory
+passwords|service|Passwords and Access
+devicebridge|service|How Freefall is wrapped
+events|service|### The event contract
+airgap|service|### Air-gapped mode
+operations|service|| ZFS snapshots and a restic repository
+adapter-agentverse|adapter|AURORA talks to AgentVerse only through cloudd
+adapter-noca|adapter|How NOCA is wrapped
+adapter-openshell|adapter|NVIDIA NOCA agent and OpenShell sandboxes
+adapter-freefall|adapter|How Freefall is wrapped
+adapter-skyfall|adapter|### Skyfall, the offline desktop agent
+adapter-hover|adapter|The questions come from Hover
+adapter-nemo|adapter|NeMo Guardrails (shipped with NOCA) screens inputs
+adapter-buzz|adapter|### Buzz: the team layer
+adapter-livekit|adapter|### Meetings: LiveKit
+adapter-keycloak|adapter|Keycloak (Apache 2.0) runs in each workspace
+adapter-tauri|adapter|packaged in Tauri
+adapter-mail|adapter|the Mail and Orders task
+adapter-desk|adapter|All of them act only through the safety gate
+adapter-teams|adapter|| Microsoft Teams
+adapter-zoom|adapter|Meetings, recordings, transcripts, and Team Chat
+adapter-webex|adapter|| Cisco Webex
+adapter-outlook|adapter|Outlook, Gmail, Teams
+adapter-gmail|adapter|Google in both directions

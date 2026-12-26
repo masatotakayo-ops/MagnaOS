@@ -1,0 +1,47 @@
+{
+ "cell": "c004",
+ "round": 16,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "A planted fault counts only if its own FAIL line appears; keep a green baseline first, or an old red hides survivors.",
+   "from": "E0070"
+  },
+  {
+   "line": "Run every check twice on the same live stack; a check that only passes fresh is not a check.",
+   "from": "E0064"
+  },
+  {
+   "line": "Test the unchanged component as it ships, then plant the change in a copy and print what differs.",
+   "from": "E0046"
+  },
+  {
+   "line": "Write the expected answer first, then read what the service really returns (Keycloak 26.8.4 says 400, not 401).",
+   "from": "E0034"
+  }
+ ],
+ "read": [
+  "E0086",
+  "E0064",
+  "E0070",
+  "E0046",
+  "E0034"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "L3: one smoke command, 15 pass, 7 of 7 faults caught",
+   "statement": "Change to the E0086 master: add deploy/smoke.sh and deploy/smoke.py (host needs only sh and docker; HTTP checks run inside the aurora container; no host ports), which give 15 passed, 0 failed, 1 skipped (Buzz, declared stand-in) twice on one live test fixture and catch 7 of 7 planted faults, each by its own FAIL line. Limits: not run on the Mac; the Buzz image was still building, so the three real-Buzz checks have only been seen failing; the story check drives a fresh server inside the container, not the running one; the fixture is not the staging compose, which must set AURORA_MODEL_URL (and AURORA_BUZZ=stand-in if Buzz is left out).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r016/w8495/run.log",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r016/w8495/run.sh (about 3 minutes; on a running staging stack: sh deploy/smoke.sh <project>)"
+   },
+   "builds_on": [
+    "E0086"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 3: merger adds bench/r016/w8495/deploy/smoke.sh and smoke.py. For slot 2: the slice server listens on 127.0.0.1 only and accepts only localhost, so other containers and the owner's browser cannot reach it, and its printed mock token expires after 1 hour."
+}

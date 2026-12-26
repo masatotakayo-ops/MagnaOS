@@ -1,6 +1,6 @@
 [
  {
-  "line": "A held yes is policed where it is used: test a second use and a use after stop on the worker itself.",
+  "line": "A held yes is policed where used: test a second use and a use after stop.",
   "from": "E0042"
  },
  {
@@ -8,23 +8,23 @@
   "from": "E0065"
  },
  {
-  "line": "A stand-in must refuse what the real component refuses; read its source and recorded output, not only shapes.",
-  "from": "E0006"
- },
- {
-  "line": "Judge a swappable part from outside: a second implementation with another shape finds hidden couplings.",
-  "from": "E0054"
- },
- {
-  "line": "Plant one break per clause, on both implementations, so no backstop in one hides a weak rule.",
-  "from": "E0054"
- },
- {
-  "line": "AURORA reads its own evidence; a checker that asks the checked party for facts fails open.",
+  "line": "A document is a contract only if a checker reads its signatures and tests from the code.",
   "from": "E0072"
  },
  {
-  "line": "Swap test doubles from the test harness, child processes included, so the product files stay untouched.",
-  "from": "E0077"
+  "line": "Take the required list from the upstream text, never from the files being checked.",
+  "from": "E0084"
+ },
+ {
+  "line": "Plant one break per clause, including breaks in the code the document describes.",
+  "from": "E0054"
+ },
+ {
+  "line": "Run the old suite's directory walkers after adding files; a generated-file drift test may reject them.",
+  "from": "E0030"
+ },
+ {
+  "line": "A stand-in must refuse what the real component refuses; read its source and recorded output.",
+  "from": "E0006"
  }
 ]

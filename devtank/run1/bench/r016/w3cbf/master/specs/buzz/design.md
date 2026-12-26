@@ -1,0 +1,67 @@
+# Implementation Plan: Buzz
+
+**Branch**: `buzz` | **Date**: 2026-12-26 | **Design gate**: G4
+
+## Summary
+
+People and groups; AURORA adds labels and clearances from outside.
+
+## Technical Context
+
+**Language/Version**: Python 3 for the service and contracts; adopted parts keep their own
+
+**Primary Dependencies**: the Buzz public interface, pinned
+
+**Storage**: Buzz relay (Postgres, Redis 7.2)
+
+**Testing**: pytest, then the staging stack smoke test
+
+**Target Platform**: Linux server; Docker staging through G5
+
+**Constraints**: adopted parts are not forked; data stays on the server
+
+## Constitution Check
+
+Asking: each interface a person can use gets a sentence in Ask. Gate: every effect goes through the safety gate. Adopt first: only glue is written. Sovereign: no data leaves the server except where a person approves a send.
+
+## Project Structure
+
+Built code stays where it is. New code goes in `services/` (one module per service) with its tests in `tests/`.
+
+## Complexity Tracking
+
+Voice module with GPL espeak-ng is not used.
+
+## Interfaces
+
+- built `aurora_contracts/adapters/buzz.py:Buzz`
+- built `aurora_contracts/adapters/buzz.py:plan_group(members, desktop, shape='stream', name='', channel='', data_class='internal', now=0.0)`
+- built `aurora_contracts/adapters/base.py:Adapter.call(self, p, op_name, desktop, args=None, approval=None, **checks)`
+- to build `services/buzz.py:sign_and_send(request, key)`
+- to build `services/buzz.py:subscribe(channels, since)`
+
+## Data
+
+- Ops: read_group, post, react, create_group, add_member, open_dm, canvas; labels live in AURORA's records
+
+## Failure modes
+
+| What breaks | What AURORA does | Test |
+|---|---|---|
+| A group type refuses agents or a DM passes 9 people | mapped to a private stream | `test_adapters.py::test_a_group_with_an_agent_maps_to_a_buzz_type_that_takes_agents` |
+| An uncleared joiner is added | never reaches the relay | `test_adapters.py::test_an_uncleared_joiner_never_reaches_the_relay` |
+| A label is lowered later | recorded once, cannot be lowered | `test_adapters.py::test_a_new_groups_label_is_recorded_once_and_cannot_be_lowered` |
+| A client posts to the relay directly and skips the gate | relay is reachable only through AURORA | `todo test_relay_not_published` |
+
+## Cost
+
+- Running: not measured; no load test has run for this part.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/buzz.py` 112 lines, `aurora_contracts/adapters/base.py` 92 lines.
+- To build: about 700 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+
+## Test plan
+
+1. Contract (runs now): `test_adapters.py::test_a_group_with_an_agent_maps_to_a_buzz_type_that_takes_agents`, `test_adapters.py::test_an_uncleared_joiner_never_reaches_the_relay`, `test_adapters.py::test_a_new_groups_label_is_recorded_once_and_cannot_be_lowered`.
+2. To write first, each failing before its code exists:
+   - `todo test_relay_not_published`: plant 'A client posts to the relay directly and skips the gate'; expect: relay is reachable only through AURORA
+3. Live: Build Buzz from the pinned commit (aurora/buzz:82f5941) and send signed events.
