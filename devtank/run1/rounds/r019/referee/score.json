@@ -1,0 +1,40 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 1,
+  "V7": 1,
+  "V8": 1
+ },
+ "reran": [
+  {
+   "entry": "E0107",
+   "what": "own script over a copy of bench/r019/w13f5/master: count specs/*/design.md, Failure modes rows, rows with an empty Detected by cell; pytest tests/test_designs.py",
+   "got": "40 designs, 138 rows, 0 designs under 3 rows, 0 rows without detection; header What breaks, What AURORA does, Detected by, Test; 4 passed"
+  },
+  {
+   "entry": "E0107",
+   "what": "docker compose -p rs19x config --format json on a copy with a throwaway env file; count pinned images, health checks, published ports",
+   "got": "8 of 8 pinned (no latest), 8 of 8 with a health check, 0 published ports"
+  },
+  {
+   "entry": "E0107",
+   "what": "sh run.sh rs19sc smoke desktops restart on a copy (fresh stack, then down -v)",
+   "got": "smoke 44 passed, 0 failed, 0 skipped; refused 22, accepted 10; 3 desktops at once, 17 foreign calls 403; 0 containers left"
+  },
+  {
+   "entry": "E0107",
+   "what": "restart step of the same run: Ledger entries before down, after up, after approval",
+   "got": "plant 530, 531, 544 and finance 253, 254, 267; both held jobs done, 0 open, chain_ok True"
+  }
+ ],
+ "open_questions": [
+  "In the current master, an admin who asks for an access change (a Buzz group set-up or a budget raise) may approve it herself, so one person alone can widen access. Decide and build the rule (for example a second approver, or the workspace owner above a limit), show on the live staging stack that the asker's own yes is refused and another right person's yes is accepted, with counts, record any choice the owner must make as an open decision, and carry the result into the master's design document.",
+  "Detection in the master is only named: 51 of 138 failure rows have a live signal and none is pushed to any person (a tampered Ledger only turns a Docker health check red). Design and build the alarm path for the live signals: which event goes where, who is told (a Decide item, a Buzz message to the desktop Admin, or a log line), and how fast. Show it on the staging stack for at least three failure modes, with times and counts, and update the master's detection counts.",
+  "Two proven pieces never reached the current master: E0106 signs every refused approve or deny as one policy.block Ledger entry, and E0110 records a LiveKit join as one meeting.join from the signed webhook. The master still says refusals leave no Ledger entry and a join is not an event. Merge both into the master tree on top of its list of desktops, keep its 44 smoke checks green, and show live counts for each (refusals signed, joins recorded, forged webhook refused), plus whether refusal entries need a rate limit.",
+  "A person who joins a desktop after its Buzz group was set up is never added to that group, and every new desktop's group always includes the workspace admin, so membership drifts from the realm. Design and build the sync: when a realm group gains or loses a member, the desktop's Buzz group follows through the safety gate, an agent's membership is kept, and a removed person can no longer read the group. Show it live on the staging stack with a joiner and a leaver, with member counts before and after."
+ ]
+}

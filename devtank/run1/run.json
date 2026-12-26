@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 3,
- "round": 19,
- "gate_round": 1,
- "phase": "referee",
+ "round": 20,
+ "gate_round": 2,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -307,15 +307,30 @@
    "retired": 1,
    "score": 93.8,
    "explore": false
+  },
+  {
+   "round": 19,
+   "gate": "G4",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 5,
+   "rejected": 1,
+   "retired": 1,
+   "score": 100.0,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "d421d7a99baf9b22",
  "open_questions": [
-  "Fold the detection column (what signal, check, or alarm notices each failure, and who sees it) from E0100 into every failure table of the master, and record refused approval attempts in the Ledger as refusals.",
-  "Desktops are a list, not two hard-coded names: add the personal desktop (the person is their own Admin) and show three jobs on three desktops at once, each isolated, from realm groups, with no code change needed to add a fourth.",
-  "An agent joining a LiveKit meeting must emit a meeting.join event in the state event stream and a signed entry in that desktop's Ledger. Prove it on the live stack with a real LiveKit join.",
-  "When Buzz goes down while a job is held at its send, or is approved during the outage, the job must go back to held with a Decide item, nothing is lost, and once Buzz is healthy the send completes exactly once. Prove it on the live stack by stopping and starting the Buzz container, and make the staging failure table match what really happens."
+  "In the current master, an admin who asks for an access change (a Buzz group set-up or a budget raise) may approve it herself, so one person alone can widen access. Decide and build the rule (for example a second approver, or the workspace owner above a limit), show on the live staging stack that the asker's own yes is refused and another right person's yes is accepted, with counts, record any choice the owner must make as an open decision, and carry the result into the master's design document.",
+  "Detection in the master is only named: 51 of 138 failure rows have a live signal and none is pushed to any person (a tampered Ledger only turns a Docker health check red). Design and build the alarm path for the live signals: which event goes where, who is told (a Decide item, a Buzz message to the desktop Admin, or a log line), and how fast. Show it on the staging stack for at least three failure modes, with times and counts, and update the master's detection counts.",
+  "Two proven pieces never reached the current master: E0106 signs every refused approve or deny as one policy.block Ledger entry, and E0110 records a LiveKit join as one meeting.join from the signed webhook. The master still says refusals leave no Ledger entry and a join is not an event. Merge both into the master tree on top of its list of desktops, keep its 44 smoke checks green, and show live counts for each (refusals signed, joins recorded, forged webhook refused), plus whether refusal entries need a rate limit.",
+  "A person who joins a desktop after its Buzz group was set up is never added to that group, and every new desktop's group always includes the workspace admin, so membership drifts from the realm. Design and build the sync: when a realm group gains or loses a member, the desktop's Buzz group follows through the safety gate, an agent's membership is kept, and a removed person can no longer read the group. Show it live on the staging stack with a joiner and a leaver, with member counts before and after."
  ],
  "gate_fails": 1,
  "next_id": 112,
@@ -488,8 +503,5 @@
  "deferred_why": "ONE JOB for the merge cell only: carry E0095 to E0099 into E0094 and route the two effects that skip the safety gate (setting up a Buzz private stream for a group, and raising a desktop budget) through the gate as held, approved once, and Ledger-recorded adapter calls, proven on the live stack; submit it as MASTER. Other cells: one change with its test (detection column in every failure-mode table; the 80 percent warning on the live stack; same-desktop role checks for approval).",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0105",
- "_round_problems": [
-  "1 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ]
+ "lead_master": "E0107"
 }

@@ -2571,9 +2571,10 @@
    "role": "THEO",
    "round": 18,
    "gate": "G4",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "LEAD: this master should lead, because it alone carries the live 80 percent warning and same-desktop role refusals on top of the gated access changes. Ran ONCE=1 run.sh on a fresh stack: relay channels 0 before any yes and 2 after, refused 22 and accepted 10, warn used 0.80 in the signed Ledger and on Decide, smoke 36 passed 0 failed, 0 containers left; I did not rerun its restart check (saved liv"
+   "reason": "refuted or replaced by E0106",
+   "retired_round": 19
   },
   "E0106": {
    "id": "E0106",
@@ -2597,7 +2598,9 @@
    "role": "MICRO",
    "round": 19,
    "gate": "G4",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh smoke outage on a copy: smoke 38 passed, 0 failed (22 refused and 10 accepted carried from E0105, 12 plus 8 signed refusals), outage 5 passed, 0 failed with Buzz stopped and frozen; plants.py 8 of 8 caught, test_outage plus test_refusals 8 passed, and my own count of the design tables gives 138 rows, 0 blank, 51 'now'. My own variations: on a fresh stack with only the group set-up ap"
   },
   "E0107": {
    "id": "E0107",
@@ -2620,7 +2623,9 @@
    "role": "MICRO",
    "round": 19,
    "gate": "G4",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh smoke desktops outage restart desktops on one stack: smoke 44 passed, 0 failed (E0105's gated set-up and 22 refused, 10 accepted carried), 3 then 4 desktops at once with 17 calls refused, outage held twice with 503 and the relay going 10 to 11, restart keeps 590 and 253 entries and both held jobs finish; plants.py 6 of 6 caught and my count of the design tables gives 138 rows, 51 'no"
   },
   "E0108": {
    "id": "E0108",
@@ -2642,7 +2647,9 @@
    "role": "EXP",
    "round": 19,
    "gate": "G4",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: 6 of 6 live checks pass (3 jobs at once on plant, finance, and ~lena, 4 people refused on 4 routes each, fourth desktop 'quality' with no restart and Owner olga refused, both held jobs back after a slice restart, 4 Ledgers verified); plants.py 7 of 7 caught and test_desktops 13 passed. My own check, from reading desktops.py: unlike E0107 it accepts hyphenated group names ("
   },
   "E0109": {
    "id": "E0109",
@@ -2665,7 +2672,9 @@
    "role": "EXP",
    "round": 19,
    "gate": "G4",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh master smoke on a copy: outage 9 passed, 0 failed over two stop and start rounds (relay 0 to 1, then 1 to 2, second yes 409, slice restarted during the outage keeps J2 held), and smoke 36 passed, 0 failed; test_outage 5 passed. My own cross-check: the relay counts add up to exactly 2 messages for 2 jobs across both rounds, and E0106's frozen-relay run, the hung case this candidate li"
   },
   "E0110": {
    "id": "E0110",
@@ -2686,7 +2695,9 @@
    "role": "THEO",
    "round": 19,
    "gate": "G4",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh smoke on a copy: smoke 38 passed, 0 failed and join_live 9 passed, 0 failed (token and signal socket give 0 meeting.join, unsigned report 401, plant 1 and finance 1, redelivery adds nothing, rejoin gives 2); the LiveKit clone confirms participant_joined is sent from ParticipantActive (pkg/telemetry/events.go:121 to 125, 'joined only when they become active'). My own variation: I ran "
   },
   "E0111": {
    "id": "E0111",
@@ -2708,7 +2719,9 @@
    "role": "THEO",
    "round": 19,
    "gate": "G4",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 0,
+   "reason": "not reproduced. Rebuilt master with build.sh (identical to the submitted tree), plants.py 8 of 8 caught, suite part a 319 passed, 10 skipped, and my count of the design tables gives 138 rows, 51 'now'. But the live claim did not reproduce: two fresh runs of run.sh both gave smoke 36 passed, 1 failed, because 'every refused approve and deny is in a signed Ledger' finds only approve.refused for D999 and no deny.ref"
   }
  },
  "notes": [

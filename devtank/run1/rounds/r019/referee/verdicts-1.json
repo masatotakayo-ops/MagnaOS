@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0106",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0105"],
+   "reason": "Re-ran run.sh smoke outage on a copy: smoke 38 passed, 0 failed (22 refused and 10 accepted carried from E0105, 12 plus 8 signed refusals), outage 5 passed, 0 failed with Buzz stopped and frozen; plants.py 8 of 8 caught, test_outage plus test_refusals 8 passed, and my own count of the design tables gives 138 rows, 0 blank, 51 'now'. My own variations: on a fresh stack with only the group set-up approved, outage again gives 5 of 5 and the restart check passes, but run before any group exists the outage check fails 5 of 5 on a missing precondition (KeyError), so it needs a clear guard. Carried from earlier gate entries: E0092 9 of 9, E0095 LiveKit 101 and 401, E0097 and E0098 two desktops at once, E0099 restart anchor, E0105 gated set-up 0 to 5 members. Still missing: desktops as a list, meeting.join, E0104's live role check, Mac."
+  },
+  {
+   "id": "E0107",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0105"],
+   "reason": "Re-ran run.sh smoke desktops outage restart desktops on one stack: smoke 44 passed, 0 failed (E0105's gated set-up and 22 refused, 10 accepted carried), 3 then 4 desktops at once with 17 calls refused, outage held twice with 503 and the relay going 10 to 11, restart keeps 590 and 253 entries and both held jobs finish; plants.py 6 of 6 caught and my count of the design tables gives 138 rows, 51 'now'. My own variation, the second smoke-style run the author lists as not done: desktops repeated on the same stack after the restart passes 5 of 5 again, including the fourth group. LEAD: this master should lead, because it carries the most (44 smoke checks, desktops as a list, outage, and the detection column) on top of E0105. Still missing: refusals in the Ledger (E0106 or E0111), meeting.join (E0110), hyphenated group names, later joiners in Buzz groups, Mac."
+  },
+  {
+   "id": "E0108",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: 6 of 6 live checks pass (3 jobs at once on plant, finance, and ~lena, 4 people refused on 4 routes each, fourth desktop 'quality' with no restart and Owner olga refused, both held jobs back after a slice restart, 4 Ledgers verified); plants.py 7 of 7 caught and test_desktops 13 passed. My own check, from reading desktops.py: unlike E0107 it accepts hyphenated group names (NAME is [a-z0-9][a-z0-9-]{0,31}), so it closes that limit of E0107. Smoke.sh was not rerun by me (7.5 min). It closes the same slot as E0107 and should be merged into the lead master."
+  },
+  {
+   "id": "E0109",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh master smoke on a copy: outage 9 passed, 0 failed over two stop and start rounds (relay 0 to 1, then 1 to 2, second yes 409, slice restarted during the outage keeps J2 held), and smoke 36 passed, 0 failed; test_outage 5 passed. My own cross-check: the relay counts add up to exactly 2 messages for 2 jobs across both rounds, and E0106's frozen-relay run, the hung case this candidate lists as untested, also holds the send, so the hold-again approach holds there too. It is more thorough than the masters' outage checks (restart during the outage, lost replies) and should be merged."
+  },
+  {
+   "id": "E0110",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh smoke on a copy: smoke 38 passed, 0 failed and join_live 9 passed, 0 failed (token and signal socket give 0 meeting.join, unsigned report 401, plant 1 and finance 1, redelivery adds nothing, rejoin gives 2); the LiveKit clone confirms participant_joined is sent from ParticipantActive (pkg/telemetry/events.go:121 to 125, 'joined only when they become active'). My own variation: I ran the sig plant on a live stack and it turned 4 of 9 checks red (a report with another secret accepted, plant 2 then 3 entries). This closes the meeting.join slot and corrects E0095's wording that a signal-only connection is a join, though E0095's budget result stands."
+  },
+  {
+   "id": "E0111",
+   "reproduced": false,
+   "redundant_with": null,
+   "gain": 0,
+   "kills": [],
+   "reason": "Rebuilt master with build.sh (identical to the submitted tree), plants.py 8 of 8 caught, suite part a 319 passed, 10 skipped, and my count of the design tables gives 138 rows, 51 'now'. But the live claim did not reproduce: two fresh runs of run.sh both gave smoke 36 passed, 1 failed, because 'every refused approve and deny is in a signed Ledger' finds only approve.refused for D999 and no deny.refused for pete's '/say deny D999' at the other desktop's door. So its own law ('every yes or no ends as one signed Ledger answer') fails live here, and E0106 already reproduces signed refusals at 20 of 20 live."
+  }
+ ]
+}
