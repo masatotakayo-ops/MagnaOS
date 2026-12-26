@@ -1,0 +1,16 @@
+== clean step 3
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 57 kill points
+single kill: 19 points, 19 end as the unbroken run
+double kill: 197 pairs, 197 end as the unbroken run
+== reject step 3
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 88 kill points
+single kill: 30 points, 30 end as the unbroken run
+double kill: 468 pairs, 468 end as the unbroken run
+== approve step 3
+unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 90 kill points
+single kill: 30 points, 30 end as the unbroken run
+double kill: 482 pairs, 482 end as the unbroken run
+== jail step 3
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 71 kill points
+single kill: 24 points, 24 end as the unbroken run
+double kill: 306 pairs, 306 end as the unbroken run

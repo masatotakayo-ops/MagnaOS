@@ -1,0 +1,16 @@
+E   AssertionError: {'title': 17.67, 'body': 1.37, 'approve': 17.67}
+/tmp/tmpmbg3p5ax/m/tests/test_l3_themes.py:41: AssertionError: {'title': 17.67, 'body': 1.37, 'approve': 17.67}
+E   AssertionError: assert [] == ['warm', 'warm', 'warm']
+/tmp/tmpmbg3p5ax/m/tests/test_l3_themes.py:39: AssertionError: assert [] == ['warm', 'warm', 'warm']
+E   AssertionError: assert [] == ['warm', 'warm', 'warm']
+/tmp/tmpmbg3p5ax/m/tests/test_l3_themes.py:39: AssertionError: assert [] == ['warm', 'warm', 'warm']
+E   AssertionError: assert (2 == 2 and ['chor-sweep'] == []
+/tmp/tmpmbg3p5ax/m/tests/test_l3_themes.py:36: AssertionError: assert (2 == 2 and ['chor-sweep'] == []
+E   AssertionError: {'title': 17.04, 'body': 1.21, 'approve': 17.93}
+/tmp/tmpmbg3p5ax/m/tests/test_l3_themes.py:41: AssertionError: {'title': 17.04, 'body': 1.21, 'approve': 17.93}
+FAILED tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[humain-night]
+FAILED tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[ksa-day]
+FAILED tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[ksa-night]
+FAILED tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[signature-day]
+FAILED tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[signature-night]
+5 failed, 1 passed in 122.60s (0:02:02)

@@ -1,0 +1,6 @@
+B1 empty-facts  bad=0 (job replan with no fact compared)
+B2 cancel       bad=0 of 4 held effects approved after the job ended (cancelled)
+B3 deny-send    bad=0 of 4 held effects approved after the job ended (cancelled)
+B4 budget       bad=0 (cost 2 over desktop budget 1: messages sent)
+B5 default      bad=0 (default approves an out-of-scope request: refused)
+B6 jail         bad=0 (no jail for a worker that runs code)

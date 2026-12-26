@@ -1903,39 +1903,147 @@
    "status": "active",
    "gain": 2,
    "reason": "Re-ran wd55c/run.sh: unchanged master refuses the setting sentence and sends 1 mail on the asker's approval, changed gives 505 passed 10 skipped, 20 new tests, 17 of 17 new, 32 of 32 slice, and 28 of 28 settings and ask plants caught, and the real NOCA request shape follows all three values; my own check showed a Member's 'set worker requests to refuse only' is refused (1 mail still out) while the"
+  },
+  "E0079": {
+   "id": "E0079",
+   "kind": "data",
+   "title": "MASTER: merged G3 slice, dead-job holds closed, owner default in-scope",
+   "statement": "One slice on E0074 carries E0073's safe checker, E0077's jail and port, E0078's setting (default in-scope, Reject on every card), and passes E0075's double kill (806 of 806); it also closes a fault in E0074 where a cancelled or send-denied job still released 4 of 4 held effects, and closes the look (Signature dark and light, KSA Scape), worker conformance, and budget slots. On mocks: 585 tests pass with 10 skips on an empty HOME, 27 of 27 model rows pass (repair and owner-decision rows marked), and planted breaks are caught 71 of 71 (slice) and 171 of 171 (contracts).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w7404/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w7404 && python3 -B model.py (about 4.5 min, root on Linux, rewrites ledger.md). Tests only: sh check.sh. Fault probe before/after: python3 -B probe.py ../../r013/w50d3/master ; python3 -B probe.py $PWD/master. Slice breaks: cd master && python3 breaks_slice.py 0 36 ; 36 54 ; 54 71. Double kill: python3 double.py 1 2. Contract plants from a copy of master: python3 <w7404>/plants.py 0 90 ; 90 171. Document: ledger.md."
+   },
+   "builds_on": [
+    "E0074",
+    "E0073",
+    "E0075",
+    "E0077",
+    "E0078"
+   ],
+   "challenges": [
+    "E0074"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 14,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0080": {
+   "id": "E0080",
+   "kind": "data",
+   "title": "L3 passes in dark, light, and a second Scape",
+   "statement": "One change to E0074 (tests/test_l3_looks.py plus browser_check.js): theme and sky are typed as the mockup's own commands, and in Magna Signature night and day and Japan Scape day and night the story ends done with the same 12 events, bell, glow, and sweep are really drawn, and the Decide card's title, body, and Approve measure at least 3 to 1 on pixels. 21 L3 tests pass (532 passed, 10 skipped for the whole suite) and 4 of 4 planted look defects are caught, all 4 of which the old L3 tests pass. Limits: headless Chromium, 1440 by 900, mocks; no Reject button on the slice's Decide card was seen in any of the 4 screenshots.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w493f/plants.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w493f/master && python3 -m pytest -q -p no:cacheprovider tests/test_l3.py tests/test_l3_looks.py (about 90 to 140 s); then cd .. && python3 plants.py (about 2 min). Screenshots: bench/r014/w493f/out/grid.png. Changed files: bench/r014/w493f/CHANGES.txt"
+   },
+   "builds_on": [
+    "E0074",
+    "E0064"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 14,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0081": {
+   "id": "E0081",
+   "kind": "data",
+   "title": "L3 passes light and dark, two Scapes, Signature: 6 of 6",
+   "statement": "Change to E0074 (new tests/test_l3_themes.py, browser_check.js picks theme and sky in the mockup's own command bar): the mocked story reaches Done with bell, glow, sweep, and per-theme world effect in 6 looks (HUMAIN, KSA Scape, Magna Signature, each day and night), with held-card contrast 15.0 to 18.4 to 1; full suite 522 passed, 10 skipped. Three planted theme-only faults (dark body text at 1.2 to 1.4, unpainted sweep in light Signature, no world effect in KSA) pass the old L3 tests 5 of 5 and fail 5 of 6 new looks. Limits: headless Chromium at 1440x900, mocks, and Signature's canvas pulse is not checked.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w87a2/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w87a2/master && python3 -B -m pytest -q -p no:cacheprovider tests/test_l3_themes.py (about 130 s); faults: cd .. && python3 plants.py old (45 s), python3 plants.py combined (125 s), python3 plants.py select (25 s); full suite output in full.out"
+   },
+   "builds_on": [
+    "E0074",
+    "E0064"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 14,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0082": {
+   "id": "E0082",
+   "kind": "data",
+   "title": "Budget stops a job before its first effect, warns at 80",
+   "statement": "Change to E0074: with desktop budget 20 and job cost 30, the unchanged master runs the worker, writes 1 file, sends 1 message and records 0 spend; changed, approving the start is refused with a signed policy.block and 0 worker runs, files, or messages, and budget.warn is raised once at 80 percent of the job or desktop budget, before the worker acts. 532 tests pass with 10 skips on an empty HOME, 19 of 19 new, 58 of 58 slice, and 7 of 7 job contract plants are caught, and kill sweeps end right at 54 of 54 (budgeted) and 53 of 53 (default) points. Limits: cost is a flat mock number from the story file, the desktop budget has no setting yet (aur.budget is not read), desktop spend counts only jobs in one ledger, a refused job stays open until a person denies it, and how the browser shows the two events was not tested.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w964f/run.sh",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w964f && sh run.sh   (about 4 minutes; output as in run.out; master sweep and 58 slice plants in regress.out: copy master/ and run python3 sweep.py and python3 breaks_slice.py)"
+   },
+   "builds_on": [
+    "E0074"
+   ],
+   "challenges": [
+    "E0074"
+   ],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 14,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0083": {
+   "id": "E0083",
+   "kind": "data",
+   "title": "MASTER: one slice, scope-only default, Reject, recovery repaired",
+   "statement": "One master from E0074 carries Replan, recovery, the jailed one-port worker, and the three-value setting with default in-scope (exact calls listed on the job, empty), with a Reject button on every held item; unchanged, E0074 recovers only 70 of 86 kill points when a worker request is rejected, closes an empty facts list as done, and lets the asker send the poisoned forward. Repaired, all 57, 88, 90, and 71 kill points (clean, reject, approve, jailed; real Ed25519) end as an unbroken run, as do 1453 double kills; 547 tests pass with 10 skips on an empty HOME, and planted breaks are caught 80 of 80 (slice) and 171 of 171 (contracts). All on mocks: Linux namespaces as root stand in for OpenShell, NOCA's own command line is not covered, and what counts as a job's scope is still the owner's call.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w97fb/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w97fb; control on E0074: sh control.sh (about 1 min); one command: sh master/run.sh nobreaks (about 4 min, root); kill sweep: cd master && python3 crash.py --story reject --single (also clean, approve, jail); double: add --stand-in-signature --step 3 without --single; breaks: python3 breaks_slice.py 0 42, then 42 62, 62 80 (up to 5 min each); contracts: from a copy of master, python3 <w97fb>/plants.py 0 90, then 90 171. List: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0074",
+    "E0073",
+    "E0075",
+    "E0077",
+    "E0078"
+   ],
+   "challenges": [
+    "E0074"
+   ],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 14,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0084": {
+   "id": "E0084",
+   "kind": "law",
+   "title": "Worker port: 12 conformance rules; the checker never asks the worker",
+   "statement": "Change to E0074: a worker is one transport behind the Noca adapter that must pass 12 black-box rules, and AURORA's checker reads the source file itself (the old core asked the worker, so a lying worker's wrong '9 days' message went Done), while the stand-in now refuses respond and resume on ended tasks as NOCA's source does (before, a second resume repeated the tool and a stopped task went on). On the unchanged master 6 of 62 new tests fail; changed, both the stand-in and a generator-shaped second stub pass every rule, each of 15 broken workers is caught on both shapes, all tests give 578 passed, 10 skipped with either worker, the 52-point kill sweep ends the same with either, and 61 of 61 planted breaks are caught. Limits: no real NOCA run (its recorded envelopes pass only the shape rules); a denial that ends failed, as NOCA's recording does, ends the job failed with 0 messages where the stand-in ends Done; effects are observed from a list the stubs report, so a real worker needs a sink outside it; MOCKED labels still name MockNoca when the stub is swapped in.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w0f25/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r014/w0f25/run.sh (about 4 minutes; temp copy of the E0074 master plus CHANGES.txt). Planted breaks: add the argument breaks (about 10 minutes), or see breaks_a.out and breaks_b.out; diff in core.diff."
+   },
+   "builds_on": [
+    "E0074",
+    "E0065",
+    "E0072"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 14,
+   "gate": "G3",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 7,
-   "role": "MICRO",
-   "text": "Slot 3 done: merger applies bench/r007/wfab7/CHANGES.txt. Next: read the unread permissive candidates for integrations, artifacts, and settings before rejecting reuse."
-  },
-  {
-   "round": 7,
-   "role": "MICRO",
-   "text": "Slots 1-4 closed in bench/r007/w3ebb/master; merger: copy master/constitution.md over bench/spec/constitution.md. DECISION: should aur.gate be fixed on?"
-  },
-  {
-   "round": 7,
-   "role": "EXP",
-   "text": "Slot 2 done: merger applies bench/r007/we3f6/CHANGES.txt on the r006 w0b7a master. Next: type and range checks in Settings.set, and an unlock."
-  },
-  {
-   "round": 7,
-   "role": "EXP",
-   "text": "Slot 1 done: merger applies bench/r007/w5020/CHANGES.txt (3 files). Next: align mockup job.created, setting.changed, and demo record payloads with the typed shapes."
-  },
-  {
-   "round": 7,
-   "role": "THEO",
-   "text": "Slot 2 done: merger applies bench/r007/wa292/CHANGES.txt onto w0b7a master (model entry E0033). Next: get() should read part-owned settings from the part."
-  },
-  {
-   "round": 7,
-   "role": "THEO",
-   "text": "Slot 4 done; merger applies bench/r007/w5753/CHANGES.txt. Next: check other adapters for rewrite or wire-format gaps over sockets; the network role proxy is still unbuilt."
-  },
   {
    "round": 8,
    "role": "MICRO",
@@ -2115,6 +2223,36 @@
    "round": 13,
    "role": "THEO",
    "text": "Slot 2 done on E0067: merger takes bench/r013/wd55c/CHANGES.txt. If E0072 is also merged, branch its refuse-only code on aur.worker_answer. Owner must pick the value and what a job's scope is."
+  },
+  {
+   "round": 14,
+   "role": "MICRO",
+   "text": "Closed all 4 trunk slots in bench/r014/w7404/master (mocks). Open: real NOCA, Buzz, OpenShell not run; owner to confirm budget warns past 80 (spec) not at 80."
+  },
+  {
+   "round": 14,
+   "role": "MICRO",
+   "text": "Slot 2: merger applies bench/r014/w493f/CHANGES.txt to E0074. Gap for slot 1: the Decide card has Approve only, no Reject button (owner wants manual reject); logo.png is not served."
+  },
+  {
+   "round": 14,
+   "role": "EXP",
+   "text": "Slot 2: merger applies bench/r014/w87a2/CHANGES.txt (3 files) to w50d3 master. Seen in screenshots, not fixed: the slice's Decide card has no padding; spec bench lacks logo.png."
+  },
+  {
+   "round": 14,
+   "role": "EXP",
+   "text": "Slot 4 closed: merger applies bench/r014/w964f/CHANGES.txt (change.diff) to the E0074 master. Owner: add a desktop budget setting and say what a run costs."
+  },
+  {
+   "round": 14,
+   "role": "THEO",
+   "text": "Slot 1 closed: take bench/r014/w97fb/master. Open: owner confirms job scope = exact call list; OpenShell egress deny; real NOCA and Buzz."
+  },
+  {
+   "round": 14,
+   "role": "THEO",
+   "text": "Slot 3 closed: merger applies bench/r014/w0f25/CHANGES.txt on E0074. Next: stand-in denial ends succeeded but NOCA's ends failed; decide if a denied request should fail the job."
   }
  ]
 }

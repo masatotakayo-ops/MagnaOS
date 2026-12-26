@@ -1,0 +1,7 @@
+FAILED tests/test_worker_port.py::test_conforms[W8_approval_runs_exactly_what_was_shown_once-standin]
+FAILED tests/test_worker_port.py::test_conforms[W10_stop_is_final-standin] - ...
+FAILED tests/test_worker_port.py::test_slice_reaches_done_with_either_worker[story.json-0-second]
+FAILED tests/test_worker_port.py::test_slice_reaches_done_with_either_worker[injection.json-1-second]
+FAILED tests/test_worker_port.py::test_slice_takes_a_worker_that_is_only_a_transport
+FAILED tests/test_worker_port.py::test_the_checker_does_not_ask_the_worker_for_the_facts
+6 failed, 56 passed in 4.02s

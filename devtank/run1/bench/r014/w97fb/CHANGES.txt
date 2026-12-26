@@ -1,0 +1,19 @@
+Master: master/ (complete). Base: E0074 (bench/r013/w50d3/master, copy in base/). Paths are inside the master.
+aurora_slice/hands.py : added : jailed worker port
+aurora_slice/worker_answer.py : added : three-value approval rule
+aurora_slice/core.py : changed : scope, journal, facts
+aurora_slice/desk.py : changed : link-safe effects
+aurora_slice/mocks.py : changed : worker code, outbox
+aurora_slice/restore.py : changed : old policy removed
+aurora_slice/bridge.js : changed : Reject button always
+aurora_contracts/settings.py : changed : default in-scope
+crash.py : added : kill sweep
+breaks_slice.py : changed : new planted breaks
+run.sh : changed : time note only
+tests/test_r14.py : added : merge tests
+tests/test_r14_crash.py : added : sweep as test
+tests/reject_check.js : added : browser Reject check
+tests/test_r13.py : changed : new default
+tests/test_slice.py : changed : sets approvable
+tests/test_slice_carried.py : changed : sets approvable
+tests/test_settings.py : changed : counts new setting

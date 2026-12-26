@@ -1,26 +1,30 @@
 [
  {
-  "line": "Hand the verified principal down to job and approval; a worker acts as its own agent principal, never as the asker.",
-  "from": "E0071"
+  "line": "Run the kill sweep again with a person rejecting and approving a worker's request; a clean-story sweep passes while recovery is broken.",
+  "from": "E0078"
  },
  {
-  "line": "Check approver against the same labels as asker, agent taint included; reading is not deciding.",
-  "from": "E0053"
- },
- {
-  "line": "Plant breaks, and first run the unbroken control: a broken test file makes every plant look caught.",
+  "line": "Every way a person's answer reaches a component goes into the Ledger first and is then read back, worker requests included.",
   "from": "E0065"
  },
  {
-  "line": "Separate old and new by running the same hostile code on both; count harm in the world, not replies.",
-  "from": "E0047"
+  "line": "A new default turns old tests red: set the old value in each test by name, never weaken the rule to keep them green.",
+  "from": "E0078"
  },
  {
-  "line": "Gate holds are not enough: remove every other route (network, disk, privilege), then offer one port.",
+  "line": "A held effect must die with its job; check this at approval time, not only when Decide is cleared.",
   "from": "E0072"
  },
  {
-  "line": "AURORA names the effect from the resolved path and operation; the caller's word never classifies.",
-  "from": "E0059"
+  "line": "Run a jailed worker inside the kill harness from the first line of recovery, or lost holds look like a product bug.",
+  "from": "E0077"
+ },
+ {
+  "line": "A planted break that survives is either a missing test or dead code: add the test or delete the code.",
+  "from": "E0065"
+ },
+ {
+  "line": "Check approve and reject with a second Member and the asker's agent, and require that nothing is recorded for them.",
+  "from": "E0053"
  }
 ]

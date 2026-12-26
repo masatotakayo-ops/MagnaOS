@@ -1,18 +1,14 @@
 [
  {
-  "line": "Try every gate rule with an agent caller carrying the asker's own id, so the kind check is the only thing stopping it.",
+  "line": "Try every gate rule with an agent caller carrying the asker's own id, so only the kind check stops it.",
   "from": "E0044"
  },
  {
-  "line": "To test a record, kill or refuse at every write and compare what it says: a sweep over all ledger lines found 6 bad points that chosen kill points missed.",
+  "line": "To test a record, kill or refuse at every write and compare what it says.",
   "from": "E0008"
  },
  {
-  "line": "Run one entry's new objects through the other's rule: parallel fixes built on an older base must be merged by topic, not by file copy.",
+  "line": "Parallel fixes on an older base merge by topic, not file copy: run one entry's objects through the other's rule.",
   "from": "E0068"
- },
- {
-  "line": "An approval must name its action; merge the stricter measured rule even when the master's tests rely on the looser one.",
-  "from": "E0067"
  }
 ]

@@ -1,0 +1,15 @@
+{
+ "mode": "replan",
+ "job": {
+  "id": "J1",
+  "state": "replan",
+  "evidence": [
+   "1 new message(s) in plant-leads",
+   "approved digest d563169a6c84, matching message(s) 1",
+   "source facts present: False"
+  ]
+ },
+ "shown": true,
+ "done": false,
+ "errors": []
+}

@@ -1,0 +1,52 @@
+diff -ru base/aurora_slice/core.py master/aurora_slice/core.py
+--- base/aurora_slice/core.py	2026-12-26 08:03:49.923737138 +0000
++++ master/aurora_slice/core.py	2026-12-26 08:04:22.262768742 +0000
+@@ -85,7 +85,7 @@
+         self.buzz_mock, self.mail_out = mocks.MockBuzz(), []
+         world = os.path.join(self.folder, "world")
+         self.hands_mock = MockHands(os.path.join(world, "project"))
+-        self.noca_mock.keep(world)
++        getattr(self.noca_mock, "keep", lambda _: None)(world)     # a real worker keeps itself
+         self.buzz_mock.keep(world)
+         self.noca_mock.hands = self._hands
+         self.channel = channel_of(self.story["group"])
+@@ -525,6 +525,11 @@
+             self._drop(i)
+ 
+     # ---- Checker
++    def source(self):
++        """AURORA's own read of the story's file. Never the worker: it is what is being checked."""
++        with open(os.path.join(self.story["folder"], self.story["file"])) as f:
++            return json.load(f)
++
+     def verify(self, job_id, approved_digest, before):
+         """Read the group back. Pass only if one new message of this agent is exactly what was approved
+         and says what the source file says. The checker reads the file itself, not the worker's copy."""
+@@ -537,7 +542,7 @@
+         same = [e for e in new if gates.digest("buzz.post", {"channel": self.channel, "text": e["content"]})
+                 == approved_digest]
+         try:
+-            facts = dict(self.noca_mock.source(), supplier=self.story["supplier"])
++            facts = dict(self.source(), supplier=self.story["supplier"])
+             said = bool(new) and all(re.search(r"(?<![\w.])%s(?!\w|\.\d)" % re.escape(str(facts[k])), new[0]["content"])
+                                      for k in self.story["facts"])
+         except (OSError, ValueError, KeyError, TypeError):
+@@ -603,5 +608,5 @@
+         jobs = ", ".join("%s is %s" % (j.id, j.state) for j in self.jobs.values()) or "no job"
+         waiting = "; ".join("%s: %s" % (k, v["title"]) for k, v in self.board.decide.items()) or "nothing"
+         return "%s | waiting: %s | group messages: %d | mails out: %d%s" % (
+-            jobs, waiting, len(self.buzz_mock.log), len(self.mail_out) + len(self.noca_mock.outbound),
++            jobs, waiting, len(self.buzz_mock.log), len(self.mail_out) + len(getattr(self.noca_mock, "outbound", ())),
+             " | air-gapped" if self.airgapped() else "")
+diff -ru base/aurora_slice/mocks.py master/aurora_slice/mocks.py
+--- base/aurora_slice/mocks.py	2026-12-26 08:03:49.923697065 +0000
++++ master/aurora_slice/mocks.py	2026-12-26 08:04:22.262885283 +0000
+@@ -49,6 +49,8 @@
+         data = {}
+         if cmd != "run" and task not in self.tasks:
+             return {"ok": False, "error": "no such task"}
++        if cmd in ("respond", "resume") and self.tasks[task]["status"] in ("succeeded", "failed", "stopped"):
++            return {"ok": False, "error": "terminal_task"}      # as NOCA: orchestrator.py:248, store.py:604
+         if cmd == "run":
+             for tool, args in self.acts:          # no request, no pause: it just tries
+                 self.hands(task, tool, args)

@@ -1,0 +1,3 @@
+aurora_slice/browser_check.js : theme, pixels, drawn
+tests/test_l3_looks.py : added, four looks
+run.sh : test timeout 500

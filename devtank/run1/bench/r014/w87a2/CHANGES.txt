@@ -1,0 +1,3 @@
+tests/test_l3_themes.py   added: six-look browser test
+aurora_slice/browser_check.js   changed: theme, sky, contrast
+run.sh   changed: timeout 280 to 500

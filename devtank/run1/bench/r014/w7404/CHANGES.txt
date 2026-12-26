@@ -1,0 +1,27 @@
+Files ../../r013/w50d3/master/README.md and master/README.md differ
+Only in ../../r013/w50d3/master/aurora_contracts: __pycache__
+Only in ../../r013/w50d3/master/aurora_contracts/adapters: __pycache__
+Files ../../r013/w50d3/master/aurora_contracts/settings.py and master/aurora_contracts/settings.py differ
+Only in ../../r013/w50d3/master/aurora_slice: __pycache__
+Files ../../r013/w50d3/master/aurora_slice/bridge.js and master/aurora_slice/bridge.js differ
+Files ../../r013/w50d3/master/aurora_slice/browser_check.js and master/aurora_slice/browser_check.js differ
+Files ../../r013/w50d3/master/aurora_slice/core.py and master/aurora_slice/core.py differ
+Files ../../r013/w50d3/master/aurora_slice/desk.py and master/aurora_slice/desk.py differ
+Only in master/aurora_slice: hands.py
+Files ../../r013/w50d3/master/aurora_slice/mocks.py and master/aurora_slice/mocks.py differ
+Files ../../r013/w50d3/master/aurora_slice/restore.py and master/aurora_slice/restore.py differ
+Only in master/aurora_slice: worker_answer.py
+Files ../../r013/w50d3/master/breaks_slice.py and master/breaks_slice.py differ
+Only in master: double.py
+Files ../../r013/w50d3/master/run.sh and master/run.sh differ
+Only in master/tests: test_budget.py
+Only in master/tests: test_conformance.py
+Only in master/tests: test_evidence.py
+Only in master/tests: test_hands.py
+Files ../../r013/w50d3/master/tests/test_l3.py and master/tests/test_l3.py differ
+Files ../../r013/w50d3/master/tests/test_r13.py and master/tests/test_r13.py differ
+Files ../../r013/w50d3/master/tests/test_settings.py and master/tests/test_settings.py differ
+Files ../../r013/w50d3/master/tests/test_slice.py and master/tests/test_slice.py differ
+Files ../../r013/w50d3/master/tests/test_slice_carried.py and master/tests/test_slice_carried.py differ
+Only in master/tests: test_worker_answer.py
+Only in master/tools: probe_r14.py

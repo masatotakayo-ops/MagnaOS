@@ -1,0 +1,8 @@
+>               raise perm.Refused(why)
+E               aurora_contracts.permissions.Refused: that is outside this job's scope; it can only be refused
+
+aurora_slice/worker_answer.py:45: Refused
+=========================== short test summary info ============================
+FAILED tests/test_slice.py::test_control_an_approved_instruction_does_leave
+FAILED tests/test_slice_carried.py::test_limit_a_worker_tool_approval_binds_the_request_id_not_the_bytes
+2 failed, 557 passed, 10 skipped in 121.63s (0:02:01)

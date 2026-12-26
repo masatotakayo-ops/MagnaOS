@@ -1,0 +1,68 @@
+{
+ "cell": "c005",
+ "round": 14,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Run the kill sweep again with a person rejecting and approving a worker's request; a clean-story sweep passes while recovery is broken.",
+   "from": "E0078"
+  },
+  {
+   "line": "Every way a person's answer reaches a component goes into the Ledger first and is then read back, worker requests included.",
+   "from": "E0065"
+  },
+  {
+   "line": "A new default turns old tests red: set the old value in each test by name, never weaken the rule to keep them green.",
+   "from": "E0078"
+  },
+  {
+   "line": "A held effect must die with its job; check this at approval time, not only when Decide is cleared.",
+   "from": "E0072"
+  },
+  {
+   "line": "Run a jailed worker inside the kill harness from the first line of recovery, or lost holds look like a product bug.",
+   "from": "E0077"
+  },
+  {
+   "line": "A planted break that survives is either a missing test or dead code: add the test or delete the code.",
+   "from": "E0065"
+  },
+  {
+   "line": "Check approve and reject with a second Member and the asker's agent, and require that nothing is recorded for them.",
+   "from": "E0053"
+  }
+ ],
+ "read": [
+  "E0061",
+  "E0065",
+  "E0072",
+  "E0073",
+  "E0074",
+  "E0075",
+  "E0077",
+  "E0078"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: one slice, scope-only default, Reject, recovery repaired",
+   "statement": "One master from E0074 carries Replan, recovery, the jailed one-port worker, and the three-value setting with default in-scope (exact calls listed on the job, empty), with a Reject button on every held item; unchanged, E0074 recovers only 70 of 86 kill points when a worker request is rejected, closes an empty facts list as done, and lets the asker send the poisoned forward. Repaired, all 57, 88, 90, and 71 kill points (clean, reject, approve, jailed; real Ed25519) end as an unbroken run, as do 1453 double kills; 547 tests pass with 10 skips on an empty HOME, and planted breaks are caught 80 of 80 (slice) and 171 of 171 (contracts). All on mocks: Linux namespaces as root stand in for OpenShell, NOCA's own command line is not covered, and what counts as a job's scope is still the owner's call.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w97fb/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w97fb; control on E0074: sh control.sh (about 1 min); one command: sh master/run.sh nobreaks (about 4 min, root); kill sweep: cd master && python3 crash.py --story reject --single (also clean, approve, jail); double: add --stand-in-signature --step 3 without --single; breaks: python3 breaks_slice.py 0 42, then 42 62, 62 80 (up to 5 min each); contracts: from a copy of master, python3 <w97fb>/plants.py 0 90, then 90 171. List: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0074",
+    "E0073",
+    "E0075",
+    "E0077",
+    "E0078"
+   ],
+   "challenges": [
+    "E0074"
+   ]
+  }
+ ],
+ "note": "Slot 1 closed: take bench/r014/w97fb/master. Open: owner confirms job scope = exact call list; OpenShell egress deny; real NOCA and Buzz."
+}

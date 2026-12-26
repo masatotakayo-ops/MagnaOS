@@ -1,30 +1,30 @@
 [
  {
-  "line": "A held item is a token waiting to be minted: police the place the yes is used, not only the button.",
+  "line": "A held yes is policed where it is used: test a second use and a use after stop on the worker itself.",
   "from": "E0042"
  },
  {
-  "line": "Run the unchanged master first; the baseline shows which clause the change must add.",
+  "line": "Run the new test on the unchanged master first; each baseline failure names a clause to add.",
   "from": "E0065"
  },
  {
-  "line": "When the owner has not decided, make it one setting, default to today's behaviour, test every value.",
-  "from": "E0065"
- },
- {
-  "line": "Check a stand-in's request shape against what the real component printed.",
+  "line": "A stand-in must refuse what the real component refuses; read its source and recorded output, not only shapes.",
   "from": "E0006"
  },
  {
-  "line": "Plant one break per clause; a backstop can mask the front check, so test what only the front records.",
+  "line": "Judge a swappable part from outside: a second implementation with another shape finds hidden couplings.",
   "from": "E0054"
  },
  {
-  "line": "Record who tried on a refused approval, and drop the unused yes.",
-  "from": "E0059"
+  "line": "Plant one break per clause, on both implementations, so no backstop in one hides a weak rule.",
+  "from": "E0054"
  },
  {
-  "line": "A worker's own request is judged by AURORA's record of it, and an unseen request fails closed.",
+  "line": "AURORA reads its own evidence; a checker that asks the checked party for facts fails open.",
   "from": "E0072"
+ },
+ {
+  "line": "Swap test doubles from the test harness, child processes included, so the product files stay untouched.",
+  "from": "E0077"
  }
 ]

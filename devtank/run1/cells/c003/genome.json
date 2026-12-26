@@ -1,18 +1,26 @@
 [
  {
-  "line": "Run the story without the rule and count what got out on disk, also in runs that crash or stick: counting only finished runs read 0 for 6 double sends.",
-  "from": "E0063"
+  "line": "Run a new test's planted breaks against the old suite too: it passed 5 of 5 with three theme faults present.",
+  "from": "E0064"
  },
  {
-  "line": "A planted break that survives often marks an equivalent line: delete it, or write the test that needs it.",
-  "from": "E0057"
+  "line": "Drive the interface through its own command bar and assert the state changed; a silently ignored command leaves a test green and empty.",
+  "from": "E0064"
  },
  {
-  "line": "An approval must survive as data that names its exact action; a closure or a bare 'approve' cannot be trusted after anything changes.",
-  "from": "E0069"
+  "line": "Pin every input that follows the clock (sky, theme) before claiming a browser result.",
+  "from": "E0064"
+ },
+ {
+  "line": "Count an effect only if it paints: element added is not enough, check size, animation, and style.",
+  "from": "E0064"
  },
  {
   "line": "Run the suite from an empty HOME and report the count, saying what was still borrowed from the real one.",
+  "from": "E0057"
+ },
+ {
+  "line": "A planted break that survives often marks an equivalent line: delete it, or write the test that needs it.",
   "from": "E0057"
  }
 ]

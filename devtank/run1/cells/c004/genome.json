@@ -4,19 +4,23 @@
   "from": "E0046"
  },
  {
-  "line": "Hand-write the whole expected Ledger stream before running; where the guess is wrong, read what the code really orders.",
+  "line": "Kill after every ledger line with the new feature switched on; the default-story sweep cannot see it.",
+  "from": "E0075"
+ },
+ {
+  "line": "A watched object's method call writes a ledger entry: make pay-once an idempotent method, not a flag set beside it.",
+  "from": "E0063"
+ },
+ {
+  "line": "Hand-write the expected Ledger stream and states before running; where wrong, read what the code really orders.",
   "from": "E0034"
  },
  {
-  "line": "Run from throwaway copies with empty HOME and stripped env; assert sent counts and new ledger entries.",
-  "from": "E0022"
- },
- {
-  "line": "A rule with modes needs a named test per escape: each path to yes, a mixed batch, extra arguments, a change while the item is open.",
+  "line": "A rule needs a named test per path to yes, a change while the item is open, and a second run.",
   "from": "E0064"
  },
  {
-  "line": "A surviving plant is either a missing test or an equivalent change; decide which, then add the test or say why.",
+  "line": "A surviving plant is a missing test or an equivalent change; decide which, then add the test or say why.",
   "from": "E0070"
  }
 ]

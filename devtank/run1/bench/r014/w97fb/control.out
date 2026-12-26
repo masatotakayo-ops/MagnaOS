@@ -1,0 +1,18 @@
+== E0074: kill sweep with a rejected worker request
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 86 kill points
+single kill: 86 points, 70 end as the unbroken run
+  killed at 41: ["KeyError: 'D2'"]
+  killed at 42: ["KeyError: 'D2'"]
+  killed at 49: ['Refused: nothing to decide']
+  killed at 50: ['Refused: nothing to decide']
+  killed at 51: ['Refused: that job is running now']
+  killed at 52: ['Refused: that job is running now']
+  killed at 53: ['Refused: that job is running now']
+  killed at 54: ['Refused: that job is running now']
+  killed at 55: ['Refused: that job is running now']
+  killed at 56: ['Refused: that job is running now']
+  killed at 57: ['Refused: that job is running now']
+  killed at 58: ['Refused: that job is running now']
+E0074, empty facts list: done messages 1
+E0074, default setting, asker approves the poisoned request: sent outside 1
+E0074 Reject buttons in bridge.js: 0

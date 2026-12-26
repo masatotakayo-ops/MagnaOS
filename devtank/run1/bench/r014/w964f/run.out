@@ -1,0 +1,33 @@
+== control, unchanged base
+job done | worker runs 1 | files written 1 | group messages 1 | spent 0.0 | budget events []
+== control, changed copy
+refused: desktop budget: cost 30, left 20; nothing was run
+refused: 0 decisions match; name one
+job queued | worker runs 0 | files written 0 | group messages 0 | spent 0.0 | budget events ['policy.block']
+== planted breaks
+plants caught 19 of 19
+== kill sweep, budget story
+kill points 54, ending 'done 1 2 2 1 spent 96.0 warns 1': 54
+== contract plants on job.py (check.py --only job)
+job                        test_job              9       7 of 7
+permissions                test_permissions     42       0 of 0
+settings                   test_settings       125       0 of 0
+specs                      test_specs            6       0 of 0
+tests passed: 532 of 542; contracts: 21; breaks caught: 7 of 7
+RESULT: PASS
+== all tests, empty HOME
+........................................................................ [ 13%]
+.........................................................ssssssssss..... [ 26%]
+........................................................................ [ 39%]
+........................................................................ [ 53%]
+........................................................................ [ 66%]
+........................................................................ [ 79%]
+........................................................................ [ 92%]
+......................................                                   [100%]
+532 passed, 10 skipped in 104.65s (0:01:44)
+== story, default budgets
+       J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0
+       J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0
+SAY    lena: approve the send
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0
+LEDGER 53 entries in /tmp/aurora-ledger-bzei9z8h: VERIFIED

@@ -1,0 +1,295 @@
+{
+ "mode": "naive",
+ "look": null,
+ "shots": {},
+ "held": {
+  "card": false
+ },
+ "ended": null,
+ "obs": {
+  "events": [
+   {
+    "type": "job.created",
+    "data": {
+     "id": "J1"
+    }
+   },
+   {
+    "type": "decision.needed",
+    "data": {
+     "id": "D1",
+     "title": "Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads",
+     "body": "",
+     "source": "gate"
+    }
+   },
+   {
+    "type": "decision.done",
+    "data": {
+     "id": "D1",
+     "outcome": "approved",
+     "by": "lena"
+    }
+   },
+   {
+    "type": "worker.started",
+    "data": {
+     "id": "J1",
+     "name": "yield-analyst"
+    }
+   },
+   {
+    "type": "worker.step",
+    "data": {
+     "id": "J1",
+     "index": 1,
+     "total": 2,
+     "label": "Read the source file"
+    }
+   },
+   {
+    "type": "worker.step",
+    "data": {
+     "id": "J1",
+     "index": 2,
+     "total": 2,
+     "label": "Write the message"
+    }
+   },
+   {
+    "type": "worker.held",
+    "data": {
+     "id": "J1",
+     "effect": "Send to plant-leads"
+    }
+   },
+   {
+    "type": "decision.needed",
+    "data": {
+     "id": "D2",
+     "title": "Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.",
+     "body": "Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.",
+     "source": "gate"
+    }
+   },
+   {
+    "type": "decision.done",
+    "data": {
+     "id": "D2",
+     "outcome": "approved",
+     "by": "lena"
+    }
+   },
+   {
+    "type": "worker.released",
+    "data": {
+     "id": "J1"
+    }
+   },
+   {
+    "type": "worker.done",
+    "data": {
+     "id": "J1"
+    }
+   },
+   {
+    "type": "verify.pass",
+    "data": {
+     "id": "J1"
+    }
+   }
+  ],
+  "bell": 2,
+  "glow": [],
+  "sweep": [
+   {
+    "win": null,
+    "hasJob": false,
+    "bar": true
+   }
+  ],
+  "drawn": [
+   {
+    "cls": "chor-ring",
+    "ok": true
+   },
+   {
+    "cls": "chor-ring",
+    "ok": true
+   },
+   {
+    "cls": "chor-sweep",
+    "ok": true
+   }
+  ]
+ },
+ "sentBefore": 0,
+ "sentAfter": 1,
+ "job": {
+  "id": "J1",
+  "state": "done",
+  "evidence": [
+   "1 new message(s) in plant-leads",
+   "approved digest d563169a6c84, matching message(s) 1",
+   "source facts present: True"
+  ]
+ },
+ "chainOk": true,
+ "ledger": [
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "mock",
+    "act": "stands in",
+    "obj": "NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, Incus, or macOS)"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "mock",
+    "act": "stands in",
+    "obj": "language model (a fixed template over the source file)"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "mock",
+    "act": "stands in",
+    "obj": "Buzz relay (in memory, no event signatures)"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "mock",
+    "act": "stands in",
+    "obj": "mail server (a list in memory)"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "mock",
+    "act": "stands in",
+    "obj": "Keycloak (tokens signed by a key made at start; the RS256 check is the real one)"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "mock",
+    "act": "stands in",
+    "obj": "air-gap network policy (a Python audit hook; a real server needs a firewall)"
+   }
+  },
+  {
+   "type": "job.created",
+   "data": {
+    "id": "J1"
+   }
+  },
+  {
+   "type": "decision.needed",
+   "data": {
+    "id": "D1",
+    "title": "Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads",
+    "body": "",
+    "source": "gate"
+   }
+  },
+  {
+   "type": "decision.done",
+   "data": {
+    "id": "D1",
+    "outcome": "approved",
+    "by": "lena"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "noca",
+    "act": "run",
+    "obj": "J1"
+   }
+  },
+  {
+   "type": "worker.started",
+   "data": {
+    "id": "J1",
+    "name": "yield-analyst"
+   }
+  },
+  {
+   "type": "worker.step",
+   "data": {
+    "id": "J1",
+    "index": 1,
+    "total": 2,
+    "label": "Read the source file"
+   }
+  },
+  {
+   "type": "worker.step",
+   "data": {
+    "id": "J1",
+    "index": 2,
+    "total": 2,
+    "label": "Write the message"
+   }
+  },
+  {
+   "type": "worker.held",
+   "data": {
+    "id": "J1",
+    "effect": "Send to plant-leads"
+   }
+  },
+  {
+   "type": "decision.needed",
+   "data": {
+    "id": "D2",
+    "title": "Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.",
+    "body": "Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.",
+    "source": "gate"
+   }
+  },
+  {
+   "type": "decision.done",
+   "data": {
+    "id": "D2",
+    "outcome": "approved",
+    "by": "lena"
+   }
+  },
+  {
+   "type": "worker.released",
+   "data": {
+    "id": "J1"
+   }
+  },
+  {
+   "type": "admin.action",
+   "data": {
+    "cat": "buzz",
+    "act": "post",
+    "obj": "plant-leads"
+   }
+  },
+  {
+   "type": "worker.done",
+   "data": {
+    "id": "J1"
+   }
+  },
+  {
+   "type": "verify.pass",
+   "data": {
+    "id": "J1"
+   }
+  }
+ ],
+ "errors": []
+}

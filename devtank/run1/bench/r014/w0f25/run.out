@@ -1,0 +1,36 @@
+== BASELINE: new tests on the unchanged master (6 failures expected)
+FAILED tests/test_worker_port.py::test_conforms[W8_approval_runs_exactly_what_was_shown_once-standin]
+FAILED tests/test_worker_port.py::test_conforms[W10_stop_is_final-standin] - ...
+FAILED tests/test_worker_port.py::test_slice_reaches_done_with_either_worker[story.json-0-second]
+FAILED tests/test_worker_port.py::test_slice_reaches_done_with_either_worker[injection.json-1-second]
+FAILED tests/test_worker_port.py::test_slice_takes_a_worker_that_is_only_a_transport
+FAILED tests/test_worker_port.py::test_the_checker_does_not_ask_the_worker_for_the_facts
+6 failed, 56 passed in 3.60s
+== changed: worker port tests
+..............................................................           [100%]
+62 passed in 4.35s
+== changed: all tests, stand-in worker
+........................................................................ [ 97%]
+............                                                             [100%]
+578 passed, 10 skipped in 109.58s (0:01:49)
+== changed: all tests, second-shape stub
+........................................................................ [ 97%]
+............                                                             [100%]
+578 passed, 10 skipped in 113.88s (0:01:53)
+== kill sweep, stand-in
+kill points: 52, same end as an unbroken run: 52
+== kill sweep, second stub
+kill points: 52, same end as an unbroken run: 52
+== story, second stub
+SAY    lena: approve the start
+       J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0
+SAY    lena: approve the send
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0
+CHECK  1 new message(s) in plant-leads; approved digest d563169a6c84, matching message(s) 1; source facts present: True
+LEDGER 52 entries in /tmp/tmp.D2GcCc7sdw/s: VERIFIED
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, Incus, or macOS)
+MOCKED language model (a fixed template over the source file)
+MOCKED Buzz relay (in memory, no event signatures)
+MOCKED mail server (a list in memory)
+MOCKED Keycloak (tokens signed by a key made at start; the RS256 check is the real one)
+MOCKED air-gap network policy (a Python audit hook; a real server needs a firewall)

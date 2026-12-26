@@ -1,0 +1,4 @@
+E   AssertionError: assert {'theme': None, 'classes': []} == {'theme': 'ks...'classes': []}
+/tmp/tmpanona27q/m/tests/test_l3_themes.py:33: AssertionError: assert {'theme': None, 'classes': []} == {'theme': 'ks...'classes': []}
+FAILED tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[ksa-day]
+1 failed, 5 deselected in 21.85s

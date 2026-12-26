@@ -1,0 +1,5 @@
+aurora_contracts/job.py: afford, idempotent spend
+aurora_slice/core.py: check, pay first
+tests/test_budget.py: added budget tests
+tests/test_job.py: warn at 80
+breaks.py: retarget two plants

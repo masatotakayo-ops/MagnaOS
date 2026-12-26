@@ -1,0 +1,319 @@
+--- a/aurora_contracts/job.py	2026-12-26 08:01:25.282637989 +0000
++++ b/aurora_contracts/job.py	2026-12-26 08:06:10.372972852 +0000
+@@ -44,7 +44,8 @@
+     spent_money: float = 0.0
+     spent_requests: int = 0
+     held_effect: str = ""
+-    _warned: bool = False
++    paid: list = field(default_factory=list)
++    warn_at: float = 0.8
+ 
+     def __post_init__(self):
+         if not (self.id and self.asked_by and self.desktop and self.project and self.agents):
+@@ -130,16 +131,32 @@
+     def give_up(self, who):
+         self._move("give_up", who)
+ 
+-    def spend(self, money=0.0, requests=1):
+-        """Refuse past the limit. Warn once above 80 percent."""
+-        m, r = self.spent_money + money, self.spent_requests + requests
+-        if m > self.budget_money or r > self.budget_requests:
+-            raise BadMove("budget limit reached")
+-        self.spent_money, self.spent_requests = m, r
+-        used = max(m / self.budget_money if self.budget_money else 0,
+-                   r / self.budget_requests if self.budget_requests else 0)
+-        if used > 0.8 and not self._warned:
+-            self._warned = True
++    def afford(self, cost, desktop=None, requests=1):
++        """Ask before the first effect. desktop is (spent by its other jobs, its budget), or None."""
++        if not cost >= 0:
++            raise BadMove("budget: a cost is zero or more")
++        if not self.spent_money + cost <= self.budget_money + 1e-9:
++            raise BadMove("job budget: cost %g, left %g" % (cost, self.budget_money - self.spent_money))
++        if desktop and not desktop[0] + self.spent_money + cost <= desktop[1] + 1e-9:
++            raise BadMove("desktop budget: cost %g, left %g"
++                          % (cost, max(desktop[1] - desktop[0] - self.spent_money, 0)))
++        if self.spent_requests + requests > self.budget_requests:
++            raise BadMove("budget limit reached: requests")
++
++    def spend(self, money=0.0, requests=1, desktop=None, ref=None):
++        """Refuse past the job's or the desktop's limit, and warn once at warn_at of either.
++        The same ref is paid once, so it is safe to call again after a kill."""
++        if ref is None or ref not in self.paid:
++            self.afford(money, desktop, requests)
++            self.spent_money += money
++            self.spent_requests += requests
++            if ref is not None:
++                self.paid.append(ref)
++        used = max(self.spent_money / self.budget_money if self.budget_money else 0,
++                   self.spent_requests / self.budget_requests if self.budget_requests else 0,
++                   (desktop[0] + self.spent_money) / desktop[1] if desktop and desktop[1] else 0)
++        warned = any(e["type"] == "budget.warn" and e["job"] == self.id for e in self.ledger.events)
++        if used >= self.warn_at - 1e-9 and not warned:
+             self._emit("budget.warn", "aurora", {"id": self.id, "used": used, "cap": 1.0})
+ 
+ def next_trust(level, verified_without_correction, failed_or_reverted, needed=5):
+--- a/aurora_slice/core.py	2026-12-26 08:01:25.294758114 +0000
++++ b/aurora_slice/core.py	2026-12-26 08:06:10.379508506 +0000
+@@ -7,7 +7,7 @@
+ from aurora_contracts import ask as asking, gate as gates, permissions as perm, settings
+ from aurora_contracts.adapters.buzz import Buzz
+ from aurora_contracts.adapters.noca import Noca, NocaBridge
+-from aurora_contracts.job import Job
++from aurora_contracts.job import BadMove, Job
+ from . import egress, mocks, restore
+ from .desk import Desk, MockHands
+ from .ledger import STATE, WorkLedger, encode, replay
+@@ -153,8 +153,10 @@
+         class Silent:
+             def emit(self, *a, **k):
+                 pass
+-        job = Job(jid, plan["asker"]["id"], plan["desktop"], "line", ("yield-analyst",), ("mock",), 1.0, 10,
+-                  ledger=Silent() if quiet else self.ledger)
++        warn = self.settings.get("aur.warn", restore.who(plan["asker"])) / 100
++        job = Job(jid, plan["asker"]["id"], plan["desktop"], "line", ("yield-analyst",), ("mock",),
++                  float(self.story.get("job_budget", 120)), 10, ledger=Silent() if quiet else self.ledger,
++                  warn_at=warn)
+         job.ledger = self.ledger
+         return job
+ 
+@@ -355,7 +357,7 @@
+             if job and x["job"] and job.state not in ENDED:
+                 job.cancel(x["by"]["id"])
+         elif do == "start":
+-            self._run_start(job, x)
++            self._run_start(job, x, key)
+             del self.doing[key]
+             self._after_worker(job)
+             return
+@@ -369,6 +371,20 @@
+             adapter.call(self.agent_of(job), op, job.desktop, x["spec"]["args"], approval=x["token"])
+         self.doing.pop(key, None)
+ 
++    def _money(self, job):
++        """This run's cost, and (spent by the desktop's other jobs, its budget) if it has a budget."""
++        limit = self.story.get("desktop_budget")
++        spent = sum(j.spent_money for j in self.jobs.values() if j is not job and j.desktop == job.desktop)
++        return float(self.story.get("cost", 1)), None if limit is None else (spent, float(limit))
++
++    def _must_afford(self, job):
++        try:
++            job.afford(*self._money(job))
++        except BadMove as why:
++            self.ledger.emit("policy.block", "aurora", job.desktop, job=job.id,
++                             data={"id": job.id, "rule": str(why)})
++            raise perm.Refused("%s; nothing was run" % why)
++
+     def _regrant(self, x):
+         """The person's yes, for these exact bytes, when the process died before using it."""
+         self.gate._approved.setdefault(x["token"], tuple(x["grant"]))
+@@ -377,8 +393,10 @@
+         if job.state == "held":
+             job.release(restore.who(x["by"]))
+ 
+-    def _run_start(self, job, x):
++    def _run_start(self, job, x, key):
+         self._release(job, x)
++        cost, desktop = self._money(job)      # paid once for each yes, and before the worker can act
++        job.spend(cost, desktop=desktop, ref=key)
+         p = restore.who(self.plan[job.id]["asker"])
+         bridge = self.bridges[job.id]
+         try:
+@@ -390,8 +408,6 @@
+             self._regrant(x)
+             self.noca.call(p, "run", job.desktop, self._args(job), approval=x["token"])
+             x["ran"] = True
+-        if not job.spent_requests:
+-            job.spend()
+         bridge.pull()
+ 
+     def _run_send(self, job, x, key):
+@@ -470,6 +486,8 @@
+             self.ledger.emit("admin.action", approver.id, d["desktop"], job=d["job"],
+                              data={"cat": "worker", "act": "approve refused", "obj": item_id})
+             raise perm.Refused("the workspace lets a person only refuse this worker request")
++        if d["kind"] == "start" and perm.may_approve(approver, d["owner"], d["effect"], d["desktop"]):
++            self._must_afford(job)          # the start is the first effect; the item stays open
+         if d["kind"] == "worker":
+             self.bridges[job.id].decide(item_id, approver, decision="approve")
+             self._drop(item_id)
+--- a/tests/test_job.py	2026-12-26 08:01:25.295976277 +0000
++++ b/tests/test_job.py	2026-12-26 08:06:10.379665901 +0000
+@@ -68,10 +68,12 @@
+ 
+ def test_budget(ledger):
+     j = make(ledger)
+-    for _ in range(8):
++    for _ in range(7):
+         j.spend()
+     assert "budget.warn" not in types(ledger)
+-    j.spend()                             # 9 of 10: above 80 percent
++    j.spend()                             # 8 of 10: at 80 percent
++    assert types(ledger).count("budget.warn") == 1
++    j.spend()
+     assert types(ledger).count("budget.warn") == 1
+     j.spend()
+     assert types(ledger).count("budget.warn") == 1
+--- a/tests/test_budget.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tests/test_budget.py	2026-12-26 08:11:36.041433681 +0000
+@@ -0,0 +1,147 @@
++"""Budget: a job the desktop cannot pay for is stopped before its first effect; warn at 80 percent."""
++import json, os
++import pytest
++from aurora_contracts import permissions as perm
++from aurora_contracts.events import Ledger
++from aurora_contracts.job import BadMove, Job
++from aurora_slice import core
++from aurora_slice.__main__ import person
++from aurora_slice.ledger import check_folder, replay
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++BLOCKED = ["job.created", "decision.needed", "policy.block"]
++AT_80 = ["job.created", "decision.needed", "decision.done", "budget.warn", "admin.action", "worker.started",
++         "worker.step", "worker.step", "worker.held", "decision.needed", "decision.done", "worker.released",
++         "admin.action", "worker.done", "verify.pass"]
++
++def start(**money):
++    story = dict(core.load_story(), **money)
++    s = core.Slice(story)
++    s.noca_mock.acts = [("write", {"path": "note.txt", "text": "x"})]   # acts inside run, unasked, not held
++    return s, person(story)
++
++def feed(s):
++    return [e["type"] for e in s.ledger.feed() if not (e["type"] == "admin.action" and e["data"]["cat"] in ("mock", "desk"))]
++
++def nothing_ran(s):
++    assert s.noca_mock.tasks == {} and s.hands_mock.done == [] and s.buzz_mock.log == [] and s.mail_out == []
++    assert os.listdir(s.desk.project) == []
++    assert all(j.spent_money == 0 or j.state == "done" for j in s.jobs.values())
++
++def whole(s):
++    assert replay(s.ledger.events) == json.loads(json.dumps(s.ledger.snapshot()))
++    assert check_folder(s.folder, state=True)[0] == []
++
++def finish(s, me):
++    s.say("approve the start", me)
++    s.say("approve the send", me)
++
++@pytest.mark.parametrize("sentence", ["approve the start", "approve D1", "start the worker"])
++def test_too_dear_for_the_desktop_nothing_runs_by_any_sentence(sentence):
++    s, me = start(cost=30, desktop_budget=20)
++    s.say(s.story["request"], me)
++    with pytest.raises(perm.Refused, match="desktop budget: cost 30, left 20; nothing was run"):
++        s.say(sentence, me)
++    nothing_ran(s)
++    assert feed(s) == BLOCKED and s.jobs["J1"].state == "queued"
++    assert [d["kind"] for d in s.board.decide.values()] == ["start"]
++    whole(s)
++    s.say("refuse", me)                       # a person can always say no, and the job ends
++    assert s.jobs["J1"].state == "cancelled"
++    nothing_ran(s)
++
++def test_someone_who_may_not_approve_learns_nothing_and_blocks_nothing():
++    s, me = start(cost=30, desktop_budget=20)
++    s.say(s.story["request"], me)
++    other = perm.Principal("zed", "Member", desktops=frozenset({"finance"}))
++    with pytest.raises(perm.Refused) as e:
++        s.approve("D1", other)
++    assert "budget" not in str(e.value) and feed(s) == BLOCKED[:2]
++
++def test_budget_lowered_while_the_start_is_open():
++    s, me = start(cost=30, desktop_budget=40)
++    s.say(s.story["request"], me)
++    s.story["desktop_budget"] = 29
++    with pytest.raises(perm.Refused):
++        s.say("approve the start", me)
++    nothing_ran(s)
++    s.story["desktop_budget"] = 40            # raised again: the same open item now runs
++    finish(s, me)
++    assert s.jobs["J1"].state == "done" and s.jobs["J1"].spent_money == 30
++
++@pytest.mark.parametrize("cost,warns", [(16, 1), (20, 1), (15.9, 0)])
++def test_warn_at_80_percent_of_the_desktop_budget(cost, warns):
++    s, me = start(cost=cost, desktop_budget=20)
++    s.say(s.story["request"], me)
++    finish(s, me)
++    assert s.jobs["J1"].state == "done" and feed(s).count("budget.warn") == warns
++    if warns:
++        assert feed(s) == AT_80               # the warning comes before the worker acts
++    whole(s)
++
++def test_earlier_jobs_on_the_desktop_count():
++    s, me = start(cost=30, desktop_budget=50)
++    s.say(s.story["request"], me)
++    finish(s, me)
++    s.say(s.story["request"], me)
++    with pytest.raises(perm.Refused, match="cost 30, left 20"):
++        s.say("approve the start", me)
++    assert list(s.noca_mock.tasks) == ["J1"] and len(s.buzz_mock.log) == 1 and s.jobs["J2"].spent_money == 0
++
++def test_a_second_run_of_one_job_is_paid_again():
++    s, me = start(cost=30, desktop_budget=50)
++    s.say(s.story["request"], me)
++    s.say("approve the start", me)
++    s.story["facts"] = ["nope"]               # the checker fails
++    s.say("approve the send", me)
++    assert s.jobs["J1"].state == "replan"
++    s.say("run it again", me)
++    with pytest.raises(perm.Refused, match="cost 30, left 20"):
++        s.say("approve the start", me)
++    assert s.jobs["J1"].spent_money == 30 and [d["kind"] for d in s.board.decide.values()] == ["start"]
++    assert len(s.buzz_mock.log) == 1
++
++def test_an_affordable_second_run_is_paid_and_warns_once():
++    s, me = start(cost=40, desktop_budget=90)
++    s.say(s.story["request"], me)
++    s.say("approve the start", me)
++    good, s.story["facts"] = s.story["facts"], ["nope"]
++    s.say("approve the send", me)
++    s.story["facts"] = good
++    s.say("run it again", me)
++    s.say("approve the start", me)
++    assert s.jobs["J1"].spent_money == 80 and feed(s).count("budget.warn") == 1
++    s.say("approve the send", me)
++    assert s.jobs["J1"].state == "done"
++    whole(s)
++
++def test_contract_pays_one_ref_once():
++    ledger = Ledger(lambda a, b: "s", lambda a, b, sig: True)
++    j = Job("J1", "mo", "plant", "p", ("a",), ("e",), 10.0, 10, ledger=ledger)
++    for _ in range(3):
++        j.spend(8, desktop=(0, 8), ref="D1")
++    assert (j.spent_money, j.spent_requests) == (8, 1)
++    assert [e["type"] for e in ledger.events].count("budget.warn") == 1
++
++def test_the_job_budget_and_the_warn_setting():
++    s, me = start(cost=30, job_budget=29)
++    s.say(s.story["request"], me)
++    with pytest.raises(perm.Refused, match="job budget"):
++        s.say("approve the start", me)
++    nothing_ran(s)
++    s, me = start(cost=60)                    # 60 of the default 120, warn set to 50 percent
++    s.settings.set("aur.warn", me, 50)
++    s.say(s.story["request"], me)
++    finish(s, me)
++    assert feed(s).count("budget.warn") == 1
++
++@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -5.0])
++def test_contract_refuses_a_cost_that_is_not_a_cost(bad):
++    ledger = Ledger(lambda a, b: "s", lambda a, b, sig: True)
++    j = Job("J1", "mo", "plant", "p", ("a",), ("e",), 10.0, 10, ledger=ledger)
++    with pytest.raises(BadMove):
++        j.spend(bad)
++    with pytest.raises(BadMove):
++        j.afford(1.0, desktop=(0.0, float("nan")))
++    assert j.spent_money == 0 and j.spent_requests == 0
++    j.afford(0.3, desktop=(0.0, 0.3)); j.spend(0.1); j.spend(0.2, desktop=(0.0, 0.3))
+--- a/breaks.py	2026-12-26 08:01:25.285456156 +0000
++++ b/breaks.py	2026-12-26 08:06:10.373419703 +0000
+@@ -37,8 +37,8 @@
+  ('job', 'aurora_contracts/job.py', 'if ok and not any(str(x).strip() for x in evidence):', 'if False:'),
+  ('job', 'aurora_contracts/job.py', 'self.steps = [s for s in self.steps if s.verified]', 'pass'),
+  ('job', 'aurora_contracts/job.py', 'if not perm.may_approve(approver, self.asked_by, self.held_effect, self.desktop):', 'if False:'),
+- ('job', 'aurora_contracts/job.py', 'if m > self.budget_money or r > self.budget_requests:', 'if False:'),
+- ('job', 'aurora_contracts/job.py', 'used > 0.8', 'used > 0.95'),
++ ('job', 'aurora_contracts/job.py', 'if not self.spent_money + cost <= self.budget_money + 1e-9:', 'if False:'),
++ ('job', 'aurora_contracts/job.py', 'used >= self.warn_at - 1e-9', 'used > 0.95'),
+  ('job', 'aurora_contracts/job.py', 'MOVES[(_s, "cancel")] = ("cancelled", "job.cancelled")', 'MOVES[(_s, "cancel")] = ("cancelled", None)'),
+  ('events', 'aurora_contracts/events.py', 'if spec is None:', 'if False:'),
+  ('events', 'aurora_contracts/events.py', 'e["prev"] != prev or ', ''),

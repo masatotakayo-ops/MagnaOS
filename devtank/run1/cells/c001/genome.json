@@ -4,18 +4,6 @@
   "from": "E0049"
  },
  {
-  "line": "Every injected fault carries a met flag; a plant that fails to compile is not caught, so require pytest exit 1",
-  "from": "E0056"
- },
- {
-  "line": "Replay the Ledger after a state change and assert the named state, not only the event",
-  "from": "E0056"
- },
- {
-  "line": "Run the unchanged contract probe after a contract change and report where it breaks",
-  "from": "E0061"
- },
- {
   "line": "A checker that compares an empty list passes: require something was compared",
   "from": "E0062"
  }

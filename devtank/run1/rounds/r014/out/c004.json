@@ -1,0 +1,57 @@
+{
+ "cell": "c004",
+ "round": 14,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Run one control script on the unchanged base and the changed copy, and print what leaves in each.",
+   "from": "E0046"
+  },
+  {
+   "line": "Kill after every ledger line with the new feature switched on; the default-story sweep cannot see it.",
+   "from": "E0075"
+  },
+  {
+   "line": "A watched object's method call writes a ledger entry: make pay-once an idempotent method, not a flag set beside it.",
+   "from": "E0063"
+  },
+  {
+   "line": "Hand-write the expected Ledger stream and states before running; where wrong, read what the code really orders.",
+   "from": "E0034"
+  },
+  {
+   "line": "A rule needs a named test per path to yes, a change while the item is open, and a second run.",
+   "from": "E0064"
+  },
+  {
+   "line": "A surviving plant is a missing test or an equivalent change; decide which, then add the test or say why.",
+   "from": "E0070"
+  }
+ ],
+ "read": [
+  "E0074",
+  "E0075",
+  "E0063",
+  "E0073",
+  "E0078"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Budget stops a job before its first effect, warns at 80",
+   "statement": "Change to E0074: with desktop budget 20 and job cost 30, the unchanged master runs the worker, writes 1 file, sends 1 message and records 0 spend; changed, approving the start is refused with a signed policy.block and 0 worker runs, files, or messages, and budget.warn is raised once at 80 percent of the job or desktop budget, before the worker acts. 532 tests pass with 10 skips on an empty HOME, 19 of 19 new, 58 of 58 slice, and 7 of 7 job contract plants are caught, and kill sweeps end right at 54 of 54 (budgeted) and 53 of 53 (default) points. Limits: cost is a flat mock number from the story file, the desktop budget has no setting yet (aur.budget is not read), desktop spend counts only jobs in one ledger, a refused job stays open until a person denies it, and how the browser shows the two events was not tested.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w964f/run.sh",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w964f && sh run.sh   (about 4 minutes; output as in run.out; master sweep and 58 slice plants in regress.out: copy master/ and run python3 sweep.py and python3 breaks_slice.py)"
+   },
+   "builds_on": [
+    "E0074"
+   ],
+   "challenges": [
+    "E0074"
+   ]
+  }
+ ],
+ "note": "Slot 4 closed: merger applies bench/r014/w964f/CHANGES.txt (change.diff) to the E0074 master. Owner: add a desktop budget setting and say what a run costs."
+}

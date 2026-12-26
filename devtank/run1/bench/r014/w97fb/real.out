@@ -1,0 +1,12 @@
+== clean real Ed25519
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 57 kill points
+single kill: 57 points, 57 end as the unbroken run
+== reject real Ed25519
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 88 kill points
+single kill: 88 points, 88 end as the unbroken run
+== approve real Ed25519
+unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 90 kill points
+single kill: 90 points, 90 end as the unbroken run
+== jail real Ed25519
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 71 kill points
+single kill: 71 points, 71 end as the unbroken run

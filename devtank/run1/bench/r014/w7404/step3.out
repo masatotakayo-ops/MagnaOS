@@ -1,0 +1,8 @@
+>       with pytest.raises(perm.Refused):           # default: outside the job's scope, so no approval
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE Refused
+
+tests/test_hands.py:136: Failed
+=========================== short test summary info ============================
+FAILED tests/test_hands.py::test_the_story_still_finishes_and_a_person_releases_one_effect_at_a_time
+1 failed, 533 passed, 10 skipped in 125.91s (0:02:05)

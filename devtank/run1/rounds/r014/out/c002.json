@@ -1,0 +1,53 @@
+{
+ "cell": "c002",
+ "round": 14,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Measure what a person sees (pixels, drawn boxes), not only that a DOM node or event exists; plant a hidden or faint version to prove it.",
+   "from": "E0064"
+  },
+  {
+   "line": "Plant the defect your check claims to catch before trusting it: white on white passed until rounded corners were clipped out.",
+   "from": "E0064"
+  },
+  {
+   "line": "Try every gate rule with an agent caller carrying the asker's own id, so only the kind check stops it.",
+   "from": "E0044"
+  },
+  {
+   "line": "To test a record, kill or refuse at every write and compare what it says.",
+   "from": "E0008"
+  },
+  {
+   "line": "Parallel fixes on an older base merge by topic, not file copy: run one entry's objects through the other's rule.",
+   "from": "E0068"
+  },
+  {
+   "line": "An approval must name its action; merge the stricter measured rule.",
+   "from": "E0067"
+  }
+ ],
+ "read": [
+  "E0074",
+  "E0064"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "L3 passes in dark, light, and a second Scape",
+   "statement": "One change to E0074 (tests/test_l3_looks.py plus browser_check.js): theme and sky are typed as the mockup's own commands, and in Magna Signature night and day and Japan Scape day and night the story ends done with the same 12 events, bell, glow, and sweep are really drawn, and the Decide card's title, body, and Approve measure at least 3 to 1 on pixels. 21 L3 tests pass (532 passed, 10 skipped for the whole suite) and 4 of 4 planted look defects are caught, all 4 of which the old L3 tests pass. Limits: headless Chromium, 1440 by 900, mocks; no Reject button on the slice's Decide card was seen in any of the 4 screenshots.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w493f/plants.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w493f/master && python3 -m pytest -q -p no:cacheprovider tests/test_l3.py tests/test_l3_looks.py (about 90 to 140 s); then cd .. && python3 plants.py (about 2 min). Screenshots: bench/r014/w493f/out/grid.png. Changed files: bench/r014/w493f/CHANGES.txt"
+   },
+   "builds_on": [
+    "E0074",
+    "E0064"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2: merger applies bench/r014/w493f/CHANGES.txt to E0074. Gap for slot 1: the Decide card has Approve only, no Reject button (owner wants manual reject); logo.png is not served."
+}

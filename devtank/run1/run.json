@@ -8,7 +8,7 @@
  "gate": 2,
  "round": 14,
  "gate_round": 4,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -243,7 +243,7 @@
   "Make the budget contract stop a job before its first effect when the desktop's budget is lower than the job's cost, and raise budget.warn at 80 percent, with tests. Send it as one change with its test."
  ],
  "gate_fails": 0,
- "next_id": 79,
+ "next_id": 85,
  "lab": {
   "G1": [
    {
@@ -373,5 +373,8 @@
  "deferred_why": "Merge E0042's path-escape fix into the master: the AgentVerse file adapter must refuse any write that resolves outside the project, including through a dangling symlink, with a test against a real socket; also reconcile the three mockup event call sites that disagree with the typed payloads. Submit it as MASTER.",
  "handover_round": 8,
  "handovers": 2,
- "lead_master": "E0074"
+ "lead_master": "E0074",
+ "_round_problems": [
+  "6 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

@@ -1,0 +1,64 @@
+{
+ "cell": "c006",
+ "round": 14,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A held yes is policed where it is used: test a second use and a use after stop on the worker itself.",
+   "from": "E0042"
+  },
+  {
+   "line": "Run the new test on the unchanged master first; each baseline failure names a clause to add.",
+   "from": "E0065"
+  },
+  {
+   "line": "A stand-in must refuse what the real component refuses; read its source and recorded output, not only shapes.",
+   "from": "E0006"
+  },
+  {
+   "line": "Judge a swappable part from outside: a second implementation with another shape finds hidden couplings.",
+   "from": "E0054"
+  },
+  {
+   "line": "Plant one break per clause, on both implementations, so no backstop in one hides a weak rule.",
+   "from": "E0054"
+  },
+  {
+   "line": "AURORA reads its own evidence; a checker that asks the checked party for facts fails open.",
+   "from": "E0072"
+  },
+  {
+   "line": "Swap test doubles from the test harness, child processes included, so the product files stay untouched.",
+   "from": "E0077"
+  }
+ ],
+ "read": [
+  "E0074",
+  "E0065",
+  "E0072",
+  "E0077",
+  "E0078",
+  "E0042",
+  "E0006",
+  "E0054"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Worker port: 12 conformance rules; the checker never asks the worker",
+   "statement": "Change to E0074: a worker is one transport behind the Noca adapter that must pass 12 black-box rules, and AURORA's checker reads the source file itself (the old core asked the worker, so a lying worker's wrong '9 days' message went Done), while the stand-in now refuses respond and resume on ended tasks as NOCA's source does (before, a second resume repeated the tool and a stopped task went on). On the unchanged master 6 of 62 new tests fail; changed, both the stand-in and a generator-shaped second stub pass every rule, each of 15 broken workers is caught on both shapes, all tests give 578 passed, 10 skipped with either worker, the 52-point kill sweep ends the same with either, and 61 of 61 planted breaks are caught. Limits: no real NOCA run (its recorded envelopes pass only the shape rules); a denial that ends failed, as NOCA's recording does, ends the job failed with 0 messages where the stand-in ends Done; effects are observed from a list the stubs report, so a real worker needs a sink outside it; MOCKED labels still name MockNoca when the stub is swapped in.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w0f25/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r014/w0f25/run.sh (about 4 minutes; temp copy of the E0074 master plus CHANGES.txt). Planted breaks: add the argument breaks (about 10 minutes), or see breaks_a.out and breaks_b.out; diff in core.diff."
+   },
+   "builds_on": [
+    "E0074",
+    "E0065",
+    "E0072"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 3 closed: merger applies bench/r014/w0f25/CHANGES.txt on E0074. Next: stand-in denial ends succeeded but NOCA's ends failed; decide if a denied request should fail the job."
+}

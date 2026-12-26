@@ -1,0 +1,28 @@
+{
+ "cell": "c001",
+ "round": 14,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Probe the unchanged master for each way evidence can vanish, and write predictions before the first run", "from": "E0049"},
+  {"line": "A plant that survives may mean a second rule masks the test: isolate one rule per check, then re-plant", "from": "E0078"},
+  {"line": "After any hold path is added, try releasing it after cancel and after deny", "from": "E0077"},
+  {"line": "A rival implementation is judged by running its stronger test on the one in place, not by swapping code", "from": "E0075"},
+  {"line": "A checker that compares an empty list passes: require something was compared", "from": "E0062"}
+ ],
+ "read": ["E0073", "E0074", "E0075", "E0077", "E0078"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: merged G3 slice, dead-job holds closed, owner default in-scope",
+   "statement": "One slice on E0074 carries E0073's safe checker, E0077's jail and port, E0078's setting (default in-scope, Reject on every card), and passes E0075's double kill (806 of 806); it also closes a fault in E0074 where a cancelled or send-denied job still released 4 of 4 held effects, and closes the look (Signature dark and light, KSA Scape), worker conformance, and budget slots. On mocks: 585 tests pass with 10 skips on an empty HOME, 27 of 27 model rows pass (repair and owner-decision rows marked), and planted breaks are caught 71 of 71 (slice) and 171 of 171 (contracts).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r014/w7404/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r014/w7404 && python3 -B model.py (about 4.5 min, root on Linux, rewrites ledger.md). Tests only: sh check.sh. Fault probe before/after: python3 -B probe.py ../../r013/w50d3/master ; python3 -B probe.py $PWD/master. Slice breaks: cd master && python3 breaks_slice.py 0 36 ; 36 54 ; 54 71. Double kill: python3 double.py 1 2. Contract plants from a copy of master: python3 <w7404>/plants.py 0 90 ; 90 171. Document: ledger.md."
+   },
+   "builds_on": ["E0074", "E0073", "E0075", "E0077", "E0078"],
+   "challenges": ["E0074"]
+  }
+ ],
+ "note": "Closed all 4 trunk slots in bench/r014/w7404/master (mocks). Open: real NOCA, Buzz, OpenShell not run; owner to confirm budget warns past 80 (spec) not at 80."
+}
