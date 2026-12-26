@@ -1,0 +1,59 @@
+{
+ "cell": "c006",
+ "round": 19,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "State a refusal rule as a count invariant (one answer per attempt) and test it over every caller, route, and junk input.",
+   "from": "E0104"
+  },
+  {
+   "line": "A refusal can happen at the door or in the engine: cover both, and break each layer on its own.",
+   "from": "E0054"
+  },
+  {
+   "line": "A planted break must fail an assertion, not an import or syntax error: read the failure line before counting it.",
+   "from": "E0054"
+  },
+  {
+   "line": "Gating or recording an effect changes old assertions: run the whole suite and name each assertion you changed.",
+   "from": "E0092"
+  },
+  {
+   "line": "Before carrying another round's patch, list its files and check each one reached the output; a patch script can miss some.",
+   "from": "E0098"
+  },
+  {
+   "line": "After adding files or rows, run the old suite's directory walkers and regenerate the documents.",
+   "from": "E0030"
+  },
+  {
+   "line": "A held yes is spent once; a second try is a refusal and belongs on record.",
+   "from": "E0042"
+  }
+ ],
+ "read": [
+  "E0100",
+  "E0105",
+  "E0104"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Every yes or no ends as one signed Ledger answer",
+   "statement": "On a copy of E0105, a signed-in approve or deny now ends in exactly one Ledger answer, decision.done or approve.refused or deny.refused (engine and front door, caller text not copied): 68 refused tries leave 68 entries and change nothing, live on the staging stack 32 refused tries give 32 entries plus 2 door refusals, smoke 37 passed, 0 failed. All 138 failure rows carry 'Detected by' (51 with a signal today, 7 build-time, 80 to build; 45 of 46 traced signals fire); the suite gives 712 passed, 10 skipped, and 8 of 8 planted breaks fail a test. Limits: unsigned callers (401) are not recorded, refusals are not rate limited, two old test_budget assertions changed to expect the entry, restart check and Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/w5d58/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r019/w5d58 && sh build.sh (about 2 to 3 min, rebuilds master/ from E0105) && python3 plants.py && sh suite.sh a && sh suite.sh c; live: sh run.sh <project> (Docker, about 5 min, log live.txt); merge list CHANGES.txt; split test logs suite_a.txt, suite_b1.txt, suite_b2.txt, suite_c.txt"
+   },
+   "builds_on": [
+    "E0105",
+    "E0100",
+    "E0104"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1 closed: merger runs w5d58/build.sh or copies the CHANGES.txt files. Next: rate-limit refusal entries and push health and refusal signals to a person."
+}

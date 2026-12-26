@@ -1,0 +1,39 @@
+ Container r19c002-postgres-1 Healthy 
+ Container r19c002-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+===== desktops (21:14:26)
+PASS  three desktops from realm groups and the token, three jobs at once (3 jobs open at once on plant, finance, personal, all done, one new relay message each)
+PASS  each desktop, the personal one too, is closed to everyone else (17 calls refused with 403)
+PASS  a desktop added in Keycloak while the stack runs works with no code change (4 jobs open at once on quality, plant, finance, personal, all done, one new relay message each)
+PASS  the new desktop is closed to the others (lena, pete, and ada get 403)
+PASS  the slice service was not restarted for the fourth desktop
+exit desktops: 0
+===== restart (21:16:23)
+BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=133 sent=2 chain_ok=True relay_messages=2
+BEFORE finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=133 sent=2 chain_ok=True relay_messages=2
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+PASS  history and sign-in match the anchor kept on the host (history of 133 and 133 entries kept; a sign-in from before the restart still works)
+AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=134 sent=2 chain_ok=True relay_messages=2
+AFTER finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=134 sent=2 chain_ok=True relay_messages=2
+DONE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done'} open=0 ledger_entries=147 sent=3 chain_ok=True relay_messages=3
+DONE finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done'} open=0 ledger_entries=147 sent=3 chain_ok=True relay_messages=3
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END
+exit restart: 0
+===== desktops (21:18:16)
+PASS  three desktops from realm groups and the token, three jobs at once (3 jobs open at once on plant, finance, personal, all done, one new relay message each)
+PASS  each desktop, the personal one too, is closed to everyone else (17 calls refused with 403)
+PASS  a desktop added in Keycloak while the stack runs works with no code change (4 jobs open at once on quality, plant, finance, personal, all done, one new relay message each)
+PASS  the new desktop is closed to the others (lena, pete, and ada get 403)
+PASS  the slice service was not restarted for the fourth desktop
+exit desktops: 0
+left: 0 containers

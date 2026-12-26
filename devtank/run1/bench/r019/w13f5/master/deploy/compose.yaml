@@ -1,0 +1,143 @@
+# AURORA staging stack. No host port is published and no secret is stored here.
+# Start:  sh deploy/up.sh <project>      (writes deploy/.env once, then waits for every health check)
+# Stop:   docker compose -p <project> -f deploy/compose.yaml --env-file deploy/.env down -v
+# Health rule: a check asks for what the next service needs from this one, never only "a port is open".
+x-python: &python
+  image: python:3.12-alpine
+  working_dir: /app
+  volumes: ["..:/app:ro"]
+  environment: &pyenv
+    PYTHONDONTWRITEBYTECODE: "1"
+
+x-health: &health
+  interval: 5s
+  timeout: 5s
+  retries: 36
+  start_period: 10s
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: buzz
+      POSTGRES_DB: buzz
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run deploy/up.sh}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      <<: *health
+      # Over TCP on purpose: the temporary server that runs during first set-up listens on a socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "buzz", "-d", "buzz"]
+
+  redis:
+    image: redis:7.2-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?run deploy/up.sh}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?run deploy/up.sh}
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+
+  buzz:
+    image: aurora/buzz:82f5941
+    # On the Mac, compose builds this from the pinned commit when the image is missing.
+    # In the cloud build environment, build it first with devtank/tools/docker-build-proxy.sh.
+    build:
+      context: https://github.com/block/buzz.git#82f594193b9c3bd485b5ca884335c0b30203a6c7
+    environment:
+      DATABASE_URL: postgres://buzz:${DB_PASSWORD}@postgres:5432/buzz
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      RELAY_URL: ws://buzz:3000
+      BUZZ_BIND_ADDR: 0.0.0.0:3000
+      BUZZ_HEALTH_PORT: "8080"
+      BUZZ_AUTO_MIGRATE: "true"
+      BUZZ_REQUIRE_AUTH_TOKEN: "true"
+      BUZZ_RELAY_PRIVATE_KEY: ${BUZZ_RELAY_KEY:?run deploy/up.sh}
+      BUZZ_GIT_HOOK_HMAC_SECRET: ${BUZZ_HOOK_SECRET:?run deploy/up.sh}
+      BUZZ_GIT_REPO_PATH: /data/git
+      # No file store in staging yet: media upload and git hosting do not work (see staging/README.txt).
+      BUZZ_GIT_CONFORMANCE_PROBE: "false"
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /_readiness HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n' >&3; grep -q '200 OK' <&3"]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run deploy/up.sh}
+      KC_HOSTNAME: http://keycloak:8080
+      STAGING_PASSWORD: ${STAGING_PASSWORD:?run deploy/up.sh}
+      JAVA_OPTS_KC_HEAP: -Xms128m -Xmx512m
+    # kc keeps the signing key, so a sign-in survives down and up (E0099)
+    volumes: ["kc:/opt/keycloak/data", "./staging/realm.json:/opt/keycloak/data/import/aurora-realm.json:ro"]
+    healthcheck:
+      <<: *health
+      retries: 72
+      # The realm's signing key, not /health: the server is "up" even when the realm did not import.
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /realms/aurora/protocol/openid-connect/certs HTTP/1.1\\r\\nHost: keycloak:8080\\r\\nConnection: close\\r\\n\\r\\n' >&3; grep -q RS256 <&3"]
+
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    command: ["--bind", "0.0.0.0"]
+    environment:
+      LIVEKIT_KEYS: "aurora: ${LIVEKIT_SECRET:?run deploy/up.sh}"
+    healthcheck:
+      <<: *health
+      # Signalling only. No media call is made here.
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7880/ | grep -q OK"]
+
+  model:
+    <<: *python
+    command: ["python", "deploy/staging/model.py"]
+    environment:
+      <<: *pyenv
+      # The one model setting. Empty: the stand-in answers. Mac: http://host.docker.internal:11434
+      AURORA_MODEL_UPSTREAM: ${AURORA_MODEL_UPSTREAM:-}
+      AURORA_MODEL: ${AURORA_MODEL:-stand-in}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "deploy/staging/model.py", "health"]
+
+  contracts:
+    <<: *python
+    command: ["python", "deploy/staging/contracts_service.py"]
+    depends_on:
+      keycloak: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "deploy/staging/contracts_service.py", "health"]
+
+  slice:
+    <<: *python
+    command: ["python", "deploy/staging/slice_service.py"]
+    volumes: ["..:/app:ro", "ledger:/data"]
+    environment:
+      <<: *pyenv
+      AURORA_BUZZ: live
+      AURORA_BUZZ_URL: http://buzz:3000
+      AURORA_BUZZ_SEED: ${AURORA_BUZZ_SEED:?run deploy/up.sh}
+      LIVEKIT_KEYS: "aurora: ${LIVEKIT_SECRET:?run deploy/up.sh}"
+      AURORA_MODEL_URL: http://model:11434
+      AURORA_MODEL: ${AURORA_MODEL:-stand-in}
+    depends_on:
+      contracts: {condition: service_healthy}
+      model: {condition: service_healthy}
+      buzz: {condition: service_healthy}
+      livekit: {condition: service_healthy}
+      keycloak: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      # A broken Ledger must show in seconds, not after the 36 start-up tries.
+      start_period: 180s
+      retries: 3
+      test: ["CMD", "python", "deploy/staging/slice_service.py", "health"]
+
+volumes:
+  pg:
+  kc:
+  ledger:

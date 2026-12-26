@@ -1,0 +1,70 @@
+# Implementation Plan: Microsoft Teams connector
+
+**Branch**: `teams` | **Date**: 2026-12-26 | **Design gate**: G4
+
+## Summary
+
+AURORA complements Microsoft Teams through official interfaces.
+
+## Technical Context
+
+**Language/Version**: Python 3 for the service and contracts; adopted parts keep their own
+
+**Primary Dependencies**: Microsoft Graph, a Teams bot, and a Teams app
+
+**Storage**: cursors, tokens in Passwords and Access
+
+**Testing**: pytest, then the staging stack smoke test
+
+**Target Platform**: Linux server; Docker staging through G5
+
+**Constraints**: adopted parts are not forked; data stays on the server
+
+## Constitution Check
+
+Asking: each interface a person can use gets a sentence in Ask. Gate: every effect goes through the safety gate. Adopt first: only glue is written. Sovereign: no data leaves the server except where a person approves a send.
+
+## Project Structure
+
+Built code stays where it is. New code goes in `services/` (one module per service) with its tests in `tests/`.
+
+## Complexity Tracking
+
+Vendor cloud and app approval: not run here; build against a mock first.
+
+## Interfaces
+
+- built `aurora_contracts/adapters/base.py:Adapter.call(self, p, op_name, desktop, args=None, approval=None, **checks)`
+- to build `services/teams.py:connect(admin_consent)`
+- to build `services/teams.py:pull(cursor)`
+- to build `services/teams.py:post(chat, text, principal)`
+- to build `services/teams.py:join_as_note_taker(meeting)`
+
+## Data
+
+- Mirrored item: source id, chat or meeting, sender, time, class
+
+## Failure modes
+
+| What breaks | What AURORA does | Test |
+|---|---|---|
+| Consent or token is revoked | connector pauses and tells the admin | `todo test_teams_revoked` |
+| A post leaves the company | held as a send | `todo test_teams_post_held` |
+| Rate limit | back off and keep the cursor | `todo test_teams_rate_limit` |
+| Air-gapped | connector paused | `todo test_teams_airgap_paused` |
+
+## Cost
+
+- Running: not measured; no load test has run for this part.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/base.py` 92 lines.
+- To build: about 1500 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+
+## Test plan
+
+1. Contract (runs now): none yet.
+2. To write first, each failing before its code exists:
+   - `todo test_teams_revoked`: plant 'Consent or token is revoked'; expect: connector pauses and tells the admin
+   - `todo test_teams_post_held`: plant 'A post leaves the company'; expect: held as a send
+   - `todo test_teams_rate_limit`: plant 'Rate limit'; expect: back off and keep the cursor
+   - `todo test_teams_airgap_paused`: plant 'Air-gapped'; expect: connector paused
+3. Live: run the same tests against the staging stack with the real component in place of its stand-in.

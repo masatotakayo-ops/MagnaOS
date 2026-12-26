@@ -1,0 +1,53 @@
+{
+ "cell": "c001",
+ "round": 19,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "See the named signal fire on the live stack: a unit test passed while the other-desktop refusal was written after the 403, so the live read found nothing.",
+   "from": "E0088"
+  },
+  {
+   "line": "Plant each break in a copy and count it only when pytest reaches its end with a FAIL.",
+   "from": "E0049"
+  },
+  {
+   "line": "Measure what a health check costs before tightening it; its own run time decides when a healthy service reads as broken.",
+   "from": "E0100"
+  },
+  {
+   "line": "A fault test must stop and freeze the real part: a refused connection and a silent one fail differently.",
+   "from": "E0100"
+  },
+  {
+   "line": "Regenerate every table and count from the files, then rerun the live checks on that final tree.",
+   "from": "E0101"
+  }
+ ],
+ "read": [
+  "E0105",
+  "E0100",
+  "E0104"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: refusals signed, Buzz outage survived, detection column folded",
+   "statement": "On E0105, a yes given while Buzz is down left the job 'running' with no Decide item; now it is held again, and on the live stack (Buzz stopped for Plant, frozen for Finance) two yeses each get 503 and after recovery exactly one message per job arrives (outage 5 passed, 0 failed). Every refused approve or deny by a signed-in person is now one signed policy.block (20 of 20 live), and all 138 failure-table rows name their detection (51 live today, 45 of 46 traced fire). smoke.sh gives 38 passed, 0 failed, the restart check passes, tests give 718 passed, 10 skipped, and 8 of 8 planted breaks fail a test; limits: Mac and test.sh not run, a Buzz drop between the last two reads can still end in replan, refusal entries are not rate limited, E0104's live role check is not carried.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/w609e/master/DESIGN.md",
+    "how_to_check": "cd bench/r019/w609e && sh run.sh smoke outage (about 3 to 5 minutes with images present, log live_smoke_outage.txt); sh run.sh yes restart (about 2 minutes, live_restart.txt); python3 -B plants.py (plants.txt); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_outage.py tests/test_refusals.py; the gap on E0105: lost_on_E0105.txt and on_E0105.txt (8 of 8 new tests fail there)"
+   },
+   "builds_on": [
+    "E0105",
+    "E0100",
+    "E0104"
+   ],
+   "challenges": [
+    "E0105"
+   ]
+  }
+ ],
+ "note": "Merger: take bench/r019/w609e/master (CHANGES.txt). Open: Mac run, replan window after a Buzz drop, rate limit on refusal entries, pushing health states to a person."
+}

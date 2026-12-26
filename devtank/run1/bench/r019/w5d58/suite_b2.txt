@@ -1,0 +1,7 @@
+.............................                                            [100%]
+============================= slowest 4 durations ==============================
+31.32s call     tests/test_r14_crash.py::test_a_kill_at_any_write_ends_the_same[jail]
+22.60s call     tests/test_r14_crash.py::test_a_kill_at_any_write_ends_the_same[approve]
+21.71s call     tests/test_r14_crash.py::test_a_kill_at_any_write_ends_the_same[reject]
+13.48s call     tests/test_r14.py::test_reject_buttons_in_the_browser
+29 passed in 108.25s (0:01:48)

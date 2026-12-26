@@ -1,0 +1,20 @@
+stack up at 20:50:36, load: 11.13, 4.56, 3.02
+===== yes (20:50:36)
+ada sets up plant 200
+ada sets up finance 200
+===== yes end rc=0 (20:50:42)
+===== outage (20:50:42)
+PASS  sends held before the outage (one send held on each desktop: {'plant': {'job': 'J1', 'item': 'D3', 'relay': 0, 'sent': 0}, 'finance': {'job': 'J1', 'item': 'D3', 'relay': 0, 'sent': 0}})
+-- buzz stopped
+PASS  plant with Buzz down (503 after 1 s, J1 held as D4; 503 after 1 s, J1 held as D5)
+Docker health while Buzz is stopped: slice healthy
+-- buzz started again
+PASS  plant with Buzz up (J1 done; relay messages 0 then 1: exactly one new)
+-- buzz frozen (accepts nothing, closes nothing)
+PASS  finance with Buzz down (503 after 16 s, J1 held as D4; 503 after 17 s, J1 held as D5)
+-- buzz unfrozen
+FAIL  Buzz did not come back
+PASS  finance with Buzz up (J1 done; relay messages 0 then 1: exactly one new)
+outage: 5 passed, 1 failed
+===== outage end rc=1 (20:51:44)
+left: 0 containers

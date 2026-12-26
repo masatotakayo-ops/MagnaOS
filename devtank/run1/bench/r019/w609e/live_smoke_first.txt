@@ -1,0 +1,49 @@
+stack up at 20:54:48, load: 18.16, 11.51, 6.17
+===== smoke (20:54:48)
+PASS  service keycloak: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service postgres: healthy
+PASS  service redis: healthy
+PASS  service contracts: healthy
+PASS  service buzz: healthy
+PASS  service slice: healthy
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+PASS  keycloak refuses a wrong password
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  buzz relay ready
+PASS  buzz relay information (Buzz Relay)
+PASS  model answers (stand-in at http://model:11434)
+PROBE-END
+PASS  Buzz group set-up is held and runs on one admin yes (plant: 0 members before, 5 after one yes; finance: 0 members before, 5 after one yes)
+PASS  a budget change is held and runs on one admin yes (held D2; 3 members and viewers cannot ask or decide; applied once after the admin's yes)
+PASS  80 percent warning, and same-desktop people without the right cannot decide (J2: desktop budget 2.50, spent 2, warn used=0.80 in the signed Ledger, Decide says 'Budget warning: 80 percent used')
+COUNT refused=22 accepted=10
+PROBE-END
+FAIL  every refused try is in the signed Ledger on plant: AssertionError ('pete', 'decide', 'approve', 403, [])
+FAIL  every refused try is in the signed Ledger on finance: AssertionError ('lena', 'say', 'approve', 403, [])
+PROBE-END
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is done, J2 is done, J3 is cancelled, J4 is queued | waiting: D11: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 2 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is done, J2 is done, J3 is cancelled, J4 is held | waiting: D12: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 2 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done, J2 is done, J3 is cancelled, J4 is done | waiting: nothing | group messages: 3 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 3, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+PASS  two users on two desktops at once, each held approval only for its desktop (pete refused on plant; lena refused on finance; both jobs done, items {'finance': 'D3', 'plant': 'D13'})
+PASS  real Buzz: the AURORA group's message is read back from the relay (4 message(s) read back from a private stream, agent is bot, outsider gets 200)
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+PASS  budget stops a job before its first effect and raising it lets it continue (J6 stopped before its first effect, Decide said 'Stopped by budget: desktop budget: cost 1, left 0. Nothing w', done after the raise)
+PROBE-END
+smoke: 36 passed, 2 failed, 0 skipped
+===== smoke end rc=1 (20:56:54)
+left: 0 containers

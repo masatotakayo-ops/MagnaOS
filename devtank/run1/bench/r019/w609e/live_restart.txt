@@ -1,0 +1,20 @@
+stack up at 21:25:46, load: 2.93, 7.27, 9.96
+===== yes (21:25:46)
+ada sets up plant 200
+ada sets up finance 200
+===== yes end rc=0 (21:25:48)
+===== restart (21:25:48)
+BEFORE plant: jobs={'J1': 'held'} open=1 ledger_entries=53 sent=0 chain_ok=True relay_messages=0
+BEFORE finance: jobs={'J1': 'held'} open=1 ledger_entries=53 sent=0 chain_ok=True relay_messages=0
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+PASS  history and sign-in match the anchor kept on the host (history of 53 and 53 entries kept; a sign-in from before the restart still works)
+AFTER plant: jobs={'J1': 'held'} open=1 ledger_entries=54 sent=0 chain_ok=True relay_messages=0
+AFTER finance: jobs={'J1': 'held'} open=1 ledger_entries=54 sent=0 chain_ok=True relay_messages=0
+DONE plant: jobs={'J1': 'done'} open=0 ledger_entries=68 sent=1 chain_ok=True relay_messages=1
+DONE finance: jobs={'J1': 'done'} open=0 ledger_entries=68 sent=1 chain_ok=True relay_messages=1
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END
+===== restart end rc=0 (21:26:44)
+left: 0 containers

@@ -1,0 +1,7 @@
+anyone opens a personal desktop               5 failed, 8 passed in 3.10s
+a realm group may name a personal desktop     1 failed, 12 passed in 3.10s
+claim keeps personal names                    1 failed, 12 passed in 3.08s
+owner may invent a desktop                    1 failed, 12 passed in 3.57s
+personal person is not admin                  2 failed, 11 passed in 2.85s
+no recovery at start                          1 failed, 12 passed in 1.90s
+story mark changes                            1 failed, 12 passed in 2.46s

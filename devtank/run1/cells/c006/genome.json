@@ -1,26 +1,30 @@
 [
  {
-  "line": "A held yes is policed where used: spend it on a digest of the exact plan, once, and retest after restart.",
-  "from": "E0042"
+  "line": "State a refusal rule as a count invariant (one answer per attempt) and test it over every caller, route, and junk input.",
+  "from": "E0104"
  },
  {
-  "line": "A planted break that survives means two layers guard the clause: break both.",
+  "line": "A refusal can happen at the door or in the engine: cover both, and break each layer on its own.",
   "from": "E0054"
  },
  {
-  "line": "Compare what a check reads with an anchor held outside the thing checked (host, relay database, token).",
-  "from": "E0099"
+  "line": "A planted break must fail an assertion, not an import or syntax error: read the failure line before counting it.",
+  "from": "E0054"
  },
  {
-  "line": "Before merging round copies, diff each: many are rival solutions of one slot, so adopt one and carry only its new assertions.",
-  "from": "E0098"
- },
- {
-  "line": "Gating an effect breaks every script that assumed it was done: list set-up callers and run a fresh stack.",
+  "line": "Gating or recording an effect changes old assertions: run the whole suite and name each assertion you changed.",
   "from": "E0092"
  },
  {
-  "line": "After adding files, run the old suite's directory walkers.",
+  "line": "Before carrying another round's patch, list its files and check each one reached the output; a patch script can miss some.",
+  "from": "E0098"
+ },
+ {
+  "line": "After adding files or rows, run the old suite's directory walkers and regenerate the documents.",
   "from": "E0030"
+ },
+ {
+  "line": "A held yes is spent once; a second try is a refusal and belongs on record.",
+  "from": "E0042"
  }
 ]

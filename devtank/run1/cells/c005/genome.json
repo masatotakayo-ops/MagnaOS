@@ -1,22 +1,30 @@
 [
  {
-  "line": "Probe each held item with same-desktop Member, Viewer and other desktop's Admin, at every door (button call and typed sentence), then let the right Admin act.",
-  "from": "E0098"
+  "line": "Write an event only on the component's signed report of the fact; a token, request, or socket is not it. Read its source for when it fires.",
+  "from": "E0092"
  },
  {
-  "line": "A refusal counts only with its reason asserted and items, jobs, messages and Ledger unchanged.",
+  "line": "Refusal or silence counts only with its reason and the Ledger count unchanged, per desktop.",
   "from": "E0099"
  },
  {
-  "line": "Plant one break per guard (approve and deny have separate ones); keep dependencies up, restart only the changed service, end green.",
+  "line": "Plant one break per guard, restart only the changed service, start from an empty Ledger, end green.",
   "from": "E0092"
  },
  {
-  "line": "On a loaded machine cache sign-ins: one password grant per call pushes a live check past its time limit.",
+  "line": "After any timed-out plant run, diff the tree against the base: dash skips the EXIT trap on TERM, so trap INT TERM too.",
+  "from": "E0104"
+ },
+ {
+  "line": "One run per break and one call per break keeps each step inside a loaded machine's time limit.",
   "from": "E0092"
  },
  {
-  "line": "Add a new check as its own file plus one smoke.sh line, leaving engine files unchanged for the merger.",
+  "line": "Add a check as its own file plus one smoke.sh word, engine files unchanged for the merger.",
   "from": "E0093"
+ },
+ {
+  "line": "Probe negative paths with a control the positive path cannot cover: a break passed 8 of 8 until a media-less socket check was added.",
+  "from": "E0104"
  }
 ]

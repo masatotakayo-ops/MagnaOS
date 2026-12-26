@@ -2574,39 +2574,144 @@
    "status": "active",
    "gain": 2,
    "reason": "LEAD: this master should lead, because it alone carries the live 80 percent warning and same-desktop role refusals on top of the gated access changes. Ran ONCE=1 run.sh on a fresh stack: relay channels 0 before any yes and 2 after, refused 22 and accepted 10, warn used 0.80 in the signed Ledger and on Decide, smoke 36 passed 0 failed, 0 containers left; I did not rerun its restart check (saved liv"
+  },
+  "E0106": {
+   "id": "E0106",
+   "kind": "data",
+   "title": "MASTER: refusals signed, Buzz outage survived, detection column folded",
+   "statement": "On E0105, a yes given while Buzz is down left the job 'running' with no Decide item; now it is held again, and on the live stack (Buzz stopped for Plant, frozen for Finance) two yeses each get 503 and after recovery exactly one message per job arrives (outage 5 passed, 0 failed). Every refused approve or deny by a signed-in person is now one signed policy.block (20 of 20 live), and all 138 failure-table rows name their detection (51 live today, 45 of 46 traced fire). smoke.sh gives 38 passed, 0 failed, the restart check passes, tests give 718 passed, 10 skipped, and 8 of 8 planted breaks fail a test; limits: Mac and test.sh not run, a Buzz drop between the last two reads can still end in replan, refusal entries are not rate limited, E0104's live role check is not carried.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/w609e/master/DESIGN.md",
+    "how_to_check": "cd bench/r019/w609e && sh run.sh smoke outage (about 3 to 5 minutes with images present, log live_smoke_outage.txt); sh run.sh yes restart (about 2 minutes, live_restart.txt); python3 -B plants.py (plants.txt); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_outage.py tests/test_refusals.py; the gap on E0105: lost_on_E0105.txt and on_E0105.txt (8 of 8 new tests fail there)"
+   },
+   "builds_on": [
+    "E0105",
+    "E0100",
+    "E0104"
+   ],
+   "challenges": [
+    "E0105"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 19,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0107": {
+   "id": "E0107",
+   "kind": "data",
+   "title": "MASTER: desktops are a list; relay outage no longer strands jobs",
+   "statement": "On E0105 plus E0100's detection column, desktops now come from realm groups plus one personal desktop per person: on the live stack 3 jobs on plant, finance, and personal were open at once, a fourth group and Admin made in the running Keycloak gave 4 at once with no restart, and 17 foreign calls got 403. Approving a send with real Buzz stopped left E0105's job stuck running with no Decide item; now it is held again (503 twice) and lands exactly once. smoke.sh gives 44 passed, 0 failed, restart passes, tests give 712 passed, 10 skipped, 6 of 6 planted faults fail a test; limits: Mac not run, no second smoke run on one stack, refusals still not in the Ledger, no meeting.join event, group names with a hyphen are not desktops, later joiners are not added to the Buzz group.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/w13f5/master/DESIGN.md",
+    "how_to_check": "cd bench/r019/w13f5 && sh run.sh NAME smoke (log run_smoke.log); sh run.sh NAME desktops restart desktops (run_restart.log); red on E0105: sh red/run.sh NAME desktops outage (run_red.log); python3 plants.py (plants.txt); file list in CHANGES.txt"
+   },
+   "builds_on": [
+    "E0094",
+    "E0100"
+   ],
+   "challenges": [
+    "E0105"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 19,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0108": {
+   "id": "E0108",
+   "kind": "data",
+   "title": "Desktops come from realm groups: personal plus fourth, live",
+   "statement": "A change to E0105 (new aurora_slice/desktops.py, slice_service.py no longer names plant or finance) holds 3 jobs at once on Plant, Finance, and lena's personal desktop, refuses pete, ada, mo, and vic on it on 4 routes each, and runs a job on a fourth desktop from a Keycloak group made while the service runs, with no restart and even an Owner refused on the personal one. All 6 live checks pass, including 2 across a slice restart, smoke.sh gives 36 passed, 0 failed and restart_check.sh passes, 7 of 7 planted breaks fail a test, and the suite gives 720 passed, 10 skipped. Limits: a new desktop's Buzz group does not pick up later members and always includes the workspace admin, it uses the sample story, and the Mac was not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/w810b/live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r019/w810b && sh run.sh <project>  (under 3 min, tears down; saved live.txt). Smoke and restart: sh run.sh <project> smoke (7.5 min on a loaded machine; smoke.txt). No Docker: python3 plants.py (30 s); cd master && python3 -m pytest -q tests/test_desktops.py"
+   },
+   "builds_on": [
+    "E0105",
+    "E0097",
+    "E0098"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 19,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0109": {
+   "id": "E0109",
+   "kind": "data",
+   "title": "Buzz outage: send held again, then sent exactly once",
+   "statement": "On the unchanged E0105 master, stopping the real Buzz container and approving a held send leaves the job 'running' with no Decide item, a slice restarted during the outage exits, and a lost reply leads to a second post and 'replan' (live check 1 passed, 8 failed). With the fix (read, post, and read back all inside one hold-again path that remembers what the group held before the first try) the check gives 9 passed, 0 failed over two stop and start rounds: approvals get 503, a new Decide item and a Ledger entry, the slice restarts and keeps the job held, and after Buzz returns one yes adds exactly 1 message; smoke.sh gives 36 passed, 0 failed, tests 712 passed, 10 skipped, and three rows are added to the Buzz failure table. Limits: lost replies are injected in the client, a hung relay and a kill between submit and check during an outage are not tested, a deny after a lost reply leaves the message in the group, the person's page was not driven, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/wbc9b/live_master.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r019/wbc9b && sh run.sh base ; sh run.sh master smoke (fresh stack each, removed after; about 2 min and 7 min; saved live_base.txt, live_master.txt); cd master && python3 -m pytest -q tests/test_outage.py (suite_a.txt to suite_d.txt hold the full run); code.diff and CHANGES.txt list the change"
+   },
+   "builds_on": [
+    "E0105",
+    "E0096"
+   ],
+   "challenges": [
+    "E0105"
+   ],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 19,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0110": {
+   "id": "E0110",
+   "kind": "law",
+   "title": "A meeting join is LiveKit's signed webhook, not a token or socket",
+   "statement": "Change to E0105: LiveKit's signed participant_joined webhook, sent only once media connects (room.go:1314), writes one meeting.join per join to that desktop's signed Ledger and state stream; with a real Chromium WebRTC join on the live stack 9 of 9 checks pass, including token-only and signal-only recording nothing, forged report 401, redelivery and restart adding nothing, and smoke.sh gives 38 passed, 0 failed (unit files: 727 collected, all pass but 10 skipped). E0095's signal-only join is not a join: LiveKit reports it as participant_connection_aborted; five planted breaks (signature, dedupe, event type, record on token, webhook removed) each turn checks red. Limits: the join_live.py client publishes no audio and needs container addresses (Mac not run), a join while the slice is down past LiveKit's retries is lost (not tested), people's joins and meeting.end are not recorded.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/wd1c5/final.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r019/wd1c5 && sh run.sh r19c005 smoke (about 5 min; expect smoke 38 passed 0 failed, join_live 9 passed 0 failed). Breaks (plants.txt): sh plants.sh up; sh plants.sh sig|dedupe|anyevent|ontoken|nohook|restored; sh plants.sh down"
+   },
+   "builds_on": [
+    "E0105",
+    "E0095"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 19,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0111": {
+   "id": "E0111",
+   "kind": "law",
+   "title": "Every yes or no ends as one signed Ledger answer",
+   "statement": "On a copy of E0105, a signed-in approve or deny now ends in exactly one Ledger answer, decision.done or approve.refused or deny.refused (engine and front door, caller text not copied): 68 refused tries leave 68 entries and change nothing, live on the staging stack 32 refused tries give 32 entries plus 2 door refusals, smoke 37 passed, 0 failed. All 138 failure rows carry 'Detected by' (51 with a signal today, 7 build-time, 80 to build; 45 of 46 traced signals fire); the suite gives 712 passed, 10 skipped, and 8 of 8 planted breaks fail a test. Limits: unsigned callers (401) are not recorded, refusals are not rate limited, two old test_budget assertions changed to expect the entry, restart check and Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/w5d58/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r019/w5d58 && sh build.sh (about 2 to 3 min, rebuilds master/ from E0105) && python3 plants.py && sh suite.sh a && sh suite.sh c; live: sh run.sh <project> (Docker, about 5 min, log live.txt); merge list CHANGES.txt; split test logs suite_a.txt, suite_b1.txt, suite_b2.txt, suite_c.txt"
+   },
+   "builds_on": [
+    "E0105",
+    "E0100",
+    "E0104"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 19,
+   "gate": "G4",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 12,
-   "role": "MICRO",
-   "text": "Closed slots 1-4 in bench/r012/w9768/master (on mocks). Open: owner decides if asking also approves the worker start; real NOCA and Buzz not run in this slice; l1probe 9 of 12 on contracts alone."
-  },
-  {
-   "round": 12,
-   "role": "MICRO",
-   "text": "Slot 2 done on E0065: merger takes bench/r012/w8156/CHANGES.txt (3 files). Next: OpenShell egress deny for workers; Decide UI must show the body, not only the title."
-  },
-  {
-   "round": 12,
-   "role": "EXP",
-   "text": "Slot 4 closed: merger applies bench/r012/w5ef6/CHANGES.txt on E0065; point the browser's POST /ask at assistant.say() so typed approval works in the mockup, behind the front gate (slot 1)."
-  },
-  {
-   "round": 12,
-   "role": "EXP",
-   "text": "Open slot 3 done: merger adds the 2 files in bench/r012/w0609/CHANGES.txt (applies to E0065, core untouched). Next: host firewall rule for component processes in air-gap."
-  },
-  {
-   "round": 12,
-   "role": "THEO",
-   "text": "Slot 1 closed: merger applies bench/r012/wc987/CHANGES.txt to E0064's server; if merging with E0065's core.py, keep front() and pass its principal to ask and approve."
-  },
-  {
-   "round": 12,
-   "role": "THEO",
-   "text": "Slot 2 closed: merger applies bench/r012/wac47/CHANGES.txt (core.diff) on w8c76; UI must show no Approve button for source=noca items."
-  },
   {
    "round": 13,
    "role": "MICRO",
@@ -2771,6 +2876,36 @@
    "round": 18,
    "role": "THEO",
    "text": "Closed in the master: gate on both access changes, 80 percent warning live, same-desktop roles. Open: detection column, Mac run. smoke.sh now approves the group set-up."
+  },
+  {
+   "round": 19,
+   "role": "MICRO",
+   "text": "Merger: take bench/r019/w609e/master (CHANGES.txt). Open: Mac run, replan window after a Buzz drop, rate limit on refusal entries, pushing health states to a person."
+  },
+  {
+   "round": 19,
+   "role": "MICRO",
+   "text": "Slot 2 closed inside a MASTER. Merger: add refusal entries (tests/test_budget.py asserts an unchanged feed, so update it) and meeting.join; also found: hyphenated desktop names would let plant open plant-night rooms."
+  },
+  {
+   "round": 19,
+   "role": "EXP",
+   "text": "Slot 2 closed: merger applies bench/r019/w810b/CHANGES.txt (3 files new, slice_service.py changed). Open: add later group members to Buzz; add desk_check.py to smoke."
+  },
+  {
+   "round": 19,
+   "role": "EXP",
+   "text": "Slot 4 closed: merger applies bench/r019/wbc9b/CHANGES.txt (code.diff plus 3 files). Next: the same outage check for a hung relay and for Keycloak or PostgreSQL stopping."
+  },
+  {
+   "round": 19,
+   "role": "THEO",
+   "text": "Slot 3 closed: merger applies bench/r019/wd1c5/CHANGES.txt. Open: meeting.end on participant_left or room_finished, people's joins, joins lost while the slice is down."
+  },
+  {
+   "round": 19,
+   "role": "THEO",
+   "text": "Slot 1 closed: merger runs w5d58/build.sh or copies the CHANGES.txt files. Next: rate-limit refusal entries and push health and refusal signals to a person."
   }
  ]
 }

@@ -1,0 +1,173 @@
+diff -ru -x specs -x tests -x '*.sh' -x outage_check.py -x .env base/aurora_slice/buzz_live.py master/aurora_slice/buzz_live.py
+--- base/aurora_slice/buzz_live.py	2026-12-26 19:43:47.806716593 +0000
++++ master/aurora_slice/buzz_live.py	2026-12-26 20:46:46.642586855 +0000
+@@ -4,7 +4,7 @@
+ Events are signed with BIP-340 Schnorr in plain Python. It is NOT constant time: the server build
+ signs in a separate process with a vetted library. Keys come from one secret seed, one per signer
+ and per namespace, so an agent on Plant and the same agent on Finance are two Buzz identities."""
+-import base64, hashlib, json, os, secrets, time, urllib.error, urllib.request, uuid
++import base64, hashlib, http.client, json, os, secrets, time, urllib.error, urllib.request, uuid
+ 
+ P = 2**256 - 2**32 - 977
+ N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+@@ -96,6 +96,8 @@
+                 return r.status, json.load(r)
+         except urllib.error.HTTPError as e:
+             return e.code, e.read().decode(errors="replace")
++        except (OSError, http.client.HTTPException, ValueError) as e:    # down, cut off, or half a reply
++            raise ConnectionError("Buzz did not answer: %s" % e) from e
+ 
+     def as_signer(self, who):
+         self.pubkey(who)        # after a restart the relay's key must still read back as this name
+diff -ru -x specs -x tests -x '*.sh' -x outage_check.py -x .env base/aurora_slice/core.py master/aurora_slice/core.py
+--- base/aurora_slice/core.py	2026-12-26 19:44:40.012161539 +0000
++++ master/aurora_slice/core.py	2026-12-26 21:11:23.424832911 +0000
+@@ -181,7 +181,11 @@
+             if i not in ended:
+                 self.ledger.emit("decision.done", x["by"]["id"], x["desktop"], job=x["job"],
+                                  data={"id": i, "outcome": x["outcome"], "by": x["by"]["id"]})
+-            self._run(i, resumed=True)
++            try:
++                self._run(i, resumed=True)
++            except ConnectionError:      # Buzz is away: held again with a Decide item, so go on starting
++                if i in self.doing:
++                    raise
+         for jid, job in self.jobs.items():
+             asked = any(d["job"] == jid for d in self.board.decide.values())
+             if job.state in ENDED or job.state == "replan" or asked:
+@@ -370,7 +374,8 @@
+                         + " (not part of the request): %s") != "held":
+             raise perm.Refused("the gate did not hold a send")
+ 
+-    def _propose(self, job_id, text):
++    def _propose(self, job_id, text, before=None, away=False):
++        """Hold the send. before: what the group held at the first try, set when an earlier try read it; away, when Buzz did not answer."""
+         job = self.jobs[job_id]
+         agent = self.agent_of(job)
+         args = {"channel": self.channel, "text": text}
+@@ -379,8 +384,12 @@
+         except gates.Held as h:
+             if job.state == "running":
+                 job.hold(job.agents[0], "Send to %s" % self.channel, kind=h.item["effect"])
+-            self._show(h.item, job, "Send to %s: %s" % (self.channel, text), "send",
+-                       {"do": "send", "text": text}, body=text)
++            title, spec = "Send to %s: %s" % (self.channel, text), {"do": "send", "text": text}
++            if away:
++                title = "Send to %s (Buzz did not answer, approve again): %s" % (self.channel, text)
++            if before is not None:
++                spec["before"] = before
++            self._show(h.item, job, title, "send", spec, body=text)
+             return
+         raise perm.Refused("the gate did not hold a send")
+ 
+@@ -543,26 +552,40 @@
+         self._release(job, x)
+         if job.state in ENDED or job.state == "replan":
+             return
+-        seen = adapter.call(agent, "read_group", job.desktop, {"channel": self.channel})
+-        if x.get("before") is None:
+-            x["before"] = [e["id"] for e in seen]
+-            self.ledger.commit("aurora", "before the send")
+-        sent = any(e["id"] not in x["before"] and e["pubkey"] == agent.id and
+-                   gates.digest("buzz.post", {"channel": self.channel, "text": e["content"]}) == approved for e in seen)
+-        if not sent and job.state == "running":
+-            try:
++        try:
++            seen = adapter.call(agent, "read_group", job.desktop, {"channel": self.channel})
++            if x.get("before") is None:
++                first = x["spec"].get("before")          # an earlier try may have reached the group
++                x["before"] = [e["id"] for e in seen] if first is None else first
++                self.ledger.commit("aurora", "before the send")
++            sent = any(e["id"] not in x["before"] and e["pubkey"] == agent.id and
++                       gates.digest("buzz.post", {"channel": self.channel, "text": e["content"]}) == approved
++                       for e in seen)
++            if not sent and job.state == "running":
+                 self._regrant(x)
+                 adapter.call(agent, "post", job.desktop, args, approval=x["token"], data_class="internal")
+-            except ConnectionError:
+-                self.gate._approved.pop(x["token"], None)      # an unused yes does not stay usable
+-                del self.doing[key]
+-                self._propose(job.id, args["text"])      # hold again, with a new Decide item
++            try:                                 # read before the job leaves "running", so it can be held
++                back = self._read_back(job)
++            except OSError:
++                adapter.call(agent, "read_group", job.desktop, {"channel": self.channel})   # away: raises
++                try:
++                    back = self._read_back(job)
++                except OSError:
++                    back = []        # Buzz answers, the checker still cannot read: a failed check (E0073)
++        except OSError:
++            self.gate._approved.pop(x["token"], None)          # an unused yes does not stay usable
++            if job.state != "running":
+                 raise
++            del self.doing[key]
++            self.ledger.emit("admin.action", "aurora", job.desktop, job=job.id,
++                             data={"cat": "buzz", "act": "send failed", "obj": self.channel})
++            self._propose(job.id, args["text"], x.get("before"), away=True)   # hold again, with a new Decide item
++            raise
+         self.gate._approved.pop(x["token"], None)
+         if job.state == "running":
+             job.submit(job.agents[0], args["text"])
+         job.result = args["text"]
+-        self.verify(job.id, approved, set(x["before"]))
++        self.verify(job.id, approved, set(x["before"]), back)
+ 
+     # ---- whether a person may say yes to what a worker asked for (one workspace setting, E0078)
+     def answer_mode(self):
+@@ -710,17 +733,22 @@
+         with open(os.path.join(self.story["folder"], self.story["file"])) as f:
+             return json.load(f)
+ 
+-    def verify(self, job_id, approved_digest, before):
++    def _read_back(self, job):
++        """The group as the checker, never the job's own agent, sees it."""
++        checker = perm.Principal("checker", "Member", kind="agent", owner=job.asked_by,
++                                 desktops=frozenset({job.desktop}))
++        return self.buzz(checker).call(checker, "read_group", job.desktop, {"channel": self.channel})
++
++    def verify(self, job_id, approved_digest, before, seen=None):
+         """Read the group back. Pass only if one new message of this agent is exactly what was approved
+         and says what the source file says. The checker reads the file itself, not the worker's copy."""
+         job = self.jobs[job_id]
+         agent = self.agent_of(job)
+-        checker = perm.Principal("checker", "Member", kind="agent", owner=job.asked_by,
+-                                 desktops=frozenset({job.desktop}))
+-        try:        # evidence that cannot be read is a failed check, never a crash that strands the job (E0073)
+-            seen = self.buzz(checker).call(checker, "read_group", job.desktop, {"channel": self.channel})
+-        except OSError:
+-            seen = []
++        if seen is None:
++            try:    # evidence that cannot be read is a failed check, never a crash that strands the job (E0073)
++                seen = self._read_back(job)
++            except OSError:
++                seen = []
+         new = [e for e in seen if e["id"] not in before and e["pubkey"] == agent.id]
+         same = [e for e in new if gates.digest("buzz.post", {"channel": self.channel, "text": e["content"]})
+                 == approved_digest]
+diff -ru -x specs -x tests -x '*.sh' -x outage_check.py -x .env base/aurora_slice/mocks.py master/aurora_slice/mocks.py
+--- base/aurora_slice/mocks.py	2026-12-26 19:43:47.805754327 +0000
++++ master/aurora_slice/mocks.py	2026-12-26 20:46:46.642698608 +0000
+@@ -106,7 +106,7 @@
+ 
+     def as_signer(self, pubkey):
+         def transport(req):
+-            if self.down and "query" not in req:
++            if self.down:
+                 raise ConnectionError("mock Buzz is down")
+             if "query" in req:
+                 channel = req["query"][0]["#h"][0]
+diff -ru -x specs -x tests -x '*.sh' -x outage_check.py -x .env base/tools/make_designs.py master/tools/make_designs.py
+--- base/tools/make_designs.py	2026-12-26 20:03:54.218614389 +0000
++++ master/tools/make_designs.py	2026-12-26 20:46:46.642832193 +0000
+@@ -284,7 +284,10 @@
+    "An uncleared joiner is added > never reaches the relay > test_adapters.py::test_an_uncleared_joiner_never_reaches_the_relay",
+    "A label is lowered later > recorded once, cannot be lowered > test_adapters.py::test_a_new_groups_label_is_recorded_once_and_cannot_be_lowered",
+    "A client posts to the relay directly and skips the gate > relay is reachable only through AURORA > relay_not_published",
+-   "A group is set up without a yes > the whole plan is one held access change; it runs once, on the approved bytes > test_staging.py::test_the_group_is_set_up_only_after_one_admin_yes_and_survives_a_restart_while_held"], 700,
++   "A group is set up without a yes > the whole plan is one held access change; it runs once, on the approved bytes > test_staging.py::test_the_group_is_set_up_only_after_one_admin_yes_and_survives_a_restart_while_held",
++   "Buzz is down when a held send is approved > the job is held again with a new Decide item and a Ledger entry, the caller gets 503, and it is sent once after a later yes > test_outage.py::test_buzz_down_holds_the_send_again_and_it_goes_out_once",
++   "The relay stores the message but its reply or the read back is lost > held again; the next yes finds the message and does not post it twice > test_outage.py::test_a_lost_reply_never_posts_twice",
++   "The slice restarts during the outage with an approved send > it starts, holds the send again, and waits for a yes > test_outage.py::test_a_restart_during_the_outage_starts_and_holds_the_send"], 700,
+   ["buzz:subscribe(channels, since)"], live="Staging signs events to aurora/buzz:82f5941 and reads them back (deploy/smoke.sh).", gates="Voice module with GPL espeak-ng is not used.", extra=" "+S+"buzz_live.py:LiveBuzz.as_signer "+S+"core.py:Slice.set_up_group")
+ adapter("livekit", "LiveKit", "LiveKit.validate LiveKit.build", "Meetings and huddles over the RoomService API.",
+   "LiveKit server; recordings in project storage", ["Ops: start_meeting, who_is_there, remove, send_note, set_permission, end_meeting"],

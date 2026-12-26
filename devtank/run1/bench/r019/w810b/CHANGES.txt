@@ -1,0 +1,22 @@
+Change against E0105 (bench/r018/wec74/master): desktops are a list from the realm, plus one personal desktop each.
+
+New files
+  aurora_slice/desktops.py        who gets which desktop, lazy engines, stories, group set-up
+  tests/test_desktops.py          13 tests (no Docker)
+  deploy/staging/desk_check.py    live checks: all | hold | finish (needs PW, and KCPW for the fourth desktop)
+Changed file
+  deploy/staging/slice_service.py STORIES, load, make_group removed; uses desktops.Desktops; GET /desktops;
+                                  health verifies every saved desktop Ledger
+
+Merge notes
+  Add to deploy/smoke.sh or run after it: desk_check.py with -e PW and -e KCPW (KC_ADMIN_PASSWORD).
+  desk_check.py creates group quality and users quinn and olga in the staging realm.
+  Engines are now made on first use, not at start. smoke.sh and restart_check.sh pass unchanged.
+
+Limits
+  A new desktop's Buzz group holds the first opener, the workspace admin (AURORA_ADMIN, default ada), the agent,
+  and the checker. Later members of the realm group are not added to Buzz.
+  The workspace admin is added even when not in that realm group.
+  A new desktop uses the sample story (SolderCo); the slice still has one closed request per desktop.
+  A Ledger volume from before this change has no story.json: it is recovered at first open, not at start.
+  Settings stay per desktop engine. Nested realm groups give their leaf name (full.path=false), unchanged.

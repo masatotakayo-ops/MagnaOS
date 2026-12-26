@@ -1,0 +1,9 @@
+CAUGHT  refused approve not recorded: 4 failed in 1.04s
+CAUGHT  refused deny not recorded: 3 failed, 1 passed in 3.29s
+CAUGHT  unnamed spoken try not recorded: 1 failed, 3 passed in 2.37s
+CAUGHT  outage not caught (old code path): 3 failed, 1 passed in 1.91s
+CAUGHT  first 'before' list forgotten: 2 failed, 2 passed in 2.72s
+CAUGHT  no read after the send: 1 failed, 3 passed in 2.40s
+CAUGHT  restart dies with Buzz down: 1 failed, 3 passed in 2.79s
+CAUGHT  blank detection cell: 2 failed, 2 passed in 3.24s
+8 of 8 planted breaks fail a test

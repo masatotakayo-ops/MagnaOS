@@ -1,0 +1,28 @@
+== round 1: stopped while held, approved during the outage
+PASS  a job is held at its send (J1 held at its send as D3, 0 such message(s) on the relay)
+PROBE-END
+-- buzz stopped
+FAIL  Buzz stopped: an approval holds the send again with a Decide item: AssertionError ({'id': 'J1', 'state': 'running', 'evidence': []}, [])
+PROBE-END
+-- buzz healthy
+FAIL  Buzz back: the send completes exactly once: AssertionError ({'id': 'J1', 'state': 'running', 'evidence': []}, [])
+PROBE-END
+== round 2: same, and the slice restarts while Buzz is stopped
+FAIL  a job is held at its send: AssertionError ('plant', 'ask', 409, {'error': 'one job at a time in this slice'})
+PROBE-END
+-- buzz stopped
+FAIL  Buzz stopped: an approval holds the send again with a Decide item: TypeError 'NoneType' object is not subscriptable
+PROBE-END
+-- slice restarted
+-- slice exited
+service "slice" is not running
+FAIL  still did not finish
+-- buzz healthy
+FAIL  Buzz back: the send completes exactly once: AssertionError ({'id': 'J1', 'state': 'done', 'evidence': ['1 new message(s) in plant-leads', 'approved digest d563169a6c84, matching message(s) 1', 'source facts present: True']}, [])
+PROBE-END
+== lost replies (fault injected in the client, real relay)
+FAIL  live relay, reply after the post: never posted twice: AssertionError ('(raised, then, now, on relay, posts)', ('ConnectionError', 'held', 'replan', 1, 2))
+FAIL  live relay, gone after the post: never posted twice: AssertionError ('(raised, then, now, on relay, posts)', ('no error', 'replan', 'replan', 1, 1))
+PROBE-END
+outage: 1 passed, 8 failed
+left: 0 containers

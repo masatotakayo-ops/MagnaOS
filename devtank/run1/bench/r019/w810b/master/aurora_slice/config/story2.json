@@ -1,0 +1,8 @@
+{"desktop": "plant",
+ "person": {"id": "omar", "role": "Member"},
+ "group": "Paint shop",
+ "supplier": "Resin Works",
+ "file": "resin_order.json",
+ "request": "Chase the delayed shipment in resin_order.json with Resin Works and tell Paint shop",
+ "message": "{supplier} is {days_late} days behind on {item} for Line {line}. We asked for a new date.",
+ "facts": ["supplier", "item", "line", "days_late"]}

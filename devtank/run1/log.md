@@ -115,3 +115,4 @@
 - 2026-12-26 20:34  round 18 settled: +5 accepted, 1 rejected, 1 retired, score 93.8 - GATE DUE
 - 2026-12-26 20:44  gate G4 review 1: FAILED (4/8)
 - 2026-12-26 20:44  round 19 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 21:46  round 19 collected: 6 candidates pending, 0 cells silent

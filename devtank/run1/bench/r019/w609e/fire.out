@@ -1,0 +1,11 @@
+........................................................................ [ 75%]
+........................                                                 [100%]
+96 passed in 100.77s (0:01:40)
+pytest exit 0
+now rows 51: traced 46, fired 45, not fired 1; not traced here 5
+  FAIL job | A kill between two writes | event admin.action aurora_slice/core.py:Slice._restore | test_r14_crash.py::test_a_kill_at_any_write_ends_the_same
+  UNTRACED ask | A model invents an operation | refusal aurora_contracts/adapters/base.py:Adapter.call
+  UNTRACED identity | Keycloak rotates its key | refusal aurora_contracts/identity.py:load_jwks
+  UNTRACED ledger | An entry is edited, removed, or reordered | health slice
+  UNTRACED model-gate | The model is down | health model
+  UNTRACED skyfall | open gets an app and a URL | refusal aurora_contracts/adapters/base.py:Adapter.call

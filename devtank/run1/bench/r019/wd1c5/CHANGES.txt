@@ -1,0 +1,9 @@
+Merge onto E0105 (bench/r018/wec74/master). Copy from wd1c5/master:
+  aurora_slice/meeting.py          (adds hook and joined; agent_token unchanged)
+  deploy/staging/slice_service.py  (adds POST /meeting/hook, signature instead of sign-in)
+  deploy/compose.yaml              (one line: LIVEKIT_CONFIG webhook on the livekit service)
+  deploy/smoke.sh                  (adds meeting_check.py to the live loop)
+  deploy/staging/meeting_check.py, deploy/join_live.py, deploy/join.js, tests/test_meeting_hook.py  (new)
+  tools/make_designs.py, specs/livekit/design.md  (regenerate with: python3 tools/make_designs.py specs)
+  deploy/STANDINS.md               (LiveKit line)
+If another change edits slice_service.py or make_designs.py, apply these hunks by hand.

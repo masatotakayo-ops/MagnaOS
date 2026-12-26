@@ -1,0 +1,25 @@
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+===== desktop checks
+PASS  three desktops hold jobs at once, one of them personal (3 jobs open together, 3 done, 1 relay message each: {'plant': 1, 'finance': 1, '~lena': 1})
+PASS  a personal desktop opens for nobody else (pete, ada, mo, vic refused on ~lena, 4 routes each)
+PASS  the person is admin on their own desktop only (lena sets her own budget, and on plant a Member may not)
+PASS  a fourth desktop from a new realm group, no restart (realm group quality: quinn's job done, 1 relay message, lena refused, Owner olga refused on ~lena)
+PROBE-END
+===== hold, restart the slice, finish
+PASS  hold before the restart (a job is held on ~lena and on quality)
+PROBE-END
+PASS  after the restart (both held jobs and the personal budget came back, then done)
+PROBE-END
+107 entries (43 events, 64 state records): VERIFIED
+67 entries (29 events, 38 state records): VERIFIED
+67 entries (29 events, 38 state records): VERIFIED
+115 entries (45 events, 70 state records): VERIFIED
+health exit 0
+left: 0 containers

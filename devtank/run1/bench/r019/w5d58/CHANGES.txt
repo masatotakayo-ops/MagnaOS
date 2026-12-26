@@ -1,0 +1,54 @@
+Change to E0105 (bench/r018/wec74/master), applied by build.sh. Changed or added files:
+DESIGN.md
+aurora_slice/core.py
+aurora_slice/server.py
+deploy/compose.yaml
+deploy/staging/gate_check.py
+deploy/staging/slice_service.py
+specs/admin-center/design.md
+specs/agentverse/design.md
+specs/airgap/design.md
+specs/artifacts/design.md
+specs/ask/design.md
+specs/autonomy/design.md
+specs/budgets/design.md
+specs/buzz/design.md
+specs/calendar/design.md
+specs/compliance/design.md
+specs/decide/design.md
+specs/events/design.md
+specs/evolve/design.md
+specs/freefall/design.md
+specs/hover/design.md
+specs/identity/design.md
+specs/inbox/design.md
+specs/interface/design.md
+specs/job/design.md
+specs/keycloak/design.md
+specs/ledger/design.md
+specs/livekit/design.md
+specs/livekit-agents/design.md
+specs/model-gate/design.md
+specs/nemo/design.md
+specs/noca/design.md
+specs/openshell/design.md
+specs/operability/design.md
+specs/passwords/design.md
+specs/safety-gate/design.md
+specs/search/design.md
+specs/settings/design.md
+specs/setup-wizard/design.md
+specs/skyfall/design.md
+specs/tauri/design.md
+specs/teach/design.md
+specs/teams/design.md
+specs/webex/design.md
+specs/worker-port/design.md
+specs/zoom/design.md
+tests/test_budget.py
+tests/test_designs.py
+Only in master/tests: test_refusals.py
+Only in master/tools: detections.py
+Only in master/tools: fired.json
+tools/make_design_doc.py
+tools/make_designs.py

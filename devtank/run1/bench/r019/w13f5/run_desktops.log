@@ -1,0 +1,25 @@
+ Container r19c002-buzz-1 Healthy 
+ Container r19c002-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+===== desktops (21:04:22)
+PASS  three desktops from realm groups and the token, three jobs at once (3 jobs open at once on plant, finance, personal, all done, one new relay message each)
+PASS  each desktop, the personal one too, is closed to everyone else (17 calls refused with 403)
+FAIL  a desktop added in Keycloak while the stack runs works with no code change: AssertionError ('quality', 'one new message', 0)
+PASS  the new desktop is closed to the others (lena, pete, and ada get 403)
+PASS  the slice service was not restarted for the fourth desktop
+exit desktops: 1
+===== outage (21:05:00)
+PASS  a job is held at its send (J3 is held at its send)
+buzz stopped
+PASS  approved while Buzz is stopped: held again, nothing lost (D7 answered 503, D8 answered 503; still held with a new Decide item, nothing sent)
+buzz healthy again
+PASS  Buzz back: the send completes exactly once (done; the relay went from 2 to 3 messages)
+exit outage: 0
+left: 0 containers

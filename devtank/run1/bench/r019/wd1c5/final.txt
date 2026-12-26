@@ -1,0 +1,65 @@
+ Container r19c005-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+PASS  service keycloak: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service postgres: healthy
+PASS  service redis: healthy
+PASS  service buzz: healthy
+PASS  service contracts: healthy
+PASS  service slice: healthy
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+PASS  keycloak refuses a wrong password
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  buzz relay ready
+PASS  buzz relay information (Buzz Relay)
+PASS  model answers (stand-in at http://model:11434)
+PROBE-END
+PASS  Buzz group set-up is held and runs on one admin yes (plant: 0 members before, 5 after one yes; finance: 0 members before, 5 after one yes)
+PASS  a budget change is held and runs on one admin yes (held D2; 3 members and viewers cannot ask or decide; applied once after the admin's yes)
+PASS  80 percent warning, and same-desktop people without the right cannot decide (J2: desktop budget 2.50, spent 2, warn used=0.80 in the signed Ledger, Decide says 'Budget warning: 80 percent used')
+COUNT refused=22 accepted=10
+PROBE-END
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is done, J2 is done, J3 is queued | waiting: D10: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 2 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is done, J2 is done, J3 is held | waiting: D11: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 2 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done, J2 is done, J3 is done | waiting: nothing | group messages: 3 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 3, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+PASS  two users on two desktops at once, each held approval only for its desktop (pete refused on plant; lena refused on finance; both jobs done, items {'finance': 'D2', 'plant': 'D12'})
+PASS  real Buzz: the AURORA group's message is read back from the relay (4 message(s) read back from a private stream, agent is bot, outsider gets 200)
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+PASS  budget stops a job before its first effect and raising it lets it continue (J5 stopped before its first effect, Decide said 'Stopped by budget: desktop budget: cost 1, left 0. Nothing w', done after the raise)
+PROBE-END
+PASS  meeting: a token and a signal socket are not a join (token issued and socket open, meeting.join count stays 0)
+PASS  meeting: an unsigned join report is refused (401, nothing written)
+PROBE-END
+smoke: 38 passed, 0 failed, 0 skipped
+PASS  a token alone records nothing: {'plant': 0, 'finance': 0}
+PASS  a signal socket with no media records nothing, also after LiveKit gives up on it: {'plant': 0, 'finance': 0}
+PASS  a real join writes one meeting.join on its desktop only: ({'plant': 1, 'finance': 0}, {'seq': 283, 'type': 'meeting.join', 'actor': 'yield-analyst', 'desktop': 'plant', 'data': {'id': 'plant-standup-1798321106', 'name': 'plant-standup-1798321106', 'plat': 'livekit'}})
+PASS  the entry is signed, on disk, and both Ledgers verify: sig 128 hex, 1 line(s) in the plant file
+PASS  a finance join goes to the finance Ledger: {'plant': 1, 'finance': 1}
+PASS  a report signed with another secret is refused: (401, {'plant': 1, 'finance': 1})
+PASS  the same join delivered twice is one entry: ((200, {'recorded': False}), {'plant': 1, 'finance': 1})
+PASS  a rejoin is a second entry: {'plant': 2, 'finance': 1}
+PASS  after a slice restart the entries stay, verify, and a late redelivery adds nothing: ((200, {'recorded': False}), {'plant': 2, 'finance': 1})
+join_live: 9 passed, 0 failed
+left: 0 containers

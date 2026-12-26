@@ -1,0 +1,60 @@
+{
+ "cell": "c005",
+ "round": 19,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Write an event only on the component's signed report of the fact; a token, request, or socket is not it. Read its source for when it fires.",
+   "from": "E0092"
+  },
+  {
+   "line": "Refusal or silence counts only with its reason and the Ledger count unchanged, per desktop.",
+   "from": "E0099"
+  },
+  {
+   "line": "Plant one break per guard, restart only the changed service, start from an empty Ledger, end green.",
+   "from": "E0092"
+  },
+  {
+   "line": "After any timed-out plant run, diff the tree against the base: dash skips the EXIT trap on TERM, so trap INT TERM too.",
+   "from": "E0104"
+  },
+  {
+   "line": "One run per break and one call per break keeps each step inside a loaded machine's time limit.",
+   "from": "E0092"
+  },
+  {
+   "line": "Add a check as its own file plus one smoke.sh word, engine files unchanged for the merger.",
+   "from": "E0093"
+  },
+  {
+   "line": "Probe negative paths with a control the positive path cannot cover: a break passed 8 of 8 until a media-less socket check was added.",
+   "from": "E0104"
+  }
+ ],
+ "read": [
+  "E0105",
+  "E0095",
+  "E0092",
+  "E0099",
+  "E0104"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "A meeting join is LiveKit's signed webhook, not a token or socket",
+   "statement": "Change to E0105: LiveKit's signed participant_joined webhook, sent only once media connects (room.go:1314), writes one meeting.join per join to that desktop's signed Ledger and state stream; with a real Chromium WebRTC join on the live stack 9 of 9 checks pass, including token-only and signal-only recording nothing, forged report 401, redelivery and restart adding nothing, and smoke.sh gives 38 passed, 0 failed (unit files: 727 collected, all pass but 10 skipped). E0095's signal-only join is not a join: LiveKit reports it as participant_connection_aborted; five planted breaks (signature, dedupe, event type, record on token, webhook removed) each turn checks red. Limits: the join_live.py client publishes no audio and needs container addresses (Mac not run), a join while the slice is down past LiveKit's retries is lost (not tested), people's joins and meeting.end are not recorded.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r019/wd1c5/final.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r019/wd1c5 && sh run.sh r19c005 smoke (about 5 min; expect smoke 38 passed 0 failed, join_live 9 passed 0 failed). Breaks (plants.txt): sh plants.sh up; sh plants.sh sig|dedupe|anyevent|ontoken|nohook|restored; sh plants.sh down"
+   },
+   "builds_on": [
+    "E0105",
+    "E0095"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 3 closed: merger applies bench/r019/wd1c5/CHANGES.txt. Open: meeting.end on participant_left or room_finished, people's joins, joins lost while the slice is down."
+}

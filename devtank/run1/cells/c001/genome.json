@@ -1,22 +1,22 @@
 [
  {
-  "line": "Trace the planted test and see the named signal fire; a signal named in a document is only a claim.",
+  "line": "See the named signal fire on the live stack: a unit test passed while the other-desktop refusal was written after the 403, so the live read found nothing.",
   "from": "E0088"
  },
  {
-  "line": "Time how late a health state flips on the live stack; a failing health command is not a visible failure.",
-  "from": "E0088"
- },
- {
-  "line": "Count a planted break only when the named check prints FAIL and the probe reaches its end.",
+  "line": "Plant each break in a copy and count it only when pytest reaches its end with a FAIL.",
   "from": "E0049"
  },
  {
-  "line": "Before counting a miss, check the instrument: Python stops tracing inside audit hooks and subprocesses.",
-  "from": "E0049"
+  "line": "Measure what a health check costs before tightening it; its own run time decides when a healthy service reads as broken.",
+  "from": "E0100"
  },
  {
-  "line": "Generate the document's counts from the files it describes, never by hand.",
-  "from": "E0086"
+  "line": "A fault test must stop and freeze the real part: a refused connection and a silent one fail differently.",
+  "from": "E0100"
+ },
+ {
+  "line": "Regenerate every table and count from the files, then rerun the live checks on that final tree.",
+  "from": "E0101"
  }
 ]

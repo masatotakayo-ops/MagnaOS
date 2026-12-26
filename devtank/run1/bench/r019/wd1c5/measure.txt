@@ -1,0 +1,31 @@
+
+real	2m7.476s
+user	0m0.443s
+sys	0m0.085s
+FAIL  a token alone records nothing: {'plant': 1, 'finance': 0}
+FAIL  a signal socket with no media records nothing, also after LiveKit gives up on it: {'plant': 3, 'finance': 0}
+FAIL  a real join writes one meeting.join on its desktop only: ({'plant': 5, 'finance': 0}, {'seq': 21, 'type': 'meeting.join', 'actor': 'yield-analyst', 'desktop': 'plant', 'data': {'id': 'plant-standup-1798319710', 'name': 'plant-standup-1798319710', 'plat': 'livekit'}})
+FAIL  the entry is signed, on disk, and both Ledgers verify: sig 128 hex, 3 line(s) in the plant file
+FAIL  a finance join goes to the finance Ledger: {'plant': 5, 'finance': 2}
+FAIL  a report signed with another secret is refused: (401, {'plant': 5, 'finance': 2})
+FAIL  the same join delivered twice is one entry: ((200, {'recorded': False}), {'plant': 5, 'finance': 2})
+FAIL  a rejoin is a second entry: {'plant': 7, 'finance': 2}
+FAIL  after a slice restart the entries stay, verify, and a late redelivery adds nothing: ((200, {'recorded': False}), {'plant': 7, 'finance': 2})
+join_live: 0 passed, 9 failed
+
+real	3m40.866s
+user	0m19.062s
+sys	0m5.739s
+livekit-1  | 2026-12-26T21:16:03.757Z	INFO	livekit	service/roommanager.go:455	starting RTC session	{"room": "plant-signal-1798319710", "roomID": "RM_bAREWyXtXkMt", "participant": "agent:plant:yield-analyst", "participantID": "PA_tCF766zd3ArB", "remote": false,
+livekit-1  | 2026-12-26T21:16:03.777Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "room_started", "id": "EV_VhCSL2vnZ6Bp", "webhookTime": 1798319763, "url": "http://slice:8765/meeting/hook", "room": "plant-signal-1798319710
+livekit-1  | 2026-12-26T21:16:05.784Z	INFO	livekit	rtc/participant.go:1685	participant closing	{"room": "plant-signal-1798319710", "roomID": "RM_bAREWyXtXkMt", "participant": "agent:plant:yield-analyst", "participantID": "PA_tCF766zd3ArB", "remote": false, "se
+livekit-1  | 2026-12-26T21:16:05.791Z	INFO	livekit	rtc/room.go:1528	removing participant without connection	{"room": "plant-signal-1798319710", "roomID": "RM_bAREWyXtXkMt", "participant": "agent:plant:yield-analyst", "participantID": "PA_tCF766zd3ArB", "remote
+livekit-1  | 2026-12-26T21:16:05.840Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "participant_connection_aborted", "id": "EV_spyi8JnNQUPW", "webhookTime": 1798319765, "url": "http://slice:8765/meeting/hook", "room": "plant
+livekit-1  | 2026-12-26T21:16:33.237Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "room_started", "id": "EV_CAvSNf2MXgai", "webhookTime": 1798319793, "url": "http://slice:8765/meeting/hook", "room": "plant-standup-179831971
+livekit-1  | 2026-12-26T21:16:38.348Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "participant_joined", "id": "EV_PJdWSmarz396", "webhookTime": 1798319798, "url": "http://slice:8765/meeting/hook", "room": "plant-standup-179
+livekit-1  | 2026-12-26T21:16:41.367Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "participant_left", "id": "EV_h9zbQMQmsbPe", "webhookTime": 1798319801, "url": "http://slice:8765/meeting/hook", "room": "plant-standup-17983
+livekit-1  | 2026-12-26T21:17:14.584Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "room_started", "id": "EV_w6LSLSSNhGww", "webhookTime": 1798319834, "url": "http://slice:8765/meeting/hook", "room": "finance-standup-1798319
+livekit-1  | 2026-12-26T21:17:15.785Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "participant_joined", "id": "EV_aFsXGmGWQ8LP", "webhookTime": 1798319835, "url": "http://slice:8765/meeting/hook", "room": "finance-standup-1
+livekit-1  | 2026-12-26T21:17:18.813Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "participant_left", "id": "EV_6LmL6w827rm3", "webhookTime": 1798319838, "url": "http://slice:8765/meeting/hook", "room": "finance-standup-179
+livekit-1  | 2026-12-26T21:17:58.536Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "participant_joined", "id": "EV_uy5HXeBTcLYZ", "webhookTime": 1798319878, "url": "http://slice:8765/meeting/hook", "room": "plant-standup-179
+livekit-1  | 2026-12-26T21:18:01.577Z	INFO	livekit.webhook	webhook/resource_url_notifier.go:410	sent webhook	{"event": "participant_left", "id": "EV_nkFcd8XSpY5R", "webhookTime": 1798319881, "url": "http://slice:8765/meeting/hook", "room": "plant-standup-17983

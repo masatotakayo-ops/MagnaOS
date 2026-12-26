@@ -1,0 +1,58 @@
+Files ../../r018/wec74/master/DESIGN.md and master/DESIGN.md differ
+Only in master/aurora_slice/config: story_default.json
+Files ../../r018/wec74/master/aurora_slice/core.py and master/aurora_slice/core.py differ
+Only in master/aurora_slice: desktops.py
+Files ../../r018/wec74/master/deploy/compose.yaml and master/deploy/compose.yaml differ
+Only in master/deploy: desktop_check.sh
+Only in master/deploy: outage_check.sh
+Files ../../r018/wec74/master/deploy/smoke.sh and master/deploy/smoke.sh differ
+Only in master/deploy/staging: desktop_check.py
+Only in master/deploy/staging: outage_check.py
+Files ../../r018/wec74/master/deploy/staging/slice_service.py and master/deploy/staging/slice_service.py differ
+Files ../../r018/wec74/master/specs/admin-center/design.md and master/specs/admin-center/design.md differ
+Files ../../r018/wec74/master/specs/agentverse/design.md and master/specs/agentverse/design.md differ
+Files ../../r018/wec74/master/specs/airgap/design.md and master/specs/airgap/design.md differ
+Files ../../r018/wec74/master/specs/artifacts/design.md and master/specs/artifacts/design.md differ
+Files ../../r018/wec74/master/specs/ask/design.md and master/specs/ask/design.md differ
+Files ../../r018/wec74/master/specs/autonomy/design.md and master/specs/autonomy/design.md differ
+Files ../../r018/wec74/master/specs/budgets/design.md and master/specs/budgets/design.md differ
+Files ../../r018/wec74/master/specs/buzz/design.md and master/specs/buzz/design.md differ
+Files ../../r018/wec74/master/specs/calendar/design.md and master/specs/calendar/design.md differ
+Files ../../r018/wec74/master/specs/compliance/design.md and master/specs/compliance/design.md differ
+Files ../../r018/wec74/master/specs/decide/design.md and master/specs/decide/design.md differ
+Files ../../r018/wec74/master/specs/events/design.md and master/specs/events/design.md differ
+Files ../../r018/wec74/master/specs/evolve/design.md and master/specs/evolve/design.md differ
+Files ../../r018/wec74/master/specs/freefall/design.md and master/specs/freefall/design.md differ
+Files ../../r018/wec74/master/specs/hover/design.md and master/specs/hover/design.md differ
+Files ../../r018/wec74/master/specs/identity/design.md and master/specs/identity/design.md differ
+Files ../../r018/wec74/master/specs/inbox/design.md and master/specs/inbox/design.md differ
+Files ../../r018/wec74/master/specs/interface/design.md and master/specs/interface/design.md differ
+Files ../../r018/wec74/master/specs/job/design.md and master/specs/job/design.md differ
+Files ../../r018/wec74/master/specs/keycloak/design.md and master/specs/keycloak/design.md differ
+Files ../../r018/wec74/master/specs/ledger/design.md and master/specs/ledger/design.md differ
+Files ../../r018/wec74/master/specs/livekit/design.md and master/specs/livekit/design.md differ
+Files ../../r018/wec74/master/specs/livekit-agents/design.md and master/specs/livekit-agents/design.md differ
+Files ../../r018/wec74/master/specs/model-gate/design.md and master/specs/model-gate/design.md differ
+Files ../../r018/wec74/master/specs/nemo/design.md and master/specs/nemo/design.md differ
+Files ../../r018/wec74/master/specs/noca/design.md and master/specs/noca/design.md differ
+Files ../../r018/wec74/master/specs/openshell/design.md and master/specs/openshell/design.md differ
+Files ../../r018/wec74/master/specs/operability/design.md and master/specs/operability/design.md differ
+Files ../../r018/wec74/master/specs/passwords/design.md and master/specs/passwords/design.md differ
+Files ../../r018/wec74/master/specs/safety-gate/design.md and master/specs/safety-gate/design.md differ
+Files ../../r018/wec74/master/specs/search/design.md and master/specs/search/design.md differ
+Files ../../r018/wec74/master/specs/settings/design.md and master/specs/settings/design.md differ
+Files ../../r018/wec74/master/specs/setup-wizard/design.md and master/specs/setup-wizard/design.md differ
+Files ../../r018/wec74/master/specs/skyfall/design.md and master/specs/skyfall/design.md differ
+Files ../../r018/wec74/master/specs/tauri/design.md and master/specs/tauri/design.md differ
+Files ../../r018/wec74/master/specs/teach/design.md and master/specs/teach/design.md differ
+Files ../../r018/wec74/master/specs/teams/design.md and master/specs/teams/design.md differ
+Files ../../r018/wec74/master/specs/webex/design.md and master/specs/webex/design.md differ
+Files ../../r018/wec74/master/specs/worker-port/design.md and master/specs/worker-port/design.md differ
+Files ../../r018/wec74/master/specs/zoom/design.md and master/specs/zoom/design.md differ
+Files ../../r018/wec74/master/tests/test_designs.py and master/tests/test_designs.py differ
+Only in master/tests: test_desktops.py
+Files ../../r018/wec74/master/tools/design_head.md and master/tools/design_head.md differ
+Only in master/tools: detections.py
+Only in master/tools: fired.json
+Files ../../r018/wec74/master/tools/make_design_doc.py and master/tools/make_design_doc.py differ
+Files ../../r018/wec74/master/tools/make_designs.py and master/tools/make_designs.py differ

@@ -1,0 +1,6 @@
+Base: E0105 master (bench/r018/wec74/master). base/ = that tree plus the outage test and check (red). master/ = the fix, replaces it whole.
+added    aurora_slice: none; tests/test_outage.py, deploy/outage_check.sh, deploy/staging/outage_check.py
+changed  aurora_slice/core.py, buzz_live.py, mocks.py (stand-in now fails reads too), tools/make_designs.py (3 Buzz failure rows); specs/ regenerated
+Merge: apply code.diff, copy the 3 added files, then python3 tools/make_designs.py specs
+edit.py and edit2.py are the record of how the change was made (edit.py, then edit2.py, plus one inline fix of the Decide title); code.diff is the result.
+Run: sh run.sh base ; sh run.sh master smoke

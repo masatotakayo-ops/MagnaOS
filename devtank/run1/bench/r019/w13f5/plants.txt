@@ -1,0 +1,8 @@
+clean                                            5 passed in 3.10s
+a realm group may use a personal key             1 failed, 4 passed in 2.51s
+hyphens allowed in desktop names                 1 failed, 4 passed in 2.13s
+a Viewer gets a personal desktop                 1 failed, 4 passed in 2.21s
+the person is not admin of their own desktop     1 failed, 4 passed in 2.58s
+relay gone counts only as ConnectionError        1 failed, 4 passed in 2.27s
+send snapshot not kept with the job              1 failed, 4 passed in 2.30s
+caught 6 of 6

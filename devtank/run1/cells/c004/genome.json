@@ -1,26 +1,22 @@
 [
  {
-  "line": "A planted fault counts only if its own FAIL line appears, with a green baseline first.",
+  "line": "A live break is a container stopped for real: run the same check on the unchanged master first and keep its red lines.",
   "from": "E0070"
  },
  {
-  "line": "Run each live check twice on one stack; set thresholds from what the stack has already spent.",
+  "line": "Ask what the stand-in never fails: a mock that still answers reads while down hides the outage path.",
+  "from": "E0096"
+ },
+ {
+  "line": "Run each live check twice on one stack and count at the outside component as a difference, not a total.",
   "from": "E0064"
  },
  {
-  "line": "After a plant, restore the file and restart the process, or the next step runs the planted code.",
-  "from": "E0046"
- },
- {
-  "line": "A feed entry is not a seen warning: drive the person's own page and read what it shows.",
-  "from": "E0082"
- },
- {
-  "line": "Write expected status codes first (member 409, other desktop 403, admin 200), then call.",
+  "line": "Name the expected status codes first (503, 503, 200, then 409) and assert them.",
   "from": "E0034"
  },
  {
-  "line": "A mock-realm browser test is not the staging run; repeat it against the real stack.",
+  "line": "A mock test of an outage is not the staging outage; repeat it against the real stack.",
   "from": "E0091"
  }
 ]

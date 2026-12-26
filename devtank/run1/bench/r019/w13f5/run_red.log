@@ -1,0 +1,25 @@
+ Container r19c002r-keycloak-1 Healthy 
+ Container r19c002r-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+===== desktops (21:21:01)
+FAIL  three desktops from realm groups and the token, three jobs at once: AssertionError ('lena', 'personal', 403, {'error': 'no such desktop'})
+FAIL  each desktop, the personal one too, is closed to everyone else: AssertionError ('lena', 'personal', 403, {'error': 'no such desktop'})
+FAIL  a desktop added in Keycloak while the stack runs works with no code change: AssertionError ('quinn', 'quality', 403, {'error': 'no such desktop'})
+PASS  the new desktop is closed to the others (lena, pete, and ada get 403)
+PASS  the slice service was not restarted for the fourth desktop
+exit desktops: 1
+===== outage (21:21:14)
+PASS  a job is held at its send (J1 is held at its send)
+buzz stopped
+FAIL  approved while Buzz is stopped: held again, nothing lost: AssertionError ({'id': 'J1', 'state': 'running', 'evidence': []}, [])
+buzz healthy again
+FAIL  Buzz back: the send completes exactly once: AssertionError ({'id': 'J1', 'state': 'running', 'evidence': []}, [])
+exit outage: 1
+left: 0 containers

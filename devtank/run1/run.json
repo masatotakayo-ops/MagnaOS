@@ -8,7 +8,7 @@
  "gate": 3,
  "round": 19,
  "gate_round": 1,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -318,7 +318,7 @@
   "When Buzz goes down while a job is held at its send, or is approved during the outage, the job must go back to held with a Decide item, nothing is lost, and once Buzz is healthy the send completes exactly once. Prove it on the live stack by stopping and starting the Buzz container, and make the staging failure table match what really happens."
  ],
  "gate_fails": 1,
- "next_id": 106,
+ "next_id": 112,
  "lab": {
   "G1": [
    {
@@ -488,5 +488,8 @@
  "deferred_why": "ONE JOB for the merge cell only: carry E0095 to E0099 into E0094 and route the two effects that skip the safety gate (setting up a Buzz private stream for a group, and raising a desktop budget) through the gate as held, approved once, and Ledger-recorded adapter calls, proven on the live stack; submit it as MASTER. Other cells: one change with its test (detection column in every failure-mode table; the 80 percent warning on the live stack; same-desktop role checks for approval).",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0105"
+ "lead_master": "E0105",
+ "_round_problems": [
+  "1 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

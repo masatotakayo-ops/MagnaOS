@@ -1,0 +1,10 @@
+Base: the E0105 master (bench/r018/wec74/master). master/ is the complete new version.
+aurora_slice/core.py            refused approve and deny are signed policy.block entries; Buzz outage holds the send again, one send only
+aurora_slice/buzz_live.py       every transport failure is a ConnectionError
+deploy/staging/slice_service.py refusals at the other desktop's door are recorded before the 403
+deploy/staging/refusal_check.py added; deploy/smoke.sh runs it
+deploy/staging/outage.py, deploy/outage_check.sh   added
+deploy/compose.yaml             slice health check: E0100 timings, timeout 30 s
+tools/detections.py, fired.json added (E0100); tools/make_designs.py, make_design_doc.py, design_head.md changed
+tests/test_refusals.py, test_outage.py added; test_roles.py from E0104 (adapted); test_budget.py one line; test_designs.py (E0100)
+specs/*/design.md, DESIGN.md    regenerated

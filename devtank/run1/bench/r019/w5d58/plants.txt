@@ -1,0 +1,9 @@
+CAUGHT   approve not recorded: 2 failed, 3 passed in 1.12s
+CAUGHT   deny not recorded: 2 failed, 3 passed in 0.96s
+CAUGHT   sentence naming no item not recorded: 1 failed, 4 passed in 1.09s
+CAUGHT   recorded twice: 1 failed, 4 passed in 1.32s
+CAUGHT   caller text copied into the Ledger: 1 failed, 4 passed in 1.45s
+CAUGHT   door refusal dropped: 1 failed, 4 passed in 2.24s
+CAUGHT   blank detection cell: 2 failed, 2 passed in 3.11s
+CAUGHT   detection names code that does not emit it: 2 failed, 2 passed in 3.38s
+8 of 8 breaks caught

@@ -1,0 +1,12 @@
+
+tests/test_refusals.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_outage.py::test_an_outage_holds_the_send_and_it_goes_once[down-0]
+FAILED tests/test_outage.py::test_an_outage_holds_the_send_and_it_goes_once[ack-1]
+FAILED tests/test_outage.py::test_an_outage_holds_the_send_and_it_goes_once[after-1]
+FAILED tests/test_outage.py::test_a_process_that_dies_mid_send_starts_again_with_buzz_down
+FAILED tests/test_refusals.py::test_every_refused_try_is_one_signed_entry[plan0]
+FAILED tests/test_refusals.py::test_every_refused_try_is_one_signed_entry[plan1]
+FAILED tests/test_refusals.py::test_every_refused_try_is_one_signed_entry[plan2]
+FAILED tests/test_refusals.py::test_a_spent_or_unnamed_item_is_recorded_and_a_stranger_is_not
+8 failed in 2.44s

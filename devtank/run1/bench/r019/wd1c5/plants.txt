@@ -1,0 +1,55 @@
+===== restored
+join_live: 9 passed, 0 failed
+-- meeting.join rooms in the plant Ledger:
+      2 "id": "plant-standup-1798320291"
+===== anyevent
+FAIL  a signal socket with no media records nothing, also after LiveKit gives up on it: {'plant': 1, 'finance': 0}
+FAIL  a real join writes one meeting.join on its desktop only: ({'plant': 2, 'finance': 0}, {'seq': 17, 'type': 'meeting.join', 'actor': 'yield-analyst', 'desktop': 'plant', 'data': {'id': 'plant-stan
+FAIL  a finance join goes to the finance Ledger: {'plant': 2, 'finance': 1}
+FAIL  a report signed with another secret is refused: (401, {'plant': 2, 'finance': 1})
+FAIL  the same join delivered twice is one entry: ((200, {'recorded': False}), {'plant': 2, 'finance': 1})
+FAIL  a rejoin is a second entry: {'plant': 3, 'finance': 1}
+FAIL  after a slice restart the entries stay, verify, and a late redelivery adds nothing: ((200, {'recorded': False}), {'plant': 3, 'finance': 1})
+join_live: 2 passed, 7 failed
+-- meeting.join rooms in the plant Ledger:
+      1 "id": "plant-signal-1798320372"
+      2 "id": "plant-standup-1798320372"
+===== sig
+FAIL  a report signed with another secret is refused: (200, {'plant': 2, 'finance': 1})
+FAIL  the same join delivered twice is one entry: ((200, {'recorded': False}), {'plant': 2, 'finance': 1})
+FAIL  a rejoin is a second entry: {'plant': 3, 'finance': 1}
+FAIL  after a slice restart the entries stay, verify, and a late redelivery adds nothing: ((200, {'recorded': False}), {'plant': 3, 'finance': 1})
+join_live: 5 passed, 4 failed
+-- meeting.join rooms in the plant Ledger:
+      3 "id": "plant-standup-1798320510"
+===== dedupe
+FAIL  the same join delivered twice is one entry: ((200, {'recorded': True}), {'plant': 2, 'finance': 1})
+FAIL  a rejoin is a second entry: {'plant': 3, 'finance': 1}
+FAIL  after a slice restart the entries stay, verify, and a late redelivery adds nothing: ((200, {'recorded': True}), {'plant': 4, 'finance': 1})
+join_live: 6 passed, 3 failed
+-- meeting.join rooms in the plant Ledger:
+      4 "id": "plant-standup-1798320608"
+===== ontoken
+FAIL  a token alone records nothing: {'plant': 1, 'finance': 0}
+FAIL  a signal socket with no media records nothing, also after LiveKit gives up on it: {'plant': 2, 'finance': 0}
+FAIL  a real join writes one meeting.join on its desktop only: ({'plant': 4, 'finance': 0}, {'seq': 19, 'type': 'meeting.join', 'actor': 'yield-analyst', 'desktop': 'plant', 'data': {'id': 'plant-stan
+FAIL  the entry is signed, on disk, and both Ledgers verify: sig 128 hex, 3 line(s) in the plant file
+FAIL  a finance join goes to the finance Ledger: {'plant': 4, 'finance': 2}
+FAIL  a report signed with another secret is refused: (401, {'plant': 4, 'finance': 2})
+FAIL  the same join delivered twice is one entry: ((200, {'recorded': False}), {'plant': 4, 'finance': 2})
+FAIL  a rejoin is a second entry: {'plant': 6, 'finance': 2}
+FAIL  after a slice restart the entries stay, verify, and a late redelivery adds nothing: ((200, {'recorded': False}), {'plant': 6, 'finance': 2})
+join_live: 0 passed, 9 failed
+-- meeting.join rooms in the plant Ledger:
+      1 "id": "plant-signal-1798320702"
+      5 "id": "plant-standup-1798320702"
+===== nohook
+FAIL  a real join writes one meeting.join on its desktop only: ({'plant': 0, 'finance': 0}, None)
+TypeError: 'NoneType' object is not subscriptable
+-- meeting.join rooms in the plant Ledger:
+===== restored
+join_live: 9 passed, 0 failed
+-- meeting.join rooms in the plant Ledger:
+      2 "id": "plant-standup-1798320924"
+===== down
+left: 0 containers
