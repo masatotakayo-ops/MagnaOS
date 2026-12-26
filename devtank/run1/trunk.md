@@ -1,4 +1,4 @@
-# Trunk - gate G4 DESIGN, after round 15
+# Trunk - gate G4 DESIGN, after round 16
 
 The swarm's shared canon: the 20 most valuable accepted entries, rebuilt every round, plus 4 open slots. Everything else accepted is on the whiteboard.
 

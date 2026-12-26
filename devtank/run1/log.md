@@ -93,3 +93,9 @@
 - 2026-12-26 12:23  leading master set to E0086 by the orchestrator
 - 2026-12-26 12:29  round 15 settled: +3 accepted, 0 rejected, 2 retired, score 100.0 - GATE DUE
 - 2026-12-26 12:42  gate G3 review 1: PASSED (10/12)
+- 2026-12-26 17:57  purpose test at G4: 1 met, 2 met, 3 met
+- 2026-12-26 17:57  sealed checks for G4: 4 lab, 8 validation, 8 sealed
+- 2026-12-26 17:57  charter amended: G4 opened: staging stack rules, shared images, carried risks
+- 2026-12-26 17:57  framed gate G4 DESIGN
+- 2026-12-26 17:57  charter amended: Buzz image may still be building in round 1
+- 2026-12-26 17:57  round 16 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 3,
- "round": 15,
- "gate_round": 0,
- "phase": "frame",
+ "round": 16,
+ "gate_round": 1,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -265,7 +265,7 @@
   }
  ],
  "explore_left": 0,
- "charter_sha": "cad34770b39b6f27",
+ "charter_sha": "d421d7a99baf9b22",
  "open_questions": [],
  "gate_fails": 0,
  "next_id": 88,
@@ -321,6 +321,24 @@
    },
    {
     "check": "Everything that could not run here (GPU, KVM, Incus, macOS, real NOCA desktops) is replaced by a labelled mock behind the same adapter, and the run says which parts were mocked",
+    "id": "L4"
+   }
+  ],
+  "G4": [
+   {
+    "check": "Every AURORA service and adapter named in the architecture document has a design document made from the Spec Kit plan template, with interfaces, data, failure modes, cost, and a test plan",
+    "id": "L1"
+   },
+   {
+    "check": "One compose file brings up the staging stack: the AURORA slice and contracts as services, Keycloak, LiveKit, Buzz built from its pinned source commit with Redis 7.2, and a model service (Ollama on the Mac, a stand-in model in the cloud), with health checks on every service",
+    "id": "L2"
+   },
+   {
+    "check": "One command runs smoke tests against the running stack and prints pass counts, and the same command works on the owner's Mac and in the cloud build environment",
+    "id": "L3"
+   },
+   {
+    "check": "Every stand-in (NOCA sandboxes, AgentVerse Incus projects, the cloud model) is listed with the adapter it sits behind and the plan to replace it on the server",
     "id": "L4"
    }
   ]
@@ -389,6 +407,28 @@
      "rule": 3,
      "verdict": "met",
      "why": "licences unchanged since G1; NOCA archives fetched at install"
+    }
+   ]
+  },
+  {
+   "gate": "G4",
+   "round": 15,
+   "when": "2026-12-26 17:57",
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "met",
+     "why": "the slice runs end to end with the gate, Ledger, Decide, and interface"
+    },
+    {
+     "rule": 2,
+     "verdict": "met",
+     "why": "G1 to G3 passed; staging in Docker proves the adopted services together"
+    },
+    {
+     "rule": 3,
+     "verdict": "met",
+     "why": "licences unchanged; NOCA review deferred to the end by the owner"
     }
    ]
   }

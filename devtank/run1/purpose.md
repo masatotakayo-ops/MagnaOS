@@ -16,3 +16,8 @@ The three pillars, judged before round 1, at the end of every gate and whenever 
 1. Transformative Impact: **MET**. the contracts make agents members under one gate, with every action reachable by asking
 2. Scientific and Technological Feasibility: **MET**. 21 contracts with 440 passing tests and 171 of 171 planted breaks caught; the slice is next
 3. Commercial Value and Market Opportunity: **MET**. licences unchanged since G1; NOCA archives fetched at install
+
+## 2026-12-26 17:57, gate G4, round 15
+1. Transformative Impact: **MET**. the slice runs end to end with the gate, Ledger, Decide, and interface
+2. Scientific and Technological Feasibility: **MET**. G1 to G3 passed; staging in Docker proves the adopted services together
+3. Commercial Value and Market Opportunity: **MET**. licences unchanged; NOCA review deferred to the end by the owner
