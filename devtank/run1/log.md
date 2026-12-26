@@ -82,3 +82,8 @@
 - 2026-12-26 07:59  round 13 settled: +5 accepted, 1 rejected, 1 retired, score 79.2
 - 2026-12-26 07:59  round 14 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-26 09:21  round 14 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 09:50  round 14 verdicts applied: +5 accepted, 1 rejected, 1 retired
+- 2026-12-26 09:50  leading master set to E0079 by the orchestrator
+- 2026-12-26 09:55  round 14 settled: +5 accepted, 1 rejected, 1 retired, score 91.7 - GATE DUE
+- 2026-12-26 09:55  gate review deferred by the orchestrator: ONE JOB for the merge cell only: carry into E0079 the reject-recovery fix from E0083 and the checker repair from E0084, each with its tests, and run the full slice and contract checks from an empty copy; submit it as MASTER. Other cells: one change with its test, or check the merge and report what is missing.
+- 2026-12-26 09:55  round 15 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

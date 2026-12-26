@@ -1,0 +1,49 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 0.5,
+  "V6": 1,
+  "V7": 1,
+  "V8": 1,
+  "V9": 1,
+  "V10": 1,
+  "V11": 1,
+  "V12": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0079",
+   "what": "HOME=$(mktemp -d) python3 -m pytest -q tests on a copy of bench/r014/w7404/master",
+   "got": "585 passed, 10 skipped"
+  },
+  {
+   "entry": "E0079",
+   "what": "python3 -m aurora_slice --ledger DIR, then sed '30d' ledger.jsonl and python3 -m aurora_slice.verify DIR",
+   "got": "55 entries VERIFIED before; 54 entries FAILED (chain broken at entry 29) after"
+  },
+  {
+   "entry": "E0079",
+   "what": "python3 sweep.py on the copy (kill after each ledger line, restart)",
+   "got": "55 of 55 kill points end the same as an unbroken run"
+  },
+  {
+   "entry": "E0079",
+   "what": "python3 -m aurora_slice --story aurora_slice/config/story2.json (Resin Works, resin_order.json, Paint shop)",
+   "got": "J1 done, 1 message in paint-shop, 55 ledger entries verified"
+  },
+  {
+   "entry": "E0079",
+   "what": "pytest tests/test_budget.py; read the warn threshold test",
+   "got": "8 passed; cost 0.8 of budget 1.0 gives 0 budget.warn (warns only past 80 percent)"
+  }
+ ],
+ "open_questions": [
+  "The slice's budget warning fires only when spend goes past 80 percent of the limit; a job that reaches exactly 80 percent raises no warning, and the master says it chose this against the slot wording. Settle the threshold with the architecture document and the contract, make the slice and its test agree on one rule that includes the exact 80 percent point, and show the Ledger and the interface carrying the warning at that point, with the change reproducible from one command.",
+  "The checker in aurora_slice/core.py (verify, near line 580) still calls self.noca_mock.source(), and the slice builds MockNoca and calls keep, hands, code, and outbound on it directly; the conformance test swaps only the transport, so the stand-in is still present. Remove every reach-in so the slice touches a worker only through the adapter, then run the full story, the kill sweep, and the injection test with the stand-in deleted and a second worker plugged in, hashing core.py in both runs.",
+  "The double kill and restart sweep is run only with the stand-in worker; restart was never run with the second worker shape. Run the per-ledger-line kill sweep and the double kill with the ticket-queue worker behind the adapter, and report how many kill points end the same as an unbroken run, with no repeated send and no question asked twice.",
+  "The Work Ledger still cannot tell a ledger rolled back to an older signed head from the real one, and a stolen signing key lets anyone write a valid history. Propose and test a remedy kept outside the slice's folder (for example a witnessed head counter or a second key held by the gate) and measure how many rollback points across a full story are refused."
+ ]
+}

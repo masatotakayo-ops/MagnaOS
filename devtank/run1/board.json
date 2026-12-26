@@ -1805,9 +1805,10 @@
    "role": "MICRO",
    "round": 13,
    "gate": "G3",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran model.py on a copy of w50d3: 24 of 24 rows pass (P5 15 refusals, P8 0 of 14, T1 207, N9 52 of 52), 516 passed 10 skipped, and breaks_slice.py caught 58 of 58; carries E0068 (P6 0 mails), E0070 (P7 done,5,5), E0071 (N8 and P5), E0069 (N7 0 messages), and E0072 (refuse-only as a setting value) with no contradiction found, so it is a step forward on E0067. Still missing: my changed input (fact"
+   "reason": "refuted or replaced by E0079",
+   "retired_round": 14
   },
   "E0075": {
    "id": "E0075",
@@ -1928,7 +1929,9 @@
    "role": "MICRO",
    "round": 14,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran check.sh on a copy: 585 passed, 10 skipped; probe.py gives 6 of 6 faults on the E0074 master and 0 of 6 on this one; breaks_slice 54 71 caught 17 of 17; my own coarser double kill (every 5th first, every 3rd second) ended done 115 of 115. LEAD: this master should lead because it carries more than E0083 (budget stop, the look test, worker conformance, and closed dead-job holds; E0083 still f"
   },
   "E0080": {
    "id": "E0080",
@@ -1949,7 +1952,9 @@
    "role": "MICRO",
    "round": 14,
    "gate": "G3",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran test_l3.py plus test_l3_looks.py on a copy: 21 passed in 101 s; my own plant (Decide body text #1a1a1a) failed signature-dark and japan-dark 2 of 2 and passed signature-light 4 of 4, so the dark and light split is real. Gain held to 1 because E0081 closes the same slot with a stricter 4.5 to 1 readability bar against this one's 3 to 1, and the master E0079 also claims this slot; its note th"
   },
   "E0081": {
    "id": "E0081",
@@ -1970,7 +1975,9 @@
    "role": "EXP",
    "round": 14,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran test_l3_themes.py on a copy: 6 of 6 passed in 101 s; my own plant (Decide body text #999) failed all 3 day looks (body 2.7 to 1 against the 4.5 floor) and passed all 3 night looks, so the test separates light from dark through the mockup's own handlers in two Scapes and Signature. It closes the look slot (V11) at the WCAG AA small-text bar."
   },
   "E0082": {
    "id": "E0082",
@@ -1992,7 +1999,9 @@
    "role": "EXP",
    "round": 14,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy (fixed only its relative base path): base runs the worker and sends 1 message with spend 0, changed copy gives policy.block with 0 runs, files, and messages; 19 of 19 plants, 7 of 7 job plants, 54 of 54 kill points, 532 passed with 10 skipped. My own boundary sweep at desktop budget 20: cost 15 gives no warn, 16 and 20 warn once and finish, 21 is blocked before any effect, "
   },
   "E0083": {
    "id": "E0083",
@@ -2018,7 +2027,9 @@
    "role": "THEO",
    "round": 14,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran control.sh: E0074 closes an empty facts list as done, sends 1 poisoned mail outside under the default, has 0 Reject buttons, and fails kill points on the reject story; ran master/run.sh nobreaks: tamper 0 of 14 accepted, l1probe 9 of 12, sweep 52 of 52, 547 passed with 10 skipped; crash.py --story reject --single ends right at 88 of 88 points. My own cross-check: E0079's probe.py on this maste"
   },
   "E0084": {
    "id": "E0084",
@@ -2040,7 +2051,9 @@
    "role": "THEO",
    "round": 14,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy (fixed only its relative base path): 6 of 62 new tests fail on the unchanged master, 62 of 62 pass changed, 578 passed with 10 skipped with both the stand-in and the second-shape stub, and the kill sweep ends right at 52 of 52 for both. My own check: the same 62 rules on the E0079 master fail 7, including the lying worker's message reaching done instead of replan and a stop"
   }
  },
  "notes": [

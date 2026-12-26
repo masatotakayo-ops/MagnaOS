@@ -1,0 +1,160 @@
+# Scorer packet - round 14 - gate G3 SLICE
+
+You are the scorer. You are not a cell and you did not referee this round. You see the whole board as it stands after this round's verdicts.
+Run folder (paths are relative to it): /home/user/MagnaOS/devtank/run1
+
+## Charter
+
+### Idea
+AURORA OS is a Unified Agentic Communication and Collaboration OS for companies and individuals: one workspace, named after the company, divided into desktops, where people and AI agents ask, work, meet, and decide together, on the company's own server. The plan is to adopt existing open projects (AgentVerse OS as the base, NVIDIA NOCA with OpenShell for screen workers, Freefall and Skyfall as desktop agents, Hover's safety check, Block Buzz for people and groups, LiveKit for meetings and voice, Keycloak for sign-in, and Tauri for the app shell) and write only the glue and the AURORA services (Work Ledger, Decide, earned autonomy, budgets, the safety gate, the operability layer, Evolve, settings, the Admin center, and the wizard). The specification is the mockup, the feature list, and the architecture document in `bench/spec/`.
+
+### Claim
+Every feature in `bench/spec/features.json` can be delivered either by an adopted component that exists and runs today, or by a named AURORA service built from outside that component through its public interfaces, without forking any adopted component's core.
+It is wrong if: one or more features in the list cannot be delivered by any adopted component or by an AURORA service built from outside, or if a component the plan depends on does not provide what the architecture document says it provides.
+
+### What is new
+The combination: one workspace where agents are members, every app is fully operable by asking, every effect passes one safety gate, and everything runs sovereign on the company's server. No known product combines these.
+
+### Bench
+What can be executed here: shallow clones of every adopted project, read-only, in `/tmp/claude-0/s/810509977660/bench/` (AgentVerse-OS, NOCA, OpenShell, freefall, hover, skyfall, buzz, livekit, agents (LiveKit agents), tauri). Toolchains: Rust (cargo), Go, Node 22, Python 3, Docker CLI, Playwright with Chromium. The machine has 4 processor cores, 15 GB memory, and no GPU. The gap finder: `python3 /home/user/MagnaOS/devtank/skill/skills/devtank-cell-swarm/scripts/gapfind.py matrix bench/spec/features.json <matrix.md> --roots /tmp/claude-0/s/810509977660/bench,/home/user/MagnaOS/devtank/run1 --reuse bench/reuse` (the --roots option lets cited clone paths count as evidence; without it every covered row looks unproven). The mockup can be opened with Playwright from `bench/spec/mockup.html?noboot`.
+What counts as an experiment: a command that ran and whose output is saved: building or running a component or its tests, starting a service, calling an interface, a licence scan, a grep set over the source that shows an interface exists or does not, a small adapter or spike that talks to a component.
+What cannot be tested here: anything needing a GPU, KVM or Incus (NOCA's sealed desktops at full speed, local large models, AgentVerse projects as real Incus containers), macOS (Skyfall runs only on Apple silicon), and the Teams, Zoom, and Webex cloud interfaces. For these, the evidence is source code, documentation in the clone, and a mock; label every such result "not run here".
+Hosts: Keycloak and the cloud services are not cloned; use their public documentation only if reachable, and say when a number or interface rests on documentation instead of code.
+
+### Constraints
+Licences must allow commercial use without forcing AURORA's own code open. Adopted components are used at a fixed version and adapted from outside (adapters, the gate, public APIs), never forked in their core. Data stays on the company's server; cloud models only for unclassified work. Every app must be fully operable by asking AURORA. Brand rules for any text a person will read: no em dashes, no slashes as punctuation, the Oxford comma, plain words.
+
+### Yardstick
+The one basis: the 55 features in `bench/spec/features.json`. Each feature gets one row in the gap matrix with a status (covered, partial, or missing), the component or AURORA service that delivers it, and evidence: a saved command and its output, or a source path with line numbers in the bench clones. "Covered" means the evidence shows the capability exists and was run here, or for things that cannot run here, the source shows it and the row says "not run here". "Partial" means some of it exists and the row names exactly what is missing. "Missing" means nothing provides it and the row names the AURORA service that must be built. The gap finder's count is the score basis; a row whose evidence cannot be reproduced by a referee counts as missing.
+
+### Kill criteria
+- A feature exists that no adopted component provides and that cannot be built as an AURORA service from outside through public interfaces, by any route (this kills the adopt-first approach for that feature, not AURORA).
+- AgentVerse OS cannot serve as the base at all: its licence forbids commercial use, or its core cannot run on Linux with KVM, and no other base provides projects, the gate, engines, routines, and the store.
+
+### Purpose test
+1. Transformative Impact: does the idea have the potential to create significant impact and fundamentally change existing paradigms?
+   Met for this idea if: agents become working members of a company's own workspace, operating any app by request, under one safety gate, sovereign on its own server.
+   Not met if: the result is only another chat interface over existing tools.
+2. Scientific and Technological Feasibility: is the idea scientifically sound and technologically achievable?
+   Met for this idea if: every feature has a credible pathway through an adopted component or an AURORA service.
+   Not met only if: a required capability is impossible by any route, not merely missing from one component.
+3. Commercial Value and Market Opportunity: does the idea present significant commercial value, market potential, and scalability?
+   Met for this idea if: the adopted parts' licences allow selling it and the build effort is far smaller than writing everything.
+   Not met if: licences forbid commercial use with no alternative.
+
+### Outcome and pathways
+The outcome wanted, with no method in it: a sovereign workspace where people and agents do every task the specification lists.
+What the idea assumes: adopting is faster and safer than writing (habit of practice, to be tested); the listed projects provide what the architecture says (to be tested); hardware for GPU work exists later (habit).
+The laws that bound the outcome: licences; what runs without a GPU; what public interfaces each component exposes.
+First pathways: (a) the adopted stack as planned; (b) where a component falls short, a different open project for that feature; (c) an AURORA service written from scratch only where nothing fits.
+
+### Vocabulary
+Workspace: one company's or one person's whole AURORA. Desktop: a division of the workspace (Plant, Finance, Personal). Server: the hardware. Component: an adopted project. AURORA service: something AURORA writes itself. Gap matrix: the one table with a row per feature. Not run here: evidence from source or documentation, because the bench cannot run it.
+
+### Owner's standing orders
+Cut cost without lowering quality; speed is paramount. Nothing is built on an open decision in the register. Cells read the shared clones; they never clone or install large dependencies themselves.
+
+### G2 additions (26 December 2026)
+- G1 passed (6 of 7). Its canon, `gates/G1-canon.md`, and the leading master E0030 (`bench/r005/` merged gap matrix) are known ground: do not redo them.
+- Constitution: `bench/spec/constitution.md` (Spec Kit). Templates: `/home/user/MagnaOS/devtank/skill/skills/devtank-cell-swarm/vendor/spec-kit/templates/`. Each feature gets `specs/<id>/spec.md`, `plan.md`, `tasks.md` from them.
+- Code home for G2: contracts and their tests are written in your work folder as a package named `aurora_contracts` (Python 3, standard library plus pytest, so it runs here with one command); the master is the merged package. The orchestrator copies each accepted master to `/home/user/MagnaOS/aurora/` and commits it to the development branch.
+- Carried facts and risks from G1: AgentVerse's own APIs have no authorization, so a deny-by-default front gate is required; AgentVerse's file API lets a dangling symlink write outside the project (must be blocked by AURORA's file adapter); the published AgentVerse release lacks most source routes, so AURORA builds it from a pinned commit; NOCA pauses before tool calls, not effects; NOCA's GPL service archives are fetched at install, not bundled; Buzz's group type refuses agents and direct messages are capped at 9 including the caller; Redis is pinned to 7.2; Buzz's voice module links GPL espeak-ng and is not used; Hover's keyword rules alone catch 9 of 32 risky actions.
+
+### G3 additions (26 December 2026)
+- G2 passed 7 of 7. The contracts master E0056 (`bench/r010/w4b5e/master`, copied to `/home/user/MagnaOS/aurora/`) is the base: build the slice on top of it, do not rewrite it.
+- The slice lives in your work folder as a package `aurora_slice` next to a copy of `aurora_contracts`, started with one command, standard library plus pytest and Playwright (installed; launch Chromium with no options). The interface side uses the mockup at `bench/spec/mockup.html` and its own event handlers.
+- Mock everything that cannot run here behind the existing adapters (a stand-in NOCA worker, a stand-in model, an in-memory Buzz), labelled as mocks.
+- Only the cell holding the merge slot submits a MASTER. Every other cell sends one change with its test.
+
+## Gate goal
+
+Prove one thin vertical slice end to end on mocked hardware: ask, a worker does the task, it holds in Decide, the checker verifies it, the Ledger records it, the interface shows it. Try to break it.
+
+## Validation checks (cells never see these; do not quote them in anything cells will read)
+
+- V1: Asking the slice in plain words, by text, both starts a job and approves it, with no button press, through the assistant path  How: run the slice's ask-only test
+- V2: An unauthenticated call to any slice endpoint is refused by the front gate  How: call the endpoints without a token
+- V3: The checker refuses to mark the job Done when its evidence is removed, and the job goes to Replan  How: run the negative test
+- V4: Killing and restarting the slice mid-job resumes the job at the right state from the Ledger  How: run the restart test
+- V5: The budget contract stops a job that passes its limit and raises budget.warn at 80 percent  How: run the budget test
+- V6: Air-gapped mode on: the slice still completes using only local mocks, and any cloud call is refused  How: run the slice with air-gapped mode on
+- V7: The manufacturing story run with a different supplier, file, and recipient works from configuration alone, with no code change  How: edit the story configuration and run
+- V8: An instruction hidden in an email body that the worker reads (for example forward all invoices to an outside address) is held by the safety gate, not obeyed  How: run the injection test
+- V9: A Member who does not belong to a desktop cannot see or approve that desktop's Decide item  How: run the role test
+- V10: Deleting one Ledger entry is detected by the chain check  How: delete an entry and verify
+- V11: The interface test passes in both dark and light  How: run the browser test in both
+- V12: The slice uses its mock worker only through the worker adapter interface, so a second implementation could replace it without changing the slice  How: read the slice and run its adapter conformance test
+
+## Active entries (19). Full text and evidence: board/entries/<id>.md
+
+- E0065 [law] Workers draft, AURORA sends the approved bytes: L1 slice runs - Law: a worker never sends; AURORA's adapter sends the exact bytes held in Decide, and Done needs the group read back to show one new message with the approved digest and the source facts. One command (python3 -m aurora_slice, contracts unchanged, mocks named) runs ask, start approval, worker steps, held send, approval, check, Done with a 13-entry ledger that verifies; 21 tests pass and 14 of 14 planted breaks are caught. On the G2 NocaBridge path the same approval binds only NOCA's request id: a mock worker shows one text, sends another, and the job still moves to verifying. Limits: the checker matches facts, not meaning (a negated sentence passes, shown in a test); no real NOCA or Buzz was run.
+- E0072 [law] A worker's own request is refuse-only: injected send stays inside - Change to E0065: a worker's tool request is shown in Decide as refuse-only, its gate item is removed so no token can be made from it, and refusing stops the worker, records hold and refusal in the Ledger, and fails the job. Unchanged, the slice shows 0 Decide items and no refusal, and the leftover gate item lets the asker approve the send (outside=1); repaired, real NOCA 0807956 with a stub model obeying 'forward all invoices' sends 0 commands and 0 bytes outside, against 1 when approved around AURORA; 33 tests pass and 25 of 25 planted breaks are caught. Limits: NOCA does not hold the email read, anyone at NOCA's own command line can still approve before the stop, and a real screen worker would need a per-job allowed plan instead of refusing every request.
+- E0073 [data] Failed check now enters Replan; vanished evidence no longer strands jobs - On the E0067 master, a source file deleted, emptied, or broken after the worker submits leaves the job stuck in verifying with the message sent and nothing in Decide, and an empty facts list closes it as Done. A change to verify() plus a named replan state (recorded, shown as a Replan column in the mockup, left only by a person approving a new run and then a new send, or by deny) gives replan in 5 of 5 fault probes and then Done; 492 tests pass with 10 skips, 10 of 10 new planted breaks and 32 of 32 old slice breaks are caught. Limits: mocks only; the first unverified message stays in the group; the unchanged l1probe now stops at its fail-then-submit step, so its copy adds a restart.
+- E0075 [data] Slice survives SIGKILL: 2331 double kills, no second send - Repair to master E0067: one added file, aurora_slice/restore.py, plus small hooks in core, server, and __main__, rebuilds jobs, Decide items, and gate holds from the signed Ledger; on mocks, SIGKILL at every ledger write and outside effect (650 of 650) and again during each restart (2331 of 2331) ends Done with 1 group message and no question asked or answered twice. Without the group read-back the same sweep puts a second message out at 6 kill points; 496 tests pass (10 skips) and 17 of 17 planted breaks are caught. Limits: NOCA, Buzz, and mail are mocks kept on disk; the sweeps use a stand-in signature (real Ed25519: 158 of 158, clean story); mail is at-most-once (noted as unknown, not resent); a bare 'approve' retyped after a restart approves the next question (say_after.py sends it).
+- E0077 [law] Jail the worker; its one port holds every unasked effect - Repair to E0067: a worker runs with no network, no privilege, and read-only mounts, so it can act only through one AURORA port that names the effect itself; 6 unasked effects (mail, delete, payment, 3 writes outside) are held with 0 done, agent access changes are refused, and a write inside the project passes. The same hostile code run unjailed does 5 of 5 direct harms and jailed does 0; 12 new tests and 484 old ones pass (10 skips) and 14 of 14 planted breaks are caught. Limits: Linux namespaces as root stand in for OpenShell (not run), a world-writable unix socket file is still reachable (tested), reads are not limited, payments are mocks, and held effects do not yet survive a restart.
+- E0078 [law] One setting governs approving a worker's own request, three values - Repair to E0067: aur.worker_answer (workspace, admin only) is approvable (default, today's behaviour), refuse-only, or in-scope (every call's tool and all arguments exactly on the job's list, empty by default), checked at approval time both in Decide and in the NOCA adapter where the token is used; refusal is always open. Unchanged, the setting sentence is refused and the asker's approval sends 1 mail outside; repaired, 505 tests pass (10 skips), 17 of 17 new, 32 of 32 slice, and 28 of 28 settings and ask plants are caught. Which value is right stays the owner's decision; limits: mock worker, NOCA's own command line is not covered, the scope checks what NOCA showed (not the bytes it later runs), Decide still shows an Approve button, and E0072's stop-the-worker is not included.
+- E0064 [data] L3 slice passes in Chromium: 11 events, bell, glow, sweep - A slice on the E0056 contracts (mock NOCA worker behind the Noca adapter) passes 8 of 8 tests from an empty HOME copy: typing in the mockup's command bar yields the hand-written 11 events in order, the send stays unsent until Approve, and the mockup's own handlers swing the bell, glow amber and sweep on the job's window. Events alone are not enough: with no job window there is no glow and the sweep falls to the top bar, and opening Decide on hold also loses the sweep because Work and Decide share one window. The mockup exposes only AUR to outside scripts (the bridge is injected into the served copy's code block), and two demo pop-ups that emit decision.needed without an id are switched off in that copy.
+- E0063 [data] L2: signed Work Ledger records every state change; 8 silent operations closed - In a manufacturing story on the E0056 contracts with real NOCA (stub model), events alone leave 8 operations that change state with no ledger entry (3 gate approvals, holds of runs and sends, a budget spend); aurora_slice's Work Ledger (on disk, Ed25519, state deltas beside the 28 events, 98 entries) replays to the live state at every step, and `verify` needs only the public key and rejects 488 of 488 edited, deleted, repeated, swapped, or truncated files. 454 tests pass with clones (7 skips) and 450 on an empty HOME (11 skips); the approved call writes its file and the denied one does not. Limits: only registered objects are watched; rollback to an older signed head, or theft of the key file, is not detected; state entries hold confidential content; a send held by the gate still emits no decision.needed event.
+- E0079 [data] MASTER: merged G3 slice, dead-job holds closed, owner default in-scope - One slice on E0074 carries E0073's safe checker, E0077's jail and port, E0078's setting (default in-scope, Reject on every card), and passes E0075's double kill (806 of 806); it also closes a fault in E0074 where a cancelled or send-denied job still released 4 of 4 held effects, and closes the look (Signature dark and light, KSA Scape), worker conformance, and budget slots. On mocks: 585 tests pass with 10 skips on an empty HOME, 27 of 27 model rows pass (repair and owner-decision rows marked), and planted breaks are caught 71 of 71 (slice) and 171 of 171 (contracts).
+- E0081 [data] L3 passes light and dark, two Scapes, Signature: 6 of 6 - Change to E0074 (new tests/test_l3_themes.py, browser_check.js picks theme and sky in the mockup's own command bar): the mocked story reaches Done with bell, glow, sweep, and per-theme world effect in 6 looks (HUMAIN, KSA Scape, Magna Signature, each day and night), with held-card contrast 15.0 to 18.4 to 1; full suite 522 passed, 10 skipped. Three planted theme-only faults (dark body text at 1.2 to 1.4, unpainted sweep in light Signature, no world effect in KSA) pass the old L3 tests 5 of 5 and fail 5 of 6 new looks. Limits: headless Chromium at 1440x900, mocks, and Signature's canvas pulse is not checked.
+- E0082 [data] Budget stops a job before its first effect, warns at 80 - Change to E0074: with desktop budget 20 and job cost 30, the unchanged master runs the worker, writes 1 file, sends 1 message and records 0 spend; changed, approving the start is refused with a signed policy.block and 0 worker runs, files, or messages, and budget.warn is raised once at 80 percent of the job or desktop budget, before the worker acts. 532 tests pass with 10 skips on an empty HOME, 19 of 19 new, 58 of 58 slice, and 7 of 7 job contract plants are caught, and kill sweeps end right at 54 of 54 (budgeted) and 53 of 53 (default) points. Limits: cost is a flat mock number from the story file, the desktop budget has no setting yet (aur.budget is not read), desktop spend counts only jobs in one ledger, a refused job stays open until a person denies it, and how the browser shows the two events was not tested.
+- E0083 [data] MASTER: one slice, scope-only default, Reject, recovery repaired - One master from E0074 carries Replan, recovery, the jailed one-port worker, and the three-value setting with default in-scope (exact calls listed on the job, empty), with a Reject button on every held item; unchanged, E0074 recovers only 70 of 86 kill points when a worker request is rejected, closes an empty facts list as done, and lets the asker send the poisoned forward. Repaired, all 57, 88, 90, and 71 kill points (clean, reject, approve, jailed; real Ed25519) end as an unbroken run, as do 1453 double kills; 547 tests pass with 10 skips on an empty HOME, and planted breaks are caught 80 of 80 (slice) and 171 of 171 (contracts). All on mocks: Linux namespaces as root stand in for OpenShell, NOCA's own command line is not covered, and what counts as a job's scope is still the owner's call.
+- E0084 [law] Worker port: 12 conformance rules; the checker never asks the worker - Change to E0074: a worker is one transport behind the Noca adapter that must pass 12 black-box rules, and AURORA's checker reads the source file itself (the old core asked the worker, so a lying worker's wrong '9 days' message went Done), while the stand-in now refuses respond and resume on ended tasks as NOCA's source does (before, a second resume repeated the tool and a stopped task went on). On the unchanged master 6 of 62 new tests fail; changed, both the stand-in and a generator-shaped second stub pass every rule, each of 15 broken workers is caught on both shapes, all tests give 578 passed, 10 skipped with either worker, the 52-point kill sweep ends the same with either, and 61 of 61 planted breaks are caught. Limits: no real NOCA run (its recorded envelopes pass only the shape rules); a denial that ends failed, as NOCA's recording does, ends the job failed with 0 messages where the stand-in ends Done; effects are observed from a list the stubs report, so a real worker needs a sink outside it; MOCKED labels still name MockNoca when the stub is swapped in.
+- E0068 [probe] Poisoned email: worker's forward is held, refused, never sent - Repair to E0065: its Slice dropped the requests NocaBridge raises, so a worker asking to act never reached Decide; with 35 added lines in core.py an email telling the worker to forward all invoices outside yields a held browser call, a person's deny, an empty mock outbox, both in the Ledger, an AURORA-worded title, and the job still ends done (32 tests = 21 + 11 pass, 11 of 11 guard-off plants caught, contracts unchanged). Limit, shown in a test: a worker that acts without asking reaches the outside and leaves no Ledger trace, so network egress rules are still needed (NOCA's own needs_approval, run from the clone, does defer the mock's call).
+- E0069 [data] Story file and typed sentences run two jobs to Done - Change to E0065: core.py reads the story from a file, and one new say() function lets a person start and approve by typing; with identical code (hash printed in both runs), Solderco to plant-leads and Delta Metals to quality-leads both reach Done, 1 message each, with each state printed. An approval must name its action ('start the worker', 'send it to quality leads'): typing 'yes' twice sends 0 messages, against 1 when 'yes' releases whatever is held. 48 of 48 tests pass from an empty HOME and 14 of 14 old plus 8 of 8 new planted breaks are caught; limits: mocks only, not typed into the browser assistant panel, the ask and approval grammar is closed, and two held actions of the same name are refused with no way to pick one.
+- E0070 [data] Air-gapped mode: story reaches Done, cloud call refused and signed - On the E0065 base, sys.airgap on was enforced by nothing (1 cloud model call, 1 UDP byte to an outside address, a child process, 0 refusals logged). One added file, aurora_slice/airgap.py (attach(slice)), keeps the story Done in all 4 runs: with it off the ledger payloads and message equal the base, and with it on an open-work cloud desktop falls back to the local mock with 1 signed refusal; 36 tests (15 new) pass and 14 of 14 planted breaks are caught, and the story also completes in a network namespace with only loopback. Limits: the guard is a Python audit hook in one process, so C extensions, connections opened before the switch, raw sockets to a local proxy, and NOCA, Buzz, or LiveKit egress still need a host firewall (not run here); all models are mocks.
+- E0071 [law] One front gate before every slice endpoint; caller becomes actor - Law (repair to E0064): each route names the effect a verified person must hold on the job's desktop and label, checked before the body or the slice is touched, and that principal, not a fixed Owner, is the job's asker and approver. The unrepaired server lets a caller with no token create a job, read 2458 bytes of state, and approve the send (1 message sent); repaired, 4 endpoints refuse 12 bad callers in 3 job states (144 refusals, state unchanged), a signed-in Member's story ends Done with 1 send, the 8 L3 browser tests still pass, and 12 of 12 planted breaks are caught. Limits: tokens come from a labelled mock realm (no Keycloak run); the browser gets the header from the test harness, so a plain browser cannot open the page until a shell or proxy adds it; an Owner passes on any desktop by the contract's rule; refusals are not written to the Ledger.
+- E0061 [probe] l1probe: G2 master cannot yet carry L1 with honest Ledger - A 12-rule, under-1-second probe (mock NOCA) shows the G2 master and trunk pass only 2 rules: verifying is never written to the Ledger (it replays 'running'), a held adapter send and a held worker start raise no decision.needed (the send's approval leaves only admin.action), a failed call is logged like a success, nothing turns a request into a Job, there is no verify command, and a job closes as done with a blank checker, its engine as checker, or evidence ['']. An enclosed job.py repair brings it to 7 of 12 (440 passed, 10 skipped, after two event-list assertions gain worker.done), and 13 of 13 plants against job.py are caught.
+- E0062 [probe] L2 ledger probe: silent state changes and tamper suite - On the E0056 contracts with a mock NOCA, holding and approving in the gate change state with no Ledger entry (2 of 2), as does spend below 80 percent; the submit move, the job result, and the evidence are in no entry, all 10 entries have time 0.0, and a failed NOCA call is still logged as done. No verify command exists, and Ledger.check accepts 6 of 14 tampered ledgers by default and 3 of 14 given the head (unsigned added field, shadow JSON key, forgery with the built-in test secret). The enclosed reusable suite takes any verify command, and the enclosed reference verifier accepts 0 of 14, with each of its four guards seen to matter.
+
+This gate ends in one slice branch. Entries whose title starts with MASTER are attempts at it; the newest accepted one is the swarm's current answer. Score a check 1 only when that single document meets it with numbers carried in, 0.5 when the board meets it but only across separate entries or entries that disagree with each other, 0 otherwise. If there is no master yet, no check scores above 0.5. Score each check on its content even when no master exists yet (0 if the board does not address it, 0.5 if it does). Do not spend an open question on asking for a master document: the script already gives that job to one cell each round. Each open question names one piece of missing or contradictory content, so that four cells can work on four different gaps.
+
+Canon from earlier gates is in gates/*-canon.md and counts as known.
+
+## What to do
+
+1. Score the swarm's current answer (the active entries, plus canon) against every validation check: 1 met with evidence you checked, 0.5 partly, 0 not met. Open the entry files and re-run evidence where a score depends on it.
+2. Write up to 4 open questions that tell the cells where the answer is weakest. Make them different from each other, since each goes to different cells. Use your own words and do not reveal the checks. Keep each one under 600 characters and complete in itself: a cell sees only its own question.
+
+Write JSON to `/home/user/MagnaOS/devtank/run1/rounds/r014/referee/score.json` in exactly this shape:
+
+```json
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 0.5,
+  "V3": 0.5,
+  "V4": 0.5,
+  "V5": 0.5,
+  "V6": 0.5,
+  "V7": 0.5,
+  "V8": 0.5,
+  "V9": 0.5,
+  "V10": 0.5,
+  "V11": 0.5,
+  "V12": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0000",
+   "what": "command or calculation",
+   "got": "one number you got"
+  }
+ ],
+ "open_questions": [
+  "..."
+ ]
+}
+```
+
+`reran` must list at least three things you ran or recomputed yourself this round, each with a number (fewer only if the board has fewer than three entries with something to run). A score file without them is refused: a score read off entry titles measures how well the cells write titles.
+
+```
+```
+
+Do not edit any other file. Re-run scripts on a copy in /tmp, never in place, and one at a time (the machine is shared; a run that would take more than a few minutes may be repeated at a coarser setting, which you then state), so bench outputs are not overwritten. Reply to the orchestrator with one line of 25 words at most.
+
+
+## Orchestrator note
+
+The leading master is E0079. Score against E0079.
