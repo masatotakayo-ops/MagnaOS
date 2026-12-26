@@ -1,0 +1,40 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 0.5,
+  "V7": 0.5,
+  "V8": 1
+ },
+ "reran": [
+  {
+   "entry": "E0094",
+   "what": "own script over a copy: for the 40 design slugs, count rows in each Failure modes table (and tests/test_designs.py: 4 passed)",
+   "got": "133 failure modes, 0 designs under 3; table columns are only What breaks, What AURORA does, Test (no detection column)"
+  },
+  {
+   "entry": "E0094",
+   "what": "docker compose -p rf17s config --format json on a copy with a throwaway env file; count services with a pinned image and a health check",
+   "got": "8 of 8 services pinned (no latest), 8 of 8 with a health check, 0 published ports"
+  },
+  {
+   "entry": "E0094",
+   "what": "up.sh, smoke.sh, restart_check.sh on a copy as project rf17s (135 s), then down -v",
+   "got": "smoke 33 passed, 0 failed, 0 skipped; restart: plant 167 entries before, 181 after approval, both held jobs done, chain ok"
+  },
+  {
+   "entry": "E0094",
+   "what": "pytest tests/test_budget.py tests/test_l3_budget.py on the copy; grep DESIGN.md for the 80 percent warning",
+   "got": "19 passed; DESIGN.md mentions the warning 0 times and the live check never raises it"
+  }
+ ],
+ "open_questions": [
+  "Each service design lists failure modes as what breaks, what AURORA does, and a test, but none says how the failure is noticed while running (which signal, check, event, or alarm fires, and who sees it). Add a detection column to every failure-mode table in specs/<service>/design.md and make the design test refuse a row without one, then carry the count of rows with a named detection into the master document.",
+  "The staging run shows a budget stop and raise, but the warning at 80 percent of a desktop budget is only in unit tests. On the live stack, drive a desktop to 80 percent of its budget, show that budget.warn lands in the signed Ledger and that the person sees the warning in Decide or the interface, and carry the numbers into the one design document.",
+  "The live two-desktop check proves a user cannot approve on the other desktop, but not that approval on the same desktop needs the right role. On the staging stack, add a same-desktop user without approval rights who tries to approve and deny each held item, and an Admin of the right desktop who can; report counts of refused and accepted attempts in the master document.",
+  "Two effects skip the safety gate in staging: setting up the Buzz private stream for a group, and raising a desktop budget. Route both through the gate as gated adapter calls (held, approved once, recorded in the Ledger), show on the live stack that an unapproved attempt changes nothing, and state the result and its numbers in the design document."
+ ]
+}

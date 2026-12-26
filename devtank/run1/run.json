@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 3,
- "round": 17,
- "gate_round": 2,
- "phase": "score",
+ "round": 18,
+ "gate_round": 3,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -277,15 +277,30 @@
    "retired": 0,
    "score": 43.8,
    "explore": false
+  },
+  {
+   "round": 17,
+   "gate": "G4",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 6,
+   "rejected": 0,
+   "retired": 0,
+   "score": 81.2,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "d421d7a99baf9b22",
  "open_questions": [
-  "The staging slice still talks to an in-memory Buzz. With the real Buzz 82f5941 container on the compose network, create an AURORA group that has an agent as a member, post a message into it through the slice's Buzz adapter, and read the same message back from the relay. Remember Buzz's group type refuses agents and direct messages cap at 9 members, so say which Buzz object you used and why. Save the command and its output, and add it to deploy/smoke.sh.",
-  "No run yet shows two jobs at once. Start two jobs from two different users on two different desktops (for example Plant and Finance) against the staging stack at the same time, and show with saved output that neither job, its Ledger entries, nor its Decide items are visible to the other user, and that each held approval can be given only by a user whose Keycloak role covers that desktop, while the other user is refused.",
-  "The restart check only shows one job record surviving a slice restart. Bring the whole compose stack down without removing volumes and back up, then show that jobs, open Decide items, and the signed Ledger chain all survive with the chain still verifying, and that a job held for approval before the restart completes once it is approved after. Save before and after counts for each.",
-  "LiveKit is checked for room create, list, and delete, but no agent joins. Issue a participant token for an agent identity from the slice or its LiveKit adapter, have it accepted by the running livekit-server v1.14.1 (a real join or a server-side validation call), and show a wrongly signed agent token refused. Also confirm the budget follow-up end to end on staging: a job over its desktop budget stops before its first effect, Decide shows the reason, and raising the budget lets it continue."
+  "Each service design lists failure modes as what breaks, what AURORA does, and a test, but none says how the failure is noticed while running (which signal, check, event, or alarm fires, and who sees it). Add a detection column to every failure-mode table in specs/<service>/design.md and make the design test refuse a row without one, then carry the count of rows with a named detection into the master document.",
+  "The staging run shows a budget stop and raise, but the warning at 80 percent of a desktop budget is only in unit tests. On the live stack, drive a desktop to 80 percent of its budget, show that budget.warn lands in the signed Ledger and that the person sees the warning in Decide or the interface, and carry the numbers into the one design document.",
+  "The live two-desktop check proves a user cannot approve on the other desktop, but not that approval on the same desktop needs the right role. On the staging stack, add a same-desktop user without approval rights who tries to approve and deny each held item, and an Admin of the right desktop who can; report counts of refused and accepted attempts in the master document.",
+  "Two effects skip the safety gate in staging: setting up the Buzz private stream for a group, and raising a desktop budget. Route both through the gate as gated adapter calls (held, approved once, recorded in the Ledger), show on the live stack that an unapproved attempt changes nothing, and state the result and its numbers in the design document."
  ],
  "gate_fails": 0,
  "next_id": 100,
@@ -454,25 +469,9 @@
   }
  ],
  "late": [],
- "deferred_at": 14,
- "deferred_why": "ONE JOB for the merge cell only: carry into E0079 the reject-recovery fix from E0083 and the checker repair from E0084, each with its tests, and run the full slice and contract checks from an empty copy; submit it as MASTER. Other cells: one change with its test, or check the merge and report what is missing.",
+ "deferred_at": 17,
+ "deferred_why": "ONE JOB for the merge cell only: carry E0095 to E0099 into E0094 and route the two effects that skip the safety gate (setting up a Buzz private stream for a group, and raising a desktop budget) through the gate as held, approved once, and Ledger-recorded adapter calls, proven on the live stack; submit it as MASTER. Other cells: one change with its test (detection column in every failure-mode table; the 80 percent warning on the live stack; same-desktop role checks for approval).",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0094",
- "_round_problems": [
-  "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ],
- "_settle": {
-  "accepted": [
-   "E0094",
-   "E0095",
-   "E0096",
-   "E0097",
-   "E0098",
-   "E0099"
-  ],
-  "rejected": [],
-  "killed": [],
-  "pruned": []
- }
+ "lead_master": "E0094"
 }
