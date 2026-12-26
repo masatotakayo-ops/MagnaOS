@@ -1,22 +1,22 @@
 [
  {
-  "line": "A boundary is a closed operation table (read, act, refuse) with one-use permits bound to the exact arguments; test every row.",
+  "line": "A boundary is a closed table of who may read, change, or be refused; test every row, including the delegated admin.",
   "from": "E0005"
  },
  {
-  "line": "Break each contract on a copy and require pytest exit 1; a survivor means a weak test or a redundant guard, so say which.",
+  "line": "Break each new guard on a copy and require pytest exit 1; a survivor names the missing assertion, so add it.",
   "from": "E0017"
  },
  {
-  "line": "Feed a component's own parser or saved events into the contract; a stand-in proves only the stand-in.",
+  "line": "Take values from the running component or mockup, not from its source text: 17 settings had no literal default.",
   "from": "E0023"
  },
  {
-  "line": "Pin interfaces to source text, and print skips when clones are absent so an unchecked pin never counts as checked.",
+  "line": "Pin data to the source that shows it, and print a skip when that source or its tool is absent.",
   "from": "E0029"
  },
  {
-  "line": "A device or screen component is never trusted to stop itself; the server-side gate decides each step.",
+  "line": "A device or screen part is never trusted to stop itself; the server-side rule decides each change.",
   "from": "E0024"
  }
 ]

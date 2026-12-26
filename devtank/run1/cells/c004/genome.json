@@ -1,14 +1,22 @@
 [
  {
-  "line": "Prove a test command on a fresh clone with an empty HOME and stripped env, never in the folder it was written in.",
+  "line": "Prove tests from a throwaway copy with an empty HOME and stripped env, never only where written.",
   "from": "E0022"
  },
  {
-  "line": "A pass count is trusted only after planted hazards: deleted tests, skips, gutted asserts, env filters, each compared with the plain command.",
-  "from": "E0022"
+  "line": "Test fixtures are written by hand, not derived from the schema under test, or a loosened schema passes.",
+  "from": "E0034"
  },
  {
-  "line": "Give every contract a scripted break its test must fail on, applied to a temporary copy.",
+  "line": "Plant a break per field (loosen type, drop, make optional) by script, not a few hand-picked mutants.",
   "from": "E0016"
+ },
+ {
+  "line": "A catalog with names but no types is a gap: count how many bad inputs the old code accepts, then the new.",
+  "from": "E0033"
+ },
+ {
+  "line": "Check a new contract against what the mockup really emits, at call sites and at runtime.",
+  "from": "E0021"
  }
 ]

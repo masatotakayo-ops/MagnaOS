@@ -1,0 +1,3 @@
+aurora_contracts/data/payloads.json  added: typed event payloads
+aurora_contracts/events.py  changed: add check_payload (replaces required-only check)
+tests/test_payloads.py  added: per event refusals

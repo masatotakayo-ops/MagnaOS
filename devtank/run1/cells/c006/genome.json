@@ -1,19 +1,15 @@
 [
  {
-  "line": "Pin each owner rule as a sentence in its section with a source line; a test then fails on weakening, not only on removal.",
-  "from": "E0030"
- },
- {
-  "line": "A gate rule must name every path to an effect (tool list, session relay, file write, route), not one route.",
+  "line": "A gate rule names every path to an effect, and checks the argument as the component will rewrite it (trim, ~), not as sent.",
   "from": "E0019"
  },
  {
-  "line": "Open every cited line with a test; my first run had wrong line numbers that reading would have missed.",
-  "from": "E0026"
+  "line": "Run new tests on the old version, expect failures, and report which are real gaps.",
+  "from": "E0030"
  },
  {
-  "line": "Run the new check on the old version and expect failures, then grep which failures are real gaps and which are wording.",
-  "from": "E0030"
+  "line": "Open every cited line with a test.",
+  "from": "E0026"
  },
  {
   "line": "State beside each result what was run, read, or never called.",

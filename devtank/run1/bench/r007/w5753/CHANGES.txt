@@ -1,0 +1,4 @@
+aurora_contracts/front.py  added: token check, transport
+aurora_contracts/adapters/agentverse.py  changed: raw body, paths
+tests/test_front_http.py  added: socket refusal tests
+tests/cloudd_routes.json  added: pinned route table

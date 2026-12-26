@@ -1,0 +1,992 @@
+[
+ {
+  "key": "me.name",
+  "how": "def",
+  "type": "text",
+  "value": "Mei Tan",
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.email",
+  "how": "def",
+  "type": "text",
+  "value": "mei@fabline.example",
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.passkey",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.theme",
+  "how": "bind",
+  "type": "select",
+  "value": "humain",
+  "undef": false,
+  "opts": [
+   "humain",
+   "ksa",
+   "taiwan",
+   "japan",
+   "uae",
+   "qatar",
+   "france",
+   "germany",
+   "malaysia",
+   "singapore",
+   "magna",
+   "signature"
+  ]
+ },
+ {
+  "key": "me.sky",
+  "how": "bind",
+  "type": "select",
+  "value": "auto",
+  "undef": false,
+  "opts": [
+   "auto",
+   "dawn",
+   "day",
+   "dusk",
+   "night"
+  ]
+ },
+ {
+  "key": "me.mode",
+  "how": "bind",
+  "type": "select",
+  "value": "pro",
+  "undef": false,
+  "opts": [
+   "simple",
+   "pro"
+  ]
+ },
+ {
+  "key": "me.sound",
+  "how": "bind",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.amb",
+  "how": "bind",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.lang",
+  "how": "bind",
+  "type": "select",
+  "value": "en",
+  "undef": false,
+  "opts": [
+   "en",
+   "ru",
+   "uk",
+   "es",
+   "ar"
+  ]
+ },
+ {
+  "key": "me.region",
+  "how": "def",
+  "type": "select",
+  "value": "iso",
+  "undef": false,
+  "opts": [
+   "iso",
+   "us",
+   "eu"
+  ]
+ },
+ {
+  "key": "me.vhold",
+  "how": "bind",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.vread",
+  "how": "bind",
+  "type": "toggle",
+  "value": false,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.vlocal",
+  "how": "bind",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.voice",
+  "how": "def",
+  "type": "select",
+  "value": "Noor",
+  "undef": false,
+  "opts": [
+   "Aria",
+   "Noor",
+   "Kai",
+   "Lumen"
+  ]
+ },
+ {
+  "key": "me.quiet",
+  "how": "bind",
+  "type": "toggle",
+  "value": false,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.quietFrom",
+  "how": "bind",
+  "type": "select",
+  "value": 1320,
+  "undef": false,
+  "opts": [
+   0,
+   30,
+   60,
+   90,
+   120,
+   150,
+   180,
+   210,
+   240,
+   270,
+   300,
+   330,
+   360,
+   390,
+   420,
+   450,
+   480,
+   510,
+   540,
+   570,
+   600,
+   630,
+   660,
+   690,
+   720,
+   750,
+   780,
+   810,
+   840,
+   870,
+   900,
+   930,
+   960,
+   990,
+   1020,
+   1050,
+   1080,
+   1110,
+   1140,
+   1170,
+   1200,
+   1230,
+   1260,
+   1290,
+   1320,
+   1350,
+   1380,
+   1410
+  ]
+ },
+ {
+  "key": "me.quietTo",
+  "how": "bind",
+  "type": "select",
+  "value": 420,
+  "undef": false,
+  "opts": [
+   0,
+   30,
+   60,
+   90,
+   120,
+   150,
+   180,
+   210,
+   240,
+   270,
+   300,
+   330,
+   360,
+   390,
+   420,
+   450,
+   480,
+   510,
+   540,
+   570,
+   600,
+   630,
+   660,
+   690,
+   720,
+   750,
+   780,
+   810,
+   840,
+   870,
+   900,
+   930,
+   960,
+   990,
+   1020,
+   1050,
+   1080,
+   1110,
+   1140,
+   1170,
+   1200,
+   1230,
+   1260,
+   1290,
+   1320,
+   1350,
+   1380,
+   1410
+  ]
+ },
+ {
+  "key": "me.nbanners",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.npush",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.ndigest",
+  "how": "def",
+  "type": "select",
+  "value": "07:00",
+  "undef": false,
+  "opts": [
+   "Off",
+   "07:00",
+   "08:00",
+   "09:00"
+  ]
+ },
+ {
+  "key": "me.motion",
+  "how": "def",
+  "type": "toggle",
+  "value": false,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.text",
+  "how": "def",
+  "type": "select",
+  "value": "Default",
+  "undef": false,
+  "opts": [
+   "Default",
+   "Large",
+   "Larger"
+  ]
+ },
+ {
+  "key": "me.contrast",
+  "how": "def",
+  "type": "toggle",
+  "value": false,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.captions",
+  "how": "def",
+  "type": "toggle",
+  "value": false,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.ss",
+  "how": "bind",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "me.ssmin",
+  "how": "bind",
+  "type": "select",
+  "value": 3,
+  "undef": false,
+  "opts": [
+   3,
+   10,
+   30
+  ]
+ },
+ {
+  "key": "aur.model",
+  "how": "def",
+  "type": "select",
+  "value": "gpt-oss-120b",
+  "undef": false,
+  "opts": [
+   "gpt-oss-120b",
+   "qwen3-235b",
+   "llama-3.3-70b",
+   "nemotron-super"
+  ]
+ },
+ {
+  "key": "aur.maxag",
+  "how": "def",
+  "type": "range",
+  "value": 12,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.review",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.autonomy",
+  "how": "def",
+  "type": "select",
+  "value": "Act with review",
+  "undef": false,
+  "opts": [
+   "Propose",
+   "Act with review",
+   "Act and report"
+  ]
+ },
+ {
+  "key": "aur.earn",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.budget",
+  "how": "def",
+  "type": "range",
+  "value": 120,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.warn",
+  "how": "def",
+  "type": "range",
+  "value": 80,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.gate",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.taint",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.learn",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.quar",
+  "how": "def",
+  "type": "select",
+  "value": 3,
+  "undef": false,
+  "opts": [
+   1,
+   3,
+   5
+  ]
+ },
+ {
+  "key": "aur.evolve",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "aur.evrun",
+  "how": "def",
+  "type": "select",
+  "value": "Nightly",
+  "undef": false,
+  "opts": [
+   "Nightly",
+   "Weekly",
+   "Only when I ask"
+  ]
+ },
+ {
+  "key": "desk.plant.cloud",
+  "how": "def",
+  "type": "select",
+  "value": "local",
+  "undef": false,
+  "opts": [
+   "local",
+   "cloud"
+  ]
+ },
+ {
+  "key": "desk.plant.agents",
+  "how": "def",
+  "type": "text",
+  "value": "Codex 1, Reviewer 1, and Vision 1",
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "desk.plant.clear",
+  "how": "def",
+  "type": "select",
+  "value": "Confidential",
+  "undef": false,
+  "opts": [
+   "Internal",
+   "Confidential",
+   "Restricted"
+  ]
+ },
+ {
+  "key": "desk.finance.cloud",
+  "how": "def",
+  "type": "select",
+  "value": "cloud",
+  "undef": false,
+  "opts": [
+   "local",
+   "cloud"
+  ]
+ },
+ {
+  "key": "desk.finance.agents",
+  "how": "def",
+  "type": "text",
+  "value": "Docs 1, Reviewer 2, and Forecast",
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "desk.finance.clear",
+  "how": "def",
+  "type": "select",
+  "value": "Restricted",
+  "undef": false,
+  "opts": [
+   "Internal",
+   "Confidential",
+   "Restricted"
+  ]
+ },
+ {
+  "key": "desk.personal.cloud",
+  "how": "def",
+  "type": "select",
+  "value": "cloud",
+  "undef": false,
+  "opts": [
+   "local",
+   "cloud"
+  ]
+ },
+ {
+  "key": "desk.personal.agents",
+  "how": "def",
+  "type": "text",
+  "value": "Docs 2 and Scout",
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "desk.personal.clear",
+  "how": "def",
+  "type": "select",
+  "value": "Internal",
+  "undef": false,
+  "opts": [
+   "Internal",
+   "Confidential",
+   "Restricted"
+  ]
+ },
+ {
+  "key": "comm.captions",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "comm.consent",
+  "how": "def",
+  "type": "select",
+  "value": "Ask everyone each time",
+  "undef": false,
+  "opts": [
+   "Ask everyone each time",
+   "Ask the host only"
+  ]
+ },
+ {
+  "key": "comm.notes",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "comm.sort",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "comm.cal",
+  "how": "def",
+  "type": "select",
+  "value": "Outlook",
+  "undef": false,
+  "opts": [
+   "Outlook",
+   "Google",
+   "Both"
+  ]
+ },
+ {
+  "key": "comm.focus",
+  "how": "def",
+  "type": "toggle",
+  "value": false,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "comm.teams",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "comm.zoom",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "comm.webex",
+  "how": "def",
+  "type": "toggle",
+  "value": false,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "app.yield.thr",
+  "how": "def",
+  "type": "range",
+  "value": 95,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "app.shift.time",
+  "how": "def",
+  "type": "select",
+  "value": "06:00",
+  "undef": false,
+  "opts": [
+   "05:45",
+   "06:00",
+   "06:15"
+  ]
+ },
+ {
+  "key": "app.inv.tol",
+  "how": "def",
+  "type": "range",
+  "value": 1.5,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "app.graf.ref",
+  "how": "def",
+  "type": "select",
+  "value": "30 s",
+  "undef": false,
+  "opts": [
+   "10 s",
+   "30 s",
+   "1 min",
+   "5 min"
+  ]
+ },
+ {
+  "key": "app.nc.sync",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "app.vs.ext",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "priv.retention",
+  "how": "def",
+  "type": "select",
+  "value": "2 years",
+  "undef": false,
+  "opts": [
+   "90 days",
+   "1 year",
+   "2 years",
+   "Forever"
+  ]
+ },
+ {
+  "key": "priv.ledger",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "priv.mail",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "priv.label",
+  "how": "def",
+  "type": "select",
+  "value": "Internal",
+  "undef": false,
+  "opts": [
+   "Unclassified",
+   "Internal",
+   "Confidential"
+  ]
+ },
+ {
+  "key": "priv.usage",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "priv.export",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "sys.magicdns",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "sys.exit",
+  "how": "def",
+  "type": "select",
+  "value": "The server",
+  "undef": false,
+  "opts": [
+   "None",
+   "The server",
+   "Office router"
+  ]
+ },
+ {
+  "key": "sys.upchan",
+  "how": "def",
+  "type": "select",
+  "value": "Stable",
+  "undef": false,
+  "opts": [
+   "Stable",
+   "Preview"
+  ]
+ },
+ {
+  "key": "sys.upnight",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "sys.bk",
+  "how": "def",
+  "type": "select",
+  "value": "Every 6 hours",
+  "undef": false,
+  "opts": [
+   "Hourly",
+   "Every 6 hours",
+   "Daily"
+  ]
+ },
+ {
+  "key": "sys.bkkeep",
+  "how": "def",
+  "type": "range",
+  "value": 30,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "sys.sso",
+  "how": "def",
+  "type": "select",
+  "value": "Entra ID",
+  "undef": false,
+  "opts": [
+   "Entra ID",
+   "Active Directory",
+   "Google",
+   "Email and passkey"
+  ]
+ },
+ {
+  "key": "sys.engine",
+  "how": "def",
+  "type": "select",
+  "value": "gpt-oss-120b",
+  "undef": false,
+  "opts": [
+   "gpt-oss-120b",
+   "qwen3-235b",
+   "llama-3.3-70b"
+  ]
+ },
+ {
+  "key": "sys.cloudgate",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "sys.workers",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "sys.dagent",
+  "how": "bind",
+  "type": "select",
+  "value": "freefall",
+  "undef": false,
+  "opts": [
+   "freefall",
+   "skyfall"
+  ]
+ },
+ {
+  "key": "sys.dmode",
+  "how": "def",
+  "type": "select",
+  "value": "drive",
+  "undef": false,
+  "opts": [
+   "watch",
+   "drive"
+  ]
+ },
+ {
+  "key": "sys.skymodel",
+  "how": "def",
+  "type": "select",
+  "value": "qwen3-8b",
+  "undef": false,
+  "opts": [
+   "qwen3-8b",
+   "llama-3.2-3b"
+  ]
+ },
+ {
+  "key": "sys.airgap",
+  "how": "bind",
+  "type": "toggle",
+  "value": false,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "ws.lang",
+  "how": "def",
+  "type": "select",
+  "value": "English",
+  "undef": false,
+  "opts": [
+   "English",
+   "Arabic",
+   "Spanish"
+  ]
+ },
+ {
+  "key": "ws.guests",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "models.cloud",
+  "how": "def",
+  "type": "select",
+  "value": "Unclassified work only",
+  "undef": false,
+  "opts": [
+   "Unclassified work only",
+   "Off"
+  ]
+ },
+ {
+  "key": "agents.trust.max",
+  "how": "def",
+  "type": "select",
+  "value": "Act with review",
+  "undef": false,
+  "opts": [
+   "Propose",
+   "Act with review",
+   "Act and report"
+  ]
+ },
+ {
+  "key": "updates.auto",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "signin.passkey",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "net.private",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "share.guests",
+  "how": "def",
+  "type": "toggle",
+  "value": true,
+  "undef": false,
+  "opts": []
+ },
+ {
+  "key": "agent.desktop.mac",
+  "how": "def",
+  "type": "select",
+  "value": "Freefall",
+  "undef": false,
+  "opts": [
+   "Freefall",
+   "Skyfall"
+  ]
+ }
+]

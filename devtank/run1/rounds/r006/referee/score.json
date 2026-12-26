@@ -1,0 +1,43 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 0.5,
+  "V3": 0.5,
+  "V4": 0.5,
+  "V5": 0.5,
+  "V6": 0
+ },
+ "reran": [
+  {
+   "entry": "E0033",
+   "what": "sh run.sh on a copy of bench/r006/w0b7a with clones and run folder set; mutate.py total",
+   "got": "53 of 53 planted breaks caught"
+  },
+  {
+   "entry": "E0033",
+   "what": "python3 -m pytest -q on an empty copy of the master",
+   "got": "92 passed, 3 skipped"
+  },
+  {
+   "entry": "E0033",
+   "what": "count of events in aurora_contracts/data/events.json whose required payload list is empty (no payload check at all)",
+   "got": "42 of 49"
+  },
+  {
+   "entry": "E0033",
+   "what": "count of settings in aurora_contracts/data/settings.json that carry a default value field",
+   "got": "0 of 92"
+  },
+  {
+   "entry": "E0034",
+   "what": "python3 check.py on a copy of bench/r006/w5ed8/master",
+   "got": "21 of 21 tests, 19 of 19 breaks caught"
+  }
+ ],
+ "open_questions": [
+  "The event catalog in aurora_contracts (bench/r006/w0b7a/master, data/events.json) lists 49 events, but 42 of them have an empty required list, and the rest name fields without types, so a payload with a wrong type or missing field passes for most events. Give every event, including meeting, message, setting, and setup events, a typed payload (field name and type), and add a test per family that a payload of the wrong type or with a missing field is refused.",
+  "The settings catalog in aurora_contracts (bench/r006/w0b7a/master, data/settings.json) has 92 settings with key, scope, owner, and adminOnly, but none carries a default value, and the lock record lives only in memory rather than in the schema. Add a default for every setting and a lock field to the schema, check each default against the mockup, and add a test that a reset returns the default and that a locked setting refuses a member and accepts an admin change to a new value.",
+  "The L3 plans in bench/r006/w8fc9/specs cite the reuse cache only as a broken path (ev/reuse/<id>.json) and never name a candidate. For the features the gap matrix marks missing (for example calendar, inbox, artifacts, orgchart), read bench/reuse/<id>.json and write into each plan the best candidate project found, its licence, and the plain reason it was adopted or rejected, then make l3check.py fail a missing-row plan that lacks this.",
+  "Every adapter in aurora_contracts is tested against a fake transport only. Stand up a small mock of AgentVerse cloudd (HTTP, standard library) that serves real route paths from the pinned source, drive the AgentVerse adapter against it over a socket, and save output showing a call with no signed-in caller, a call with a forged token, and a Viewer calling a write route are each refused before the mock sees a request, while an Owner read succeeds."
+ ]
+}

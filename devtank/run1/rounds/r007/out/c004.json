@@ -1,0 +1,49 @@
+{
+ "cell": "c004",
+ "round": 7,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Prove tests from a throwaway copy with an empty HOME and stripped env, never only where written.",
+   "from": "E0022"
+  },
+  {
+   "line": "Test fixtures are written by hand, not derived from the schema under test, or a loosened schema passes.",
+   "from": "E0034"
+  },
+  {
+   "line": "Plant a break per field (loosen type, drop, make optional) by script, not a few hand-picked mutants.",
+   "from": "E0016"
+  },
+  {
+   "line": "A catalog with names but no types is a gap: count how many bad inputs the old code accepts, then the new.",
+   "from": "E0033"
+  },
+  {
+   "line": "Check a new contract against what the mockup really emits, at call sites and at runtime.",
+   "from": "E0021"
+  }
+ ],
+ "read": [
+  "E0033",
+  "E0034",
+  "E0032"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Typed event payloads: bad payloads accepted fall from 355 to 0",
+   "statement": "A repair to E0033 (check_payload plus data/payloads.json, shapes for all 49 events) refuses all 374 missing-field, wrong-type, and unknown-field payloads in its test, where the E0033 Ledger.emit accepts 355; the suite gives 150 passed and 3 skipped, and catches 218 of 218 planted payload breaks and E0033's 53 of 53 mutants. The mockup still needs alignment: 49 of 52 literal emit sites match by key names (job.created from inbox and meeting, and setting.changed sending 'to' instead of 'value', do not), and 22 of 24 runtime demo events pass (demo record.start and record.stop send nothing). Limits: the types are this cell's reading of the mockup and contract emitters; call sites were checked for keys only, reaction.add carries no fields, and the three source-drift tests were skipped in the one-command run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/w5020/run.sh",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/w5020/run.sh (about 2 minutes; raw output in run.out)"
+   },
+   "builds_on": [
+    "E0033"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1 done: merger applies bench/r007/w5020/CHANGES.txt (3 files). Next: align mockup job.created, setting.changed, and demo record payloads with the typed shapes."
+}

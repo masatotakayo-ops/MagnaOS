@@ -1,26 +1,18 @@
 [
  {
-  "line": "Pin every adapter argument to the handler's own struct or tool schema, item by item: guessed names were wrong on AgentVerse and Skyfall.",
-  "from": "E0021"
+  "line": "Ask the running mockup for each setting's value; bound settings declare no default in the source.",
+  "from": "E0033"
  },
  {
-  "line": "Probe each cited route before calling it run-ready; a source route is not a shipped route.",
-  "from": "E0027"
+  "line": "Break each new contract line on purpose and count caught mutants before claiming it guards anything.",
+  "from": "E0033"
  },
  {
-  "line": "Feed the command you build to the component's real parser; it runs here without the component's services.",
-  "from": "E0009"
+  "line": "Generated catalogs need their generator changed too, or the drift test rejects the repair.",
+  "from": "E0033"
  },
  {
-  "line": "Break each contract on purpose and count caught mutants; two tests here passed while guarding nothing.",
-  "from": "E0028"
- },
- {
-  "line": "Read the service's own handler code before judging what a row or call lacks.",
-  "from": "E0003"
- },
- {
-  "line": "Search the component's published API for whole subsystems before writing AURORA code.",
-  "from": "E0016"
+  "line": "Keep tests in the plain one-command suite; skips can hide a guard, so report skipped and full runs.",
+  "from": "E0034"
  }
 ]

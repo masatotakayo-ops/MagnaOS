@@ -1,0 +1,319 @@
+{
+ "admin.action": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "airgap.off": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "airgap.on": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "artifact.created": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "budget.warn": {
+  "required": [
+   "id",
+   "used",
+   "cap"
+  ],
+  "sound": "warn",
+  "source": "architecture",
+  "visual": "amber ripple and a banner"
+ },
+ "calendar.book": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "company.renamed": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "decision.done": {
+  "required": [],
+  "sound": "approve-or-deny",
+  "source": "architecture",
+  "visual": "ripple"
+ },
+ "decision.needed": {
+  "required": [],
+  "sound": "decision",
+  "source": "architecture",
+  "visual": "the bell swings, the badge springs, an AURORA ring"
+ },
+ "engine.connected": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "group.created": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "huddle.end": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "huddle.start": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "inbox.reply": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "job.cancelled": {
+  "required": [],
+  "sound": null,
+  "source": "added-by-contract",
+  "visual": null
+ },
+ "job.created": {
+  "required": [
+   "id"
+  ],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "job.failed": {
+  "required": [],
+  "sound": null,
+  "source": "added-by-contract",
+  "visual": null
+ },
+ "meeting.end": {
+  "required": [],
+  "sound": "done",
+  "source": "architecture",
+  "visual": "the meeting bar appears or folds away"
+ },
+ "meeting.join": {
+  "required": [],
+  "sound": "begin",
+  "source": "architecture",
+  "visual": "the meeting bar appears or folds away"
+ },
+ "meeting.notetaker": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "message.post": {
+  "required": [],
+  "sound": "tap",
+  "source": "architecture",
+  "visual": "the group\u2019s unread count rises"
+ },
+ "policy.block": {
+  "required": [
+   "id",
+   "rule"
+  ],
+  "sound": "fail",
+  "source": "architecture",
+  "visual": "red ripple and a banner"
+ },
+ "reaction.add": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "record.blocked": {
+  "required": [],
+  "sound": "warn",
+  "source": "architecture",
+  "visual": "amber ripple"
+ },
+ "record.discard": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "record.mic": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "record.start": {
+  "required": [],
+  "sound": "recStart",
+  "source": "architecture",
+  "visual": "breathing AURORA line on the bar while recording"
+ },
+ "record.step": {
+  "required": [],
+  "sound": "chip",
+  "source": "architecture",
+  "visual": "a dot travels along the recording line"
+ },
+ "record.stop": {
+  "required": [],
+  "sound": "recStop",
+  "source": "architecture",
+  "visual": "breathing AURORA line on the bar while recording"
+ },
+ "setting.changed": {
+  "required": [
+   "key",
+   "value"
+  ],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "setup.done": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "store.installed": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "verify.fail": {
+  "required": [],
+  "sound": "fail",
+  "source": "architecture",
+  "visual": "soft red ripple and red window edge"
+ },
+ "verify.pass": {
+  "required": [],
+  "sound": "verify",
+  "source": "architecture",
+  "visual": "ripple and a gradient sweep over the window, plus a world reaction"
+ },
+ "window.resize": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "work.started": {
+  "required": [],
+  "sound": "install",
+  "source": "architecture",
+  "visual": "ripple and a world reaction"
+ },
+ "worker.click": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "worker.done": {
+  "required": [],
+  "sound": "done",
+  "source": "architecture",
+  "visual": "ripple and a world reaction"
+ },
+ "worker.handback": {
+  "required": [],
+  "sound": "handback",
+  "source": "architecture",
+  "visual": "lighter vignette and ripple"
+ },
+ "worker.held": {
+  "required": [
+   "id",
+   "effect"
+  ],
+  "sound": "held",
+  "source": "architecture",
+  "visual": "amber ripple and amber glow on the worker\u2019s window"
+ },
+ "worker.released": {
+  "required": [],
+  "sound": "release",
+  "source": "architecture",
+  "visual": "AURORA ripple"
+ },
+ "worker.started": {
+  "required": [
+   "id",
+   "name"
+  ],
+  "sound": "begin",
+  "source": "architecture",
+  "visual": "AURORA ripple on the top bar edge, plus a world reaction"
+ },
+ "worker.step": {
+  "required": [
+   "id",
+   "index",
+   "total",
+   "label"
+  ],
+  "sound": "step",
+  "source": "architecture",
+  "visual": "small tick on the bar edge, step of total"
+ },
+ "worker.takeover": {
+  "required": [],
+  "sound": "takeover",
+  "source": "architecture",
+  "visual": "full-screen AURORA vignette pulse"
+ },
+ "workflow.created": {
+  "required": [],
+  "sound": "install",
+  "source": "architecture",
+  "visual": "ripple"
+ },
+ "workflow.run": {
+  "required": [],
+  "sound": "release",
+  "source": "architecture",
+  "visual": "ripple and a world reaction"
+ },
+ "workflow.scheduled": {
+  "required": [],
+  "sound": "flip",
+  "source": "architecture",
+  "visual": "the top bar clock flips"
+ },
+ "workspace.mode": {
+  "required": [],
+  "sound": null,
+  "source": "mockup-only",
+  "visual": null
+ },
+ "workspace.switch": {
+  "required": [],
+  "sound": "whoosh",
+  "source": "architecture",
+  "visual": "a colour wash from the switcher, windows ease in"
+ }
+}

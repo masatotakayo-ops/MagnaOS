@@ -1,14 +1,10 @@
 [
  {
-  "line": "Cross-check a generated artifact against the accepted matrix; my hand mapping missed 6 adapters until that rule ran.",
-  "from": "E0026"
- },
- {
-  "line": "Feed a new gate the existing input and report what flips.",
-  "from": "E0008"
- },
- {
-  "line": "Resolve names against the real thing; until the contracts package exists, report names as unresolved.",
+  "line": "Generate from the real thing and compare: reading the mockup's emit calls showed setting.changed sends from and to, not value.",
   "from": "E0019"
+ },
+ {
+  "line": "Cross-check generated artifacts against the accepted matrix: names, licences, and verdicts must match the cache.",
+  "from": "E0026"
  }
 ]

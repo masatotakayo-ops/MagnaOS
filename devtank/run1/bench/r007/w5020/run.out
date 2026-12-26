@@ -1,0 +1,25 @@
+== suite
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_drift.py:11: set AURORA_CLONES and AURORA_RUN
+SKIPPED [1] tests/test_drift.py:16: set AURORA_RUN
+SKIPPED [1] tests/test_drift.py:20: set AURORA_CLONES
+150 passed, 3 skipped in 0.13s
+== planted payload breaks
+caught 218 of 218 planted payload breaks
+
+== E0033 mutants
+events        caught 6 of 6
+TOTAL caught 53 of 53
+== old against new
+old E0033 bad payloads accepted: 355 of 374
+new bad payloads accepted: 0 of 374
+== mockup call sites
+call sites matching a typed shape: 49 of 52
+line 15222 job.created sends {from, wo}
+line 15270 job.created sends {from, n}
+line 17504 setting.changed sends {from, key, src, to}
+== mockup runtime (needs node and playwright)
+captured 24
+runtime events accepted: 22 of 24, 22 distinct types
+record.start lacks at
+record.stop lacks steps

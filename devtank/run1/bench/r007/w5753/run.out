@@ -1,0 +1,49 @@
+== suite, empty checkout
+115 passed, 3 skipped
+== old adapter, new tests
+FAILED tests/test_front_http.py::test_owner_reads_and_file_bytes_arrive_unchanged
+FAILED tests/test_front_http.py::test_path_that_agentd_would_rewrite_is_refused[ /etc/passwd]
+FAILED tests/test_front_http.py::test_path_that_agentd_would_rewrite_is_refused[\t/home/x/.ssh/authorized_keys]
+FAILED tests/test_front_http.py::test_path_that_agentd_would_rewrite_is_refused[\n/tmp/x]
+FAILED tests/test_front_http.py::test_path_that_agentd_would_rewrite_is_refused[\xa0/tmp/x]
+FAILED tests/test_front_http.py::test_path_that_agentd_would_rewrite_is_refused[~]
+FAILED tests/test_front_http.py::test_path_that_agentd_would_rewrite_is_refused[~/.claude/settings.json]
+FAILED tests/test_front_http.py::test_path_that_agentd_would_rewrite_is_refused[ ~/x]
+8 failed, 107 passed, 3 skipped
+== route table equals pinned source
+same
+== socket demo, NEW adapter
+no caller                REFUSED (not signed in) | mock saw 0
+forged signature         REFUSED (token not accepted) | mock saw 0
+Viewer write_file        REFUSED (role Viewer may not write) | mock saw 0
+Owner list_projects      ALLOWED | mock saw 1 | GET /api/projects b'' -> 200
+Owner write_file         ALLOWED | mock saw 1 | PUT /api/projects/p/fs/file?path=a.txt b'hello\n' -> 200
+write ' /etc/cron.d/x'   REFUSED (path must be relative and inside the project) | mock saw 0
+write '~/.claude/settings.json' REFUSED (path must be relative and inside the project) | mock saw 0
+== socket demo, OLD adapter (E0033), same front and transport
+no caller                REFUSED (not signed in) | mock saw 0
+forged signature         REFUSED (token not accepted) | mock saw 0
+Viewer write_file        REFUSED (role Viewer may not write) | mock saw 0
+Owner list_projects      ALLOWED | mock saw 1 | GET /api/projects b'' -> 200
+Owner write_file         ALLOWED | mock saw 1 | PUT /api/projects/p/fs/file?path=a.txt b'{"content": "hello\\n"}' -> 200
+write ' /etc/cron.d/x'   ALLOWED | mock saw 1 | PUT /api/projects/p/fs/file?path=%20/etc/cron.d/x b'{"content": "hello\\n"}' -> 200
+    real agentd resolve() opens: /etc/cron.d/x   (project folder: /tmp/tmp19rqkv3o)
+write '~/.claude/settings.json' ALLOWED | mock saw 1 | PUT /api/projects/p/fs/file?path=~/.claude/settings.json b'{"content": "hello\\n"}' -> 200
+    real agentd resolve() opens: /home/coder/.claude/settings.json   (project folder: /tmp/tmp19rqkv3o)
+== openssl cross-check
+openssl-signed 2048-bit token accepted as Owner
+same token, one signature bit flipped: refused
+== planted breaks
+caught 0 if h["alg"] != "RS256":
+caught 1 if not hmac.compare_digest(
+caught 2 audience not in aud
+caught 3 c["iss"] != issuer
+caught 4 not now < c["exp"]
+caught 5 len(roles) != 1
+caught 6 verify(token) if token else None
+caught 7 body, headers = req["body"], {}
+caught 8 rel != rel.strip()
+caught 9 rel.startswith(("/", "~"))
+caught 10 raw.encode() if isinstance(raw, str) else raw
+caught 11 ("PUT", "/api/projects/{name}/fs/file")
+12 of 12 planted breaks caught

@@ -1,0 +1,29 @@
+{
+ "cell": "c006",
+ "round": 7,
+ "role": "THEO",
+ "genome": [
+  {"line": "A gate rule names every path to an effect, and checks the argument as the component will rewrite it (trim, ~), not as sent.", "from": "E0019"},
+  {"line": "Test an adapter over a socket and assert the exact bytes received; a fake transport hides how the body is encoded.", "from": "E0033"},
+  {"line": "Run new tests on the old version, expect failures, and report which are real gaps.", "from": "E0030"},
+  {"line": "Compile or call the component's own function, cut verbatim from pinned source, when the whole component cannot be built.", "from": "E0027"},
+  {"line": "Open every cited line with a test.", "from": "E0026"},
+  {"line": "State beside each result what was run, read, or never called.", "from": "E0008"}
+ ],
+ "read": ["E0033", "E0005", "E0027"],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Adapters check what the component sees; E0033 write_file escapes project",
+   "statement": "In E0033's AgentVerse adapter, an Owner write_file to ' /etc/cron.d/x' or '~/.claude/settings.json' passes, is not held, and agentd's own resolve() (compiled from 9cf7afa) opens a file outside the project; a normal write also stores '{\"content\": ...}' instead of the content, because cloudd passes the raw body. Law: an adapter validates each argument after the component's rewriting and sends the component's wire bytes; with that fix plus a front that builds the Principal only from a verified RS256 token, a socket mock sees 0 requests for no caller, forged token and Viewer writes, and 115 tests pass (the 8 new ones that hit these defects fail on E0033), 12 of 12 planted breaks caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/w5753/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/w5753/run.sh (about 3 minutes; needs pytest, rustc, openssl). Mock cloudd with the route table from cloudd/src/api.rs; real cloudd and Keycloak not run, claim names are from documentation, the file write itself is not executed by agentd."
+   },
+   "builds_on": ["E0033", "E0005"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 4 done; merger applies bench/r007/w5753/CHANGES.txt. Next: check other adapters for rewrite or wire-format gaps over sockets; the network role proxy is still unbuilt."
+}

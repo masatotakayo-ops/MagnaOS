@@ -1,0 +1,9 @@
+Base: bench/r006/w0b7a/master. Replaces the settings block of E0033. Copy each file below from bench/r007/we3f6/master.
+aurora_contracts/settings.py            changed: default, reset, lock record
+aurora_contracts/data/settings.json     changed: default and lock (regenerated)
+tools/build_data.py                     changed: emits the defaults
+tools/dump_defaults.js                  added: reads mockup defaults
+tools/mockup_defaults.json              added: saved mockup dump
+tools/mutate.py                         changed: nine new breaks
+tests/test_settings.py                  changed: four new tests
+tests/test_drift.py                     changed: mockup drift test

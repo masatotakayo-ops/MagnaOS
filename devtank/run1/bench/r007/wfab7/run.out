@@ -1,0 +1,27 @@
+wrote 165 files to bench/r007/wfab7/specs
+
+L3 features clean: 55/55; errors: 0; contracts named: 14, NOT resolved (no --package)
+unplanted: 0 errors on 15 missing-row plans; original E0032 plans failing: 15/15
+line removed: 105/105 caught
+meaning reversed: 60/60 caught, 0 missed
+limit: contradicting sentence added outside the section, caught: False
+new l3check, new specs: L3 features clean: 55/55; errors: 0; contracts named: 14, NOT resolved (no --package)
+new l3check, E0032 specs: L3 features clean: 40/55; errors: 120; contracts named: 14, NOT resolved (no --package)
+CAUGHT file removed | wall: tasks.md missing
+CAUGHT empty template copied | gate: plan.md keeps placeholder [###-feature-name]
+CAUGHT contract line removed | decide: plan.md names no contract
+CAUGHT invented contract | ask: unknown contract magic
+CAUGHT adapter dropped against matrix | meetings: matrix delivers by LiveKit but plan lacks adapters.livekit
+CAUGHT section removed | store: spec.md lacks '## Success Criteria'
+CAUGHT test task removed | files: story 1 has no test task first
+CAUGHT gap task removed | settings: matrix gap has no task
+CAUGHT duplicate task id | files: task ids absent or repeated
+CAUGHT copied requirements | terminal: requirements identical to files
+CAUGHT em dash | people: spec.md has an em dash
+CAUGHT slash | people: spec.md uses a slash as punctuation: and/or
+CAUGHT missing adapter module | package: aurora_contracts.adapters.keycloak is named by plans but does not exist
+13/13 plants caught
+
+L3 features clean: 55/55; errors: 0; contracts named: 14, resolved against bench/r006/w0b7a/master
+--- unread
+rows with unread permissive results: 14 of 15 ; total 75

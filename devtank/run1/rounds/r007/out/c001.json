@@ -1,0 +1,50 @@
+{
+ "cell": "c001",
+ "round": 7,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Run the unplanted copy first, then remove each required line and reverse its meaning; report misses beside the catch count.",
+   "from": "E0001"
+  },
+  {
+   "line": "Say whether a check tests presence or truth: agreement with a matrix note does not prove the note is true of the project.",
+   "from": "E0007"
+  },
+  {
+   "line": "Before calling something absent or rejected, count the candidates nobody read in the search cache.",
+   "from": "E0030"
+  },
+  {
+   "line": "Have the checker exit on a source it cannot find, and check a licence against the licence file, not only the cache.",
+   "from": "E0026"
+  },
+  {
+   "line": "Patch the generator as well as its output, or the next regeneration drops the repair.",
+   "from": "E0032"
+  }
+ ],
+ "read": [
+  "E0030",
+  "E0032",
+  "E0033"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Missing-row plans now record reuse decisions; 14 rows have unread candidates",
+   "statement": "Patch to E0032: all 15 missing-row plans now name the cloned candidate, its licence (cache and licence file), and the matrix decision and reason, and l3check fails the original E0032 plans (15 of 15, 40 of 55 clean); it catches 105 of 105 removed lines and 60 of 60 reversed meanings, with 13 of 13 old plants still caught. 14 of the 15 rows have 75 non-excluded search results nobody read (for example microsoft/teams-sdk for integrations), so a rejection covers one candidate, not the field. Limits: reasons are not verified against the projects, and a contradicting sentence outside the section is not caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/wfab7/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/wfab7/run.sh ; unread counts are the last line of each missing-row plan.md section under bench/r007/wfab7/specs; apply list in bench/r007/wfab7/CHANGES.txt"
+   },
+   "builds_on": [
+    "E0032",
+    "E0030"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 3 done: merger applies bench/r007/wfab7/CHANGES.txt. Next: read the unread permissive candidates for integrations, artifacts, and settings before rejecting reuse."
+}

@@ -1,0 +1,12 @@
+E0030 matrix: 10 covered, 30 partial, 15 missing of 55
+E0033 and E0034 contracts and guard: tests passed: 166 of 171; contracts: 19; breaks caught: 67 of 67 RESULT: PASS
+E0032 specs: L3 features clean: 55/55; errors: 0; contracts named: 16, resolved against .
+events typed: 48 of 49 have fields (the rest take none: ['reaction.add'])
+settings with default and lock field: 92 of 92
+missing rows with a reuse-first candidate: 15 of 15
+hazard test file deleted                      check.py exit 1
+hazard new contract with no test              check.py exit 1
+hazard contract deleted with its test         check.py exit 1
+hazard skipped test                           check.py exit 1
+hazard test file gutted                       check.py exit 1
+hazards caught: 5 of 5

@@ -1,0 +1,27 @@
+{
+ "cell": "c002",
+ "round": 7,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Generate from the real thing and compare: reading the mockup's emit calls showed setting.changed sends from and to, not value.", "from": "E0019"},
+  {"line": "Feed a merged gate an empty shallow copy first; it exposed a checker that only ran inside the repo.", "from": "E0034"},
+  {"line": "When a planted break survives, find the second copy of the rule or move the break; do not count it.", "from": "E0033"},
+  {"line": "Cross-check generated artifacts against the accepted matrix: names, licences, and verdicts must match the cache.", "from": "E0026"}
+ ],
+ "read": ["E0030", "E0031", "E0032", "E0033", "E0034"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: G2 contracts, specs, constitution, 67 of 67 breaks",
+   "statement": "One master merges E0033, E0034, and E0032: on an empty copy `sh test.sh` gives 166 passed, 5 drift checks skipped, 19 contracts, and 67 of 67 breaks caught (171 passed with the clones), with 55 of 55 specs and a 25-of-25 constitution. It closes trunk slots 1 to 4: typed payloads for 48 of 49 events (reaction.add takes none), defaults and lock field for 92 of 92 settings, candidates in 15 of 15 missing-row plans, and an AgentVerse socket mock that sees 0 requests from refused callers. Comparing with the mockup found setting.changed sends from and to rather than value, and 4 emit shapes that cannot fit; no live component was run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/w3ebb/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r007/w3ebb && python3 -B model.py --hazards (under 1 minute); then copy master/ anywhere and run sh test.sh; read report.txt"
+   },
+   "builds_on": ["E0033", "E0034", "E0032", "E0030"],
+   "challenges": ["E0033"]
+  }
+ ],
+ "note": "Slots 1-4 closed in bench/r007/w3ebb/master; merger: copy master/constitution.md over bench/spec/constitution.md. DECISION: should aur.gate be fixed on?"
+}

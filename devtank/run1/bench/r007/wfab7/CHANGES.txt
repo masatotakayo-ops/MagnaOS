@@ -1,0 +1,5 @@
+(patch to E0032; specs files are bench/r006/w8fc9 paths as merged into the master)
+add reuse_decision.py : reuse block, check
+change gen.py : calls reuse block
+change l3check.py : fails missing-row plans
+change specs/{inbox,artifacts,calendar,opcap,autonomy,settings,admincenter,orgchart,integrations,workspace,desktops,scapes,events,fidelity,operability}/plan.md : decision section added

@@ -1,0 +1,312 @@
+{
+ "admin.action": [
+  {
+   "component": "str",
+   "op": "str"
+  },
+  {
+   "act": "str",
+   "cat": "str",
+   "obj": "str",
+   "src?": "str"
+  }
+ ],
+ "airgap.off": [
+  {
+   "src": "str"
+  }
+ ],
+ "airgap.on": [
+  {
+   "src": "str"
+  }
+ ],
+ "artifact.created": [
+  {
+   "id": "str",
+   "name": "str",
+   "type": "str"
+  }
+ ],
+ "budget.warn": [
+  {
+   "cap": "num",
+   "id": "str",
+   "used": "num"
+  }
+ ],
+ "calendar.book": [
+  {
+   "id": "str",
+   "name": "str"
+  }
+ ],
+ "company.renamed": [
+  {
+   "from": "str",
+   "src?": "str",
+   "to": "str"
+  }
+ ],
+ "decision.done": [
+  {
+   "id": "str",
+   "outcome": "str"
+  },
+  {
+   "by": "str",
+   "name": "str"
+  }
+ ],
+ "decision.needed": [
+  {
+   "id?": "str",
+   "source": "str"
+  },
+  {
+   "body": "str",
+   "source": "str",
+   "title": "str"
+  }
+ ],
+ "engine.connected": [
+  {
+   "id": "str",
+   "name": "str"
+  }
+ ],
+ "group.created": [
+  {
+   "name": "str"
+  }
+ ],
+ "huddle.end": [
+  {
+   "hid": "str",
+   "src?": "str"
+  }
+ ],
+ "huddle.start": [
+  {
+   "ags": "strs",
+   "hid": "str",
+   "ppl": "strs",
+   "src": "str",
+   "where": "str"
+  }
+ ],
+ "inbox.reply": [
+  {
+   "id": "str",
+   "to": "str"
+  }
+ ],
+ "job.cancelled": [
+  {
+   "id": "str"
+  }
+ ],
+ "job.created": [
+  {
+   "id": "str"
+  }
+ ],
+ "job.failed": [
+  {
+   "id": "str"
+  }
+ ],
+ "meeting.end": [
+  {
+   "id": "str",
+   "name": "str"
+  }
+ ],
+ "meeting.join": [
+  {
+   "id": "str",
+   "name": "str",
+   "plat": "str"
+  }
+ ],
+ "meeting.notetaker": [
+  {
+   "id": "str"
+  }
+ ],
+ "message.post": [
+  {
+   "group": "str"
+  }
+ ],
+ "policy.block": [
+  {
+   "id": "str",
+   "rule": "str"
+  }
+ ],
+ "reaction.add": [
+  {}
+ ],
+ "record.blocked": [
+  {
+   "label?": "str",
+   "reason": "str"
+  }
+ ],
+ "record.discard": [
+  {
+   "steps": "int"
+  }
+ ],
+ "record.mic": [
+  {
+   "on": "bool"
+  }
+ ],
+ "record.start": [
+  {
+   "at": "int"
+  }
+ ],
+ "record.step": [
+  {
+   "index?": "int",
+   "label": "str"
+  }
+ ],
+ "record.stop": [
+  {
+   "discarded?": "bool",
+   "seconds?": "num",
+   "steps": "int"
+  }
+ ],
+ "setting.changed": [
+  {
+   "from?": "json",
+   "key": "str",
+   "src?": "str",
+   "value": "json"
+  }
+ ],
+ "setup.done": [
+  {
+   "airgap": "bool",
+   "done": "strs",
+   "path": "str",
+   "skipped": "strs",
+   "values": "obj",
+   "workspace": "str",
+   "written": "int"
+  }
+ ],
+ "store.installed": [
+  {
+   "id": "str",
+   "name": "str"
+  }
+ ],
+ "verify.fail": [
+  {
+   "id": "str"
+  }
+ ],
+ "verify.pass": [
+  {
+   "id": "str",
+   "name?": "str"
+  }
+ ],
+ "window.resize": [
+  {
+   "h": "int",
+   "id": "str",
+   "w": "int"
+  }
+ ],
+ "work.started": [
+  {
+   "id": "str",
+   "name?": "str"
+  }
+ ],
+ "worker.click": [
+  {
+   "id": "str"
+  }
+ ],
+ "worker.done": [
+  {
+   "id": "str"
+  }
+ ],
+ "worker.handback": [
+  {
+   "id": "str"
+  }
+ ],
+ "worker.held": [
+  {
+   "effect": "str",
+   "id": "str"
+  }
+ ],
+ "worker.released": [
+  {
+   "id": "str"
+  }
+ ],
+ "worker.started": [
+  {
+   "id": "str",
+   "name": "str"
+  }
+ ],
+ "worker.step": [
+  {
+   "id": "str",
+   "index": "int",
+   "label": "str",
+   "total": "int"
+  }
+ ],
+ "worker.takeover": [
+  {
+   "id": "str"
+  }
+ ],
+ "workflow.created": [
+  {
+   "id": "str",
+   "name": "str",
+   "steps?": "strs"
+  }
+ ],
+ "workflow.run": [
+  {
+   "id": "str",
+   "name?": "str"
+  }
+ ],
+ "workflow.scheduled": [
+  {
+   "id": "str",
+   "next?": "str|null",
+   "when": "str|null"
+  }
+ ],
+ "workspace.mode": [
+  {
+   "mode": "str",
+   "src?": "str"
+  }
+ ],
+ "workspace.switch": [
+  {
+   "from?": "str",
+   "index?": "int",
+   "name": "str"
+  }
+ ]
+}

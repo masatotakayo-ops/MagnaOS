@@ -771,9 +771,10 @@
    "role": "MICRO",
    "round": 6,
    "gate": "G2",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran run.sh on a copy (after copying the Spec Kit templates): 165 files, 55 of 55 clean, 13 of 13 plants caught, as claimed; my own check ran l3check.py with --package against the three contract packages and the names resolve with 0 errors only against E0033's master (1 error for E0034, 14 for E0035), so the specs fit the leading package; limit: reuse-first appears in only 15 plans and only as a"
+   "reason": "refuted or replaced by E0038",
+   "retired_round": 7
   },
   "E0033": {
    "id": "E0033",
@@ -799,9 +800,10 @@
    "role": "EXP",
    "round": 6,
    "gate": "G2",
-   "status": "active",
+   "status": "retired",
    "gain": 3,
-   "reason": "Re-ran run.sh on a copy: 92 passed and 3 skipped empty, 95 passed with the clones, and 53 of 53 planted breaks caught, as claimed; my own probe with changed inputs found 7 job states with no legal move from queued to done, a Viewer refused and an Owner accepted on a workspace setting, a signed-out Owner (not just None) refused on a read-only AgentVerse call with 0 transport calls, and an answer_pe"
+   "reason": "refuted or replaced by E0038",
+   "retired_round": 7
   },
   "E0034": {
    "id": "E0034",
@@ -823,9 +825,10 @@
    "role": "EXP",
    "round": 6,
    "gate": "G2",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran prove.sh on a copy: check.py gives 21 of 21 tests and 19 of 19 breaks, and in all 5 hazards plain pytest exits 0 while check.py exits 1, with PYTEST_ADDOPTS cutting plain pytest to 1 of 21, as claimed; my own probe found its job model has 6 states (no cancelled), so its contracts are weaker than E0033's, and the gain is the runner guard that enforces the gate's rule that every contract has "
+   "reason": "refuted or replaced by E0038",
+   "retired_round": 7
   },
   "E0035": {
    "id": "E0035",
@@ -877,6 +880,145 @@
    "status": "rejected",
    "gain": 1,
    "reason": "Re-ran run.sh on a copy: 29 passed, 28 passed and 1 skipped from an empty copy, and 1.0 breaks 14 items, as claimed; my own cross-check showed the checker is bound to exact sentences, since E0031's 1.1, which holds the register, progress view, and never stale rules in other words, also fails 14 items, and this 1.1 itself fails E0031's checker on the measured cost per round order, so it is less com"
+  },
+  "E0037": {
+   "id": "E0037",
+   "kind": "probe",
+   "title": "Missing-row plans now record reuse decisions; 14 rows have unread candidates",
+   "statement": "Patch to E0032: all 15 missing-row plans now name the cloned candidate, its licence (cache and licence file), and the matrix decision and reason, and l3check fails the original E0032 plans (15 of 15, 40 of 55 clean); it catches 105 of 105 removed lines and 60 of 60 reversed meanings, with 13 of 13 old plants still caught. 14 of the 15 rows have 75 non-excluded search results nobody read (for example microsoft/teams-sdk for integrations), so a rejection covers one candidate, not the field. Limits: reasons are not verified against the projects, and a contradicting sentence outside the section is not caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/wfab7/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/wfab7/run.sh ; unread counts are the last line of each missing-row plan.md section under bench/r007/wfab7/specs; apply list in bench/r007/wfab7/CHANGES.txt"
+   },
+   "builds_on": [
+    "E0032",
+    "E0030"
+   ],
+   "challenges": [],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 7,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran wfab7/run.sh on a copy: 55 of 55 clean, original E0032 plans failing 15 of 15, 105 of 105 and 60 of 60 caught, 13 of 13 plants; my own recount from bench/reuse caches (non-excluded results minus cloned candidates) gives 14 of 15 rows and 75 unread, and calendar's candidate natelindev/tsdav has an MIT LICENSE file as stated; closes slot 3 and V6 with a stricter check than the master carries,"
+  },
+  "E0038": {
+   "id": "E0038",
+   "kind": "data",
+   "title": "MASTER: G2 contracts, specs, constitution, 67 of 67 breaks",
+   "statement": "One master merges E0033, E0034, and E0032: on an empty copy `sh test.sh` gives 166 passed, 5 drift checks skipped, 19 contracts, and 67 of 67 breaks caught (171 passed with the clones), with 55 of 55 specs and a 25-of-25 constitution. It closes trunk slots 1 to 4: typed payloads for 48 of 49 events (reaction.add takes none), defaults and lock field for 92 of 92 settings, candidates in 15 of 15 missing-row plans, and an AgentVerse socket mock that sees 0 requests from refused callers. Comparing with the mockup found setting.changed sends from and to rather than value, and 4 emit shapes that cannot fit; no live component was run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/w3ebb/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r007/w3ebb && python3 -B model.py --hazards (under 1 minute); then copy master/ anywhere and run sh test.sh; read report.txt"
+   },
+   "builds_on": [
+    "E0033",
+    "E0034",
+    "E0032",
+    "E0030"
+   ],
+   "challenges": [
+    "E0033"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 7,
+   "gate": "G2",
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran model.py --hazards on a copy (5 of 5 hazards, 15 of 15 candidates, 92 of 92 settings) and sh test.sh on an empty-HOME copy: 166 of 171 passed, 19 contracts, 67 of 67 breaks; my own checks: all 25 architecture-table events are in its 49-event catalog, queued to pass is refused, a Viewer is refused and an Owner allowed on a workspace setting, and a lock refuses a Member and takes an Owner cha"
+  },
+  "E0039": {
+   "id": "E0039",
+   "kind": "data",
+   "title": "Settings contract gains defaults, lock records, reset; 61 of 61 caught",
+   "statement": "All 92 settings now carry a default and a lock field; 90 defaults equal the value the running mockup shows, and me.name and me.email are empty on purpose (the mockup shows a sample person). Reset returns the default, a locked setting refuses a member and takes an admin change, and locks survive a restart through lock_state(). Applied to a copy of the r006 master: 97 passed and 4 skipped on an empty copy, 101 passed with spec, clones and browser, 61 of 61 planted breaks caught (settings 14 of 14). Limits: the mockup's six sample locks do not ship, set() still does not check value type or range, there is no unlock, and defaults come from the mockup opened with ?noboot.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/we3f6/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/we3f6/run.sh  (changed files listed in bench/r007/we3f6/CHANGES.txt)"
+   },
+   "builds_on": [
+    "E0033"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 7,
+   "gate": "G2",
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran we3f6/run.sh on a copy: 97 passed and 4 skipped empty, 101 passed with clones and browser, 61 of 61 breaks (settings 14 of 14); my own probe on a delegated desktop admin found the lock holds, a lock survives a restart through lock_state(), and reset returns 'local', but 0 locks ship in the schema, and E0041 in the same round and the master both cover the same slot more fully (shipped locks,"
+  },
+  "E0040": {
+   "id": "E0040",
+   "kind": "data",
+   "title": "Typed event payloads: bad payloads accepted fall from 355 to 0",
+   "statement": "A repair to E0033 (check_payload plus data/payloads.json, shapes for all 49 events) refuses all 374 missing-field, wrong-type, and unknown-field payloads in its test, where the E0033 Ledger.emit accepts 355; the suite gives 150 passed and 3 skipped, and catches 218 of 218 planted payload breaks and E0033's 53 of 53 mutants. The mockup still needs alignment: 49 of 52 literal emit sites match by key names (job.created from inbox and meeting, and setting.changed sending 'to' instead of 'value', do not), and 22 of 24 runtime demo events pass (demo record.start and record.stop send nothing). Limits: the types are this cell's reading of the mockup and contract emitters; call sites were checked for keys only, reaction.add carries no fields, and the three source-drift tests were skipped in the one-command run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/w5020/run.sh",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/w5020/run.sh (about 2 minutes; raw output in run.out)"
+   },
+   "builds_on": [
+    "E0033"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 7,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran w5020/run.sh (77 s): 150 passed and 3 skipped, 218 of 218 payload breaks, 53 of 53 E0033 mutants, bad payloads accepted 355 to 0 of 374, mockup sites 49 of 52, and runtime 22 of 24; my own inputs on budget.warn found True and NaN both refused as num, but an empty id and a negative used of -5 are accepted (types only, no ranges); it closes slot 1 and moves V1, though its setting.changed shap"
+  },
+  "E0041": {
+   "id": "E0041",
+   "kind": "law",
+   "title": "Setting law: lock, else set value, else default; locks persist",
+   "statement": "Repairs E0033's settings contract: all 92 settings now carry a default and a lock field (6 locked in a new company workspace, none for one person); 90 defaults equal the fresh mockup's effective values, and name and email are blank on purpose. The value in force is the lock, else the set value, else the default; only a workspace Owner or Admin passes a lock (never a desktop admin), a personal setting's lock moves only through lock(), and locks survive a restart. Suite: 99 passed and 4 skipped on an empty copy, 103 passed with clones and mockup, 70 of 70 planted breaks caught (settings 23 of 23); limits: get() returns AURORA's last write rather than reading the owning part, undo of a first change is still refused, and writers are fakes.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/wa292/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/wa292/run.sh (under 1 minute; needs pytest, node, and Playwright); changed files listed in bench/r007/wa292/CHANGES.txt"
+   },
+   "builds_on": [
+    "E0033"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 7,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran wa292/run.sh on a copy (29 s): 99 passed and 4 skipped empty, 103 passed with clones, 70 of 70 breaks (settings 23 of 23); my own probe found 6 company locks shipped and 0 for a personal workspace, a Member refused on aur.gate, an Owner change to False kept through a save and reload, so it closes slot 2 and V4, but the Member refusal on workspace keys comes from the admin-only rule before t"
+  },
+  "E0042": {
+   "id": "E0042",
+   "kind": "law",
+   "title": "Adapters check what the component sees; E0033 write_file escapes project",
+   "statement": "In E0033's AgentVerse adapter, an Owner write_file to ' /etc/cron.d/x' or '~/.claude/settings.json' passes, is not held, and agentd's own resolve() (compiled from 9cf7afa) opens a file outside the project; a normal write also stores '{\"content\": ...}' instead of the content, because cloudd passes the raw body. Law: an adapter validates each argument after the component's rewriting and sends the component's wire bytes; with that fix plus a front that builds the Principal only from a verified RS256 token, a socket mock sees 0 requests for no caller, forged token and Viewer writes, and 115 tests pass (the 8 new ones that hit these defects fail on E0033), 12 of 12 planted breaks caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/w5753/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/w5753/run.sh (about 3 minutes; needs pytest, rustc, openssl). Mock cloudd with the route table from cloudd/src/api.rs; real cloudd and Keycloak not run, claim names are from documentation, the file write itself is not executed by agentd."
+   },
+   "builds_on": [
+    "E0033",
+    "E0005"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 7,
+   "gate": "G2",
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran w5753/run.sh (2 min 46 s): 115 passed, the old adapter fails 8 new tests, route table equals the pinned source, the socket mock sees 0 requests for no caller, forged token, and Viewer write, and 12 of 12 breaks caught; I opened agentd/src/fs.rs:27 at 9cf7afa (p.trim(), then '~/' joins home and '/' is absolute) and cloudd/src/api.rs:765 (raw Bytes body), and ran the E0038 master's safe_path "
   }
  },
  "notes": [
@@ -1059,6 +1201,36 @@
    "round": 6,
    "role": "THEO",
    "text": "Slot 1: merger copies bench/r006/wfaea/aurora_contracts (constitution.md, constitution.py, test) into the master and replaces bench/spec/constitution.md; recompute PIN if edited."
+  },
+  {
+   "round": 7,
+   "role": "MICRO",
+   "text": "Slot 3 done: merger applies bench/r007/wfab7/CHANGES.txt. Next: read the unread permissive candidates for integrations, artifacts, and settings before rejecting reuse."
+  },
+  {
+   "round": 7,
+   "role": "MICRO",
+   "text": "Slots 1-4 closed in bench/r007/w3ebb/master; merger: copy master/constitution.md over bench/spec/constitution.md. DECISION: should aur.gate be fixed on?"
+  },
+  {
+   "round": 7,
+   "role": "EXP",
+   "text": "Slot 2 done: merger applies bench/r007/we3f6/CHANGES.txt on the r006 w0b7a master. Next: type and range checks in Settings.set, and an unlock."
+  },
+  {
+   "round": 7,
+   "role": "EXP",
+   "text": "Slot 1 done: merger applies bench/r007/w5020/CHANGES.txt (3 files). Next: align mockup job.created, setting.changed, and demo record payloads with the typed shapes."
+  },
+  {
+   "round": 7,
+   "role": "THEO",
+   "text": "Slot 2 done: merger applies bench/r007/wa292/CHANGES.txt onto w0b7a master (model entry E0033). Next: get() should read part-owned settings from the part."
+  },
+  {
+   "round": 7,
+   "role": "THEO",
+   "text": "Slot 4 done; merger applies bench/r007/w5753/CHANGES.txt. Next: check other adapters for rewrite or wire-format gaps over sockets; the network role proxy is still unbuilt."
   }
  ]
 }

@@ -1,0 +1,44 @@
+{
+ "cell": "c003",
+ "round": 7,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Ask the running mockup for each setting's value; bound settings declare no default in the source.",
+   "from": "E0033"
+  },
+  {
+   "line": "Break each new contract line on purpose and count caught mutants before claiming it guards anything.",
+   "from": "E0033"
+  },
+  {
+   "line": "Generated catalogs need their generator changed too, or the drift test rejects the repair.",
+   "from": "E0033"
+  },
+  {
+   "line": "Keep tests in the plain one-command suite; skips can hide a guard, so report skipped and full runs.",
+   "from": "E0034"
+  }
+ ],
+ "read": [
+  "E0033",
+  "E0034"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Settings contract gains defaults, lock records, reset; 61 of 61 caught",
+   "statement": "All 92 settings now carry a default and a lock field; 90 defaults equal the value the running mockup shows, and me.name and me.email are empty on purpose (the mockup shows a sample person). Reset returns the default, a locked setting refuses a member and takes an admin change, and locks survive a restart through lock_state(). Applied to a copy of the r006 master: 97 passed and 4 skipped on an empty copy, 101 passed with spec, clones and browser, 61 of 61 planted breaks caught (settings 14 of 14). Limits: the mockup's six sample locks do not ship, set() still does not check value type or range, there is no unlock, and defaults come from the mockup opened with ?noboot.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r007/we3f6/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r007/we3f6/run.sh  (changed files listed in bench/r007/we3f6/CHANGES.txt)"
+   },
+   "builds_on": [
+    "E0033"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done: merger applies bench/r007/we3f6/CHANGES.txt on the r006 w0b7a master. Next: type and range checks in Settings.set, and an unlock."
+}

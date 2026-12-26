@@ -1,0 +1,28 @@
+== empty copy
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_drift.py:11: set AURORA_CLONES and AURORA_RUN
+SKIPPED [1] tests/test_drift.py:16: set AURORA_RUN
+SKIPPED [1] tests/test_drift.py:20: set AURORA_CLONES
+SKIPPED [1] tests/test_drift.py:41: set AURORA_RUN; needs node and playwright
+99 passed, 4 skipped in 0.13s
+== with clones and mockup
+........................................................................ [ 69%]
+...............................                                          [100%]
+103 passed in 5.09s
+== planted breaks
+job           caught 7 of 7
+events        caught 6 of 6
+settings      caught 23 of 23
+permissions   caught 8 of 8
+adapter base  caught 2 of 2
+agentverse    caught 4 of 4
+noca          caught 2 of 2
+openshell     caught 2 of 2
+freefall      caught 3 of 3
+skyfall       caught 2 of 2
+hover         caught 2 of 2
+buzz          caught 3 of 3
+livekit       caught 2 of 2
+keycloak      caught 2 of 2
+tauri         caught 2 of 2
+TOTAL caught 70 of 70

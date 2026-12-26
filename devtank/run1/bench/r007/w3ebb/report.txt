@@ -1,0 +1,40 @@
+MASTER G2 (cell c002, round 7). Previous masters: E0033 (contracts, this gate); E0030 matrix is carried as master/spec/matrix.md.
+
+RUN     python3 model.py --hazards          (from this folder; model.out)
+EMPTY   copy master/ anywhere; sh test.sh   (empty.out; needs Python 3.11+ and pytest; run here on 3.13 only)
+DRIFT   in master/: AURORA_CLONES=<clones> AURORA_RUN=<run1> python3 -B -m pytest -q tests   (drift.out, 171 passed)
+
+PREDICTS: empty copy gives 166 passed and 5 drift checks skipped, 19 contracts, 67 of 67 breaks caught; 55 of 55 specs;
+matrix 10 covered, 30 partial, 15 missing. Valid only for this features.json (model.py refuses another: range.out).
+
+LAB CHECKS
+L1 master/constitution.md (1.1, from the round 6 work in E0031), 25 of 25 rules. MERGER: copy it over bench/spec/constitution.md.
+L2 job, events, settings, permissions, gate, identity, 13 adapter modules (base plus 12), each with a planted break.
+L3 master/specs: 165 files; each plan names its contracts; 15 missing-row plans name a reuse-first candidate, licence, verdict.
+L4 sh test.sh.
+
+WHERE ENTRIES DISAGREED
+- Job model: E0033 (7 states, with cancelled) over E0034 (6 states): E0033 has the stronger tests and referee probe.
+- Adapters: E0033 has 10; E0034 also has nemo and livekit_agents. Both kept (union), rewritten on E0033's refusal type.
+- Runner: E0034's guard replaces E0033's plain pytest script; E0033's 53 breaks moved into breaks.py (one retargeted).
+
+TRUNK OPEN SLOTS CLOSED
+1 Typed payloads: 48 of 49 events have typed fields; reaction.add takes none because the mockup sends none.
+  Missing field, wrong type, and unknown field are refused for every event; field table pinned by hash.
+2 Settings: 92 of 92 have a default and a lock field; 90 equal the mockup start value, me.name and me.email are empty
+  (the mockup holds a demo person); get, reset, dump, load; a member is refused on a locked key, an Owner or Admin changes it.
+3 Plans: 15 of 15 missing rows name a candidate; l3check fails 15 of 15 when the line is removed.
+4 AgentVerse adapter over a socket against a mock serving 155 pinned route paths: no caller, forged, expired, and Viewer
+  writes are refused with 0 requests seen; an Owner read arrives once.
+
+FOUND WHILE MERGING (mockup against contract)
+- setting.changed sends key, from, to, src; the old contract required key and value. Contract now follows the mockup.
+- Four emit shapes cannot fit: job.created (twice, no id), decision.needed from a toast (no id), decision.done by reaction
+  (no id or outcome). Listed in tests/test_events.py MOCKUP_MISFITS.
+- constcheck.py crashed on a shallow empty checkout (parents[3]); fixed.
+
+NOT PROVEN
+- No live component. Identity uses HMAC in place of Keycloak RS256. The mock checks paths and methods, not bodies.
+- Payload check reads keys of the mockup's emit calls, not runtime types. Settings values are not type checked.
+- Spec stories are templated. Feature behaviour has no per-feature test yet.
+DECISION: aur.gate is an on/off setting in the mockup; should it be fixed on? The Gate code ignores it today.

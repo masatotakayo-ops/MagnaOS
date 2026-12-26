@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0037",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran wfab7/run.sh on a copy: 55 of 55 clean, original E0032 plans failing 15 of 15, 105 of 105 and 60 of 60 caught, 13 of 13 plants; my own recount from bench/reuse caches (non-excluded results minus cloned candidates) gives 14 of 15 rows and 75 unread, and calendar's candidate natelindev/tsdav has an MIT LICENSE file as stated; closes slot 3 and V6 with a stricter check than the master carries, though reasons are still copied from the matrix, not verified."
+  },
+  {
+   "id": "E0038",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": ["E0033", "E0034", "E0032"],
+   "reason": "Re-ran model.py --hazards on a copy (5 of 5 hazards, 15 of 15 candidates, 92 of 92 settings) and sh test.sh on an empty-HOME copy: 166 of 171 passed, 19 contracts, 67 of 67 breaks; my own checks: all 25 architecture-table events are in its 49-event catalog, queued to pass is refused, a Viewer is refused and an Owner allowed on a workspace setting, and a lock refuses a Member and takes an Owner change; it carries E0033's 53 breaks, E0034's 5 hazards, and E0032's 13 plants and settles the 7-versus-6 job state disagreement. Still missing or in conflict: its AgentVerse safe_path still passes ' /etc/cron.d/x', a tab-led path, and '~/.claude/settings.json' (I ran it; E0042's defect), the write body is still JSON-wrapped, identity is HMAC not RS256, setting.changed uses from and to while E0040 requires value and E0041 emits key and value, and settings values are not type checked."
+  },
+  {
+   "id": "E0039",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Re-ran we3f6/run.sh on a copy: 97 passed and 4 skipped empty, 101 passed with clones and browser, 61 of 61 breaks (settings 14 of 14); my own probe on a delegated desktop admin found the lock holds, a lock survives a restart through lock_state(), and reset returns 'local', but 0 locks ship in the schema, and E0041 in the same round and the master both cover the same slot more fully (shipped locks, persistence, unlock), so it adds little."
+  },
+  {
+   "id": "E0040",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran w5020/run.sh (77 s): 150 passed and 3 skipped, 218 of 218 payload breaks, 53 of 53 E0033 mutants, bad payloads accepted 355 to 0 of 374, mockup sites 49 of 52, and runtime 22 of 24; my own inputs on budget.warn found True and NaN both refused as num, but an empty id and a negative used of -5 are accepted (types only, no ranges); it closes slot 1 and moves V1, though its setting.changed shape (value) conflicts with the mockup and the master's from and to."
+  },
+  {
+   "id": "E0041",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran wa292/run.sh on a copy (29 s): 99 passed and 4 skipped empty, 103 passed with clones, 70 of 70 breaks (settings 23 of 23); my own probe found 6 company locks shipped and 0 for a personal workspace, a Member refused on aur.gate, an Owner change to False kept through a save and reload, so it closes slot 2 and V4, but the Member refusal on workspace keys comes from the admin-only rule before the lock is reached, and its setting.changed emits key and value (plus locked on unlock), which conflicts with the master's typed from and to payload."
+  },
+  {
+   "id": "E0042",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": [],
+   "reason": "Re-ran w5753/run.sh (2 min 46 s): 115 passed, the old adapter fails 8 new tests, route table equals the pinned source, the socket mock sees 0 requests for no caller, forged token, and Viewer write, and 12 of 12 breaks caught; I opened agentd/src/fs.rs:27 at 9cf7afa (p.trim(), then '~/' joins home and '/' is absolute) and cloudd/src/api.rs:765 (raw Bytes body), and ran the E0038 master's safe_path myself: ' /etc/cron.d/x', a tab-led path, and '~/.claude/settings.json' all pass, so this gate-bypassing defect refutes the AgentVerse adapter in E0033 and is still present in this round's master; it moves V5, with claim names resting on documentation and real cloudd and Keycloak not run."
+  }
+ ]
+}
