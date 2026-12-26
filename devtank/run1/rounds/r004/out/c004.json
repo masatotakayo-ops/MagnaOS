@@ -1,0 +1,52 @@
+{
+ "cell": "c004",
+ "round": 4,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Build licence facts from a script that finds each path:line by regex, then lint the finished table and plant defects in it.",
+   "from": "E0010"
+  },
+  {
+   "line": "Repair a master by scripted appends, move a status only on run evidence, then run matrixlint and gapfind on the result.",
+   "from": "E0016"
+  },
+  {
+   "line": "Trace a licence to the manifest that installs or pins the part, images and optional dependencies included, not only the component's LICENSE.",
+   "from": "E0015"
+  }
+ ],
+ "read": [
+  "E0018",
+  "E0015",
+  "E0011",
+  "E0013",
+  "E0014",
+  "E0017",
+  "E0016"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: 10-30-15 matrix, every licence fact cited to file and line",
+   "statement": "All 89 licence facts in this master now cite a line that names that licence (the round 3 master E0018 fails 50 of 53), covering the ten cloned components, the copyleft parts NOCA installs or vendors, and every reuse candidate; parts with no licence file in a clone cite a saved upstream copy, labelled as such. It takes the E0013 and E0014 downgrades that E0018 lacked (wall, vscode, deskagent), so the matrix is 10 covered, 30 partial, 15 missing, and the licence gate blocks only Buzz's redis:7-alpine (1 of 22 rows, 0 with the 7.2 override).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r004/w40d2/MASTER.md",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r004/w40d2/run.sh (a few seconds; lint 0 unsupported, 6 of 6 planted defects, matrixlint 0 errors); sh proofs.sh in the same folder reruns the covered-row chains; python3 licence_lint.py MASTER.md -v prints the cited lines"
+   },
+   "builds_on": [
+    "E0018",
+    "E0014",
+    "E0013",
+    "E0015",
+    "E0017",
+    "E0011"
+   ],
+   "challenges": [
+    "E0018"
+   ]
+  }
+ ],
+ "note": "Slot 1 done. Limits: lint checks licence family, not legal meaning; NOCA package licences rest on NOCA's CSV; transitive Rust, npm, Go still unscanned."
+}

@@ -1,0 +1,75 @@
+feature	class	interface	path	line	must_match	via
+ask	public	POST session prompt	AgentVerse-OS/cloudd/src/api.rs	171	"/projects/\{name\}/sessions/\{id\}/prompt"	aurora-proxy(E0005)
+ask	public	POST /agents/api/chats/{id}/messages	AgentVerse-OS/agents/src/main.rs	146	"/agents/api/chats/\{id\}/messages"	aurora-proxy(E0005)
+inbox	public	GET /agents/api/inbox (agent notices only)	AgentVerse-OS/agents/src/main.rs	114	"/agents/api/inbox"	aurora-proxy(E0005)
+inbox	public	Buzz POST /query (messages)	buzz/crates/buzz-relay/src/router.rs	519	"/query"	-
+inbox	app	Stalwart mail server (IMAP, JMAP)	AgentVerse-OS/store/stalwart-mail/manifest.yaml	24	^name: stalwart-mail	-
+decide	public	POST session permission	AgentVerse-OS/cloudd/src/api.rs	172	"/projects/\{name\}/sessions/\{id\}/permission"	aurora-proxy(E0005)
+decide	public	OpenShell ApproveDraftChunk	OpenShell/proto/openshell.proto	818	rpc ApproveDraftChunk\(	-
+decide	public	NOCA task respond approve|deny	NOCA/cmd/task.go	185	--decision approve\|deny	-
+decide	public	Buzz kind 46030 approval grant	buzz/crates/buzz-core/src/kind.rs	709	KIND_APPROVAL_GRANT: u32	-
+artifacts	public	Buzz kind 45010 artifact	buzz/crates/buzz-core/src/kind.rs	697	KIND_ARTIFACT: u32	-
+artifacts	public	GET /api/files/{root}/read	AgentVerse-OS/cloudd/src/api.rs	275	"/files/\{root\}/read"	aurora-proxy(E0005)
+people	public	Buzz POST /events (signed)	buzz/crates/buzz-relay/src/router.rs	518	"/events"	-
+people	public	Buzz kind 9000 put user	buzz/crates/buzz-core/src/kind.rs	426	KIND_NIP29_PUT_USER: u32	-
+agents	public	Buzz kind 10100 agent profile	buzz/crates/buzz-core/src/kind.rs	92	KIND_AGENT_PROFILE: u32	-
+agents	public	GET,POST /agents/api/agents	AgentVerse-OS/agents/src/main.rs	119	"/agents/api/agents"	aurora-proxy(E0005)
+groups	public	Buzz kind 9007 create group	buzz/crates/buzz-core/src/kind.rs	434	KIND_NIP29_CREATE_GROUP: u32	-
+meetings	public	LiveKit RoomService.CreateRoom	livekit/pkg/service/roomservice.go	82	func \(s \*RoomService\) CreateRoom\(	-
+meetings	public	LiveKit webhook participant_joined	livekit/pkg/telemetry/events.go	123	webhook.EventParticipantJoined	-
+calendar	app	Baikal CalDAV server (store app)	AgentVerse-OS/store/baikal/manifest.yaml	23	^name: baikal	-
+activity	public	GET /api/events	AgentVerse-OS/cloudd/src/api.rs	132	"/events"	aurora-proxy(E0005)
+activity	public	GET /agents/api/runs	AgentVerse-OS/agents/src/main.rs	134	"/agents/api/runs"	aurora-proxy(E0005)
+engines	public	GET /api/projects/{name}/engines	AgentVerse-OS/cloudd/src/api.rs	192	"/projects/\{name\}/engines"	aurora-proxy(E0005)
+engines	public	GET /api/llm/routes	AgentVerse-OS/cloudd/src/api.rs	196	"/llm/routes"	aurora-proxy(E0005)
+opcap	public	GET /api/openapi.json (33 handlers only, E0005)	AgentVerse-OS/cloudd/src/api.rs	298	"/openapi.json"	aurora-proxy(E0005)
+teach	public	Freefall routines.set	freefall/protocol/freefall-protocol.v1.json	101	"const": "routines.set"	-
+teach	public	NOCA task events	NOCA/cmd/task.go	101	"events <target>	-
+evolve	public	POST /agents/api/skills/{name}/accept	AgentVerse-OS/agents/src/main.rs	126	"/agents/api/skills/\{name\}/accept"	aurora-proxy(E0005)
+evolve	public	GET /agents/api/runs	AgentVerse-OS/agents/src/main.rs	134	"/agents/api/runs"	aurora-proxy(E0005)
+ledger	public	GET /api/usage/export.csv	AgentVerse-OS/cloudd/src/api.rs	203	"/usage/export.csv"	aurora-proxy(E0005)
+ledger	public	GET session events	AgentVerse-OS/cloudd/src/api.rs	164	"/projects/\{name\}/sessions/\{id\}/events"	aurora-proxy(E0005)
+budgets	public	GET,PUT /api/agents/budgets	AgentVerse-OS/cloudd/src/api.rs	239	"/agents/budgets"	aurora-proxy(E0005)
+budgets	public	POST /api/usage/record	AgentVerse-OS/cloudd/src/api.rs	200	"/usage/record"	aurora-proxy(E0005)
+autonomy	public	GET,PUT /api/agents/policy	AgentVerse-OS/cloudd/src/api.rs	184	"/agents/policy"	aurora-proxy(E0005)
+autonomy	public	Buzz kind 30181 agent role grant	buzz/crates/buzz-core/src/kind.rs	150	KIND_AGENT_ROLE_GRANT: u32	-
+safety	public	OpenShell EvaluateHttpRequest middleware	OpenShell/proto/supervisor_middleware.proto	42	rpc EvaluateHttpRequest\(	-
+safety	public	POST session permission	AgentVerse-OS/cloudd/src/api.rs	172	"/projects/\{name\}/sessions/\{id\}/permission"	aurora-proxy(E0005)
+safety	public	Freefall confirm.request	freefall/protocol/freefall-protocol.v1.json	108	"const": "confirm.request"	-
+voice	public	POST /agents/api/voice/transcribe	AgentVerse-OS/agents/src/main.rs	158	"/agents/api/voice/transcribe"	aurora-proxy(E0005)
+voice	public	POST /agents/api/voice/speak	AgentVerse-OS/agents/src/main.rs	157	"/agents/api/voice/speak"	aurora-proxy(E0005)
+settings	public	GET,PUT /api/settings/desktop	AgentVerse-OS/cloudd/src/api.rs	281	"/settings/desktop"	aurora-proxy(E0005)
+settings	public	GET,PUT /agents/api/settings	AgentVerse-OS/agents/src/main.rs	117	"/agents/api/settings"	aurora-proxy(E0005)
+setup	public	GET /api/setup	AgentVerse-OS/cloudd/src/api.rs	283	"/setup"	aurora-proxy(E0005)
+setup	public	PUT /api/setup/done	AgentVerse-OS/cloudd/src/api.rs	286	"/setup/done"	aurora-proxy(E0005)
+admincenter	public	Buzz admin API /operators/{pubkey}	buzz/crates/buzz-relay/src/api/admin/mod.rs	69	"/operators/\{pubkey\}"	-
+admincenter	public	Buzz /operator/communities/members	buzz/crates/buzz-relay/src/router.rs	595	"/operator/communities/members"	-
+admincenter	doc	Keycloak Admin REST API (not cloned)	AgentVerse-OS/store/keycloak-coolify/manifest.yaml	6	keycloak	-
+identity	doc	Keycloak OpenID Connect (not cloned)	AgentVerse-OS/store/keycloak-coolify/manifest.yaml	6	keycloak	-
+identity	public	edge upstream env for the AURORA proxy	AgentVerse-OS/cloudd/src/config.rs	135	CLOUDD_EDGE_CLOUDD_UPSTREAM	-
+compliance	public	Buzz GET /moderation/audit	buzz/crates/buzz-relay/src/router.rs	625	"/moderation/audit"	-
+orgchart	doc	Keycloak Admin REST groups (not cloned)	AgentVerse-OS/store/keycloak-coolify/manifest.yaml	6	keycloak	-
+integrations	none	Teams, Zoom, Webex APIs (in no clone)	-	0	teams\.microsoft\.com|graph\.microsoft\.com|api\.zoom\.us|webexapis\.com	-
+passwords	public	PUT internal secrets (service token, local only)	AgentVerse-OS/cloudd/src/api.rs	61	"/api/internal/secrets/\{scope\}/\{key\}"	-
+passwords	public	OpenShell CreateSecret	OpenShell/proto/openshell.proto	498	rpc CreateSecret\(	-
+devices	public	Tauri plugin API	tauri/crates/tauri/src/app.rs	639	pub fn plugin<P: Plugin	-
+network	public	POST /api/setup/tailscale/login	AgentVerse-OS/cloudd/src/api.rs	284	"/setup/tailscale/login"	aurora-proxy(E0005)
+airgap	public	POST /api/updates/upload	AgentVerse-OS/cloudd/src/api.rs	291	"/updates/upload"	aurora-proxy(E0005)
+workspace	public	OpenShell CreateWorkspace (sandbox scope only)	OpenShell/proto/openshell.proto	919	rpc CreateWorkspace\(	-
+workspace	public	Buzz /operator/communities (one per company)	buzz/crates/buzz-relay/src/router.rs	535	"/operator/communities"	-
+desktops	public	GET,PUT /api/agents/layout	AgentVerse-OS/cloudd/src/api.rs	238	"/agents/layout"	aurora-proxy(E0005)
+desktops	public	GET,POST /api/projects	AgentVerse-OS/cloudd/src/api.rs	133	"/projects"	aurora-proxy(E0005)
+personal	public	Buzz /operator/communities (one user)	buzz/crates/buzz-relay/src/router.rs	535	"/operator/communities"	-
+widgets	internal	Svelte widget registry, no plugin interface	AgentVerse-OS/desktop/src/lib/widgets.svelte.ts	7	export type WidgetType	-
+widgets	public	GET /api/widgets/feed (data only)	AgentVerse-OS/cloudd/src/api.rs	270	"/widgets/feed"	aurora-proxy(E0005)
+scapes	internal	wallpaper list compiled into theme.ts	AgentVerse-OS/desktop/src/lib/theme.ts	56	id: 'monolith'	-
+events	none	no sound playback in the desktop source	-	0	new Audio\(|AudioContext	-
+fidelity	internal	desktop UI is compiled into cloudd	AgentVerse-OS/cloudd/src/api.rs	17	#\[folder = "static/"\]	-
+languages	internal	closed language union in define.ts	AgentVerse-OS/desktop/src/lib/i18n/define.ts	4	export type Lang =	-
+operability	public	GET,POST /api/projects/{name}/mcp (registers an AURORA MCP server per project)	AgentVerse-OS/cloudd/src/api.rs	168	"/projects/\{name\}/mcp"	aurora-proxy(E0005)
+search	public	GET /api/projects/{name}/search	AgentVerse-OS/cloudd/src/api.rs	167	"/projects/\{name\}/search"	aurora-proxy(E0005)
+search	public	GET /agents/api/search	AgentVerse-OS/agents/src/main.rs	152	"/agents/api/search"	aurora-proxy(E0005)
+models	public	POST /api/llm/routes/{id}/chat	AgentVerse-OS/cloudd/src/api.rs	198	"/llm/routes/\{id\}/chat"	aurora-proxy(E0005)
+wall	public	NOCA GET /api/vms (loopback only)	NOCA/internal/vmdashboard/server.go	55	"/api/vms"	-
+deskagent	public	Freefall WebSocket /v1/session	freefall/src/freefall/server/__init__.py	132	"/v1/session"	-
+channels	public	GET and POST /agents/api/notify/channels	AgentVerse-OS/agents/src/main.rs	166	"/agents/api/notify/channels"	aurora-proxy(E0005)

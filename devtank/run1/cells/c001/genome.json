@@ -1,14 +1,18 @@
 [
  {
-  "line": "Test a checker on planted defects and report what it cannot see; a count alone is not a score basis.",
+  "line": "Test every checker on planted defects, and state the defects it misses (dead branch, early return) beside its count.",
   "from": "E0001"
  },
  {
-  "line": "A reference that resolves is not proof: require an enforcing line outside tests, comments, and declarations.",
-  "from": "E0001"
+  "line": "Require an acting line inside the handler or callee body; a declaration or comment match is a failed proof, so read each resolved line.",
+  "from": "E0007"
  },
  {
-  "line": "When a part cannot be built, read the code that acts and state exactly which spec items it does not meet.",
+  "line": "Read the code that acts against the feature's own words; it moved two 'covered' rows (wall, desktop agent) to partial.",
   "from": "E0006"
+ },
+ {
+  "line": "In browser acceptance tests, wait for the page to settle and use a fresh context per case, or results change between runs.",
+  "from": "E0012"
  }
 ]

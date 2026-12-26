@@ -1,0 +1,157 @@
+{
+ "id": "channels",
+ "clones": [],
+ "queries": [
+  "notification gateway",
+  "push notifications self-hosted"
+ ],
+ "fetched": "2026-12-26 00:27",
+ "results": [
+  {
+   "full_name": "kzahel/yepanywhere",
+   "url": "https://github.com/kzahel/yepanywhere",
+   "description": "Self-hosted web UI for Claude and Codex. Push notifications, file uploads, no accounts, no database. Uses your existing CLI session history.",
+   "stars": 575,
+   "pushed_at": "2026-12-25T23:43:15Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.911,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "push notifications self-hosted"
+  },
+  {
+   "full_name": "Yeachan-Heo/clawhip",
+   "url": "https://github.com/Yeachan-Heo/clawhip",
+   "description": "claw + whip: Event-to-channel notification router \u2014 bypasses gateway sessions to avoid context pollution",
+   "stars": 944,
+   "pushed_at": "2026-10-22T11:55:24Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.905,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "notification gateway"
+  },
+  {
+   "full_name": "xuliang2024/wechat-notify-agent",
+   "url": "https://github.com/xuliang2024/wechat-notify-agent",
+   "description": "\u4f01\u4e1a\u5fae\u4fe1\u63a8\u9001\u4e0e\u5fae\u4fe1\u901a\u77e5\u7f51\u5173\uff08Server\u9171 / PushPlus \u5f00\u6e90\u66ff\u4ee3\uff09\u2014 Claude Code / AI Agent \u4e00\u6761 HTTP \u53d1\u6d88\u606f\u76f4\u8fbe\u4e2a\u4eba\u5fae\u4fe1 | Self-hosted WeCom / WeChat notification & push gateway",
+   "stars": 460,
+   "pushed_at": "2026-12-01T11:52:53Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.905,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "notification gateway"
+  },
+  {
+   "full_name": "Casvt/MIND",
+   "url": "https://github.com/Casvt/MIND",
+   "description": "A simple self hosted reminder application that can send push notifications to your device. Set the reminder and forget about it!",
+   "stars": 304,
+   "pushed_at": "2026-12-03T16:46:26Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.894,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "push notifications self-hosted"
+  },
+  {
+   "full_name": "devkitshq/notifkit",
+   "url": "https://github.com/devkitshq/notifkit",
+   "description": "Self-hosted notification infrastructure for product notifications. One notify() call handles email, SMS, push, etc, with preferences, quiet hours, retries, fallback, scheduling, workflows, and delivery logs built in.",
+   "stars": 219,
+   "pushed_at": "2026-12-20T16:32:19Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.889,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "push notifications self-hosted"
+  },
+  {
+   "full_name": "themartz90/jellydash",
+   "url": "https://github.com/themartz90/jellydash",
+   "description": "A self-hosted dashboard for Jellyfin. Live sessions, play history, statistics and push notifications, installable as an app.",
+   "stars": 141,
+   "pushed_at": "2026-12-26T00:06:10Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.885,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "PHP",
+   "query": "push notifications self-hosted"
+  },
+  {
+   "full_name": "saiday/kukuroo",
+   "url": "https://github.com/saiday/kukuroo",
+   "description": "Self-hosted Web Push (Declarative Web Push) on a Cloudflare Worker: Safari on iOS/macOS, Firefox on   macOS/Linux/Android/Windows notifications with no server to keep alive, no vendor, and no native app required. ",
+   "stars": 137,
+   "pushed_at": "2026-12-21T15:58:17Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.882,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "push notifications self-hosted"
+  },
+  {
+   "full_name": "juggleim/imsdk-android",
+   "url": "https://github.com/juggleim/imsdk-android",
+   "description": "JuggleIM SDK for Android \u2014 IM Chat, private chat, groups, chatrooms, media messages, read receipts, multi-device sync, and push notifications.",
+   "stars": 126,
+   "pushed_at": "2026-12-15T07:05:49Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.877,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Java",
+   "query": "push notifications self-hosted"
+  },
+  {
+   "full_name": "Aetherinox/ntfy-desktop",
+   "url": "https://github.com/Aetherinox/ntfy-desktop",
+   "description": "Ntfy.sh desktop client for Windows, Linux, and MacOS with push notifications. Supports official ntfy.sh website and self-hosted instances.",
+   "stars": 235,
+   "pushed_at": "2026-12-23T19:10:13Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.876,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "push notifications self-hosted"
+  },
+  {
+   "full_name": "ZoneMinder/zmNinjaNg",
+   "url": "https://github.com/ZoneMinder/zmNinjaNg",
+   "description": "ZoneMinder client for iOS, Android, Windows, macOS, Linux and web. Live camera view, event review, montage, timeline, push notifications. Rewrite of zmNinja.",
+   "stars": 109,
+   "pushed_at": "2026-12-20T13:15:12Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.875,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "push notifications self-hosted"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

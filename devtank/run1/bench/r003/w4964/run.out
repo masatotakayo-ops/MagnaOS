@@ -1,0 +1,84 @@
+## installed local-inference packages: 0
+## upstream dependency line
+33:    "livekit-local-inference>=0.3.0,<0.4",
+## resolve livekit-agents==1.9.7 with the override
+packages=69 local-inference=0
+## without the package, no stub
+nostub: import livekit.agents FAILED: ModuleNotFoundError: No module named 'livekit.local_inference'
+## without the package, AURORA stub
+stub: import livekit.agents ok; local_inference from stub/livekit/local_inference.py
+real package installed: False
+default AgentSession (no vad=): constructed
+bundled inference.VAD stream: RuntimeError: LiveKit local models are not shipped: pass vad= and turn_detection=
+text turn reply: ['Two approvals are open.']
+silero plugin VAD on hello_world.wav (1.0s): start=1 end=1 windows=63
+silero plugin VAD on weather_question.wav (1.9s): start=1 end=1 windows=89
+## LiveKit server (meetings) mentions of local-inference: 0 files
+## buzz redis and silo images
+stock:    redis:7-alpine pgsty/silo:RELEASE.2026-09-16T00-00-00Z@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46 
+override: redis:7.2-alpine pgsty/silo:RELEASE.2026-09-16T00-00-00Z@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46 
+## BSD Redis compatibility
+redis_version:7.0.15
+commands checked: 31 ['ACL', 'DEL', 'EVAL', 'EVALSHA', 'EXEC', 'EXPIRE', 'GET', 'HDEL', 'HGET', 'HSET', 'INCR', 'MGET', 'MULTI', 'PEXPIRE', 'PING', 'PSUBSCRIBE', 'PTTL', 'PUBLISH', 'PUBSUB', 'SCAN', 'SCRIPT', 'SET', 'SUBSCRIBE', 'TTL', 'UNLINK', 'UNSUBSCRIBE', 'ZADD', 'ZRANGE', 'ZREM', 'ZREMRANGEBYSCORE', 'ZSCORE']
+missing: []
+script buzz-relay/src/tunnel/directory.rs 16 lines: loads
+script buzz-relay/src/tunnel/directory.rs 19 lines: loads
+script buzz-relay/src/tunnel/directory.rs 18 lines: loads
+script buzz-relay/src/tunnel/directory.rs 7 lines: loads
+script buzz-relay/src/admission/migration.rs 38 lines: loads
+script buzz-pubsub/src/rate_limiter.rs 7 lines: loads
+rate limit script run twice: ['1', '60000'] ['2', '59997']
+scripts: 6, failed to load: 0
+## licence gate
+## stock: 23 rows
+DUTY  agentverse-os             service Apache-2.0                               keep notices
+DUTY  noca                      service Apache-2.0                               keep notices
+DUTY  openshell                 service Apache-2.0                               keep notices
+DUTY  freefall                  service MIT                                      keep notices
+DUTY  skyfall                   service MIT                                      keep notices
+DUTY  hover                     service MIT                                      keep notices
+DUTY  buzz                      service Apache-2.0                               keep notices
+DUTY  livekit-server            service Apache-2.0                               keep notices
+DUTY  livekit-agents            linked  Apache-2.0                               keep notices
+DUTY  livekit-local-inference   linked  Apache-2.0 AND LicenseRef-LiveKit-Model  keep notices; only inside LiveKit Agents; no training other models on output; keep notice
+DUTY  tauri                     linked  MIT                                      keep notices
+DUTY  keycloak                  service Apache-2.0                               keep notices
+OK    coder                     service AGPL-3.0                                 
+OK    komodo                    service GPL-3.0                                  
+DUTY  noca-novnc                service MPL-2.0                                  offer source of this part; publish changed files
+DUTY  noca-image-gpl-packages   service GPL-3.0                                  offer source of this part
+OK    skyfall-espeak-data       service GPL-3.0                                  
+DUTY  agents-ui-elkjs           linked  EPL-2.0                                  offer source of this part
+OK    store-n8n                 host    LicenseRef-SustainableUse                customer accepts the licence
+DUTY  buzz-silo                 service AGPL-3.0                                 offer source of this part
+DUTY  silero-vad-weights        linked  MIT                                      keep notices
+BLOCK buzz-redis-compose-7.4    service LicenseRef-RSALv2                        needs a vendor licence to ship
+DUTY  buzz-redis-chart-8.8      service AGPL-3.0                                 offer source of this part
+BLOCKED=1
+exit 1
+## aurora-override: 22 rows
+DUTY  agentverse-os             service Apache-2.0                               keep notices
+DUTY  noca                      service Apache-2.0                               keep notices
+DUTY  openshell                 service Apache-2.0                               keep notices
+DUTY  freefall                  service MIT                                      keep notices
+DUTY  skyfall                   service MIT                                      keep notices
+DUTY  hover                     service MIT                                      keep notices
+DUTY  buzz                      service Apache-2.0                               keep notices
+DUTY  livekit-server            service Apache-2.0                               keep notices
+DUTY  livekit-agents            linked  Apache-2.0                               keep notices
+DUTY  livekit-local-inference   linked  Apache-2.0 AND LicenseRef-LiveKit-Model  keep notices; only inside LiveKit Agents; no training other models on output; keep notice
+DUTY  tauri                     linked  MIT                                      keep notices
+DUTY  keycloak                  service Apache-2.0                               keep notices
+OK    coder                     service AGPL-3.0                                 
+OK    komodo                    service GPL-3.0                                  
+DUTY  noca-novnc                service MPL-2.0                                  offer source of this part; publish changed files
+DUTY  noca-image-gpl-packages   service GPL-3.0                                  offer source of this part
+OK    skyfall-espeak-data       service GPL-3.0                                  
+DUTY  agents-ui-elkjs           linked  EPL-2.0                                  offer source of this part
+OK    store-n8n                 host    LicenseRef-SustainableUse                customer accepts the licence
+DUTY  buzz-silo                 service AGPL-3.0                                 offer source of this part
+DUTY  silero-vad-weights        linked  MIT                                      keep notices
+DUTY  buzz-redis-override-7.2   service BSD-3-Clause                             keep notices
+BLOCKED=0
+exit 0
+redis:7-alpine == 7.4-alpine: True sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe

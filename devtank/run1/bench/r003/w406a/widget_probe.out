@@ -1,0 +1,4 @@
+catalog types: monitor,news,clock,projects,health,events,notes,apps,weather
+items loaded from settings: clock,aurora.ledger
+header clock -> widgets.clock.title
+header aurora.ledger -> THROWS TypeError Cannot read properties of undefined (reading 'title')

@@ -1,0 +1,161 @@
+{
+ "id": "airgap",
+ "clones": [],
+ "queries": [
+  "air gapped deployment",
+  "offline package mirror"
+ ],
+ "fetched": "2026-12-26 00:27",
+ "results": [
+  {
+   "full_name": "distr-sh/distr",
+   "url": "https://github.com/distr-sh/distr",
+   "description": "Release, license, deploy, update and debug your app in customer environments: on-prem, BYOC and air-gapped. A built-in OCI registry with granular access control, license keys that verify offline, Docker Compose and Helm controllers, remote logs, metrics and support bundles. Self-hostable, Apache-2.0.",
+   "stars": 1267,
+   "pushed_at": "2026-12-25T20:07:23Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.941,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "air gapped deployment"
+  },
+  {
+   "full_name": "rezer-bleede/dbt-Workbench",
+   "url": "https://github.com/rezer-bleede/dbt-Workbench",
+   "description": "Open-source, self-hosted dbt control plane for data lineage, orchestration, and catalog management. Built for local, on-prem, and air-gapped deployments.",
+   "stars": 75,
+   "pushed_at": "2026-12-18T17:17:24Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.855,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "air gapped deployment"
+  },
+  {
+   "full_name": "jina-ai/jina-on-prem",
+   "url": "https://github.com/jina-ai/jina-on-prem",
+   "description": "Air-gapped deployment toolkit for Jina AI models",
+   "stars": 26,
+   "pushed_at": "2026-12-25T03:47:48Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.824,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "air gapped deployment"
+  },
+  {
+   "full_name": "depsilo/depsilo",
+   "url": "https://github.com/depsilo/depsilo",
+   "description": "Self-hosted dependency cache for developer machines, CI and AI agents: one shared cache for 13 package ecosystems, Docker images and Hugging Face models, with offline delivery to isolated networks.",
+   "stars": 5,
+   "pushed_at": "2026-12-23T08:50:14Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.798,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "offline package mirror"
+  },
+  {
+   "full_name": "clay-good/attestful",
+   "url": "https://github.com/clay-good/attestful",
+   "description": "Prove your compliance posture with automated evidence and clear visualization. Open-source, OSCAL-native evidence collection from 30+ platforms with self-hosted/air-gapped deployment support.",
+   "stars": 8,
+   "pushed_at": "2026-11-22T21:07:27Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.791,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "air gapped deployment"
+  },
+  {
+   "full_name": "Encapsul/erebus",
+   "url": "https://github.com/Encapsul/erebus",
+   "description": "Signed, tamper-evident receipts for each recorded AI agent run: code and model-weight digests, time, and input/output/tool-call digests. Launcher receipts also bind the enrolled machine. Verify offline with erebus, cosign or the auditor kit, including air-gapped deployments.",
+   "stars": 6,
+   "pushed_at": "2026-11-28T01:53:36Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.782,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "air gapped deployment"
+  },
+  {
+   "full_name": "takuphilchan/offgrid-llm",
+   "url": "https://github.com/takuphilchan/offgrid-llm",
+   "description": "OffGrid LLM is a production-ready, self-contained LLM orchestrator designed for environments with limited or no internet connectivity. Deploy powerful language models on edge devices, ships, remote clinics, factories, and air-gapped networks.",
+   "stars": 59,
+   "pushed_at": "2026-12-08T19:09:17Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.77,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "air gapped deployment"
+  },
+  {
+   "full_name": "golestan-dev/ldoce-offline",
+   "url": "https://github.com/golestan-dev/ldoce-offline",
+   "description": "offline mirror of the Longman Dictionary of Contemporary English (LDOCE), packaged as a ZIM file for use with Kiwix",
+   "stars": 1,
+   "pushed_at": "2026-12-16T11:42:26Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.764,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "offline package mirror"
+  },
+  {
+   "full_name": "linus-berg/dashi",
+   "url": "https://github.com/linus-berg/dashi",
+   "description": "Developer portal for package mirrors, internal services and tools: which ecosystems and domains work, which service answers each, live health, machine setup and links. One YAML file, no database, works offline.",
+   "stars": 1,
+   "pushed_at": "2026-12-07T20:36:58Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.76,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "C#",
+   "query": "offline package mirror"
+  },
+  {
+   "full_name": "cyk1231/yingren-field-notes",
+   "url": "https://github.com/cyk1231/yingren-field-notes",
+   "description": "Offline codex, maps and walkthrough companion for Phantom Blade Zero / \u5f71\u4e4b\u5203\u96f6. Public mirror of the Nexus Mods package.",
+   "stars": 2,
+   "pushed_at": "2026-11-07T09:39:49Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.757,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": null,
+   "query": "offline package mirror"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

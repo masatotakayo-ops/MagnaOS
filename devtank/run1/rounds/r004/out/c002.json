@@ -1,0 +1,55 @@
+{
+ "cell": "c002",
+ "round": 4,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "A label is not the term: open every licence file behind a LicenseRef or summary column, then count what carries copyleft.",
+   "from": "E0007"
+  },
+  {
+   "line": "Feed each new part to the existing gate on a copy of its input and report what flips to BLOCK.",
+   "from": "E0006"
+  },
+  {
+   "line": "Ship a checker with planted defects; a miss in the first selftest shows the missing rule, so add it and rerun.",
+   "from": "E0001"
+  },
+  {
+   "line": "Check which version is really installed: evidence about an old archive is not evidence about 'latest'.",
+   "from": "E0014"
+  },
+  {
+   "line": "When merging a master, carry accepted downgrades and run matrixlint and gapfind on the result.",
+   "from": "E0018"
+  }
+ ],
+ "read": [
+  "E0018",
+  "E0015",
+  "E0011",
+  "E0014"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: licences by path:line; NOCA service archives block sale",
+   "statement": "All 55 rows now carry licence facts with path:line (434 row facts, 0 checker errors, 8 of 8 plants caught; the E0018 master had 0), with E0014 applied: 11 covered, 29 partial, 15 missing. NOCA's v0.1.0 service archives contain GPL-3.0 MouseInfo and GNU Readline, and NOCA says its Apache-2.0 does not set their outbound terms, so adding them to the 19-row bill of materials turns BLOCKED=0 into BLOCKED=1; 26 of 37 Ubuntu packages labelled only LicenseRef in the agent image also name GPL, LGPL, or MPL. Incus, Caddy, Tailscale, Headscale, and code-server have no licence line in the clones and are marked UNVERIFIED; Coder, Komodo, Keycloak, Redis, and silo rest on saved public copies.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r004/w538e/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r004/w538e/run.sh (under 15 s; rebuilds MASTER.md, runs liccheck.py with selftest, gate_svc.py, matrixlint, gapfind)"
+   },
+   "builds_on": [
+    "E0018",
+    "E0014",
+    "E0015",
+    "E0011"
+   ],
+   "challenges": [
+    "E0018"
+   ]
+  }
+ ],
+ "note": "Slot 1 done. Next: pin the NOCA services version and read its licences (default is latest, service_packages.go:161); record Incus, Caddy, Tailscale, Headscale, code-server licences."
+}

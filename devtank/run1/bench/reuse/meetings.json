@@ -1,0 +1,157 @@
+{
+ "id": "meetings",
+ "clones": [],
+ "queries": [
+  "video conferencing server",
+  "meeting bot agent"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "Vexa-ai/vexa",
+   "url": "https://github.com/Vexa-ai/vexa",
+   "description": "Open-source meeting transcription API for Google Meet, Microsoft Teams & Zoom. Auto-join bots, real-time WebSocket transcripts, MCP server for AI agents. Self-host or use hosted SaaS.",
+   "stars": 3116,
+   "pushed_at": "2026-12-25T22:47:10Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.96,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "meeting bot agent"
+  },
+  {
+   "full_name": "jitsi/jitsi-videobridge",
+   "url": "https://github.com/jitsi/jitsi-videobridge",
+   "description": "Jitsi Videobridge is a WebRTC compatible video router or SFU that lets build highly scalable video conferencing infrastructure (i.e., up to hundreds of conferences per server).",
+   "stars": 3118,
+   "pushed_at": "2026-12-23T02:15:46Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.958,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Kotlin",
+   "query": "video conferencing server"
+  },
+  {
+   "full_name": "Willem707/microsoft-lync-server",
+   "url": "https://github.com/Willem707/microsoft-lync-server",
+   "description": "Microsoft Lync Server: Unified Messaging, Voice, and Video Conferencing for Windows",
+   "stars": 100,
+   "pushed_at": "2026-12-25T22:37:30Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.875,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "video conferencing server"
+  },
+  {
+   "full_name": "Convex-Works/tide",
+   "url": "https://github.com/Convex-Works/tide",
+   "description": "\ud83c\udf0a Simple, self-hostable video conference service. One Go binary with a built-in media server, server-side recording and OIDC sign-in. A Jitsi, Zoom and Google Meet alternative.",
+   "stars": 41,
+   "pushed_at": "2026-12-23T15:02:38Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.834,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "video conferencing server"
+  },
+  {
+   "full_name": "AlexDemzz/carbon",
+   "url": "https://github.com/AlexDemzz/carbon",
+   "description": "A free macOS menu bar app that transcribes your meetings on your Mac and files each one as a Markdown file, ready for any AI agent. No sign-in, no bot, no cloud.",
+   "stars": 14,
+   "pushed_at": "2026-11-30T14:17:02Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.812,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Swift",
+   "query": "meeting bot agent"
+  },
+  {
+   "full_name": "openimsdk/openmeeting-server",
+   "url": "https://github.com/openimsdk/openmeeting-server",
+   "description": "An open-source video conferencing solution, and alternative to Zoom",
+   "stars": 57,
+   "pushed_at": "2026-09-11T17:08:41Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.807,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "video conferencing server"
+  },
+  {
+   "full_name": "tommy-muckstack/myman",
+   "url": "https://github.com/tommy-muckstack/myman",
+   "description": "Local screenshots, screen recording, meeting transcripts, dictation and searchable memory for people and AI agents (Claude, Grok Bot, Cursor) on Mac and Linux. MCP server + JSON CLI, on-device, Apache-2.0.",
+   "stars": 4,
+   "pushed_at": "2026-12-15T20:46:35Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.786,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "meeting bot agent"
+  },
+  {
+   "full_name": "theoceankit/sonorus",
+   "url": "https://github.com/theoceankit/sonorus",
+   "description": "Desktop app that records and transcribes meetings and remembers every speaker. No bot in the call, nothing leaves your computer, open to your AI agent over MCP.",
+   "stars": 3,
+   "pushed_at": "2026-12-22T23:16:50Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.786,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "meeting bot agent"
+  },
+  {
+   "full_name": "meetstream-ai/labs",
+   "url": "https://github.com/meetstream-ai/labs",
+   "description": "Runnable sample apps for the MeetStream meeting bot API: record, transcribe and stream Zoom, Google Meet and Microsoft Teams meetings, webhooks, calendar auto-join, voice agents, CRM and Slack sync.",
+   "stars": 2,
+   "pushed_at": "2026-12-24T07:48:46Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.779,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "meeting bot agent"
+  },
+  {
+   "full_name": "Jordanckn/agi-bot-agency",
+   "url": "https://github.com/Jordanckn/agi-bot-agency",
+   "description": "Build an immersive AI-run agency on top of OpenClaw: skyline HQ, offices, org chart, meetings and chat with your agents",
+   "stars": 2,
+   "pushed_at": "2026-12-07T10:50:18Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.771,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "meeting bot agent"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

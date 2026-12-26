@@ -1,0 +1,55 @@
+agentverse	Apache-2.0	AgentVerse-OS/LICENSE:2;AgentVerse-OS/cloudd/Cargo.toml:6	
+agentverse	MIT	AgentVerse-OS/agentd/Cargo.toml:6	agentd manifest differs from the root file
+agentverse	MPL-2.0 OR Apache-2.0	AgentVerse-OS/desktop/package-lock.json:3239	DOMPurify in the desktop bundle, take Apache-2.0
+agentverse	OFL-1.1	AgentVerse-OS/desktop/public/fonts/OFL.txt:10	fonts
+agentverse	EPL-2.0 OR GPL-3.0	AgentVerse-OS/agents/ui/package-lock.json:4192	elkjs linked in the agents UI, take EPL-2.0
+noca	Apache-2.0	NOCA/LICENSE:3	
+noca	MPL-2.0	NOCA/THIRD_PARTY_DEPENDENCIES.csv:74	noVNC, locally modified
+noca-gpl	GPL-3.0-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:78	bash
+noca-gpl	MPL-2.0 AND GPL-2.0-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:79	ca-certificates
+noca-gpl	GPL-2.0-only	NOCA/THIRD_PARTY_DEPENDENCIES.csv:81	git
+noca-gpl	GPL-3.0-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:82	gnupg
+noca-gpl	GPL-2.0-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:83	iproute2
+noca-gpl	GPL-2.0-only	NOCA/THIRD_PARTY_DEPENDENCIES.csv:84	iptables
+noca-gpl	GPL-2.0-or-later AND LGPL-2.1-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:87	procps
+noca-gpl	GPL-3.0-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:89	rsync
+noca-gpl	Mixed GPL-2.0-or-later LGPL-2.1-or-later BSD variants and public-domain components	NOCA/THIRD_PARTY_DEPENDENCIES.csv:90	util-linux
+noca-gpl	GPL-3.0-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:92	wget
+noca-gpl	GPL-3.0	NOCA/THIRD_PARTY_DEPENDENCIES.csv:97	Canonical Multipass (host tool)
+noca-gpl	GPL-3.0	NOCA/THIRD_PARTY_DEPENDENCIES.csv:110	golangci-lint (build tool)
+noca-gpl	LGPL-3.0-only	NOCA/THIRD_PARTY_DEPENDENCIES.csv:149	python3-websockify
+noca-gpl	LGPL-3.0-only	NOCA/THIRD_PARTY_DEPENDENCIES.csv:157	websockify
+noca-gpl	GPL-2.0-only	NOCA/THIRD_PARTY_DEPENDENCIES.csv:171	BusyBox
+noca-gpl	AFL-2.1 OR GPL-2.0-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:173	D-Bus
+noca-gpl	GPL-3.0-or-later WITH GCC-exception-3.1	NOCA/THIRD_PARTY_DEPENDENCIES.csv:174	GCC runtime
+noca-gpl	LGPL-2.1-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:176	libgcrypt
+noca-gpl	LGPL-2.1-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:177	libgpg-error
+noca-gpl	LGPL-2.1-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:180	util-linux
+noca-gpl	LGPL-2.1-or-later	NOCA/THIRD_PARTY_DEPENDENCIES.csv:181	util-linux
+noca-services	GPL-3.0	NOCA/third_party/inventories/controllers/RELEASE_DEPENDENCIES.csv:118;NOCA/third_party/inventories/controllers/RELEASE_CONTENTS.json:18113	mouseinfo frozen into computer-interaction-service, v0.1.0 archives
+noca-services	GPL-3.0	NOCA/third_party/inventories/controllers/RELEASE_DEPENDENCIES.csv:46	readline inside the three Linux service binaries, v0.1.0
+noca-services	UNVERIFIED	NOCA/third_party/inventories/controllers/FULL_RELEASE_REVIEW.md:76	NOCA says its Apache-2.0 does not set the terms of these service apps
+noca-image	GPL-2.0	NOCA/third_party/licenses/ubuntu/netbase@6.4/copyright:13	27 added agent-image packages carry copyleft terms, table 4.2
+openshell	Apache-2.0	OpenShell/LICENSE:3;OpenShell/Cargo.toml:13	
+freefall	MIT	freefall/LICENSE:1;freefall/pyproject.toml:10	
+hover	MIT	hover/LICENSE:1;hover/src-rust/Cargo.toml:7	
+skyfall	MIT	skyfall/LICENSE:1	
+skyfall	GPL-3.0	skyfall/THIRD_PARTY_NOTICES.md:31	optional spoken reply data
+skyfall	CC-BY-4.0	skyfall/THIRD_PARTY_NOTICES.md:28	speech model weights, attribution due
+buzz	Apache-2.0	buzz/LICENSE:1;buzz/Cargo.toml:44	
+buzz-redis	SSPL	ev/saved/redis-7.4.LICENSE.txt:4;buzz/deploy/compose/compose.yml:71	stock tag redis:7-alpine resolves to 7.4, BLOCKS, pin 7.2 or Valkey
+buzz-silo	AGPL-3.0	ev/saved/silo.LICENSE:1;buzz/deploy/compose/compose.yml:89	unmodified service
+livekit	Apache-2.0	livekit/LICENSE:2	
+livekit-agents	Apache-2.0	agents/LICENSE:1	
+livekit-agents	LicenseRef-LiveKit-Model	agents/MODEL_LICENSE:18;agents/livekit-agents/pyproject.toml:33	model terms
+tauri	Apache-2.0	tauri/LICENSE.spdx:7;tauri/LICENSE-APACHE-2.0:2	
+tauri	MIT	tauri/LICENSE.spdx:8;tauri/LICENSE-MIT:1	or MIT
+tauri	MPL-2.0	tauri/crates/tauri-macos-sign/Cargo.toml:5	macOS signing crate, a build tool
+coder	AGPL-3.0	ev/saved/coder.LICENSE:1;AgentVerse-OS/bootstrap/coder/docker-compose.yml:25	runs AgentVerse workspaces
+komodo	GPL-3.0	ev/saved/komodo.LICENSE:1;AgentVerse-OS/bootstrap/komodo/compose.env.template:11	runs stacks
+keycloak	Apache-2.0	ev/saved/keycloak.LICENSE:2	not cloned
+incus	UNVERIFIED	AgentVerse-OS/bootstrap/install.sh:335	no licence file or line in the clones
+tailscale	UNVERIFIED	AgentVerse-OS/bootstrap/install.sh:346	no licence file or line in the clones; hosted control service
+headscale	UNVERIFIED		not in any clone
+caddy	UNVERIFIED	AgentVerse-OS/bootstrap/edge/docker-compose.yml:8	no licence file or line in the clones
+code-server	UNVERIFIED	AgentVerse-OS/templates/incus/main.tf:207	remote module, floating version

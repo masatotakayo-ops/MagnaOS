@@ -1,0 +1,14 @@
+page	keycloak (documentation, not run)	agentverse_or_buzz	aurora_writes
+overview	-	AgentVerse-OS/cloudd/src/api.rs:264	page, approvals queue, device and budget cards
+people	Keycloak doc: GET /admin/realms/{realm}/users; Keycloak doc: POST /admin/realms/{realm}/users; Keycloak doc: PUT /admin/realms/{realm}/users/{user-id}; Keycloak doc: POST /admin/realms/{realm}/organizations/{org-id}/members/invite-user; Keycloak doc: POST /admin/realms/{realm}/users/{user-id}/logout; Keycloak doc: PUT /admin/realms/{realm}/users/{user-id} [UserRepresentation.enabled]	buzz/crates/buzz-relay/src/router.rs:582	invite status, suspend that also stops the person's agents and sessions, leave flow
+roles	Keycloak doc: POST /admin/realms/{realm}/groups; Keycloak doc: POST /admin/realms/{realm}/roles; Keycloak doc: POST /admin/realms/{realm}/groups/{group-id}/role-mappings/realm; Keycloak doc: PUT /admin/realms/{realm}/users/{user-id}/groups/{groupId}	-	the five roles, delegated admin per desktop
+permissions	Keycloak doc: GET /admin/realms/{realm}/users/{user-id}/role-mappings; Keycloak doc: POST /admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/resource; Keycloak doc: POST /admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/policy; Keycloak doc: POST /admin/realms/{realm}/clients/{client-uuid}/authz/resource-server/policy/evaluate	-	the matrix screen, the list of desktops, apps, agents and data classes pushed in as resources, and enforcement at the AURORA proxy
+desktops	-	AgentVerse-OS/cloudd/src/api.rs:133	desktops themselves, their model rule, their admins
+agents	-	AgentVerse-OS/agents/src/main.rs:117	agent owners, trust levels, per-agent budgets
+devices	Keycloak doc: GET /admin/realms/{realm}/users/{user-id}/sessions; Keycloak doc: DELETE /admin/realms/{realm}/sessions/{session}	AgentVerse-OS/agents/src/main.rs:161	device list, remote lock, app update
+policies	Keycloak doc: PUT /admin/realms/{realm} [RealmRepresentation.passwordPolicy]	-	policies that lock a setting for everyone
+signin	Keycloak doc: POST /admin/realms/{realm}/identity-provider/instances; Keycloak doc: POST /admin/realms/{realm}/components; Keycloak doc: PUT /admin/realms/{realm}/authentication/required-actions/{alias}	-	guided forms and a directory status view
+compliance	Keycloak doc: GET /admin/realms/{realm}/users/{user-id}/consents	-	retention, legal holds, eDiscovery, recording consent
+licences	Keycloak doc: GET /admin/realms/{realm}/users/count	-	seat count against a licence, usage view
+audit	Keycloak doc: GET /admin/realms/{realm}/admin-events; Keycloak doc: GET /admin/realms/{realm}/events; Keycloak doc: PUT /admin/realms/{realm}/events/config	-	one signed audit trail over all components, export
+orgchart	Keycloak doc: GET /admin/realms/{realm}/users; Keycloak doc: GET /admin/realms/{realm}/groups/{group-id}/children	-	the chart; Keycloak has no manager field, so AURORA defines a user attribute

@@ -1,0 +1,157 @@
+{
+ "id": "activity",
+ "clones": [],
+ "queries": [
+  "job queue dashboard",
+  "workflow runs monitor"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "sidequestjs/sidequest",
+   "url": "https://github.com/sidequestjs/sidequest",
+   "description": "Redis-free background jobs for Node.js. Persist jobs in your existing Postgres, MySQL, SQLite, or MongoDB. A distributed, durable BullMQ alternative with a built-in dashboard.",
+   "stars": 1026,
+   "pushed_at": "2026-12-23T14:20:02Z",
+   "license": "LGPL-3.0",
+   "license_note": "weak copyleft",
+   "score": 0.935,
+   "confidence": 1.0,
+   "excluded": [
+    "license: weak copyleft"
+   ],
+   "language": "TypeScript",
+   "query": "job queue dashboard"
+  },
+  {
+   "full_name": "alexbudure/queuedash",
+   "url": "https://github.com/alexbudure/queuedash",
+   "description": "A dashboard for your job queues. Works with Bull, BullMQ, Bee-Queue, and GroupMQ.",
+   "stars": 456,
+   "pushed_at": "2026-12-12T18:30:14Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.91,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "job queue dashboard"
+  },
+  {
+   "full_name": "kpconnell/laravel-jobwarden",
+   "url": "https://github.com/kpconnell/laravel-jobwarden",
+   "description": "A database-backed alternative to Horizon & Laravel Queues \u2014 durable jobs, sophisticated batches, high observability & scheduling that survive worker and host crashes, with no Redis to operate.",
+   "stars": 66,
+   "pushed_at": "2026-12-22T13:18:27Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.863,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "PHP",
+   "query": "job queue dashboard"
+  },
+  {
+   "full_name": "egeominotti/bunqueue-dashboard",
+   "url": "https://github.com/egeominotti/bunqueue-dashboard",
+   "description": "Web dashboard that fully drives a bunqueue server. queues, jobs, DLQ, cron, webhooks, workers",
+   "stars": 20,
+   "pushed_at": "2026-12-22T23:54:48Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.831,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "job queue dashboard"
+  },
+  {
+   "full_name": "voyager67/Sheerid-Workflow-Studio",
+   "url": "https://github.com/voyager67/Sheerid-Workflow-Studio",
+   "description": "An independent JavaScript workflow studio for authorized SheerID REST API integrations. Orchestrate OAuth, verification lifecycles, organization lookup, authentic document uploads, status polling, retries, and auditable job queues through a secure local dashboard.",
+   "stars": 27,
+   "pushed_at": "2026-11-12T08:48:30Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.82,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "job queue dashboard"
+  },
+  {
+   "full_name": "swarm-agent/swarm",
+   "url": "https://github.com/swarm-agent/swarm",
+   "description": "Swarm is a headless AI agent platform you self-host on Linux. It runs coding, research, design and media agents, workflows, schedules and monitoring across your machines. Drive it from your AI over MCP, or from your own code with the SDK, HTTP API or CLI.",
+   "stars": 11,
+   "pushed_at": "2026-12-25T20:49:43Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.817,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "workflow runs monitor"
+  },
+  {
+   "full_name": "clayton/modern_queue_dashboard",
+   "url": "https://github.com/clayton/modern_queue_dashboard",
+   "description": "A Dashboard for monitoring Rails 8 Job queues like SolidQueue",
+   "stars": 25,
+   "pushed_at": "2026-11-16T05:22:52Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.816,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Ruby",
+   "query": "job queue dashboard"
+  },
+  {
+   "full_name": "mhamidjamil/TTGO_TCall",
+   "url": "https://github.com/mhamidjamil/TTGO_TCall",
+   "description": "Firmware that turns a LilyGO TTGO T-Call ESP32 into a two-way SMS and call gateway, with a Firestore job queue, an on-device web dashboard, ntfy push alerts and ThingSpeak telemetry.",
+   "stars": 14,
+   "pushed_at": "2026-12-02T17:21:09Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.812,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C++",
+   "query": "job queue dashboard"
+  },
+  {
+   "full_name": "Back-Wave/BackWave",
+   "url": "https://github.com/Back-Wave/BackWave",
+   "description": "Deterministic background jobs for .NET with simple methods that leverage source generators for no runtime reflection. Includes a dashboard UI for managing jobs, queues, failures, and schedules.",
+   "stars": 11,
+   "pushed_at": "2026-12-24T13:26:38Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.805,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "C#",
+   "query": "job queue dashboard"
+  },
+  {
+   "full_name": "Asher-Kaligski/vscode-github-workflow-runner",
+   "url": "https://github.com/Asher-Kaligski/vscode-github-workflow-runner",
+   "description": "\ud83d\ude80 Run, monitor, and manage GitHub Actions workflows directly from VS Code \u2014 no browser needed. Dispatch workflows with dynamic inputs, save reusable presets, and track runs with advanced filtering (status, actor, date range), watched runs, auto-refresh, and detailed job/step views. OAuth & PAT authentication supported.",
+   "stars": 8,
+   "pushed_at": "2026-12-07T02:44:56Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.796,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Svelte",
+   "query": "workflow runs monitor"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

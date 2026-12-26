@@ -1,0 +1,51 @@
+AgentVerse 9cf7afa, buzz 82f5941
+OK people sed -n 518p buzz/crates/buzz-relay/src/router.rs
+            .route("/events", post(api::bridge::submit_event))
+OK people sed -n 522p buzz/crates/buzz-relay/src/handlers/relay_admin.rs
+            k if k == RELAY_ADMIN_ADD_MEMBER => {
+OK people sed -n 9p buzz/crates/buzz-core/src/kind.rs
+    pub const KIND_PROFILE: u32 = 0;
+OK people sed -n 72p buzz/crates/buzz-relay/src/handlers/command_executor.rs
+            KIND_DM_OPEN => handle_dm_open(tenant, state, &event, &auth).await,
+OK groups sed -n 518p buzz/crates/buzz-relay/src/router.rs
+            .route("/events", post(api::bridge::submit_event))
+OK groups sed -n 4450p buzz/crates/buzz-relay/src/handlers/ingest.rs
+                .create_channel_with_event(
+OK groups sed -n 426p buzz/crates/buzz-core/src/kind.rs
+    pub const KIND_NIP29_PUT_USER: u32 = 9000;
+OK groups sed -n 51p buzz/crates/buzz-relay/src/handlers/groups.rs
+    pub(crate) const GROUP_PEOPLE_ONLY: &str = "a group's members must be people, not agents";
+OK channels sed -n 166p AgentVerse-OS/agents/src/main.rs
+            .route("/agents/api/notify/channels", get(channels::list).post(channels::create))
+OK channels sed -n 172p AgentVerse-OS/agents/src/main.rs
+            .route("/agents/api/notify/bindings", get(channels::bindings_list).post(channels::bind))
+OK channels sed -n 54p AgentVerse-OS/agents/src/channels.rs
+    pub struct Channel {
+OK channels sed -n 492p AgentVerse-OS/agents/src/channels.rs
+                let mut req = http.post(&url);
+OK channels sed -n 495p AgentVerse-OS/agents/src/channels.rs
+                if ch.signed { let key = secret(app, &ch.id, "signing").await?; req = req.header("X-AgentVerse-Signature", format!("sha256={}", sign(&key, payload.as_bytes()))); }
+OK channels sed -n 1366p AgentVerse-OS/agents/src/channels.rs
+        let ok = match b.scope.as_str() { "session" => !b.project.is_empty() && !b.session.is_empty(), "workspace" => !b.project.is_empty(), "routine" => !b.routine.is_empty(), "all" => true, _ => false };
+OK devices sed -n 161p AgentVerse-OS/agents/src/main.rs
+            .route("/agents/api/push/subscribe", axum::routing::post(push::subscribe).delete(push::unsubscribe))
+OK devices sed -n 112p AgentVerse-OS/agents/src/push.rs
+        if list.len() > 20 { list.remove(0); }
+OK devices sed -n 255p AgentVerse-OS/cloudd/src/api.rs
+            .route("/ca.crt", get(ca_cert))
+OK network sed -n 284p AgentVerse-OS/cloudd/src/api.rs
+            .route("/setup/tailscale/login", post(setup_login))
+OK network sed -n 263p AgentVerse-OS/cloudd/src/setup.rs
+                    let out = run("tailscale", &["up", "--timeout", "30s"], Duration::from_secs(40)).await?;
+OK network sed -n 276p AgentVerse-OS/cloudd/src/setup.rs
+                tokio::process::Command::new("tailscale").args(["login", "--timeout", "30m"]).stdin(std::process::Stdio::null()).stdout(log).stderr(err).spawn().context("tailscale login")?;
+OK network sed -n 295p AgentVerse-OS/cloudd/src/setup.rs
+            if !ts.https_certs { bail!("в tailnet выключены HTTPS Certificates: включите их в админке Tailscale (DNS → HTTPS Certificates) и повторите") }
+OK widgets sed -n 281p AgentVerse-OS/cloudd/src/api.rs
+            .route("/settings/desktop", get(desktop_settings_get).put(desktop_settings_put))
+OK widgets sed -n 7p AgentVerse-OS/desktop/src/lib/widgets.svelte.ts
+    export type WidgetType = 'monitor' | 'news' | 'clock' | 'projects' | 'health' | 'events' | 'notes' | 'apps' | 'weather';
+OK widgets sed -n 44p AgentVerse-OS/desktop/src/lib/Widgets.svelte
+        <section class="widget" data-id={w.id} data-type={w.type} style={phone ? '' : frame(w)} aria-label={t(WIDGETS[w.type].title)}>
+anchors ok=24 fail=0
+login-server or headscale mentions in AgentVerse cloudd, agents, bootstrap: 0

@@ -1,0 +1,1140 @@
+{
+ "setx": [
+  "secs",
+  "defs",
+  "hist",
+  "locks",
+  "view",
+  "q",
+  "scope",
+  "err",
+  "mute",
+  "reg",
+  "get",
+  "set",
+  "lock",
+  "unlock",
+  "undo",
+  "isLocked",
+  "show",
+  "def",
+  "addSec",
+  "open",
+  "search",
+  "history"
+ ],
+ "pages": [
+  {
+   "id": "overview",
+   "label": "Overview",
+   "icon": "ad_home"
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "icon": "en_user"
+  },
+  {
+   "id": "roles",
+   "label": "Groups and roles",
+   "icon": "ad_role"
+  },
+  {
+   "id": "permissions",
+   "label": "Permissions",
+   "icon": "en_lock"
+  },
+  {
+   "id": "desktops",
+   "label": "Desktops",
+   "icon": "ad_desk"
+  },
+  {
+   "id": "agents",
+   "label": "Agents",
+   "icon": "ad_bot"
+  },
+  {
+   "id": "devices",
+   "label": "Devices",
+   "icon": "sy_laptop"
+  },
+  {
+   "id": "policies",
+   "label": "Policies",
+   "icon": "ad_pol"
+  },
+  {
+   "id": "signin",
+   "label": "Sign-in and directory",
+   "icon": "en_id"
+  },
+  {
+   "id": "compliance",
+   "label": "Compliance",
+   "icon": "en_scale"
+  },
+  {
+   "id": "licences",
+   "label": "Licences and usage",
+   "icon": "ad_seat"
+  },
+  {
+   "id": "audit",
+   "label": "Audit",
+   "icon": "ad_ledger"
+  },
+  {
+   "id": "orgchart",
+   "label": "Org chart",
+   "icon": "en_org"
+  }
+ ],
+ "defs": [
+  {
+   "key": "me.name",
+   "label": "Display name",
+   "sec": "me",
+   "scope": "me",
+   "source": "Keycloak",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.email",
+   "label": "Sign-in email",
+   "sec": "me",
+   "scope": "me",
+   "source": "Keycloak",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.passkey",
+   "label": "Sign in with a passkey",
+   "sec": "me",
+   "scope": "me",
+   "source": "Keycloak",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.theme",
+   "label": "Scape",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.sky",
+   "label": "Sky",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.mode",
+   "label": "Mode",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.sound",
+   "label": "Sound effects",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.amb",
+   "label": "Ambience",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.lang",
+   "label": "Language",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.region",
+   "label": "Date and number format",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.vhold",
+   "label": "Hold to talk",
+   "sec": "me",
+   "scope": "me",
+   "source": "LiveKit",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.vread",
+   "label": "Read replies aloud",
+   "sec": "me",
+   "scope": "me",
+   "source": "LiveKit",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.vlocal",
+   "label": "Voice stays on the server",
+   "sec": "me",
+   "scope": "workspace",
+   "source": "LiveKit",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.voice",
+   "label": "Voice",
+   "sec": "me",
+   "scope": "me",
+   "source": "ElevenLabs",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.quiet",
+   "label": "Quiet hours",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.quietFrom",
+   "label": "Quiet hours start",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.quietTo",
+   "label": "Quiet hours end",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.nbanners",
+   "label": "Banners for finished work",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.npush",
+   "label": "Push to my phone",
+   "sec": "me",
+   "scope": "me",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.ndigest",
+   "label": "Daily digest",
+   "sec": "me",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.motion",
+   "label": "Reduce motion",
+   "sec": "me",
+   "scope": "device",
+   "source": "Tauri",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.text",
+   "label": "Text size",
+   "sec": "me",
+   "scope": "device",
+   "source": "Tauri",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.contrast",
+   "label": "Higher contrast",
+   "sec": "me",
+   "scope": "device",
+   "source": "Tauri",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.captions",
+   "label": "Captions everywhere",
+   "sec": "me",
+   "scope": "me",
+   "source": "LiveKit",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "me.ss",
+   "label": "Screensaver",
+   "sec": "me",
+   "scope": "device",
+   "source": "Tauri",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "me.ssmin",
+   "label": "Screensaver starts after",
+   "sec": "me",
+   "scope": "device",
+   "source": "Tauri",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "aur.model",
+   "label": "Model for new agents",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.maxag",
+   "label": "Agents working at once",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.review",
+   "label": "Independent reviewer",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.autonomy",
+   "label": "Autonomy for new work",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.earn",
+   "label": "Earn more autonomy",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.budget",
+   "label": "Budget for each work order",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.warn",
+   "label": "Warn at",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.gate",
+   "label": "Five-question safety gate",
+   "sec": "aurora",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.taint",
+   "label": "Hold web content with hidden instructions",
+   "sec": "aurora",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.learn",
+   "label": "Learn from finished work",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.quar",
+   "label": "Confirmations before a lesson is trusted",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.evolve",
+   "label": "Evolve suggests improvements",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "aur.evrun",
+   "label": "Evolve runs",
+   "sec": "aurora",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "desk.plant.cloud",
+   "label": "Cloud models",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "desk.plant.agents",
+   "label": "Default agents",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "desk.plant.clear",
+   "label": "Data clearance",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "Keycloak",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "desk.finance.cloud",
+   "label": "Cloud models",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "desk.finance.agents",
+   "label": "Default agents",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "desk.finance.clear",
+   "label": "Data clearance",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "Keycloak",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "desk.personal.cloud",
+   "label": "Cloud models",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "desk.personal.agents",
+   "label": "Default agents",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "desk.personal.clear",
+   "label": "Data clearance",
+   "sec": "desktops",
+   "scope": "desktop",
+   "source": "Keycloak",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "comm.captions",
+   "label": "Live captions",
+   "sec": "comm",
+   "scope": "me",
+   "source": "LiveKit",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "comm.consent",
+   "label": "Recording consent",
+   "sec": "comm",
+   "scope": "workspace",
+   "source": "LiveKit",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "comm.notes",
+   "label": "Notes agent joins my meetings",
+   "sec": "comm",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "comm.sort",
+   "label": "Sort my inbox",
+   "sec": "comm",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "comm.cal",
+   "label": "Calendar sync",
+   "sec": "comm",
+   "scope": "me",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "comm.focus",
+   "label": "Protect focus time",
+   "sec": "comm",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "comm.teams",
+   "label": "Microsoft Teams",
+   "sec": "comm",
+   "scope": "workspace",
+   "source": "Teams",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "comm.zoom",
+   "label": "Zoom",
+   "sec": "comm",
+   "scope": "workspace",
+   "source": "Zoom",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "comm.webex",
+   "label": "Webex",
+   "sec": "comm",
+   "scope": "workspace",
+   "source": "Webex",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "app.yield.thr",
+   "label": "Yield Analyst: alert below",
+   "sec": "apps",
+   "scope": "desktop",
+   "source": "Yield Analyst",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "app.shift.time",
+   "label": "Shift Handover: write the note at",
+   "sec": "apps",
+   "scope": "desktop",
+   "source": "Shift Handover",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "app.inv.tol",
+   "label": "Invoice Matcher: price tolerance",
+   "sec": "apps",
+   "scope": "desktop",
+   "source": "Invoice Matcher",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "app.graf.ref",
+   "label": "Grafana: refresh dashboards",
+   "sec": "apps",
+   "scope": "workspace",
+   "source": "Grafana",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "app.nc.sync",
+   "label": "Nextcloud: sync files to project tools",
+   "sec": "apps",
+   "scope": "workspace",
+   "source": "Nextcloud",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "app.vs.ext",
+   "label": "VS Code: allow extensions from the store",
+   "sec": "apps",
+   "scope": "workspace",
+   "source": "VS Code",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "priv.retention",
+   "label": "Keep chat history for",
+   "sec": "privacy",
+   "scope": "workspace",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "priv.ledger",
+   "label": "Sign every change in the Work Ledger",
+   "sec": "privacy",
+   "scope": "workspace",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "priv.mail",
+   "label": "Agents may read my email",
+   "sec": "privacy",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "priv.label",
+   "label": "Default label for new files",
+   "sec": "privacy",
+   "scope": "workspace",
+   "source": "Keycloak",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "priv.usage",
+   "label": "Share usage with Evolve",
+   "sec": "privacy",
+   "scope": "me",
+   "source": "AURORA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "priv.export",
+   "label": "Let people export their own data",
+   "sec": "privacy",
+   "scope": "workspace",
+   "source": "AURORA",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.magicdns",
+   "label": "MagicDNS",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "Tailscale",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.exit",
+   "label": "Exit node",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "Tailscale",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.upchan",
+   "label": "Update channel",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.upnight",
+   "label": "Install updates at night",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.bk",
+   "label": "Backup schedule",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.bkkeep",
+   "label": "Snapshots to keep",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.sso",
+   "label": "Sign in with",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "Keycloak",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.engine",
+   "label": "Default local model",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "sys.cloudgate",
+   "label": "Cloud models through the model gate",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "sys.workers",
+   "label": "Screen workers in sealed sandboxes",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "NOCA",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "sys.dagent",
+   "label": "Desktop agent",
+   "sec": "system",
+   "scope": "device",
+   "source": "Freefall",
+   "adminOnly": false,
+   "bound": true
+  },
+  {
+   "key": "sys.dmode",
+   "label": "Desktop agent may",
+   "sec": "system",
+   "scope": "device",
+   "source": "Freefall",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "sys.skymodel",
+   "label": "Skyfall model on the Mac",
+   "sec": "system",
+   "scope": "device",
+   "source": "Skyfall",
+   "adminOnly": false,
+   "bound": false
+  },
+  {
+   "key": "sys.airgap",
+   "label": "Air-gapped mode",
+   "sec": "system",
+   "scope": "workspace",
+   "source": "AURORA",
+   "adminOnly": true,
+   "bound": true
+  },
+  {
+   "key": "ws.lang",
+   "label": "Default language for new people",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "AURORA",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "ws.guests",
+   "label": "Guests may join meetings",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "Keycloak",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "models.cloud",
+   "label": "Cloud models",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "AURORA",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "agents.trust.max",
+   "label": "Highest agent trust",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "AURORA",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "updates.auto",
+   "label": "Automatic updates",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "AgentVerse",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "signin.passkey",
+   "label": "Passkeys for everyone",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "Keycloak",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "net.private",
+   "label": "Private network only",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "Tailscale",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "share.guests",
+   "label": "Share with guests",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "Buzz",
+   "adminOnly": true,
+   "bound": false
+  },
+  {
+   "key": "agent.desktop.mac",
+   "label": "Desktop agent on Macs",
+   "sec": "workspace",
+   "scope": "workspace",
+   "source": "Freefall",
+   "adminOnly": true,
+   "bound": false
+  }
+ ],
+ "actions": {
+  "overview": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "approve": [
+    "Approve"
+   ],
+   "decline": [
+    "Decline"
+   ],
+   "resend": [
+    "Resend"
+   ],
+   "devup": [
+    "Update now"
+   ],
+   "budget": [
+    "Add 20 hours"
+   ]
+  },
+  "people": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "inv": [
+    "Invite people"
+   ],
+   "sync": [
+    "Sync now"
+   ],
+   "flt": [
+    "All",
+    "Active",
+    "Invited"
+   ],
+   "drw": [
+    "MTMei Tanmei.tan@fabline.example",
+    "Open Mei Tan",
+    "AMArun Mehtaarun.mehta@fabline.example"
+   ],
+   "suspend": [
+    "Suspend"
+   ]
+  },
+  "roles": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "dadmx": [
+    "Remove Arun Mehta as admin of Plant",
+    "Remove Hana Kim as admin of Finance",
+    "Remove Mei Tan as admin of Personal"
+   ]
+  },
+  "permissions": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "pm": [
+    "Full",
+    "With clearance",
+    "Edit"
+   ]
+  },
+  "desktops": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "dnew": [
+    "Create desktop"
+   ],
+   "dmod": [
+    "Local only",
+    "Local, and cloud for unclassified"
+   ]
+  },
+  "agents": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "atr": [
+    "Propose",
+    "With review",
+    "Act, report"
+   ]
+  },
+  "devices": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "devlock": [
+    "Lock"
+   ],
+   "devup": [
+    "Update"
+   ]
+  },
+  "policies": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "unl": [
+    "Unlock Keep chat history for",
+    "Unlock Five-question safety gate",
+    "Unlock Recording consent"
+   ],
+   "plock": [
+    "Lock",
+    "Locked"
+   ],
+   "pval": [
+    "Automatic updates",
+    "Passkeys for everyone",
+    "Private network only"
+   ]
+  },
+  "signin": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ]
+  },
+  "compliance": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ]
+  },
+  "licences": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ]
+  },
+  "audit": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ],
+   "audx": [
+    "Export"
+   ],
+   "audc": [
+    "All",
+    "People",
+    "Roles"
+   ]
+  },
+  "orgchart": {
+   "web": [
+    "Open in browser"
+   ],
+   "go": [
+    "Overview5",
+    "People18",
+    "Groups and roles"
+   ]
+  }
+ },
+ "errors": []
+}

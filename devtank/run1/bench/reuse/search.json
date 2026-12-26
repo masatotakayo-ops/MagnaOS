@@ -1,0 +1,159 @@
+{
+ "id": "search",
+ "clones": [],
+ "queries": [
+  "enterprise search self-hosted",
+  "full text search engine"
+ ],
+ "fetched": "2026-12-26 00:28",
+ "results": [
+  {
+   "full_name": "xerj-org/xerj",
+   "url": "https://github.com/xerj-org/xerj",
+   "description": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+   "stars": 27997,
+   "pushed_at": "2026-12-25T22:29:49Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "full text search engine"
+  },
+  {
+   "full_name": "quickwit-oss/tantivy",
+   "url": "https://github.com/quickwit-oss/tantivy",
+   "description": "Tantivy is a full-text search engine library inspired by Apache Lucene and written in Rust",
+   "stars": 16641,
+   "pushed_at": "2026-12-24T15:44:46Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.994,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "full text search engine"
+  },
+  {
+   "full_name": "lucaong/minisearch",
+   "url": "https://github.com/lucaong/minisearch",
+   "description": "Tiny and powerful JavaScript full-text search engine for browser and Node",
+   "stars": 6248,
+   "pushed_at": "2026-12-22T23:13:09Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.985,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "full text search engine"
+  },
+  {
+   "full_name": "oramasearch/orama",
+   "url": "https://github.com/oramasearch/orama",
+   "description": "\ud83c\udf0c  A complete search engine and RAG pipeline in your browser, server or edge network with support for full-text, vector, and hybrid search in less than 2kb.",
+   "stars": 10640,
+   "pushed_at": "2026-10-18T16:53:33Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.967,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "full text search engine"
+  },
+  {
+   "full_name": "RediSearch/RediSearch",
+   "url": "https://github.com/RediSearch/RediSearch",
+   "description": "A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.",
+   "stars": 6258,
+   "pushed_at": "2026-12-25T22:04:12Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.967,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "full text search engine"
+  },
+  {
+   "full_name": "pipeshub-ai/pipeshub-ai",
+   "url": "https://github.com/pipeshub-ai/pipeshub-ai",
+   "description": "The open-source context layer for AI agents and enterprise AI search. Permission-aware search and cited answers across 30+ sources, including Slack, Drive, Jira, GitHub and Microsoft 365, for people and agents through MCP, SDKs and built-in agents. Self-hosted or Cloud.",
+   "stars": 4225,
+   "pushed_at": "2026-12-26T00:26:09Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.961,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "enterprise search self-hosted"
+  },
+  {
+   "full_name": "teamtnt/tntsearch",
+   "url": "https://github.com/teamtnt/tntsearch",
+   "description": "A fully featured full text search engine written in PHP",
+   "stars": 3197,
+   "pushed_at": "2026-11-30T07:00:23Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.954,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "PHP",
+   "query": "full text search engine"
+  },
+  {
+   "full_name": "codelibs/fess",
+   "url": "https://github.com/codelibs/fess",
+   "description": "Open-source, self-hosted enterprise & site search server built on OpenSearch. Crawls web / file / DB / cloud sources, 20+ languages, REST API, and AI/RAG & semantic search. Apache-2.0.",
+   "stars": 1167,
+   "pushed_at": "2026-12-25T23:34:09Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.94,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Java",
+   "query": "enterprise search self-hosted"
+  },
+  {
+   "full_name": "tinysearch/tinysearch",
+   "url": "https://github.com/tinysearch/tinysearch",
+   "description": "\ud83d\udd0d Tiny, full-text search engine for static websites built with Rust and Wasm",
+   "stars": 2983,
+   "pushed_at": "2026-09-14T07:02:46Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.918,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "full text search engine"
+  },
+  {
+   "full_name": "loupe-php/loupe",
+   "url": "https://github.com/loupe-php/loupe",
+   "description": "A full text search engine with tokenization, stemming, typo tolerance, filters and geo support based on only PHP and SQLite.",
+   "stars": 537,
+   "pushed_at": "2026-12-23T21:44:59Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.917,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "PHP",
+   "query": "full text search engine"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

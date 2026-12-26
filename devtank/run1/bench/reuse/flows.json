@@ -1,0 +1,163 @@
+{
+ "id": "flows",
+ "clones": [],
+ "queries": [
+  "workflow automation self-hosted",
+  "cron webhook automation"
+ ],
+ "fetched": "2026-12-26 00:26",
+ "results": [
+  {
+   "full_name": "n8n-io/n8n",
+   "url": "https://github.com/n8n-io/n8n",
+   "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+   "stars": 215550,
+   "pushed_at": "2026-12-25T21:53:52Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "workflow automation self-hosted"
+  },
+  {
+   "full_name": "langgenius/dify",
+   "url": "https://github.com/langgenius/dify",
+   "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+   "stars": 163714,
+   "pushed_at": "2026-12-26T00:03:48Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "workflow automation self-hosted"
+  },
+  {
+   "full_name": "KKKKhazix/agent-autoloop",
+   "url": "https://github.com/KKKKhazix/agent-autoloop",
+   "description": "\u8ba9\u4f60\u7684\u547d\u4ee4\u884c Agent \u5728\u540e\u53f0\u81ea\u5df1\u63a5\u6d3b\u3001\u81ea\u5df1\u8ddf\u8fdb\u5230\u5e95\uff1b\u5e73\u65f6\u4e0d\u70e6\u4f60\uff0c\u9047\u5230\u62ff\u4e0d\u51c6\u7684\u4e8b\u624d\u53d1\u5361\u7247\u627e\u4f60\u62cd\u677f\u3002",
+   "stars": 7631,
+   "pushed_at": "2026-12-25T01:23:15Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.993,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "workflow automation self-hosted"
+  },
+  {
+   "full_name": "enescingoz/awesome-n8n-templates",
+   "url": "https://github.com/enescingoz/awesome-n8n-templates",
+   "description": "280+ free n8n automation templates \u2014 ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive, Notion, OpenAI, and more. AI agents, RAG   chatbots, email automation, social media, DevOps, and document processing. The largest open-source n8n template collection.",
+   "stars": 26970,
+   "pushed_at": "2026-09-12T13:00:32Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.949,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": null,
+   "query": "workflow automation self-hosted"
+  },
+  {
+   "full_name": "annayal-consumerxai/prod-FARM-IOS-Core",
+   "url": "https://github.com/annayal-consumerxai/prod-FARM-IOS-Core",
+   "description": "A farm of real iPhones, run from your Mac. Open-source iOS device automation with live control, a Postgres-backed scheduler, and TikTok workflows. Self-hosted, Apache-2.0. Built at Agniverse, by An Nayal.",
+   "stars": 1994,
+   "pushed_at": "2026-11-27T23:38:32Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.943,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "workflow automation self-hosted"
+  },
+  {
+   "full_name": "oomol-lab/open-flow",
+   "url": "https://github.com/oomol-lab/open-flow",
+   "description": "A self-hostable workflow automation platform designed for AI agents.",
+   "stars": 324,
+   "pushed_at": "2026-12-25T03:04:31Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.907,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "cron webhook automation"
+  },
+  {
+   "full_name": "8gears/n8n-helm-chart",
+   "url": "https://github.com/8gears/n8n-helm-chart",
+   "description": "A Kubernetes Helm chart for n8n - a workflow automation tool. Easily automate tasks across different services on self hosted onKubernetes",
+   "stars": 710,
+   "pushed_at": "2026-09-15T13:10:33Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.868,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go Template",
+   "query": "workflow automation self-hosted"
+  },
+  {
+   "full_name": "thesongzhu/Friday",
+   "url": "https://github.com/thesongzhu/Friday",
+   "description": "Private control plane for AI agents ",
+   "stars": 806,
+   "pushed_at": "2026-07-20T18:10:47Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.854,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "workflow automation self-hosted"
+  },
+  {
+   "full_name": "aashir-athar/MiND-Shot",
+   "url": "https://github.com/aashir-athar/MiND-Shot",
+   "description": "Free, autonomous crypto trading signal engine running on GitHub Actions cron. Polls Kraken, runs self-learning ML on BTC/ETH, ships Telegram alerts. Zero deps, $0 forever",
+   "stars": 13,
+   "pushed_at": "2026-12-25T20:55:47Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.819,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "cron webhook automation"
+  },
+  {
+   "full_name": "Danilqa/kombinat",
+   "url": "https://github.com/Danilqa/kombinat",
+   "description": "\ud83c\udfed Run background AI agents on a schedule or webhook, from markdown files in your repo. On any machine and the subscription you already pay for.",
+   "stars": 24,
+   "pushed_at": "2026-12-22T18:29:16Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.791,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "cron webhook automation"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

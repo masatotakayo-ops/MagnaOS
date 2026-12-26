@@ -1,0 +1,159 @@
+{
+ "id": "engines",
+ "clones": [],
+ "queries": [
+  "coding agent cli",
+  "agent runtime"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "earendil-works/pi",
+   "url": "https://github.com/earendil-works/pi",
+   "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+   "stars": 129685,
+   "pushed_at": "2026-12-26T00:15:47Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "coding agent cli"
+  },
+  {
+   "full_name": "sickn33/agentic-awesome-skills",
+   "url": "https://github.com/sickn33/agentic-awesome-skills",
+   "description": "3,967+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+   "stars": 55061,
+   "pushed_at": "2026-12-25T19:39:56Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "coding agent cli"
+  },
+  {
+   "full_name": "mksglu/context-mode",
+   "url": "https://github.com/mksglu/context-mode",
+   "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+   "stars": 44491,
+   "pushed_at": "2026-12-25T19:20:40Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "JavaScript",
+   "query": "coding agent cli"
+  },
+  {
+   "full_name": "FailproofAI/failproofai",
+   "url": "https://github.com/FailproofAI/failproofai",
+   "description": "Observability and enforcement for AI agent harnesses. Capture every run and runtime reliability with policy enforcement.  ",
+   "stars": 10562,
+   "pushed_at": "2026-12-25T07:40:55Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "agent runtime"
+  },
+  {
+   "full_name": "google/ax",
+   "url": "https://github.com/google/ax",
+   "description": "Agent Executor (AX) is Google's open agentic orchestration runtime",
+   "stars": 15419,
+   "pushed_at": "2026-12-22T22:27:51Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "agent runtime"
+  },
+  {
+   "full_name": "Nasiko-Labs/nasiko",
+   "url": "https://github.com/Nasiko-Labs/nasiko",
+   "description": "The Open Runtime for AI Agents",
+   "stars": 11836,
+   "pushed_at": "2026-12-23T14:15:39Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "agent runtime"
+  },
+  {
+   "full_name": "opensandbox-group/OpenSandbox",
+   "url": "https://github.com/opensandbox-group/OpenSandbox",
+   "description": "Secure, Fast, and Extensible Sandbox runtime for AI agents.",
+   "stars": 18622,
+   "pushed_at": "2026-12-25T14:57:12Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.997,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "agent runtime"
+  },
+  {
+   "full_name": "continuedev/continue",
+   "url": "https://github.com/continuedev/continue",
+   "description": "open-source coding agent",
+   "stars": 36732,
+   "pushed_at": "2026-12-24T07:39:23Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "coding agent cli"
+  },
+  {
+   "full_name": "dapr/dapr",
+   "url": "https://github.com/dapr/dapr",
+   "description": "Dapr is a portable runtime for microservices architecture and agentic AI. It gives any language APIs for workflow orchestration, pub/sub, state management, actors and service invocation, with resiliency built in. A CNCF graduated project that runs on Kubernetes or self-hosted.",
+   "stars": 26269,
+   "pushed_at": "2026-12-23T20:53:03Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "agent runtime"
+  },
+  {
+   "full_name": "cline/cline",
+   "url": "https://github.com/cline/cline",
+   "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+   "stars": 72356,
+   "pushed_at": "2026-12-23T21:24:18Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.995,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "coding agent cli"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

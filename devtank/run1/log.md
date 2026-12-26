@@ -11,3 +11,12 @@
 - 2026-12-25 23:48  round 2 planned: {'EXP': 2, 'MICRO': 3, 'THEO': 1, 'PRED': 0}
 - 2026-12-25 23:55  round 2 collected: 6 candidates pending, 0 cells silent
 - 2026-12-26 00:00  round 2 verdicts applied: +6 accepted, 0 rejected, 1 retired
+- 2026-12-26 00:02  round 2 settled: +6 accepted, 0 rejected, 1 retired, score 83.3 - GATE DUE
+- 2026-12-26 00:02  gate review deferred by the orchestrator: The master must carry every evidence file it cites inside its own folder, and every covered row must have a command a checker can rerun from the bench clones that prints proof; downgrade any row that cannot be proven. Also cite the reuse-first cache in run1/bench/reuse for every missing row and say which candidate, if any, could deliver it.
+- 2026-12-26 00:02  round 3 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 1, 'PRED': 1}
+- 2026-12-26 00:17  round 3 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 00:24  round 3 verdicts applied: +6 accepted, 0 rejected, 1 retired
+- 2026-12-26 00:24  leading master set to E0013 by the orchestrator
+- 2026-12-26 00:26  round 3 settled: +6 accepted, 0 rejected, 1 retired, score 100.0 - GATE DUE
+- 2026-12-26 00:29  gate G1 review 1: FAILED (4/7)
+- 2026-12-26 00:29  round 4 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

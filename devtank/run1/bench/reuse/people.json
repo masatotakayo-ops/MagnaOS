@@ -1,0 +1,165 @@
+{
+ "id": "people",
+ "clones": [],
+ "queries": [
+  "team chat self-hosted",
+  "direct messaging server"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "aozorae/Edgechat",
+   "url": "https://github.com/aozorae/Edgechat",
+   "description": " \u5b8c\u5168\u8fd0\u884c\u4e8e Cloudflare Worker\u7684\u73b0\u4ee3\u804a\u5929\u7cfb\u7edf\uff1a\u5b9e\u65f6\u901a\u4fe1\u3001Telegram \u53cc\u5411\u6865\u63a5\u3001\u6d88\u606f\u4e0e\u6587\u4ef6\u52a0\u5bc6 A modern, self-hosted team chat built on Cloudflare \u2014 realtime messaging, Telegram bridge, encrypted messages & files, and WebMCP. |",
+   "stars": 1537,
+   "pushed_at": "2026-12-13T12:44:19Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.943,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "JavaScript",
+   "query": "team chat self-hosted"
+  },
+  {
+   "full_name": "pibotspace/PiBot",
+   "url": "https://github.com/pibotspace/PiBot",
+   "description": "Tell Pi what you need: a local-first AI agent team works on your own computer (macOS, Windows, Linux) and asks before anything risky, even from your phone. Group chats, Claude Code & Codex as Bots, computer use, browser, MCP. Open source, no telemetry.",
+   "stars": 1062,
+   "pushed_at": "2026-12-25T12:09:29Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.937,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "team chat self-hosted"
+  },
+  {
+   "full_name": "xvirobotics/metabot",
+   "url": "https://github.com/xvirobotics/metabot",
+   "description": "Self-hosted personal AI Agent workspace & Core Console (Chat, PM, Memory, Skills, Teams) for Codex (GPT-6.3 Astra), latest Kimi Code & Gemini Antigravity \u2014 100% Claude-free under MITNC-1.0",
+   "stars": 1029,
+   "pushed_at": "2026-12-21T06:14:28Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.935,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "team chat self-hosted"
+  },
+  {
+   "full_name": "agentes-chat/agentes-chat",
+   "url": "https://github.com/agentes-chat/agentes-chat",
+   "description": "Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on Claude, ChatGPT/Codex, Gemini or Grok, with MCP tools, their own computer and browser, routines, memory and approvals. Web, desktop and phone apps. Docker Compose + Postgres. AGPL-3.0.",
+   "stars": 2463,
+   "pushed_at": "2026-12-26T00:20:27Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.926,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "TypeScript",
+   "query": "team chat self-hosted"
+  },
+  {
+   "full_name": "devforth/adminforth",
+   "url": "https://github.com/devforth/adminforth",
+   "description": "Admin panels for humans and AI agents. Let agents search, update, and act on your data through built-in chat or MCP, with the same permissions as your team. Open-source and self-hosted.",
+   "stars": 392,
+   "pushed_at": "2026-12-25T15:15:35Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.906,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "team chat self-hosted"
+  },
+  {
+   "full_name": "capcom6/android-sms-gateway",
+   "url": "https://github.com/capcom6/android-sms-gateway",
+   "description": "The SMS Gateway for Android\u2122 app enables sending and receiving SMS messages through an API that can be accessed directly on the device or via a cloud server when direct device access is not possible.",
+   "stars": 6282,
+   "pushed_at": "2026-12-25T06:39:57Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.903,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Kotlin",
+   "query": "direct messaging server"
+  },
+  {
+   "full_name": "android-sms-gateway/server",
+   "url": "https://github.com/android-sms-gateway/server",
+   "description": "The SMS Gateway for Android\u2122 Server enables the dispatch of SMS messages through Android devices without requiring direct Internet access to them.",
+   "stars": 211,
+   "pushed_at": "2026-12-25T04:57:01Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.894,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "direct messaging server"
+  },
+  {
+   "full_name": "Nahida4479/Ripplo",
+   "url": "https://github.com/Nahida4479/Ripplo",
+   "description": "Ripplo is an offline mesh messenger for Android. Peer-to-peer chat over Bluetooth, BLE, Wi-Fi Direct, LAN and radio LoRa, with no internet, servers or accounts. Messages hop from phone to phone until they reach the recipient. Open source alternative to Briar and Bridgefy.",
+   "stars": 11,
+   "pushed_at": "2026-12-24T14:42:52Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.817,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Dart",
+   "query": "direct messaging server"
+  },
+  {
+   "full_name": "macuse-app/macuse-mcp",
+   "url": "https://github.com/macuse-app/macuse-mcp",
+   "description": "MCP server for Mac \u2014 give AI direct control of Calendar, Mail, Notes, Reminders, Messages, and any Mac app via Computer Use, on-device. Works with Claude Desktop, Cursor, Codex, Raycast, VS Code, Warp, Zed, LM Studio.",
+   "stars": 46,
+   "pushed_at": "2026-08-03T07:00:01Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.701,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "JavaScript",
+   "query": "direct messaging server"
+  },
+  {
+   "full_name": "Lozzi1910/Douyin-mcp",
+   "url": "https://github.com/Lozzi1910/Douyin-mcp",
+   "description": "MCP Server for Douyin \u2014 let AI search users, read and send Douyin direct messages",
+   "stars": 24,
+   "pushed_at": "2026-06-04T03:35:10Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.652,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "direct messaging server"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

@@ -1,0 +1,161 @@
+{
+ "id": "evolve",
+ "clones": [
+  "run1/bench/reuse/repos/NousResearch__hermes-agent-self-evolution"
+ ],
+ "queries": [
+  "prompt optimization evals",
+  "self improving agent"
+ ],
+ "fetched": "2026-12-25 23:56",
+ "results": [
+  {
+   "full_name": "PrimeIntellect-ai/prime-agent",
+   "url": "https://github.com/PrimeIntellect-ai/prime-agent",
+   "description": "A self-improving RLM agent for coding workflows and long-running autonomous tasks.",
+   "stars": 23317,
+   "pushed_at": "2026-12-25T05:35:06Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "NousResearch/hermes-agent-self-evolution",
+   "url": "https://github.com/NousResearch/hermes-agent-self-evolution",
+   "description": "A research toolkit for improving Hermes Agent. Evolve skills, tool descriptions and prompts, then test what changed against held-out tasks and regression checks.",
+   "stars": 6142,
+   "pushed_at": "2026-12-25T11:01:31Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.985,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "Human-Agent-Society/reef",
+   "url": "https://github.com/Human-Agent-Society/reef",
+   "description": "Infrastructure for continually self\u2011improving agents",
+   "stars": 7621,
+   "pushed_at": "2026-12-25T22:10:21Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.984,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "future-agi/omega",
+   "url": "https://github.com/future-agi/omega",
+   "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
+   "stars": 5781,
+   "pushed_at": "2026-12-25T23:56:43Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.983,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "Asymptote-Labs/agent-beacon",
+   "url": "https://github.com/Asymptote-Labs/agent-beacon",
+   "description": "The cross-harness, self-improving memory layer for AI agents. Join our community: https://discord.com/invite/zdNChS2fBu",
+   "stars": 4575,
+   "pushed_at": "2026-12-24T23:35:36Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.976,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "future-agi/future-agi",
+   "url": "https://github.com/future-agi/future-agi",
+   "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing \u00b7 Evals \u00b7 Simulations \u00b7 Datasets \u00b7 Gateway \u00b7 Guardrails. Self-hostable. Apache 2.0.",
+   "stars": 5786,
+   "pushed_at": "2026-12-25T23:53:54Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.959,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "PhyAgentOS/PhyAgentOS-core",
+   "url": "https://github.com/PhyAgentOS/PhyAgentOS-core",
+   "description": "PhyAgentOS is a Recursive Self-Improving (RSI)  physical agent operating system that enables agents to recursively self-improve through agentic workflows.",
+   "stars": 3462,
+   "pushed_at": "2026-11-22T07:43:54Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.955,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "chrisworsey55/atlas-gic",
+   "url": "https://github.com/chrisworsey55/atlas-gic",
+   "description": "ATLAS by General Intelligence Capital \u2014 Self-improving AI trading agents using Karpathy-style autoresearch",
+   "stars": 2476,
+   "pushed_at": "2026-09-22T11:51:44Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.917,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "hexo-ai/sia",
+   "url": "https://github.com/hexo-ai/sia",
+   "description": "SIA is a Self Improving AI framework to autonomously improve the performance of any AI system (Model / Agent) on a benchmark task.",
+   "stars": 2184,
+   "pushed_at": "2026-08-26T17:02:30Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.899,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "self improving agent"
+  },
+  {
+   "full_name": "Kiln-AI/Kiln",
+   "url": "https://github.com/Kiln-AI/Kiln",
+   "description": "Build, Evaluate, and Optimize AI Systems. Includes evals, RAG, agents, fine-tuning, synthetic data generation, dataset management, MCP, and more.",
+   "stars": 5360,
+   "pushed_at": "2026-12-25T21:45:01Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.898,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "prompt optimization evals"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

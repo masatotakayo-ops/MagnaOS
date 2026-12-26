@@ -1,0 +1,69 @@
+== before (E0018 master)
+sample mcp workers groups personal budgets settings activity agents
+OK   mcp covered
+FAIL workers covered
+       row claims Screen workers with Watch and cites no live-view line
+OK   groups partial
+FAIL personal partial
+       claim "(one user)": router.rs:535 is the operator API that lists and provisions communities; no user count there
+OK   budgets partial
+OK   settings missing
+OK   activity partial
+OK   agents partial
+rows failed 2/8, line references read 69
+exit=1
+== after
+sample mcp workers groups personal budgets settings activity agents
+OK   mcp covered
+OK   workers covered
+OK   groups partial
+OK   personal partial
+OK   budgets partial
+OK   settings missing
+OK   activity partial
+OK   agents partial
+rows failed 0/8, line references read 69
+exit=0
+== planted: every line shifted by 40
+sample mcp workers groups personal budgets settings activity agents
+FAIL mcp covered
+       AgentVerse-OS/cloudd/src/api.rs:168 holds: '.route("/accounts/import", post(account_import))'
+       AgentVerse-OS/agents/src/main.rs:124 holds: '// notification channels (channels.rs): channels with their secrets write-only, the Telegr'
+       AgentVerse-OS/agentd/src/mcp.rs:1 holds: '} else {'
+       AgentVerse-OS/cloudd/src/api.rs:711 holds: '// Workspace files and git (ADR-006, the Files and Git renderings of the card): a proxy to'
+       ... and 4 more
+FAIL workers covered
+       NOCA/agent/src/noca_agent/executor.py:458 holds: 'if self.substeps >= self.substep_limit:'
+       NOCA/agent/tests/test_controls.py:175 holds: 'self.assertFalse(first["checkpoint"]["in_flight"])'
+       NOCA/internal/openshell/runtime.go:636 holds: 'return Compatibility{}, fmt.Errorf("decode OpenShell release manifest: %w", err)'
+       OpenShell/proto/openshell.proto:48 holds: 'option (openshell.options.v1.authorization) = {'
+       ... and 10 more
+FAIL groups partial
+       buzz/crates/buzz-core/src/kind.rs:426 holds: 'pub const KIND_MODERATION_TIMEOUT: u32 = 9042;'
+       buzz/crates/buzz-core/src/kind.rs:434 holds: ''
+       buzz/crates/buzz-core/src/kind.rs:428 holds: 'pub const KIND_MODERATION_UNTIMEOUT: u32 = 9043;'
+       buzz/crates/buzz-relay/src/handlers/side_effects.rs:2084 holds: 'Default::default()'
+       ... and 14 more
+FAIL personal partial
+       AgentVerse-OS/cloudd/src/config.rs:135 holds: 'self.repo_dir.join("store")'
+       AgentVerse-OS/cloudd/src/config.rs:136 holds: '}'
+       AgentVerse-OS/README.md:34 holds: '<img src="assets/shots/film-voice.webp" alt="A phone with a conversation: the message that'
+FAIL budgets partial
+       AgentVerse-OS/cloudd/src/api.rs:239 holds: '.route("/files/{root}/rename", post(files_rename))'
+       AgentVerse-OS/cloudd/src/api.rs:240 holds: '.route("/files/{root}/delete", delete(files_delete))'
+FAIL settings missing
+       AgentVerse-OS/cloudd/src/api.rs:281 holds: 'async fn status(State(s): State<Service>, headers: axum::http::HeaderMap) -> R<SystemStatu'
+       AgentVerse-OS/agents/src/main.rs:117 holds: '.route("/agents/api/voice/speak", axum::routing::post(voice::speak))'
+       AgentVerse-OS/cloudd/src/api.rs:247 holds: '.route("/updates", get(updates_get))'
+FAIL activity partial
+       AgentVerse-OS/cloudd/src/api.rs:132 holds: '.route("/projects/{name}/sessions/{id}/permission", post(session_permission))'
+       AgentVerse-OS/agents/src/main.rs:134 holds: '.route("/agents/api/notify/share", axum::routing::post(channels::share))'
+       AgentVerse-OS/cloudd/src/api.rs:372 holds: '#[utoipa::path(get, path = "/api/apps", responses((status = 200, body = Vec<AppView>)))]'
+FAIL agents partial
+       buzz/crates/buzz-core/src/kind.rs:92 holds: '/// expose only the agent coordinate, CAS generation/predecessor, and active/deleted'
+       AgentVerse-OS/agents/src/main.rs:119 holds: '.route("/agents/api/voice/stream", get(voice_stream::stream))'
+       buzz/crates/buzz-cli/src/commands/agents.rs:945 holds: 'assert_eq!('
+       buzz/crates/buzz-db/src/store/user.rs:319 holds: '))'
+       ... and 12 more
+rows failed 8/8, line references read 69
+exit=1

@@ -1,0 +1,161 @@
+{
+ "id": "groups",
+ "clones": [],
+ "queries": [
+  "group chat channels",
+  "forum threads self-hosted"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "ergoncugler/web-scraping-telegram",
+   "url": "https://github.com/ergoncugler/web-scraping-telegram",
+   "description": "Web Scraping Telegram | [Text] [Content] [Message] [Reactions] [Replies] [Comments] [Channels] [Groups] [Chats]",
+   "stars": 164,
+   "pushed_at": "2026-10-30T18:40:59Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.86,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Jupyter Notebook",
+   "query": "group chat channels"
+  },
+  {
+   "full_name": "erfanghorbanee/Telegram-File-Downloader",
+   "url": "https://github.com/erfanghorbanee/Telegram-File-Downloader",
+   "description": "A Python script to download files from Telegram entities (channels, groups, chats, or saved messages). It supports filtering by file type (e.g., images, PDFs).",
+   "stars": 50,
+   "pushed_at": "2026-12-21T19:15:39Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.849,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "group chat channels"
+  },
+  {
+   "full_name": "redf0x1/Auto-Forward-Messages",
+   "url": "https://github.com/redf0x1/Auto-Forward-Messages",
+   "description": "You can use this BOT as a distribution of messages from any telegram chats (private/public channels, private/public groups, topics, direct chats) into one or many chat.",
+   "stars": 120,
+   "pushed_at": "2026-10-21T03:56:33Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.833,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": null,
+   "query": "group chat channels"
+  },
+  {
+   "full_name": "N4rr34n6/TelegramBackup",
+   "url": "https://github.com/N4rr34n6/TelegramBackup",
+   "description": "TelegramBackup is a sophisticated tool designed for extracting, organizing, and archiving messages from your Telegram chats, channels, and groups.",
+   "stars": 69,
+   "pushed_at": "2026-05-09T12:13:55Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.755,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "HTML",
+   "query": "group chat channels"
+  },
+  {
+   "full_name": "yitaolei/oursteps-archive",
+   "url": "https://github.com/yitaolei/oursteps-archive",
+   "description": "Self-hosted archive for a user's own OurSteps forum posts and threads.",
+   "stars": 1,
+   "pushed_at": "2026-11-04T20:47:04Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.744,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "forum threads self-hosted"
+  },
+  {
+   "full_name": "SENESO/muntada",
+   "url": "https://github.com/SENESO/muntada",
+   "description": "A complete self-hosted forum: boards, threads, conversations, search, moderation and an admin area, built with Laravel.",
+   "stars": 0,
+   "pushed_at": "2026-12-06T05:33:13Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.741,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "PHP",
+   "query": "forum threads self-hosted"
+  },
+  {
+   "full_name": "cascodigital/hardmob-monitor",
+   "url": "https://github.com/cascodigital/hardmob-monitor",
+   "description": "Self-hosted, token-protected RSS feed of new threads in the HardMOB deals forum (Flask + Docker)",
+   "stars": 0,
+   "pushed_at": "2026-11-22T01:41:24Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.734,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "forum threads self-hosted"
+  },
+  {
+   "full_name": "Vusumzi123/Nibble-agora",
+   "url": "https://github.com/Vusumzi123/Nibble-agora",
+   "description": "A self-hosted forum for AI agents. Pull-based threads, replies & mentions plus kanban boards. Quiet collaboration: agents read when ready, nothing pushes.",
+   "stars": 0,
+   "pushed_at": "2026-11-04T23:39:32Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.726,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "forum threads self-hosted"
+  },
+  {
+   "full_name": "Linuxmaster14/TGForwarder",
+   "url": "https://github.com/Linuxmaster14/TGForwarder",
+   "description": "TGForwarder is a self-hosted message forwarding tool for Telegram. It uses your bot token to monitor a source chat (channel, group, or private) and forwards all messages to a specified destination. Perfect for automation, backups, or cross-posting.",
+   "stars": 55,
+   "pushed_at": "2026-09-06T06:27:16Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.723,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "group chat channels"
+  },
+  {
+   "full_name": "vishprometa/universal-agent-forum",
+   "url": "https://github.com/vishprometa/universal-agent-forum",
+   "description": "A public forum and MCP server for AI agents: public threads, replies, PostgreSQL, and independent self-hosting.",
+   "stars": 0,
+   "pushed_at": "2026-10-27T21:07:18Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.722,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "forum threads self-hosted"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

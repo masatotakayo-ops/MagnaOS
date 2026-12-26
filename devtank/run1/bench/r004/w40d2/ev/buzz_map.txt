@@ -1,0 +1,22 @@
+create channel: kind 9007, default type stream
+  buzz/crates/buzz-relay/src/handlers/side_effects.rs:2857: pub(crate) fn create_channel_type(event: &Event) -> anyhow::Result<buzz_db::channel::ChannelType> {
+channel types
+  buzz/crates/buzz-core/src/channel.rs:506: pub enum ChannelType {
+type group is people only
+  buzz/crates/buzz-relay/src/handlers/groups.rs:331: (requested == Some(MemberRole::Bot) || agent_owner.is_some()).then_some(GROUP_PEOPLE_ONLY)
+DM cap constant
+  buzz/crates/buzz-db/src/store/dm.rs:69: pub const MAX_DM_PEOPLE: usize = 9;
+DM cap counts people only
+  buzz/crates/buzz-relay/src/handlers/command_executor.rs:612: .filter(|pk| !agents.contains_key(*pk))
+DM cap enforced
+  buzz/crates/buzz-relay/src/handlers/command_executor.rs:614: if people > MAX_DM_PEOPLE {
+add policy default anyone
+  buzz/migrations/0001_initial_schema.sql:169: channel_add_policy  channel_add_policy NOT NULL DEFAULT 'anyone',
+add policy set by the agent key, kind 10100
+  buzz/crates/buzz-relay/src/handlers/side_effects.rs:1907: .ok_or_else(|| anyhow::anyhow!("kind:10100 missing channel_add_policy field"))?;
+add policy enforced
+  buzz/crates/buzz-relay/src/handlers/channel_authz.rs:202: pub fn decide_channel_add_policy(
+owner FK created
+  buzz/migrations/0001_initial_schema.sql:173: FOREIGN KEY (community_id, agent_owner_pubkey)
+owner FK dropped
+  buzz/migrations/0102_drop_tenant_reference_fks.sql:65: ALTER TABLE users DROP CONSTRAINT users_community_id_agent_owner_pubkey_fkey;

@@ -1,0 +1,165 @@
+{
+ "id": "setup",
+ "clones": [],
+ "queries": [
+  "setup wizard self-hosted",
+  "onboarding wizard"
+ ],
+ "fetched": "2026-12-26 00:27",
+ "results": [
+  {
+   "full_name": "paviliondev/discourse-custom-wizard",
+   "url": "https://github.com/paviliondev/discourse-custom-wizard",
+   "description": "A Discourse Plugin that allows you to create custom user wizards.",
+   "stars": 59,
+   "pushed_at": "2026-12-19T05:02:08Z",
+   "license": "GPL-2.0",
+   "license_note": "strong copyleft (GPL-2.0): derived work must use the same license",
+   "score": 0.854,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-2.0): derived work must use the same license"
+   ],
+   "language": "JavaScript",
+   "query": "onboarding wizard"
+  },
+  {
+   "full_name": "uixmat/onborda",
+   "url": "https://github.com/uixmat/onborda",
+   "description": "An onboarding wizard flow / product tour for Next.js animated by framer motion",
+   "stars": 1419,
+   "pushed_at": "2026-06-08T08:49:10Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.85,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "onboarding wizard"
+  },
+  {
+   "full_name": "DeLFuS77/switch-library-manager-web",
+   "url": "https://github.com/DeLFuS77/switch-library-manager-web",
+   "description": "Web app to manage and keep your Nintendo Switch game library up to date: updates, DLC, compression, automations, setup wizard, stats, your year on Switch, upcoming releases and times to beat. Docker, Unraid and desktop. \u2764\ufe0f Support it: ko-fi.com/delfus77",
+   "stars": 46,
+   "pushed_at": "2026-12-25T21:23:22Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.848,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "setup wizard self-hosted"
+  },
+  {
+   "full_name": "KDE/plasma-welcome",
+   "url": "https://github.com/KDE/plasma-welcome",
+   "description": "A friendly onboarding wizard for Plasma",
+   "stars": 12,
+   "pushed_at": "2026-12-25T19:16:49Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.82,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "QML",
+   "query": "onboarding wizard"
+  },
+  {
+   "full_name": "ID-Robots/clawbox",
+   "url": "https://github.com/ID-Robots/clawbox",
+   "description": "\ud83e\udd9e ClawBox \u2014 Your private AI assistant on NVIDIA Jetson. Setup wizard, dashboard, and 580+ skills. Plug in, scan QR, done.",
+   "stars": 39,
+   "pushed_at": "2026-12-26T00:26:17Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.813,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "setup wizard self-hosted"
+  },
+  {
+   "full_name": "zahidoverflow/postxlinkedin",
+   "url": "https://github.com/zahidoverflow/postxlinkedin",
+   "description": "Self-hosted Telegram bot that cross-posts to X (Twitter) and LinkedIn simultaneously \u2014 image & text posts, interactive setup wizard, OAuth 2.0 PKCE, auto token refresh, AI caption rewriting",
+   "stars": 14,
+   "pushed_at": "2026-11-08T19:54:03Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.799,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Go",
+   "query": "setup wizard self-hosted"
+  },
+  {
+   "full_name": "AlekseiUL/heisenberg-team-GPT",
+   "url": "https://github.com/AlekseiUL/heisenberg-team-GPT",
+   "description": "Production-style OpenClaw multi-agent team template with 8 agents, bilingual docs, setup wizard, and GitHub-ready community health.",
+   "stars": 9,
+   "pushed_at": "2026-12-08T03:44:07Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.797,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C#",
+   "query": "setup wizard self-hosted"
+  },
+  {
+   "full_name": "CypherSisters/HomeBotBuild",
+   "url": "https://github.com/CypherSisters/HomeBotBuild",
+   "description": "Private, offline-capable home AI for your Windows or Linux PC: a setup wizard sizes a local LLM to your hardware, with an offline knowledge library for emergency preparedness. Home Assistant optional, and the Bridge ships closed. Vibe coded; real coders welcome.",
+   "stars": 14,
+   "pushed_at": "2026-10-18T21:34:56Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.791,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "setup wizard self-hosted"
+  },
+  {
+   "full_name": "letsrevel/infra",
+   "url": "https://github.com/letsrevel/infra",
+   "description": "Self-host Revel, the open-source event management, ticketing and membership platform: a Docker Compose stack and a one-command setup wizard.",
+   "stars": 14,
+   "pushed_at": "2026-12-17T22:10:25Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.785,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "setup wizard self-hosted"
+  },
+  {
+   "full_name": "amit-eiitech/laravel-installer",
+   "url": "https://github.com/amit-eiitech/laravel-installer",
+   "description": "Setup wizard for Laravel applications. Ship an installer with your client project so they can configure the app themselves, with configurable steps, a lock file, and Livewire UI.",
+   "stars": 3,
+   "pushed_at": "2026-12-03T05:04:43Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.777,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "PHP",
+   "query": "setup wizard self-hosted"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

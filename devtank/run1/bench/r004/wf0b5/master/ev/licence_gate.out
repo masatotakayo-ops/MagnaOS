@@ -1,0 +1,20 @@
+DUTY  agentverse-os             service Apache-2.0                               keep notices
+DUTY  noca                      service Apache-2.0                               keep notices
+DUTY  openshell                 service Apache-2.0                               keep notices
+DUTY  freefall                  service MIT                                      keep notices
+DUTY  skyfall                   service MIT                                      keep notices
+DUTY  hover                     service MIT                                      keep notices
+DUTY  buzz                      service Apache-2.0                               keep notices
+DUTY  livekit-server            service Apache-2.0                               keep notices
+DUTY  livekit-agents            linked  Apache-2.0                               keep notices
+DUTY  livekit-local-inference   linked  Apache-2.0 AND LicenseRef-LiveKit-Model  keep notices; only inside LiveKit Agents; no training other models on output; keep notice
+DUTY  tauri                     linked  MIT                                      keep notices
+DUTY  keycloak                  service Apache-2.0                               keep notices
+OK    coder                     service AGPL-3.0                                 
+OK    komodo                    service GPL-3.0                                  
+DUTY  noca-novnc                service MPL-2.0                                  offer source of this part; publish changed files
+DUTY  noca-image-gpl-packages   service GPL-3.0                                  offer source of this part
+OK    skyfall-espeak-data       service GPL-3.0                                  
+DUTY  agents-ui-elkjs           linked  EPL-2.0                                  offer source of this part
+OK    store-n8n                 host    LicenseRef-SustainableUse                customer accepts the licence
+BLOCKED=0

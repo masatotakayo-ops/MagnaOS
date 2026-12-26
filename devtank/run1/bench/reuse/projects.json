@@ -1,0 +1,163 @@
+{
+ "id": "projects",
+ "clones": [],
+ "queries": [
+  "dev containers platform",
+  "sandboxed workspaces"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "sv222/devops-engineering-playbook",
+   "url": "https://github.com/sv222/devops-engineering-playbook",
+   "description": "DevOps engineering playbook: practical answers on CI/CD, infrastructure as code, containers, Kubernetes, GitOps, observability and software supply-chain security. A concise handbook for engineers building delivery pipelines and platforms.",
+   "stars": 41,
+   "pushed_at": "2026-11-05T09:59:33Z",
+   "license": "CC-BY-4.0",
+   "license_note": "unreviewed license CC-BY-4.0: check its terms",
+   "score": 0.827,
+   "confidence": 1.0,
+   "excluded": [
+    "license: unreviewed license CC-BY-4.0: check its terms"
+   ],
+   "language": null,
+   "query": "dev containers platform"
+  },
+  {
+   "full_name": "cubeplexai/cubeplex",
+   "url": "https://github.com/cubeplexai/cubeplex",
+   "description": "CubePlex is a cloud-native platform for managed agents in team workspaces \u2014 skills, shared memory, MCP tools, persistent sandboxes, governed access, and self-hosted deploy on Docker Compose or Kubernetes.",
+   "stars": 631,
+   "pushed_at": "2026-12-25T13:46:58Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.793,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "sandboxed workspaces"
+  },
+  {
+   "full_name": "hongfaqiu/rokbot",
+   "url": "https://github.com/hongfaqiu/rokbot",
+   "description": "The complete self-hosted local clone of GrokBot \u2014 a multi-bot AI workspace with native macOS, Windows, Linux, iOS, Android & Web apps, sandboxed cloud computers, realtime voice, interactive Canvas, plugins & remote access. | GrokBot \u5b8c\u7f8e\u672c\u5730\u590d\u523b\u7248\uff1a\u79c1\u6709\u5316\u591a Bot AI \u5de5\u4f5c\u7a7a\u95f4\uff0c\u516d\u7aef\u539f\u751f\u5ba2\u6237\u7aef\uff0c\u652f\u6301\u6c99\u7bb1\u4e91\u7535\u8111\u3001\u5b9e\u65f6\u8bed\u97f3\u3001\u4ea4\u4e92\u753b\u5e03\u4e0e\u63d2\u4ef6\u5de5\u4f5c\u53f0\u3002",
+   "stars": 357,
+   "pushed_at": "2026-12-25T21:31:05Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.784,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "TypeScript",
+   "query": "sandboxed workspaces"
+  },
+  {
+   "full_name": "Hash-7777/HashCortX",
+   "url": "https://github.com/Hash-7777/HashCortX",
+   "description": "A local-first AI workspace for Mac and Windows: chat with 22 providers or local models, HashGentic the coding agent with a full harness and sandboxed commands, agent teams, 3D models, and an ERP that runs a shop. No backend. No telemetry. No account. MIT-licensed.",
+   "stars": 222,
+   "pushed_at": "2026-12-26T00:10:44Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.771,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "sandboxed workspaces"
+  },
+  {
+   "full_name": "xiayu1987/noobot",
+   "url": "https://github.com/xiayu1987/noobot",
+   "description": "Cheap Money-Saving Self-hosted AI agent workspace with tool calling, MCP, multi-model routing, sandboxed execution, multi-agent workflows, and LLM-authored 3D character animation rendered with Three.js.",
+   "stars": 198,
+   "pushed_at": "2026-12-25T12:23:45Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.767,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "sandboxed workspaces"
+  },
+  {
+   "full_name": "BagelHole/DevOps-Security-Agent-Skills",
+   "url": "https://github.com/BagelHole/DevOps-Security-Agent-Skills",
+   "description": "Agent-ready DevOps, security, infrastructure, and compliance knowledge base with 80+ skills across Kubernetes, Terraform, AWS/Azure/GCP, AI platform operations, container hardening, SOC2/ISO27001, and incident response\u2014plus ready-to-run scripts, templates, and playbooks for SRE, platform, and security teams.",
+   "stars": 1309,
+   "pushed_at": "2026-05-22T13:07:20Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.757,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Shell",
+   "query": "dev containers platform"
+  },
+  {
+   "full_name": "vstorm-co/pydantic-ai-backend",
+   "url": "https://github.com/vstorm-co/pydantic-ai-backend",
+   "description": "Agent environments for Pydantic AI: manage sandboxes, browser use and computer use with isolated workspaces, persistent state and lifecycle controls.",
+   "stars": 139,
+   "pushed_at": "2026-12-24T15:57:48Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.755,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "sandboxed workspaces"
+  },
+  {
+   "full_name": "anitnilay20/thoth",
+   "url": "https://github.com/anitnilay20/thoth",
+   "description": "Thoth \u2014 a fast, Rust + egui desktop workspace for your data. Explore gigabyte JSON/NDJSON with lazy loading & JSONPath search, load CSVs, call REST APIs, and query PostgreSQL & MySQL \u2014 all extensible with sandboxed WASM plugins.",
+   "stars": 76,
+   "pushed_at": "2026-12-21T18:33:55Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.737,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "sandboxed workspaces"
+  },
+  {
+   "full_name": "OpenShiftDemos/openshift-ops-workshops",
+   "url": "https://github.com/OpenShiftDemos/openshift-ops-workshops",
+   "description": "Workshop materials for OpenShift admin training, covering Red Hat OpenShift Container Platform 4, Modern App Dev Roadshow's Ops Track, and Summit 2023 Hands-on with OCP Plus.",
+   "stars": 134,
+   "pushed_at": "2026-07-22T14:39:28Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.724,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Shell",
+   "query": "dev containers platform"
+  },
+  {
+   "full_name": "CherryHQ/stella",
+   "url": "https://github.com/CherryHQ/stella",
+   "description": "AI partners for every person: multi-user, multi-agent memory, trusted tools, schedules, sandboxed workspaces, and chat.",
+   "stars": 57,
+   "pushed_at": "2026-12-07T18:09:28Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.702,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "sandboxed workspaces"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

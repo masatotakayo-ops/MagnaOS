@@ -1,0 +1,209 @@
+[
+ {
+  "name": "agentverse-os",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/AgentVerse-OS/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "noca",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "openshell",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/OpenShell/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "freefall",
+  "licence": "MIT",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/freefall/LICENSE",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "skyfall",
+  "licence": "MIT",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/skyfall/LICENSE",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "hover",
+  "licence": "MIT",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/hover/LICENSE",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "buzz",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/buzz/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "livekit-server",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/livekit/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "livekit-agents",
+  "licence": "Apache-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/agents/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "livekit-local-inference",
+  "licence": "Apache-2.0 AND LicenseRef-LiveKit-Model",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r002/w2fc2/upstream/livekit-local-inference.json",
+  "pattern": "LicenseRef-LiveKit-Model"
+ },
+ {
+  "name": "tauri",
+  "licence": "MIT OR Apache-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/tauri/LICENSE-MIT",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "keycloak",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r002/w2fc2/upstream/keycloak.LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "coder",
+  "licence": "AGPL-3.0",
+  "mode": "service",
+  "distributed": false,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r002/w2fc2/upstream/coder.LICENSE",
+  "pattern": "AFFERO GENERAL PUBLIC"
+ },
+ {
+  "name": "komodo",
+  "licence": "GPL-3.0",
+  "mode": "service",
+  "distributed": false,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r002/w2fc2/upstream/komodo.LICENSE",
+  "pattern": "GNU GENERAL PUBLIC"
+ },
+ {
+  "name": "noca-novnc",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": true,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/THIRD_PARTY_DEPENDENCIES.csv",
+  "pattern": "noVNC.*MPL-2\\.0"
+ },
+ {
+  "name": "noca-image-gpl-packages",
+  "licence": "GPL-3.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/THIRD_PARTY_DEPENDENCIES.csv",
+  "pattern": "^bash,.*GPL-3\\.0"
+ },
+ {
+  "name": "skyfall-espeak-data",
+  "licence": "GPL-3.0",
+  "mode": "service",
+  "distributed": false,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/skyfall/THIRD_PARTY_NOTICES.md",
+  "pattern": "eSpeak NG.*GPL-3\\.0"
+ },
+ {
+  "name": "agents-ui-elkjs",
+  "licence": "EPL-2.0 OR GPL-3.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/AgentVerse-OS/agents/ui/package-lock.json",
+  "pattern": "EPL-2\\.0 OR GPL-3\\.0"
+ },
+ {
+  "name": "store-n8n",
+  "licence": "LicenseRef-SustainableUse",
+  "mode": "host",
+  "distributed": false,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r002/w2fc2/upstream/n8n.LICENSE",
+  "pattern": "Sustainable Use License"
+ },
+ {
+  "name": "buzz-silo",
+  "licence": "AGPL-3.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r003/w4964/upstream/silo.LICENSE",
+  "pattern": "AFFERO GENERAL PUBLIC"
+ },
+ {
+  "name": "silero-vad-weights",
+  "licence": "MIT",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r003/w4964/upstream/silero-vad.LICENSE",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "buzz-redis-compose-7.4",
+  "licence": "LicenseRef-RSALv2 OR SSPL-1.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r003/w4964/upstream/redis-7.4.LICENSE.txt",
+  "pattern": "version 7.4"
+ },
+ {
+  "name": "buzz-redis-chart-8.8",
+  "licence": "LicenseRef-RSALv2 OR SSPL-1.0 OR AGPL-3.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r003/w4964/upstream/redis-8.8.0.LICENSE.txt",
+  "pattern": "tri-licensing"
+ }
+]

@@ -1,0 +1,159 @@
+{
+ "id": "agents",
+ "clones": [],
+ "queries": [
+  "ai agents team chat",
+  "agent orchestration chat"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "rowboatlabs/rowboat",
+   "url": "https://github.com/rowboatlabs/rowboat",
+   "description": "Your agent team, in one group chat.",
+   "stars": 18409,
+   "pushed_at": "2026-12-25T16:51:53Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.997,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "ai agents team chat"
+  },
+  {
+   "full_name": "TencentCloud/TencentDB-Agent-Memory",
+   "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory",
+   "description": "TencentDB Agent Memory is a team-level memory hub for AI Agents \u2014 turning conversations, docs, and code into four reusable memory assets (Chat Memory, Skill, LLM-Wiki, Code-Graph) that are governed, shared, and equipped across agents and frameworks.",
+   "stars": 31684,
+   "pushed_at": "2026-12-25T14:07:31Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.997,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "ai agents team chat"
+  },
+  {
+   "full_name": "macro-inc/macro",
+   "url": "https://github.com/macro-inc/macro",
+   "description": "Macro is a unified workspace for teams: email, chat, docs, tasks, agents, calls, and CRM \u2014 @-linked together with shared AI memory.",
+   "stars": 7206,
+   "pushed_at": "2026-12-24T03:15:52Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.986,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Rust",
+   "query": "ai agents team chat"
+  },
+  {
+   "full_name": "yetone/cumora",
+   "url": "https://github.com/yetone/cumora",
+   "description": "Where agent teams gather. Cross-platform team chat where AI agents are first-class teammates \u2014 with cloud or bring-your-own (Claude Code / Codex) brains.",
+   "stars": 4412,
+   "pushed_at": "2026-12-25T14:13:12Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.977,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "ai agents team chat"
+  },
+  {
+   "full_name": "DemonDamon/AgenticX",
+   "url": "https://github.com/DemonDamon/AgenticX",
+   "description": "A unified, production-ready agent stack spanning the Python Agent Runtime, Near Desktop, and Enterprise. SDK + agx CLI + Studio, Meta-Agent orchestration, 15+ LLM providers, MCP Hub, memory, avatars & group chat, skills, sandbox, and IM gateway (Feishu/WeChat).",
+   "stars": 1499,
+   "pushed_at": "2026-12-25T14:10:50Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.948,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "agent orchestration chat"
+  },
+  {
+   "full_name": "ChesterRa/cccc",
+   "url": "https://github.com/ChesterRa/cccc",
+   "description": "Coordinate your coding agents like a group chat \u2014 read receipts, delivery tracking, and remote ops from your phone. One pip install, zero infrastructure. A production\u2011minded orchestrator for 24/7 workflow",
+   "stars": 1388,
+   "pushed_at": "2026-12-25T12:10:59Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.944,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "agent orchestration chat"
+  },
+  {
+   "full_name": "51bodila/awesome-chatgpt-trading",
+   "url": "https://github.com/51bodila/awesome-chatgpt-trading",
+   "description": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex.",
+   "stars": 1242,
+   "pushed_at": "2026-12-14T19:25:22Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.937,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "ai agents team chat"
+  },
+  {
+   "full_name": "Mininglamp-OSS/octo-server",
+   "url": "https://github.com/Mininglamp-OSS/octo-server",
+   "description": "\ud83d\udc19 The Go backend powering OCTO \u2014 an open workplace built for humans \u00d7 AI agents. REST & WebSocket APIs, Lobster (AI agent) orchestration, and WuKongIM real-time messaging control plane.",
+   "stars": 1128,
+   "pushed_at": "2026-11-12T08:25:35Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.92,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "agent orchestration chat"
+  },
+  {
+   "full_name": "8treenet/goraven",
+   "url": "https://github.com/8treenet/goraven",
+   "description": "Open-source AI Agent platform for teams. Your agents don't just chat \u2014 they read files, run code, call APIs, and deliver results.",
+   "stars": 816,
+   "pushed_at": "2026-12-14T18:02:15Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.919,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "ai agents team chat"
+  },
+  {
+   "full_name": "devforth/adminforth",
+   "url": "https://github.com/devforth/adminforth",
+   "description": "Admin panels for humans and AI agents. Let agents search, update, and act on your data through built-in chat or MCP, with the same permissions as your team. Open-source and self-hosted.",
+   "stars": 392,
+   "pushed_at": "2026-12-25T15:15:35Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.906,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "ai agents team chat"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

@@ -1,0 +1,117 @@
+AgentVerse-OS/README.md:34	> The project is in alpha and lives on a single test box. It works as a personal server for one person; there are no user accounts or
+AgentVerse-OS/agentd/src/engines.rs:42	Engine { id: "claude", title: "Claude Code", bin: "claude", extra_bins: &[], npm: &["@anthropic-ai/claude-code"], protocol: "claude", acp: &[], tui: &
+AgentVerse-OS/agentd/src/mcp.rs:1	//! Workspace MCP servers (slice 36, docs/agents-ux.md §4.3.10): one list in `~/.cloudos/mcp.json`; on save it is rolled out
+AgentVerse-OS/agentd/src/pty.rs:73	let pty = native_pty_system();
+AgentVerse-OS/agents/src/api.rs:71	/// Inbox: pending decisions (with the request body from agentd), failed, finished with a
+AgentVerse-OS/agents/src/main.rs:114	.route("/agents/api/inbox", get(api::inbox))
+AgentVerse-OS/agents/src/main.rs:117	.route("/agents/api/settings", get(api::settings_get).put(api::settings_put))
+AgentVerse-OS/agents/src/main.rs:119	.route("/agents/api/agents", get(routines::agents_list).post(routines::agents_create))
+AgentVerse-OS/agents/src/main.rs:124	.route("/agents/api/skills", get(skills::list).post(skills::create))
+AgentVerse-OS/agents/src/main.rs:126	.route("/agents/api/skills/{name}/accept", axum::routing::post(skills::accept))
+AgentVerse-OS/agents/src/main.rs:128	.route("/agents/api/routines", get(routines::routines_list).post(routines::routines_create))
+AgentVerse-OS/agents/src/main.rs:130	.route("/agents/api/routines/{id}/run", axum::routing::post(routines::routine_run))
+AgentVerse-OS/agents/src/main.rs:134	.route("/agents/api/runs", get(routines::runs_list))
+AgentVerse-OS/agents/src/main.rs:136	.route("/agents/api/hooks/{token}", axum::routing::post(routines::hook))
+AgentVerse-OS/agents/src/main.rs:137	.route("/agents/api/chat", get(chat::status).post(chat::create))
+AgentVerse-OS/agents/src/main.rs:152	.route("/agents/api/search", get(search::search))
+AgentVerse-OS/agents/src/main.rs:157	.route("/agents/api/voice/speak", axum::routing::post(voice::speak))
+AgentVerse-OS/agents/src/main.rs:158	.route("/agents/api/voice/transcribe", axum::routing::post(voice::transcribe).layer(axum::extract::DefaultBodyLimit::max(voice::MAX_AUDIO + 4096)))
+AgentVerse-OS/agents/src/main.rs:161	.route("/agents/api/push/subscribe", axum::routing::post(push::subscribe).delete(push::unsubscribe))
+AgentVerse-OS/agents/src/main.rs:166	.route("/agents/api/notify/channels", get(channels::list).post(channels::create))
+AgentVerse-OS/agents/src/main.rs:168	.route("/agents/api/notify/channels/{id}/test", axum::routing::post(channels::test))
+AgentVerse-OS/agents/src/main.rs:177	.route("/agents/api/core/{*path}", any(proxy::core))
+AgentVerse-OS/agents/src/routines.rs:3	//! schedule, a webhook or a core event; a run is a regular agentd session in the agent's workspace that the service
+AgentVerse-OS/agents/src/skills.rs:165	pub async fn accept(State(app): State<Arc<App>>, Path(name): Path<String>) -> R {
+AgentVerse-OS/bootstrap/host/install-host.sh:72	install_tailscale() {
+AgentVerse-OS/cloudd/src/api.rs:133	.route("/projects", get(list_projects).post(apply_project))
+AgentVerse-OS/cloudd/src/api.rs:135	.route("/projects/{name}/workspace/start", post(workspace_start))
+AgentVerse-OS/cloudd/src/api.rs:137	.route("/projects/{name}/grants", post(grant))
+AgentVerse-OS/cloudd/src/api.rs:155	.route("/projects/{name}/ptys/{id}/ws", get(pty_ws))
+AgentVerse-OS/cloudd/src/api.rs:167	.route("/projects/{name}/search", get(project_search))
+AgentVerse-OS/cloudd/src/api.rs:168	.route("/projects/{name}/mcp", get(project_mcp).post(project_mcp_set))
+AgentVerse-OS/cloudd/src/api.rs:171	.route("/projects/{name}/sessions/{id}/prompt", post(session_prompt))
+AgentVerse-OS/cloudd/src/api.rs:172	.route("/projects/{name}/sessions/{id}/permission", post(session_permission))
+AgentVerse-OS/cloudd/src/api.rs:184	.route("/agents/policy", get(agents_policy_get).put(agents_policy_put))
+AgentVerse-OS/cloudd/src/api.rs:185	.route("/projects/{name}/fs", get(fs_list).delete(fs_remove))
+AgentVerse-OS/cloudd/src/api.rs:186	.route("/projects/{name}/fs/file", get(fs_read).put(fs_write))
+AgentVerse-OS/cloudd/src/api.rs:192	.route("/projects/{name}/engines", get(engines_list))
+AgentVerse-OS/cloudd/src/api.rs:196	.route("/llm/routes", get(llm_routes))
+AgentVerse-OS/cloudd/src/api.rs:198	.route("/llm/routes/{id}/chat", post(llm_route_chat))
+AgentVerse-OS/cloudd/src/api.rs:200	.route("/usage/record", post(usage_record))
+AgentVerse-OS/cloudd/src/api.rs:203	.route("/usage/export.csv", get(usage_csv))
+AgentVerse-OS/cloudd/src/api.rs:238	.route("/agents/layout", get(agents_layout_get).put(agents_layout_put))
+AgentVerse-OS/cloudd/src/api.rs:239	.route("/agents/budgets", get(budgets_get).put(budgets_put))
+AgentVerse-OS/cloudd/src/api.rs:240	.route("/agents/budgets/state", get(budgets_state))
+AgentVerse-OS/cloudd/src/api.rs:241	.route("/apps", get(list_apps))
+AgentVerse-OS/cloudd/src/api.rs:242	.route("/apps/{name}/install", post(install_app))
+AgentVerse-OS/cloudd/src/api.rs:247	.route("/apps/{name}/settings", axum::routing::put(app_settings))
+AgentVerse-OS/cloudd/src/api.rs:248	.route("/apps/{name}/settings/{key}/reveal", get(app_setting_reveal))
+AgentVerse-OS/cloudd/src/api.rs:249	.route("/apps/{name}/settings/{key}/rotate", post(app_setting_rotate))
+AgentVerse-OS/cloudd/src/api.rs:261	.route("/backups/snapshot", post(backups_snapshot))
+AgentVerse-OS/cloudd/src/api.rs:270	.route("/widgets/feed", get(widget_feed))
+AgentVerse-OS/cloudd/src/api.rs:274	.route("/files/{root}/list", get(files_list))
+AgentVerse-OS/cloudd/src/api.rs:277	.route("/files/{root}/upload", post(files_upload))
+AgentVerse-OS/cloudd/src/api.rs:281	.route("/settings/desktop", get(desktop_settings_get).put(desktop_settings_put))
+AgentVerse-OS/cloudd/src/api.rs:283	.route("/setup", get(setup_get))
+AgentVerse-OS/cloudd/src/api.rs:284	.route("/setup/tailscale/login", post(setup_login))
+AgentVerse-OS/cloudd/src/api.rs:286	.route("/setup/done", axum::routing::put(setup_done))
+AgentVerse-OS/cloudd/src/api.rs:291	.route("/updates/upload", post(updates_upload))
+AgentVerse-OS/cloudd/src/api.rs:293	.route("/updates/rollback", post(updates_rollback))
+AgentVerse-OS/cloudd/src/api.rs:298	.route("/openapi.json", get(|| async { Json(ApiDoc::openapi()) }));
+AgentVerse-OS/cloudd/src/api.rs:3	//! API has no authorization.
+AgentVerse-OS/cloudd/src/api.rs:372	#[utoipa::path(get, path = "/api/events", responses((status = 200, body = Vec<Event>)))]
+AgentVerse-OS/cloudd/src/backup.rs:148	for ds in datasets { run("zfs", &["snapshot", "-r", &format!("{ds}@{name}")]).await?; }
+AgentVerse-OS/cloudd/src/budgets.rs:69	for b in list { if b.scope.trim().is_empty() { bail!("лимит требует scope (total или workspace)"); } if b.action != "warn" && b.action != "stop" { bai
+AgentVerse-OS/cloudd/src/config.rs:135	edge_cloudd_upstream: env_or("CLOUDD_EDGE_CLOUDD_UPSTREAM", "host.docker.internal:7100"),
+AgentVerse-OS/cloudd/src/config.rs:136	edge_agents_upstream: env_or("CLOUDD_EDGE_AGENTS_UPSTREAM", "host.docker.internal:7300"),
+AgentVerse-OS/cloudd/src/docker.rs:36	let docker = Docker::connect_with_unix(socket.to_str().unwrap_or("/var/run/docker.sock"), 60, bollard::API_DEFAULT_VERSION)?;
+AgentVerse-OS/cloudd/src/gate.rs:27	pub fn render_caddyfile(project: &str, routes: &[GateRoute<'_>]) -> String {
+AgentVerse-OS/cloudd/src/gate.rs:38	"    header_up Authorization {bearer}\n    header_up x-api-key {k}\n    header_up x-goog-api-key {k}\n",
+AgentVerse-OS/cloudd/src/updates.rs:585	pub async fn rollback_update(&self) -> Result<()> {
+AgentVerse-OS/desktop/src/lib/i18n/define.ts:4	export type Lang = 'en' | 'ru' | 'uk' | 'es';
+AgentVerse-OS/desktop/src/lib/widgets.svelte.ts:7	export type WidgetType = 'monitor' | 'news' | 'clock' | 'projects' | 'health' | 'events' | 'notes' | 'apps' | 'weather';
+AgentVerse-OS/store/keycloak-coolify/manifest.yaml:33	name: keycloak-coolify
+AgentVerse-OS/store/ollama-cpu/manifest.yaml:23	name: ollama-cpu
+AgentVerse-OS/templates/incus/main.tf:207	module "code-server" {
+AgentVerse-OS/templates/incus/main.tf:324	resource "incus_instance" "workspace" {
+NOCA/agent/src/noca_agent/executor.py:139	def needs_approval(tool: str, args: dict) -> bool:
+NOCA/agent/src/noca_agent/executor.py:458	required = self.approval_required(call.tool_name, deepcopy(args))
+NOCA/agent/tests/test_controls.py:175	async def test_approval_executes_once_and_retry_cannot_resume_terminal_task(self):
+NOCA/internal/openshell/runtime.go:636	args = append(args, "sandbox", "create", "--name", id, "--from", image, "--policy", filepath.Join(packagePath, "policy.yaml"), "--no-tty", "--no-auto-
+NOCA/internal/vmdashboard/server.go:55	s.mux.HandleFunc("/api/vms", s.handleVMs)
+OpenShell/proto/openshell.proto:290	rpc ExecSandbox(ExecSandboxRequest) returns (stream ExecSandboxEvent) {
+OpenShell/proto/openshell.proto:48	rpc CreateSandbox(CreateSandboxRequest) returns (SandboxResponse) {
+OpenShell/proto/openshell.proto:818	rpc ApproveDraftChunk(ApproveDraftChunkRequest)
+agents/livekit-agents/livekit/agents/voice/agent_session.py:405	class AgentSession(rtc.EventEmitter[EventTypes], Generic[Userdata_T]):
+buzz/crates/buzz-audit/src/action.rs:8	pub enum AuditAction {
+buzz/crates/buzz-audit/src/lib.rs:3	//! Tamper-evident, **per-community** hash-chain audit log.
+buzz/crates/buzz-cli/src/lib.rs:166	#[arg(long, env = "BUZZ_PRIVATE_KEY", hide_env_values = true)]
+buzz/crates/buzz-core/src/channel.rs:598	pub enum MemberRole {
+buzz/crates/buzz-core/src/channel.rs:608	Bot,
+buzz/crates/buzz-core/src/kind.rs:426	pub const KIND_NIP29_PUT_USER: u32 = 9000;
+buzz/crates/buzz-core/src/kind.rs:428	pub const KIND_NIP29_REMOVE_USER: u32 = 9001;
+buzz/crates/buzz-core/src/kind.rs:434	pub const KIND_NIP29_CREATE_GROUP: u32 = 9007;
+buzz/crates/buzz-core/src/kind.rs:538	pub const KIND_NIP29_GROUP_ROLES: u32 = 39003;
+buzz/crates/buzz-core/src/kind.rs:586	pub const KIND_PRESENCE_UPDATE: u32 = 20001;
+buzz/crates/buzz-core/src/kind.rs:611	pub const KIND_STREAM_MESSAGE: u32 = 9;
+buzz/crates/buzz-core/src/kind.rs:652	pub const KIND_DM_OPEN: u32 = 41010;
+buzz/crates/buzz-core/src/kind.rs:9	pub const KIND_PROFILE: u32 = 0;
+buzz/crates/buzz-core/src/verification.rs:11	pub fn verify_event(event: &Event) -> Result<(), VerificationError> {
+buzz/crates/buzz-db/src/store/channel_members.rs:1270	pub async fn remove_member(
+buzz/crates/buzz-db/src/store/channel_members.rs:3116	MemberRole::Member if agent_owner.is_some() => MemberRole::Bot,
+buzz/crates/buzz-db/src/store/channel_members.rs:661	pub async fn add_member(
+buzz/crates/buzz-relay/src/handlers/ingest.rs:3168	tokio::task::spawn_blocking(move || verify_event(&event_for_verify)).await;
+buzz/crates/buzz-relay/src/router.rs:518	.route("/events", post(api::bridge::submit_event))
+buzz/crates/buzz-relay/src/router.rs:519	.route("/query", post(api::bridge::query_events))
+buzz/crates/buzz-search/src/lib.rs:175	pub async fn search(&self, query: &SearchQuery) -> Result<SearchResult, SearchError> {
+freefall/protocol/README.md:4	(draft 2020-12). One WebSocket per session at `ws://127.0.0.1:8765/v1/session`.
+freefall/src/freefall/audio/local_speech.py:4	Specs: `parakeet:v3`, `canary:180m-flash`, `whisper:small`, `whisper:turbo`.
+freefall/src/freefall/safety/gate.py:2358	class SafetyGate:
+freefall/src/freefall/safety/gate.py:2903	async def check(self, cmd: Command, frame: Frame | None = None, context: str = "") -> Verdict:
+freefall/src/freefall/server/dispatch.py:773	self.recording.acknowledge(cmd, hit)
+freefall/src/freefall/tasks/routines.py:166	class Recording:
+hover/src-rust/src/decision.rs:61	pub const MODEL: &str = "gemini-decision-2";
+livekit/pkg/service/roomservice.go:194	func (s *RoomService) ListParticipants(ctx context.Context, req *livekit.ListParticipantsRequest) (res *livekit.ListParticipantsResponse, err error) {
+livekit/pkg/service/roomservice.go:82	func (s *RoomService) CreateRoom(ctx context.Context, req *livekit.CreateRoomRequest) (*livekit.Room, error) {
+skyfall/swift/Package.swift:7	platforms: [.macOS(.v27)],
+tauri/crates/tauri/src/lib.rs:674	///   .invoke_handler(tauri::generate_handler![connect, storage_insert])

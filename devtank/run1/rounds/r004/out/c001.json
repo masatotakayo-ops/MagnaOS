@@ -1,0 +1,28 @@
+{
+ "cell": "c001",
+ "round": 4,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Test every checker on planted defects and confirm the unplanted tree passes first, or every plant looks caught; state the misses beside the count.", "from": "E0001"},
+  {"line": "Require an acting line inside the handler body; a declaration or comment match is a failed proof.", "from": "E0007"},
+  {"line": "Read the code that acts against the feature's own words, including what it does when the other end is absent.", "from": "E0013"},
+  {"line": "No WebSocket is not no interface: before writing 'none', search every transport (MCP stdio, Unix socket, HTTP, CLI).", "from": "E0018"},
+  {"line": "A declared interface is not a sufficient one; call it with a mock other end when the parts run here.", "from": "E0012"}
+ ],
+ "read": ["E0002", "E0013", "E0018"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Both desktop agents expose 9 MCP tools; deskagent is partial",
+   "statement": "Freefall (a85dec9) and Skyfall (04da3e6) each expose 9 MCP tools (Freefall envelope: 35 event types), so E0018's 'no identified Skyfall interface' is wrong, and architecture.md:382 omits Skyfall's drag and screenshot. Run here with a mock desktop client, a Freefall MCP act call reached the client, a second client made MCP refuse, and with no client the MCP server silently opened a session on the brain host. deskagent drops to partial (matrix 12, 28, 15): AURORA must write a per-computer device bridge, one authenticated brain per person, and a connected-client check.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r004/w608a/run.sh",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r004/w608a && sh run.sh   (about 5 s; toolcheck 0 broken chains, selftest 10 of 10 as expected with 2 known misses: early return, dead branch; spike.txt cases A, B, C; MASTER.md lint 0 errors). Skyfall is source only, not run here. The mock client is dry run only; the no-credential and remote-host point rests on freefall/src/freefall/server/__init__.py:148 and was not run off loopback."
+   },
+   "builds_on": ["E0018", "E0013"],
+   "challenges": ["E0018"]
+  }
+ ],
+ "note": "Merger: take the deskagent row from bench/r004/w608a/build.py. Next: give the safety gate the two MCP tool lists as declared capabilities; Skyfall marks every non-read tool destructive."
+}

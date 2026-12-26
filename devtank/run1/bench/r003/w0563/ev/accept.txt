@@ -1,0 +1,56 @@
+ask           S=pass A=FAIL (other work) Here is what is slipping. 3 decisions wait for you, the first due at 0
+inbox         S=pass A=pass (screen inbox) Here is your Inbox. 5 items need you, sorted by the Inbox agent.
+decide        S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+artifacts     S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+people        S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+agents        S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+groups        S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+meetings      S=pass A=pass (screen meetings) I opened New meeting. Pick where to meet: AURORA, Microsoft Teams, Zoo
+calendar      S=pass A=pass (screen calendar) The best times are Tue 22 at 10:00, Tue 22 at 11:30, and Tue 22 at 13:
+activity      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+projects      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+files         S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+terminal      S=pass A=pass (screen terminal) A shell is open in line3-analytics as mei, with Docker and git inside 
+vscode        S=pass A=pass (screen vscode) VS Code is open for line3-analytics, inside its sealed container. Bran
+engines       S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+mcp           S=pass A=pass (screen mcp) line3-analytics has 3 MCP servers on and 4 skills turned on.
+store         S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+gate          S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+opcap         S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+workers       S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+wall          S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+teach         S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+flows         S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+evolve        S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+ledger        S=pass A=pass (screen ledger) This week you spent $102.48 across 6 engines. line3-analytics cost the
+budgets       S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+autonomy      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+safety        S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+deskagent     S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+voice         S=pass A=pass (done settings) Done. Read replies aloud is now On, it was Off. It applies only to you
+settings      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+setup         S=pass A=pass (screen setup) Setup is open at step 1, Welcome. Skip anything, and ask me to do any 
+admincenter   S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+identity      S=pass A=FAIL (other setup) Sign-in uses Microsoft Entra ID. Press Connect, then import people and
+compliance    S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+orgchart      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+integrations  S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+passwords     S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+updates       S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+backups       S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+channels      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+devices       S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+network       S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+airgap        S=pass A=pass (screen airgap) Air-gapped mode is on. Cloud models and outside connectors are off, up
+workspace     S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+desktops      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+personal      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+widgets       S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+scapes        S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+events        S=pass A=pass (screen settings) Done. Sound effects is now Off, it was On. It applies only to you, on 
+fidelity      S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+languages     S=pass A=pass (screen settings) Done. Language is now العربية, it was English. It applies only to you,
+operability   S=pass A=FAIL (fallback ) The Analyst has this. You will get a plain answer here, with the evide
+search        S=pass A=FAIL (other decide) Zone 5 of the Line 3 oven ran 7 °C over its profile overnight, and yie
+models        S=pass A=pass (done settings) Done. Cloud models is now Local only, it was Cloud for unclassified wo
+screens 55/55; ask reaches screen 11, says done 2, other answer 3, generic fallback 39

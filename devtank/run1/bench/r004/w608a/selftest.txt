@@ -1,0 +1,11 @@
+caught  skyfall tool removed from tools/list
+caught  skyfall enum case removed
+caught  skyfall handler arm dropped
+caught  skyfall planned step dropped
+caught  skyfall handler only in a comment
+caught  freefall op has no Session case
+caught  freefall bridge.call commented out
+caught  envelope type without schema
+missed  MISS early return before the act
+missed  MISS dead branch around bridge.call
+selftest 10 of 10 as expected (2 are known misses)

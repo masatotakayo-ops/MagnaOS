@@ -1,0 +1,157 @@
+{
+ "id": "gate",
+ "clones": [],
+ "queries": [
+  "service capability broker",
+  "secrets injection proxy"
+ ],
+ "fetched": "2026-12-26 00:26",
+ "results": [
+  {
+   "full_name": "mathematic-inc/earl",
+   "url": "https://github.com/mathematic-inc/earl",
+   "description": "Secure CLI proxy for AI agents \u2014 HCL-defined operation templates with OS keychain secrets, MCP integration, and prompt injection protection",
+   "stars": 115,
+   "pushed_at": "2026-12-16T20:01:40Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.849,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "secrets injection proxy"
+  },
+  {
+   "full_name": "yatuk/tamga",
+   "url": "https://github.com/yatuk/tamga",
+   "description": "Open source LLM security proxy you run yourself: blocks, masks or routes personal data, secrets and prompt injection before they reach model APIs.",
+   "stars": 48,
+   "pushed_at": "2026-12-25T06:28:01Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.831,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "secrets injection proxy"
+  },
+  {
+   "full_name": "Reider85/OryaSecurity",
+   "url": "https://github.com/Reider85/OryaSecurity",
+   "description": "LLM Security Scanner \u2014 a protective inline proxy between your AI app and the LLM provider  Inspects incoming prompts for PII / secrets / prompt-injection, outgoing generations for leaks, returns an allow / block decision and a full report for SecOps.",
+   "stars": 12,
+   "pushed_at": "2026-12-22T08:07:01Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.818,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "secrets injection proxy"
+  },
+  {
+   "full_name": "Prescott-Data/jarviscore-framework",
+   "url": "https://github.com/Prescott-Data/jarviscore-framework",
+   "description": "JarvisCore is a runtime where AI agents operate as a fleet of equal peers. Agents discover one another by capability, execute tasks from a shared ledger, and authenticate to every external service through a zero-trust broker, never with their own keys.",
+   "stars": 127,
+   "pushed_at": "2026-11-30T07:36:38Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.803,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "service capability broker"
+  },
+  {
+   "full_name": "nirholas/agent-guard",
+   "url": "https://github.com/nirholas/agent-guard",
+   "description": "Zero-dependency local egress proxy for always-on AI agents: encrypted API key vault, prompt-injection scanner, secret-leak blocker, hash-chained audit log and kill switch. Node.js, MIT.",
+   "stars": 5,
+   "pushed_at": "2026-12-12T19:44:45Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.792,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "secrets injection proxy"
+  },
+  {
+   "full_name": "ikkun1222/trustless",
+   "url": "https://github.com/ikkun1222/trustless",
+   "description": "Credential Broker CLI for AI agents: zero-knowledge secret injection (pass/bitwarden), subprocess run injection, integrated DLP with pattern rules, OAuth refresh, structured audit logs. Zero-dependency single binary.",
+   "stars": 4,
+   "pushed_at": "2026-12-17T00:18:36Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.789,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "secrets injection proxy"
+  },
+  {
+   "full_name": "The-Pulse-Engine/API-Cupboard",
+   "url": "https://github.com/The-Pulse-Engine/API-Cupboard",
+   "description": "A local API cupboard for your laptop. Store all API keys once in the OS keychain and use them in any project through env injection or a localhost proxy. No .env files. Go, single binary, Windows and Linux.",
+   "stars": 2,
+   "pushed_at": "2026-12-23T09:11:48Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.779,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "secrets injection proxy"
+  },
+  {
+   "full_name": "kahramanemir/Vallum",
+   "url": "https://github.com/kahramanemir/Vallum",
+   "description": "Security boundary CLI proxy between AI coding agents and your shell \u2014 redacts secrets, neutralizes prompt injection, wraps untrusted terminal output, and audits every command. Single Rust binary.",
+   "stars": 8,
+   "pushed_at": "2026-09-07T19:46:31Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.744,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "secrets injection proxy"
+  },
+  {
+   "full_name": "SleuthCo/clawshield-public",
+   "url": "https://github.com/SleuthCo/clawshield-public",
+   "description": "Security proxy for AI agents. Scans every message for prompt injection, PII, and secrets. Defense-in-depth: Go proxy + iptables firewall + eBPF kernel monitor. YAML policy engine, audit logging, 5 AI agents with RAG knowledge bases.",
+   "stars": 133,
+   "pushed_at": "2026-03-26T20:29:39Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.743,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "secrets injection proxy"
+  },
+  {
+   "full_name": "kittensecteam/injectionwall",
+   "url": "https://github.com/kittensecteam/injectionwall",
+   "description": "Open-source firewall for LLM apps: blocks prompt injection, secret leaks & rogue tool calls. Drop-in proxy, zero dependencies.",
+   "stars": 10,
+   "pushed_at": "2026-12-06T07:29:10Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.723,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": null,
+   "query": "secrets injection proxy"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

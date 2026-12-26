@@ -1,0 +1,23 @@
+{'covered': 11, 'partial': 29, 'missing': 15} facts 55 image-copyleft 27 of 101 ubuntu-ref 37 svc-copyleft 22
+LICCHECK rows=55 facts_in_rows=434 errors=0 rows_without_licence=0
+UNVERIFIED parts (rows): caddy(2), code-server(1), headscale(1), incus(4), noca-services(4), tailscale(1)
+liccheck exit=0
+CAUGHT wrong line (50 errors)
+CAUGHT swapped licence (50 errors)
+CAUGHT fact removed (1 errors)
+CAUGHT summary file cited (15 errors)
+CAUGHT no line number (5 errors)
+CAUGHT saved copy passed off as clone (15 errors)
+CAUGHT missing file (2 errors)
+CAUGHT empty cell (1 errors)
+SELFTEST 8/8
+--- previous master (E0018)
+LICCHECK rows=55 facts_in_rows=0 errors=55 rows_without_licence=55
+19 rows -> BLOCKED=0
+with NOCA service archives -> BLOCK noca-service-archives     service LicenseRef-outbound-not-established      no recorded licence | BLOCKED=1
+LINT rows=55 features=55 covered=11 partial=29 missing=15 errors=0
+partial  languages      Languages: English, Arabic right to left, Russian, Ukrainian, Spanish  [AgentVerse-OS/desktop/src/lib/i18n/define.ts:4]
+missing  operability    Every app fully operable by asking AURORA and by voice  [AgentVerse-OS/cloudd/src/api.rs:168; AgentVerse-OS/cloudd/src/api.rs:298; AgentVerse-OS/cloudd/src/config.rs:135; AgentVerse-OS/cloudd/src/config.rs:136; ev/reuse/operability.json]
+partial  search         One search over messages, meetings, files, artifacts, people, and jobs  [buzz/crates/buzz-search/src/lib.rs:175; AgentVerse-OS/cloudd/src/api.rs:167; AgentVerse-OS/agents/src/main.rs:152]
+partial  models         Local models by default; cloud only for unclassified work, labelled, p  [AgentVerse-OS/cloudd/src/api.rs:196; AgentVerse-OS/cloudd/src/api.rs:198; AgentVerse-OS/store/ollama-cpu/manifest.yaml:23]
+GAPS covered=11 partial=29 missing=15

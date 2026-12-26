@@ -1,0 +1,161 @@
+{
+ "id": "ask",
+ "clones": [],
+ "queries": [
+  "agent chat workspace",
+  "ai assistant self-hosted"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "khoj-ai/khoj",
+   "url": "https://github.com/khoj-ai/khoj",
+   "description": "Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)",
+   "stars": 38543,
+   "pushed_at": "2026-12-20T06:51:54Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "ai assistant self-hosted"
+  },
+  {
+   "full_name": "agentscope-ai/QwenPaw",
+   "url": "https://github.com/agentscope-ai/QwenPaw",
+   "description": "Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.",
+   "stars": 38747,
+   "pushed_at": "2026-12-25T08:35:23Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.995,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "ai assistant self-hosted"
+  },
+  {
+   "full_name": "zeroclaw-labs/zeroclaw",
+   "url": "https://github.com/zeroclaw-labs/zeroclaw",
+   "description": "Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform \u2014 deploy anywhere, swap anything \ud83e\udd80",
+   "stars": 33911,
+   "pushed_at": "2026-12-25T11:15:36Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.995,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "ai assistant self-hosted"
+  },
+  {
+   "full_name": "nanocoai/nanoclaw",
+   "url": "https://github.com/nanocoai/nanoclaw",
+   "description": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.",
+   "stars": 31352,
+   "pushed_at": "2026-12-25T19:35:34Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.995,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "ai assistant self-hosted"
+  },
+  {
+   "full_name": "EKKOLearnAI/ekko-studio",
+   "url": "https://github.com/EKKOLearnAI/ekko-studio",
+   "description": "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and visual workflows, available on desktop and the web.",
+   "stars": 12141,
+   "pushed_at": "2026-12-25T22:39:28Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.992,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "agent chat workspace"
+  },
+  {
+   "full_name": "TencentCloud/Octop",
+   "url": "https://github.com/TencentCloud/Octop",
+   "description": "A smarter, self-hosted AI assistant \u2014 multi-user, multi-agent.",
+   "stars": 14021,
+   "pushed_at": "2026-12-25T18:28:09Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.992,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "ai assistant self-hosted"
+  },
+  {
+   "full_name": "CherryHQ/cherry-studio",
+   "url": "https://github.com/CherryHQ/cherry-studio",
+   "description": "Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.",
+   "stars": 54820,
+   "pushed_at": "2026-12-26T00:22:10Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.988,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "TypeScript",
+   "query": "agent chat workspace"
+  },
+  {
+   "full_name": "macro-inc/macro",
+   "url": "https://github.com/macro-inc/macro",
+   "description": "Macro is a unified workspace for teams: email, chat, docs, tasks, agents, calls, and CRM \u2014 @-linked together with shared AI memory.",
+   "stars": 7206,
+   "pushed_at": "2026-12-24T03:15:52Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.986,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Rust",
+   "query": "agent chat workspace"
+  },
+  {
+   "full_name": "holaboss-ai/holaOS",
+   "url": "https://github.com/holaboss-ai/holaOS",
+   "description": "Open-source agentic workspace enterprises can make their own. Connect the systems you already run \u2014 100+ integrations, MCP, chat tools, apps, browser, local files \u2014 with shared memory. Any agent (Claude Code, Codex), any model, or BYOK. Set up in clicks, not months. Local-first: your data never leaves your machines.",
+   "stars": 11255,
+   "pushed_at": "2026-11-21T09:09:49Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.984,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "agent chat workspace"
+  },
+  {
+   "full_name": "outsourc-e/hermes-workspace",
+   "url": "https://github.com/outsourc-e/hermes-workspace",
+   "description": "Native web workspace for Hermes Agent \u2014 chat, terminal, memory, skills, inspector. Free and MIT. From the maker of Aurora: https://getaurora.app",
+   "stars": 6906,
+   "pushed_at": "2026-12-04T22:03:49Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.975,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "agent chat workspace"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

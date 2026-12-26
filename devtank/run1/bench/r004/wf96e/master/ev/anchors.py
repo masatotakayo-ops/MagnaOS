@@ -1,0 +1,23 @@
+# feature | capability | path (from bench clones root) | regex that must match ONE enforcing code line
+A = [
+("people","identity: key pair is generated","buzz/crates/buzz-admin/src/main.rs",r"Command::GenerateKey =>",r"let keys = Keys::generate\(\);"),
+("people","identity: relay rejects an event with a bad signature","buzz/crates/buzz-relay/src/handlers/ingest.rs",None,r"spawn_blocking\(move \|\| verify_event\("),
+("people","direct messages: relay opens a DM","buzz/crates/buzz-relay/src/handlers/command_executor.rs",None,r"^async fn handle_dm_open\("),
+("people","direct messages: 9 people cap, caller included","buzz/crates/buzz-relay/src/handlers/command_executor.rs",None,r"if people > MAX_DM_PEOPLE \{"),
+("groups","create group","buzz/crates/buzz-relay/src/handlers/side_effects.rs",None,r"^async fn handle_create_group\("),
+("groups","add member: checked","buzz/crates/buzz-relay/src/handlers/ingest.rs",None,r"side_effects::validate_put_user\("),
+("groups","add member: stored","buzz/crates/buzz-relay/src/handlers/side_effects.rs",None,r"^pub\(crate\) async fn persist_put_user\("),
+("groups","remove member","buzz/crates/buzz-relay/src/handlers/ingest.rs",None,r"side_effects::persist_remove_user\("),
+("groups","roles: owner, admin, member, guest, bot, writer","buzz/crates/buzz-core/src/channel.rs",None,r"^pub enum MemberRole \{"),
+("agents","agent add policy (anyone, owner_only, nobody) enforced","buzz/crates/buzz-relay/src/handlers/channel_authz.rs",None,r"^pub fn decide_channel_add_policy\("),
+("agents","agent add policy default is anyone","buzz/migrations/0001_initial_schema.sql",None,r"channel_add_policy\s+channel_add_policy NOT NULL DEFAULT 'anyone'"),
+("agents","agent is linked to an owner key","buzz/crates/buzz-relay/src/api/mod.rs",None,r"\.set_agent_owner_for_authorization\(scope, agent"),
+("agents","owner attestation for an agent key is verified","buzz/crates/buzz-sdk/src/nip_oa.rs",None,r"^pub fn verify_auth_tag\("),
+("agents","member role bot exists","buzz/crates/buzz-core/src/channel.rs",None,r'Self::Bot => "bot",'),
+('people','profile event is applied','buzz/crates/buzz-relay/src/handlers/side_effects.rs',None,r"0 => handle_kind0_profile\("),
+('people','presence is stored','buzz/crates/buzz-relay/src/handlers/event.rs',None,r"\.set_presence\(&conn\.tenant"),
+('groups','threads: reply stored with thread metadata','buzz/crates/buzz-relay/src/handlers/ingest.rs',None,r"\.insert_event_with_thread_metadata\("),
+('groups','canvas write path','buzz/crates/buzz-relay/src/handlers/ingest.rs',None,r"if kind_u32 == KIND_CANVAS \{"),
+('groups','forum votes handled','buzz/crates/buzz-relay/src/handlers/ingest.rs',None,r"if kind_u32 == KIND_FORUM_VOTE \{"),
+('agents','agent presence set by owner','buzz/crates/buzz-relay/src/handlers/event.rs',None,r"^async fn set_agent_presence\("),
+]

@@ -1,0 +1,7 @@
+non-covered rows: 44; entries: 74; errors: 0
+best interface = public: 37 activity admincenter agents airgap artifacts ask autonomy budgets channels compliance decide deskagent desktops devices engines evolve groups identity inbox ledger meetings models network opcap operability passwords people personal safety search settings setup teach voice wall widgets workspace
+best interface = app: 1 calendar
+best interface = doc: 1 orgchart
+best interface = internal: 3 fidelity languages scapes
+best interface = none: 2 events integrations
+AgentVerse route entries behind proxy: 35

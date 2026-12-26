@@ -1,0 +1,58 @@
+{
+ "cell": "c001",
+ "round": 3,
+ "role": "PRED",
+ "genome": [
+  {
+   "line": "Test every checker on planted defects, and state the defects it misses (dead branch, early return) beside its count.",
+   "from": "E0001"
+  },
+  {
+   "line": "Require an acting line inside the handler or callee body; a declaration or comment match is a failed proof, so read each resolved line.",
+   "from": "E0007"
+  },
+  {
+   "line": "Read the code that acts against the feature's own words; it moved two 'covered' rows (wall, desktop agent) to partial.",
+   "from": "E0006"
+  },
+  {
+   "line": "In browser acceptance tests, wait for the page to settle and use a fresh context per case, or results change between runs.",
+   "from": "E0012"
+  }
+ ],
+ "read": [
+  "E0001",
+  "E0005",
+  "E0006",
+  "E0007",
+  "E0008",
+  "E0009",
+  "E0010",
+  "E0011",
+  "E0012"
+ ],
+ "candidates": [
+  {
+   "kind": "forecast",
+   "title": "MASTER: 11-29-15 matrix, rerunnable proofs, and acceptance tests",
+   "statement": "The merged G1 matrix is 11 covered, 29 partial, 15 missing: wall and deskagent drop from covered because NOCA's dashboard lists only VM records on loopback and Freefall's brain is local, and all 11 covered rows now pass a route-to-acting-line proof that catches 6 of 6 planted defects (misses dead branches and early returns). Forecast for acceptance: on the mockup today all 55 screens open, but one plain sentence per feature reaches the screen or does the act for only 13 of 55, so asking is the weakest link. Licences: livekit-local-inference is a hard dependency (sellable with model-licence duties), silo is AGPL-3.0 as a separate service, and Buzz's redis:7-alpine must be pinned to 7.2 or replaced by Valkey before sale.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r003/w0563/MASTER.md",
+    "how_to_check": "From run1: python3 -B bench/r003/w0563/build.py; python3 -B bench/r003/w0563/proofs.py; python3 -B bench/r003/w0563/plant.py; python3 -B bench/r001/wd07f/matrixlint.py bench/spec/features.json bench/r003/w0563/MASTER.md; node bench/r003/w0563/accept.js (about 140 s)"
+   },
+   "builds_on": [
+    "E0009",
+    "E0007",
+    "E0008",
+    "E0010",
+    "E0011",
+    "E0012"
+   ],
+   "challenges": [
+    "E0009"
+   ]
+  }
+ ],
+ "note": "Closed in the master: slot 5 and all 4 trunk slots. Next: capability cards for one adopted route behind the role proxy, then journeys J1 and J4; run gapfind with --roots."
+}

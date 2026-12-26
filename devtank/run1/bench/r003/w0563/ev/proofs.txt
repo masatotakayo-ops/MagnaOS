@@ -1,0 +1,74 @@
+PASS projects: 4/4 lines
+    AgentVerse-OS/cloudd/src/api.rs:135: .route("/projects/{name}/workspace/start", post(workspace_start))
+    AgentVerse-OS/cloudd/src/api.rs:397: async fn workspace_start(State(s): State<Service>, Path(name): Path<String>) -> R<ProjectView> { Ok(Json(detac
+    AgentVerse-OS/cloudd/src/service.rs:540: Some(v) => self.coder.build_on_version(id, transition, v, &self.rich_params(&st)).await?,
+    AgentVerse-OS/templates/incus/main.tf:326: image   = data.coder_parameter.image.value
+PASS files: 7/7 lines
+    AgentVerse-OS/cloudd/src/api.rs:274: .route("/files/{root}/list", get(files_list))
+    AgentVerse-OS/cloudd/src/api.rs:989: Ok(Json(s.file_list(&root, q.path.as_deref().unwrap_or("")).await?))
+    AgentVerse-OS/cloudd/src/files.rs:102: for p in self.store.list_projects()? {
+    AgentVerse-OS/cloudd/src/files.rs:135: for e in std::fs::read_dir(&dir)? {
+    AgentVerse-OS/cloudd/src/files.rs:151: let out = self.incus.exec(&inst, &["sh", "-c", &format!("cd '{}' && for f in .* *; do [ \"$f\" = . ] || [ \"$f
+    AgentVerse-OS/cloudd/src/api.rs:277: .route("/files/{root}/upload", post(files_upload))
+    AgentVerse-OS/cloudd/src/files.rs:196: std::fs::write(&p, content)?;
+PASS terminal: 7/7 lines
+    AgentVerse-OS/cloudd/src/api.rs:155: .route("/projects/{name}/ptys/{id}/ws", get(pty_ws))
+    AgentVerse-OS/cloudd/src/api.rs:498: agentd_ws(&s, &name, &format!("/v1/ptys/{id}/ws"), ws).await
+    AgentVerse-OS/cloudd/src/api.rs:552: Ok(ws.on_upgrade(move |sock| pty_relay(sock, upstream)))
+    AgentVerse-OS/agentd/src/main.rs:116: .route("/v1/ptys", get(pty_list).post(pty_create))
+    AgentVerse-OS/agentd/src/main.rs:344: let p = PtySession::spawn(PtyOpts { cmd, cwd, cols: b.cols.max(10), rows: b.rows.max(4), title, env, session: 
+    AgentVerse-OS/agentd/src/pty.rs:74: let pair = pty.openpty(PtySize { rows: opts.rows, cols: opts.cols, pixel_width: 0, pixel_height: 0 }).context(
+    AgentVerse-OS/agentd/src/pty.rs:90: let child = pair.slave.spawn_command(cmd).with_context(|| format!("запуск {:?}", opts.cmd))?;
+PASS vscode: 2/2 lines
+    AgentVerse-OS/templates/incus/main.tf:208: source   = "registry.coder.com/coder/code-server/coder"
+    AgentVerse-OS/templates/incus/main.tf:210: agent_id = coder_agent.main.id
+PASS mcp: 8/8 lines
+    AgentVerse-OS/cloudd/src/api.rs:168: .route("/projects/{name}/mcp", get(project_mcp).post(project_mcp_set))
+    AgentVerse-OS/cloudd/src/api.rs:711: async fn project_mcp_set(State(s): State<Service>, Path(name): Path<String>, Json(body): Json<serde_json::Valu
+    AgentVerse-OS/agentd/src/main.rs:128: .route("/v1/mcp", get(mcp_get).post(mcp_set))
+    AgentVerse-OS/agentd/src/main.rs:757: mcp::save(b.servers).await.map(Json).map_err(ApiError::BadRequest)
+    AgentVerse-OS/agentd/src/mcp.rs:122: std::fs::write(path(), serde_json::to_vec_pretty(&f).unwrap_or_default()).map_err(|e| format!("запись {}: {e}"
+    AgentVerse-OS/agentd/src/mcp.rs:124: let jobs: Vec<(&'static str, String)> = ["claude", "codex", "gemini"].iter().filter_map(|e| script_for(e, &sta
+    AgentVerse-OS/agents/src/main.rs:124: .route("/agents/api/skills", get(skills::list).post(skills::create))
+    AgentVerse-OS/agents/src/skills.rs:146: all.push(s.clone()); save(&app, &all)?;
+PASS store: 6/6 lines
+    AgentVerse-OS/cloudd/src/api.rs:242: .route("/apps/{name}/install", post(install_app))
+    AgentVerse-OS/cloudd/src/api.rs:416: async fn install_app(State(s): State<Service>, Path(name): Path<String>) -> R<AppView> { Ok(Json(detached(asyn
+    AgentVerse-OS/cloudd/src/service.rs:863: self.komodo.deploy(name).await?;
+    AgentVerse-OS/cloudd/src/appdata.rs:341: self.redeploy(name).await?;
+    AgentVerse-OS/cloudd/src/service.rs:1870: self.redeploy(consumer).await?;
+    AgentVerse-OS/cloudd/src/backup.rs:361: run("rsync", &["-a", "--delete", &format!("{}/", src.display()), &format!("{}/", live.display())]).await?;
+    store manifests counted: 978
+PASS gate: 5/5 lines
+    AgentVerse-OS/cloudd/src/api.rs:137: .route("/projects/{name}/grants", post(grant))
+    AgentVerse-OS/cloudd/src/api.rs:407: async fn grant(State(s): State<Service>, Path(name): Path<String>, Json(b): Json<GrantBody>) -> R<ProjectView>
+    AgentVerse-OS/cloudd/src/service.rs:1110: self.render_gate(&st).await?;
+    AgentVerse-OS/cloudd/src/service.rs:492: let text = gate::render_caddyfile(&st.name, &routes);
+    AgentVerse-OS/cloudd/src/gate.rs:47: out.push_str("http:// {\n  respond \"no grant\" 403\n}\n");
+PASS workers: 5/5 lines
+    NOCA/internal/openshell/runtime.go:927: args := []string{"sandbox", "create", "--name", id, "--from", fromPath, "--policy", policyPath, "--no-tty", "-
+    NOCA/internal/openshell/runtime.go:652: cmd := exec.CommandContext(ctx, binary, args...)
+    NOCA/agent/src/noca_agent/orchestrator.py:1075: approval_required=lambda tool, args: not approve_tools and needs_approval(tool, args))
+    NOCA/internal/vmdashboard/server.go:55: s.mux.HandleFunc("/api/vms", s.handleVMs)
+    NOCA/internal/vmdashboard/server.go:57: s.mux.Handle("/ws/vm", s.proxy.Handler(s.store))
+PASS flows: 7/7 lines
+    AgentVerse-OS/agents/src/main.rs:130: .route("/agents/api/routines/{id}/run", axum::routing::post(routines::routine_run))
+    AgentVerse-OS/agents/src/routines.rs:1235: let run = launch(&app, Some(&r), &a, &prompt, "manual", HashMap::new()).await?;
+    AgentVerse-OS/agents/src/routines.rs:643: let created = match app.core_post(&format!("/projects/{}/sessions", agent.workspace), &body).await {
+    AgentVerse-OS/agents/src/main.rs:136: .route("/agents/api/hooks/{token}", axum::routing::post(routines::hook))
+    AgentVerse-OS/agents/src/routines.rs:1270: let run = launch(&app, Some(&r), &a, &r.prompt, "webhook", HashMap::from([("payload", payload)])).await?;
+    AgentVerse-OS/agents/src/routines.rs:1022: for due in due_schedules(routines, tz, last, at) {
+    AgentVerse-OS/agents/src/routines.rs:1066: if routines.iter().any(|r| r.enabled && r.trigger.kind == "event") {
+PASS updates: 5/5 lines
+    AgentVerse-OS/cloudd/src/api.rs:292: .route("/updates/apply", post(updates_apply))
+    AgentVerse-OS/cloudd/src/api.rs:1197: async fn updates_apply(State(s): State<Service>, Json(b): Json<crate::updates::ApplyBody>) -> R<crate::updates
+    AgentVerse-OS/cloudd/src/updates.rs:575: std::fs::rename(&tmp, &bin).with_context(|| format!("замена {}", bin.display()))?;
+    AgentVerse-OS/cloudd/src/api.rs:293: .route("/updates/rollback", post(updates_rollback))
+    AgentVerse-OS/cloudd/src/updates.rs:594: std::fs::rename(&tmp, &bin)?;
+PASS backups: 5/5 lines
+    AgentVerse-OS/cloudd/src/api.rs:262: .route("/backups/run", post(backups_run))
+    AgentVerse-OS/cloudd/src/api.rs:1174: async fn backups_run(State(s): State<Service>) -> R<serde_json::Value> { Ok(Json(detached(async move { s.backu
+    AgentVerse-OS/cloudd/src/backup.rs:229: let name = snapshot_of(DATASETS, kind).await?;
+    AgentVerse-OS/cloudd/src/backup.rs:239: match self.restic_backup(&name, kind, &cfg).await {
+    AgentVerse-OS/cloudd/src/backup.rs:148: for ds in datasets { run("zfs", &["snapshot", "-r", &format!("{ds}@{name}")]).await?; }
+covered rows: 11, failed: 0

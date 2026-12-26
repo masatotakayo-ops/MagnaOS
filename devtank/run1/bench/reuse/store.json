@@ -1,0 +1,161 @@
+{
+ "id": "store",
+ "clones": [],
+ "queries": [
+  "self-hosted app store",
+  "homelab app catalog"
+ ],
+ "fetched": "2026-12-26 00:26",
+ "results": [
+  {
+   "full_name": "DuarteSantos8/openGym",
+   "url": "https://github.com/DuarteSantos8/openGym",
+   "description": "Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone.",
+   "stars": 27702,
+   "pushed_at": "2026-12-25T19:00:06Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.997,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "JavaScript",
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "getumbrel/umbrel",
+   "url": "https://github.com/getumbrel/umbrel",
+   "description": "An elegant home server OS. Run AI agents, store your files, backup your photos, and do more with over 400 apps in the Umbrel App Store.",
+   "stars": 12763,
+   "pushed_at": "2026-12-24T10:34:44Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.993,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "AltanS/collie",
+   "url": "https://github.com/AltanS/collie",
+   "description": "Herdr and Rex mobile app for Android and iPhone. ColliePWA shows Claude Code, Codex, OpenCode or pi on your phone: read the chat or the screen, reply by text or voice, get push alerts. Self-hosted PWA, no account, no app store. Herdr is fully supported; Rex, tmux and zellij are experimental.",
+   "stars": 1786,
+   "pushed_at": "2026-12-24T10:58:35Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.95,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "agentverse-os/AgentVerse-OS",
+   "url": "https://github.com/agentverse-os/AgentVerse-OS",
+   "description": "Personal cloud OS for a developer and their AI agents on a single server. One-command install on Ubuntu, then everything in the browser: a windowed desktop, isolated workspaces with VS Code, Claude Code and Codex, a store of 944 self-hosted apps, backups and updates. Access only via Tailscale, nothing exposed to the internet. Rust core, Svelte UI.",
+   "stars": 1408,
+   "pushed_at": "2026-11-26T17:11:38Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.933,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "WisdomSky/LinuxServer-AppStore",
+   "url": "https://github.com/WisdomSky/LinuxServer-AppStore",
+   "description": "A CasaOS and ZimaOS custom Appstore containing over 100+ LinuxServer.io images.",
+   "stars": 456,
+   "pushed_at": "2026-12-20T16:05:53Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.914,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": null,
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "appflare/appflare",
+   "url": "https://github.com/appflare/appflare",
+   "description": "An app store for your Cloudflare account: install and update apps in your own account",
+   "stars": 277,
+   "pushed_at": "2026-12-11T08:41:24Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.894,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "hyperion-cs/appleseum",
+   "url": "https://github.com/hyperion-cs/appleseum",
+   "description": "The apps you need are here. Even apps missing from the App Store and your \"purchases\" \u2014 install them on iPhone/iPad without a cable.",
+   "stars": 223,
+   "pushed_at": "2026-12-25T16:40:32Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.894,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "xuelinger2333/flutter_patcher",
+   "url": "https://github.com/xuelinger2333/flutter_patcher",
+   "description": "Open-source, self-hosted over-the-air (OTA) hotfix tool for Flutter (Android & iOS). Ship critical bug fixes directly from your own servers or CDN without waiting for app store reviews.",
+   "stars": 162,
+   "pushed_at": "2026-12-25T12:27:15Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.878,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Dart",
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "dsm5e/aso-tracker",
+   "url": "https://github.com/dsm5e/aso-tracker",
+   "description": "Self-hosted open-source App Store toolkit for indie iOS devs \u2014 keyword tracking, AI screenshot generation, PPO experiments, and UGC video pipeline.",
+   "stars": 152,
+   "pushed_at": "2026-10-02T03:18:21Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.843,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "self-hosted app store"
+  },
+  {
+   "full_name": "wwwescape/VideoGameTrackarr",
+   "url": "https://github.com/wwwescape/VideoGameTrackarr",
+   "description": "A self-hosted web app for tracking your video game collection: what you own, what you want, what you're playing, and how it's going. IGDB catalog, Steam library and wishlist sync, wishlist sale alerts (IsThereAnyDeal, PlatPrices), and in-browser play for games you own.",
+   "stars": 60,
+   "pushed_at": "2026-12-25T05:47:49Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.841,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "homelab app catalog"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

@@ -1,0 +1,43 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 0.5,
+  "V5": 0.5,
+  "V6": 1
+ },
+ "reran": [
+  {
+   "entry": "E0009",
+   "what": "gapfind.py matrix on bench/r002/wf2fd/MASTER.md in place, plus my own awk count of status cells",
+   "got": "13 covered, 27 partial, 15 missing both ways (a copy without out/refs.txt beside it gives 0 covered, 40 partial)"
+  },
+  {
+   "entry": "E0009",
+   "what": "copy of gate_spike.sh (gate.rs renderer compiled verbatim with rustc)",
+   "got": "2 granted routes, default 403, CHECKS PASSED"
+  },
+  {
+   "entry": "E0009",
+   "what": "copy of noca_approval.sh (NOCA tests/test_controls.py, scripted model)",
+   "got": "42 passed, 11 subtests passed"
+  },
+  {
+   "entry": "E0009",
+   "what": "awk over MASTER rows: partial or missing rows whose component column names no AURORA service",
+   "got": "6 of 42 (people, groups, channels, devices, network, widgets)"
+  },
+  {
+   "entry": "E0009",
+   "what": "sed of 7 cited Buzz lines and 7 cited NOCA and OpenShell lines, and LICENSE heads of the 10 clones",
+   "got": "14 of 14 lines show the claimed code; 10 of 10 licences Apache-2.0 or MIT"
+  }
+ ],
+ "open_questions": [
+  "In the master gap matrix, six rows that are not covered (people, groups, channels, devices, network, widgets) list only an adopted component and no AURORA service. For each, name the AURORA service that closes the stated gap and the exact adopted interface (route, event kind, rpc, or env line, with path:line in the bench clones) it calls, and confirm the line by sed output saved to a file.",
+  "Of 13 rows marked covered, only gate, workers, deskagent, and store have a command a checker can rerun; projects, files, terminal, vscode, mcp, wall, flows, updates, and backups rest on cited lines alone. Write one short script per row (or one script for all) that, from the bench clones, prints a number proving the route or behaviour exists (for example route handler bodies, not only declarations), save its output, and downgrade any row the script cannot support.",
+  "The matrix maps AURORA Groups to Buzz create group (kind 9007), yet Buzz's channel type 'group' refuses agents (groups.rs:51,331), Buzz caps a DM at 9 people including the caller while the mockup allows 9 others, agents default to add policy 'anyone', and no owner foreign key exists. Decide from source how groups, DMs, and agent members must map onto Buzz (channels, kinds, policies), cite path:line for each, and state the resulting status of the people, agents, and groups rows.",
+  "Settle the open licence facts with evidence from the clones or fetched upstream files: is livekit-local-inference (LiveKit Model License) a hard install dependency of livekit-agents or optional, and can AURORA ship meetings without it; what licence does Buzz's pgsty/silo image carry and which Redis version does Buzz pin. Cite manifest lines or saved fetches, and say for each whether AURORA can sell its bundle as is."
+ ]
+}

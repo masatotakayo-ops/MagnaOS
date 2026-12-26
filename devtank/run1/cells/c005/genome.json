@@ -1,10 +1,18 @@
 [
  {
-  "line": "State a boundary as a default-deny rule that fails the build on anything unclassified, not as a list of known bad items.",
+  "line": "Make the contract's input classes closed enums with an explicit Unknown that is refused, so anything unclassified fails.",
   "from": "E0005"
  },
  {
-  "line": "Prefer a supported seam (env, API, process) over a fork, and write down what the rule does not cover.",
+  "line": "Use a supported seam (env, signed event, API), and say which clients can bypass it: only rules the adopted server enforces are hard.",
   "from": "E0005"
+ },
+ {
+  "line": "Test a law against the adopted code itself: compile its pure decision functions verbatim with rustc, no crates needed.",
+  "from": "E0005"
+ },
+ {
+  "line": "Record exceptions beside the rule (what it does not cover), so the gap is a row, not a surprise.",
+  "from": "E0011"
  }
 ]

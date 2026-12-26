@@ -1,0 +1,1 @@
+Resume the Thinktank Cell Swarm run at /home/user/MagnaOS/devtank/run1 with the thinktank-cell-swarm skill. First read /home/user/MagnaOS/devtank/run1/HANDOVER.md in full and do what its section 1 says, in order. Do not ask the user anything that file answers. Run to the end as its standing orders say.

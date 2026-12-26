@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 0,
- "round": 2,
- "gate_round": 2,
- "phase": "score",
+ "round": 4,
+ "gate_round": 1,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -52,18 +52,48 @@
    "retired": 0,
    "score": 50.0,
    "explore": false
+  },
+  {
+   "round": 2,
+   "gate": "G1",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 3,
+    "THEO": 1,
+    "PRED": 0
+   },
+   "accepted": 6,
+   "rejected": 0,
+   "retired": 1,
+   "score": 83.3,
+   "explore": false
+  },
+  {
+   "round": 3,
+   "gate": "G1",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 1,
+    "PRED": 1
+   },
+   "accepted": 6,
+   "rejected": 0,
+   "retired": 1,
+   "score": 100.0,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "7eb9e505a286ca28",
  "open_questions": [
-  "Licences are settled only for AgentVerse. Open the LICENSE file and package manifests of NOCA, OpenShell, Freefall, Skyfall, Hover, Buzz, LiveKit server, LiveKit agents, and Tauri in the bench clones. NOCA and OpenShell LICENSE files begin with 'All rights reserved': read the full text and say whether commercial use is allowed. Name every copyleft part (for example AGPL store apps such as OnlyOffice) and say whether using it would force AURORA's own code open.",
-  "The people, groups, and agents rows cite Buzz kind constants that show a profile kind and a group chat message kind, not the capability. Find Buzz source lines that show identity keys (key pairs or signed events), group membership (add or remove member, roles), and agents joining a group as members, and give path and line for each so a referee can open them.",
-  "Several partial and missing rows (inbox, calendar, decide, admincenter, and others) name an AURORA service but no adopted public interface it builds on, and some say 'absence only'. For every non-covered row, name the exact interface (route, API, event kind, or config) the service would use, with path and line, and carry in the authorization proxy finding for AgentVerse's unauthenticated cloudd and agents APIs.",
-  "The workers row cites only NOCA and OpenShell README lines and omits the approval pause. Find NOCA and OpenShell source (not only READMEs) that shows a task run inside a sandbox and a pause that waits for a person's approval, give path and line, and label what needs KVM or a GPU as not run here with the reason. Also settle the conflict on terminal, files, and gate: one audit says the 'not run here' label lacks a hardware reason there."
+  "ONE JOB for the merging cell: build a MASTER matrix in which every licence fact in every row cites the licence file or manifest line inside the bench clones (path:line), never only a summary file; do this for all nine adopted components, including LiveKit agents and Tauri, and for any copyleft part NOCA installs, and submit it as MASTER.",
+  "The desktop agent row must show the actual tool list each desktop agent exposes, read from source: find where Skyfall defines its MCP tools (look, click, type, scroll, press, drag, open, screenshot, stop) and where Freefall defines its message envelope, and cite each with path:line.",
+  "For the settings and Admin center rows, split each into what is already provided and what AURORA must write, naming Keycloak's part (realms, users, groups, roles, directory federation, admin REST API, from the Keycloak documentation if not cloned, marked as documentation) and AgentVerse's part, each with a citation.",
+  "Re-check eight rows at random against their cited lines and fix any row whose cited line does not show what the row claims; save the check script and its output in the master folder."
  ],
- "gate_fails": 0,
- "next_id": 13,
+ "gate_fails": 1,
+ "next_id": 19,
  "lab": {
   "G1": [
    {
@@ -109,22 +139,9 @@
   }
  ],
  "late": [],
- "_round_problems": [
-  "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ],
- "_settle": {
-  "accepted": [
-   "E0007",
-   "E0008",
-   "E0009",
-   "E0010",
-   "E0011",
-   "E0012"
-  ],
-  "rejected": [],
-  "killed": [
-   "E0003"
-  ],
-  "pruned": []
- }
+ "deferred_at": 2,
+ "deferred_why": "The master must carry every evidence file it cites inside its own folder, and every covered row must have a command a checker can rerun from the bench clones that prints proof; downgrade any row that cannot be proven. Also cite the reuse-first cache in run1/bench/reuse for every missing row and say which candidate, if any, could deliver it.",
+ "handover_round": 3,
+ "handovers": 1,
+ "lead_master": "E0013"
 }

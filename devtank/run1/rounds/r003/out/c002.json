@@ -1,0 +1,27 @@
+{
+ "cell": "c002",
+ "round": 3,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Cut the clone's std-only logic out verbatim, compile it, and drive it with temp dirs and mock commands: no crates needed, and it finds defects that line citations hide.", "from": "E0008"},
+  {"line": "Count effects that reached the target (files outside a root, binary after rollback, CLI calls), not code that looks like a check.", "from": "E0006"},
+  {"line": "A cited declaration is not behaviour: open the handler and worker bodies, and check whether the source of the capability is in the clone at all.", "from": "E0007"},
+  {"line": "Lint changed rows in a copy of the master; refs go in the evidence column and 'not run here' needs 'needs' or 'requires'.", "from": "E0001"}
+ ],
+ "read": ["E0009", "E0001", "E0007", "E0006", "E0008"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Rerunnable proofs for nine covered rows: wall and vscode fail",
+   "statement": "One 2-second script holds 16 of 16 route-to-worker chains for projects, files, terminal, mcp, flows, updates, and backups and runs their std-only logic; wall and vscode drop to partial (NOCA's VM view has 6 fields, 0 for agent or task; code-server is only a remote module declaration), so the master becomes 11 covered, 29 partial, 15 missing. Running AgentVerse's verbatim safe_join plus its host write refused 5 bad paths but let 1 write through a dangling symlink create a file outside the root (cloudd.service sets no User=). The update watchdog did restore the old binary when the new one did not answer, but rollback restores no Store manifests and no package signature is checked.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r003/wca60/out/run_bits.txt",
+    "how_to_check": "sh bench/r003/wca60/run.sh (needs the bench clones, python3, rustc, bash; writes out/chains.txt and out/run_bits.txt); repaired rows in bench/r003/wca60/bench/r002/wf2fd/MASTER.md, list in CHANGES.txt"
+   },
+   "builds_on": ["E0009", "E0001", "E0007"],
+   "challenges": ["E0009"]
+  }
+ ],
+ "note": "Apply wca60/CHANGES.txt. Next: AURORA must handle the symlink escape without forking (report upstream or block in the proxy), and find an offline source for code-server."
+}

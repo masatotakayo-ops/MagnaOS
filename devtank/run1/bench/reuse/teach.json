@@ -1,0 +1,163 @@
+{
+ "id": "teach",
+ "clones": [],
+ "queries": [
+  "record and replay automation",
+  "workflow recorder"
+ ],
+ "fetched": "2026-12-26 00:26",
+ "results": [
+  {
+   "full_name": "unkn0wn-root/resterm",
+   "url": "https://github.com/unkn0wn-root/resterm",
+   "description": "Terminal API client for HTTP, GraphQL, gRPC, WebSocket and SSE. Plain .http files you can diff and version, with scripted tests, workflows, mocks, recorder, and a CLI runner.",
+   "stars": 2024,
+   "pushed_at": "2026-12-25T22:55:14Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.957,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "workflow recorder"
+  },
+  {
+   "full_name": "fajaralekseev9/dxtory-pro",
+   "url": "https://github.com/fajaralekseev9/dxtory-pro",
+   "description": "Dxtory Pro comes from the desktop capture recorder line and targets gameplay recording on Windows, adding hardware-accelerated encoding and separate audio track capture for editing workflows.",
+   "stars": 393,
+   "pushed_at": "2026-12-24T15:30:38Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.912,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "workflow recorder"
+  },
+  {
+   "full_name": "video-db/bloom",
+   "url": "https://github.com/video-db/bloom",
+   "description": "An open source, agentic Loom alternative. Record locally, make recordings AI-ready, and run workflows on top",
+   "stars": 243,
+   "pushed_at": "2026-12-23T15:42:53Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.898,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "workflow recorder"
+  },
+  {
+   "full_name": "ligarsyam/mouse-recorder",
+   "url": "https://github.com/ligarsyam/mouse-recorder",
+   "description": "Mouse-Recorder: Windows Mouse Automation and Action Replay Tool",
+   "stars": 100,
+   "pushed_at": "2026-12-25T21:54:05Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.875,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "HTML",
+   "query": "record and replay automation"
+  },
+  {
+   "full_name": "Tort1k558/Camouflow",
+   "url": "https://github.com/Tort1k558/Camouflow",
+   "description": "Show a browser task once and it repeats on every profile. Free antidetect browser manager with an action recorder, AI agent, visual scenarios, proxies and a local API. Windows.",
+   "stars": 66,
+   "pushed_at": "2026-12-26T00:11:03Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.864,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "workflow recorder"
+  },
+  {
+   "full_name": "seehiong/blender-mcp-bridge",
+   "url": "https://github.com/seehiong/blender-mcp-bridge",
+   "description": "Automate Blender 3D modeling with AI via MCP \u2014 93 tools for modeling, sculpting, architecture/MEP, materials, and 3D-print prep. Includes Blender Studio: a visual record/replay session editor with a multi-provider AI assistant (Claude, Gemini, OpenRouter) \u2014 drive it from n8n, Claude Code, or standalone.",
+   "stars": 169,
+   "pushed_at": "2026-09-13T07:14:50Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.84,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "record and replay automation"
+  },
+  {
+   "full_name": "melgoldstein/agent-blackbox",
+   "url": "https://github.com/melgoldstein/agent-blackbox",
+   "description": "Local flight recorder for AI workflows: inspect tool calls, replay recorded evidence, and fork decisions from checkpoints.",
+   "stars": 38,
+   "pushed_at": "2026-11-12T17:04:10Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.829,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "workflow recorder"
+  },
+  {
+   "full_name": "NNazuna/nna-clicker",
+   "url": "https://github.com/NNazuna/nna-clicker",
+   "description": "Touch recorder & auto clicker for Android. Record taps and swipes, replay them with precise timing. No root, no internet, no trackers.",
+   "stars": 17,
+   "pushed_at": "2026-12-14T07:42:10Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.821,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Kotlin",
+   "query": "record and replay automation"
+  },
+  {
+   "full_name": "developer239/robot-cpp",
+   "url": "https://github.com/developer239/robot-cpp",
+   "description": "Mouse, keyboard and display automation.",
+   "stars": 30,
+   "pushed_at": "2026-11-11T11:37:15Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.82,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "C++",
+   "query": "record and replay automation"
+  },
+  {
+   "full_name": "BSY-shuo/FlowNote",
+   "url": "https://github.com/BSY-shuo/FlowNote",
+   "description": "Browser workflow recorder for Chrome/Edge on Windows. Record a demonstration once, add conditional branches, and turn it into a reusable Codex skill. Local-only storage, privacy first.",
+   "stars": 38,
+   "pushed_at": "2026-10-02T19:20:43Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.809,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "JavaScript",
+   "query": "workflow recorder"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

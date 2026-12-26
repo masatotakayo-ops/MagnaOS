@@ -1,0 +1,9 @@
+E0009 (evidence moved into ev/): LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+E0007: LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+E0008: LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+E0010: LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+slot 3 mapping: LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+slot 1 services: LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+E0012 interfaces: LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+reuse-first: LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+covered proofs: LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0

@@ -1,0 +1,165 @@
+{
+ "id": "admincenter",
+ "clones": [
+  "run1/bench/reuse/repos/hasinhayder__tyro-dashboard"
+ ],
+ "queries": [
+  "admin console identity",
+  "user management dashboard"
+ ],
+ "fetched": "2026-12-25 23:57",
+ "results": [
+  {
+   "full_name": "hasinhayder/tyro-dashboard",
+   "url": "https://github.com/hasinhayder/tyro-dashboard",
+   "description": "Powerful and feature-rich dashboard for Laravel 13 and 12. Comes with complete authentication, user management, roles and privilege management, media management and dynamic CRUD",
+   "stars": 567,
+   "pushed_at": "2026-12-23T08:06:26Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.921,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Blade",
+   "query": "user management dashboard"
+  },
+  {
+   "full_name": "hhftechnology/crowdsec_manager",
+   "url": "https://github.com/hhftechnology/crowdsec_manager",
+   "description": "A web-based and mobile management interface and dashboard for CrowdSec security stack with Pangolin integration and multi proxy support- caddy, NPM, etc. This project replaces the bash script with a modern, user-friendly ShadcnUI built with Go and React.",
+   "stars": 602,
+   "pushed_at": "2026-11-09T08:19:33Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.896,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "user management dashboard"
+  },
+  {
+   "full_name": "mmtaee/ocserv-dashboard",
+   "url": "https://github.com/mmtaee/ocserv-dashboard",
+   "description": "A complete and easy-to-install OpenConnect VPN server (ocserv) with a modern web-based dashboard for managing users, groups, and server settings. Includes user statistics, usage monitoring, and automated account expiration management.",
+   "stars": 286,
+   "pushed_at": "2026-11-19T20:54:55Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.885,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "user management dashboard"
+  },
+  {
+   "full_name": "Hazrat-Ali9/Bank-Management-Frontend",
+   "url": "https://github.com/Hazrat-Ali9/Bank-Management-Frontend",
+   "description": "\ud83c\udfe6 Bank Management\ud83c\udf4aModern UI Smart \ud83c\udf4eBanking Solutions \ud83d\ude80User Dashboard \ud83c\udf4f Account Overview \ud83e\udd6dTransactions Transfers \ud83c\udf5f secure authentication \ud83c\udf53role-based access\ud83e\uddc5and real time \ud83d\ude82 updates account \ud83c\udfd8 balance transaction \ud83d\ude92 history and \u26ea spending insights \ud83d\udc92 digital banking \ud83c\udfed with a powerful \ud83d\udd4d frontend interface\ud83c\udfec",
+   "stars": 97,
+   "pushed_at": "2026-12-18T03:54:31Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.871,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "HTML",
+   "query": "user management dashboard"
+  },
+  {
+   "full_name": "neatlogic/neatlogic-itom-all",
+   "url": "https://github.com/neatlogic/neatlogic-itom-all",
+   "description": "NeatLogic is a progressive ITOM platform offering ITOM solutions for users of various types and sizes. It includes features like ITSM, CMDB, continuous integration, knowledge base, automation, reporting, and inspections. The platform is in active development, with upcoming additions of development and project management functionalities.",
+   "stars": 87,
+   "pushed_at": "2026-12-12T14:27:22Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.862,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Shell",
+   "query": "user management dashboard"
+  },
+  {
+   "full_name": "zexahq/better-auth-starter",
+   "url": "https://github.com/zexahq/better-auth-starter",
+   "description": "A modern Next.js boilerplate with authentication, admin dashboard, and user management built with Better Auth, Drizzle ORM, and PostgreSQL",
+   "stars": 377,
+   "pushed_at": "2026-07-12T03:35:04Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.829,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "user management dashboard"
+  },
+  {
+   "full_name": "LandmineHQ/duckai-cpa",
+   "url": "https://github.com/LandmineHQ/duckai-cpa",
+   "description": "Self-hosted OpenAI-compatible gateway for Duck.ai \u2014 multi-identity routing, subscriptions, SSE streaming, image/PDF context and a full admin console.",
+   "stars": 18,
+   "pushed_at": "2026-12-09T02:35:22Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.822,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "admin console identity"
+  },
+  {
+   "full_name": "ZerosAndOnesLLC/rIDM",
+   "url": "https://github.com/ZerosAndOnesLLC/rIDM",
+   "description": "Self-hosted, multi-tenant OpenID Connect and SAML identity server in Rust: OAuth 2.0, MFA and passkeys, LDAP and Kerberos, SCIM 2.0, admin and account consoles, optional FIPS 140-3 build. One container, Postgres and Valkey. MIT.",
+   "stars": 10,
+   "pushed_at": "2026-12-23T03:53:41Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.804,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "admin console identity"
+  },
+  {
+   "full_name": "rettkowskityler/ui-plugin-admin-console-identityexe",
+   "url": "https://github.com/rettkowskityler/ui-plugin-admin-console-identityexe",
+   "description": null,
+   "stars": 3,
+   "pushed_at": "2026-12-12T22:07:41Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.781,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "admin console identity"
+  },
+  {
+   "full_name": "cboxdk/cbox-id",
+   "url": "https://github.com/cboxdk/cbox-id",
+   "description": "Cbox ID \u2014 the hosted, self-hostable identity platform app (admin console + hosted cloud) built on cboxdk/laravel-id.",
+   "stars": 2,
+   "pushed_at": "2026-12-23T09:13:38Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.77,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "PHP",
+   "query": "admin console identity"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

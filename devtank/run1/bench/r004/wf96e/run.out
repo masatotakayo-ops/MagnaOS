@@ -1,0 +1,83 @@
+keycloak-openapi.json: OK
+settings 92 pages 13 errors 0
+SETTINGS 92: held 8, partly 13, AURORA only 71
+  Keycloak: held 5, partly 4
+  AgentVerse: held 3, partly 5
+MOCKUP SOURCE LABELS naming a non-AURORA holder: 56; naming an adopted component: 43, of which not held there: 25
+  other labels (vendors, demo apps, Tailscale not cloned, ElevenLabs not adopted): 13
+  AgentVerse: 10 -> aur.maxag, aur.gate, aur.taint, desk.plant.cloud, desk.finance.cloud, desk.personal.cloud, comm.cal, sys.upnight, sys.cloudgate, updates.auto
+  Freefall: 1 -> agent.desktop.mac
+  Keycloak: 2 -> priv.label, ws.guests
+  LiveKit: 6 -> me.vhold, me.vread, me.vlocal, me.captions, comm.captions, comm.consent
+  NOCA: 1 -> sys.workers
+  Tauri: 5 -> me.motion, me.text, me.contrast, me.ss, me.ssmin
+ABSENT five-question gate (aur.gate is labelled AgentVerse): 0 hits
+ABSENT calendar (comm.cal is labelled AgentVerse): 0 hits
+ABSENT per-desktop cloud switch (desk.*.cloud is labelled AgentVerse): 0 hits
+ABSENT recording consent or captions setting (labelled LiveKit): 0 hits
+APP settings: 433 of 978 store manifests declare at least one (environment variables, written by PUT /api/apps/{name}/settings)
+APP app.graf.ref: store/grafana declares settings []
+APP app.nc.sync: store/nextcloud declares settings ['NEXTCLOUD_ADMIN_USER', 'NEXTCLOUD_ADMIN_PASSWORD']
+APP app.vs.ext: store/code-server declares settings ['CODESERVER_PASSWORD', 'CODESERVER_SUDO_PASSWORD']
+ADMIN pages 13: with a Keycloak call 10, with AgentVerse or Buzz 5, with neither 0
+Keycloak user has manager field: False | authz or licence paths: 22
+CHECKS 59, failed 0
+rows replaced 2
+LINT rows=55 features=55 covered=13 partial=27 missing=15 errors=0
+partial  ask            Ask AURORA: one conversation that answers with evidence and acts  [AgentVerse-OS/cloudd/src/api.rs:171; AgentVerse-OS/agents/src/main.rs:137; AgentVerse-OS/agents/src/main.rs:146]
+missing  inbox          Unified inbox sorted by an agent (Outlook, Gmail, Teams, Zoom, Webex,   [AgentVerse-OS/cloudd/src/api.rs:168; buzz/crates/buzz-relay/src/router.rs:519; AgentVerse-OS/agents/src/main.rs:114; AgentVerse-OS/store/stalwart-mail/manifest.yaml:24; ev/reuse/inbox.json]
+partial  decide         Decide: one approval queue with evidence and undo  [AgentVerse-OS/agents/src/main.rs:114; AgentVerse-OS/agents/src/api.rs:71; AgentVerse-OS/cloudd/src/api.rs:172; OpenShell/proto/openshell.proto:818; NOCA/agent/src/noca_agent/executor.py:139; NOCA/cmd/task.go:185; buzz/crates/buzz-core/src/kind.rs:709]
+missing  artifacts      Artifacts: documents, sheets, decks, apps, code, media with versions  [AgentVerse-OS/cloudd/src/api.rs:186; AgentVerse-OS/cloudd/src/api.rs:242; buzz/crates/buzz-core/src/kind.rs:697; AgentVerse-OS/cloudd/src/api.rs:275; ev/reuse/artifacts.json]
+partial  people         People: direct messages, profiles, presence  [ev/buzz_schema_output.txt; buzz/crates/buzz-core/src/verification.rs:11; buzz/crates/buzz-relay/src/handlers/ingest.rs:3168; buzz/crates/buzz-auth/src/nip42.rs:56; buzz/crates/buzz-relay/src/router.rs:518; buzz/crates/buzz-admin/src/main.rs:256; buzz/crates/buzz-relay/src/handlers/command_executor.rs:573; buzz/crates/buzz-relay/src/handlers/command_executor.rs:614; buzz/crates/buzz-relay/src/handlers/side_effects.rs:404; buzz/crates/buzz-relay/src/handlers/event.rs:1506; buzz/crates/buzz-db/src/store/dm.rs:69; buzz/crates/buzz-relay/src/handlers/command_executor.rs:612; ev/buzz_map.txt; ev/slot_interfaces.txt; buzz/crates/buzz-core/src/kind.rs:426]
+partial  agents         Agents as members: chat, mention, categories  [ev/buzz_schema_output.txt; buzz/crates/buzz-cli/src/commands/agents.rs:945; buzz/crates/buzz-db/src/store/user.rs:319; buzz/crates/buzz-core/src/channel.rs:598; buzz/crates/buzz-cli/src/commands/channels.rs:1952; buzz/crates/buzz-sdk/src/builders.rs:869; buzz/crates/buzz-sdk/src/nip_oa.rs:268; buzz/schema/types/member_role.sql:1; buzz/crates/buzz-relay/src/handlers/channel_authz.rs:202; buzz/migrations/0001_initial_schema.sql:169; buzz/crates/buzz-relay/src/api/mod.rs:754; buzz/crates/buzz-core/src/channel.rs:627; buzz/crates/buzz-relay/src/handlers/event.rs:1598; buzz/crates/buzz-relay/src/handlers/side_effects.rs:1907; buzz/migrations/0102_drop_tenant_reference_fks.sql:65; ev/buzz_map.txt; buzz/crates/buzz-core/src/kind.rs:92; AgentVerse-OS/agents/src/main.rs:119]
+partial  groups         Groups: chat, threads, forums, canvases  [ev/buzz_schema_output.txt; buzz/crates/buzz-core/src/kind.rs:426; buzz/crates/buzz-core/src/kind.rs:428; buzz/crates/buzz-relay/src/handlers/side_effects.rs:2084; buzz/crates/buzz-relay/src/handlers/side_effects.rs:2460; buzz/crates/buzz-relay/src/handlers/side_effects.rs:3253; buzz/crates/buzz-core/src/channel.rs:415; buzz/crates/buzz-relay/src/handlers/groups.rs:331; buzz/migrations/0121_group_channel_type.sql:4; buzz/crates/buzz-relay/src/handlers/side_effects.rs:2984; buzz/crates/buzz-relay/src/handlers/ingest.rs:3696; buzz/crates/buzz-relay/src/handlers/side_effects.rs:2260; buzz/crates/buzz-relay/src/handlers/ingest.rs:4545; buzz/crates/buzz-core/src/channel.rs:598; buzz/crates/buzz-relay/src/handlers/ingest.rs:4745; buzz/crates/buzz-relay/src/handlers/ingest.rs:3232; buzz/crates/buzz-relay/src/handlers/ingest.rs:3839; buzz/crates/buzz-relay/src/handlers/side_effects.rs:2857; ev/buzz_map.txt; ev/slot_interfaces.txt; buzz/crates/buzz-core/src/kind.rs:434]
+partial  meetings       Meetings: start now, schedule, agents join, captions, notes  [livekit/pkg/service/roomservice.go:82; livekit/pkg/service/roomservice.go:194; agents/livekit-agents/livekit/agents/voice/agent_session.py:405; livekit/pkg/telemetry/events.go:123]
+missing  calendar       Calendar sync and find a time across people and agents  [AgentVerse-OS/cloudd/src/api.rs:168; AgentVerse-OS/store/baikal/manifest.yaml:23; ev/reuse/calendar.json]
+partial  activity       Activity: now, live, scheduled, done, improved  [AgentVerse-OS/cloudd/src/api.rs:372; AgentVerse-OS/agents/src/main.rs:134; AgentVerse-OS/cloudd/src/api.rs:132]
+covered  projects       Projects as sealed containers with project tools
+covered  files          Files across projects
+covered  terminal       Terminal in project tools
+covered  vscode         VS Code in project tools
+partial  engines        Six engines plus the company's own model  [AgentVerse-OS/agentd/src/engines.rs:42; AgentVerse-OS/cloudd/src/api.rs:192; AgentVerse-OS/cloudd/src/api.rs:196]
+covered  mcp            MCP servers and skills
+covered  store          App Store of 978 apps with install, links, snapshots, repair
+covered  gate           The gate: capabilities instead of addresses
+missing  opcap          Operability layer: capability cards, coverage score, fully operable ba  [AgentVerse-OS/cloudd/src/api.rs:298; AgentVerse-OS/cloudd/src/api.rs:241; ev/reuse/opcap.json]
+covered  workers        Screen workers in sealed sandboxes with Watch
+covered  wall           Workforce wall of all workers
+partial  teach          Teach by showing: record, turn into routine, replay check  [ev/pytest.txt; freefall/src/freefall/tasks/routines.py:166; freefall/src/freefall/server/dispatch.py:773; freefall/protocol/freefall-protocol.v1.json:101; NOCA/cmd/task.go:101]
+covered  flows          Workflows and routines by schedule, webhook, or event
+partial  evolve         Evolve: notice repeats, improve under locked tests, admin approval  [AgentVerse-OS/agents/src/main.rs:126; AgentVerse-OS/agents/src/skills.rs:165; AgentVerse-OS/agents/src/main.rs:134]
+partial  ledger         Work Ledger and spend ledger  [AgentVerse-OS/cloudd/src/api.rs:200; AgentVerse-OS/cloudd/src/api.rs:203; buzz/crates/buzz-audit/src/action.rs:8; AgentVerse-OS/cloudd/src/api.rs:164]
+partial  budgets        Budgets per job, agent, and desktop with warnings  [AgentVerse-OS/cloudd/src/api.rs:239; AgentVerse-OS/cloudd/src/api.rs:240; AgentVerse-OS/cloudd/src/budgets.rs:69; AgentVerse-OS/cloudd/src/api.rs:200]
+missing  autonomy       Earned autonomy: Propose, Act with review, Act and report  [AgentVerse-OS/cloudd/src/api.rs:172; AgentVerse-OS/cloudd/src/api.rs:184; buzz/crates/buzz-core/src/kind.rs:150; ev/reuse/autonomy.json]
+partial  safety         Five-question safety gate on every effect  [ev/pytest.txt; freefall/src/freefall/safety/gate.py:2358; freefall/src/freefall/safety/gate.py:2903; AgentVerse-OS/cloudd/src/api.rs:172; hover/src-rust/src/decision.rs:61; OpenShell/proto/supervisor_middleware.proto:42; freefall/protocol/freefall-protocol.v1.json:108]
+covered  deskagent      Desktop agent: Freefall connected, Skyfall offline
+partial  voice          Voice: hold to talk, read aloud, on the server  [AgentVerse-OS/agents/src/main.rs:158; AgentVerse-OS/agents/src/main.rs:157; freefall/src/freefall/audio/local_speech.py:4]
+missing  settings       One Settings app: scopes, locks, search, history and undo, by asking  [ev/split.tsv; AgentVerse-OS/cloudd/src/api.rs:281; AgentVerse-OS/cloudd/src/api.rs:260; AgentVerse-OS/cloudd/src/api.rs:289; AgentVerse-OS/agents/src/main.rs:117; AgentVerse-OS/cloudd/src/api.rs:247; ev/keycloak-openapi.json:14698; ev/keycloak-openapi.json:9795; ev/reuse/settings.json]
+partial  setup          First-run wizard, company and just me paths  [AgentVerse-OS/cloudd/src/api.rs:283; AgentVerse-OS/cloudd/src/api.rs:284; AgentVerse-OS/cloudd/src/api.rs:286]
+missing  admincenter    Admin center: people, roles, permissions, desktops, agents, devices, p  [ev/admin.tsv; ev/keycloak-openapi.json:14248; ev/keycloak-openapi.json:8878; ev/keycloak-openapi.json:13136; ev/keycloak-openapi.json:4100; ev/keycloak-openapi.json:9795; ev/keycloak-openapi.json:8182; ev/keycloak-openapi.json:199; buzz/crates/buzz-relay/src/router.rs:595; AgentVerse-OS/cloudd/src/api.rs:133; AgentVerse-OS/agents/src/main.rs:161; ev/reuse/admincenter.json]
+partial  identity       Sign-in: email with passkeys, Entra ID, Active Directory, Google; dire  [AgentVerse-OS/cloudd/src/config.rs:135; AgentVerse-OS/cloudd/src/config.rs:136; AgentVerse-OS/cloudd/src/api.rs:3; AgentVerse-OS/store/keycloak-coolify/manifest.yaml:33; AgentVerse-OS/store/keycloak-coolify/manifest.yaml:6]
+partial  compliance     Compliance: retention, legal holds, eDiscovery, consent, audit export  [buzz/crates/buzz-relay/src/router.rs:519; AgentVerse-OS/cloudd/src/api.rs:203; buzz/crates/buzz-audit/src/lib.rs:3; buzz/crates/buzz-relay/src/router.rs:625]
+missing  orgchart       Org chart from the directory  [ev/keycloak_rest.txt; AgentVerse-OS/store/keycloak-coolify/manifest.yaml:6; ev/reuse/orgchart.json]
+missing  integrations   Teams, Zoom, and Webex connectors  [AgentVerse-OS/cloudd/src/api.rs:168; ev/reuse/integrations.json]
+partial  passwords      Passwords and access: keys agents never see  [ev/gate_spike.txt; AgentVerse-OS/cloudd/src/gate.rs:38; AgentVerse-OS/cloudd/src/api.rs:248; AgentVerse-OS/cloudd/src/api.rs:249; AgentVerse-OS/cloudd/src/api.rs:61; OpenShell/proto/openshell.proto:498]
+covered  updates        Updates with rollback
+covered  backups        Backups: ZFS snapshots and restic
+partial  channels       Notification channels  [AgentVerse-OS/agents/src/main.rs:166; AgentVerse-OS/agents/src/main.rs:168; ev/slot_interfaces.txt]
+partial  devices        Devices and the phone app  [AgentVerse-OS/agents/src/main.rs:161; tauri/crates/tauri/src/lib.rs:674; ev/slot_interfaces.txt; tauri/crates/tauri/src/app.rs:639]
+partial  network        Private network: Tailscale, Headscale when air-gapped  [AgentVerse-OS/bootstrap/host/install-host.sh:72; AgentVerse-OS/cloudd/src/api.rs:284; ev/slot_interfaces.txt]
+partial  airgap         Air-gapped mode with signed offline bundles  [AgentVerse-OS/cloudd/src/api.rs:291]
+missing  workspace      Workspace named after the company, renamable live  [AgentVerse-OS/cloudd/src/config.rs:135; AgentVerse-OS/cloudd/src/config.rs:136; OpenShell/proto/openshell.proto:919; buzz/crates/buzz-relay/src/router.rs:535; ev/reuse/workspace.json]
+missing  desktops       Desktops (Plant, Finance, Personal) with their own apps, agents, group  [AgentVerse-OS/cloudd/src/api.rs:133; AgentVerse-OS/cloudd/src/api.rs:238; ev/reuse/desktops.json]
+partial  personal       Personal mode: the person is the Owner  [AgentVerse-OS/cloudd/src/config.rs:135; AgentVerse-OS/cloudd/src/config.rs:136; AgentVerse-OS/README.md:34; buzz/crates/buzz-relay/src/router.rs:535]
+partial  widgets        Desktop widgets  [AgentVerse-OS/desktop/src/lib/widgets.svelte.ts:7; AgentVerse-OS/cloudd/src/api.rs:270; ev/slot_interfaces.txt]
+missing  scapes         11 Scapes and HUMAIN Signature theme, Pro mode  [AgentVerse-OS/cloudd/src/api.rs:281; AgentVerse-OS/desktop/src/lib/theme.ts:56; ev/reuse/scapes.json]
+missing  events         Event contract: sounds and visuals for every engine event  [AgentVerse-OS/cloudd/src/api.rs:372; ev/reuse/events.json]
+missing  fidelity       Interface matches Design Master v1 screen by screen  [AgentVerse-OS/cloudd/src/api.rs:298; AgentVerse-OS/agents/src/main.rs:177; AgentVerse-OS/cloudd/src/api.rs:17; ev/reuse/fidelity.json]
+partial  languages      Languages: English, Arabic right to left, Russian, Ukrainian, Spanish  [AgentVerse-OS/desktop/src/lib/i18n/define.ts:4]
+missing  operability    Every app fully operable by asking AURORA and by voice  [AgentVerse-OS/cloudd/src/api.rs:168; AgentVerse-OS/cloudd/src/api.rs:298; AgentVerse-OS/cloudd/src/config.rs:135; AgentVerse-OS/cloudd/src/config.rs:136; ev/reuse/operability.json]
+partial  search         One search over messages, meetings, files, artifacts, people, and jobs  [buzz/crates/buzz-search/src/lib.rs:175; AgentVerse-OS/cloudd/src/api.rs:167; AgentVerse-OS/agents/src/main.rs:152]
+partial  models         Local models by default; cloud only for unclassified work, labelled, p  [AgentVerse-OS/cloudd/src/api.rs:196; AgentVerse-OS/cloudd/src/api.rs:198; AgentVerse-OS/store/ollama-cpu/manifest.yaml:23]
+GAPS covered=13 partial=27 missing=15
+SELFTEST caught 3 of 3

@@ -1,0 +1,48 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 1
+ },
+ "reran": [
+  {
+   "entry": "E0018",
+   "what": "sh proofs.sh on a copy of bench/r003/w3751 in the scratchpad (27 s): ROWS PROVEN, selftest planted defects caught, NOCA control tests",
+   "got": "13 of 13 rows proven, 54 of 54 defects caught, 42 NOCA tests passed, 978 store manifests"
+  },
+  {
+   "entry": "E0018",
+   "what": "matrixlint.py and gapfind.py matrix on MASTER.md against bench/spec/features.json (in place, read only)",
+   "got": "55 rows: 13 covered, 27 partial, 15 missing, 0 lint errors; gapfind 13, 27, 15 (on the copy lint gave 1 error: gate row's ev path resolves only inside the run folder)"
+  },
+  {
+   "entry": "E0018",
+   "what": "sed of every Buzz, NOCA, and OpenShell path:line cited in the people, agents, groups, workers, safety, and decide rows against the bench clones",
+   "got": "57 of 57 cited lines hold the named declaration or call"
+  },
+  {
+   "entry": "E0018",
+   "what": "head of LICENSE files in the 10 bench clones plus ev/bom.json rows",
+   "got": "10 of 10 clones Apache-2.0 or MIT (Tauri dual); bom.json has 19 rows, no Buzz redis or silo row"
+  },
+  {
+   "entry": "E0014",
+   "what": "python3 prove.py vscode and prove.py wall on the copy, then read the cited lines",
+   "got": "both 1 of 1 proven, but vscode rests on one line (module \"code-server\" at main.tf:207) and wall on a route list with no agent or task field"
+  },
+  {
+   "entry": "E0018",
+   "what": "awk over non-covered matrix rows for an AURORA service in the component column and a non-empty interface column",
+   "got": "0 of 42 rows lack either"
+  }
+ ],
+ "open_questions": [
+  "The master marks vscode and wall covered, but vscode's proof is one line (a code-server module declaration in AgentVerse-OS/templates/incus/main.tf:207) and NOCA's VM dashboard at internal/vmdashboard/server.go:55 lists VMs with no agent or task field, as E0014 argues. Settle each row: find source that shows the editor actually opens in a project and the grid shows which agent runs which task, or downgrade it to partial with the exact missing piece and the AURORA service that fills it. Reconcile the 11 against 13 covered count.",
+  "Buzz people and groups rules disagree across entries. One reading caps the mockup DM picker at 8 others; another says buzz/crates/buzz-relay/src/handlers/command_executor.rs:612-614 filters agents out and counts people only, possibly including the caller. One says AURORA Groups map to channels; another to kind 9007 stream or forum. Compile the cap check and the group-type decision verbatim with test inputs (8, 9, 10 people, with and without agents, with caller) and state one rule each, with numbers, plus how a person adds an owner_only agent to a group DM.",
+  "The bill of materials the licence gate reads (ev/bom.json in the current master folder) has 19 rows and no row for Buzz's compose services: redis:7-alpine (resolves to a source-available 7.4), pgsty/silo (AGPL-3.0), or the Helm chart's Redis. Add those rows with licence and mode, run the gate script on the old and the overridden compose (redis 7.2 or Valkey), and report blocked counts for each, plus the livekit-local-inference removal path as a recorded exception, so one file decides whether the bundle can be sold.",
+  "Most covered rows are source chains, not runs, and no non-covered row's interface was ever called: cloudd, agents, and the Buzz relay were never built because Rust crates were not fetched. Find the cheapest route to execute at least one real request per base service here, such as a vendored or offline cargo build of one crate, a published container image, or a release binary, and call three cited interfaces (for example GET /api/setup, GET /agents/api/routines, Buzz POST /events). Save outputs and state which rows move from source only to run here."
+ ]
+}

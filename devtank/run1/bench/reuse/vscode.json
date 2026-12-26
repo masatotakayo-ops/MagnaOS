@@ -1,0 +1,159 @@
+{
+ "id": "vscode",
+ "clones": [],
+ "queries": [
+  "vscode in browser",
+  "code server"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "DayuanJiang/next-ai-draw-io",
+   "url": "https://github.com/DayuanJiang/next-ai-draw-io",
+   "description": "Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.",
+   "stars": 37712,
+   "pushed_at": "2026-12-25T02:57:45Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "code server"
+  },
+  {
+   "full_name": "xerj-org/xerj",
+   "url": "https://github.com/xerj-org/xerj",
+   "description": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+   "stars": 27997,
+   "pushed_at": "2026-12-25T22:29:49Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "code server"
+  },
+  {
+   "full_name": "headroomlabs-ai/headroom",
+   "url": "https://github.com/headroomlabs-ai/headroom",
+   "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+   "stars": 82595,
+   "pushed_at": "2026-12-25T05:28:00Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "code server"
+  },
+  {
+   "full_name": "mobile-next/mobile-mcp",
+   "url": "https://github.com/mobile-next/mobile-mcp",
+   "description": "Mobile MCP: let AI agents drive your iOS and Android apps. MCP server for simulators, emulators and real devices. Works with Claude Code, Codex, Cursor and any MCP client.",
+   "stars": 11587,
+   "pushed_at": "2026-12-25T10:58:41Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "code server"
+  },
+  {
+   "full_name": "abhigyanpatwari/GitNexus",
+   "url": "https://github.com/abhigyanpatwari/GitNexus",
+   "description": "GitNexus: The Zero-Server Code Intelligence Engine ",
+   "stars": 49303,
+   "pushed_at": "2026-12-25T23:45:10Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "code server"
+  },
+  {
+   "full_name": "tonhowtf/omniget",
+   "url": "https://github.com/tonhowtf/omniget",
+   "description": "The original OmniGet. Free downloader for YouTube, music and the courses you bought (Hotmart, Udemy, Kiwify), and a local MCP server so Claude Code, Codex and Cursor can use your logged-in accounts, built-in browser and files. Open source, for Windows, macOS and Linux.",
+   "stars": 15105,
+   "pushed_at": "2026-12-24T05:40:48Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Rust",
+   "query": "code server"
+  },
+  {
+   "full_name": "google-labs-code/stitch-skills",
+   "url": "https://github.com/google-labs-code/stitch-skills",
+   "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+   "stars": 18995,
+   "pushed_at": "2026-12-22T04:53:56Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "code server"
+  },
+  {
+   "full_name": "coder/code-server",
+   "url": "https://github.com/coder/code-server",
+   "description": "VS Code in the browser",
+   "stars": 80135,
+   "pushed_at": "2026-12-19T16:10:13Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.997,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "vscode in browser"
+  },
+  {
+   "full_name": "Gentleman-Programming/gentle-ai",
+   "url": "https://github.com/Gentleman-Programming/gentle-ai",
+   "description": "Gentle-AI configures the AI coding agents you already use: Claude Code, Cursor, OpenCode, Codex, Pi, and more. Choose persistent memory, Organic-Driven Development, curated skills, MCP servers, personas, and optional bounded review. Open source, no agent lock-in.",
+   "stars": 10112,
+   "pushed_at": "2026-12-25T07:53:35Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "code server"
+  },
+  {
+   "full_name": "microsoft/sql-server-samples",
+   "url": "https://github.com/microsoft/sql-server-samples",
+   "description": "Azure Data SQL Samples - Official Microsoft GitHub Repository containing code samples for SQL Server, Azure SQL, Azure Synapse, and Azure SQL Edge",
+   "stars": 11342,
+   "pushed_at": "2026-12-24T19:41:04Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "PowerShell",
+   "query": "code server"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

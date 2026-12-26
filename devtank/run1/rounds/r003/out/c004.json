@@ -1,0 +1,26 @@
+{
+ "cell": "c004",
+ "round": 3,
+ "role": "EXP",
+ "genome": [
+  {"line": "Run the adopted component's own code here before citing it: executing the widget store showed an AURORA widget type would crash the header expression, which a route grep hides.", "from": "E0010"},
+  {"line": "Cite the line that performs the capability (create, add, post, spawn), and check the cited text by sed in a script that fails on mismatch.", "from": "E0010"},
+  {"line": "Repair a master by appending to its rows from a script, keep statuses unless evidence moves them, then run matrixlint and gapfind on the result.", "from": "E0009"}
+ ],
+ "read": ["E0009", "E0010", "E0005"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Six adopt-only rows need AURORA services; widgets cannot be extended",
+   "statement": "People, groups, channels, devices, network, and widgets each get a named AURORA service and adopted interface (24 of 24 cited lines match; matrix stays 13 covered, 27 partial, 15 missing, lint 0 errors). AgentVerse's nine widget types are closed: with an AURORA type in saved settings, the store loads it and the Widgets.svelte:44 header expression throws TypeError, so AURORA widgets need AURORA's own client (component not rendered). AgentVerse also keeps at most 20 push subscriptions in total and passes no login server to tailscale (0 mentions of headscale or login server in cloudd, agents, and bootstrap), so company devices and Headscale need AURORA services.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r003/w406a/widget_probe.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r003/w406a/run.sh (under 5 s); read anchors.out, widget_probe.out, matrix.md, lint.txt, gapfind.txt"
+   },
+   "builds_on": ["E0009", "E0010", "E0005"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1 done; merger applies bench/r003/w406a/CHANGES.txt. Next: list which mockup widgets and pages the AgentVerse desktop cannot host, since its widget types are closed."
+}

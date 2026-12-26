@@ -1,0 +1,158 @@
+{
+ "skyfall": {
+  "look": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:160",
+   "read_only": true,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:241",
+   "step": null
+  },
+  "click": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:175",
+   "read_only": false,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:250",
+   "step": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:326"
+  },
+  "type": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:182",
+   "read_only": false,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:250",
+   "step": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:333"
+  },
+  "press": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:192",
+   "read_only": false,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:250",
+   "step": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:346"
+  },
+  "scroll": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:201",
+   "read_only": false,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:250",
+   "step": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:354"
+  },
+  "drag": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:211",
+   "read_only": false,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:250",
+   "step": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:362"
+  },
+  "open": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:232",
+   "read_only": false,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:250",
+   "step": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:369"
+  },
+  "screenshot": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:241",
+   "read_only": true,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:243",
+   "step": null
+  },
+  "stop": {
+   "declared": "skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:248",
+   "read_only": false,
+   "handled": "skyfall/swift/Sources/SkyfallSession/AgentTask.swift:239",
+   "step": null
+  }
+ },
+ "freefall": {
+  "freefall_observe": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:146",
+   "op": "observe",
+   "calls": "freefall/src/freefall/mcp/__init__.py:148",
+   "handled": "freefall/src/freefall/server/session.py:2239"
+  },
+  "freefall_run_task": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:156",
+   "op": "run_task",
+   "calls": "freefall/src/freefall/mcp/__init__.py:168",
+   "handled": "freefall/src/freefall/server/session.py:2269"
+  },
+  "freefall_task_status": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:171",
+   "op": "task_status",
+   "calls": "freefall/src/freefall/mcp/__init__.py:178",
+   "handled": "freefall/src/freefall/server/session.py:2253"
+  },
+  "freefall_tasks": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:181",
+   "op": "tasks",
+   "calls": "freefall/src/freefall/mcp/__init__.py:185",
+   "handled": "freefall/src/freefall/server/session.py:2251"
+  },
+  "freefall_act": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:188",
+   "op": "act",
+   "calls": "freefall/src/freefall/mcp/__init__.py:192",
+   "handled": "freefall/src/freefall/server/session.py:2282"
+  },
+  "freefall_point": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:195",
+   "op": "act",
+   "calls": "freefall/src/freefall/mcp/__init__.py:205",
+   "handled": "freefall/src/freefall/server/session.py:2282"
+  },
+  "freefall_decide": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:208",
+   "op": "decide",
+   "calls": "freefall/src/freefall/mcp/__init__.py:210",
+   "handled": "freefall/src/freefall/server/session.py:2299"
+  },
+  "freefall_stop": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:213",
+   "op": "stop",
+   "calls": "freefall/src/freefall/mcp/__init__.py:215",
+   "handled": "freefall/src/freefall/server/session.py:2266"
+  },
+  "freefall_set_mode": {
+   "declared": "freefall/src/freefall/mcp/__init__.py:218",
+   "op": "set_mode",
+   "calls": "freefall/src/freefall/mcp/__init__.py:220",
+   "handled": "freefall/src/freefall/server/session.py:2261"
+  }
+ },
+ "envelope": {
+  "at": "freefall/protocol/freefall-protocol.v1.json:68",
+  "types": 35,
+  "to_brain": 19,
+  "to_client": 16,
+  "names": [
+   "session.create",
+   "input.text.append",
+   "input.audio.end",
+   "computer.command.results",
+   "computer.input.nack",
+   "task.activate",
+   "task.dismiss",
+   "task.finish",
+   "confirm.reply",
+   "client.state",
+   "media.frame.meta",
+   "live.start",
+   "live.stop",
+   "ax.result",
+   "ax.elements",
+   "memory.set",
+   "answer.insert",
+   "draw.event",
+   "routines.set",
+   "session.created",
+   "computer.label.updated",
+   "computer.commands",
+   "computer.safety.started",
+   "computer.safety.finished",
+   "confirm.request",
+   "ink.draw",
+   "say",
+   "say.partial",
+   "task.updated",
+   "clock.report",
+   "error",
+   "live.state",
+   "live.transcript",
+   "live.activity",
+   "ax.query"
+  ]
+ },
+ "broken": []
+}

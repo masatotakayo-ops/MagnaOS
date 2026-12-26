@@ -1,0 +1,53 @@
+{
+ "cell": "c005",
+ "round": 4,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Contract inputs are closed enums with a refused Unknown; diff them against the component's own tool list so a new tool fails the build.",
+   "from": "E0005"
+  },
+  {
+   "line": "Use a supported seam (MCP, API, env) and run the bypass: state which local callers skip the rule, since only the component's own checks are hard.",
+   "from": "E0005"
+  },
+  {
+   "line": "Test a law against the adopted code itself: run its real server or pure parser, with a recorder as the only fake.",
+   "from": "E0005"
+  },
+  {
+   "line": "Ask what hides inside an allowed call (batches, nested verbs): freefall_act accepts 'point' and 'task add' lines that restart planning.",
+   "from": "E0011"
+  },
+  {
+   "line": "Record exceptions beside the rule and mark what was only read from source, so the gap is a row.",
+   "from": "E0017"
+  }
+ ],
+ "read": [
+  "E0005",
+  "E0011",
+  "E0013",
+  "E0017",
+  "E0018"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Desk relay forwards one visible step; closed tool list per agent",
+   "statement": "Both desktop agents are MCP servers of 9 tools (Skyfall: look, screenshot, click, type, press, scroll, drag, open, stop, so the architecture's list of 7 misses 2; Freefall: run here), local only, so an AURORA desk relay on the user's machine must forward only listed tools and exactly one step line per gate decision, refusing freefall_run_task, point, decide, set_mode, and the 'point' and 'task add' lines that Freefall's own parser accepts inside freefall_act. Against the real Freefall MCP server, 11 of 11 refused calls reached the app 0 times and 5 allowed calls arrived unchanged, but any same-user process can skip the relay (run_task through the socket was accepted), and MCP returns only a task id, not the step-by-step plan the architecture describes, so the deskagent row is partial (master 12, 28, 15).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r004/w395c/probe.txt",
+    "how_to_check": "sh bench/r004/w395c/run.sh (2 s; contract.py is the law, probe.py the test). Sources in the bench clones: freefall/src/freefall/mcp/__init__.py:145-222; freefall/protocol/freefall-protocol.v1.json:68; skyfall/swift/Sources/SkyfallSession/AgentRelay.swift:145-248 and AgentLink.swift:19,89,217 (Skyfall not run here: needs macOS on Apple silicon). Row: bench/r004/w395c/row.md; cd bench/r004/w395c/master && python3 -B ev/matrixlint.py ../../../spec/features.json MASTER.md"
+   },
+   "builds_on": [
+    "E0018",
+    "E0005",
+    "E0013"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done. Merger: replace the deskagent row with bench/r004/w395c/row.md (do not rerun build.py over it); fix architecture tool list (add drag, screenshot) and 'streams its plan' wording."
+}

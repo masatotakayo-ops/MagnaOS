@@ -1,0 +1,163 @@
+{
+ "id": "backups",
+ "clones": [],
+ "queries": [
+  "backup restic zfs",
+  "snapshot backup"
+ ],
+ "fetched": "2026-12-26 00:27",
+ "results": [
+  {
+   "full_name": "linuxmint/timeshift",
+   "url": "https://github.com/linuxmint/timeshift",
+   "description": "System restore tool for Linux. Creates filesystem snapshots using rsync+hardlinks, or BTRFS snapshots. Supports scheduled snapshots, multiple backup levels, and exclude filters. Snapshots can be restored while system is running or from Live CD/USB.",
+   "stars": 4386,
+   "pushed_at": "2026-12-14T13:18:58Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.965,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Vala",
+   "query": "snapshot backup"
+  },
+  {
+   "full_name": "kimono-koans/httm",
+   "url": "https://github.com/kimono-koans/httm",
+   "description": "Interactive, file-level Time Machine-like tool for ZFS/btrfs/nilfs2 (and even Time Machine and Restic backups!)",
+   "stars": 1675,
+   "pushed_at": "2026-12-20T21:31:23Z",
+   "license": "MPL-2.0",
+   "license_note": "weak copyleft",
+   "score": 0.949,
+   "confidence": 1.0,
+   "excluded": [
+    "license: weak copyleft"
+   ],
+   "language": "Rust",
+   "query": "backup restic zfs"
+  },
+  {
+   "full_name": "im-xiangda-li/ProxmoxMCP-Plus",
+   "url": "https://github.com/im-xiangda-li/ProxmoxMCP-Plus",
+   "description": "Use MCP and OpenAPI to safely control Proxmox VE VMs, LXCs, backups, and snapshots from LLMs and AI agents.",
+   "stars": 713,
+   "pushed_at": "2026-12-20T12:55:00Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.926,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "snapshot backup"
+  },
+  {
+   "full_name": "Corsinvest/cv4pve-autosnap",
+   "url": "https://github.com/Corsinvest/cv4pve-autosnap",
+   "description": "Automatic snapshot tool for Proxmox VE VMs and containers with retention policies",
+   "stars": 572,
+   "pushed_at": "2026-12-23T20:29:04Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.92,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "C#",
+   "query": "snapshot backup"
+  },
+  {
+   "full_name": "Bozkurt2002/hedge",
+   "url": "https://github.com/Bozkurt2002/hedge",
+   "description": "Hedge; file integrity and backup tool for Windows desktop; scheduled snapshot verification, hash-based corruption detection, restore points.",
+   "stars": 402,
+   "pushed_at": "2026-12-24T15:32:22Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.912,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "snapshot backup"
+  },
+  {
+   "full_name": "SiriLee/dsh-rewind",
+   "url": "https://github.com/SiriLee/dsh-rewind",
+   "description": "DSH \u63d2\u4ef6\uff1a\u4fbf\u6377\u65e0\u611f\u7684\u540c\u7a97\u53e3\u5185\u5bf9\u8bdd\u56de\u9000\uff0c\u4ece\u4e0d\u65b0\u5efa\u5206\u652f\uff1b\u81ea\u5e26\u8f7b\u91cf\u5de5\u4f5c\u533a\u5907\u4efd\uff0c\u53ef\u4e00\u5e76\u8fd8\u539f\u6587\u4ef6\uff08Claude Code /rewind \u8bed\u4e49\uff09\u3002 \u00b7  DSH plugin: effortless in-window conversation rewind \u2014 never forking a new session; ships a lightweight workspace backup that restores files together with the rewind (Claude Code /rewind semantics).",
+   "stars": 364,
+   "pushed_at": "2026-12-25T02:41:27Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.909,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "snapshot backup"
+  },
+  {
+   "full_name": "zrepl/zrepl",
+   "url": "https://github.com/zrepl/zrepl",
+   "description": "One-stop ZFS backup & replication solution",
+   "stars": 1177,
+   "pushed_at": "2026-05-19T22:15:41Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.809,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "snapshot backup"
+  },
+  {
+   "full_name": "servercrate/restic-toolkit",
+   "url": "https://github.com/servercrate/restic-toolkit",
+   "description": "Production-grade Restic helpers, host pubkey, and example configs. Works with any Restic backend: ServerCrate, BorgBase, rsync.net, your own SFTP.",
+   "stars": 2,
+   "pushed_at": "2026-12-25T11:01:22Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.78,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Shell",
+   "query": "backup restic zfs"
+  },
+  {
+   "full_name": "sudoicezen/backupmanager",
+   "url": "https://github.com/sudoicezen/backupmanager",
+   "description": "Backups for Linux you can understand, check and trust: a terminal app that sets up, checks and restores restic, Borg, Kopia, rclone and ZFS/Btrfs backups as plain scripts that work without it.",
+   "stars": 2,
+   "pushed_at": "2026-12-25T21:25:16Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.78,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "backup restic zfs"
+  },
+  {
+   "full_name": "jorritvanderheide/snapback",
+   "url": "https://github.com/jorritvanderheide/snapback",
+   "description": "Back up a ZFS snapshot with restic, and snap back from it with one command.  A NixOS module for restic backups that read a snapshot of a ZFS dataset instead of the live files. Each service declares what it needs backed up and which units to stop, and one command brings it all back. For development, see:",
+   "stars": 1,
+   "pushed_at": "2026-12-04T17:32:29Z",
+   "license": "EUPL-1.2",
+   "license_note": "unreviewed license EUPL-1.2: check its terms",
+   "score": 0.759,
+   "confidence": 1.0,
+   "excluded": [
+    "license: unreviewed license EUPL-1.2: check its terms"
+   ],
+   "language": "Nix",
+   "query": "backup restic zfs"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

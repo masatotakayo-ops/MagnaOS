@@ -1,0 +1,165 @@
+{
+ "id": "scapes",
+ "clones": [
+  "run1/bench/reuse/repos/programmersd21__wallr"
+ ],
+ "queries": [
+  "animated wallpaper engine",
+  "theme engine svelte"
+ ],
+ "fetched": "2026-12-25 23:57",
+ "results": [
+  {
+   "full_name": "programmersd21/wallr",
+   "url": "https://github.com/programmersd21/wallr",
+   "description": "gpu accelerated animated wallpaper engine for wayland",
+   "stars": 221,
+   "pushed_at": "2026-12-25T16:43:24Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.897,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "animated wallpaper engine"
+  },
+  {
+   "full_name": "goodvindisel/wallpaper-engine-kaveron",
+   "url": "https://github.com/goodvindisel/wallpaper-engine-kaveron",
+   "description": "Manage animated desktop backgrounds and customize presentation with the Kaveron wallpaper plugin.",
+   "stars": 132,
+   "pushed_at": "2026-12-25T21:12:42Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.883,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "HTML",
+   "query": "animated wallpaper engine"
+  },
+  {
+   "full_name": "helloyork/AnimeLogon",
+   "url": "https://github.com/helloyork/AnimeLogon",
+   "description": "AnimeLogon: Lock Screen Engine (\u9501\u5c4f\u5f15\u64ce) for Windows 10/11. Replace your lock screen with animated wallpapers and components",
+   "stars": 92,
+   "pushed_at": "2026-12-25T06:43:39Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.873,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "C++",
+   "query": "animated wallpaper engine"
+  },
+  {
+   "full_name": "Tensordencram/wallpaper-engine-steam-free-2026",
+   "url": "https://github.com/Tensordencram/wallpaper-engine-steam-free-2026",
+   "description": "Wallpaper Engine Steam Free 2026 refers to unauthorized standalone cracks, Steamworks API emulators, and pre-installed archive distributions of Wallpaper Engine that bypass Steam DRM and Workshop authentication to unlock live animated desktop wallpapers, interactive shaders, and customizable 2D/3D scenes offline without a paid Steam license.",
+   "stars": 90,
+   "pushed_at": "2026-12-10T15:52:53Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.865,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": null,
+   "query": "animated wallpaper engine"
+  },
+  {
+   "full_name": "championkazekagemold/wallpaper-engine-free",
+   "url": "https://github.com/championkazekagemold/wallpaper-engine-free",
+   "description": "Wallpaper Engine Free is a free desktop wallpaper project designed to bring your screen to life.  Discover beautiful animated wallpapers, customize your desktop environment, and create a unique visual experience without unnecessary complexity.  Our goal is to make desktop customization accessible to everyone through a simple, lightweight, and user-",
+   "stars": 101,
+   "pushed_at": "2026-11-17T00:45:10Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.857,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "animated wallpaper engine"
+  },
+  {
+   "full_name": "TokiForge/tokiforge",
+   "url": "https://github.com/TokiForge/tokiforge",
+   "description": "Open-source W3C DTCG design token & runtime theme engine (<3 KB). Type-safe CSS variables, dark mode, WCAG contrast checks, Figma & Swift/Kotlin exports for React, Vue, Svelte, Angular, Next.js & Tailwind.",
+   "stars": 33,
+   "pushed_at": "2026-11-30T11:22:23Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.834,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "theme engine svelte"
+  },
+  {
+   "full_name": "isshiki-works/wallpaper-engine-baker",
+   "url": "https://github.com/isshiki-works/wallpaper-engine-baker",
+   "description": "WPE Baker: cut Wallpaper Engine GPU and power usage by converting animated scene wallpapers into seamless video loops, while clocks and audio-reactive layers stay live. Up to 97% less iGPU power. \u964d\u4f4e Wallpaper Engine \u52a8\u6001\u58c1\u7eb8\u7684\u663e\u5361\u5360\u7528\u4e0e\u529f\u8017\u3002",
+   "stars": 39,
+   "pushed_at": "2026-11-11T07:14:53Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.829,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C++",
+   "query": "animated wallpaper engine"
+  },
+  {
+   "full_name": "WallpaperEngineLover/we_manager",
+   "url": "https://github.com/WallpaperEngineLover/we_manager",
+   "description": "Wallpaper Engine manager for Linux: browse the Steam Workshop, organize your library, and play animated wallpapers via linux-wallpaperengine-kde",
+   "stars": 23,
+   "pushed_at": "2026-12-20T17:42:55Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.828,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "animated wallpaper engine"
+  },
+  {
+   "full_name": "NOOB-3301/LiveWallpaper",
+   "url": "https://github.com/NOOB-3301/LiveWallpaper",
+   "description": "Live & animated wallpapers for macOS: play videos and Wallpaper Engine scenes with a custom Rust + Metal renderer. Steam Workshop, lock screen, low battery use.",
+   "stars": 38,
+   "pushed_at": "2026-11-09T11:04:46Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.826,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Swift",
+   "query": "animated wallpaper engine"
+  },
+  {
+   "full_name": "qinwenhui/qpp-studio",
+   "url": "https://github.com/qinwenhui/qpp-studio",
+   "description": "QPP Studio \u2014 A fast, elegant desktop OCR app powered by the pure-Rust qppocr engine. 100% local inference, zero   \u258e network. Batch & screenshot recognition, char-level layout paper view, hot-swappable model tiers, and 5 polished   \u258e themes. Built with Tauri v2 + Svelte 5. (AGPL-3.0)",
+   "stars": 10,
+   "pushed_at": "2026-11-10T12:42:37Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.791,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Rust",
+   "query": "theme engine svelte"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

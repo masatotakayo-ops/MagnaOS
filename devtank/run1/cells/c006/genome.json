@@ -1,14 +1,18 @@
 [
  {
-  "line": "Plant known defects and count catches before trusting a check's clean result.",
+  "line": "Plant a defect in every link a check reads (stub the body) and count catches before trusting a clean result.",
   "from": "E0001"
  },
  {
-  "line": "Make a check assert what the cited line says, not only that the file and line exist.",
-  "from": "E0001"
+  "line": "Assert calls inside the named block (route, handler, effect), not that a cited line exists.",
+  "from": "E0007"
  },
  {
-  "line": "Test an assumed capability against its real mechanism; a name or label match overstates it.",
+  "line": "Open the lines around a cited limit: the next line can reverse the claim (Buzz DM cap counts people only).",
+  "from": "E0007"
+ },
+ {
+  "line": "Test an assumed capability against its real mechanism; a name in a component list overstates it (Skyfall has no session socket).",
   "from": "E0006"
  },
  {

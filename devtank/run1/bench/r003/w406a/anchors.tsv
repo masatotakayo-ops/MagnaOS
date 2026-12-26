@@ -1,0 +1,24 @@
+people	buzz/crates/buzz-relay/src/router.rs	518	"/events", post(api::bridge::submit_event)
+people	buzz/crates/buzz-relay/src/handlers/relay_admin.rs	522	RELAY_ADMIN_ADD_MEMBER =>
+people	buzz/crates/buzz-core/src/kind.rs	9	KIND_PROFILE: u32 = 0
+people	buzz/crates/buzz-relay/src/handlers/command_executor.rs	72	handle_dm_open
+groups	buzz/crates/buzz-relay/src/router.rs	518	"/events", post(api::bridge::submit_event)
+groups	buzz/crates/buzz-relay/src/handlers/ingest.rs	4450	.create_channel_with_event(
+groups	buzz/crates/buzz-core/src/kind.rs	426	KIND_NIP29_PUT_USER: u32 = 9000
+groups	buzz/crates/buzz-relay/src/handlers/groups.rs	51	GROUP_PEOPLE_ONLY
+channels	AgentVerse-OS/agents/src/main.rs	166	/agents/api/notify/channels
+channels	AgentVerse-OS/agents/src/main.rs	172	/agents/api/notify/bindings
+channels	AgentVerse-OS/agents/src/channels.rs	54	pub struct Channel
+channels	AgentVerse-OS/agents/src/channels.rs	492	http.post(&url)
+channels	AgentVerse-OS/agents/src/channels.rs	495	X-AgentVerse-Signature
+channels	AgentVerse-OS/agents/src/channels.rs	1366	"all" => true
+devices	AgentVerse-OS/agents/src/main.rs	161	/agents/api/push/subscribe
+devices	AgentVerse-OS/agents/src/push.rs	112	list.len() > 20
+devices	AgentVerse-OS/cloudd/src/api.rs	255	"/ca.crt"
+network	AgentVerse-OS/cloudd/src/api.rs	284	/setup/tailscale/login
+network	AgentVerse-OS/cloudd/src/setup.rs	263	&["up", "--timeout", "30s"]
+network	AgentVerse-OS/cloudd/src/setup.rs	276	args(["login", "--timeout", "30m"])
+network	AgentVerse-OS/cloudd/src/setup.rs	295	https_certs
+widgets	AgentVerse-OS/cloudd/src/api.rs	281	"/settings/desktop"
+widgets	AgentVerse-OS/desktop/src/lib/widgets.svelte.ts	7	export type WidgetType
+widgets	AgentVerse-OS/desktop/src/lib/Widgets.svelte	44	WIDGETS[w.type].title

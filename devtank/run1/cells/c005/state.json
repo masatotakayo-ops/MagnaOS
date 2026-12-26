@@ -1,28 +1,31 @@
 {
  "id": "c005",
  "traits": {
-  "boldness": 0.4902,
-  "build": 0.5166,
-  "depth": 0.452,
+  "boldness": 0.4903,
+  "build": 0.5164,
+  "depth": 0.4525,
   "rigor": 0.496,
-  "abstraction": 0.5702,
-  "novelty": 0.5515,
-  "synthesis": 0.453,
-  "skepticism": 0.5196
+  "abstraction": 0.6028,
+  "novelty": 0.5843,
+  "synthesis": 0.4535,
+  "skepticism": 0.5194
  },
  "wins": {
   "EXP": 0.0,
   "MICRO": 0.0,
-  "THEO": 3.8,
+  "THEO": 5.42,
   "PRED": 0.0
  },
  "roles": [
+  "THEO",
+  "THEO",
   "THEO",
   "THEO"
  ],
  "accepted": [
   "E0005",
-  "E0011"
+  "E0011",
+  "E0017"
  ],
  "idle": 0
 }

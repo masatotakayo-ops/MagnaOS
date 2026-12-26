@@ -1,0 +1,2 @@
+616:    if mode.bypasses_review(origin) {
+617-        return Allow;

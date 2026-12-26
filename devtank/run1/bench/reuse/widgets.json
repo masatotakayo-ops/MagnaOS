@@ -1,0 +1,161 @@
+{
+ "id": "widgets",
+ "clones": [],
+ "queries": [
+  "dashboard widgets",
+  "homelab dashboard"
+ ],
+ "fetched": "2026-12-26 00:28",
+ "results": [
+  {
+   "full_name": "lissy93/dashy",
+   "url": "https://github.com/lissy93/dashy",
+   "description": "\ud83d\ude80 A self-hostable personal dashboard built for you. Includes status-checking, widgets, themes, icon packs, a UI editor and tons more!",
+   "stars": 27291,
+   "pushed_at": "2026-12-25T09:15:00Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Vue",
+   "query": "dashboard widgets"
+  },
+  {
+   "full_name": "ersinkoc/phonebox",
+   "url": "https://github.com/ersinkoc/phonebox",
+   "description": "Turn an old Android phone into a desk panel and touch control deck for Windows, Linux and macOS: over 160 widgets and 35 templates for PC stats, AI coding quotas and sessions, media, smart home and automation, in 25 languages. USB or paired Wi-Fi; no root, no account, no cloud.",
+   "stars": 19789,
+   "pushed_at": "2026-12-26T00:27:50Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "dashboard widgets"
+  },
+  {
+   "full_name": "glanceapp/glance",
+   "url": "https://github.com/glanceapp/glance",
+   "description": "A self-hosted dashboard that puts all your feeds in one place",
+   "stars": 38809,
+   "pushed_at": "2026-12-25T15:17:33Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "homelab dashboard"
+  },
+  {
+   "full_name": "rcourtman/Pulse",
+   "url": "https://github.com/rcourtman/Pulse",
+   "description": "Real-time monitoring dashboard for Proxmox VE, PBS, Docker, Kubernetes, TrueNAS and vSphere. Self-hosted, with alerts for failed backups, full disks, unhealthy containers and offline nodes.",
+   "stars": 7408,
+   "pushed_at": "2026-12-25T23:56:49Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.99,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "homelab dashboard"
+  },
+  {
+   "full_name": "sudiptacmd/homedroid",
+   "url": "https://github.com/sudiptacmd/homedroid",
+   "description": "Turn an old Android phone into a home server: SSH, web hosting, Jellyfin with hardware transcoding, Immich, qBittorrent, Home Assistant and a web dashboard. No root.",
+   "stars": 5020,
+   "pushed_at": "2026-12-25T08:42:29Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.979,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Kotlin",
+   "query": "homelab dashboard"
+  },
+  {
+   "full_name": "MacRimi/ProxMenux",
+   "url": "https://github.com/MacRimi/ProxMenux",
+   "description": "Menu-driven Proxmox VE toolkit \u2014 post-install, backup/restore and a live web dashboard for the homelab.",
+   "stars": 3484,
+   "pushed_at": "2026-12-26T00:25:54Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.971,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "homelab dashboard"
+  },
+  {
+   "full_name": "ajnart/self-host",
+   "url": "https://github.com/ajnart/self-host",
+   "description": "Replace the SaaS you pay for. One binary installs and runs self-hosted apps at home, no Docker knowledge needed. Terminal dashboard for you, plain commands for your agent.",
+   "stars": 1625,
+   "pushed_at": "2026-12-21T15:03:35Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.947,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "homelab dashboard"
+  },
+  {
+   "full_name": "Quenary/tugtainer",
+   "url": "https://github.com/Quenary/tugtainer",
+   "description": "An application for automated Docker container updates with a web UI",
+   "stars": 1571,
+   "pushed_at": "2026-12-20T11:04:46Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.947,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "homelab dashboard"
+  },
+  {
+   "full_name": "tiberiuzuld/angular-gridster2",
+   "url": "https://github.com/tiberiuzuld/angular-gridster2",
+   "description": "Angular gridster 2",
+   "stars": 1350,
+   "pushed_at": "2026-12-23T15:07:27Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.945,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "dashboard widgets"
+  },
+  {
+   "full_name": "ayushsharma82/ESP-DASH",
+   "url": "https://github.com/ayushsharma82/ESP-DASH",
+   "description": "Blazing fast library to create a functional, on-device dashboard for ESP32, RP2040+W and RP2350+W microcontrollers",
+   "stars": 1423,
+   "pushed_at": "2026-12-02T04:45:11Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.936,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "C++",
+   "query": "dashboard widgets"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

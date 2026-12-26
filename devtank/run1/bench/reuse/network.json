@@ -1,0 +1,163 @@
+{
+ "id": "network",
+ "clones": [],
+ "queries": [
+  "tailscale headscale",
+  "wireguard mesh"
+ ],
+ "fetched": "2026-12-26 00:27",
+ "results": [
+  {
+   "full_name": "juanfont/headscale",
+   "url": "https://github.com/juanfont/headscale",
+   "description": "An open source, self-hosted implementation of the Tailscale control server",
+   "stars": 47361,
+   "pushed_at": "2026-12-25T04:18:12Z",
+   "license": "BSD-3-Clause",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "tailscale headscale"
+  },
+  {
+   "full_name": "gravitl/netmaker",
+   "url": "https://github.com/gravitl/netmaker",
+   "description": "Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.",
+   "stars": 11918,
+   "pushed_at": "2026-12-25T23:41:51Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.997,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Go",
+   "query": "wireguard mesh"
+  },
+  {
+   "full_name": "netbirdio/netbird",
+   "url": "https://github.com/netbirdio/netbird",
+   "description": "NetBird securely connects people, machines and AI agents across any network with one identity-based Zero Trust platform. Powered by peer-to-peer WireGuard\u00ae",
+   "stars": 32092,
+   "pushed_at": "2026-12-25T22:37:36Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Go",
+   "query": "wireguard mesh"
+  },
+  {
+   "full_name": "EasyTier/EasyTier",
+   "url": "https://github.com/EasyTier/EasyTier",
+   "description": "A simple, decentralized mesh VPN with WireGuard support.",
+   "stars": 15967,
+   "pushed_at": "2026-12-25T20:33:16Z",
+   "license": "LGPL-3.0",
+   "license_note": "weak copyleft",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [
+    "license: weak copyleft"
+   ],
+   "language": "Rust",
+   "query": "wireguard mesh"
+  },
+  {
+   "full_name": "tale/headplane",
+   "url": "https://github.com/tale/headplane",
+   "description": "A feature-complete Web UI for Headscale",
+   "stars": 3493,
+   "pushed_at": "2026-12-25T21:39:44Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.969,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "tailscale headscale"
+  },
+  {
+   "full_name": "admonstrator/glinet-tailscale-updater",
+   "url": "https://github.com/admonstrator/glinet-tailscale-updater",
+   "description": "Automated Tailscale updater for GL.iNet routers: periodically checks for new releases, downloads the correct build, and installs/updates Tailscale reliably via script (for OpenWrt/GL.iNet firmware)",
+   "stars": 898,
+   "pushed_at": "2026-12-17T03:09:24Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.929,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Shell",
+   "query": "tailscale headscale"
+  },
+  {
+   "full_name": "encodeous/nylon",
+   "url": "https://github.com/encodeous/nylon",
+   "description": "Self-healing WireGuard mesh. Reroutes around failures in seconds, no coordination server, fully FOSS.",
+   "stars": 546,
+   "pushed_at": "2026-12-12T21:22:11Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.911,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "wireguard mesh"
+  },
+  {
+   "full_name": "bropines/tailsocks",
+   "url": "https://github.com/bropines/tailsocks",
+   "description": "Unofficial Tailscale client for Android \u2014 SOCKS5/HTTP proxy, TUN VPN or root routing, exit nodes, Taildrop, Taildrive, Serve & Funnel, multiple accounts, Headscale, built-in DPI bypass.",
+   "stars": 288,
+   "pushed_at": "2026-12-25T22:35:37Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.903,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Kotlin",
+   "query": "tailscale headscale"
+  },
+  {
+   "full_name": "LiuTangLei/tailscale-awg-installer",
+   "url": "https://github.com/LiuTangLei/tailscale-awg-installer",
+   "description": "Installers and docs for an unofficial Tailscale build with optional Amnezia-WG obfuscation. Linux/macOS/Windows/OpenWrt one-click scripts, plus Android/iOS guides. Works with official Tailscale and Headscale. Not affiliated with Tailscale.",
+   "stars": 300,
+   "pushed_at": "2026-12-15T14:45:27Z",
+   "license": "BSD-3-Clause",
+   "license_note": "permissive",
+   "score": 0.899,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Shell",
+   "query": "tailscale headscale"
+  },
+  {
+   "full_name": "Csontikka/esphome-tailscale",
+   "url": "https://github.com/Csontikka/esphome-tailscale",
+   "description": "Native Tailscale (and Headscale) on ESP32 as an ESPHome external component: the device joins your tailnet as a real node with its own 100.x address - WireGuard, DERP, DISCO, works without PSRAM on the C3.",
+   "stars": 213,
+   "pushed_at": "2026-12-25T13:26:41Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.894,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "C",
+   "query": "tailscale headscale"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

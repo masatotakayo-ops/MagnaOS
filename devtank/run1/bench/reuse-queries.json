@@ -1,17 +1,222 @@
-{"inbox":["unified inbox email chat","email triage ai"],
-"decide":["approval workflow queue","human in the loop approvals"],
-"artifacts":["collaborative document editor","office suite self-hosted"],
-"calendar":["calendar sync caldav","scheduling find a time"],
-"opcap":["app automation api mcp","computer use agent app"],
-"evolve":["prompt optimization evals","self improving agent"],
-"autonomy":["agent permission policy","agent trust levels"],
-"settings":["settings schema service","feature flags self-hosted"],
-"admincenter":["admin console identity","user management dashboard"],
-"orgchart":["org chart ldap","organization chart directory"],
-"integrations":["microsoft teams bot","zoom meeting bot"],
-"workspace":["multi tenant workspace","tenant onboarding self-hosted"],
-"desktops":["web desktop environment","virtual desktop web os"],
-"scapes":["animated wallpaper engine","theme engine svelte"],
-"events":["ui sound design library","event notification sounds"],
-"fidelity":["visual regression testing","screenshot diff testing"],
-"operability":["natural language app control","voice assistant app automation"]}
+{
+ "inbox": [
+  "unified inbox email chat",
+  "email triage ai"
+ ],
+ "decide": [
+  "approval workflow queue",
+  "human in the loop approvals"
+ ],
+ "artifacts": [
+  "collaborative document editor",
+  "office suite self-hosted"
+ ],
+ "calendar": [
+  "calendar sync caldav",
+  "scheduling find a time"
+ ],
+ "opcap": [
+  "app automation api mcp",
+  "computer use agent app"
+ ],
+ "evolve": [
+  "prompt optimization evals",
+  "self improving agent"
+ ],
+ "autonomy": [
+  "agent permission policy",
+  "agent trust levels"
+ ],
+ "settings": [
+  "settings schema service",
+  "feature flags self-hosted"
+ ],
+ "admincenter": [
+  "admin console identity",
+  "user management dashboard"
+ ],
+ "orgchart": [
+  "org chart ldap",
+  "organization chart directory"
+ ],
+ "integrations": [
+  "microsoft teams bot",
+  "zoom meeting bot"
+ ],
+ "workspace": [
+  "multi tenant workspace",
+  "tenant onboarding self-hosted"
+ ],
+ "desktops": [
+  "web desktop environment",
+  "virtual desktop web os"
+ ],
+ "scapes": [
+  "animated wallpaper engine",
+  "theme engine svelte"
+ ],
+ "events": [
+  "ui sound design library",
+  "event notification sounds"
+ ],
+ "fidelity": [
+  "visual regression testing",
+  "screenshot diff testing"
+ ],
+ "operability": [
+  "natural language app control",
+  "voice assistant app automation"
+ ],
+ "ask": [
+  "agent chat workspace",
+  "ai assistant self-hosted"
+ ],
+ "people": [
+  "team chat self-hosted",
+  "direct messaging server"
+ ],
+ "agents": [
+  "ai agents team chat",
+  "agent orchestration chat"
+ ],
+ "groups": [
+  "group chat channels",
+  "forum threads self-hosted"
+ ],
+ "meetings": [
+  "video conferencing server",
+  "meeting bot agent"
+ ],
+ "activity": [
+  "job queue dashboard",
+  "workflow runs monitor"
+ ],
+ "projects": [
+  "dev containers platform",
+  "sandboxed workspaces"
+ ],
+ "files": [
+  "web file manager",
+  "file browser self-hosted"
+ ],
+ "terminal": [
+  "web terminal",
+  "browser shell"
+ ],
+ "vscode": [
+  "vscode in browser",
+  "code server"
+ ],
+ "engines": [
+  "coding agent cli",
+  "agent runtime"
+ ],
+ "mcp": [
+  "mcp server registry",
+  "mcp gateway"
+ ],
+ "store": [
+  "self-hosted app store",
+  "homelab app catalog"
+ ],
+ "gate": [
+  "service capability broker",
+  "secrets injection proxy"
+ ],
+ "workers": [
+  "computer use sandbox",
+  "browser agent sandbox"
+ ],
+ "wall": [
+  "agent fleet dashboard",
+  "worker monitoring dashboard"
+ ],
+ "teach": [
+  "record and replay automation",
+  "workflow recorder"
+ ],
+ "flows": [
+  "workflow automation self-hosted",
+  "cron webhook automation"
+ ],
+ "ledger": [
+  "llm cost tracking",
+  "audit log service"
+ ],
+ "budgets": [
+  "llm budget limits",
+  "api spend limits"
+ ],
+ "safety": [
+  "llm guardrails",
+  "agent action firewall"
+ ],
+ "deskagent": [
+  "desktop automation agent",
+  "computer control agent"
+ ],
+ "voice": [
+  "local speech to text",
+  "text to speech offline"
+ ],
+ "setup": [
+  "setup wizard self-hosted",
+  "onboarding wizard"
+ ],
+ "identity": [
+  "single sign on server",
+  "identity provider oidc"
+ ],
+ "compliance": [
+  "ediscovery legal hold",
+  "data retention policy"
+ ],
+ "passwords": [
+  "secrets manager self-hosted",
+  "password vault"
+ ],
+ "updates": [
+  "os updates rollback",
+  "atomic updates"
+ ],
+ "backups": [
+  "backup restic zfs",
+  "snapshot backup"
+ ],
+ "channels": [
+  "notification gateway",
+  "push notifications self-hosted"
+ ],
+ "devices": [
+  "device management",
+  "pwa mobile app"
+ ],
+ "network": [
+  "tailscale headscale",
+  "wireguard mesh"
+ ],
+ "airgap": [
+  "air gapped deployment",
+  "offline package mirror"
+ ],
+ "personal": [
+  "personal cloud",
+  "self-hosted personal server"
+ ],
+ "widgets": [
+  "dashboard widgets",
+  "homelab dashboard"
+ ],
+ "languages": [
+  "i18n rtl ui",
+  "localization framework"
+ ],
+ "search": [
+  "enterprise search self-hosted",
+  "full text search engine"
+ ],
+ "models": [
+  "llm gateway local models",
+  "model router"
+ ]
+}

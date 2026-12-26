@@ -1,0 +1,23 @@
+SKYFALL 9 tools (MCP over stdio)
+  look       read declared AgentRelay.swift:160  handled AgentTask.swift:241  step None
+  click      ACT  declared AgentRelay.swift:175  handled AgentTask.swift:250  step 326
+  type       ACT  declared AgentRelay.swift:182  handled AgentTask.swift:250  step 333
+  press      ACT  declared AgentRelay.swift:192  handled AgentTask.swift:250  step 346
+  scroll     ACT  declared AgentRelay.swift:201  handled AgentTask.swift:250  step 354
+  drag       ACT  declared AgentRelay.swift:211  handled AgentTask.swift:250  step 362
+  open       ACT  declared AgentRelay.swift:232  handled AgentTask.swift:250  step 369
+  screenshot read declared AgentRelay.swift:241  handled AgentTask.swift:243  step None
+  stop       ACT  declared AgentRelay.swift:248  handled AgentTask.swift:239  step None
+FREEFALL 9 MCP tools
+  freefall_observe       op observe     declared __init__.py:146  handled session.py:2239
+  freefall_run_task      op run_task    declared __init__.py:156  handled session.py:2269
+  freefall_task_status   op task_status declared __init__.py:171  handled session.py:2253
+  freefall_tasks         op tasks       declared __init__.py:181  handled session.py:2251
+  freefall_act           op act         declared __init__.py:188  handled session.py:2282
+  freefall_point         op act         declared __init__.py:195  handled session.py:2282
+  freefall_decide        op decide      declared __init__.py:208  handled session.py:2299
+  freefall_stop          op stop        declared __init__.py:213  handled session.py:2266
+  freefall_set_mode      op set_mode    declared __init__.py:218  handled session.py:2261
+ENVELOPE 35 event types (19 client-to-brain, 16 brain-to-client) at freefall/protocol/freefall-protocol.v1.json:68
+DOC architecture.md:382 lists 7 Skyfall tools; in source but not listed ['drag', 'screenshot']; listed but not in source []
+broken chains: 0

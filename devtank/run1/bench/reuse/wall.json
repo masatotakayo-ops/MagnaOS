@@ -1,0 +1,157 @@
+{
+ "id": "wall",
+ "clones": [],
+ "queries": [
+  "agent fleet dashboard",
+  "worker monitoring dashboard"
+ ],
+ "fetched": "2026-12-26 00:26",
+ "results": [
+  {
+   "full_name": "ChristianAlmurr/openclaw-dashboard",
+   "url": "https://github.com/ChristianAlmurr/openclaw-dashboard",
+   "description": "Mission Control dashboard for monitoring and managing AI agent fleets. Track costs, performance, context health, security posture, and market intelligence.",
+   "stars": 40,
+   "pushed_at": "2026-12-04T08:54:58Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.841,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "agent fleet dashboard"
+  },
+  {
+   "full_name": "jstuart0/agentpulse",
+   "url": "https://github.com/jstuart0/agentpulse",
+   "description": "Self-hosted command center for AI coding agents (Claude Code, Codex CLI, GitHub Copilot CLI) \u2014 live dashboard, orchestration, and an MCP server for programmatic fleet control.",
+   "stars": 37,
+   "pushed_at": "2026-12-24T04:16:13Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.84,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "agent fleet dashboard"
+  },
+  {
+   "full_name": "Resetnak/cooldeck",
+   "url": "https://github.com/Resetnak/cooldeck",
+   "description": "Keyboard-first terminal dashboard for Coolify: deployments, live logs across your whole fleet, and an MCP server for your agent",
+   "stars": 28,
+   "pushed_at": "2026-12-23T03:53:19Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.837,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "agent fleet dashboard"
+  },
+  {
+   "full_name": "Dicklesworthstone/flywheel_gateway",
+   "url": "https://github.com/Dicklesworthstone/flywheel_gateway",
+   "description": "SDK-first orchestration platform for managing AI coding agent fleets: BYOA key rotation, real-time WebSocket dashboard, DCG integration, and cross-agent search",
+   "stars": 26,
+   "pushed_at": "2026-12-14T22:21:08Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.834,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "agent fleet dashboard"
+  },
+  {
+   "full_name": "VoxDroid/ppe-guard",
+   "url": "https://github.com/VoxDroid/ppe-guard",
+   "description": "Real-time construction site PPE monitoring: per-worker hard hat, vest and mask checks with YOLO26, zones, alerts, analytics and a web dashboard for any camera or video.",
+   "stars": 31,
+   "pushed_at": "2026-11-26T09:57:01Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.83,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Jupyter Notebook",
+   "query": "worker monitoring dashboard"
+  },
+  {
+   "full_name": "nicknisi/fleet",
+   "url": "https://github.com/nicknisi/fleet",
+   "description": "A terminal dashboard for managing multiple AI agent sessions in tmux",
+   "stars": 43,
+   "pushed_at": "2026-11-23T22:22:42Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.828,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "agent fleet dashboard"
+  },
+  {
+   "full_name": "browser-gateway/browser-gateway",
+   "url": "https://github.com/browser-gateway/browser-gateway",
+   "description": "Control plane for browser fleets. One endpoint, any provider: failover, persistent profiles, session replay, REST API, MCP   server, dashboard. OpenRouter for cloud browsers.",
+   "stars": 20,
+   "pushed_at": "2026-12-25T07:07:22Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.824,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "agent fleet dashboard"
+  },
+  {
+   "full_name": "MarSeventh/LunaProbe",
+   "url": "https://github.com/MarSeventh/LunaProbe",
+   "description": "LunaProbe is a self-hosted monitoring dashboard built on Cloudflare Workers and D1, with multi-channel alerts, browser-based SSH and public status pages.",
+   "stars": 14,
+   "pushed_at": "2026-12-24T02:47:09Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.823,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "worker monitoring dashboard"
+  },
+  {
+   "full_name": "Dicklesworthstone/vibe_cockpit",
+   "url": "https://github.com/Dicklesworthstone/vibe_cockpit",
+   "description": "Real-time monitoring dashboard for AI coding agent fleets: session health, output streaming, and observability across Claude, Codex, and Gemini",
+   "stars": 26,
+   "pushed_at": "2026-11-24T18:43:50Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.819,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "agent fleet dashboard"
+  },
+  {
+   "full_name": "thalesholleben/ccx",
+   "url": "https://github.com/thalesholleben/ccx",
+   "description": "Local agent fleet for Claude Code and Codex: isolated account profiles, weighted quotas, persistent jobs, CLI and Windows dashboard.",
+   "stars": 10,
+   "pushed_at": "2026-12-04T15:59:52Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.805,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "agent fleet dashboard"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

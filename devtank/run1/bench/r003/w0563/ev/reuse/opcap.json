@@ -1,0 +1,159 @@
+{
+ "id": "opcap",
+ "clones": [
+  "run1/bench/reuse/repos/callstack__agent-device"
+ ],
+ "queries": [
+  "app automation api mcp",
+  "computer use agent app"
+ ],
+ "fetched": "2026-12-25 23:56",
+ "results": [
+  {
+   "full_name": "callstack/agent-device",
+   "url": "https://github.com/callstack/agent-device",
+   "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud.",
+   "stars": 5894,
+   "pushed_at": "2026-12-25T20:35:42Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.981,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "app automation api mcp"
+  },
+  {
+   "full_name": "alfredfrancis/ai-chatbot-framework",
+   "url": "https://github.com/alfredfrancis/ai-chatbot-framework",
+   "description": "A lean, self-hosted AI agent that everyone can use. Each person gets an assistant with its own private computer, their files, skills, app connections and scheduled jobs.",
+   "stars": 2189,
+   "pushed_at": "2026-12-23T08:24:24Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.958,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "computer use agent app"
+  },
+  {
+   "full_name": "openai/openai-cua-sample-app",
+   "url": "https://github.com/openai/openai-cua-sample-app",
+   "description": "Learn how to use CUA (our Computer Using Agent) via the API on multiple computer environments.",
+   "stars": 1962,
+   "pushed_at": "2026-12-21T19:11:53Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.949,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "computer use agent app"
+  },
+  {
+   "full_name": "AMAP-ML/LongHorizon-Harness",
+   "url": "https://github.com/AMAP-ML/LongHorizon-Harness",
+   "description": "The long-horizon computer-use harness. Run AI agents across desktop apps and the CLI for extended periods while preserving task state and making reliable progress on complex workflows. Features fresh-context execution, durable verified state, independent auditing, recoverable progress, and native Claude Code / Codex / OpenClaw integration.",
+   "stars": 1942,
+   "pushed_at": "2026-12-01T07:50:15Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.941,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "computer use agent app"
+  },
+  {
+   "full_name": "jamesstringer90/appsandbox",
+   "url": "https://github.com/jamesstringer90/appsandbox",
+   "description": "App Sandbox gives AI agents a local VM for background computer use without taking over your mouse and keyboard. Run ChatGPT Skydive inside a Windows VM when available, or connect Codex and Claude Code via MCP. GPU-accelerated virtual machines for Windows 11 Home and Apple silicon Macs. DirectX 12, Vulkan and DLSS.",
+   "stars": 1240,
+   "pushed_at": "2026-12-25T04:46:14Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.936,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C",
+   "query": "computer use agent app"
+  },
+  {
+   "full_name": "Hacker-Valley-Media/Interceptor",
+   "url": "https://github.com/Hacker-Valley-Media/Interceptor",
+   "description": "Browser automation and computer use for AI agents. One CLI and MCP server for your signed-in browser, native macOS apps, and real iPhones.",
+   "stars": 718,
+   "pushed_at": "2026-12-23T18:25:08Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.925,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "computer use agent app"
+  },
+  {
+   "full_name": "iffiX/neutrino",
+   "url": "https://github.com/iffiX/neutrino",
+   "description": "Neutrino Hub: one-click deploy AI apps on your own Windows, macOS or Linux computer. Coding agents, harnesses, chat bots and local models all integrated together. Install and use them from your phone or laptop anywhere.",
+   "stars": 462,
+   "pushed_at": "2026-12-25T22:50:10Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.917,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "computer use agent app"
+  },
+  {
+   "full_name": "alchaincyf/huashu-mac-use",
+   "url": "https://github.com/alchaincyf/huashu-mac-use",
+   "description": "\u8ba9\u4efb\u4f55 agent \u64cd\u63a7 Mac \u4e0a\u6ca1\u6709 API \u7684\u539f\u751f app\uff0c\u8bfb\u540e\u53f0\u3001\u5199\u4e0d\u6253\u6270\u3001\u6bcf\u6b65\u7559\u53d6\u8bc1 \u00b7 Agent Skill for macOS computer use",
+   "stars": 357,
+   "pushed_at": "2026-12-08T03:58:11Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.901,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Swift",
+   "query": "computer use agent app"
+  },
+  {
+   "full_name": "diasartem381/pipedream-mcp",
+   "url": "https://github.com/diasartem381/pipedream-mcp",
+   "description": "Pipedream Mcp is a server that connects AI assistants to Pipedream workflows on Windows. Supports workflow triggering, app integrations and event sources, plus custom HTTP requests.",
+   "stars": 263,
+   "pushed_at": "2026-12-24T14:14:51Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.901,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "app automation api mcp"
+  },
+  {
+   "full_name": "myco-ai/myco",
+   "url": "https://github.com/myco-ai/myco",
+   "description": "All your AI agents, one app. Use the Claude Code, Codex and other agents you already pay for: run several at once, reach your other computers and your phone, put them on a schedule. Mac, Windows, Linux and iPhone; self-hosted.",
+   "stars": 240,
+   "pushed_at": "2026-12-25T18:26:02Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.895,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "computer use agent app"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

@@ -1,0 +1,159 @@
+{
+ "id": "devices",
+ "clones": [],
+ "queries": [
+  "device management",
+  "pwa mobile app"
+ ],
+ "fetched": "2026-12-26 00:27",
+ "results": [
+  {
+   "full_name": "ionic-team/ionic-framework",
+   "url": "https://github.com/ionic-team/ionic-framework",
+   "description": "A powerful cross-platform UI toolkit for building native-quality iOS, Android, and Progressive Web Apps with HTML, CSS, and JavaScript.",
+   "stars": 52881,
+   "pushed_at": "2026-12-24T00:39:05Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "pwa mobile app"
+  },
+  {
+   "full_name": "thingsboard/thingsboard",
+   "url": "https://github.com/thingsboard/thingsboard",
+   "description": "All-in-one IoT Platform - Device management, data collection, processing and visualization.",
+   "stars": 22832,
+   "pushed_at": "2026-12-23T16:00:34Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Java",
+   "query": "device management"
+  },
+  {
+   "full_name": "Ylianst/MeshCentral",
+   "url": "https://github.com/Ylianst/MeshCentral",
+   "description": "A complete web-based remote monitoring and management web site. Once setup you can install agents and perform remote desktop session to devices on the local network or over the Internet.",
+   "stars": 7971,
+   "pushed_at": "2026-12-25T14:18:34Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.99,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "device management"
+  },
+  {
+   "full_name": "Silentely/eSIM-Tools",
+   "url": "https://github.com/Silentely/eSIM-Tools",
+   "description": "\u4e13\u4e3a\u5df2\u6709 Giffgaff \u548c Simyo \u53f7\u7801\u7684\u7528\u6237\u8bbe\u8ba1\u7684\u73b0\u4ee3\u5316 eSIM \u7ba1\u7406\u5de5\u5177\u96c6\uff0c\u652f\u6301\u5c06\u7269\u7406 SIM \u5361\u8f6c\u6362\u4e3a eSIM\u3001\u8bbe\u5907\u66f4\u6362\u548c\u4e8c\u7ef4\u7801\u751f\u6210\u3002(A modern set of eSIM management tools designed specifically for users who already have Giffgaff and Simyo numbers, offering support for converting physical SIM cards to eSIMs, device replacements, and QR code generation.)",
+   "stars": 2274,
+   "pushed_at": "2026-12-25T15:15:00Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.96,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "device management"
+  },
+  {
+   "full_name": "fantastic-admin/basic",
+   "url": "https://github.com/fantastic-admin/basic",
+   "description": "\u2b50\u2b50\u2b50\u2b50\u2b50 \u9762\u5411 AI \u7f16\u7a0b\u7684\u7ba1\u7406\u7cfb\u7edf\u6846\u67b6\uff0c\u517c\u5bb9PC\u3001\u79fb\u52a8\u7aef\u3002AI-oriented management system framework, compatible with PC and mobile device.",
+   "stars": 3437,
+   "pushed_at": "2026-11-27T15:08:56Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.958,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Vue",
+   "query": "device management"
+  },
+  {
+   "full_name": "Alinto/sogo",
+   "url": "https://github.com/Alinto/sogo",
+   "description": "SOGo is a very fast and scalable modern collaboration suite (groupware). It offers calendaring, address book management, and a full-featured Webmail client along with resource sharing and permission handling. It also makes use of documented standards (IMAP, CalDAV, CardDAV, etc.) and thereby provides native connectivity (without plugins) to many clients such as Microsoft Outlook, Apple iCal, the iPhone, Mozilla Lightning, and a plethora of mobile devices.",
+   "stars": 2204,
+   "pushed_at": "2026-12-23T15:07:08Z",
+   "license": "GPL-2.0",
+   "license_note": "strong copyleft (GPL-2.0): derived work must use the same license",
+   "score": 0.954,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-2.0): derived work must use the same license"
+   ],
+   "language": "Objective-C",
+   "query": "device management"
+  },
+  {
+   "full_name": "AltanS/collie",
+   "url": "https://github.com/AltanS/collie",
+   "description": "Herdr and Rex mobile app for Android and iPhone. ColliePWA shows Claude Code, Codex, OpenCode or pi on your phone: read the chat or the screen, reply by text or voice, get push alerts. Self-hosted PWA, no account, no app store. Herdr is fully supported; Rex, tmux and zellij are experimental.",
+   "stars": 1786,
+   "pushed_at": "2026-12-24T10:58:35Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.95,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "pwa mobile app"
+  },
+  {
+   "full_name": "IoTSharp/IoTSharp",
+   "url": "https://github.com/IoTSharp/IoTSharp",
+   "description": "IoTSharp is an open-source IoT platform for data collection, processing, visualization, and device management.",
+   "stars": 1394,
+   "pushed_at": "2026-12-25T16:39:22Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.947,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C#",
+   "query": "device management"
+  },
+  {
+   "full_name": "nornir-automation/nornir",
+   "url": "https://github.com/nornir-automation/nornir",
+   "description": "Pluggable multi-threaded framework with inventory management to help operate collections of devices",
+   "stars": 1647,
+   "pushed_at": "2026-12-23T18:13:44Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.946,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "device management"
+  },
+  {
+   "full_name": "photonixapp/photonix",
+   "url": "https://github.com/photonixapp/photonix",
+   "description": "A modern, web-based photo management server. Run it on your home server and it will let you find the right photo from your collection on any device. Smart filtering is made possible by object recognition, face recognition, location awareness, color analysis and other ML algorithms.",
+   "stars": 1952,
+   "pushed_at": "2026-12-22T06:31:45Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.945,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "device management"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

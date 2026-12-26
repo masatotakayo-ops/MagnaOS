@@ -1,0 +1,2 @@
+19 rows -> BLOCKED=0
+with NOCA service archives -> BLOCK noca-service-archives     service LicenseRef-outbound-not-established      no recorded licence | BLOCKED=1

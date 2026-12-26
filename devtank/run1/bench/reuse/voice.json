@@ -1,0 +1,159 @@
+{
+ "id": "voice",
+ "clones": [],
+ "queries": [
+  "local speech to text",
+  "text to speech offline"
+ ],
+ "fetched": "2026-12-26 00:27",
+ "results": [
+  {
+   "full_name": "Evil0ctal/Douyin_TikTok_Download_API",
+   "url": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
+   "description": "\ud83d\ude80 \u81ea\u6258\u7ba1\u7684\u6296\u97f3\u3001TikTok \u6570\u636e\u91c7\u96c6\u4e0e\u65e0\u6c34\u5370\u89c6\u9891\u4e0b\u8f7d API\uff0c\u652f\u6301 AI agent \u901a\u8fc7 MCP \u8c03\u7528\u4e0e\u79bb\u7ebf\u8bed\u97f3\u8f6c\u6587\u5b57\uff0cDocker \u4e00\u952e\u90e8\u7f72\u3002| Self-hosted TikTok & Douyin scraper and no-watermark video downloader \u2014 async REST API, MCP server for AI agents, CLI and web console, plus offline speech-to-text for downloaded videos. Self-healing identity pool, PostgreSQL archive, one docker compose up.",
+   "stars": 22168,
+   "pushed_at": "2026-12-25T16:30:57Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "text to speech offline"
+  },
+  {
+   "full_name": "QuentinFuxa/WhisperLiveKit",
+   "url": "https://github.com/QuentinFuxa/WhisperLiveKit",
+   "description": "Real-time, local speech-to-text with streaming ASR, speaker diarization, translation, and OpenAI/Deepgram-compatible APIs.",
+   "stars": 11491,
+   "pushed_at": "2026-12-24T13:56:15Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "local speech to text"
+  },
+  {
+   "full_name": "cjpais/Handy",
+   "url": "https://github.com/cjpais/Handy",
+   "description": "A free, open source, and extensible speech-to-text application that works completely offline.",
+   "stars": 43882,
+   "pushed_at": "2026-12-22T05:47:39Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "text to speech offline"
+  },
+  {
+   "full_name": "OHF-Voice/piper1-gpl",
+   "url": "https://github.com/OHF-Voice/piper1-gpl",
+   "description": "Fast and local neural text-to-speech engine",
+   "stars": 6754,
+   "pushed_at": "2026-12-25T21:30:55Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.988,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "C++",
+   "query": "local speech to text"
+  },
+  {
+   "full_name": "buxuku/SmartSub",
+   "url": "https://github.com/buxuku/SmartSub",
+   "description": "\u89c6\u9891\u8f6c\u5b57\u5e55\u3001\u5b57\u5e55\u7ffb\u8bd1\u3001AI \u914d\u97f3\u4e0e\u58f0\u97f3\u514b\u9686\u3001\u5b57\u5e55\u70e7\u5f55\u2014\u2014\u514d\u8d39\u5f00\u6e90\u7684\u4e00\u7ad9\u5f0f\u684c\u9762\u5de5\u5177\u3002\u57fa\u4e8e Whisper / FunASR \u7b49\u672c\u5730\u6a21\u578b\u79bb\u7ebf\u8bed\u97f3\u8f6c\u6587\u5b57\uff0c\u6279\u91cf\u5904\u7406 + \u5168\u5e73\u53f0 GPU \u52a0\u901f\uff0c\u8de8 Windows / macOS / Linux\u3002Free, open-source desktop app to generate, translate, dub & burn video subtitles \u2014 local Whisper speech-to-text, AI dubbing & voice cloning, offline, GPU-accelerated.",
+   "stars": 6431,
+   "pushed_at": "2026-12-23T07:33:18Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.985,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "local speech to text"
+  },
+  {
+   "full_name": "off-grid-ai/OGAM",
+   "url": "https://github.com/off-grid-ai/OGAM",
+   "description": "The Swiss Army Knife of Offline AI. Chat, see, speak, and generate images on your phone or Mac \u2014 GGUF LLMs, vision, Whisper speech-to-text, Stable Diffusion, tool calling, and local-network servers. Runs on your CPU, GPU, or NPU. No account, no API key, zero data leaves your device.",
+   "stars": 3989,
+   "pushed_at": "2026-12-25T14:33:18Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.973,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "local speech to text"
+  },
+  {
+   "full_name": "techjarves/Portable-Local-Studio",
+   "url": "https://github.com/techjarves/Portable-Local-Studio",
+   "description": "Portable local AI studio for Windows, Linux, and macOS. Zero-setup GUI for Image Generation, GGUF LLMs, Text to Speech & Speech to Text",
+   "stars": 2256,
+   "pushed_at": "2026-12-17T00:36:43Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.955,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "local speech to text"
+  },
+  {
+   "full_name": "TypeWhisper/typewhisper-mac",
+   "url": "https://github.com/TypeWhisper/typewhisper-mac",
+   "description": "Local speech-to-text for macOS  on-device AI, fully private, optional cloud",
+   "stars": 2001,
+   "pushed_at": "2026-12-26T00:00:08Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.95,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Swift",
+   "query": "local speech to text"
+  },
+  {
+   "full_name": "amicalhq/amical",
+   "url": "https://github.com/amicalhq/amical",
+   "description": "Free, open source voice typing for macOS and Windows. Local speech-to-text with Whisper and Parakeet, also offline.",
+   "stars": 1758,
+   "pushed_at": "2026-12-25T12:26:00Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.949,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "local speech to text"
+  },
+  {
+   "full_name": "Kieirra/murmure",
+   "url": "https://github.com/Kieirra/murmure",
+   "description": "Fully local, private and cross platform Speech-to-Text with LLM Post-processing",
+   "stars": 1194,
+   "pushed_at": "2026-12-25T10:45:16Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.941,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Rust",
+   "query": "local speech to text"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

@@ -1,0 +1,163 @@
+{
+ "id": "updates",
+ "clones": [],
+ "queries": [
+  "os updates rollback",
+  "atomic updates"
+ ],
+ "fetched": "2026-12-26 00:27",
+ "results": [
+  {
+   "full_name": "Vanilla-OS/ABRoot",
+   "url": "https://github.com/Vanilla-OS/ABRoot",
+   "description": "ABRoot is a utility that provides full immutability and atomicity to a Linux system, by transacting between two root filesystems. Updates are performed using OCI images, to ensure that the system is always in a consistent state.",
+   "stars": 403,
+   "pushed_at": "2026-12-22T14:53:00Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.905,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "atomic updates"
+  },
+  {
+   "full_name": "liquidguru/docker-updater",
+   "url": "https://github.com/liquidguru/docker-updater",
+   "description": "Self-hosted Docker update manager with manual approval and rollback. Optional OS update checks for Linux, Synology, Windows and OpenWrt.",
+   "stars": 91,
+   "pushed_at": "2026-12-25T23:42:38Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.873,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "os updates rollback"
+  },
+  {
+   "full_name": "heluxjs/helux",
+   "url": "https://github.com/heluxjs/helux",
+   "description": "A reactive atomic state engine for React(including React 18) and all React like, carrying dependency collection feature, supporting fine-grained updates.",
+   "stars": 1387,
+   "pushed_at": "2026-07-20T07:13:06Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.869,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "atomic updates"
+  },
+  {
+   "full_name": "sjtug/rsync-sjtug",
+   "url": "https://github.com/sjtug/rsync-sjtug",
+   "description": "Mirroring remote repositories to s3 storage, with atomic updates and periodic garbage collection.",
+   "stars": 83,
+   "pushed_at": "2026-12-25T03:42:31Z",
+   "license": "BSD-3-Clause",
+   "license_note": "permissive",
+   "score": 0.859,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "atomic updates"
+  },
+  {
+   "full_name": "openSUSE/transactional-update",
+   "url": "https://github.com/openSUSE/transactional-update",
+   "description": "Atomic updates for Linux operating systems",
+   "stars": 144,
+   "pushed_at": "2026-12-25T22:26:15Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.857,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "C++",
+   "query": "atomic updates"
+  },
+  {
+   "full_name": "bdwgc/libatomic_ops",
+   "url": "https://github.com/bdwgc/libatomic_ops",
+   "description": "The atomic_ops project (Atomic memory update operations portable implementation)",
+   "stars": 456,
+   "pushed_at": "2026-12-24T21:44:57Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.79,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "C",
+   "query": "atomic updates"
+  },
+  {
+   "full_name": "AndreNijman/rime-os",
+   "url": "https://github.com/AndreNijman/rime-os",
+   "description": "Rime OS \u2014 an atomic Linux distribution on Fedora bootc: one signed image for every laptop, transactional updates with rollback, the rimed system daemon, and Rime Shell on Hyprland.",
+   "stars": 4,
+   "pushed_at": "2026-12-22T09:45:39Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.789,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "os updates rollback"
+  },
+  {
+   "full_name": "amansanoj/neon-os",
+   "url": "https://github.com/amansanoj/neon-os",
+   "description": "ESP32 BLE-to-HomeKit light bridge with OLED controls, signed firmware updates, and boot-health rollback.",
+   "stars": 2,
+   "pushed_at": "2026-12-20T19:45:00Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.777,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C++",
+   "query": "os updates rollback"
+  },
+  {
+   "full_name": "bezxer/SolipOS",
+   "url": "https://github.com/bezxer/SolipOS",
+   "description": "SolipOS - a self-hosted home-server desk. Manage Docker containers, compose stacks and images, install apps from archives or compose, one-click image updates with rollback, a host or container terminal and a drag-and-drop file manager.",
+   "stars": 1,
+   "pushed_at": "2026-12-19T09:45:28Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.766,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "JavaScript",
+   "query": "os updates rollback"
+  },
+  {
+   "full_name": "geekdojo/rasputin-os",
+   "url": "https://github.com/geekdojo/rasputin-os",
+   "description": "Rasputin's node OS: Buildroot-based, read-only, RAUC A/B updates with auto-rollback. One image per arch \u2014 Raspberry Pi 4/5/CM5 (arm64) and Intel N100 (amd64)",
+   "stars": 2,
+   "pushed_at": "2026-12-26T00:09:25Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.765,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Shell",
+   "query": "os updates rollback"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

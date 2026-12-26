@@ -1,10 +1,18 @@
 [
  {
-  "line": "Test a component's pause or guard by driving its real public entry point against local mocks and counting effects that reached the target, not by reading its keyword list or README.",
+  "line": "Cut the clone's std-only logic out verbatim, compile it, and drive it with temp dirs and mock commands: no crates needed, and it finds defects that line citations hide.",
+  "from": "E0008"
+ },
+ {
+  "line": "Count effects that reached the target (files outside a root, binary after rollback, CLI calls), not code that looks like a check.",
   "from": "E0006"
  },
  {
-  "line": "Before submitting changed matrix rows, lint them in a copy of the master: path:line refs belong in the evidence column and 'not run here' needs 'needs' or 'requires'.",
+  "line": "A cited declaration is not behaviour: open the handler and worker bodies, and check whether the source of the capability is in the clone at all.",
+  "from": "E0007"
+ },
+ {
+  "line": "Lint changed rows in a copy of the master; refs go in the evidence column and 'not run here' needs 'needs' or 'requires'.",
   "from": "E0001"
  }
 ]

@@ -1,0 +1,18 @@
+{'partial': 30, 'missing': 15, 'covered': 10} {'stock': (22, 'BLOCKED=1'), 'override': (22, 'BLOCKED=0')}
+LICENCE FACTS=89 UNSUPPORTED=0 rule lines=1 supporting citations=70
+## same lint on the round 3 master (E0018)
+LICENCE FACTS=53 UNSUPPORTED=50 rule lines=0 supporting citations=4
+CAUGHT citation removed
+CAUGHT wrong line number
+CAUGHT licence name changed
+CAUGHT summary file as evidence
+CAUGHT other component's file
+CAUGHT line past end of file
+planted defects caught 6/6
+LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0
+GAPS covered=10 partial=30 missing=15
+## stock
+BLOCK buzz-redis-7.4            service LicenseRef-RSALv2                        needs a vendor licence to ship
+BLOCKED=1
+## override
+BLOCKED=0

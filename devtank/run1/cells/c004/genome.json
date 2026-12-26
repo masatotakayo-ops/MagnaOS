@@ -1,10 +1,14 @@
 [
  {
-  "line": "Run the adopted component's own schema or tests here before citing source; running migrations exposed what a grep would miss (a dropped constraint).",
-  "from": "E0003"
+  "line": "Run the adopted component's own code here before citing it: executing the widget store showed an AURORA widget type would crash the header expression, which a route grep hides.",
+  "from": "E0010"
  },
  {
-  "line": "Cite the line that performs the capability (verify, add, remove, role), not a constant that names it.",
-  "from": "E0003"
+  "line": "Cite the line that performs the capability (create, add, post, spawn), and check the cited text by sed in a script that fails on mismatch.",
+  "from": "E0010"
+ },
+ {
+  "line": "Repair a master by appending to its rows from a script, keep statuses unless evidence moves them, then run matrixlint and gapfind on the result.",
+  "from": "E0009"
  }
 ]

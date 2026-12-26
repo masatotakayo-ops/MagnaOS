@@ -1,0 +1,28 @@
+projects  chains held 2/2
+   OK   route cloudd/src/api.rs:[133] handler apply_project:388(project_apply) worker cloudd/src/service.rs:239(122 lines)
+   OK   route cloudd/src/api.rs:[135] handler workspace_start:397(workspace_transition) worker cloudd/src/service.rs:529(21 lines)
+files     chains held 3/3
+   OK   route cloudd/src/api.rs:[274] handler files_list:988(file_list) worker cloudd/src/files.rs:126(41 lines)
+   OK   route cloudd/src/api.rs:[277] handler files_upload:1012(file_write) worker cloudd/src/files.rs:186(23 lines)
+   OK   route cloudd/src/api.rs:[186] handler fs_write:765(/v1/fs/file) worker agentd/src/fs.rs:158(7 lines)
+terminal  chains held 2/2
+   OK   route cloudd/src/api.rs:[152] handler pty_create:488(pty_create) worker agentd/src/pty.rs:72(69 lines)
+   OK   route cloudd/src/api.rs:[155] handler pty_ws:497(agentd_ws) worker agentd/src/main.rs:439(4 lines)
+mcp       chains held 2/2
+   OK   route cloudd/src/api.rs:[168] handler project_mcp_set:711(/v1/mcp) worker agentd/src/mcp.rs:107(22 lines)
+   OK   route agents/src/main.rs:[124] handler create:141() worker agents/src/skills.rs:141(8 lines)
+flows     chains held 2/2
+   OK   route agents/src/main.rs:[130] handler routine_run:1231(launch) worker agents/src/routines.rs:568(97 lines)
+   OK   route agents/src/main.rs:[136] handler hook:1256(launch) worker agents/src/routines.rs:1051(39 lines)
+updates   chains held 2/2
+   OK   route cloudd/src/api.rs:[292] handler updates_apply:1197(apply_update) worker cloudd/src/updates.rs:550(32 lines)
+   OK   route cloudd/src/api.rs:[293] handler updates_rollback:1198(rollback_update) worker cloudd/src/updates.rs:585(17 lines)
+backups   chains held 3/3
+   OK   route cloudd/src/api.rs:[261] handler backups_snapshot:1170(backup_cycle) worker cloudd/src/backup.rs:144(7 lines)
+   OK   route cloudd/src/api.rs:[262] handler backups_run:1174(backup_cycle) worker cloudd/src/backup.rs:269(46 lines)
+   OK   route cloudd/src/api.rs:[259] handler app_restore:1159(app_restore) worker cloudd/src/backup.rs:345(30 lines)
+vscode    module at templates/incus/main.tf:207 source=registry.coder.com/coder/code-server/coder version=~> 1.0
+          module source files in clone: 0
+          "Without internet from the workspace the install fails" at main.tf: [214]
+          store app file store/code-server/compose.yaml ['image: lscr.io/linuxserver/code-server:4.145.2']
+          store app file store/code-server/manifest.yaml []

@@ -1,0 +1,161 @@
+{
+ "id": "inbox",
+ "clones": [
+  "run1/bench/reuse/repos/leeguooooo__mail-use"
+ ],
+ "queries": [
+  "unified inbox email chat",
+  "email triage ai"
+ ],
+ "fetched": "2026-12-25 23:56",
+ "results": [
+  {
+   "full_name": "herald-email/herald-mail-app",
+   "url": "https://github.com/herald-email/herald-mail-app",
+   "description": "Herald is a terminal email client and inbox cleanup tool with IMAP, AI-assisted triage, MCP tools, and SSH/browser-friendly app modes.",
+   "stars": 158,
+   "pushed_at": "2026-12-25T23:21:45Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.865,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Go",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "leeguooooo/mail-use",
+   "url": "https://github.com/leeguooooo/mail-use",
+   "description": "Email for AI agents \u2014 read, search, send and triage Gmail / QQ / 163 / any IMAP from the CLI or MCP. Part of the *-use family.",
+   "stars": 48,
+   "pushed_at": "2026-12-25T17:12:22Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.856,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "fazlerocks/jevmail",
+   "url": "https://github.com/fazlerocks/jevmail",
+   "description": "Open-source AI email triage for Gmail. Sorts your inbox into Needs reply, Updates, Promos, Sales and Spam with Jev, TypeSafe AI's decision model, via Vercel AI Gateway. Read-only, runs locally, 1,000 emails in about a minute for 3 cents.",
+   "stars": 112,
+   "pushed_at": "2026-09-19T17:07:08Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.831,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "mypaios/mypaios",
+   "url": "https://github.com/mypaios/mypaios",
+   "description": "My Personal AI OS \u2014 local-first chat, agents, video analysis, research & email triage on your own machine",
+   "stars": 80,
+   "pushed_at": "2026-11-16T22:15:44Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.815,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "CregChain/EmailUnion",
+   "url": "https://github.com/CregChain/EmailUnion",
+   "description": "Chromium (MV3) side panel for AI email summaries, plain-text reading, and inbox triage \u2014 Gmail / Outlook via REST, QQ/163 via local IMAP helper.",
+   "stars": 12,
+   "pushed_at": "2026-12-03T13:41:51Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.809,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "JavaScript",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "Rajat25022005/Intelligent-Mail-Assistant",
+   "url": "https://github.com/Rajat25022005/Intelligent-Mail-Assistant",
+   "description": "Multi-tenant Go email triage & drafting agent (nexus-mail) with Gmail/Calendar APIs, PostgreSQL RLS, prompt-injection checks, private RAG filtering, draft-first human approval, and Nexus-chat integration.",
+   "stars": 7,
+   "pushed_at": "2026-12-24T00:39:28Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.806,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "Ha22yX/auto-email-system",
+   "url": "https://github.com/Ha22yX/auto-email-system",
+   "description": "Self-hosted AI email triage that filters inbox noise, summarizes important mail in Chinese, and sends WeChat alerts.",
+   "stars": 51,
+   "pushed_at": "2026-09-01T20:21:01Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.802,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "AgriciDaniel/claude-email",
+   "url": "https://github.com/AgriciDaniel/claude-email",
+   "description": "AI-powered email management and marketing skill for Claude Code. Inbox triage, composition, quality review, deliverability audit, automation sequences, and marketing strategy.",
+   "stars": 152,
+   "pushed_at": "2026-05-23T08:03:13Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.78,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "Airmail/airmail-mcp",
+   "url": "https://github.com/Airmail/airmail-mcp",
+   "description": "Model Context Protocol (MCP) server for Airmail. Lets AI assistants manage emails, contacts, calendars, attachments, settings, semantic search, and smart inbox triage.",
+   "stars": 8,
+   "pushed_at": "2026-12-01T15:35:58Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.775,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "email triage ai"
+  },
+  {
+   "full_name": "U-C4N/Thunderbird-MCP",
+   "url": "https://github.com/U-C4N/Thunderbird-MCP",
+   "description": "MCP server that lets Claude Code, Codex and other AI agents control the Thunderbird on your machine: search and triage mail, write drafts, and manage contacts, calendar, filters and settings. 126 tools, runs locally, Python.",
+   "stars": 7,
+   "pushed_at": "2026-12-12T10:26:34Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.753,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "email triage ai"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

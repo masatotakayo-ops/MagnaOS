@@ -1,0 +1,2 @@
+matrix.md: six rows add services (people, groups, channels, devices, network, widgets): append the service, interface, refs, and note to any newer row; status unchanged
+widget_probe.out: saved widget run

@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0013",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0009"],
+   "reason": "Re-ran build.py, proofs.py, plant.py, matrixlint, and accept.js on a copy: 11 covered, 29 partial, 15 missing with lint 0 errors, 11 of 11 covered rows pass, and the mockup gives 55 of 55 screens with asking reaching 11 screens plus 2 done (13 of 55), as claimed. Carries E0006 (9 of 32), E0008 (task.go:367), E0005 (191), E0011 (978), and E0009 (42 of 42). My own check: I removed the restic_backup call in a mirrored backup.rs and proofs.py failed backups 4 of 5. I also confirmed NOCA's dashboard allows loopback only (server.go:247-262) and its VM record has 6 fields, so the wall downgrade holds. Misstatement: plant.py catches 5 of 7 planted defects, not '6 of 6', and gapfind reports covered=0 on this file because of its known path:line bug (E0001). Still open: deskagent was downgraded although Freefall serve takes --host (cli.py:1722), vscode stays covered while E0014 drops it, and E0014 to E0017 are not merged in. LEAD: this master should lead because its covered rows are the ones the source supports (wall is VM-only on loopback), and it adds a running acceptance forecast."
+  },
+  {
+   "id": "E0014",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy in 0.9 s: 16 of 16 chains held (2, 3, 2, 2, 2, 2, 3), the verbatim safe_join plus host write let 1 file be written outside the root through a dangling symlink, the watchdog restored the OLD binary when the new one gave 0 answers, rollback restored 0 Store manifests, and the wall VMView has 6 fields with 0 agent or task fields, all as claimed. This closes the rerunnable-proof slot and adds a new path-escape finding. My own check weakens the vscode downgrade: its own output lists the store app store/code-server (image lscr.io/linuxserver/code-server:4.145.2, 'VS Code in the browser'), and features.json expects an 'AgentVerse store app', so 'only a remote module declaration' overstates the gap. The repaired matrix also gives 9 lint errors because its relative out/refs.txt paths are broken in the copy."
+  },
+  {
+   "id": "E0015",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh with its existing venv in 11 s, and it matches run.out except for line order: pyproject.toml:33 pins livekit-local-inference>=0.3.0,<0.4, the override resolves 69 packages with 0 local-inference, the stub AgentSession answered a text turn, silero VAD found start=1 on 2 of 2 WAVs, the BSD 7.0.15 Redis check had 0 missing commands of 31 and 0 of 6 scripts failed to load, and the gate gives BLOCKED=1 stock and 0 with the override. My own checks: the saved tag files show redis 7-alpine and 7.4-alpine share digest sha256:7f7d30b7, silo.LICENSE is AGPL v3, and a fresh grep of Buzz's cmd() calls finds 26 distinct commands, all inside the 31 checked. This closes the licence slot. It extends E0011 rather than refuting its law."
+  },
+  {
+   "id": "E0016",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: 24 of 24 anchors OK, 0 headscale or login-server mentions, the widget probe throws TypeError for aurora.ledger at the WIDGETS[w.type].title expression (Widgets.svelte:44, confirmed by sed), and lint and gapfind both give 13, 27, 15 with 0 errors. My own checks: agents/src/push.rs:112 drops the oldest subscription when the list goes past 20, and cloudd/src/setup.rs:263 runs 'tailscale up' with no login server, so the device and Headscale claims hold. This closes the six adopt-only rows slot (V4). The widget result rests on a probe of the store logic; the component was not rendered."
+  },
+  {
+   "id": "E0017",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh: 19 of 19 PASS, and make_master.py plus matrixlint give 13, 27, 15 with 0 errors. My own check: I read dm.rs:104-106, where count_people filters out only keys in the agents set (users with an owner), so 9 people plus agents are allowed and an unowned agent counts as a person, as claimed. groups.rs:51 holds the 'members must be people, not agents' refusal. This settles the Buzz mapping slot and corrects E0007's DM reading (agents are not counted). People, agents, and groups correctly stay partial because the relay was not run."
+  },
+  {
+   "id": "E0018",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0009"],
+   "reason": "Re-ran proofs.sh, build.py, and matrixlint on a copy in 24 s: ROWS PROVEN 13 of 13, selftest 54 of 54, gate checks pass, NOCA 42 passed, 978 store manifests, matrixlint and gapfind both 13, 27, 15 with 0 errors. The rebuilt MASTER differs only in a test timing (12.07 s against 13.68 s). My own checks: with the /api/vms route removed in a mirror, prove.py wall gave UNPROVEN 1 of 2. But with the restic backup call removed it still gave PROVEN backups 4 of 4, because the chain stops at the zfs snapshot. It also keeps wall covered although NOCA's dashboard is VM-only and loopback-only (server.go:247-262), which conflicts with E0013 and E0014. It is a valid step forward from E0009, but E0013 should lead."
+  }
+ ]
+}

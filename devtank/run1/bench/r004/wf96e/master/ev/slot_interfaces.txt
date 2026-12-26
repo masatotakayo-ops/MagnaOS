@@ -1,0 +1,12 @@
+people: Buzz + AURORA people service
+  buzz/crates/buzz-relay/src/router.rs:518: .route("/events", post(api::bridge::submit_event))
+groups: Buzz channels + AURORA groups service
+  buzz/crates/buzz-core/src/kind.rs:426: pub const KIND_NIP29_PUT_USER: u32 = 9000;
+channels: AgentVerse channels + AURORA notification service
+  AgentVerse-OS/agents/src/main.rs:166: .route("/agents/api/notify/channels", get(channels::list).post(channels::create))
+devices: AgentVerse PWA + Tauri + AURORA device service
+  AgentVerse-OS/agents/src/main.rs:161: .route("/agents/api/push/subscribe", axum::routing::post(push::subscribe).delete(push::unsubscribe))
+network: Tailscale + Headscale + AURORA network service
+  AgentVerse-OS/cloudd/src/api.rs:284: .route("/setup/tailscale/login", post(setup_login))
+widgets: AgentVerse widget feed + AURORA widgets interface
+  AgentVerse-OS/cloudd/src/api.rs:270: .route("/widgets/feed", get(widget_feed))

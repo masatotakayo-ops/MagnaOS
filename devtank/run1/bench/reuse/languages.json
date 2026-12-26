@@ -1,0 +1,159 @@
+{
+ "id": "languages",
+ "clones": [],
+ "queries": [
+  "i18n rtl ui",
+  "localization framework"
+ ],
+ "fetched": "2026-12-26 00:28",
+ "results": [
+  {
+   "full_name": "lionsoul2014/ip2region",
+   "url": "https://github.com/lionsoul2014/ip2region",
+   "description": "Ip2region is an offline IP-to-Region localization library and IP data management framework with both IPv4 and IPv6 supports, 10-microsecond level query efficiency, xdb search client for many programming languages",
+   "stars": 20088,
+   "pushed_at": "2026-12-23T05:43:18Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Go",
+   "query": "localization framework"
+  },
+  {
+   "full_name": "hybridsjs/hybrids",
+   "url": "https://github.com/hybridsjs/hybrids",
+   "description": "Extraordinary JavaScript UI framework with unique declarative and functional architecture",
+   "stars": 3192,
+   "pushed_at": "2026-12-24T12:26:42Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.968,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "localization framework"
+  },
+  {
+   "full_name": "dpearson2699/swift-ios-skills",
+   "url": "https://github.com/dpearson2699/swift-ios-skills",
+   "description": "Agent Skills for iOS 26+, Swift 6.3, SwiftUI, and modern Apple frameworks",
+   "stars": 1382,
+   "pushed_at": "2026-12-14T20:55:00Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.941,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "localization framework"
+  },
+  {
+   "full_name": "MOLAorg/mola",
+   "url": "https://github.com/MOLAorg/mola",
+   "description": "A Modular Optimization framework for Localization and mApping (MOLA)",
+   "stars": 1099,
+   "pushed_at": "2026-12-24T22:25:22Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.935,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "C++",
+   "query": "localization framework"
+  },
+  {
+   "full_name": "aymericzip/intlayer",
+   "url": "https://github.com/aymericzip/intlayer",
+   "description": "The i18n layer for any framework. Type-Safe. Translate with AI. Edit Visually.",
+   "stars": 879,
+   "pushed_at": "2026-12-25T22:24:38Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.933,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "localization framework"
+  },
+  {
+   "full_name": "generaltranslation/gt",
+   "url": "https://github.com/generaltranslation/gt",
+   "description": "Full-stack localization for every framework",
+   "stars": 1119,
+   "pushed_at": "2026-12-24T16:27:08Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.921,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "localization framework"
+  },
+  {
+   "full_name": "koide3/glim",
+   "url": "https://github.com/koide3/glim",
+   "description": "GLIM: versatile and extensible point cloud-based 3D localization and mapping framework",
+   "stars": 1996,
+   "pushed_at": "2026-10-08T00:32:02Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.91,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C++",
+   "query": "localization framework"
+  },
+  {
+   "full_name": "gersteinlab/LocAgent",
+   "url": "https://github.com/gersteinlab/LocAgent",
+   "description": "[ACL 2025] Graph-guided agentic framework for code localization https://arxiv.org/abs/2503.09089",
+   "stars": 644,
+   "pushed_at": "2026-08-12T08:44:46Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.858,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "localization framework"
+  },
+  {
+   "full_name": "Brain2k-0005/Lumeo",
+   "url": "https://github.com/Brain2k-0005/Lumeo",
+   "description": "Modern, accessible Blazor UI the shadcn way: use it from NuGet or own the source via CLI + registry. Components, DataGrid, Scheduler, charts, AI chat primitives, first-party icon packs, themes, dark mode, RTL + i18n. Tailwind CSS v4, MCP server, dotnet new templates. MIT.",
+   "stars": 27,
+   "pushed_at": "2026-12-22T19:08:35Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.833,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C#",
+   "query": "i18n rtl ui"
+  },
+  {
+   "full_name": "shioyama/mobility",
+   "url": "https://github.com/shioyama/mobility",
+   "description": "Pluggable Ruby translation framework",
+   "stars": 1141,
+   "pushed_at": "2026-03-30T07:47:25Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.807,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Ruby",
+   "query": "localization framework"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

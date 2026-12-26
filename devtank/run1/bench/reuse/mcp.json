@@ -1,0 +1,161 @@
+{
+ "id": "mcp",
+ "clones": [],
+ "queries": [
+  "mcp server registry",
+  "mcp gateway"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "Kong/kong",
+   "url": "https://github.com/Kong/kong",
+   "description": "\ud83e\udd8d The API and AI Gateway",
+   "stars": 44549,
+   "pushed_at": "2026-12-25T07:17:52Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Lua",
+   "query": "mcp gateway"
+  },
+  {
+   "full_name": "casdoor/casdoor",
+   "url": "https://github.com/casdoor/casdoor",
+   "description": "An open-source Agent-first Identity and Access Management (IAM) /LLM MCP & agent gateway and auth server with web UI supporting OpenClaw, MCP, OAuth, OIDC, SAML, CAS, LDAP, SCIM, WebAuthn, TOTP, MFA, Face ID, Google Workspace, Azure AD",
+   "stars": 15169,
+   "pushed_at": "2026-12-25T13:23:47Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "mcp gateway"
+  },
+  {
+   "full_name": "TykTechnologies/tyk",
+   "url": "https://github.com/TykTechnologies/tyk",
+   "description": "Open Source API and AI Gateway supporting REST, GraphQL, TCP, gRPC and MCP (Model Context Protocol)",
+   "stars": 10916,
+   "pushed_at": "2026-12-24T17:00:08Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.992,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Go",
+   "query": "mcp gateway"
+  },
+  {
+   "full_name": "modelcontextprotocol/registry",
+   "url": "https://github.com/modelcontextprotocol/registry",
+   "description": "A community driven registry service for Model Context Protocol (MCP) servers.",
+   "stars": 7601,
+   "pushed_at": "2026-12-24T21:58:11Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.99,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Go",
+   "query": "mcp server registry"
+  },
+  {
+   "full_name": "oomol-lab/open-connector",
+   "url": "https://github.com/oomol-lab/open-connector",
+   "description": "Open-source auth gateway connecting 1700+ SaaS providers to AI agents through SDK, CLI, MCP, HTTP, and OpenAPI.",
+   "stars": 6455,
+   "pushed_at": "2026-12-25T09:00:51Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.988,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "mcp gateway"
+  },
+  {
+   "full_name": "Portkey-AI/gateway",
+   "url": "https://github.com/Portkey-AI/gateway",
+   "description": "A blazing fast AI Gateway with integrated guardrails. Route to 1,600+ LLMs, 50+ AI Guardrails with 1 fast & friendly API.",
+   "stars": 13564,
+   "pushed_at": "2026-11-20T03:19:48Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.979,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "mcp gateway"
+  },
+  {
+   "full_name": "ascending-llc/jarvis-registry",
+   "url": "https://github.com/ascending-llc/jarvis-registry",
+   "description": "Connect any AI copilot or autonomous agent to your enterprise tools \u2014 through a single, secure MCP/Agent gateway with built-in identity, access control, and full observability.",
+   "stars": 4531,
+   "pushed_at": "2026-12-25T13:36:35Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.978,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "mcp gateway"
+  },
+  {
+   "full_name": "archestra-ai/archestra",
+   "url": "https://github.com/archestra-ai/archestra",
+   "description": "Enterprise AI Platform with guardrails, MCP registry, gateway & orchestrator",
+   "stars": 4509,
+   "pushed_at": "2026-12-25T20:34:06Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.976,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "mcp gateway"
+  },
+  {
+   "full_name": "yvgude/lean-ctx",
+   "url": "https://github.com/yvgude/lean-ctx",
+   "description": "LeanCTX is the Context Gateway for AI Systems. Select task-relevant context, apply supported controls, connect local knowledge and inspect recorded evidence. Open-source Engine: CLI, MCP, hooks and supported proxy paths.",
+   "stars": 4075,
+   "pushed_at": "2026-12-24T21:11:21Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.975,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "mcp gateway"
+  },
+  {
+   "full_name": "maximhq/bifrost",
+   "url": "https://github.com/maximhq/bifrost",
+   "description": "Open-source, high-performance AI gateway that works as your LLM gateway, MCP gateway and agent gateway. One OpenAI-compatible API for 10,000+ models, with failover, load balancing, semantic caching, virtual keys, budgets and MCP Code Mode. Works with any SDK or agent and adds under 200\u00b5s of overhead at 5k RPS.",
+   "stars": 10676,
+   "pushed_at": "2026-12-25T12:49:30Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.973,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "mcp gateway"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

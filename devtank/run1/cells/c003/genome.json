@@ -2,5 +2,13 @@
  {
   "line": "Before calling a row missing, grep the adopted service's own handler doc comments, not only feature words: AgentVerse's decision queue hid under 'inbox'.",
   "from": "E0003"
+ },
+ {
+  "line": "A dependency is only 'hard' after you remove it and run: check the resolver override and the import failure separately, then stub from outside.",
+  "from": "E0009"
+ },
+ {
+  "line": "Licence rows: read every compose and chart image tag and resolve floating tags by digest; a BOM built from repos misses the services beside them.",
+  "from": "E0010"
  }
 ]

@@ -1,0 +1,1 @@
+SELFTEST caught 54/54 planted defects

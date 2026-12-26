@@ -1,0 +1,159 @@
+{
+ "id": "terminal",
+ "clones": [],
+ "queries": [
+  "web terminal",
+  "browser shell"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "nicolargo/glances",
+   "url": "https://github.com/nicolargo/glances",
+   "description": "Glances an Eye on your system. A top/htop alternative for GNU/Linux, BSD, macOS and Windows operating systems.",
+   "stars": 34139,
+   "pushed_at": "2026-12-25T10:28:11Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "web terminal"
+  },
+  {
+   "full_name": "codewhale-hq/Codewhale",
+   "url": "https://github.com/codewhale-hq/Codewhale",
+   "description": "Open-source agent for terminal, web, and desktop. Contributions always welcome!",
+   "stars": 41316,
+   "pushed_at": "2026-12-26T00:02:01Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "web terminal"
+  },
+  {
+   "full_name": "Tencent/BrowserSkill",
+   "url": "https://github.com/Tencent/BrowserSkill",
+   "description": "Let AI agents use your real, logged-in browser without interrupting your work. CLI + extension for browser automation across any shell-capable AI agent.",
+   "stars": 11236,
+   "pushed_at": "2026-12-24T12:39:32Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "browser shell"
+  },
+  {
+   "full_name": "allinurl/goaccess",
+   "url": "https://github.com/allinurl/goaccess",
+   "description": "GoAccess is a real-time web log analyzer and interactive viewer that runs in a terminal in *nix systems or through your browser.",
+   "stars": 21236,
+   "pushed_at": "2026-12-25T18:24:33Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.997,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C",
+   "query": "web terminal"
+  },
+  {
+   "full_name": "tonyantony300/dashbeam",
+   "url": "https://github.com/tonyantony300/dashbeam",
+   "description": "Share files nearby and beyond. ",
+   "stars": 10581,
+   "pushed_at": "2026-12-18T22:53:33Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Rust",
+   "query": "web terminal"
+  },
+  {
+   "full_name": "Textualize/textual",
+   "url": "https://github.com/Textualize/textual",
+   "description": "The lean application framework for Python.  Build sophisticated user interfaces with a simple Python API. Run your apps in the terminal and a web browser.",
+   "stars": 37958,
+   "pushed_at": "2026-12-14T10:37:47Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.993,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "web terminal"
+  },
+  {
+   "full_name": "felixse/FluentTerminal",
+   "url": "https://github.com/felixse/FluentTerminal",
+   "description": "A Terminal Emulator based on UWP and web technologies.",
+   "stars": 9593,
+   "pushed_at": "2026-12-20T14:56:11Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.993,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "C#",
+   "query": "web terminal"
+  },
+  {
+   "full_name": "xtermjs/xterm.js",
+   "url": "https://github.com/xtermjs/xterm.js",
+   "description": "A terminal for the web",
+   "stars": 21460,
+   "pushed_at": "2026-12-07T20:45:06Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.988,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "web terminal"
+  },
+  {
+   "full_name": "tsl0922/ttyd",
+   "url": "https://github.com/tsl0922/ttyd",
+   "description": "Share your terminal over the web",
+   "stars": 12764,
+   "pushed_at": "2026-11-24T09:21:49Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.983,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "C",
+   "query": "web terminal"
+  },
+  {
+   "full_name": "agent-infra/sandbox",
+   "url": "https://github.com/agent-infra/sandbox",
+   "description": "All-in-One Sandbox for AI Agents that combines Browser, Shell, File, MCP and VSCode Server in a single Docker container.",
+   "stars": 6508,
+   "pushed_at": "2026-12-15T10:27:29Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.981,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "browser shell"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

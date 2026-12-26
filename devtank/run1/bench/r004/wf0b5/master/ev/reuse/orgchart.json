@@ -1,0 +1,125 @@
+{
+ "id": "orgchart",
+ "clones": [
+  "run1/bench/reuse/repos/whackyhack__Splunk-org-chart"
+ ],
+ "queries": [
+  "org chart ldap",
+  "organization chart directory"
+ ],
+ "fetched": "2026-12-25 23:57",
+ "results": [
+  {
+   "full_name": "rtavaresramos/rodrigo-labs-org",
+   "url": "https://github.com/rtavaresramos/rodrigo-labs-org",
+   "description": "An agent organization directory with skill assignments, an interactive org chart and 100 synthetic client profiles for local usability studies.",
+   "stars": 0,
+   "pushed_at": "2026-12-20T19:26:48Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.748,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "CSS",
+   "query": "organization chart directory"
+  },
+  {
+   "full_name": "WPPlugins/employee-directory",
+   "url": "https://github.com/WPPlugins/employee-directory",
+   "description": "Searchable employee and staff directory with photos, job titles, departments, and bios. Add-ons for org charts and Entra ID, Active Directory, or LDAP &hellip;",
+   "stars": 0,
+   "pushed_at": "2026-12-01T23:26:30Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.738,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "PHP",
+   "query": "org chart ldap"
+  },
+  {
+   "full_name": "geethasree0713/employee-directory",
+   "url": "https://github.com/geethasree0713/employee-directory",
+   "description": "WorkNet is an employee directory web application featuring employee profiles, smart search, department filters, organization chart, and PDF export.",
+   "stars": 0,
+   "pushed_at": "2026-07-20T17:02:26Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.674,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "CSS",
+   "query": "organization chart directory"
+  },
+  {
+   "full_name": "jogakdal/slack-org-chart",
+   "url": "https://github.com/jogakdal/slack-org-chart",
+   "description": "Slack-Org-Chart \u2014 LDAP-based org chart & employee search Slack app",
+   "stars": 0,
+   "pushed_at": "2026-07-06T05:23:54Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.668,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Shell",
+   "query": "org chart ldap"
+  },
+  {
+   "full_name": "kistasaurus/sdc-org-chart",
+   "url": "https://github.com/kistasaurus/sdc-org-chart",
+   "description": "A Drupal module that creates Single Directory Components for an organizational chart.",
+   "stars": 0,
+   "pushed_at": "2026-05-06T18:02:44Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.638,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "CSS",
+   "query": "organization chart directory"
+  },
+  {
+   "full_name": "timlnx/orgchartviz",
+   "url": "https://github.com/timlnx/orgchartviz",
+   "description": "Python Util for making graphviz dot files representing organization charts pulled from an LDAP server",
+   "stars": 1,
+   "pushed_at": "2017-07-28T14:08:31Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.419,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "org chart ldap"
+  },
+  {
+   "full_name": "whackyhack/Splunk-org-chart",
+   "url": "https://github.com/whackyhack/Splunk-org-chart",
+   "description": "Build uplinks and downlinks from LDAP-like data",
+   "stars": 0,
+   "pushed_at": "2023-09-02T00:22:54Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.4,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": null,
+   "query": "org chart ldap"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

@@ -1,0 +1,163 @@
+{
+ "id": "calendar",
+ "clones": [
+  "run1/bench/reuse/repos/natelindev__tsdav"
+ ],
+ "queries": [
+  "calendar sync caldav",
+  "scheduling find a time"
+ ],
+ "fetched": "2026-12-25 23:56",
+ "results": [
+  {
+   "full_name": "ridafkih/keeper.sh",
+   "url": "https://github.com/ridafkih/keeper.sh",
+   "description": "Calendar sync tool & universal calendar MCP server. Aggregate, sync and control calendars on Google, Outlook, Office 365, iCloud, CalDAV or ICS.",
+   "stars": 1517,
+   "pushed_at": "2026-12-24T15:35:21Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.931,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "TypeScript",
+   "query": "calendar sync caldav"
+  },
+  {
+   "full_name": "jobisoft/TbSync",
+   "url": "https://github.com/jobisoft/TbSync",
+   "description": "[Thunderbird Add-On] Central user interface to manage cloud accounts and to synchronize their contact, task and calendar information with Thunderbird",
+   "stars": 937,
+   "pushed_at": "2026-12-05T11:16:35Z",
+   "license": "MPL-2.0",
+   "license_note": "weak copyleft",
+   "score": 0.925,
+   "confidence": 1.0,
+   "excluded": [
+    "license: weak copyleft"
+   ],
+   "language": "JavaScript",
+   "query": "calendar sync caldav"
+  },
+  {
+   "full_name": "schej-it/timeful",
+   "url": "https://github.com/schej-it/timeful",
+   "description": "Timeful (formerly Schej) is a scheduling platform helps you find the best time for a group to meet. It is a free availability poll that is easy to use and integrates with your calendar.",
+   "stars": 1843,
+   "pushed_at": "2026-11-03T06:58:38Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.923,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Vue",
+   "query": "scheduling find a time"
+  },
+  {
+   "full_name": "pimutils/vdirsyncer",
+   "url": "https://github.com/pimutils/vdirsyncer",
+   "description": "\ud83d\udcc7 Synchronize calendars and contacts.",
+   "stars": 1932,
+   "pushed_at": "2026-11-08T05:17:05Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.915,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "calendar sync caldav"
+  },
+  {
+   "full_name": "natelindev/tsdav",
+   "url": "https://github.com/natelindev/tsdav",
+   "description": "WebDAV, CALDAV, and CARDDAV client for js runtimes and the Browser",
+   "stars": 367,
+   "pushed_at": "2026-12-22T15:31:50Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.909,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "calendar sync caldav"
+  },
+  {
+   "full_name": "bergercookie/syncall",
+   "url": "https://github.com/bergercookie/syncall",
+   "description": "Bi-directional synchronization between services such as Taskwarrior, Google Calendar, Notion, Asana, and more",
+   "stars": 627,
+   "pushed_at": "2026-11-15T22:58:56Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.899,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "calendar sync caldav"
+  },
+  {
+   "full_name": "smanookian/calinator",
+   "url": "https://github.com/smanookian/calinator",
+   "description": "A modern terminal calendar for Linux and macOS, with two-way sync (Google, Outlook, iCloud, CalDAV).",
+   "stars": 188,
+   "pushed_at": "2026-12-25T10:20:32Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.892,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "calendar sync caldav"
+  },
+  {
+   "full_name": "DouglasdeMoura/chroncal",
+   "url": "https://github.com/DouglasdeMoura/chroncal",
+   "description": "Terminal-first calendar, todo, and journal manager with iCalendar (RFC 5545) support and CalDAV sync \u2014 CLI + TUI, local SQLite storage",
+   "stars": 259,
+   "pushed_at": "2026-12-24T19:16:13Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.887,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "calendar sync caldav"
+  },
+  {
+   "full_name": "eigen-is/eigen",
+   "url": "https://github.com/eigen-is/eigen",
+   "description": "A self-hosted, open source alternative to Google Workspace: mail, drive, docs, sheets, slides, vector, stickies, calendar, contacts and chat. Syncs with your own apps over IMAP, SMTP, CalDAV, CardDAV and WebDAV, and opens and saves Word, Excel and PowerPoint files.",
+   "stars": 115,
+   "pushed_at": "2026-12-25T19:34:26Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.854,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "calendar sync caldav"
+  },
+  {
+   "full_name": "promaaa/sync-calendar-omarchy",
+   "url": "https://github.com/promaaa/sync-calendar-omarchy",
+   "description": "Chronica: calendar & clock for the Omarchy bar. Two-way sync with Google, CalDAV (iCloud, Nextcloud) and JMAP (Fastmail); read-only .ics feeds (Proton, Outlook); reminders, meeting join, offline calendar.",
+   "stars": 36,
+   "pushed_at": "2026-12-25T12:30:22Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.831,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "calendar sync caldav"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

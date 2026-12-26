@@ -1,0 +1,165 @@
+{
+ "id": "files",
+ "clones": [],
+ "queries": [
+  "web file manager",
+  "file browser self-hosted"
+ ],
+ "fetched": "2026-12-26 00:25",
+ "results": [
+  {
+   "full_name": "flyfish-dev/file-viewer",
+   "url": "https://github.com/flyfish-dev/file-viewer",
+   "description": "Preview 275+ file formats in the browser: Office, PDF, OFD, CAD, 3D, archives. Pure frontend, no server conversion. Vue / React / Svelte / Web Components.",
+   "stars": 3362,
+   "pushed_at": "2026-12-24T07:08:58Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.97,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "file browser self-hosted"
+  },
+  {
+   "full_name": "kalcaddle/kodbox",
+   "url": "https://github.com/kalcaddle/kodbox",
+   "description": "kodbox is a file manager for web. It is a newly designed product based on kodexplorer. It is also a web code editor, which allows you to develop websites directly within the web browser.You can run kodbox either online or locally,on Linux, Windows or Mac based platforms",
+   "stars": 3387,
+   "pushed_at": "2026-12-25T10:31:46Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.97,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "PHP",
+   "query": "web file manager"
+  },
+  {
+   "full_name": "ampache/ampache",
+   "url": "https://github.com/ampache/ampache",
+   "description": "A web based audio/video streaming application and file manager allowing you to access your music & videos from anywhere, using almost any internet enabled device.",
+   "stars": 3854,
+   "pushed_at": "2026-12-24T02:24:48Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.969,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "PHP",
+   "query": "web file manager"
+  },
+  {
+   "full_name": "coderaiser/cloudcmd",
+   "url": "https://github.com/coderaiser/cloudcmd",
+   "description": "\u2728\u2601\ufe0f\ud83d\udcc1\u2728 Cloud Commander file manager for the web with console and editor.",
+   "stars": 2046,
+   "pushed_at": "2026-12-25T09:04:20Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.956,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "web file manager"
+  },
+  {
+   "full_name": "kalcaddle/KodExplorer",
+   "url": "https://github.com/kalcaddle/KodExplorer",
+   "description": "A web based file manager,web IDE / browser based code editor",
+   "stars": 6403,
+   "pushed_at": "2026-10-09T13:18:36Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.951,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "PHP",
+   "query": "web file manager"
+  },
+  {
+   "full_name": "filebrowser/filebrowser",
+   "url": "https://github.com/filebrowser/filebrowser",
+   "description": "File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview and edit your files.",
+   "stars": 35797,
+   "pushed_at": "2026-07-31T10:06:58Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.93,
+   "confidence": 1.0,
+   "excluded": [
+    "archived"
+   ],
+   "language": "Go",
+   "query": "file browser self-hosted"
+  },
+  {
+   "full_name": "0xGG/crossnote-app",
+   "url": "https://github.com/0xGG/crossnote-app",
+   "description": "\ud83d\udcdd Local-first markdown notebook - notes live in your browser or local folders as plain markdown files, synced with in-browser git. No server, no account, works offline.",
+   "stars": 1092,
+   "pushed_at": "2026-11-28T22:05:58Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.927,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "TypeScript",
+   "query": "file browser self-hosted"
+  },
+  {
+   "full_name": "xichan96/dinotty",
+   "url": "https://github.com/xichan96/dinotty",
+   "description": "Multi-device terminal server for AI coding agents. Server-side VTE, session persistence, file browser, web preview, plugin system. Self-hosted.",
+   "stars": 739,
+   "pushed_at": "2026-12-25T01:21:43Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.925,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "file browser self-hosted"
+  },
+  {
+   "full_name": "wow-signal-dev/metadata-remote",
+   "url": "https://github.com/wow-signal-dev/metadata-remote",
+   "description": "Edit metadata on headless servers (or anywhere else) via a clean web interface without complicated music library ecosystems, command line surgery, or file transfers \u2014 just Docker, a browser, and zero setup.",
+   "stars": 750,
+   "pushed_at": "2026-12-22T12:40:13Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.924,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "JavaScript",
+   "query": "file browser self-hosted"
+  },
+  {
+   "full_name": "vikiboss/r2-web",
+   "url": "https://github.com/vikiboss/r2-web",
+   "description": "\ud83d\udcc1 \u8f7b\u76c8\u4f18\u96c5\u7684 Web \u539f\u751f Cloudflare R2 \u6876\u6587\u4ef6\u7ba1\u7406\u5668\uff0c\u4e00\u5207\u7686\u5728\u6d4f\u89c8\u5668\u4e2d\u5b8c\u6210\u3002 | \ud83d\udcc1 A lightweight, elegant, pure-browser Cloudflare R2 file manager. Everything happens right in your browser.",
+   "stars": 513,
+   "pushed_at": "2026-12-23T01:20:40Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.918,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "web file manager"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

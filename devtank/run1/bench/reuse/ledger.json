@@ -1,0 +1,161 @@
+{
+ "id": "ledger",
+ "clones": [],
+ "queries": [
+  "llm cost tracking",
+  "audit log service"
+ ],
+ "fetched": "2026-12-26 00:26",
+ "results": [
+  {
+   "full_name": "QuantumNous/new-api",
+   "url": "https://github.com/QuantumNous/new-api",
+   "description": "Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage tracking and cost accounting.",
+   "stars": 54221,
+   "pushed_at": "2026-12-25T17:22:06Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "llm cost tracking"
+  },
+  {
+   "full_name": "BerriAI/litellm",
+   "url": "https://github.com/BerriAI/litellm",
+   "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+   "stars": 66048,
+   "pushed_at": "2026-12-26T00:24:51Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.985,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "llm cost tracking"
+  },
+  {
+   "full_name": "MengMengCode/VoCat",
+   "url": "https://github.com/MengMengCode/VoCat",
+   "description": "Vocat is an open-source web control panel and engineering toolkit for Quectel EC20/EC25-class cellular modems. It combines modem discovery, live radio status, AT and USSD terminals, SMS, WiFi Calling, eSIM management, network selection, proxy routing, notifications, audit logs, and release automation in one self-contained service.",
+   "stars": 1546,
+   "pushed_at": "2026-12-25T07:41:36Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.949,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Go",
+   "query": "audit log service"
+  },
+  {
+   "full_name": "Han-1413141/dsh-cost-meter",
+   "url": "https://github.com/Han-1413141/dsh-cost-meter",
+   "description": "Cost tracking for DeepSeek Harness: session and model costs, token usage, budgets, provider balances, and coding-plan quotas. Bilingual English/Chinese UI.",
+   "stars": 876,
+   "pushed_at": "2026-12-25T03:48:47Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.934,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "llm cost tracking"
+  },
+  {
+   "full_name": "ENTERPILOT/GoModel",
+   "url": "https://github.com/ENTERPILOT/GoModel",
+   "description": "AI gateway / proxy for your agents. Written in Go. Unified OpenAI-, Gemni-, and Anthropic-compatible API for OpenAI, Anthropic, Gemini, SpaceXSI, Ollama, vLLM and more. A LiteLLM alternative with observability, guardrails, streaming, intelligent routing, sticky sessions, failover, real-time logs, cost and usage tracking. Production ready.",
+   "stars": 1496,
+   "pushed_at": "2026-12-24T14:49:48Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.926,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "llm cost tracking"
+  },
+  {
+   "full_name": "tugcantopaloglu/openclaw-dashboard",
+   "url": "https://github.com/tugcantopaloglu/openclaw-dashboard",
+   "description": "\ud83d\udd10 Secure, real-time monitoring dashboard for OpenClaw AI agents. Auth, TOTP MFA, cost tracking, live feed, memory browser and more.",
+   "stars": 706,
+   "pushed_at": "2026-11-05T11:35:16Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.904,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "HTML",
+   "query": "llm cost tracking"
+  },
+  {
+   "full_name": "retracedhq/retraced",
+   "url": "https://github.com/retracedhq/retraced",
+   "description": "\ud83d\udd25 A fully open source audit logs service and embeddable UI easily deployed to your own Kubernetes cluster. Brought to you by replicated.com and boxyhq.com  \ud83d\ude80",
+   "stars": 454,
+   "pushed_at": "2026-12-17T05:49:46Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.903,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "audit log service"
+  },
+  {
+   "full_name": "atopos31/llmio",
+   "url": "https://github.com/atopos31/llmio",
+   "description": "Unified LLM gateway with weighted load balancing, observability & cost tracking. \u7edf\u4e00\u7684 LLM \u7f51\u5173\uff0c\u63d0\u4f9b\u6743\u91cd\u8d1f\u8f7d\u5747\u8861\u3001\u53ef\u89c2\u6d4b\u6027\u4e0e\u8d39\u7528\u8ffd\u8e2a\u3002",
+   "stars": 327,
+   "pushed_at": "2026-12-21T13:16:31Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.901,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "llm cost tracking"
+  },
+  {
+   "full_name": "m4rthavargas4968/litellm",
+   "url": "https://github.com/m4rthavargas4968/litellm",
+   "description": "Routes LLM requests across providers with unified fallbacks, budgets and cost tracking using LiteLLM.",
+   "stars": 257,
+   "pushed_at": "2026-12-24T14:17:35Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.9,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "llm cost tracking"
+  },
+  {
+   "full_name": "AgentOps-AI/agentops",
+   "url": "https://github.com/AgentOps-AI/agentops",
+   "description": "Python SDK for AI agent monitoring, LLM cost tracking, benchmarking, and more. Integrates with most LLMs and agent frameworks including CrewAI, Agno, OpenAI Agents SDK, Langchain, Autogen, AG2, and CamelAI",
+   "stars": 6041,
+   "pushed_at": "2026-06-25T08:25:03Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.893,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "llm cost tracking"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

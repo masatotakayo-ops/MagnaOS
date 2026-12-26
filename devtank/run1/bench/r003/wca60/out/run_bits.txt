@@ -1,0 +1,22 @@
+== files: safe_join files.rs:62 + host write files.rs:191, run here
+ok.txt	written
+a/b.txt	written
+../outside/x	refused
+a/../../outside/x	refused
+/etc/passwd-probe/..	refused
+live	refused
+dangling	written
+files written OUTSIDE the root: 1 ['new-file']
+== mcp: script_for mcp.rs:60 run here with mock claude, codex, gemini
+calls 15: add 6, remove 9; injected argument executed: False
+== updates: watchdog script from updates.rs:605 run here with mock systemctl, curl, sleep
+new core answers=0 -> binary after: OLD, systemctl restarts: 2
+new core answers=1 -> binary after: NEW, systemctl restarts: 1
+store manifests copied by apply_update: 1; restored by rollback_update: 0
+signature verification words in updates.rs: 0
+== backups: prune_plan backup.rs:155 run here
+snapshots 600 pruned 300 manual pruned 0 newest hourly pruned 0
+== wall: VMView types.go:25 fields 6 ['id', 'displayName', 'status', 'desktopType', 'desktopHost', 'desktopPort']
+agent, task, run, step, or approval fields: 0
+wall script mentions of agent|task|approve|pause: 0; API paths it calls: ['/api/vm-desktop-password', '/api/vms']
+list source: s.store.List at server.go:[198] (registered VMs only)

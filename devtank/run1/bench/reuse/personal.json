@@ -1,0 +1,163 @@
+{
+ "id": "personal",
+ "clones": [],
+ "queries": [
+  "personal cloud",
+  "self-hosted personal server"
+ ],
+ "fetched": "2026-12-26 00:28",
+ "results": [
+  {
+   "full_name": "trailofbits/algo",
+   "url": "https://github.com/trailofbits/algo",
+   "description": "Set up a personal VPN in the cloud",
+   "stars": 30582,
+   "pushed_at": "2026-12-24T20:06:53Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.999,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "personal cloud"
+  },
+  {
+   "full_name": "agentscope-ai/QwenPaw",
+   "url": "https://github.com/agentscope-ai/QwenPaw",
+   "description": "Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.",
+   "stars": 38748,
+   "pushed_at": "2026-12-25T08:35:23Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.995,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "personal cloud"
+  },
+  {
+   "full_name": "MarSeventh/CloudFlare-ImgBed",
+   "url": "https://github.com/MarSeventh/CloudFlare-ImgBed",
+   "description": "\ud83c\udfd6\ufe0f A serverless, open-source file hosting solution built on Cloudflare. Supports image hosting, secure file storage, and personal cloud drive capabilities.",
+   "stars": 7102,
+   "pushed_at": "2026-12-25T16:47:17Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.99,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "personal cloud"
+  },
+  {
+   "full_name": "photoview/photoview",
+   "url": "https://github.com/photoview/photoview",
+   "description": "Photo gallery for self-hosted personal servers",
+   "stars": 6585,
+   "pushed_at": "2026-12-25T19:10:29Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.984,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "self-hosted personal server"
+  },
+  {
+   "full_name": "beclab/Olares",
+   "url": "https://github.com/beclab/Olares",
+   "description": "Open-Source Personal Cloud OS for Always-On Agents",
+   "stars": 5441,
+   "pushed_at": "2026-12-25T18:52:59Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.979,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "personal cloud"
+  },
+  {
+   "full_name": "IceWhaleTech/CasaOS",
+   "url": "https://github.com/IceWhaleTech/CasaOS",
+   "description": "CasaOS - A simple, easy-to-use, elegant open-source Personal Cloud system.",
+   "stars": 37923,
+   "pushed_at": "2026-11-17T03:51:16Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.978,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "personal cloud"
+  },
+  {
+   "full_name": "LinkStackOrg/LinkStack",
+   "url": "https://github.com/LinkStackOrg/LinkStack",
+   "description": "LinkStack - the ultimate solution for creating a personalized & professional profile page. Showcase all your important links in one place, forget the limitation of one link on social media. Set up your personal site on your own server with just a few clicks.",
+   "stars": 4002,
+   "pushed_at": "2026-12-18T18:21:03Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.969,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "PHP",
+   "query": "self-hosted personal server"
+  },
+  {
+   "full_name": "moltis-org/moltis",
+   "url": "https://github.com/moltis-org/moltis",
+   "description": "A secure persistent personal agent server in Rust. One binary, sandboxed execution, multi-provider LLMs, voice, memory, Telegram, WhatsApp, Discord, Teams, and MCP tools. Secure by design, runs on your hardware.",
+   "stars": 3035,
+   "pushed_at": "2026-12-26T00:03:43Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.962,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "self-hosted personal server"
+  },
+  {
+   "full_name": "bluesky-social/pds",
+   "url": "https://github.com/bluesky-social/pds",
+   "description": "Bluesky PDS (Personal Data Server) container image, compose file, and documentation",
+   "stars": 2690,
+   "pushed_at": "2026-12-21T17:05:00Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.956,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Shell",
+   "query": "self-hosted personal server"
+  },
+  {
+   "full_name": "Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2",
+   "url": "https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2",
+   "description": "An ASP.NET Core Web App which lets sign-in users (including in your org, many orgs, orgs + personal accounts, sovereign clouds) and call Web APIs (including Microsoft Graph)",
+   "stars": 1435,
+   "pushed_at": "2026-12-25T22:04:11Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.945,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "PowerShell",
+   "query": "personal cloud"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}
