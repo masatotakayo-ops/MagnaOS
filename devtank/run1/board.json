@@ -1637,9 +1637,10 @@
    "role": "MICRO",
    "round": 12,
    "gate": "G3",
-   "status": "active",
+   "status": "retired",
    "gain": 3,
-   "reason": "Re-ran model.py on a copy: 14 of 14 rows pass (P5 15 refusals, P7 done,5,5, P8 0 of 14, T1 187 of 187), 484 passed and 10 skipped, and breaks_slice.py caught 32 of 32; my own check, a third story (Northfield Glass, glass.json, Assembly) written as config only, reached Done with 1 message and a 47-entry ledger that verifies, and deleting entry 7 made verify fail with exit 1 (chain broken). Carried "
+   "reason": "refuted or replaced by E0074",
+   "retired_round": 13
   },
   "E0068": {
    "id": "E0068",
@@ -1775,7 +1776,9 @@
    "role": "MICRO",
    "round": 13,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran wda78/run.sh on temp copies: master leaves 3 of 5 faults stuck in verifying and closes an empty facts list as done, patched gives replan 5 of 5, 492 passed 10 skipped, 10 of 10 plants caught; my own inputs (dropping days_late or item from the source, facts [''] or [' ']) also give replan, and the same empty facts list on the E0074 master still ends done with 1 message, so this closes the Re"
   },
   "E0074": {
    "id": "E0074",
@@ -1802,7 +1805,9 @@
    "role": "MICRO",
    "round": 13,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran model.py on a copy of w50d3: 24 of 24 rows pass (P5 15 refusals, P8 0 of 14, T1 207, N9 52 of 52), 516 passed 10 skipped, and breaks_slice.py caught 58 of 58; carries E0068 (P6 0 mails), E0070 (P7 done,5,5), E0071 (N8 and P5), E0069 (N7 0 messages), and E0072 (refuse-only as a setting value) with no contradiction found, so it is a step forward on E0067. Still missing: my changed input (fact"
   },
   "E0075": {
    "id": "E0075",
@@ -1824,7 +1829,9 @@
    "role": "EXP",
    "round": 13,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran crash.py on a copy of w4661: 650 of 650 kills recovered with 0 second messages, the double sweep at step 2 recovered 2331 of 2331 with the same state counts as double.out, control.sh without the read-back gives 644 of 650 and 6 second messages, real Ed25519 clean story covers 158 kill points, and tests give 496 passed 10 skipped; my own coarser double sweep at step 7 recovered 216 of 216 wi"
   },
   "E0076": {
    "id": "E0076",
@@ -1845,7 +1852,9 @@
    "role": "EXP",
    "round": 13,
    "gate": "G3",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran we50e/run.sh: unchanged base sends 1 worker call and 1 mail under all three values (setting unknown), changed gives 1,1 approvable and 0,0 for refuse-only and in-job-scope, 508 passed 10 skipped, 12 of 12, 20 of 20, and 32 of 32 plants caught; my own check showed a Member and the values 'Refuse-Only' and 'in-job-scope ' are refused; it closes the same slot as E0078 and the E0074 master (N2 "
   },
   "E0077": {
    "id": "E0077",
@@ -1867,7 +1876,9 @@
    "role": "THEO",
    "round": 13,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran w45f9/run.sh as root: 12 of 12 new tests pass, 496 passed 10 skipped on the master with CHANGES applied, story and air-gapped story verify (47 entries), 14 of 14 plants caught; my own hostile code run in its jail had TCP to 1.1.1.1, writes to /tmp, /dev/shm, and /var/tmp, and root uid all blocked (0 files appeared), so it closes the unasked-effect slot with execution, though Linux namespace"
   },
   "E0078": {
    "id": "E0078",
@@ -1889,7 +1900,9 @@
    "role": "THEO",
    "round": 13,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran wd55c/run.sh: unchanged master refuses the setting sentence and sends 1 mail on the asker's approval, changed gives 505 passed 10 skipped, 20 new tests, 17 of 17 new, 32 of 32 slice, and 28 of 28 settings and ask plants caught, and the real NOCA request shape follows all three values; my own check showed a Member's 'set worker requests to refuse only' is refused (1 mail still out) while the"
   }
  },
  "notes": [

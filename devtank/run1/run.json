@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 2,
- "round": 13,
- "gate_round": 3,
- "phase": "referee",
+ "round": 14,
+ "gate_round": 4,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -217,15 +217,30 @@
    "retired": 0,
    "score": 70.8,
    "explore": false
+  },
+  {
+   "round": 13,
+   "gate": "G3",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 5,
+   "rejected": 1,
+   "retired": 1,
+   "score": 79.2,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "5afd172ae4998f02",
  "open_questions": [
-  "The safety gate must check every effect itself, not wait for a worker to ask: any send, delete, payment, access change, or write outside the project made by a worker that never asked for approval must be stopped and held at the adapter, with a test using a stand-in worker that acts without asking.",
-  "How a person may answer a worker's own action request is an open owner decision. Do not pick one. Make it one workspace setting with three values (approvable, refuse-only, approvable only inside the job's scope), keep the current behaviour as the default for now, and test all three values.",
-  "The slice refuses to open a ledger folder that holds an earlier run, so a job cannot survive the process dying. Make the slice rebuild every job, its Decide items, and its gate holds from the signed Ledger on start. Then show with a test that killing the process at each state (queued, held at start, running, held at send, verifying) and starting again lands on the same state, without sending twice or asking for an approval twice.",
-  "When the checker fails, the slice job silently goes back to running. Add a test on the full slice where the evidence the checker needs is removed after the worker submits (deleted source file or empty evidence list). Show that the job is never marked Done, that it enters a named Replan state that the Ledger records and the interface shows, and that a later good run can still finish."
+  "ONE JOB for the merge cell only: build ONE master from E0074 that carries E0073 (Replan), E0075 (recovery after a kill), E0077 (the jailed worker and its one port), and E0078 (the three-value worker-request setting), with the owner's default set to approval only inside the job's scope and a person always able to reject any request by hand. Submit it as MASTER.",
+  "The interface test must pass in both dark and light themes, using the mockup's own handlers, and in a second Scape; add it to the master's test command. Send it as one change with its test.",
+  "Write an adapter conformance test that any worker implementation must pass, and run it against the stand-in worker and a second stub with a different interface shape, so the slice is shown to need no change. Send it as one change with its test.",
+  "Make the budget contract stop a job before its first effect when the desktop's budget is lower than the job's cost, and raise budget.warn at 80 percent, with tests. Send it as one change with its test."
  ],
  "gate_fails": 0,
  "next_id": 79,
@@ -358,8 +373,5 @@
  "deferred_why": "Merge E0042's path-escape fix into the master: the AgentVerse file adapter must refuse any write that resolves outside the project, including through a dangling symlink, with a test against a real socket; also reconcile the three mockup event call sites that disagree with the typed payloads. Submit it as MASTER.",
  "handover_round": 8,
  "handovers": 2,
- "lead_master": "E0067",
- "_round_problems": [
-  "3 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ]
+ "lead_master": "E0074"
 }

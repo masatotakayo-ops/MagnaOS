@@ -1,0 +1,49 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 0.5,
+  "V6": 1,
+  "V7": 1,
+  "V8": 1,
+  "V9": 1,
+  "V10": 1,
+  "V11": 0,
+  "V12": 0
+ },
+ "reran": [
+  {
+   "entry": "E0074",
+   "what": "HOME=$(mktemp -d) python3 -m pytest -q tests on a copy of bench/r013/w50d3/master",
+   "got": "516 passed, 10 skipped"
+  },
+  {
+   "entry": "E0074",
+   "what": "python3 -m aurora_slice on a copy, then sed '20d' ledger.jsonl and python3 -m aurora_slice.verify",
+   "got": "52 entries VERIFIED before; 51 entries FAILED (chain broken at entry 19), exit 1 after"
+  },
+  {
+   "entry": "E0074",
+   "what": "python3 sweep.py on the copy (kill after each ledger line, restart)",
+   "got": "52 of 52 kill points end the same as an unbroken run"
+  },
+  {
+   "entry": "E0074",
+   "what": "python3 -m aurora_slice --story story2.json (Resin Works, resin_order.json, Paint shop, no code change)",
+   "got": "J1 done, 1 group message, 52 ledger entries verified"
+  },
+  {
+   "entry": "E0074",
+   "what": "pytest tests/test_job.py -k budget (contract test only; slice story never spends)",
+   "got": "1 passed"
+  }
+ ],
+ "open_questions": [
+  "The slice's browser test runs the mockup in one colour scheme only. Show the full story (events in order, bell, held glow, sweep, Done and Replan columns) passing in headless Chromium with the mockup switched to dark and again to light, using the mockup's own theme switch, and report any element that is unreadable or missing in either.",
+  "aurora_slice/core.py reaches into the stand-in worker directly (noca_mock.source() in verify near line 540, noca_mock.outbound, keep, hands) instead of going only through the Noca adapter. Remove those reach-ins and add a test that runs the same story against a second, independently written worker implementation behind the same adapter interface, with no change to the slice code (hash it in both runs).",
+  "Budgets exist only in the contracts' job test; the slice's story never spends or checks a limit. Wire the job's money and request caps into the slice from the story configuration, and show in the Ledger and the interface a warning at 80 percent and a hard stop once the cap is passed, with the stopped job left in a recorded state a person can see in Decide.",
+  "The Work Ledger cannot detect a rollback to an older signed head or a stolen signing key, by the master's own limits. Propose and test a remedy (for example an external head witness or counter kept outside the slice's folder) that refuses a ledger restored to an earlier valid head, and measure how many rollback points in a full story are caught."
+ ]
+}

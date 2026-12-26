@@ -77,3 +77,7 @@
 - 2026-12-26 06:33  round 12 settled: +6 accepted, 0 rejected, 0 retired, score 70.8
 - 2026-12-26 06:33  round 13 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-26 07:21  round 13 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 07:56  round 13 verdicts applied: +5 accepted, 1 rejected, 1 retired
+- 2026-12-26 07:56  leading master set to E0074 by the orchestrator
+- 2026-12-26 07:59  round 13 settled: +5 accepted, 1 rejected, 1 retired, score 79.2
+- 2026-12-26 07:59  round 14 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
