@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0019",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (4 s): toolcheck 0 broken chains, selftest 10 of 10, Freefall lists 9 tools, cases A, B, and C match spike.txt, and MASTER is 12, 28, 15 with 0 lint errors in place (1 NOTRUN only in my copy, because matrixlint checks the absolute run folder); my own count of AgentRelay.swift gives 9 Skyfall tools including drag and screenshot, while architecture.md:382 lists 7, so it closes the desktop agent tool list slot; its 12-covered matrix lacks E0014's wall and vscode downgrades, and its Skyfall tool list overlaps E0023 and E0024."
+  },
+  {
+   "id": "E0020",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (0.4 s): liccheck 434 facts, 0 errors, selftest 8 of 8, E0018 master 55 of 55 rows without a licence, gate 19 rows BLOCKED=0 and 1 with the NOCA service archives, matrix 11, 29, 15; I confirmed the outbound-terms sentence at NOCA FULL_RELEASE_REVIEW.md:76 and MouseInfo GPL-3.0-or-later at stage_package.py:33, so the archive finding is new and real. Still in conflict: deskagent stays covered, against E0013 and three probes from this round, and the 19-row BLOCKED=0 summary leaves out E0015's Buzz Redis block, which appears only inside the rows. E0016's widget TypeError is not carried in."
+  },
+  {
+   "id": "E0021",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (14 s): openapi sha256 OK, 92 settings, 13 pages, held 8, partly 13, AURORA 71, 59 checks, 0 failed, selftest 3 of 3; my own count of split.tsv verdicts gives H 8, P 13, A 71, and the saved UserRepresentation has 29 properties with no manager, so it closes the settings and Admin center slot. One caveat lowers the org chart point: that schema has a free 'attributes' map that could hold a manager, so 'no manager field' does not mean 'nowhere to store one'. Its matrix base is still E0018's 13, 27, 15."
+  },
+  {
+   "id": "E0022",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": ["E0018"],
+   "reason": "LEAD: this master should lead because its 10, 30, 15 settles the E0013 and E0018 split on deskagent, wall, and vscode, as this round's probes agree. Re-ran run.sh on a copy (0.5 s): 89 licence facts with 0 unsupported, E0018 has 50 of 53 unsupported, 6 of 6 plants caught, gapfind 10, 30, 15, 0 lint errors in place, and Redis BLOCKED=1 stock and 0 with the override; proofs.sh gives 42 passed and the gate checks pass. It carries E0005's 191, E0010's groups.rs:331, E0006's 9 of 32, E0017's owner_only, and E0011's 978 manifests, but not E0016's widget TypeError. Next merge's work: NOCA service archive copyleft from E0020 (MouseInfo, Readline), licence facts inside each row, E0021's settings split, and the E0023 and E0024 device bridge."
+  },
+  {
+   "id": "E0023",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (1.4 s): exit 0, FAILS [], 11 refused calls reached the app 0 times, 5 allowed calls arrived unchanged, the socket bypass was accepted, and 36 parser verbs, identical to probe.txt. My own test fed Freefall's real parse_line into contract.decide: a chained line 'click 1 2; type hi' and a two-line type were both refused and 'click 640 360' was forwarded, so the one-step law holds. Note that 'press cmd+q' and 'open terminal' go to the gate as ACT, so the gate, not the relay, must stop them."
+  },
+  {
+   "id": "E0024",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (1.2 s): the relay reply was session.created, the client rule refused ws://192.0.2.2 and wss and accepted 127.0.0.1, the plant flipped to ACCEPT, the re-check found 2 of 8 rows failing on E0018 and 0 of 8 after the fix, and the planted shift failed 8 of 8; transport.rs:4 says 'remote brain over wss is a later, opt-in step'. When I changed the re-check seed from 4 to 7 it crashed with KeyError 'wall', because its tokens are written by hand for those 8 rows, so it is a fixed spot check, not a reusable random one. It still closes the eight-row slot and adds the loopback-only Device Bridge law."
+  }
+ ]
+}

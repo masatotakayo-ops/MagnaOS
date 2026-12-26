@@ -1,14 +1,22 @@
 [
  {
-  "line": "Before calling a row missing, grep the adopted service's own handler doc comments, not only feature words: AgentVerse's decision queue hid under 'inbox'.",
+  "line": "A 'held by component X' label is a claim: check the field or route for each item, not the component for the group; mockup source labels were often wrong.",
+  "from": "E0016"
+ },
+ {
+  "line": "Before writing AURORA code for an admin feature, search the component's published API for whole subsystems (Keycloak authorization services held the permission matrix).",
+  "from": "E0016"
+ },
+ {
+  "line": "Before calling a row missing, grep the service's own handler doc comments, not only feature words.",
   "from": "E0003"
  },
  {
-  "line": "A dependency is only 'hard' after you remove it and run: check the resolver override and the import failure separately, then stub from outside.",
+  "line": "A dependency is only 'hard' after you remove it and run; check the resolver override and import failure separately.",
   "from": "E0009"
  },
  {
-  "line": "Licence rows: read every compose and chart image tag and resolve floating tags by digest; a BOM built from repos misses the services beside them.",
-  "from": "E0010"
+  "line": "Licence rows: read every compose and chart image tag and resolve floating tags by digest.",
+  "from": "E0015"
  }
 ]

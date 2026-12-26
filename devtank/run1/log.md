@@ -20,3 +20,9 @@
 - 2026-12-26 00:26  round 3 settled: +6 accepted, 0 rejected, 1 retired, score 100.0 - GATE DUE
 - 2026-12-26 00:29  gate G1 review 1: FAILED (4/7)
 - 2026-12-26 00:29  round 4 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 00:33  round 4 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 00:37  round 4 verdicts applied: +6 accepted, 0 rejected, 1 retired
+- 2026-12-26 00:37  leading master set to E0022 by the orchestrator
+- 2026-12-26 00:40  round 4 settled: +6 accepted, 0 rejected, 1 retired, score 83.3
+- 2026-12-26 00:40  charter amended: gap finder command now includes --roots and --reuse
+- 2026-12-26 00:40  round 5 planned: {'EXP': 2, 'MICRO': 3, 'THEO': 1, 'PRED': 0}

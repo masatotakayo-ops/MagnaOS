@@ -6,8 +6,8 @@
  "mode": "full",
  "cells": 6,
  "gate": 0,
- "round": 4,
- "gate_round": 1,
+ "round": 5,
+ "gate_round": 2,
  "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
@@ -82,18 +82,33 @@
    "retired": 1,
    "score": 100.0,
    "explore": false
+  },
+  {
+   "round": 4,
+   "gate": "G1",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 6,
+   "rejected": 0,
+   "retired": 1,
+   "score": 83.3,
+   "explore": false
   }
  ],
  "explore_left": 0,
- "charter_sha": "7eb9e505a286ca28",
+ "charter_sha": "8cbd3a7d0a82d421",
  "open_questions": [
-  "ONE JOB for the merging cell: build a MASTER matrix in which every licence fact in every row cites the licence file or manifest line inside the bench clones (path:line), never only a summary file; do this for all nine adopted components, including LiveKit agents and Tauri, and for any copyleft part NOCA installs, and submit it as MASTER.",
-  "The desktop agent row must show the actual tool list each desktop agent exposes, read from source: find where Skyfall defines its MCP tools (look, click, type, scroll, press, drag, open, screenshot, stop) and where Freefall defines its message envelope, and cite each with path:line.",
-  "For the settings and Admin center rows, split each into what is already provided and what AURORA must write, naming Keycloak's part (realms, users, groups, roles, directory federation, admin REST API, from the Keycloak documentation if not cloned, marked as documentation) and AgentVerse's part, each with a citation.",
-  "Re-check eight rows at random against their cited lines and fix any row whose cited line does not show what the row claims; save the check script and its output in the master folder."
+  "Active matrices disagree on the covered count: 10, 11, and 12. The vscode row is covered on one line, a module \"code-server\" declaration at AgentVerse-OS/templates/incus/main.tf:207, and deskagent and wall move between covered and partial. Settle each contested row with source showing the capability acts (the editor opens inside a project; the agent reaches a remote server), or downgrade it naming the exact missing piece and the AURORA service. Also explain why plant.py prints 5 caught and 2 missed while the claim is 6 of 6, and report one count.",
+  "The gap finder run exactly as the charter writes it (gapfind.py matrix bench/spec/features.json MASTER.md, no --roots) scores the current master 0 covered, 40 partial, 15 missing, because clone paths like AgentVerse-OS/... do not resolve from the matrix's folder; only with --roots naming the run folder and the bench clones does it give 11, 29, 15. Make the matrix's evidence resolve under the plain command (for example a symlink to the clones beside the matrix, or absolute paths) and show the plain command's output equals the stated count.",
+  "The licence table of the current master omits copyleft parts NOCA ships in its service archives: MouseInfo 0.1.3 GPL-3.0-or-later (NOCA/controllers/scripts/stage_package.py:33) and GNU Readline (NOCA/agent/compliance/COPYLEFT_USAGE.md:17), and its 19-row bill of materials shows BLOCKED=0 while its own text says stock Buzz Redis cannot be sold. Rust crate and npm trees of AgentVerse, Buzz, and Tauri were never scanned. Using their Cargo.lock and package-lock files, list every transitive package with its licence, add copyleft ones to one bill of materials, and report the blocked count.",
+  "No AgentVerse cloudd or agents interface has ever been called: every covered AgentVerse row is a route-to-line chain, and the build stopped at cargo metadata --offline with exit 101. Find the cheapest way to run one real cloudd or agents binary here (a release binary or container image published by the project, or a minimal offline build of one crate), then call at least three cited routes such as GET /api/setup, GET /agents/api/routines, and GET /api/backups. Save outputs and state which rows move from source only to run here."
  ],
  "gate_fails": 1,
- "next_id": 19,
+ "next_id": 25,
  "lab": {
   "G1": [
    {
@@ -143,5 +158,5 @@
  "deferred_why": "The master must carry every evidence file it cites inside its own folder, and every covered row must have a command a checker can rerun from the bench clones that prints proof; downgrade any row that cannot be proven. Also cite the reuse-first cache in run1/bench/reuse for every missing row and say which candidate, if any, could deliver it.",
  "handover_round": 3,
  "handovers": 1,
- "lead_master": "E0013"
+ "lead_master": "E0022"
 }

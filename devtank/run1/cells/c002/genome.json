@@ -1,18 +1,22 @@
 [
  {
-  "line": "Cut the clone's std-only logic out verbatim, compile it, and drive it with temp dirs and mock commands: no crates needed, and it finds defects that line citations hide.",
-  "from": "E0008"
- },
- {
-  "line": "Count effects that reached the target (files outside a root, binary after rollback, CLI calls), not code that looks like a check.",
-  "from": "E0006"
- },
- {
-  "line": "A cited declaration is not behaviour: open the handler and worker bodies, and check whether the source of the capability is in the clone at all.",
+  "line": "A label is not the term: open every licence file behind a LicenseRef or summary column, then count what carries copyleft.",
   "from": "E0007"
  },
  {
-  "line": "Lint changed rows in a copy of the master; refs go in the evidence column and 'not run here' needs 'needs' or 'requires'.",
+  "line": "Feed each new part to the existing gate on a copy of its input and report what flips to BLOCK.",
+  "from": "E0006"
+ },
+ {
+  "line": "Ship a checker with planted defects; a miss in the first selftest shows the missing rule, so add it and rerun.",
   "from": "E0001"
+ },
+ {
+  "line": "Check which version is really installed: evidence about an old archive is not evidence about 'latest'.",
+  "from": "E0014"
+ },
+ {
+  "line": "When merging a master, carry accepted downgrades and run matrixlint and gapfind on the result.",
+  "from": "E0018"
  }
 ]

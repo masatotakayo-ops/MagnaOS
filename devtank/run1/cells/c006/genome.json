@@ -1,22 +1,26 @@
 [
  {
-  "line": "Plant a defect in every link a check reads (stub the body) and count catches before trusting a clean result.",
+  "line": "Plant a defect in each check, then count catches before trusting a clean result.",
   "from": "E0001"
  },
  {
-  "line": "Assert calls inside the named block (route, handler, effect), not that a cited line exists.",
-  "from": "E0007"
+  "line": "Test a client's reach by compiling its own address rule; a WebSocket in the server does not mean a client may use it remotely.",
+  "from": "E0018"
  },
  {
-  "line": "Open the lines around a cited limit: the next line can reverse the claim (Buzz DM cap counts people only).",
-  "from": "E0007"
- },
- {
-  "line": "Test an assumed capability against its real mechanism; a name in a component list overstates it (Skyfall has no session socket).",
+  "line": "No socket is not no interface: search stdio and MCP modes too (Skyfall --mcp).",
   "from": "E0006"
  },
  {
-  "line": "State each probe's limit beside its number: what was read, run, or never called.",
-  "from": "E0006"
+  "line": "A route-to-effect chain proves one act; check each thing the feature sentence names (Watch, worker state).",
+  "from": "E0014"
+ },
+ {
+  "line": "Open the cited line and ask whether it says the claim's number or qualifier.",
+  "from": "E0007"
+ },
+ {
+  "line": "State beside each probe what was run, read, or never called.",
+  "from": "E0008"
  }
 ]

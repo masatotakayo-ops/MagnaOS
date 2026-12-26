@@ -1,18 +1,22 @@
 [
  {
-  "line": "Make the contract's input classes closed enums with an explicit Unknown that is refused, so anything unclassified fails.",
+  "line": "Contract inputs are closed enums with a refused Unknown; diff them against the component's own tool list so a new tool fails the build.",
   "from": "E0005"
  },
  {
-  "line": "Use a supported seam (env, signed event, API), and say which clients can bypass it: only rules the adopted server enforces are hard.",
+  "line": "Use a supported seam (MCP, API, env) and run the bypass: state which local callers skip the rule, since only the component's own checks are hard.",
   "from": "E0005"
  },
  {
-  "line": "Test a law against the adopted code itself: compile its pure decision functions verbatim with rustc, no crates needed.",
+  "line": "Test a law against the adopted code itself: run its real server or pure parser, with a recorder as the only fake.",
   "from": "E0005"
  },
  {
-  "line": "Record exceptions beside the rule (what it does not cover), so the gap is a row, not a surprise.",
+  "line": "Ask what hides inside an allowed call (batches, nested verbs): freefall_act accepts 'point' and 'task add' lines that restart planning.",
   "from": "E0011"
+ },
+ {
+  "line": "Record exceptions beside the rule and mark what was only read from source, so the gap is a row.",
+  "from": "E0017"
  }
 ]

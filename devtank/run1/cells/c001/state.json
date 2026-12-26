@@ -1,31 +1,33 @@
 {
  "id": "c001",
  "traits": {
-  "boldness": 0.5077,
-  "build": 0.4699,
-  "depth": 0.6112,
-  "rigor": 0.6064,
+  "boldness": 0.5076,
+  "build": 0.4702,
+  "depth": 0.6434,
+  "rigor": 0.6386,
   "abstraction": 0.497,
-  "novelty": 0.5154,
-  "synthesis": 0.5052,
-  "skepticism": 0.5062
+  "novelty": 0.5152,
+  "synthesis": 0.5051,
+  "skepticism": 0.5061
  },
  "wins": {
   "EXP": 0.0,
-  "MICRO": 3.42,
+  "MICRO": 5.078,
   "THEO": 0.0,
-  "PRED": 2.0
+  "PRED": 1.8
  },
  "roles": [
   "MICRO",
   "MICRO",
   "PRED",
+  "MICRO",
   "MICRO"
  ],
  "accepted": [
   "E0001",
   "E0007",
-  "E0013"
+  "E0013",
+  "E0019"
  ],
  "idle": 0
 }
