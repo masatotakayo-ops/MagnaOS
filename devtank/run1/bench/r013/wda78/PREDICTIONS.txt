@@ -1,0 +1,5 @@
+Written before the first run.
+P1 base: source deleted after submit -> FileNotFoundError, job stuck in verifying, message already sent, nothing in Decide.
+P2 base: story facts list empty -> job Done with no source fact compared.
+P3 base: empty source {} -> KeyError, stuck in verifying. Empty emails list alone is not evidence here.
+P4 patched: every fault case ends in replan, never done; a second run approved twice ends done.

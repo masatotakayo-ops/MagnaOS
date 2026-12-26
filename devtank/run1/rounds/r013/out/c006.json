@@ -1,0 +1,59 @@
+{
+ "cell": "c006",
+ "round": 13,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A held item is a token waiting to be minted: police the place the yes is used, not only the button.",
+   "from": "E0042"
+  },
+  {
+   "line": "Run the unchanged master first; the baseline shows which clause the change must add.",
+   "from": "E0065"
+  },
+  {
+   "line": "When the owner has not decided, make it one setting, default to today's behaviour, test every value.",
+   "from": "E0065"
+  },
+  {
+   "line": "Check a stand-in's request shape against what the real component printed.",
+   "from": "E0006"
+  },
+  {
+   "line": "Plant one break per clause; a backstop can mask the front check, so test what only the front records.",
+   "from": "E0054"
+  },
+  {
+   "line": "Record who tried on a refused approval, and drop the unused yes.",
+   "from": "E0059"
+  },
+  {
+   "line": "A worker's own request is judged by AURORA's record of it, and an unseen request fails closed.",
+   "from": "E0072"
+  }
+ ],
+ "read": [
+  "E0067",
+  "E0065",
+  "E0072"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "One setting governs approving a worker's own request, three values",
+   "statement": "Repair to E0067: aur.worker_answer (workspace, admin only) is approvable (default, today's behaviour), refuse-only, or in-scope (every call's tool and all arguments exactly on the job's list, empty by default), checked at approval time both in Decide and in the NOCA adapter where the token is used; refusal is always open. Unchanged, the setting sentence is refused and the asker's approval sends 1 mail outside; repaired, 505 tests pass (10 skips), 17 of 17 new, 32 of 32 slice, and 28 of 28 settings and ask plants are caught. Which value is right stays the owner's decision; limits: mock worker, NOCA's own command line is not covered, the scope checks what NOCA showed (not the bytes it later runs), Decide still shows an Approve button, and E0072's stop-the-worker is not included.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/wd55c/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r013/wd55c/run.sh (about 8 minutes, temp copy of the E0067 master; change in files/, CHANGES.txt, core.diff)"
+   },
+   "builds_on": [
+    "E0067",
+    "E0072",
+    "E0042"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done on E0067: merger takes bench/r013/wd55c/CHANGES.txt. If E0072 is also merged, branch its refuse-only code on aur.worker_answer. Owner must pick the value and what a job's scope is."
+}

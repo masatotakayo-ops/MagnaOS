@@ -1,0 +1,9 @@
+clean             uninterrupted: state done, messages 1, outside 0, mails 0, questions 2, entries 52
+kills recovered: 158 of 158
+kill points that put a second message in the group: 0
+by state at death: {'before the job': 43, 'done': 8, 'held at send': 15, 'held at start': 12, 'held, other': 9, 'queued': 22, 'running': 40, 'verifying': 9}
+runs that ended with a mail left unsent and recorded as unknown: 0
+
+real	1m11.572s
+user	1m6.632s
+sys	0m2.085s

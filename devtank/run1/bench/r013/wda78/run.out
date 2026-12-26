@@ -1,0 +1,28 @@
+== master as it is
+source deleted         state=verifying sent=1 open=0 error=FileNotFoundError fault_met=True | worker.done
+source emptied {}      state=verifying sent=1 open=0 error=KeyError fault_met=True | worker.done
+source not JSON        state=verifying sent=1 open=0 error=JSONDecodeError fault_met=True | worker.done
+source facts changed   state=running   sent=1 open=0 error=none fault_met=True | verify.fail
+facts list empty       state=done      sent=1 open=0 error=none fault_met=False | verify.pass
+== with the change
+source deleted         state=replan    sent=1 open=1 error=none fault_met=True | decision.needed
+source emptied {}      state=replan    sent=1 open=1 error=none fault_met=True | decision.needed
+source not JSON        state=replan    sent=1 open=1 error=none fault_met=True | decision.needed
+source facts changed   state=replan    sent=1 open=1 error=none fault_met=True | decision.needed
+facts list empty       state=replan    sent=1 open=1 error=none fault_met=False | decision.needed
+== all tests
+........................................................................ [ 86%]
+......................................................................   [100%]
+492 passed, 10 skipped in 84.03s (0:01:24)
+== planted breaks
+caught   fail goes back to running
+caught   no replan offer
+caught   unreadable group raises
+caught   unreadable source raises
+caught   no facts passes
+caught   failed rerun loses the offer
+caught   rerun never leaves replan
+caught   rerun without a person
+caught   card not painted replan
+caught   no replan column
+10 of 10 planted breaks caught

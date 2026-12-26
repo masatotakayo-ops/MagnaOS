@@ -1,0 +1,10 @@
+Applies to E0067 (bench/r012/w9768/master). Apply: python3 -I edit.py <master root>, then copy the two added files from patched/tests/.
+aurora_contracts/job.py - changed: replan state added
+aurora_slice/core.py - changed: replan offer, safe checker
+aurora_slice/bridge.js - changed: shows replan column
+tests/test_job.py - changed: asserts replan state
+tests/test_slice.py - changed: asserts replan state
+tests/test_slice_carried.py - changed: asserts replan state
+tools/l1probe.py - changed: restarts after fail
+tests/test_replan.py - added: eight replan tests
+tests/replan_check.js - added: browser replan check

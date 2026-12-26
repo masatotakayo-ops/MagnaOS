@@ -1,0 +1,6 @@
+aurora_slice/restore.py : added: restart rebuild
+aurora_slice/core.py : three subclass hooks
+aurora_slice/server.py : use DurableSlice, one import
+aurora_slice/__main__.py : resume earlier folder
+tests/test_restart.py : added: restart tests
+crash.py : added: kill sweep

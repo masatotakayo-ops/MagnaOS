@@ -1,0 +1,28 @@
+== new tests
+............                                                             [100%]
+12 passed in 10.74s
+== story, air-gapped story, verify
+CHECK  1 new message(s) in plant-leads; approved digest d563169a6c84, matching message(s) 1; source facts present: True
+LEDGER 47 entries in /tmp/tmp.oBQaPUlUnX/one: VERIFIED
+airgap exit 0
+== CHANGES.txt applied to the leading master, its whole test folder
+........................................................................ [ 85%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+496 passed, 10 skipped in 91.93s (0:01:31)
+== planted breaks
+network namespace                  caught test_around_the_port_old_way_harms_and_the_jail_stops_it
+read-only mounts                   caught test_every_unasked_effect_is_held_and_nothing_happens[False]
+read-only mounts and their check   caught test_around_the_port_old_way_harms_and_the_jail_stops_it
+drop to nobody                     caught test_what_the_jailed_worker_saw
+prefix path check                  caught test_every_unasked_effect_is_held_and_nothing_happens[False]
+links not resolved                 caught test_every_unasked_effect_is_held_and_nothing_happens[False]
+worker names the effect            caught test_every_unasked_effect_is_held_and_nothing_happens[False]
+no re-check after approval         caught test_a_link_swapped_after_the_hold_is_refused
+cancel ignored                     caught test_refusing_the_send_cancels_the_job_and_frees_no_held_effect
+retry makes a second item          caught test_every_unasked_effect_is_held_and_nothing_happens[False]
+no ready check                     caught test_no_sandbox_no_worker
+no request cap                     caught test_a_looping_worker_stops_at_50_requests
+refusals not recorded              caught test_every_unasked_effect_is_held_and_nothing_happens[False]
+air-gap stops the sandbox          caught test_every_unasked_effect_is_held_and_nothing_happens[True]
+14 of 14 planted breaks caught

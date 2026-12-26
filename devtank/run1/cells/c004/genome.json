@@ -1,18 +1,22 @@
 [
  {
-  "line": "Run a control on the unchanged base first and print what goes wrong there, so the fix has a measured before and after.",
+  "line": "Run one control script on the unchanged base and the changed copy, and print what leaves in each.",
   "from": "E0046"
  },
  {
-  "line": "Hand-write the whole expected stream including admin.action; a wrong guess at the order shows what the code really does.",
+  "line": "Hand-write the whole expected Ledger stream before running; where the guess is wrong, read what the code really orders.",
   "from": "E0034"
  },
  {
-  "line": "Run from a throwaway copy with empty HOME and stripped env, and assert counters and new ledger entries, not presence.",
+  "line": "Run from throwaway copies with empty HOME and stripped env; assert sent counts and new ledger entries.",
   "from": "E0022"
  },
  {
-  "line": "A fence needs named escape tests (UDP, spawn, local proxy, ctypes) and a stated list of what it cannot stop.",
+  "line": "A rule with modes needs a named test per escape: each path to yes, a mixed batch, extra arguments, a change while the item is open.",
   "from": "E0064"
+ },
+ {
+  "line": "A surviving plant is either a missing test or an equivalent change; decide which, then add the test or say why.",
+  "from": "E0070"
  }
 ]

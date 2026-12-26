@@ -1,34 +1,30 @@
 [
  {
-  "line": "Ask what a held item can be turned into: a pending gate item is itself a token waiting to be minted.",
+  "line": "A held item is a token waiting to be minted: police the place the yes is used, not only the button.",
   "from": "E0042"
  },
  {
-  "line": "Name every route to release (slice, gate, component CLI), test each, and state which stays open.",
-  "from": "E0042"
+  "line": "Run the unchanged master first; the baseline shows which clause the change must add.",
+  "from": "E0065"
  },
  {
-  "line": "A stand-in refuses what the real part refuses; probe the real refusals and keep an allowed control.",
-  "from": "E0030"
+  "line": "When the owner has not decided, make it one setting, default to today's behaviour, test every value.",
+  "from": "E0065"
  },
  {
-  "line": "Check stand-in shapes against output the real component printed, not against what I expect.",
+  "line": "Check a stand-in's request shape against what the real component printed.",
   "from": "E0006"
  },
  {
-  "line": "Workers never act; only AURORA sends the held bytes, so a worker's own request is refuse-only.",
-  "from": "E0065"
- },
- {
-  "line": "Run the unchanged slice first: the baseline probe shows which clause the change must add.",
-  "from": "E0065"
- },
- {
-  "line": "Keep one planted break per clause; re-check old anchors are still unique after adding code.",
+  "line": "Plant one break per clause; a backstop can mask the front check, so test what only the front records.",
   "from": "E0054"
  },
  {
-  "line": "Test what gets recorded on a late or unauthorized refusal, not only on success.",
+  "line": "Record who tried on a refused approval, and drop the unused yes.",
   "from": "E0059"
+ },
+ {
+  "line": "A worker's own request is judged by AURORA's record of it, and an unseen request fails closed.",
+  "from": "E0072"
  }
 ]

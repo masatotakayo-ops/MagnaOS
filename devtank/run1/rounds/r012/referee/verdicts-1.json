@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0067",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": [],
+   "reason": "Re-ran model.py on a copy: 14 of 14 rows pass (P5 15 refusals, P7 done,5,5, P8 0 of 14, T1 187 of 187), 484 passed and 10 skipped, and breaks_slice.py caught 32 of 32; my own check, a third story (Northfield Glass, glass.json, Assembly) written as config only, reached Done with 1 message and a 47-entry ledger that verifies, and deleting entry 7 made verify fail with exit 1 (chain broken). Carried from earlier entries: E0062's 14-case suite, E0064's bell, glow, and sweep, E0061's probe (now 9 of 12, up from 7), and E0065's held send. It settles the E0062 against E0063 conflict, since E0063's verify accepted a doubled actor key and is repaired. Not rerun by me: the 171 contract plants, which were taken from the saved outputs. Still missing for the next merge: a kill and restart resume from the Ledger (V4), a slice-level test that evidence removed sends the job to Replan (V3), the browser test in light as well as dark (V11), and a worker adapter conformance test (V12). It also must choose between E0068's deny-and-continue and E0072's refuse-only-and-fail policies and add E0071's per-route effects and caller-as-actor rule."
+  },
+  {
+   "id": "E0068",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: story exit 0, 32 tests passed, 14 of 14 old breaks and 11 of 11 guard-off plants caught. My own check, changing the email to a different address (evil@attacker.test) and the copies to 3, gave 3 worker items in Decide, 3 refusals, outbox 0, and the honest send still reached Done with 1 Buzz message. This closes the injection slot (V8) on mocks. It overlaps E0072, which takes a different policy (refuse-only, and the job fails), and the merge has to pick one. The limit it states stands: a worker that acts without asking leaves no trace."
+  },
+  {
+   "id": "E0069",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: both stories ran with the same code hash 7b18b86ab167ac81, Solderco and Delta Metals each reached Done with 1 message, 'yes','yes' sent 0 against 1 in without_fix, 48 tests passed, and 14 of 14 plus 8 of 8 breaks were caught. My own check, a third story file (Acme Cast, line 7, maint-leads) with 3 typed sentences and no code change, reached Done with 1 message and a 13-entry ledger that verifies. This moves V1 and V7. The limit holds: it is not typed into the browser panel."
+  },
+  {
+   "id": "E0070",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: the base control shows 1 cloud call and 0 refusals. With the fix, all 4 runs were done with sent=1 (also inside unshare -rn), the open plus on run refused models.cloud.invalid, 36 tests passed, and 14 of 14 breaks were caught. My own check with air gap on: a TCP connect to 10.1.2.3, urllib to example.org, and os.system were each refused, and all 3 were signed in a ledger that verifies; loopback was allowed with the setting off. An IPv6 sendto failed with an OSError before reaching the hook, so it was not tested. This moves V6 and closes the air-gap slot."
+  },
+  {
+   "id": "E0071",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (it needs bench/r011/w389f beside it, so I mirrored that layout): the unrepaired server gave 200 to a no-token ask, a 2458-byte state read, and a send; repaired, I counted 144 refusals (96 at 401, 48 at 403), all 8 L3 Chromium tests passed, and 12 of 12 plants were caught. My own check: 7 off-list calls with no token (//state, /ask?x=1, /decide/, a query string, PUT, HEAD, DELETE) all got 401 or 501, with 0 jobs created. This moves V2 and closes the front-gate slot. It does not run outside that sibling folder, and its refusals are not written to the Ledger."
+  },
+  {
+   "id": "E0072",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy, including the live part against the real NOCA clone: the base left gate_pending 1 and outside 1 through the leftover item; repaired, 33 tests passed, 25 of 25 breaks were caught, and live NOCA ended with job failed, NOCA stopped, outside 0, and the ledger verifies, against outside 1 in the control. My own check, an ftp://9.9.9.9 address: approval was refused for both a Member and a restricted Owner, gate pending was 0, and after the deny the job failed with outside 0. This closes the injection slot (V8) with evidence from real NOCA. It overlaps E0068 with the opposite job outcome, and the merge has to choose."
+  }
+ ]
+}

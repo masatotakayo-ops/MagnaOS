@@ -1,26 +1,22 @@
 [
  {
-  "line": "Run another entry's probe on a part before merging it: the tamper suite found a hole in the chosen verifier.",
-  "from": "E0062"
- },
- {
-  "line": "Plant breaks after tests pass; a survivor means a hollow test. Fault tests must assert the fault was actually met.",
-  "from": "E0056"
- },
- {
-  "line": "Judge a state machine by replaying its Ledger after every move, and check the state is recorded before its event.",
-  "from": "E0056"
- },
- {
-  "line": "Write predictions to a file before the first run of a merge, and mark any repaired row as not a test.",
+  "line": "Probe the unchanged master for each way evidence can vanish, and write predictions before the first run",
   "from": "E0049"
  },
  {
-  "line": "A held state must be tried from outside the adapter and must still let a person move the job.",
-  "from": "E0050"
+  "line": "Every injected fault carries a met flag; a plant that fails to compile is not caught, so require pytest exit 1",
+  "from": "E0056"
  },
  {
-  "line": "Score contracts with an unchanged probe, and say which gaps only the layer above closes.",
+  "line": "Replay the Ledger after a state change and assert the named state, not only the event",
+  "from": "E0056"
+ },
+ {
+  "line": "Run the unchanged contract probe after a contract change and report where it breaks",
   "from": "E0061"
+ },
+ {
+  "line": "A checker that compares an empty list passes: require something was compared",
+  "from": "E0062"
  }
 ]

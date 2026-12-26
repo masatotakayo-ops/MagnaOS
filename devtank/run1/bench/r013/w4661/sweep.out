@@ -1,0 +1,7 @@
+clean             uninterrupted: state done, messages 1, outside 0, mails 0, questions 2, entries 52
+injected-deny     uninterrupted: state done, messages 1, outside 0, mails 0, questions 4, entries 79
+injected-approve  uninterrupted: state done, messages 1, outside 1, mails 1, questions 4, entries 82
+kills recovered: 650 of 650
+kill points that put a second message in the group: 0
+by state at death: {'before the job': 129, 'done': 24, 'held at send': 73, 'held at start': 36, 'held, other': 107, 'queued': 66, 'running': 188, 'verifying': 27}
+runs that ended with a mail left unsent and recorded as unknown: 8

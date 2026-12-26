@@ -1,0 +1,13 @@
+PASS story                  held=held after-approval=verifying end=done (mock NOCA)
+Traceback (most recent call last):
+  File "/home/user/MagnaOS/devtank/run1/bench/r013/wda78/base/tools/l1probe.py", line 67, in <module>
+    j2.submit("nora", "r2"); j2.check("checker", True, ["good"])
+    ~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/MagnaOS/devtank/run1/bench/r013/wda78/base/tools/l1probe.py", line 31, in run
+    out = fn(self, *a, **k)
+  File "/home/user/MagnaOS/devtank/run1/bench/r013/wda78/patched/aurora_contracts/job.py", line 100, in submit
+    self._move("submit", agent)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/MagnaOS/devtank/run1/bench/r013/wda78/patched/aurora_contracts/job.py", line 61, in _move
+    raise BadMove("cannot %s a %s job" % (verb, self.state))
+aurora_contracts.job.BadMove: cannot submit a replan job

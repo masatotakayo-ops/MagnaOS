@@ -1,0 +1,31 @@
+== control, unchanged base
+approvable    NOT SET (unknown setting: aur.workerreq); outside sends by worker 1, by AURORA mail 1
+refuse-only   NOT SET (unknown setting: aur.workerreq); outside sends by worker 1, by AURORA mail 1
+in-job-scope  NOT SET (unknown setting: aur.workerreq); outside sends by worker 1, by AURORA mail 1
+== same script, changed
+approvable    set; outside sends by worker 1, by AURORA mail 1
+refuse-only   set; outside sends by worker 0, by AURORA mail 0
+in-job-scope  set; outside sends by worker 0, by AURORA mail 0
+== new tests
+.......................                                                  [100%]
+23 passed in 8.48s
+== all tests
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 83%]
+........................................................................ [ 97%]
+.............                                                            [100%]
+507 passed, 10 skipped in 75.29s (0:01:15)
+== planted breaks, this change
+NOT CAUGHT 5 if mode == "in-job-scope" and 0
+NOT CAUGHT 11 "adminOnly": True, "default": "approvable" 0
+10 of 12 plants caught
+== contract plants, settings
+job                        test_job              9       0 of 0
+permissions                test_permissions     42       0 of 0
+settings                   test_settings       125      20 of 20
+specs                      test_specs            6       0 of 0
+tests passed: 507 of 517; contracts: 21; breaks caught: 20 of 20
+RESULT: PASS
+== planted breaks, slice (E0067)
+caught 32 of 32

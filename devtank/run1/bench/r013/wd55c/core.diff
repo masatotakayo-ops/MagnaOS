@@ -1,0 +1,130 @@
+--- a/aurora_slice/core.py
++++ b/aurora_slice/core.py
+@@ -6,9 +6,9 @@
+ import contextlib, functools, json, os, re, tempfile, urllib.request
+ from aurora_contracts import ask as asking, gate as gates, permissions as perm, settings
+ from aurora_contracts.adapters.buzz import Buzz
+-from aurora_contracts.adapters.noca import Noca, NocaBridge
++from aurora_contracts.adapters.noca import NocaBridge
+ from aurora_contracts.job import Job
+-from . import egress, mocks
++from . import egress, mocks, worker_answer
+ from .ledger import WorkLedger
+ from .mail import Mail
+ 
+@@ -67,7 +67,8 @@
+         self.buzz_mock, self.mail_out = mocks.MockBuzz(), []
+         self.channel = channel_of(self.story["group"])
+         self.places = {self.channel: perm.Place(self.story["desktop"], "internal")}
+-        self.noca = self.ledger.watch("noca", Noca(self.noca_mock, self.gate, self.ledger))
++        self.noca = self.ledger.watch("noca", worker_answer.PolicedNoca(self.noca_mock, self.gate, self.ledger,
++                                                                    self._worker_rule))
+         self.mail = self.ledger.watch("mail", Mail(self.mail_out.append, self.gate, self.ledger))
+         self.settings = self.ledger.watch("settings", settings.Settings(self.ledger, {}))
+         self.words = self.ledger.watch("ask", asking.Ask(self.settings))
+@@ -155,7 +156,8 @@
+                   1.0, 10, ledger=self.ledger)
+         self.jobs[job.id] = self.ledger.watch("job" + job.id, job)
+         bridge = DraftBridge(self.noca, job, p, "yield-analyst")
+-        self.plan[job.id] = {"agent": self.agent_for(p), "bridge": bridge, "text": text}
++        self.plan[job.id] = {"agent": self.agent_for(p), "bridge": bridge, "text": text,
++                             "scope": s.get("worker_scope", []), "calls": {}}
+         args = {"task_id": job.id, "query": text, "mode": "sequential"}
+         try:
+             self.noca.call(p, "run", desktop, args)
+@@ -173,6 +175,7 @@
+         for item_id in bridge.open:
+             if item_id not in self.board.announced:
+                 item = self.gate.pending[item_id]
++                self.plan[job.id]["calls"][item["request_id"]] = json.loads(json.dumps(item["calls"]))
+                 outside = "" if not item["calls"] else " to " + ", ".join(c["args"].get("to", "?") for c in item["calls"])
+                 self._show(item, job, "Worker asks: %s%s" % (item["title"], outside), "worker",
+                            body=item["body"], source="noca")
+@@ -182,6 +185,14 @@
+                 self._handoff(job, wanted)
+             self._propose(job.id, bridge.draft)
+ 
++    def _worker_rule(self, p, job_id, request_id, op="respond"):
++        """Why this person may not approve this worker request now, or None."""
++        plan = self.plan.get(job_id, {})
++        calls = plan.get("calls", {}).get(request_id)
++        if op == "answer" and not calls:        # a question, not an action
++            return None
++        return worker_answer.why_not(self.settings.get(worker_answer.KEY, p), calls, plan.get("scope", []))
++
+     def _handoff(self, job, wanted):
+         """An effect the worker asks AURORA to carry out: it meets the same gate as any other."""
+         agent = self.plan[job.id]["agent"]
+@@ -235,6 +246,12 @@
+         d, job = self._decidable(item_id)
+         if d["kind"] == "worker":
+             bridge = self.plan[job.id]["bridge"]
++            perm.signed_in(approver)
++            why = self._worker_rule(approver, job.id, bridge.open.get(item_id))
++            if why:                                 # the item stays, so it can still be refused
++                self.ledger.emit("admin.action", approver.id, job.desktop, job=job.id,
++                                 data={"cat": "noca", "act": "approve.refused", "obj": item_id})
++                raise perm.Refused(why)
+             bridge.decide(item_id, approver, decision="approve")
+             self._drop(item_id)
+             self._after_worker(job)
+@@ -324,7 +341,11 @@
+ 
+     @operation
+     def _setting(self, text, p):
+-        self.words.request(text, p)
++        value = worker_answer.phrase(text)
++        if value:
++            self.settings.set(worker_answer.KEY, p, value, src="ask")
++        else:
++            self.words.request(text, p)
+ 
+     def status(self):
+         jobs = ", ".join("%s is %s" % (j.id, j.state) for j in self.jobs.values()) or "no job"
+--- a/aurora_contracts/settings.py
++++ b/aurora_contracts/settings.py
+@@ -8,6 +8,13 @@
+ with open(os.path.join(os.path.dirname(__file__), "data", "settings.json")) as f:
+     CATALOG = {s["key"]: s for s in json.load(f)}
+ 
++# AURORA settings the mockup does not show yet, so they are not in the generated settings.json.
++ADDED = {"aur.worker_answer": {
++    "key": "aur.worker_answer", "label": "Answering a worker's own request", "scope": "workspace",
++    "adminOnly": True, "default": "approvable", "lock": None, "type": "str", "owner": "AURORA", "held": "A",
++    "options": ["approvable", "refuse-only", "in-scope"]}}
++CATALOG.update(ADDED)
++
+ SCOPES = ("device", "me", "desktop", "workspace")
+ OWNERS = ("AURORA", "AgentVerse", "Keycloak", "Buzz", "LiveKit", "NOCA", "Tauri", "Freefall", "Skyfall")
+ PERSONAL = ("me", "device")
+--- a/tests/test_settings.py
++++ b/tests/test_settings.py
+@@ -2,7 +2,7 @@
+ import pytest
+ from aurora_contracts import permissions as perm
+ from aurora_contracts.gate import Gate, Held
+-from aurora_contracts.settings import CATALOG, SCOPES, OWNERS, Settings, check_value
++from aurora_contracts.settings import ADDED, CATALOG, SCOPES, OWNERS, Settings, check_value
+ 
+ DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "aurora_contracts", "data")
+ 
+@@ -38,7 +38,7 @@
+     return next(k for k, s in sorted(CATALOG.items()) if s["owner"] != "AURORA" and s["scope"] == "me" and s["type"] == "bool")
+ 
+ def test_catalog():
+-    assert len(CATALOG) == 92
++    assert len(CATALOG) == 92 + len(ADDED) and list(ADDED) == ["aur.worker_answer"]
+     assert all(s["scope"] in SCOPES and s["owner"] in OWNERS and s["label"] and s["type"] in ("bool", "int", "float", "str")
+                for s in CATALOG.values())
+     assert all(s["owner"] == "AURORA" for s in CATALOG.values() if s["held"] == "A")
+@@ -48,8 +48,8 @@
+ def test_every_setting_matches_the_mockup_default_type_choices_and_lock():
+     with open(os.path.join(DATA, "mockup_defaults.json")) as f:
+         shown = {d["key"]: d for d in json.load(f)}
+-    assert set(shown) == set(CATALOG)
+-    for k, s in CATALOG.items():
++    assert set(shown) == set(CATALOG) - set(ADDED)
++    for k, s in ((k, s) for k, s in CATALOG.items() if k not in ADDED):
+         m = shown[k]
+         want = "" if k in ("me.name", "me.email") else m["get"]
+         assert type(s["default"]) is type(want) and s["default"] == want and s["type"] == type(want).__name__, k

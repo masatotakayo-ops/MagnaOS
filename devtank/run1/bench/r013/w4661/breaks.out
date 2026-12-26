@@ -1,0 +1,18 @@
+send without reading the group back           caught by sweep
+the answer is never written down              caught by tests
+a spent yes is not re-armed                   caught by sweep
+a hold already announced is forgotten         caught by sweep
+the worker path releases the send hold        caught by sweep
+no healing of the head                        caught by sweep
+lost events are not said again                caught by tests
+the gate numbers holds from 1 again           caught by tests
+approvals come back as lists                  caught by tests
+settings are not refilled                     caught by tests
+no lock against a second process              caught by tests
+steps are not read again                      caught by sweep
+asks already in Decide are not remembered     caught by sweep
+mail is tried again                           caught by sweep
+a lost worker request is not pulled again     caught by sweep
+an ask with no job yet is dropped             caught by tests
+half a first line is kept                     caught by sweep
+17 of 17 caught

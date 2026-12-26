@@ -1,0 +1,49 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 0.5,
+  "V4": 0,
+  "V5": 0.5,
+  "V6": 1,
+  "V7": 1,
+  "V8": 1,
+  "V9": 1,
+  "V10": 1,
+  "V11": 0,
+  "V12": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0067",
+   "what": "python3 -m aurora_slice on a copy of master: three typed sentences to Done, then verify",
+   "got": "47 entries VERIFIED, job done, 1 group message"
+  },
+  {
+   "entry": "E0067",
+   "what": "deleted line 20 of ledger.jsonl and ran python3 -m aurora_slice.verify",
+   "got": "exit 1 (entry 19: chain broken)"
+  },
+  {
+   "entry": "E0067",
+   "what": "own script: finance-only Member token against a plant job held in Decide (GET /state, POST /decide, POST /say approve)",
+   "got": "3 of 3 refused with 403, job stays held, 0 messages"
+  },
+  {
+   "entry": "E0067",
+   "what": "pytest test_slice, test_slice_carried, test_l3, test_job on empty HOME",
+   "got": "53 passed"
+  },
+  {
+   "entry": "E0067",
+   "what": "story2.json and --airgap CLI runs, plus pytest -k 'air or poison'",
+   "got": "both Done (47 and 50 entries VERIFIED), 3 tests passed"
+  }
+ ],
+ "open_questions": [
+  "The slice refuses to open a ledger folder that holds an earlier run, so a job cannot survive the process dying. Make the slice rebuild every job, its Decide items, and its gate holds from the signed Ledger on start. Then show with a test that killing the process at each state (queued, held at start, running, held at send, verifying) and starting again lands on the same state, without sending twice or asking for an approval twice.",
+  "When the checker fails, the slice job silently goes back to running. Add a test on the full slice where the evidence the checker needs is removed after the worker submits (deleted source file or empty evidence list). Show that the job is never marked Done, that it enters a named Replan state that the Ledger records and the interface shows, and that a later good run can still finish.",
+  "Budgets exist only in the contracts package; the slice never spends or caps anything. Wire a per-job budget into the slice from the story configuration: each worker step and model call spends, budget.warn is raised once at 80 percent and is seen in the Ledger and the mockup, and the job is stopped with a recorded reason when the cap is passed. Give a test with a cap low enough to trip during the story.",
+  "The checker and the status line read the mock worker object directly (core.py reads noca_mock.source and noca_mock.outbound), so the mock cannot be swapped cleanly. Route every worker read through the worker adapter interface, write a conformance test any worker implementation must pass, and pass it with two different stand-ins. Separately, the browser test covers only one theme: run it in both dark and light and report what each checks."
+ ]
+}

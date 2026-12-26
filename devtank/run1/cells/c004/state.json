@@ -1,23 +1,24 @@
 {
  "id": "c004",
  "traits": {
-  "boldness": 0.799,
-  "build": 0.8627,
-  "depth": 0.5158,
-  "rigor": 0.5144,
-  "abstraction": 0.5339,
-  "novelty": 0.4901,
-  "synthesis": 0.4891,
-  "skepticism": 0.4931
+  "boldness": 0.8293,
+  "build": 0.8924,
+  "depth": 0.5156,
+  "rigor": 0.5143,
+  "abstraction": 0.5336,
+  "novelty": 0.4902,
+  "synthesis": 0.4892,
+  "skepticism": 0.4932
  },
  "wins": {
-  "EXP": 13.5048,
-  "MICRO": -0.1744,
+  "EXP": 14.1543,
+  "MICRO": -0.157,
   "THEO": 0.0,
   "PRED": 0.0
  },
  "roles": [
   "MICRO",
+  "EXP",
   "EXP",
   "EXP",
   "EXP",
@@ -40,7 +41,8 @@
   "E0046",
   "E0052",
   "E0058",
-  "E0064"
+  "E0064",
+  "E0070"
  ],
  "idle": 0
 }

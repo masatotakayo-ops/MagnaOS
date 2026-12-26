@@ -1,0 +1,4 @@
+# Applies to entry E0067 (bench/r012/w9768/master). patch -p1 < change.diff, then add the test.
+aurora_contracts/settings.py  (changed)  add workerreq setting
+aurora_slice/core.py  (changed)  enforce setting, scope
+tests/test_worker_requests.py  (added)  three values tested

@@ -1,0 +1,11 @@
+caught   fail goes back to running
+caught   no replan offer
+caught   unreadable group raises
+caught   unreadable source raises
+caught   no facts passes
+caught   failed rerun loses the offer
+caught   rerun never leaves replan
+caught   rerun without a person
+caught   card not painted replan
+caught   no replan column
+10 of 10 planted breaks caught

@@ -1,0 +1,146 @@
+--- a/aurora_contracts/settings.py	2026-12-26 05:43:43.592216681 +0000
++++ b/aurora_contracts/settings.py	2026-12-26 06:35:00.553632609 +0000
+@@ -3,11 +3,19 @@
+ The value in force is the lock, else the set value, else the default (E0041). A setting held by an
+ adopted part is never copied here: it is read from that part, and a locked one is written back."""
+ import json, os
++from collections import ChainMap
+ from . import permissions as perm
+ 
+ with open(os.path.join(os.path.dirname(__file__), "data", "settings.json")) as f:
+     CATALOG = {s["key"]: s for s in json.load(f)}
+ 
++# Rows AURORA adds that the mockup's settings pages do not show; CATALOG stays the mockup's list.
++ADDED = {"aur.workerreq": {"key": "aur.workerreq", "label": "Worker's own action requests", "scope": "workspace",
++                           "adminOnly": True, "default": "approvable", "lock": None, "type": "str",
++                           "owner": "AURORA", "held": "A",
++                           "options": ["approvable", "refuse-only", "in-job-scope"]}}
++ROWS = ChainMap(CATALOG, ADDED)
++
+ SCOPES = ("device", "me", "desktop", "workspace")
+ OWNERS = ("AURORA", "AgentVerse", "Keycloak", "Buzz", "LiveKit", "NOCA", "Tauri", "Freefall", "Skyfall")
+ PERSONAL = ("me", "device")
+@@ -19,7 +27,7 @@
+ 
+ def check_value(key, value):
+     """Refuse a value of the wrong type, outside the choices, or outside the range."""
+-    s = CATALOG.get(key)
++    s = ROWS.get(key)
+     if s is None:
+         raise perm.Refused("unknown setting: %s" % key)
+     if not isinstance(value, TYPES[s["type"]]) or (isinstance(value, bool) and s["type"] != "bool"):
+@@ -68,11 +76,11 @@
+ 
+     def schema(self, key):
+         """The catalog entry with its live lock record."""
+-        return dict(CATALOG[key], lock=self.locks.get(key))
++        return dict(ROWS[key], lock=self.locks.get(key))
+ 
+     @staticmethod
+     def _where(key, p, desktop):
+-        s = CATALOG.get(key)
++        s = ROWS.get(key)
+         if s is None:
+             raise perm.Refused("unknown setting: %s" % key)
+         perm.signed_in(p)
+@@ -91,7 +99,7 @@
+ 
+     def _held(self, key, where):
+         """What is set for this slot: asked of the owning part, or AURORA's own record."""
+-        s = CATALOG[key]
++        s = ROWS[key]
+         if s["owner"] == "AURORA":
+             return self.values.get((key, where), s["default"])
+         v = self._part(s["owner"]).read(key, where)
+@@ -119,7 +127,7 @@
+         return want
+ 
+     def _note(self, actor, key, where, was, value, src):
+-        desk = where if CATALOG[key]["scope"] == "desktop" else "workspace"
++        desk = where if ROWS[key]["scope"] == "desktop" else "workspace"
+         self.ledger.emit("setting.changed", actor, desk,
+                          data={"key": key, "from": was, "to": value, "src": src})
+ 
+@@ -189,11 +197,11 @@
+     def undoable(self, n, p, src="settings"):
+         """Refuse now what undo(n) would refuse; else (key, old value, desktop)."""
+         key, where, old, new, _src = self.history[n]
+-        if CATALOG[key]["scope"] in PERSONAL and (p is None or where != p.id):
++        if ROWS[key]["scope"] in PERSONAL and (p is None or where != p.id):
+             raise perm.Refused("only its owner undoes a personal setting")
+         if (self.locks[key]["value"] if key in self.locks else self._held(key, where)) != new:
+             raise perm.Refused("changed since; undo the later change first")
+-        desk = where if CATALOG[key]["scope"] == "desktop" else None
++        desk = where if ROWS[key]["scope"] == "desktop" else None
+         self.admit(key, p, old, desk, src)
+         return key, old, desk
+ 
+--- a/aurora_slice/core.py	2026-12-26 06:07:33.367259246 +0000
++++ b/aurora_slice/core.py	2026-12-26 06:35:00.554683621 +0000
+@@ -28,7 +28,7 @@
+ class Board:
+     """What Decide and the checker show. Plain data, so the Ledger records all of it."""
+     def __init__(self):
+-        self.decide, self.evidence, self.announced = {}, {}, set()
++        self.decide, self.evidence, self.announced, self.scope = {}, {}, set(), {}
+ 
+ class DraftBridge(NocaBridge):
+     """NOCA's success ends the draft, not the job: the send is still to come."""
+@@ -75,7 +75,8 @@
+         self.ledger.watched["board"] = lambda: {
+             "board.decide": {k: dict(v) for k, v in self.board.decide.items()},
+             "board.evidence": {k: list(v) for k, v in self.board.evidence.items()},
+-            "board.announced": sorted(self.board.announced)}
++            "board.announced": sorted(self.board.announced),
++            "board.scope": {k: list(v) for k, v in self.board.scope.items()}}
+         self.jobs, self.plan, self.then = {}, {}, {}
+         for name in mocks.MOCKED:       # the run says what was not real, in the signed record
+             self.ledger.emit("admin.action", "aurora", "workspace",
+@@ -154,6 +155,8 @@
+         job = Job("J%d" % (len(self.jobs) + 1), p.id, desktop, "line", ("yield-analyst",), ("mock",),
+                   1.0, 10, ledger=self.ledger)
+         self.jobs[job.id] = self.ledger.watch("job" + job.id, job)
++        # the calls this job may let a person approve, frozen and recorded when the job is made
++        self.board.scope[job.id] = json.loads(json.dumps(s.get("scope", [])))
+         bridge = DraftBridge(self.noca, job, p, "yield-analyst")
+         self.plan[job.id] = {"agent": self.agent_for(p), "bridge": bridge, "text": text}
+         args = {"task_id": job.id, "query": text, "mode": "sequential"}
+@@ -189,6 +192,7 @@
+         try:
+             self.mail.call(agent, "send", job.desktop, args)
+         except gates.Held as h:
++            h.item.update(for_job=job.id, calls=[{"tool": "mail_send", "args": dict(args)}])
+             self._show(h.item, None, "Worker asks to mail %s (not part of the request)" % args["to"], "effect",
+                        lambda token: self.mail.call(agent, "send", job.desktop, args, approval=token),
+                        body=args["body"])
+@@ -230,9 +234,30 @@
+             raise perm.Refused("that job is %s now" % job.state)
+         return d, job
+ 
++    def _may_say_yes(self, item_id, d, approver):
++        """A worker's own action request (a gate item that lists calls) follows aur.workerreq, read now,
++        so a change applies to items already open. Refusing is always open to a person."""
++        item = self.gate.pending.get(item_id) or {}
++        calls = item.get("calls")
++        if not calls:
++            return                          # AURORA's own steps, or a question
++        perm.signed_in(approver)
++        mode = self.settings.get("aur.workerreq", approver)
++        if mode == "approvable":
++            return
++        job_id = item.get("for_job") or d["job"]
++        exact = lambda c: json.dumps([c.get("tool"), c.get("args")], sort_keys=True)
++        allowed = {exact(c) for c in self.board.scope.get(job_id, [])}
++        if mode == "in-job-scope" and all(exact(c) in allowed for c in calls):
++            return                          # every call, not just one, is exactly one the job lists
++        self.ledger.emit("admin.action", approver.id, d["desktop"], job=job_id,
++                         data={"cat": "noca", "act": "approve.refused", "obj": item_id, "src": mode})
++        raise perm.Refused("the workspace setting is %s: this worker request can only be refused" % mode)
++
+     @operation
+     def approve(self, item_id, approver):
+         d, job = self._decidable(item_id)
++        self._may_say_yes(item_id, d, approver)
+         if d["kind"] == "worker":
+             bridge = self.plan[job.id]["bridge"]
+             bridge.decide(item_id, approver, decision="approve")

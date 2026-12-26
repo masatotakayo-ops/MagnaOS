@@ -1,0 +1,54 @@
+{
+ "cell": "c003",
+ "round": 13,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Run the story without the rule and count what got out on disk, also in runs that crash or stick: counting only finished runs read 0 for 6 double sends.",
+   "from": "E0063"
+  },
+  {
+   "line": "A planted break that survives often marks an equivalent line: delete it, or write the test that needs it.",
+   "from": "E0057"
+  },
+  {
+   "line": "For restart claims, SIGKILL after every ledger write and every outside effect, then kill the restart too; hand-picked states miss the windows.",
+   "from": "E0065"
+  },
+  {
+   "line": "An approval must survive as data that names its exact action; a closure or a bare 'approve' cannot be trusted after anything changes.",
+   "from": "E0069"
+  },
+  {
+   "line": "Run the suite from an empty HOME and report the count, saying what was still borrowed from the real one.",
+   "from": "E0057"
+  }
+ ],
+ "read": [
+  "E0067",
+  "E0065",
+  "E0063",
+  "E0069",
+  "E0070",
+  "E0057"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Slice survives SIGKILL: 2331 double kills, no second send",
+   "statement": "Repair to master E0067: one added file, aurora_slice/restore.py, plus small hooks in core, server, and __main__, rebuilds jobs, Decide items, and gate holds from the signed Ledger; on mocks, SIGKILL at every ledger write and outside effect (650 of 650) and again during each restart (2331 of 2331) ends Done with 1 group message and no question asked or answered twice. Without the group read-back the same sweep puts a second message out at 6 kill points; 496 tests pass (10 skips) and 17 of 17 planted breaks are caught. Limits: NOCA, Buzz, and mail are mocks kept on disk; the sweeps use a stand-in signature (real Ed25519: 158 of 158, clean story); mail is at-most-once (noted as unknown, not resent); a bare 'approve' retyped after a restart approves the next question (say_after.py sends it).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/w4661/",
+    "how_to_check": "cd bench/r013/w4661 && sh run.sh (about 7 minutes; its steps were run one by one); planted breaks: python3 -B breaks_restart.py (about 5 minutes); real signatures: PYTHONPATH=. python3 -B crash.py --real --story clean; saved output in tests.out, sweep.out, double.out, control.out, say_after.out, breaks.out, real.out"
+   },
+   "builds_on": [
+    "E0067",
+    "E0065",
+    "E0063"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: restore.py overrides approve, deny, _after_worker, _show, _handoff; slot 2's answer setting must go in _answer, slot 4's Replan in END and LIFE, then rerun crash.py."
+}

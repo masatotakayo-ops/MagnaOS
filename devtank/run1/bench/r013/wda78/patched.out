@@ -1,0 +1,5 @@
+source deleted         state=replan    sent=1 open=1 error=none fault_met=True | decision.needed
+source emptied {}      state=replan    sent=1 open=1 error=none fault_met=True | decision.needed
+source not JSON        state=replan    sent=1 open=1 error=none fault_met=True | decision.needed
+source facts changed   state=replan    sent=1 open=1 error=none fault_met=True | decision.needed
+facts list empty       state=replan    sent=1 open=1 error=none fault_met=False | decision.needed

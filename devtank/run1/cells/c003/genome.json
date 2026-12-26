@@ -1,14 +1,18 @@
 [
  {
-  "line": "Run the same story without the rule and count what it let out; a planted break that survives is often an equivalent or redundant line to delete.",
+  "line": "Run the story without the rule and count what got out on disk, also in runs that crash or stick: counting only finished runs read 0 for 6 double sends.",
+  "from": "E0063"
+ },
+ {
+  "line": "A planted break that survives often marks an equivalent line: delete it, or write the test that needs it.",
   "from": "E0057"
+ },
+ {
+  "line": "An approval must survive as data that names its exact action; a closure or a bare 'approve' cannot be trusted after anything changes.",
+  "from": "E0069"
  },
  {
   "line": "Run the suite from an empty HOME and report the count, saying what was still borrowed from the real one.",
   "from": "E0057"
- },
- {
-  "line": "Count messages on disk after a denial or a wrong sentence, not the reply text.",
-  "from": "E0063"
  }
 ]

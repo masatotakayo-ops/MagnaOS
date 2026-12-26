@@ -1,0 +1,28 @@
+{
+ "cell": "c004",
+ "round": 13,
+ "role": "EXP",
+ "genome": [
+  {"line": "Run one control script on the unchanged base and the changed copy, and print what leaves in each.", "from": "E0046"},
+  {"line": "Hand-write the whole expected Ledger stream before running; where the guess is wrong, read what the code really orders.", "from": "E0034"},
+  {"line": "Run from throwaway copies with empty HOME and stripped env; assert sent counts and new ledger entries.", "from": "E0022"},
+  {"line": "A rule with modes needs a named test per escape: each path to yes, a mixed batch, extra arguments, a change while the item is open.", "from": "E0064"},
+  {"line": "A surviving plant is either a missing test or an equivalent change; decide which, then add the test or say why.", "from": "E0070"}
+ ],
+ "read": ["E0067", "E0072"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "One setting, three values, governs worker action requests; default unchanged",
+   "statement": "Change to E0067: workspace setting aur.workerreq (approvable as default and current behaviour, refuse-only, in-job-scope) is read when a person says yes, on both worker paths (the NOCA tool request and the mail the worker asks AURORA to send); in-job-scope needs every call to equal one that the job froze and ledgered at ask time. On a poisoned-email story the unchanged base sends 1 worker call and 1 mail when approved, while refuse-only and in-job-scope (empty scope) send 0 and 0; 508 tests pass (10 skipped), 12 of 12 new plants, 32 of 32 slice plants, and 20 of 20 settings contract plants are caught. Limits: mocks only, the Approve button is still drawn and refuses on press, no screen or typed sentence changes the setting, and NOCA's own command line can still approve.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/we50e/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r013/we50e/run.sh (about 4 minutes; Python 3, pytest, Playwright). Change: bench/r013/we50e/change.diff; tests: bench/r013/we50e/tests/test_worker_requests.py; list: bench/r013/we50e/CHANGES.txt"
+   },
+   "builds_on": ["E0067", "E0072"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 closed: merger applies bench/r013/we50e/change.diff to E0067; do not also remove the gate item as E0072 does, or approvable stops working. Next: Decide UI hides Approve."
+}

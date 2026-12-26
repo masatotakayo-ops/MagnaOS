@@ -1,0 +1,3 @@
+aurora_slice/hands.py  added: jail, port, hold
+aurora_slice/core.py  changed: project folder, hands
+tests/test_hands.py  added: unasked worker tests

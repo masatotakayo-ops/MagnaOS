@@ -1,0 +1,54 @@
+{
+ "cell": "c001",
+ "round": 13,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Probe the unchanged master for each way evidence can vanish, and write predictions before the first run",
+   "from": "E0049"
+  },
+  {
+   "line": "Every injected fault carries a met flag; a plant that fails to compile is not caught, so require pytest exit 1",
+   "from": "E0056"
+  },
+  {
+   "line": "A failed or held state must still let a person move the job: test retry, retry that fails, and deny",
+   "from": "E0050"
+  },
+  {
+   "line": "Replay the Ledger after a state change and assert the named state, not only the event",
+   "from": "E0056"
+  },
+  {
+   "line": "Run the unchanged contract probe after a contract change and report where it breaks",
+   "from": "E0061"
+  },
+  {
+   "line": "A checker that compares an empty list passes: require something was compared",
+   "from": "E0062"
+  }
+ ],
+ "read": [
+  "E0065",
+  "E0067",
+  "E0061"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Failed check now enters Replan; vanished evidence no longer strands jobs",
+   "statement": "On the E0067 master, a source file deleted, emptied, or broken after the worker submits leaves the job stuck in verifying with the message sent and nothing in Decide, and an empty facts list closes it as Done. A change to verify() plus a named replan state (recorded, shown as a Replan column in the mockup, left only by a person approving a new run and then a new send, or by deny) gives replan in 5 of 5 fault probes and then Done; 492 tests pass with 10 skips, 10 of 10 new planted breaks and 32 of 32 old slice breaks are caught. Limits: mocks only; the first unverified message stays in the group; the unchanged l1probe now stops at its fail-then-submit step, so its copy adds a restart.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/wda78/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r013/wda78/run.sh (about 3 minutes; python3 with pytest, node with Playwright); old slice breaks: cd bench/r013/wda78/patched && python3 -B breaks_slice.py (bench/r013/wda78/breaks.out)"
+   },
+   "builds_on": [
+    "E0067",
+    "E0065"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 4 closed on E0067: apply bench/r013/wda78/CHANGES.txt (edit.py). Restart slot must also rebuild replan and the asker; contract plants (171) not re-run after job.py edit."
+}

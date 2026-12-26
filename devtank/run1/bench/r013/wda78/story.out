@@ -1,0 +1,14 @@
+SAY    lena: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads
+       J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0
+SAY    lena: approve
+       J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0
+SAY    lena: approve
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0
+CHECK  1 new message(s) in plant-leads; approved digest d563169a6c84, matching message(s) 1; source facts present: True
+LEDGER 47 entries in /tmp/aurora-ledger-26wrz7sj: VERIFIED
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, Incus, or macOS)
+MOCKED language model (a fixed template over the source file)
+MOCKED Buzz relay (in memory, no event signatures)
+MOCKED mail server (a list in memory)
+MOCKED Keycloak (tokens signed by a key made at start; the RS256 check is the real one)
+MOCKED air-gap network policy (a Python audit hook; a real server needs a firewall)

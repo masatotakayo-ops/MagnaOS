@@ -1,26 +1,26 @@
 [
  {
-  "line": "Hand the verified principal down to job and approval; a fixed Owner behind a gated door still approves for anyone.",
-  "from": "E0065"
+  "line": "Hand the verified principal down to job and approval; a worker acts as its own agent principal, never as the asker.",
+  "from": "E0071"
  },
  {
-  "line": "Check who reads or approves against the same label list as who asks, including agent taint; reading is not deciding.",
+  "line": "Check approver against the same labels as asker, agent taint included; reading is not deciding.",
   "from": "E0053"
  },
  {
-  "line": "Plant breaks in your own check; a survivor often means the test identity equals the hard-coded one.",
+  "line": "Plant breaks, and first run the unbroken control: a broken test file makes every plant look caught.",
   "from": "E0065"
  },
  {
-  "line": "Run one separating test on the old path and the new; an old pass may encode the hole.",
+  "line": "Separate old and new by running the same hostile code on both; count harm in the world, not replies.",
   "from": "E0047"
  },
  {
-  "line": "A check that reads state back beats a status code: snapshot ledger, job, and outbox around every refusal.",
-  "from": "E0054"
+  "line": "Gate holds are not enough: remove every other route (network, disk, privilege), then offer one port.",
+  "from": "E0072"
  },
  {
-  "line": "Bind an approval to every label it was judged on, and let AURORA send the exact approved bytes.",
+  "line": "AURORA names the effect from the resolved path and operation; the caller's word never classifies.",
   "from": "E0059"
  }
 ]

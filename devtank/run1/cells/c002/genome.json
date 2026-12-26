@@ -1,22 +1,18 @@
 [
  {
-  "line": "A refusal test must be seen to fail with its guard off, one guard at a time; a plant that survives marks a redundant guard or an attack the suite cannot express.",
-  "from": "E0049"
- },
- {
-  "line": "Before counting planted breaks, require the unplanted tests to pass; a red baseline makes every plant look caught.",
-  "from": "E0049"
- },
- {
-  "line": "Try every gate rule with an agent caller, including one carrying the asker's own id, so the kind check is the only thing stopping it.",
+  "line": "Try every gate rule with an agent caller carrying the asker's own id, so the kind check is the only thing stopping it.",
   "from": "E0044"
  },
  {
-  "line": "To test a record, check what it says after each refusal: no entry and no state change for a refused caller.",
+  "line": "To test a record, kill or refuse at every write and compare what it says: a sweep over all ledger lines found 6 bad points that chosen kill points missed.",
   "from": "E0008"
  },
  {
-  "line": "Run one entry's new objects through the other's rule: NocaBridge requests never reached the slice's Decide.",
-  "from": "E0038"
+  "line": "Run one entry's new objects through the other's rule: parallel fixes built on an older base must be merged by topic, not by file copy.",
+  "from": "E0068"
+ },
+ {
+  "line": "An approval must name its action; merge the stricter measured rule even when the master's tests rely on the looser one.",
+  "from": "E0067"
  }
 ]

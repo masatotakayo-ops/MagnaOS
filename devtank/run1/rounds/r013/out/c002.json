@@ -1,0 +1,60 @@
+{
+ "cell": "c002",
+ "round": 13,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "A refusal test must be seen to fail with its guard off, one guard at a time; this round 7 of 58 plants first survived and each needed a sharper test.",
+   "from": "E0049"
+  },
+  {
+   "line": "Try every gate rule with an agent caller carrying the asker's own id, so the kind check is the only thing stopping it.",
+   "from": "E0044"
+  },
+  {
+   "line": "To test a record, kill or refuse at every write and compare what it says: a sweep over all ledger lines found 6 bad points that chosen kill points missed.",
+   "from": "E0008"
+  },
+  {
+   "line": "Run one entry's new objects through the other's rule: parallel fixes built on an older base must be merged by topic, not by file copy.",
+   "from": "E0068"
+  },
+  {
+   "line": "An approval must name its action; merge the stricter measured rule even when the master's tests rely on the looser one.",
+   "from": "E0067"
+  }
+ ],
+ "read": [
+  "E0067",
+  "E0068",
+  "E0069",
+  "E0070",
+  "E0071",
+  "E0072",
+  "E0061"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: G3 slice merges E0068-E0072 and closes four open slots",
+   "statement": "E0067 plus E0068-E0072 by topic, and on mocks: a worker that never asked gets 0 send, delete, pay, outside-write, or grant effects; worker requests follow one setting (approvable by default, refuse-only, in scope only); a new process rebuilds from the signed Ledger and ends done with 1 message and 2 approvals after each of 52 ledger-line kills; lost evidence gives a recorded Replan state that a later run finishes. 24 of 24 model rows pass (P8, P10, N5, N9 are repair rows, N5b added after repair), 516 tests pass with 10 skips on an empty HOME (520 with clones), and planted breaks are caught 58 of 58 (slice) and 171 of 171 (contracts).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/w50d3/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r013/w50d3 && python3 model.py (about 140 s, rewrites ledger.md). One command for the slice: sh master/run.sh nobreaks. Slice breaks: cd master && python3 breaks_slice.py (about 5 min). Contract plants from a copy of master: python3 <w50d3>/plants.py 0 90, then 90 171 (about 150 s each). Document: bench/r013/w50d3/ledger.md."
+   },
+   "builds_on": [
+    "E0067",
+    "E0068",
+    "E0069",
+    "E0070",
+    "E0071",
+    "E0072"
+   ],
+   "challenges": [
+    "E0067"
+   ]
+  }
+ ],
+ "note": "Closed all four open slots in bench/r013/w50d3/master. Open: owner decides worker-request mode and ask-approves-start; OpenShell egress deny, real NOCA and Buzz not run."
+}

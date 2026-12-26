@@ -1,0 +1,5 @@
+source deleted         state=verifying sent=1 open=0 error=FileNotFoundError fault_met=True | worker.done
+source emptied {}      state=verifying sent=1 open=0 error=KeyError fault_met=True | worker.done
+source not JSON        state=verifying sent=1 open=0 error=JSONDecodeError fault_met=True | worker.done
+source facts changed   state=running   sent=1 open=0 error=none fault_met=True | verify.fail
+facts list empty       state=done      sent=1 open=0 error=none fault_met=False | verify.pass

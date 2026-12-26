@@ -1637,7 +1637,9 @@
    "role": "MICRO",
    "round": 12,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran model.py on a copy: 14 of 14 rows pass (P5 15 refusals, P7 done,5,5, P8 0 of 14, T1 187 of 187), 484 passed and 10 skipped, and breaks_slice.py caught 32 of 32; my own check, a third story (Northfield Glass, glass.json, Assembly) written as config only, reached Done with 1 message and a 47-entry ledger that verifies, and deleting entry 7 made verify fail with exit 1 (chain broken). Carried "
   },
   "E0068": {
    "id": "E0068",
@@ -1658,7 +1660,9 @@
    "role": "MICRO",
    "round": 12,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: story exit 0, 32 tests passed, 14 of 14 old breaks and 11 of 11 guard-off plants caught. My own check, changing the email to a different address (evil@attacker.test) and the copies to 3, gave 3 worker items in Decide, 3 refusals, outbox 0, and the honest send still reached Done with 1 Buzz message. This closes the injection slot (V8) on mocks. It overlaps E0072, which take"
   },
   "E0069": {
    "id": "E0069",
@@ -1678,7 +1682,9 @@
    "role": "EXP",
    "round": 12,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: both stories ran with the same code hash 7b18b86ab167ac81, Solderco and Delta Metals each reached Done with 1 message, 'yes','yes' sent 0 against 1 in without_fix, 48 tests passed, and 14 of 14 plus 8 of 8 breaks were caught. My own check, a third story file (Acme Cast, line 7, maint-leads) with 3 typed sentences and no code change, reached Done with 1 message and a 13-ent"
   },
   "E0070": {
    "id": "E0070",
@@ -1698,7 +1704,9 @@
    "role": "EXP",
    "round": 12,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: the base control shows 1 cloud call and 0 refusals. With the fix, all 4 runs were done with sent=1 (also inside unshare -rn), the open plus on run refused models.cloud.invalid, 36 tests passed, and 14 of 14 breaks were caught. My own check with air gap on: a TCP connect to 10.1.2.3, urllib to example.org, and os.system were each refused, and all 3 were signed in a ledger t"
   },
   "E0071": {
    "id": "E0071",
@@ -1720,7 +1728,9 @@
    "role": "THEO",
    "round": 12,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy (it needs bench/r011/w389f beside it, so I mirrored that layout): the unrepaired server gave 200 to a no-token ask, a 2458-byte state read, and a send; repaired, I counted 144 refusals (96 at 401, 48 at 403), all 8 L3 Chromium tests passed, and 12 of 12 plants were caught. My own check: 7 off-list calls with no token (//state, /ask?x=1, /decide/, a query string, PUT, HEAD, "
   },
   "E0072": {
    "id": "E0072",
@@ -1742,40 +1752,147 @@
    "role": "THEO",
    "round": 12,
    "gate": "G3",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy, including the live part against the real NOCA clone: the base left gate_pending 1 and outside 1 through the leftover item; repaired, 33 tests passed, 25 of 25 breaks were caught, and live NOCA ended with job failed, NOCA stopped, outside 0, and the ledger verifies, against outside 1 in the control. My own check, an ftp://9.9.9.9 address: approval was refused for both a Mem"
+  },
+  "E0073": {
+   "id": "E0073",
+   "kind": "data",
+   "title": "Failed check now enters Replan; vanished evidence no longer strands jobs",
+   "statement": "On the E0067 master, a source file deleted, emptied, or broken after the worker submits leaves the job stuck in verifying with the message sent and nothing in Decide, and an empty facts list closes it as Done. A change to verify() plus a named replan state (recorded, shown as a Replan column in the mockup, left only by a person approving a new run and then a new send, or by deny) gives replan in 5 of 5 fault probes and then Done; 492 tests pass with 10 skips, 10 of 10 new planted breaks and 32 of 32 old slice breaks are caught. Limits: mocks only; the first unverified message stays in the group; the unchanged l1probe now stops at its fail-then-submit step, so its copy adds a restart.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/wda78/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r013/wda78/run.sh (about 3 minutes; python3 with pytest, node with Playwright); old slice breaks: cd bench/r013/wda78/patched && python3 -B breaks_slice.py (bench/r013/wda78/breaks.out)"
+   },
+   "builds_on": [
+    "E0067",
+    "E0065"
+   ],
+   "challenges": [],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 13,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0074": {
+   "id": "E0074",
+   "kind": "data",
+   "title": "MASTER: G3 slice merges E0068-E0072 and closes four open slots",
+   "statement": "E0067 plus E0068-E0072 by topic, and on mocks: a worker that never asked gets 0 send, delete, pay, outside-write, or grant effects; worker requests follow one setting (approvable by default, refuse-only, in scope only); a new process rebuilds from the signed Ledger and ends done with 1 message and 2 approvals after each of 52 ledger-line kills; lost evidence gives a recorded Replan state that a later run finishes. 24 of 24 model rows pass (P8, P10, N5, N9 are repair rows, N5b added after repair), 516 tests pass with 10 skips on an empty HOME (520 with clones), and planted breaks are caught 58 of 58 (slice) and 171 of 171 (contracts).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/w50d3/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r013/w50d3 && python3 model.py (about 140 s, rewrites ledger.md). One command for the slice: sh master/run.sh nobreaks. Slice breaks: cd master && python3 breaks_slice.py (about 5 min). Contract plants from a copy of master: python3 <w50d3>/plants.py 0 90, then 90 171 (about 150 s each). Document: bench/r013/w50d3/ledger.md."
+   },
+   "builds_on": [
+    "E0067",
+    "E0068",
+    "E0069",
+    "E0070",
+    "E0071",
+    "E0072"
+   ],
+   "challenges": [
+    "E0067"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 13,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0075": {
+   "id": "E0075",
+   "kind": "data",
+   "title": "Slice survives SIGKILL: 2331 double kills, no second send",
+   "statement": "Repair to master E0067: one added file, aurora_slice/restore.py, plus small hooks in core, server, and __main__, rebuilds jobs, Decide items, and gate holds from the signed Ledger; on mocks, SIGKILL at every ledger write and outside effect (650 of 650) and again during each restart (2331 of 2331) ends Done with 1 group message and no question asked or answered twice. Without the group read-back the same sweep puts a second message out at 6 kill points; 496 tests pass (10 skips) and 17 of 17 planted breaks are caught. Limits: NOCA, Buzz, and mail are mocks kept on disk; the sweeps use a stand-in signature (real Ed25519: 158 of 158, clean story); mail is at-most-once (noted as unknown, not resent); a bare 'approve' retyped after a restart approves the next question (say_after.py sends it).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/w4661/",
+    "how_to_check": "cd bench/r013/w4661 && sh run.sh (about 7 minutes; its steps were run one by one); planted breaks: python3 -B breaks_restart.py (about 5 minutes); real signatures: PYTHONPATH=. python3 -B crash.py --real --story clean; saved output in tests.out, sweep.out, double.out, control.out, say_after.out, breaks.out, real.out"
+   },
+   "builds_on": [
+    "E0067",
+    "E0065",
+    "E0063"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 13,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0076": {
+   "id": "E0076",
+   "kind": "data",
+   "title": "One setting, three values, governs worker action requests; default unchanged",
+   "statement": "Change to E0067: workspace setting aur.workerreq (approvable as default and current behaviour, refuse-only, in-job-scope) is read when a person says yes, on both worker paths (the NOCA tool request and the mail the worker asks AURORA to send); in-job-scope needs every call to equal one that the job froze and ledgered at ask time. On a poisoned-email story the unchanged base sends 1 worker call and 1 mail when approved, while refuse-only and in-job-scope (empty scope) send 0 and 0; 508 tests pass (10 skipped), 12 of 12 new plants, 32 of 32 slice plants, and 20 of 20 settings contract plants are caught. Limits: mocks only, the Approve button is still drawn and refuses on press, no screen or typed sentence changes the setting, and NOCA's own command line can still approve.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/we50e/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r013/we50e/run.sh (about 4 minutes; Python 3, pytest, Playwright). Change: bench/r013/we50e/change.diff; tests: bench/r013/we50e/tests/test_worker_requests.py; list: bench/r013/we50e/CHANGES.txt"
+   },
+   "builds_on": [
+    "E0067",
+    "E0072"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 13,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0077": {
+   "id": "E0077",
+   "kind": "law",
+   "title": "Jail the worker; its one port holds every unasked effect",
+   "statement": "Repair to E0067: a worker runs with no network, no privilege, and read-only mounts, so it can act only through one AURORA port that names the effect itself; 6 unasked effects (mail, delete, payment, 3 writes outside) are held with 0 done, agent access changes are refused, and a write inside the project passes. The same hostile code run unjailed does 5 of 5 direct harms and jailed does 0; 12 new tests and 484 old ones pass (10 skips) and 14 of 14 planted breaks are caught. Limits: Linux namespaces as root stand in for OpenShell (not run), a world-writable unix socket file is still reachable (tested), reads are not limited, payments are mocks, and held effects do not yet survive a restart.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/w45f9/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r013/w45f9/run.sh (about 2.5 minutes; root on Linux, Python 3 with pytest and Playwright). Code: aurora_slice/hands.py; test: tests/test_hands.py; list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0067",
+    "E0065",
+    "E0072"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 13,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0078": {
+   "id": "E0078",
+   "kind": "law",
+   "title": "One setting governs approving a worker's own request, three values",
+   "statement": "Repair to E0067: aur.worker_answer (workspace, admin only) is approvable (default, today's behaviour), refuse-only, or in-scope (every call's tool and all arguments exactly on the job's list, empty by default), checked at approval time both in Decide and in the NOCA adapter where the token is used; refusal is always open. Unchanged, the setting sentence is refused and the asker's approval sends 1 mail outside; repaired, 505 tests pass (10 skips), 17 of 17 new, 32 of 32 slice, and 28 of 28 settings and ask plants are caught. Which value is right stays the owner's decision; limits: mock worker, NOCA's own command line is not covered, the scope checks what NOCA showed (not the bytes it later runs), Decide still shows an Approve button, and E0072's stop-the-worker is not included.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/wd55c/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r013/wd55c/run.sh (about 8 minutes, temp copy of the E0067 master; change in files/, CHANGES.txt, core.diff)"
+   },
+   "builds_on": [
+    "E0067",
+    "E0072",
+    "E0042"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 13,
+   "gate": "G3",
    "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 6,
-   "role": "MICRO",
-   "text": "Slot 1 (L1): merger copy bench/r006/w2218/constitution.md over bench/spec/constitution.md and run constcheck.py on it; the banned-words list itself is not in the repo."
-  },
-  {
-   "round": 6,
-   "role": "MICRO",
-   "text": "Contracts builders: use modules job, events, settings, permissions, adapters.<component>; merger: copy specs/ and run l3check.py --package on the master."
-  },
-  {
-   "round": 6,
-   "role": "EXP",
-   "text": "Slot 2 done: merge bench/r006/w0b7a/master (plans can name aurora_contracts/{job,events,settings,permissions,gate}.py and adapters/<component>.py). Next: run the AgentVerse adapter against a binary built at 9cf7afa."
-  },
-  {
-   "round": 6,
-   "role": "EXP",
-   "text": "Merger: take bench/r006/w5ed8/master/check.py and breaks.py as the harness; add each richer contract as module, tests/test_<name>.py, and one BREAKS line."
-  },
-  {
-   "round": 6,
-   "role": "THEO",
-   "text": "Slot 2 done: merger takes bench/r006/w6fbb/aurora_contracts as the contracts master. Next: bind Buzz channels, LiveKit rooms, NOCA tasks to desktops; L3 plans name these modules."
-  },
-  {
-   "round": 6,
-   "role": "THEO",
-   "text": "Slot 1: merger copies bench/r006/wfaea/aurora_contracts (constitution.md, constitution.py, test) into the master and replaces bench/spec/constitution.md; recompute PIN if edited."
-  },
   {
    "round": 7,
    "role": "MICRO",
@@ -1955,6 +2072,36 @@
    "round": 12,
    "role": "THEO",
    "text": "Slot 2 closed: merger applies bench/r012/wac47/CHANGES.txt (core.diff) on w8c76; UI must show no Approve button for source=noca items."
+  },
+  {
+   "round": 13,
+   "role": "MICRO",
+   "text": "Slot 4 closed on E0067: apply bench/r013/wda78/CHANGES.txt (edit.py). Restart slot must also rebuild replan and the asker; contract plants (171) not re-run after job.py edit."
+  },
+  {
+   "round": 13,
+   "role": "MICRO",
+   "text": "Closed all four open slots in bench/r013/w50d3/master. Open: owner decides worker-request mode and ask-approves-start; OpenShell egress deny, real NOCA and Buzz not run."
+  },
+  {
+   "round": 13,
+   "role": "EXP",
+   "text": "Merger: restore.py overrides approve, deny, _after_worker, _show, _handoff; slot 2's answer setting must go in _answer, slot 4's Replan in END and LIFE, then rerun crash.py."
+  },
+  {
+   "round": 13,
+   "role": "EXP",
+   "text": "Slot 2 closed: merger applies bench/r013/we50e/change.diff to E0067; do not also remove the gate item as E0072 does, or approvable stops working. Next: Decide UI hides Approve."
+  },
+  {
+   "round": 13,
+   "role": "THEO",
+   "text": "Slot 1: merger applies bench/r013/w45f9/CHANGES.txt on E0067's master. Next: restart must rebuild held worker effects (args are in the Decide body); run real NOCA behind the port."
+  },
+  {
+   "round": 13,
+   "role": "THEO",
+   "text": "Slot 2 done on E0067: merger takes bench/r013/wd55c/CHANGES.txt. If E0072 is also merged, branch its refuse-only code on aur.worker_answer. Owner must pick the value and what a job's scope is."
   }
  ]
 }

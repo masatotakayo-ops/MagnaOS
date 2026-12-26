@@ -1,0 +1,74 @@
+--- base/core.py	2026-12-26 06:36:51.066882079 +0000
++++ aurora_slice/core.py	2026-12-26 06:36:51.077968086 +0000
+@@ -56,11 +56,16 @@
+     return run
+ 
+ class Slice:
++    LEDGER, RESTORES = WorkLedger, False      # restore.DurableSlice changes both
++
++    def new_board(self):
++        return Board()
++
+     def __init__(self, story=None, folder=None):
+         self.story = story or load_story()
+         self.folder = folder or tempfile.mkdtemp(prefix="aurora-ledger-")
+-        self.ledger = WorkLedger(self.folder)
+-        if self.ledger.events:
++        self.ledger = self.LEDGER(self.folder)
++        if self.ledger.events and not self.RESTORES:
+             raise perm.Refused("this folder holds an earlier run; the slice does not restore jobs")
+         self.gate = self.ledger.watch("gate", gates.Gate())
+         self.noca_mock = mocks.MockNoca(self.story["folder"], self.story)
+@@ -71,7 +76,7 @@
+         self.mail = self.ledger.watch("mail", Mail(self.mail_out.append, self.gate, self.ledger))
+         self.settings = self.ledger.watch("settings", settings.Settings(self.ledger, {}))
+         self.words = self.ledger.watch("ask", asking.Ask(self.settings))
+-        self.board = Board()
++        self.board = self.new_board()
+         self.ledger.watched["board"] = lambda: {
+             "board.decide": {k: dict(v) for k, v in self.board.decide.items()},
+             "board.evidence": {k: list(v) for k, v in self.board.evidence.items()},
+--- base/server.py	2026-12-26 06:36:51.066921551 +0000
++++ aurora_slice/server.py	2026-12-26 06:36:51.078064443 +0000
+@@ -7,7 +7,8 @@
+ 
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from .core import Slice, load_story
++from .core import load_story
++from .restore import DurableSlice as Slice
+ from .mocks import MockRealm
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+--- base/__main__.py	2026-12-26 06:36:51.066909645 +0000
++++ aurora_slice/__main__.py	2026-12-26 06:36:51.078405199 +0000
+@@ -2,7 +2,8 @@
+ The person starts and approves by typing sentences. Exit 0 only if the job is Done and the Ledger verifies."""
+ import json, sys
+ from aurora_contracts import permissions as perm
+-from .core import Slice, load_story
++from .core import load_story
++from .restore import DurableSlice as Slice
+ from .ledger import check_folder
+ from .mocks import MOCKED
+ 
+@@ -16,7 +17,9 @@
+     if airgap:
+         owner = perm.Principal("olga", "Owner", clearance="restricted")
+         out("SAY    olga: turn on air-gapped mode\n       %s" % s.say("turn on air-gapped mode", owner))
+-    for sentence in (story["request"], "approve", "approve"):
++    if s.jobs:                                 # an earlier run in this folder: show where it stands
++        out("RESTORED %s" % s.status())
++    for sentence in () if s.jobs else (story["request"], "approve", "approve"):
+         out("SAY    %s: %s\n       %s" % (me.id, sentence, s.say(sentence, me)))
+     job = s.jobs["J1"]
+     out("CHECK  " + "; ".join(s.board.evidence.get("J1", ["not reached"])))
+@@ -31,7 +34,7 @@
+     story = load_story(opt("--story"))
+     if "--serve" in argv:
+         from .server import make
+-        srv = make(8765, story)
++        srv = make(8765, story, opt("--ledger"))
+         t = srv.realm.token(story["person"]["id"], now=__import__("time").time())
+         print("http://127.0.0.1:%d/?noboot  send the header 'Authorization: Bearer %s'" % (srv.server_port, t))
+         srv.serve_forever()

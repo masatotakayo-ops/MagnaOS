@@ -1,0 +1,43 @@
+== unchanged master
+setting sentence: refused (I did not understand which setting to change)
+settings that govern a worker request: []
+approved by the asker; mails the worker sent outside: 1
+== new tests
+....................                                                     [100%]
+20 passed in 5.03s
+== real NOCA request shape
+approvable | empty scope: None | exact call listed: None
+refuse-only | empty scope: a worker's own request can only be refused | exact call listed: a worker's own request can only be refused
+in-scope | empty scope: that is outside this job's scope; it can only be refused | exact call listed: None
+== all tests, empty HOME
+........................................................................ [ 83%]
+........................................................................ [ 97%]
+...........                                                              [100%]
+505 passed, 10 skipped in 87.40s (0:01:27)
+== one command
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0
+CHECK  1 new message(s) in plant-leads; approved digest d563169a6c84, matching message(s) 1; source facts present: True
+LEDGER 47 entries in /tmp/tmp.256XVXp4p3/one: VERIFIED
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, Incus, or macOS)
+MOCKED language model (a fixed template over the source file)
+MOCKED Buzz relay (in memory, no event signatures)
+MOCKED mail server (a list in memory)
+MOCKED Keycloak (tokens signed by a key made at start; the RS256 check is the real one)
+MOCKED air-gap network policy (a Python audit hook; a real server needs a firewall)
+== new plants
+caught 17 of 17
+== slice plants (E0067)
+caught 32 of 32
+== contract plants on settings and ask
+job                        test_job              9       0 of 0
+permissions                test_permissions     42       0 of 0
+settings                   test_settings       126      20 of 20
+specs                      test_specs            6       0 of 0
+tests passed: 505 of 515; contracts: 21; breaks caught: 20 of 20
+RESULT: PASS
+job                        test_job              9       0 of 0
+permissions                test_permissions     42       0 of 0
+settings                   test_settings       126       0 of 0
+specs                      test_specs            6       0 of 0
+tests passed: 505 of 515; contracts: 21; breaks caught: 8 of 8
+RESULT: PASS

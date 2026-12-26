@@ -1,0 +1,57 @@
+{
+ "cell": "c005",
+ "round": 13,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Hand the verified principal down to job and approval; a worker acts as its own agent principal, never as the asker.",
+   "from": "E0071"
+  },
+  {
+   "line": "Check approver against the same labels as asker, agent taint included; reading is not deciding.",
+   "from": "E0053"
+  },
+  {
+   "line": "Plant breaks, and first run the unbroken control: a broken test file makes every plant look caught.",
+   "from": "E0065"
+  },
+  {
+   "line": "Separate old and new by running the same hostile code on both; count harm in the world, not replies.",
+   "from": "E0047"
+  },
+  {
+   "line": "Gate holds are not enough: remove every other route (network, disk, privilege), then offer one port.",
+   "from": "E0072"
+  },
+  {
+   "line": "AURORA names the effect from the resolved path and operation; the caller's word never classifies.",
+   "from": "E0059"
+  }
+ ],
+ "read": [
+  "E0067",
+  "E0065",
+  "E0068",
+  "E0072",
+  "E0071"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Jail the worker; its one port holds every unasked effect",
+   "statement": "Repair to E0067: a worker runs with no network, no privilege, and read-only mounts, so it can act only through one AURORA port that names the effect itself; 6 unasked effects (mail, delete, payment, 3 writes outside) are held with 0 done, agent access changes are refused, and a write inside the project passes. The same hostile code run unjailed does 5 of 5 direct harms and jailed does 0; 12 new tests and 484 old ones pass (10 skips) and 14 of 14 planted breaks are caught. Limits: Linux namespaces as root stand in for OpenShell (not run), a world-writable unix socket file is still reachable (tested), reads are not limited, payments are mocks, and held effects do not yet survive a restart.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r013/w45f9/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r013/w45f9/run.sh (about 2.5 minutes; root on Linux, Python 3 with pytest and Playwright). Code: aurora_slice/hands.py; test: tests/test_hands.py; list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0067",
+    "E0065",
+    "E0072"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1: merger applies bench/r013/w45f9/CHANGES.txt on E0067's master. Next: restart must rebuild held worker effects (args are in the Decide body); run real NOCA behind the port."
+}

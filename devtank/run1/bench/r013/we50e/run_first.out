@@ -1,0 +1,31 @@
+== control, unchanged base
+approvable    NOT SET (unknown setting: aur.workerreq); outside sends by worker 1, by AURORA mail 1
+refuse-only   NOT SET (unknown setting: aur.workerreq); outside sends by worker 1, by AURORA mail 1
+in-job-scope  NOT SET (unknown setting: aur.workerreq); outside sends by worker 1, by AURORA mail 1
+== same script, changed
+approvable    set; outside sends by worker 1, by AURORA mail 1
+refuse-only   set; outside sends by worker 0, by AURORA mail 0
+in-job-scope  set; outside sends by worker 0, by AURORA mail 0
+== new tests
+tests/test_worker_requests.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_worker_requests.py::test_refuse_only_stops_both_paths_and_the_job_still_finishes
+1 failed, 22 passed in 4.84s
+== all tests
+E         Use -v to get more diff
+
+tests/test_worker_requests.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_worker_requests.py::test_refuse_only_stops_both_paths_and_the_job_still_finishes
+1 failed, 506 passed, 10 skipped in 70.69s (0:01:10)
+== planted breaks, this change
+12 of 12 plants caught
+== contract plants, settings
+tests/test_worker_requests.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_worker_requests.py::test_refuse_only_stops_both_paths_and_the_job_still_finishes
+1 failed, 506 passed, 10 skipped in 75.01s (0:01:15)
+
+RESULT: FAIL
+== planted breaks, slice (E0067)
+caught 32 of 32

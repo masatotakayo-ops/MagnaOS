@@ -1,0 +1,6 @@
+# Applies to entry E0067 (bench/r012/w9768/master). Full files in files/; core.diff is the same edit to the three changed files.
+aurora_slice/worker_answer.py  (added)  one setting, rule
+aurora_slice/core.py  (changed)  apply the rule
+aurora_contracts/settings.py  (changed)  declare new setting
+tests/test_settings.py  (changed)  count new setting
+tests/test_worker_answer.py  (added)  three values tested
