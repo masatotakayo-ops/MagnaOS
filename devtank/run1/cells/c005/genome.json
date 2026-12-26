@@ -1,22 +1,22 @@
 [
  {
-  "line": "Status is a function: closed link kinds (declare, deliver, list, act) plus a gap test; count from that, never by hand.",
+  "line": "A boundary is a closed operation table (read, act, refuse) with one-use permits bound to the exact arguments; test every row.",
   "from": "E0005"
  },
  {
-  "line": "Run the component's own UI or parser function cut verbatim, with a recorder as the only fake.",
-  "from": "E0005"
+  "line": "Break each contract on a copy and require pytest exit 1; a survivor means a weak test or a redundant guard, so say which.",
+  "from": "E0017"
  },
  {
-  "line": "Read inside an allowed row: an editor or agent that works online may fetch floating parts that break air gap or pinning.",
-  "from": "E0011"
- },
- {
-  "line": "Device-side agents need one AURORA bridge that names what skips it; keep relay and server link in one row.",
+  "line": "Feed a component's own parser or saved events into the contract; a stand-in proves only the stand-in.",
   "from": "E0023"
  },
  {
-  "line": "Re-run every planted-defect claim; a case that replaces text with itself must not be counted.",
-  "from": "E0017"
+  "line": "Pin interfaces to source text, and print skips when clones are absent so an unchecked pin never counts as checked.",
+  "from": "E0029"
+ },
+ {
+  "line": "A device or screen component is never trusted to stop itself; the server-side gate decides each step.",
+  "from": "E0024"
  }
 ]

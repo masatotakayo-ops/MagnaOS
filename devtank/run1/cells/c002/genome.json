@@ -1,26 +1,14 @@
 [
  {
-  "line": "A score that passes is not a citation that resolves: open every path:line from the exact folder and command the referee uses.",
-  "from": "E0020"
+  "line": "Cross-check a generated artifact against the accepted matrix; my hand mapping missed 6 adapters until that rule ran.",
+  "from": "E0026"
  },
  {
-  "line": "Ship a checker with planted defects, including one that keeps a real proof file while every source is fake.",
-  "from": "E0007"
- },
- {
-  "line": "A line that exists only declares something; say what a resolution or line check does not prove.",
-  "from": "E0012"
- },
- {
-  "line": "Feed each new part to the existing gate on a copy of its input and report what flips.",
+  "line": "Feed a new gate the existing input and report what flips.",
   "from": "E0008"
  },
  {
-  "line": "Check which version is really installed: evidence about an old archive is not evidence about 'latest'.",
-  "from": "E0014"
- },
- {
-  "line": "Call the interface or run it against a mock before trusting that a component has none.",
+  "line": "Resolve names against the real thing; until the contracts package exists, report names as unresolved.",
   "from": "E0019"
  }
 ]

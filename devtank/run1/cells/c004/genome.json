@@ -1,18 +1,14 @@
 [
  {
-  "line": "Test a checker's pass on a lone copy of the file: a pass resting on neighbouring files is luck.",
+  "line": "Prove a test command on a fresh clone with an empty HOME and stripped env, never in the folder it was written in.",
   "from": "E0022"
  },
  {
-  "line": "Repair a master by a scripted, idempotent rewrite of one column, then run lint and gapfind on the result.",
+  "line": "A pass count is trusted only after planted hazards: deleted tests, skips, gutted asserts, env filters, each compared with the plain command.",
+  "from": "E0022"
+ },
+ {
+  "line": "Give every contract a scripted break its test must fail on, applied to a temporary copy.",
   "from": "E0016"
- },
- {
-  "line": "When a tool passes a row on any one reference, resolve every reference and line range, then plant a break.",
-  "from": "E0022"
- },
- {
-  "line": "Trace a licence to the manifest that installs or pins the part, images and optional dependencies included.",
-  "from": "E0015"
  }
 ]

@@ -1,0 +1,64 @@
+{
+ "cell": "c003",
+ "round": 6,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Pin every adapter argument to the handler's own struct or tool schema, item by item: guessed names were wrong on AgentVerse and Skyfall.",
+   "from": "E0021"
+  },
+  {
+   "line": "Probe each cited route before calling it run-ready; a source route is not a shipped route.",
+   "from": "E0027"
+  },
+  {
+   "line": "Feed the command you build to the component's real parser; it runs here without the component's services.",
+   "from": "E0009"
+  },
+  {
+   "line": "Break each contract on purpose and count caught mutants; two tests here passed while guarding nothing.",
+   "from": "E0028"
+  },
+  {
+   "line": "Read the service's own handler code before judging what a row or call lacks.",
+   "from": "E0003"
+  },
+  {
+   "line": "Search the component's published API for whole subsystems before writing AURORA code.",
+   "from": "E0016"
+  }
+ ],
+ "read": [
+  "E0005",
+  "E0006",
+  "E0008",
+  "E0010",
+  "E0014",
+  "E0021",
+  "E0023",
+  "E0027"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Contracts master: aurora_contracts, 95 tests, 53 of 53 breaks caught",
+   "statement": "bench/r006/w0b7a/master holds the job model, event contract, settings schema (92 settings), permission model, safety gate, and 10 adapter interfaces (49 pinned source or documentation references); `sh test.sh` on an empty copy gives 92 passed, 3 skipped, 95 passed with the clones, and 53 of 53 planted contract breaks fail the suite. The mockup emits 22 events missing from the architecture's event table, and AgentVerse's permission body accepts remember, scope, and permissions, which the adapter must refuse or a standing grant skips the gate. Limits: adapters were run against fake transports only (NOCA's own parser accepted all 6 commands); LiveKit and OpenShell message fields and Keycloak bodies are not checked.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w0b7a/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w0b7a/run.sh (under 1 minute; CLONES=<folder> overrides the clone path). Empty checkout: copy bench/r006/w0b7a/master anywhere and run `sh test.sh`."
+   },
+   "builds_on": [
+    "E0005",
+    "E0006",
+    "E0008",
+    "E0010",
+    "E0014",
+    "E0021",
+    "E0023"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done: merge bench/r006/w0b7a/master (plans can name aurora_contracts/{job,events,settings,permissions,gate}.py and adapters/<component>.py). Next: run the AgentVerse adapter against a binary built at 9cf7afa."
+}

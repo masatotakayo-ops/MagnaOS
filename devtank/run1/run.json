@@ -8,7 +8,7 @@
  "gate": 1,
  "round": 6,
  "gate_round": 1,
- "phase": "dispatch",
+ "phase": "score",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -118,7 +118,7 @@
  "charter_sha": "71326249b48e2f72",
  "open_questions": [],
  "gate_fails": 0,
- "next_id": 31,
+ "next_id": 37,
  "lab": {
   "G1": [
    {
@@ -208,5 +208,22 @@
  "deferred_why": "The master must carry every evidence file it cites inside its own folder, and every covered row must have a command a checker can rerun from the bench clones that prints proof; downgrade any row that cannot be proven. Also cite the reuse-first cache in run1/bench/reuse for every missing row and say which candidate, if any, could deliver it.",
  "handover_round": 3,
  "handovers": 1,
- "lead_master": "E0030"
+ "lead_master": "E0030",
+ "_round_problems": [
+  "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ],
+ "_settle": {
+  "accepted": [
+   "E0032",
+   "E0033",
+   "E0034"
+  ],
+  "rejected": [
+   "E0031",
+   "E0035",
+   "E0036"
+  ],
+  "killed": [],
+  "pruned": []
+ }
 }

@@ -1,0 +1,4 @@
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_drift.py:11: set AURORA_CLONES and AURORA_RUN
+SKIPPED [1] tests/test_drift.py:16: set AURORA_RUN
+92 passed, 2 skipped in 0.13s

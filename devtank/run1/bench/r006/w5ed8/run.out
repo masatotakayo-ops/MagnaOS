@@ -1,0 +1,34 @@
+== empty checkout, empty environment: python3 check.py
+contract                     passed  other  breaks caught
+adapters/agentverse               2      0       2 of 2
+adapters/buzz                     1      0       1 of 1
+adapters/freefall                 1      0       1 of 1
+adapters/hover                    1      0       1 of 1
+adapters/keycloak                 1      0       1 of 1
+adapters/livekit                  1      0       1 of 1
+adapters/livekit_agents           1      0       1 of 1
+adapters/nemo                     1      0       1 of 1
+adapters/noca                     1      0       1 of 1
+adapters/openshell                1      0       1 of 1
+adapters/skyfall                  1      0       1 of 1
+adapters/tauri                    1      0       1 of 1
+events                            1      0       1 of 1
+jobs                              3      0       2 of 2
+permissions                       2      0       2 of 2
+settings                          2      0       1 of 1
+tests passed: 21 of 21; contracts: 16; breaks caught: 19 of 19
+RESULT: PASS
+exit 0
+== ignored by the product repo's .gitignore (empty = none)
+== hazards: exit code of plain 'python3 -m pytest -q' and of 'python3 check.py' (0 = says pass)
+none (control)                       plain=0 check=0 | plain: 21 passed in 0.04s | check: tests passed: 21 of 21
+test file deleted                    plain=0 check=1 | plain: 20 passed in 0.06s | check: tests passed: 20 of 20
+new contract, no test                plain=0 check=1 | plain: 21 passed in 0.04s | check: tests passed: 21 of 21
+contract and its test deleted        plain=0 check=1 | plain: 20 passed in 0.05s | check: tests passed: 20 of 20
+test skipped                         plain=0 check=1 | plain: 20 passed, 1 skipped in 0.04s | check: tests passed: 20 of 21
+test gutted to assert True           plain=0 check=1 | plain: 20 passed in 0.05s | check: tests passed: 20 of 20
+PYTEST_ADDOPTS keeps one test        plain=0 check=0 | plain: 1 passed, 20 deselected in 0.04s | check: tests passed: 21 of 21
+contract broken (control)            plain=1 check=1 | plain: 1 failed, 20 passed in 0.06s | check: tests passed: 20 of 21
+== no pytest installed
+FAIL: pytest is not installed (python3 -m pip install pytest)
+exit 2

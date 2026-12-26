@@ -730,6 +730,153 @@
    "status": "canon",
    "gain": 2,
    "reason": "LEAD: this master should lead because it carries the most accepted content (141 facts, NOCA archives, Device Bridge, settings split, and both tool lists) with a 17-of-17 merge check. Re-ran run.sh on a copy (31 s): 10/30/15, 141 licence facts 0 unsupported, stock BLOCKED=2 and override 1, merge check 17/17 kept against 1/17 for E0022, 13/13 chains, 54/54 selftest, 42 tests passed, and in-place lin"
+  },
+  "E0031": {
+   "id": "E0031",
+   "kind": "probe",
+   "title": "Constitution fails 12 of 25 L1 checks; fixed copy passes",
+   "statement": "bench/spec/constitution.md (1.0) passes 13 of 25 checks: it lacks the decision register link, the live progress view, the banned-words rule, the cost and speed order, scope, branch, auto-decide, cost-report and film orders, parts of the NOCA order, the list-decisions-first step, and the template's Last Amended field. The proposed bench/r006/w2218/constitution.md (1.1) passes 25 of 25 and replaces it; the checker catches 53 of 53 removal plants but 0 of 4 meaning reversals, and counting process orders (film, calibration) as constitution content is this cell's judgement.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w2218/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w2218/run.sh"
+   },
+   "builds_on": [
+    "E0001"
+   ],
+   "challenges": [],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 6,
+   "gate": "G2",
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran run.sh on a mirrored copy: 1.0 passes 13 of 25, the proposed 1.1 passes 25 of 25, and plants catch 53 of 53 removals and 0 of 4 reversals, as claimed; my own cross-check ran E0036's checker on this 1.1 and it fails 14 wording-bound rules although the content is present, while this checker scores E0036's 1.1 at 23 of 25 (it lacks the measured cost per round order and the NOCA adapter wording"
+  },
+  "E0032": {
+   "id": "E0032",
+   "kind": "probe",
+   "title": "L3 specs for all 55 features, with a check catching 13 plants",
+   "statement": "gen.py writes spec.md, plan.md, and tasks.md (165 files, Spec Kit headings) for all 55 features from the E0030 matrix, each plan naming its contracts (4 core contracts and 10 adapters, 14 names). l3check.py passes 55 of 55 with 0 errors, catches 13 of 13 planted defects from a clean baseline, and passes 0 of 55 on a folder with no specs. Limits: stories and acceptance scenarios are templated, content is only as deep as each matrix row, and contract names stay unresolved until the merger runs l3check.py with --package on the contracts master (module names: aurora_contracts.job, events, settings, permissions, adapters.<component>).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w8fc9/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w8fc9/run.sh (a few seconds, Python 3 only); read the printed counts and open bench/r006/w8fc9/specs/meetings/"
+   },
+   "builds_on": [
+    "E0030"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 6,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy (after copying the Spec Kit templates): 165 files, 55 of 55 clean, 13 of 13 plants caught, as claimed; my own check ran l3check.py with --package against the three contract packages and the names resolve with 0 errors only against E0033's master (1 error for E0034, 14 for E0035), so the specs fit the leading package; limit: reuse-first appears in only 15 plans and only as a"
+  },
+  "E0033": {
+   "id": "E0033",
+   "kind": "data",
+   "title": "Contracts master: aurora_contracts, 95 tests, 53 of 53 breaks caught",
+   "statement": "bench/r006/w0b7a/master holds the job model, event contract, settings schema (92 settings), permission model, safety gate, and 10 adapter interfaces (49 pinned source or documentation references); `sh test.sh` on an empty copy gives 92 passed, 3 skipped, 95 passed with the clones, and 53 of 53 planted contract breaks fail the suite. The mockup emits 22 events missing from the architecture's event table, and AgentVerse's permission body accepts remember, scope, and permissions, which the adapter must refuse or a standing grant skips the gate. Limits: adapters were run against fake transports only (NOCA's own parser accepted all 6 commands); LiveKit and OpenShell message fields and Keycloak bodies are not checked.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w0b7a/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w0b7a/run.sh (under 1 minute; CLONES=<folder> overrides the clone path). Empty checkout: copy bench/r006/w0b7a/master anywhere and run `sh test.sh`."
+   },
+   "builds_on": [
+    "E0005",
+    "E0006",
+    "E0008",
+    "E0010",
+    "E0014",
+    "E0021",
+    "E0023"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 6,
+   "gate": "G2",
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran run.sh on a copy: 92 passed and 3 skipped empty, 95 passed with the clones, and 53 of 53 planted breaks caught, as claimed; my own probe with changed inputs found 7 job states with no legal move from queued to done, a Viewer refused and an Owner accepted on a workspace setting, a signed-out Owner (not just None) refused on a read-only AgentVerse call with 0 transport calls, and an answer_pe"
+  },
+  "E0034": {
+   "id": "E0034",
+   "kind": "data",
+   "title": "One command runs 16 contracts from empty checkout; plain pytest insufficient",
+   "statement": "In a fresh clone with an empty HOME, `python3 check.py` on the seed aurora_contracts master (job, event, settings, permission, and 12 adapter contracts) prints per-contract counts: 21 of 21 tests passed and 19 of 19 planted breaks caught. Plain `python3 -m pytest -q` exits 0 in 5 planted hazards that check.py fails (test file deleted, new contract with no test, contract deleted with its test, skip, gutted test), and under PYTEST_ADDOPTS it runs 1 of 21 where check.py runs all 21. Limits: adapters are tested with fakes, not the real components; pytest and Python 3.11 or later must be present; run here on 3.13 only; store apps and Private Discuss have no adapter.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w5ed8/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w5ed8/prove.sh (about 1 minute; needs git and pytest). Master alone: cd bench/r006/w5ed8/master && python3 check.py"
+   },
+   "builds_on": [
+    "E0005",
+    "E0017",
+    "E0023"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 6,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran prove.sh on a copy: check.py gives 21 of 21 tests and 19 of 19 breaks, and in all 5 hazards plain pytest exits 0 while check.py exits 1, with PYTEST_ADDOPTS cutting plain pytest to 1 of 21, as claimed; my own probe found its job model has 6 states (no cancelled), so its contracts are weaker than E0033's, and the gain is the runner guard that enforces the gate's rule that every contract has "
+  },
+  "E0035": {
+   "id": "E0035",
+   "kind": "law",
+   "title": "aurora_contracts: one permit law covers ten adapters, 31 breaks caught",
+   "statement": "Every component effect is a row in a closed table and runs only with a one-use gate permit bound to actor, desktop, operation, and argument digest; unlisted and refused operations never reach the component. The package (job, events, settings, permissions and gate, 10 adapters) passes 44 tests from an empty copy with 10 pin checks reported skipped, 54 of 54 with the pinned clones, and fails on 31 of 31 planted breaks across 15 contract areas (the first run caught 29, and one of the two new catches rests only on the refusal message because the gate already blocks refused operations). Not proven: no component is called live, only AgentVerse projects are bound to a desktop, the file check can be raced by a later symlink swap, and Keycloak rests on its published reference.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w6fbb/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w6fbb/run.sh (about 15 s; needs python3 with pytest; package in bench/r006/w6fbb/aurora_contracts, one command: sh run_tests.sh; breaks listed in mutants.py; first run in run_first.out)"
+   },
+   "builds_on": [
+    "E0005",
+    "E0023",
+    "E0024",
+    "E0008",
+    "E0014",
+    "E0017",
+    "E0006"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 6,
+   "gate": "G2",
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran run.sh on a copy: 44 passed and 10 skipped empty, 54 of 54 with the clones, and 31 of 31 planted breaks caught, as claimed; my own check found that E0033's gate.py already issues one-use approvals bound to a sha256 digest of operation and arguments, with a closed operation table per adapter, so this permit law restates that with fewer tests and breaks, and l3check finds 14 unresolved contra"
+  },
+  "E0036": {
+   "id": "E0036",
+   "kind": "law",
+   "title": "Constitution 1.1 as tested contract; 1.0 omits progress view, orders",
+   "statement": "bench/spec/constitution.md 1.0 has no live progress view (CLAUDE.md rule 2), no cost or speed standing order, no branch, auto-decide or film order, and no banned-words rule. Replacement 1.1 in aurora_contracts/constitution.md pins 21 rules to a section and source line, checks the Spec Kit shape, brand marks and a file hash, and passes 29 of 29 tests (28 and 1 skipped from a copy outside the repo), while 1.0 breaks 14 check items, some of them wording only. It predicts any removed or weakened rule fails a test; it cannot catch a bad edit made together with a new hash, or meaning beyond the pinned words, and Oxford commas are not machine checked.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/wfaea/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/wfaea/run.sh (a few seconds, python3 and pytest); gaps.out lists word counts old against new"
+   },
+   "builds_on": [
+    "E0030",
+    "E0019"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 6,
+   "gate": "G2",
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran run.sh on a copy: 29 passed, 28 passed and 1 skipped from an empty copy, and 1.0 breaks 14 items, as claimed; my own cross-check showed the checker is bound to exact sentences, since E0031's 1.1, which holds the register, progress view, and never stale rules in other words, also fails 14 items, and this 1.1 itself fails E0031's checker on the measured cost per round order, so it is less com"
   }
  },
  "notes": [
@@ -882,6 +1029,36 @@
    "round": 5,
    "role": "MICRO",
    "text": "Slot 5 closed; next: gate or drop the Freefall session relay, and ship NOCA without v0.1.0 service archives. Plain gapfind without --roots (slot 3) is not closed."
+  },
+  {
+   "round": 6,
+   "role": "MICRO",
+   "text": "Slot 1 (L1): merger copy bench/r006/w2218/constitution.md over bench/spec/constitution.md and run constcheck.py on it; the banned-words list itself is not in the repo."
+  },
+  {
+   "round": 6,
+   "role": "MICRO",
+   "text": "Contracts builders: use modules job, events, settings, permissions, adapters.<component>; merger: copy specs/ and run l3check.py --package on the master."
+  },
+  {
+   "round": 6,
+   "role": "EXP",
+   "text": "Slot 2 done: merge bench/r006/w0b7a/master (plans can name aurora_contracts/{job,events,settings,permissions,gate}.py and adapters/<component>.py). Next: run the AgentVerse adapter against a binary built at 9cf7afa."
+  },
+  {
+   "round": 6,
+   "role": "EXP",
+   "text": "Merger: take bench/r006/w5ed8/master/check.py and breaks.py as the harness; add each richer contract as module, tests/test_<name>.py, and one BREAKS line."
+  },
+  {
+   "round": 6,
+   "role": "THEO",
+   "text": "Slot 2 done: merger takes bench/r006/w6fbb/aurora_contracts as the contracts master. Next: bind Buzz channels, LiveKit rooms, NOCA tasks to desktops; L3 plans name these modules."
+  },
+  {
+   "round": 6,
+   "role": "THEO",
+   "text": "Slot 1: merger copies bench/r006/wfaea/aurora_contracts (constitution.md, constitution.py, test) into the master and replaces bench/spec/constitution.md; recompute PIN if edited."
   }
  ]
 }

@@ -1,22 +1,26 @@
 [
  {
-  "line": "A source route is not a shipped route: check the published build's version and probe each cited path before calling it run-ready.",
-  "from": "E0022"
- },
- {
-  "line": "Check the field, route, and behaviour item by item; a component-level 'held by' label often fails on the running binary.",
+  "line": "Pin every adapter argument to the handler's own struct or tool schema, item by item: guessed names were wrong on AgentVerse and Skyfall.",
   "from": "E0021"
  },
  {
-  "line": "A dependency is only hard after you run without it: stand in a stub (socket, service) and see what still works.",
+  "line": "Probe each cited route before calling it run-ready; a source route is not a shipped route.",
+  "from": "E0027"
+ },
+ {
+  "line": "Feed the command you build to the component's real parser; it runs here without the component's services.",
   "from": "E0009"
  },
  {
-  "line": "Before calling a row missing, read the service's own handler code, not only feature words.",
+  "line": "Break each contract on purpose and count caught mutants; two tests here passed while guarding nothing.",
+  "from": "E0028"
+ },
+ {
+  "line": "Read the service's own handler code before judging what a row or call lacks.",
   "from": "E0003"
  },
  {
-  "line": "Before writing AURORA code for an admin feature, search the component's published API for whole subsystems.",
+  "line": "Search the component's published API for whole subsystems before writing AURORA code.",
   "from": "E0016"
  }
 ]

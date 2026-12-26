@@ -1,0 +1,22 @@
+# One planted break or more per contract: (contract, old text, new text). Each old text occurs once.
+BREAKS = [
+    ("jobs", 'need(by == "checker"', 'need(True'),
+    ("jobs", 'need(self.evidence,', 'need(True,'),
+    ("events", '"verify.fail",', ''),
+    ("settings", '(policy, person, desktop)', '(person, policy, desktop)'),
+    ("permissions", 'return "hold"', 'return "allow"'),
+    ("permissions", 'return "deny"\n    if ROLES', 'return "allow"\n    if ROLES'),
+    ("adapters/agentverse", 'need(principal and', 'need(True or'),
+    ("adapters/agentverse", 'full = os.path.realpath(', 'full = os.path.abspath('),
+    ("adapters/noca", 'is True else', 'else'),
+    ("adapters/openshell", 'need("*" not in egress', 'need(True'),
+    ("adapters/freefall", 'need(tool in ALLOWED', 'need(True'),
+    ("adapters/skyfall", '"look", "screenshot", "stop")', '"look", "screenshot", "stop", "click")'),
+    ("adapters/hover", 'declared_effect or keyword_hit', 'keyword_hit'),
+    ("adapters/buzz", 'DM_CAP = 9', 'DM_CAP = 10'),
+    ("adapters/livekit", '"hidden": False', '"hidden": True'),
+    ("adapters/livekit_agents", '.replace("_", "-")', ''),
+    ("adapters/keycloak", 'default="guest"', 'default="member"'),
+    ("adapters/nemo", "ok = False", "ok = True"),
+    ("adapters/tauri", 'u.scheme == "https" and ', ''),
+]

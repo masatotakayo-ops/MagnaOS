@@ -1,0 +1,28 @@
+{
+ "cell": "c006",
+ "round": 6,
+ "role": "THEO",
+ "genome": [
+  {"line": "Pin each owner rule as a sentence in its section with a source line; a test then fails on weakening, not only on removal.", "from": "E0030"},
+  {"line": "A gate rule must name every path to an effect (tool list, session relay, file write, route), not one route.", "from": "E0019"},
+  {"line": "Open every cited line with a test; my first run had wrong line numbers that reading would have missed.", "from": "E0026"},
+  {"line": "Run the new check on the old version and expect failures, then grep which failures are real gaps and which are wording.", "from": "E0030"},
+  {"line": "State beside each result what was run, read, or never called.", "from": "E0008"}
+ ],
+ "read": ["E0030", "E0019", "E0026", "E0008"],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Constitution 1.1 as tested contract; 1.0 omits progress view, orders",
+   "statement": "bench/spec/constitution.md 1.0 has no live progress view (CLAUDE.md rule 2), no cost or speed standing order, no branch, auto-decide or film order, and no banned-words rule. Replacement 1.1 in aurora_contracts/constitution.md pins 21 rules to a section and source line, checks the Spec Kit shape, brand marks and a file hash, and passes 29 of 29 tests (28 and 1 skipped from a copy outside the repo), while 1.0 breaks 14 check items, some of them wording only. It predicts any removed or weakened rule fails a test; it cannot catch a bad edit made together with a new hash, or meaning beyond the pinned words, and Oxford commas are not machine checked.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/wfaea/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/wfaea/run.sh (a few seconds, python3 and pytest); gaps.out lists word counts old against new"
+   },
+   "builds_on": ["E0030", "E0019"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1: merger copies bench/r006/wfaea/aurora_contracts (constitution.md, constitution.py, test) into the master and replaces bench/spec/constitution.md; recompute PIN if edited."
+}

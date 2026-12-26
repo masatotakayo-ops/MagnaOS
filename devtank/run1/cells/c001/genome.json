@@ -1,22 +1,26 @@
 [
  {
-  "line": "Test a checker on planted defects, confirm the unplanted copy first, and state misses beside the count.",
+  "line": "Run the unplanted copy first, then remove each required phrase one at a time, and report meaning-reversal misses beside the catch count.",
   "from": "E0001"
  },
  {
-  "line": "A licence or name in metadata is a label; read the file or build script that actually acts before trusting it.",
+  "line": "A document that says it comes from the owner's rules is a label; diff it against each source file, quoting the line the rule comes from.",
   "from": "E0007"
  },
  {
-  "line": "Ask what a part pulls in when built: the binary it downloads can differ from the manifest that names it.",
-  "from": "E0013"
+  "line": "A cited line or matched word shows presence, not behaviour or meaning; say which one the check tests.",
+  "from": "E0007"
  },
  {
-  "line": "Before writing 'unknown' or 'none', try every other source: registry, licence file, repository, lock file.",
+  "line": "Before calling something absent, search every source: CLAUDE.md, standing orders, decisions, charter, run.json.",
   "from": "E0019"
  },
  {
-  "line": "A service archive's outbound terms are separate from the project's licence; give it its own bill of materials row.",
+  "line": "A separately stated term (service archives, standing order) needs its own checked row, not one covered by a neighbouring rule.",
   "from": "E0020"
+ },
+ {
+  "line": "Have the checker exit on a source quote it cannot find, so its requirements cannot be invented.",
+  "from": "E0026"
  }
 ]

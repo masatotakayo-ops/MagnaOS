@@ -1,0 +1,51 @@
+{
+ "cell": "c002",
+ "round": 6,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Ship a checker with planted defects, and require a clean baseline first: a plant caught on a dirty tree proves nothing.",
+   "from": "E0007"
+  },
+  {
+   "line": "Cross-check a generated artifact against the accepted matrix; my hand mapping missed 6 adapters until that rule ran.",
+   "from": "E0026"
+  },
+  {
+   "line": "Say what a shape check does not prove: present headings and named contracts are declarations, not working plans.",
+   "from": "E0012"
+  },
+  {
+   "line": "Feed a new gate the existing input and report what flips.",
+   "from": "E0008"
+  },
+  {
+   "line": "Resolve names against the real thing; until the contracts package exists, report names as unresolved.",
+   "from": "E0019"
+  }
+ ],
+ "read": [
+  "E0030",
+  "E0026",
+  "E0012",
+  "E0007",
+  "E0008"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "L3 specs for all 55 features, with a check catching 13 plants",
+   "statement": "gen.py writes spec.md, plan.md, and tasks.md (165 files, Spec Kit headings) for all 55 features from the E0030 matrix, each plan naming its contracts (4 core contracts and 10 adapters, 14 names). l3check.py passes 55 of 55 with 0 errors, catches 13 of 13 planted defects from a clean baseline, and passes 0 of 55 on a folder with no specs. Limits: stories and acceptance scenarios are templated, content is only as deep as each matrix row, and contract names stay unresolved until the merger runs l3check.py with --package on the contracts master (module names: aurora_contracts.job, events, settings, permissions, adapters.<component>).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w8fc9/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w8fc9/run.sh (a few seconds, Python 3 only); read the printed counts and open bench/r006/w8fc9/specs/meetings/"
+   },
+   "builds_on": [
+    "E0030"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Contracts builders: use modules job, events, settings, permissions, adapters.<component>; merger: copy specs/ and run l3check.py --package on the master."
+}

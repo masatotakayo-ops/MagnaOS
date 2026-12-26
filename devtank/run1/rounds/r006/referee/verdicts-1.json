@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0031",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Re-ran run.sh on a mirrored copy: 1.0 passes 13 of 25, the proposed 1.1 passes 25 of 25, and plants catch 53 of 53 removals and 0 of 4 reversals, as claimed; my own cross-check ran E0036's checker on this 1.1 and it fails 14 wording-bound rules although the content is present, while this checker scores E0036's 1.1 at 23 of 25 (it lacks the measured cost per round order and the NOCA adapter wording), so this is the more complete constitution, but the constitution is not one of the gate's contract checks, so gain stays marginal."
+  },
+  {
+   "id": "E0032",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (after copying the Spec Kit templates): 165 files, 55 of 55 clean, 13 of 13 plants caught, as claimed; my own check ran l3check.py with --package against the three contract packages and the names resolve with 0 errors only against E0033's master (1 error for E0034, 14 for E0035), so the specs fit the leading package; limit: reuse-first appears in only 15 plans and only as an evidence path (ev/reuse/<id>.json), so no missing row's spec names the candidate considered and why, and V6 is still open."
+  },
+  {
+   "id": "E0033",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: 92 passed and 3 skipped empty, 95 passed with the clones, and 53 of 53 planted breaks caught, as claimed; my own probe with changed inputs found 7 job states with no legal move from queued to done, a Viewer refused and an Owner accepted on a workspace setting, a signed-out Owner (not just None) refused on a read-only AgentVerse call with 0 transport calls, and an answer_permission carrying remember refused, and the gate's approvals are already one-use and bound to an argument digest; still missing: settings entries carry no default or explicit source field (V4 partial), the AgentVerse test runs against a fake transport, not a mock cloudd server, and no spec names reuse-first candidates."
+  },
+  {
+   "id": "E0034",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran prove.sh on a copy: check.py gives 21 of 21 tests and 19 of 19 breaks, and in all 5 hazards plain pytest exits 0 while check.py exits 1, with PYTEST_ADDOPTS cutting plain pytest to 1 of 21, as claimed; my own probe found its job model has 6 states (no cancelled), so its contracts are weaker than E0033's, and the gain is the runner guard that enforces the gate's rule that every contract has a test that can fail, which the merger should graft onto E0033's master."
+  },
+  {
+   "id": "E0035",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: 44 passed and 10 skipped empty, 54 of 54 with the clones, and 31 of 31 planted breaks caught, as claimed; my own check found that E0033's gate.py already issues one-use approvals bound to a sha256 digest of operation and arguments, with a closed operation table per adapter, so this permit law restates that with fewer tests and breaks, and l3check finds 14 unresolved contract names against this package (no permissions or settings modules at the expected names)."
+  },
+  {
+   "id": "E0036",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: 29 passed, 28 passed and 1 skipped from an empty copy, and 1.0 breaks 14 items, as claimed; my own cross-check showed the checker is bound to exact sentences, since E0031's 1.1, which holds the register, progress view, and never stale rules in other words, also fails 14 items, and this 1.1 itself fails E0031's checker on the measured cost per round order, so it is less complete than E0031 and largely covers the same ground."
+  }
+ ]
+}

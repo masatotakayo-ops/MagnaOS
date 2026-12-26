@@ -36,3 +36,5 @@
 - 2026-12-26 00:55  charter amended: G2 opened: constitution, code home, carried risks
 - 2026-12-26 00:55  framed gate G2 CONTRACTS
 - 2026-12-26 00:55  round 6 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 01:02  round 6 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 01:07  round 6 verdicts applied: +3 accepted, 3 rejected, 0 retired

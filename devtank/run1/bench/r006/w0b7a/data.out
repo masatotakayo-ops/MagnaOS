@@ -1,0 +1,5 @@
+events.json matches the spec
+settings.json matches the spec
+events 49 {'architecture': 25, 'mockup-only': 22, 'added-by-contract': 2}
+mockup-only: admin.action airgap.off airgap.on artifact.created calendar.book company.renamed engine.connected group.created huddle.end huddle.start inbox.reply job.created meeting.notetaker reaction.add record.discard record.mic setting.changed setup.done store.installed window.resize worker.click workspace.mode
+settings 92 {'H': 8, 'P': 13, 'A': 71} ['desktop', 'device', 'me', 'workspace'] ['AURORA', 'AgentVerse', 'Buzz', 'Freefall', 'Keycloak', 'Skyfall']

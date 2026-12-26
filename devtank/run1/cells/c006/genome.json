@@ -1,23 +1,19 @@
 [
  {
-  "line": "After a merge, test each accepted claim in the master text and open its cited line; run the same check on the old master and expect failures.",
-  "from": "E0007"
+  "line": "Pin each owner rule as a sentence in its section with a source line; a test then fails on weakening, not only on removal.",
+  "from": "E0030"
  },
  {
-  "line": "Before calling an agent unreachable, try its stdio and MCP modes and compile the client's own address rule.",
-  "from": "E0024"
- },
- {
-  "line": "A filter on one route (MCP tools) says nothing about a second route (session relay); list every path to the effect.",
+  "line": "A gate rule must name every path to an effect (tool list, session relay, file write, route), not one route.",
   "from": "E0019"
  },
  {
-  "line": "Bring licence findings from older side masters into the leading one; a newer master may have silently dropped them.",
-  "from": "E0020"
+  "line": "Open every cited line with a test; my first run had wrong line numbers that reading would have missed.",
+  "from": "E0026"
  },
  {
-  "line": "Read a FAIL from an older check on new rows before obeying it: its token list may not fit the new citations.",
-  "from": "E0018"
+  "line": "Run the new check on the old version and expect failures, then grep which failures are real gaps and which are wording.",
+  "from": "E0030"
  },
  {
   "line": "State beside each result what was run, read, or never called.",

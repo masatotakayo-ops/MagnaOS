@@ -1,19 +1,19 @@
 {
  "id": "c006",
  "traits": {
-  "boldness": 0.4535,
-  "build": 0.5055,
-  "depth": 0.597,
-  "rigor": 0.5856,
+  "boldness": 0.454,
+  "build": 0.5054,
+  "depth": 0.596,
+  "rigor": 0.5847,
   "abstraction": 0.5025,
-  "novelty": 0.492,
-  "synthesis": 0.4666,
-  "skepticism": 0.517
+  "novelty": 0.4921,
+  "synthesis": 0.4669,
+  "skepticism": 0.5168
  },
  "wins": {
   "EXP": 0.0,
-  "MICRO": 6.3902,
-  "THEO": 1.8,
+  "MICRO": 5.7512,
+  "THEO": 1.12,
   "PRED": 0.0
  },
  "roles": [

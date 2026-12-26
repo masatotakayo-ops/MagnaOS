@@ -1,0 +1,7 @@
+--- current bench/spec/constitution.md
+13/25 passed; failing: ['WR1-list-open', 'WR1-register', 'WR2-progress', 'BR-banned', 'SO-cost', 'SO-scope', 'SO-branch', 'SO-autodecide', 'SO-costreport', 'SO-film', 'SO-noca', 'T-version']
+--- proposed constitution.md
+25/25 passed; failing: []
+--- plants
+removal plants caught 53/53
+meaning-reversal plants caught 0/4 (expected blind spot)

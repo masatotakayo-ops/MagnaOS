@@ -1,0 +1,9 @@
+== new constitution
+.............................                                            [100%]
+29 passed in 0.03s
+== empty checkout copy
+............................s                                            [100%]
+28 passed, 1 skipped in 0.03s
+== old constitution (must fail)
+14 ['rule:every_path', 'rule:noca_fetch', 'rule:ask_first', 'rule:register', 'rule:progress', 'rule:progress_shows', 'rule:never_stale', 'rule:cost_speed', 'rule:scope', 'rule:branch', 'rule:auto_decide', 'rule:film', 'rule:brand', 'shape:3']
+1 failed, 28 deselected in 0.02s

@@ -1,0 +1,60 @@
+{
+ "cell": "c005",
+ "round": 6,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A boundary is a closed operation table (read, act, refuse) with one-use permits bound to the exact arguments; test every row.",
+   "from": "E0005"
+  },
+  {
+   "line": "Break each contract on a copy and require pytest exit 1; a survivor means a weak test or a redundant guard, so say which.",
+   "from": "E0017"
+  },
+  {
+   "line": "Feed a component's own parser or saved events into the contract; a stand-in proves only the stand-in.",
+   "from": "E0023"
+  },
+  {
+   "line": "Pin interfaces to source text, and print skips when clones are absent so an unchecked pin never counts as checked.",
+   "from": "E0029"
+  },
+  {
+   "line": "A device or screen component is never trusted to stop itself; the server-side gate decides each step.",
+   "from": "E0024"
+  }
+ ],
+ "read": [
+  "E0005",
+  "E0006",
+  "E0008",
+  "E0014",
+  "E0017",
+  "E0023",
+  "E0024",
+  "E0029"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "aurora_contracts: one permit law covers ten adapters, 31 breaks caught",
+   "statement": "Every component effect is a row in a closed table and runs only with a one-use gate permit bound to actor, desktop, operation, and argument digest; unlisted and refused operations never reach the component. The package (job, events, settings, permissions and gate, 10 adapters) passes 44 tests from an empty copy with 10 pin checks reported skipped, 54 of 54 with the pinned clones, and fails on 31 of 31 planted breaks across 15 contract areas (the first run caught 29, and one of the two new catches rests only on the refusal message because the gate already blocks refused operations). Not proven: no component is called live, only AgentVerse projects are bound to a desktop, the file check can be raced by a later symlink swap, and Keycloak rests on its published reference.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w6fbb/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w6fbb/run.sh (about 15 s; needs python3 with pytest; package in bench/r006/w6fbb/aurora_contracts, one command: sh run_tests.sh; breaks listed in mutants.py; first run in run_first.out)"
+   },
+   "builds_on": [
+    "E0005",
+    "E0023",
+    "E0024",
+    "E0008",
+    "E0014",
+    "E0017",
+    "E0006"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done: merger takes bench/r006/w6fbb/aurora_contracts as the contracts master. Next: bind Buzz channels, LiveKit rooms, NOCA tasks to desktops; L3 plans name these modules."
+}

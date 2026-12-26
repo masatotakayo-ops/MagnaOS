@@ -1,0 +1,42 @@
+== empty checkout
+........................................ssssssssss....                   [100%]
+=========================== short test summary info ============================
+SKIPPED [9] tests/test_pins.py:11: AURORA_BENCH not set: pins not checked
+SKIPPED [1] tests/test_pins.py:20: AURORA_BENCH not set: pins not checked
+44 passed, 10 skipped in 0.10s
+== with pinned clones
+......................................................                   [100%]
+54 passed in 0.14s
+== planted breaks
+job         CAUGHT 1 failed, 43 passed, 10 skipped in 0.12s
+job         CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+job         CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+job         CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+events      CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+events      CAUGHT 1 failed, 43 passed, 10 skipped in 0.10s
+events      CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+settings    CAUGHT 2 failed, 42 passed, 10 skipped in 0.09s
+settings    CAUGHT 1 failed, 43 passed, 10 skipped in 0.13s
+settings    CAUGHT 1 failed, 43 passed, 10 skipped in 0.11s
+permissions CAUGHT 1 failed, 43 passed, 10 skipped in 0.12s
+permissions CAUGHT 1 failed, 43 passed, 10 skipped in 0.14s
+permissions CAUGHT 1 failed, 43 passed, 10 skipped in 0.10s
+permissions CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+permissions CAUGHT 1 failed, 43 passed, 10 skipped in 0.10s
+boundary    CAUGHT 8 failed, 36 passed, 10 skipped in 0.11s
+boundary    CAUGHT 4 failed, 40 passed, 10 skipped in 0.15s
+agentverse  CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+agentverse  CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+noca        CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+noca        CAUGHT 1 failed, 43 passed, 10 skipped in 0.10s
+openshell   CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+freefall    CAUGHT 1 failed, 43 passed, 10 skipped in 0.11s
+freefall    CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+skyfall     CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+hover       CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+buzz        CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+buzz        CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+livekit     CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+keycloak    CAUGHT 1 failed, 43 passed, 10 skipped in 0.14s
+tauri       CAUGHT 1 failed, 43 passed, 10 skipped in 0.09s
+contracts broken: 15 | caught 31 of 31 | problems: []

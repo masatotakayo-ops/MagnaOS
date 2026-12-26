@@ -1,0 +1,830 @@
+[
+ {
+  "adminOnly": false,
+  "held": "H",
+  "key": "me.name",
+  "label": "Display name",
+  "mockup_source": "Keycloak",
+  "owner": "Keycloak",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "H",
+  "key": "me.email",
+  "label": "Sign-in email",
+  "mockup_source": "Keycloak",
+  "owner": "Keycloak",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "H",
+  "key": "me.passkey",
+  "label": "Sign in with a passkey",
+  "mockup_source": "Keycloak",
+  "owner": "Keycloak",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "P",
+  "key": "me.theme",
+  "label": "Scape",
+  "mockup_source": "AURORA",
+  "owner": "AgentVerse",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.sky",
+  "label": "Sky",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.mode",
+  "label": "Mode",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.sound",
+  "label": "Sound effects",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.amb",
+  "label": "Ambience",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.lang",
+  "label": "Language",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.region",
+  "label": "Date and number format",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.vhold",
+  "label": "Hold to talk",
+  "mockup_source": "LiveKit",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.vread",
+  "label": "Read replies aloud",
+  "mockup_source": "LiveKit",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.vlocal",
+  "label": "Voice stays on the server",
+  "mockup_source": "LiveKit",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.voice",
+  "label": "Voice",
+  "mockup_source": "ElevenLabs",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.quiet",
+  "label": "Quiet hours",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.quietFrom",
+  "label": "Quiet hours start",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.quietTo",
+  "label": "Quiet hours end",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.nbanners",
+  "label": "Banners for finished work",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "P",
+  "key": "me.npush",
+  "label": "Push to my phone",
+  "mockup_source": "AgentVerse",
+  "owner": "AgentVerse",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.ndigest",
+  "label": "Daily digest",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.motion",
+  "label": "Reduce motion",
+  "mockup_source": "Tauri",
+  "owner": "AURORA",
+  "scope": "device"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.text",
+  "label": "Text size",
+  "mockup_source": "Tauri",
+  "owner": "AURORA",
+  "scope": "device"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.contrast",
+  "label": "Higher contrast",
+  "mockup_source": "Tauri",
+  "owner": "AURORA",
+  "scope": "device"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.captions",
+  "label": "Captions everywhere",
+  "mockup_source": "LiveKit",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.ss",
+  "label": "Screensaver",
+  "mockup_source": "Tauri",
+  "owner": "AURORA",
+  "scope": "device"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "me.ssmin",
+  "label": "Screensaver starts after",
+  "mockup_source": "Tauri",
+  "owner": "AURORA",
+  "scope": "device"
+ },
+ {
+  "adminOnly": false,
+  "held": "P",
+  "key": "aur.model",
+  "label": "Model for new agents",
+  "mockup_source": "AgentVerse",
+  "owner": "AgentVerse",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.maxag",
+  "label": "Agents working at once",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.review",
+  "label": "Independent reviewer",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.autonomy",
+  "label": "Autonomy for new work",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.earn",
+  "label": "Earn more autonomy",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "P",
+  "key": "aur.budget",
+  "label": "Budget for each work order",
+  "mockup_source": "AURORA",
+  "owner": "AgentVerse",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.warn",
+  "label": "Warn at",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.gate",
+  "label": "Five-question safety gate",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.taint",
+  "label": "Hold web content with hidden instructions",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.learn",
+  "label": "Learn from finished work",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.quar",
+  "label": "Confirmations before a lesson is trusted",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.evolve",
+  "label": "Evolve suggests improvements",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "aur.evrun",
+  "label": "Evolve runs",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "desk.plant.cloud",
+  "label": "Cloud models",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "desk.plant.agents",
+  "label": "Default agents",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": true,
+  "held": "P",
+  "key": "desk.plant.clear",
+  "label": "Data clearance",
+  "mockup_source": "Keycloak",
+  "owner": "Keycloak",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "desk.finance.cloud",
+  "label": "Cloud models",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "desk.finance.agents",
+  "label": "Default agents",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": true,
+  "held": "P",
+  "key": "desk.finance.clear",
+  "label": "Data clearance",
+  "mockup_source": "Keycloak",
+  "owner": "Keycloak",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "desk.personal.cloud",
+  "label": "Cloud models",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "desk.personal.agents",
+  "label": "Default agents",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": true,
+  "held": "P",
+  "key": "desk.personal.clear",
+  "label": "Data clearance",
+  "mockup_source": "Keycloak",
+  "owner": "Keycloak",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "comm.captions",
+  "label": "Live captions",
+  "mockup_source": "LiveKit",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "comm.consent",
+  "label": "Recording consent",
+  "mockup_source": "LiveKit",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "comm.notes",
+  "label": "Notes agent joins my meetings",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "comm.sort",
+  "label": "Sort my inbox",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "comm.cal",
+  "label": "Calendar sync",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "comm.focus",
+  "label": "Protect focus time",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "comm.teams",
+  "label": "Microsoft Teams",
+  "mockup_source": "Teams",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "comm.zoom",
+  "label": "Zoom",
+  "mockup_source": "Zoom",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "comm.webex",
+  "label": "Webex",
+  "mockup_source": "Webex",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "app.yield.thr",
+  "label": "Yield Analyst: alert below",
+  "mockup_source": "Yield Analyst",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "app.shift.time",
+  "label": "Shift Handover: write the note at",
+  "mockup_source": "Shift Handover",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "app.inv.tol",
+  "label": "Invoice Matcher: price tolerance",
+  "mockup_source": "Invoice Matcher",
+  "owner": "AURORA",
+  "scope": "desktop"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "app.graf.ref",
+  "label": "Grafana: refresh dashboards",
+  "mockup_source": "Grafana",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "app.nc.sync",
+  "label": "Nextcloud: sync files to project tools",
+  "mockup_source": "Nextcloud",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "app.vs.ext",
+  "label": "VS Code: allow extensions from the store",
+  "mockup_source": "VS Code",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "priv.retention",
+  "label": "Keep chat history for",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "priv.ledger",
+  "label": "Sign every change in the Work Ledger",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "priv.mail",
+  "label": "Agents may read my email",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "priv.label",
+  "label": "Default label for new files",
+  "mockup_source": "Keycloak",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "priv.usage",
+  "label": "Share usage with Evolve",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "me"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "priv.export",
+  "label": "Let people export their own data",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "sys.magicdns",
+  "label": "MagicDNS",
+  "mockup_source": "Tailscale",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "sys.exit",
+  "label": "Exit node",
+  "mockup_source": "Tailscale",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "H",
+  "key": "sys.upchan",
+  "label": "Update channel",
+  "mockup_source": "AgentVerse",
+  "owner": "AgentVerse",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "sys.upnight",
+  "label": "Install updates at night",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "H",
+  "key": "sys.bk",
+  "label": "Backup schedule",
+  "mockup_source": "AgentVerse",
+  "owner": "AgentVerse",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "H",
+  "key": "sys.bkkeep",
+  "label": "Snapshots to keep",
+  "mockup_source": "AgentVerse",
+  "owner": "AgentVerse",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "H",
+  "key": "sys.sso",
+  "label": "Sign in with",
+  "mockup_source": "Keycloak",
+  "owner": "Keycloak",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "P",
+  "key": "sys.engine",
+  "label": "Default local model",
+  "mockup_source": "AgentVerse",
+  "owner": "AgentVerse",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "sys.cloudgate",
+  "label": "Cloud models through the model gate",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "A",
+  "key": "sys.workers",
+  "label": "Screen workers in sealed sandboxes",
+  "mockup_source": "NOCA",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": false,
+  "held": "P",
+  "key": "sys.dagent",
+  "label": "Desktop agent",
+  "mockup_source": "Freefall",
+  "owner": "Freefall",
+  "scope": "device"
+ },
+ {
+  "adminOnly": false,
+  "held": "P",
+  "key": "sys.dmode",
+  "label": "Desktop agent may",
+  "mockup_source": "Freefall",
+  "owner": "Freefall",
+  "scope": "device"
+ },
+ {
+  "adminOnly": false,
+  "held": "P",
+  "key": "sys.skymodel",
+  "label": "Skyfall model on the Mac",
+  "mockup_source": "Skyfall",
+  "owner": "Skyfall",
+  "scope": "device"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "sys.airgap",
+  "label": "Air-gapped mode",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "P",
+  "key": "ws.lang",
+  "label": "Default language for new people",
+  "mockup_source": "AURORA",
+  "owner": "Keycloak",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "ws.guests",
+  "label": "Guests may join meetings",
+  "mockup_source": "Keycloak",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "models.cloud",
+  "label": "Cloud models",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "agents.trust.max",
+  "label": "Highest agent trust",
+  "mockup_source": "AURORA",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "updates.auto",
+  "label": "Automatic updates",
+  "mockup_source": "AgentVerse",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "H",
+  "key": "signin.passkey",
+  "label": "Passkeys for everyone",
+  "mockup_source": "Keycloak",
+  "owner": "Keycloak",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "net.private",
+  "label": "Private network only",
+  "mockup_source": "Tailscale",
+  "owner": "AURORA",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "P",
+  "key": "share.guests",
+  "label": "Share with guests",
+  "mockup_source": "Buzz",
+  "owner": "Buzz",
+  "scope": "workspace"
+ },
+ {
+  "adminOnly": true,
+  "held": "A",
+  "key": "agent.desktop.mac",
+  "label": "Desktop agent on Macs",
+  "mockup_source": "Freefall",
+  "owner": "AURORA",
+  "scope": "workspace"
+ }
+]

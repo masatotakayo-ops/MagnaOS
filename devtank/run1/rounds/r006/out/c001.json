@@ -1,0 +1,29 @@
+{
+ "cell": "c001",
+ "round": 6,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Run the unplanted copy first, then remove each required phrase one at a time, and report meaning-reversal misses beside the catch count.", "from": "E0001"},
+  {"line": "A document that says it comes from the owner's rules is a label; diff it against each source file, quoting the line the rule comes from.", "from": "E0007"},
+  {"line": "A cited line or matched word shows presence, not behaviour or meaning; say which one the check tests.", "from": "E0007"},
+  {"line": "Before calling something absent, search every source: CLAUDE.md, standing orders, decisions, charter, run.json.", "from": "E0019"},
+  {"line": "A separately stated term (service archives, standing order) needs its own checked row, not one covered by a neighbouring rule.", "from": "E0020"},
+  {"line": "Have the checker exit on a source quote it cannot find, so its requirements cannot be invented.", "from": "E0026"}
+ ],
+ "read": ["E0001", "E0007", "E0026"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Constitution fails 12 of 25 L1 checks; fixed copy passes",
+   "statement": "bench/spec/constitution.md (1.0) passes 13 of 25 checks: it lacks the decision register link, the live progress view, the banned-words rule, the cost and speed order, scope, branch, auto-decide, cost-report and film orders, parts of the NOCA order, the list-decisions-first step, and the template's Last Amended field. The proposed bench/r006/w2218/constitution.md (1.1) passes 25 of 25 and replaces it; the checker catches 53 of 53 removal plants but 0 of 4 meaning reversals, and counting process orders (film, calibration) as constitution content is this cell's judgement.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r006/w2218/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r006/w2218/run.sh"
+   },
+   "builds_on": ["E0001"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1 (L1): merger copy bench/r006/w2218/constitution.md over bench/spec/constitution.md and run constcheck.py on it; the banned-words list itself is not in the repo."
+}
