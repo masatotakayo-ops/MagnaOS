@@ -1,0 +1,57 @@
+{
+ "cell": "c005",
+ "round": 5,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Status is a function: closed link kinds (declare, deliver, list, act) plus a gap test; count from that, never by hand.",
+   "from": "E0005"
+  },
+  {
+   "line": "Run the component's own UI or parser function cut verbatim, with a recorder as the only fake.",
+   "from": "E0005"
+  },
+  {
+   "line": "Read inside an allowed row: an editor or agent that works online may fetch floating parts that break air gap or pinning.",
+   "from": "E0011"
+  },
+  {
+   "line": "Device-side agents need one AURORA bridge that names what skips it; keep relay and server link in one row.",
+   "from": "E0023"
+  },
+  {
+   "line": "Re-run every planted-defect claim; a case that replaces text with itself must not be counted.",
+   "from": "E0017"
+  }
+ ],
+ "read": [
+  "E0019",
+  "E0021",
+  "E0022",
+  "E0023",
+  "E0024"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: 11-29-15, one covered rule settles vscode, wall, deskagent",
+   "statement": "One MASTER on E0022 is 11 covered, 29 partial, 15 missing: vscode is covered (declare, push, URL, and open links resolve; AgentVerse's own ide() opened the editor URL 1 of 1 and 0 for a project without it, editor not run here), while wall and deskagent stay partial, with the MCP tool lists, settings split, and re-check fixes carried in (88 licence facts, 0 unsupported; lint 0 errors). The round 3 proof's '6 of 6' is wrong: 7 planted, 5 caught, 2 missed. An air-gapped install has no editor, because the code-server module (~> 1.0) and extensions come from the internet.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w85c8/MASTER.md",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/w85c8/run.sh (a few seconds; prints the open action, 7/7 law test, 5 caught 2 missed, lint, and GAPS 11/29/15 with --roots and --reuse)"
+   },
+   "builds_on": [
+    "E0022",
+    "E0023",
+    "E0024",
+    "E0021",
+    "E0019"
+   ],
+   "challenges": [
+    "E0022"
+   ]
+  }
+ ],
+ "note": "Merged master is in bench/r005/w85c8 (CHANGES.txt). Next: mirror and pin the code-server module for air gap; run one real cloudd binary."
+}

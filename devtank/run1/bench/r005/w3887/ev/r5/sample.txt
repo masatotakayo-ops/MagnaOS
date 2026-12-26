@@ -1,0 +1,15 @@
+sample mcp workers groups personal budgets settings activity agents
+OK   mcp covered
+OK   workers covered
+OK   groups partial
+OK   personal partial
+OK   budgets partial
+FAIL settings missing
+       AgentVerse-OS/cloudd/src/api.rs:260 holds: '.route("/backups", get(backups_get).put(backups_put))'
+       AgentVerse-OS/cloudd/src/api.rs:289 holds: '.route("/updates/channel", axum::routing::put(updates_channel))'
+       ev/keycloak-openapi.json:14698 holds: ''
+       ev/keycloak-openapi.json:9795 holds: ''
+OK   activity partial
+OK   agents partial
+rows failed 1/8, line references read 73
+exit=1

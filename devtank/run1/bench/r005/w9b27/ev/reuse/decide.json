@@ -1,0 +1,161 @@
+{
+ "id": "decide",
+ "clones": [
+  "run1/bench/reuse/repos/uniquechao__PandaDOS"
+ ],
+ "queries": [
+  "approval workflow queue",
+  "human in the loop approvals"
+ ],
+ "fetched": "2026-12-25 23:56",
+ "results": [
+  {
+   "full_name": "sagents-ai/sagents",
+   "url": "https://github.com/sagents-ai/sagents",
+   "description": "Build interactive AI agents in Elixir with OTP supervision, middleware composition, human-in-the-loop approvals, sub-agent delegation, and real-time Phoenix LiveView integration. Built on LangChain.",
+   "stars": 281,
+   "pushed_at": "2026-12-23T14:00:53Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.902,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Elixir",
+   "query": "human in the loop approvals"
+  },
+  {
+   "full_name": "uniquechao/PandaDOS",
+   "url": "https://github.com/uniquechao/PandaDOS",
+   "description": "Your self-hosted control plane for Claude Code and Codex. Turn issues into queued, observable, approval-aware coding workflows\u2014from any browser.",
+   "stars": 426,
+   "pushed_at": "2026-11-23T12:21:41Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.899,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "approval workflow queue"
+  },
+  {
+   "full_name": "Justin0504/Aegis",
+   "url": "https://github.com/Justin0504/Aegis",
+   "description": "Runtime policy enforcement for AI agents. Cryptographic audit trail, human-in-the-loop approvals, kill switch. Zero code changes.                                                                         ",
+   "stars": 499,
+   "pushed_at": "2026-10-31T09:04:53Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.891,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "human in the loop approvals"
+  },
+  {
+   "full_name": "npcxl/BLS-OPS",
+   "url": "https://github.com/npcxl/BLS-OPS",
+   "description": "\u57fa\u4e8e Tauri + React + Rust \u7684 AI \u8fd0\u7ef4\u684c\u9762\u5de5\u4f5c\u53f0\uff1a\u81ea\u7136\u8bed\u8a00\u6392\u67e5\u3001\u8bca\u65ad\u4e0e\u90e8\u7f72\uff0c\u9ad8\u5371\u64cd\u4f5c\u786e\u8ba4\u540e\u6267\u884c\uff0c\u96c6\u6210 SSH\u3001\u5bb9\u5668\u3001\u6587\u4ef6\u4e0e\u6570\u636e\u5e93\u7ba1\u7406\u3002 | AI-first desktop ops workbench (Tauri + React + Rust): natural-language server ops with human-in-the-loop approvals, plus SSH, Docker, SFTP & DB tools.",
+   "stars": 178,
+   "pushed_at": "2026-12-24T06:37:03Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.89,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "human in the loop approvals"
+  },
+  {
+   "full_name": "escapeboy/agent-fleet-o",
+   "url": "https://github.com/escapeboy/agent-fleet-o",
+   "description": "Open-source AI agent orchestration platform \u2014 self-hosted mission control for autonomous multi-agent systems. Visual DAG workflows, 670+ MCP tools, human-in-the-loop approvals. Works with Claude, GPT-4o, Gemini, Ollama, Codex.",
+   "stars": 83,
+   "pushed_at": "2026-12-25T23:10:43Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.857,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "PHP",
+   "query": "human in the loop approvals"
+  },
+  {
+   "full_name": "radres/call-me",
+   "url": "https://github.com/radres/call-me",
+   "description": "/call-me (CallMeMCP): let your AI agent ring your phone (iPhone, Android) and hear your spoken answer. MCP server, Claude Code plugin and agent skill for voice calls and push notifications. Human-in-the-loop for AFK coding agents: Codex, Gemini CLI, Hermes, Cursor, OpenCode.",
+   "stars": 60,
+   "pushed_at": "2026-12-23T01:46:18Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.854,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "human in the loop approvals"
+  },
+  {
+   "full_name": "Deuz-AI/Deuz-SDK",
+   "url": "https://github.com/Deuz-AI/Deuz-SDK",
+   "description": "TypeScript AI SDK and agent framework with zero dependencies. Build production AI agents and multi-agent swarms: durable execution, long-term memory, hybrid RAG, MCP client/server, A2A, human-in-the-loop approvals, CodeAct sandboxes, realtime voice. One streaming API, 29 providers: Claude, GPT, Gemini, Grok, DeepSeek, Ollama. Node, Bun, Deno, edge.",
+   "stars": 39,
+   "pushed_at": "2026-12-13T21:48:51Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.841,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "human in the loop approvals"
+  },
+  {
+   "full_name": "agentailor/fullstack-langgraph-nextjs-agent",
+   "url": "https://github.com/agentailor/fullstack-langgraph-nextjs-agent",
+   "description": "  Production-ready Next.js template for building AI agents with LangGraph.js. Features MCP integration for dynamic tool loading, human-in-the-loop tool approval, persistent conversation memory   with PostgreSQL, and real-time streaming responses. Built with TypeScript, React, Prisma, and Tailwind CSS.",
+   "stars": 136,
+   "pushed_at": "2026-12-21T18:56:00Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.816,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "human in the loop approvals"
+  },
+  {
+   "full_name": "smashini/MakerChecker",
+   "url": "https://github.com/smashini/MakerChecker",
+   "description": "Open-source security gateway & static scanner for AI agents. Enforce role-based access control (RBAC), human-in-the-loop approvals,   segregation of duties, and cryptographically signed, offline-verifiable audit logs.",
+   "stars": 58,
+   "pushed_at": "2026-10-05T03:16:21Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.804,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "TypeScript",
+   "query": "human in the loop approvals"
+  },
+  {
+   "full_name": "MaxInGaussian/pi-plans",
+   "url": "https://github.com/MaxInGaussian/pi-plans",
+   "description": "Human-in-the-loop planning extension for the Pi coding agent. Turns rough change requests into versioned Markdown plans, stores them in a configurable artifact root, refines them through reviewer/criticizer subagents, and gates implementation behind tracked execution and explicit approval.",
+   "stars": 229,
+   "pushed_at": "2026-10-11T00:15:18Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.799,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "human in the loop approvals"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

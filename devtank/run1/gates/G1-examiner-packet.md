@@ -6,7 +6,7 @@ Goal of the gate: Establish what each adopted component really provides and what
 
 Read `charter.md`, `gates/G1-active.md` (every entry under review now). The full text and evidence of each entry is in `board/entries/<id>.md`, and the scripts they cite are under `bench/`. Re-run scripts on a copy in /tmp, never in place, one at a time; the machine has 4 processor core(s).
 
-This gate ends in one gap matrix. The artifact under review is the newest accepted MASTER entry: E0013, files under `bench/r003/w0563/MASTER.md`. Judge that single artifact against every check; the other entries are supporting evidence only, and something that exists only in another entry does not count as being in it.
+This gate ends in one gap matrix. The artifact under review is the newest accepted MASTER entry: E0030, files under `bench/r005/w3887/MASTER.md`. Judge that single artifact against every check; the other entries are supporting evidence only, and something that exists only in another entry does not count as being in it.
 
 ## Sealed checks
 

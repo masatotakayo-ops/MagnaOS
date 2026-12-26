@@ -1,0 +1,9 @@
+controls (PROBE on undeclared paths): /api/no-such-route=200 /agents/api/no-such-route=200 /api/projects/x1/no-such=200
+agents routes declared by HEAD source, absent in release: 66
+cloudd routes declared by HEAD source, absent in release: 103
+cloudd routes declared by HEAD source, present in release: 60
+cloudd present with a different method set: 0
+OpenAPI paths in release: 29
+apps listed: 6
+desktop settings keys after two PUTs: ['widgets']
+files round trip: root apps: read back 200 b'hello'

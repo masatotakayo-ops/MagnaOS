@@ -1,0 +1,4 @@
+link.sh : add, clone links
+plaincheck.py : add, strict citation check
+AgentVerse-OS, NOCA, OpenShell, agents, buzz, freefall, hover, livekit, skyfall, tauri : add by `sh link.sh <master folder>`, plain paths resolve
+MASTER.md : no change, counts stand

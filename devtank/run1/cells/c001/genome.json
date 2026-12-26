@@ -1,22 +1,22 @@
 [
  {
-  "line": "Test every checker on planted defects and confirm the unplanted tree passes first, or every plant looks caught; state the misses beside the count.",
+  "line": "Test a checker on planted defects, confirm the unplanted copy first, and state misses beside the count.",
   "from": "E0001"
  },
  {
-  "line": "Require an acting line inside the handler body; a declaration or comment match is a failed proof.",
+  "line": "A licence or name in metadata is a label; read the file or build script that actually acts before trusting it.",
   "from": "E0007"
  },
  {
-  "line": "Read the code that acts against the feature's own words, including what it does when the other end is absent.",
+  "line": "Ask what a part pulls in when built: the binary it downloads can differ from the manifest that names it.",
   "from": "E0013"
  },
  {
-  "line": "No WebSocket is not no interface: before writing 'none', search every transport (MCP stdio, Unix socket, HTTP, CLI).",
-  "from": "E0018"
+  "line": "Before writing 'unknown' or 'none', try every other source: registry, licence file, repository, lock file.",
+  "from": "E0019"
  },
  {
-  "line": "A declared interface is not a sufficient one; call it with a mock other end when the parts run here.",
-  "from": "E0012"
+  "line": "A service archive's outbound terms are separate from the project's licence; give it its own bill of materials row.",
+  "from": "E0020"
  }
 ]

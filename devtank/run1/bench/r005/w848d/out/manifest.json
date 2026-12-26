@@ -1,0 +1,9 @@
+{
+ "name": "agentverse-os",
+ "version": "0.2.0",
+ "build": "20260912-be3382b",
+ "arch": "x86_64-unknown-linux-gnu",
+ "cloudd_sha256": "36cbfd66c6417e032045207ff9f82b9eb94057e11acdd5650a81095222a029e9",
+ "min_version": "0.1.0",
+ "notes": "First public release: Rust core with embedded Desktop, first-run wizard, self-update with rollback, Store of 944 apps, English, Russian, Ukrainian and Spanish UI."
+}

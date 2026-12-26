@@ -1,0 +1,39 @@
+buzz 82f5941
+buzz-core/src/channel.rs:283	pub enum ChannelJoinRole {
+buzz-core/src/channel.rs:373	pub enum MemberPutDenial {
+buzz-core/src/channel.rs:598	pub enum MemberRole {
+buzz-core/src/channel.rs:334	impl FromStr for ChannelJoinRole {
+buzz-core/src/channel.rs:725	impl FromStr for MemberRole {
+buzz-core/src/channel.rs:292	impl ChannelJoinRole {
+buzz-core/src/channel.rs:619	impl MemberRole {
+buzz-core/src/channel.rs:352	pub struct MemberPut<'a> {
+buzz-core/src/channel.rs:415	pub fn decide_member_put(put: MemberPut<'_>) -> Result<MemberRole, MemberPutDenial> {
+buzz-relay/src/handlers/channel_authz.rs:202	pub fn decide_channel_add_policy(
+buzz-relay/src/handlers/groups.rs:51	pub(crate) const GROUP_PEOPLE_ONLY: &str = "a group's members must be people, not agents";
+buzz-relay/src/handlers/groups.rs:53	pub(crate) const GROUP_NO_WRITERS: &str = "a group has no writer role";
+buzz-relay/src/handlers/groups.rs:324	pub(crate) fn put_error(
+buzz-db/src/store/dm.rs:69	pub const MAX_DM_PEOPLE: usize = 9;
+buzz-db/src/store/dm.rs:104	fn count_people(members: &[&[u8]], agents: &HashSet<Vec<u8>>) -> usize {
+buzz-db/src/store/dm.rs:366	let direct = participants.len() == 2 && participants.contains(&created_by);
+PASS service admin adds a bot to a private stream
+PASS default 'anyone': a stranger to the agent may add it
+PASS owner_only: a person's add of an agent is refused
+PASS owner_only: the service key's add passes
+PASS open channel: agent self-join skips add policy
+PASS private channel: agent self-join refused
+PASS type group refuses a registered agent
+PASS type group ACCEPTS an agent with no recorded owner
+PASS DM of 9 people incl caller allowed
+PASS mockup picker max (9 others + caller = 10) refused
+PASS 9 people + 3 agents allowed
+PASS 1:1 with an agent needs no add policy
+PASS group DM with an agent does need it
+PASS plan: AURORA Group is stream or forum, never type group
+PASS plan: unclassified key refused
+PASS plan: unowned agent refused
+PASS plan: agent refused in directory list
+PASS plan: DM of 10 people refused
+PASS plan: agent add is signed by the service
+19 of 19 checks passed
+13900:   ${pk?`<div class="tm-pickh"><span><b class="mono">$
+14068:  if(b=g('[data-tmp]')){ stop(); const id=b.dataset.tm

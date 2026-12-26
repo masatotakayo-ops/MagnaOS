@@ -26,3 +26,7 @@
 - 2026-12-26 00:40  round 4 settled: +6 accepted, 0 rejected, 1 retired, score 83.3
 - 2026-12-26 00:40  charter amended: gap finder command now includes --roots and --reuse
 - 2026-12-26 00:40  round 5 planned: {'EXP': 2, 'MICRO': 3, 'THEO': 1, 'PRED': 0}
+- 2026-12-26 00:46  round 5 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 00:50  round 5 verdicts applied: +6 accepted, 0 rejected, 2 retired
+- 2026-12-26 00:50  leading master set to E0030 by the orchestrator
+- 2026-12-26 00:52  round 5 settled: +6 accepted, 0 rejected, 2 retired, score 83.3 - GATE DUE

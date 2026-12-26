@@ -1,22 +1,22 @@
 [
  {
-  "line": "Contract inputs are closed enums with a refused Unknown; diff them against the component's own tool list so a new tool fails the build.",
+  "line": "Status is a function: closed link kinds (declare, deliver, list, act) plus a gap test; count from that, never by hand.",
   "from": "E0005"
  },
  {
-  "line": "Use a supported seam (MCP, API, env) and run the bypass: state which local callers skip the rule, since only the component's own checks are hard.",
+  "line": "Run the component's own UI or parser function cut verbatim, with a recorder as the only fake.",
   "from": "E0005"
  },
  {
-  "line": "Test a law against the adopted code itself: run its real server or pure parser, with a recorder as the only fake.",
-  "from": "E0005"
- },
- {
-  "line": "Ask what hides inside an allowed call (batches, nested verbs): freefall_act accepts 'point' and 'task add' lines that restart planning.",
+  "line": "Read inside an allowed row: an editor or agent that works online may fetch floating parts that break air gap or pinning.",
   "from": "E0011"
  },
  {
-  "line": "Record exceptions beside the rule and mark what was only read from source, so the gap is a row.",
+  "line": "Device-side agents need one AURORA bridge that names what skips it; keep relay and server link in one row.",
+  "from": "E0023"
+ },
+ {
+  "line": "Re-run every planted-defect claim; a case that replaces text with itself must not be counted.",
   "from": "E0017"
  }
 ]

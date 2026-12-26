@@ -1,0 +1,47 @@
+{
+ "cell": "c004",
+ "round": 5,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Test a checker's pass on a lone copy of the file: a pass resting on neighbouring files is luck.",
+   "from": "E0022"
+  },
+  {
+   "line": "Repair a master by a scripted, idempotent rewrite of one column, then run lint and gapfind on the result.",
+   "from": "E0016"
+  },
+  {
+   "line": "When a tool passes a row on any one reference, resolve every reference and line range, then plant a break.",
+   "from": "E0022"
+  },
+  {
+   "line": "Trace a licence to the manifest that installs or pins the part, images and optional dependencies included.",
+   "from": "E0015"
+  }
+ ],
+ "read": [
+  "E0022",
+  "E0016",
+  "E0015"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER now scores 10-30-15 under the plain gapfind command",
+   "statement": "The E0022 master scores 10 covered, 30 partial, 15 missing in place only because ev/ files sit beside it: the matrix file alone scores 0, 40, 15, and 252 of its 309 evidence references do not resolve without --roots. Rewriting those 252 clone paths as absolute paths (evidence column only, 55 rows) gives 10, 30, 15 in place, alone, and with --roots, with 0 unresolved references, 0 lint errors, and 0 unsupported licence facts. Limit: the paths point at this bench's clone folder, so another machine must rerun absolutize.py with its own folder.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w9b27/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/w9b27/run.sh (a few seconds); or from run1: python3 /home/user/MagnaOS/devtank/skill/skills/devtank-cell-swarm/scripts/gapfind.py matrix bench/spec/features.json bench/r005/w9b27/MASTER.md"
+   },
+   "builds_on": [
+    "E0022"
+   ],
+   "challenges": [
+    "E0022"
+   ]
+  }
+ ],
+ "note": "Slot 2 done. Merger: run bench/r005/w9b27/absolutize.py on the merged master last; gapfind's any-one-reference rule hides broken refs, so also run refs.py."
+}

@@ -1,0 +1,159 @@
+{
+ "id": "autonomy",
+ "clones": [
+  "run1/bench/reuse/repos/openguardrails__openguardrails"
+ ],
+ "queries": [
+  "agent permission policy",
+  "agent trust levels"
+ ],
+ "fetched": "2026-12-25 23:56",
+ "results": [
+  {
+   "full_name": "openguardrails/openguardrails",
+   "url": "https://github.com/openguardrails/openguardrails",
+   "description": "Open-source guardrails that keep humans in control of AI agents. Write a policy once. Enforce it across your agents, tools, and workflows. Manage AI gateway, guardrails, tool permissions, sandboxes, and endpoint agents in one console.",
+   "stars": 400,
+   "pushed_at": "2026-12-24T15:24:24Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.912,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "agent permission policy"
+  },
+  {
+   "full_name": "veritasfuji-japan/veritas_os",
+   "url": "https://github.com/veritasfuji-japan/veritas_os",
+   "description": "AI agent execution governance: pre-effect authorization, single-use permissions, policy enforcement, and verifiable reconciliation.",
+   "stars": 47,
+   "pushed_at": "2026-12-25T23:37:47Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.849,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "agent permission policy"
+  },
+  {
+   "full_name": "Govcraft/emergent",
+   "url": "https://github.com/Govcraft/emergent",
+   "description": "Event-driven AI agent orchestration in Rust. Connect Claude Code, MCP servers, Ollama and CLI tools. Set tool permissions with Cedar policies and audit approved and denied actions.",
+   "stars": 27,
+   "pushed_at": "2026-12-25T16:44:32Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.833,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "agent permission policy"
+  },
+  {
+   "full_name": "mwolff44/pi-secured-setup",
+   "url": "https://github.com/mwolff44/pi-secured-setup",
+   "description": "Secure setup and permission hardening extension for the Pi coding agent.",
+   "stars": 11,
+   "pushed_at": "2026-12-21T03:54:29Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.811,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "agent permission policy"
+  },
+  {
+   "full_name": "DAMONBLUE2021/Agentoes",
+   "url": "https://github.com/DAMONBLUE2021/Agentoes",
+   "description": "Agentoes is an enterprise AI trust platform that helps organizations safely deploy and manage AI agents. Instead of building AI itself, it provides the infrastructure around AI\u2014like identity, permissions, governance, approvals, observability, audit trails, and policy enforcement\u2014so companies can use any AI framework securely and at scale.",
+   "stars": 18,
+   "pushed_at": "2026-12-08T13:38:25Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.809,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Java",
+   "query": "agent permission policy"
+  },
+  {
+   "full_name": "NVIDIA/Nomos",
+   "url": "https://github.com/NVIDIA/Nomos",
+   "description": "Stops AI agents from taking unwanted or overeager actions. Nomos reviews each proposed action against the agent's own context (its permissions, task, justification, blast radius and signed receipts of what it has observed) using OPA policy and an LLM council. Approved actions get a signed, single-use Writ; the executor runs exactly that.",
+   "stars": 40,
+   "pushed_at": "2026-12-24T19:44:46Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.797,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "agent permission policy"
+  },
+  {
+   "full_name": "MasuRii/pi-permission-system",
+   "url": "https://github.com/MasuRii/pi-permission-system",
+   "description": "Permission enforcement extension for the Pi coding agent.",
+   "stars": 178,
+   "pushed_at": "2026-07-03T03:08:37Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.794,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "agent permission policy"
+  },
+  {
+   "full_name": "Garrus800-stack/genesis-agent",
+   "url": "https://github.com/Garrus800-stack/genesis-agent",
+   "description": "Self-aware cognitive AI agent with a persistent soul: reads, modifies & verifies its own code, plans autonomously, dreams in idle time, remembers across sessions (episodic memory + Obsidian vault bridge). Emotional state, trust levels, MCP server & client. Runs on Claude, GPT or local Ollama models. Electron desktop app (Windows/macOS/Linux).",
+   "stars": 45,
+   "pushed_at": "2026-07-30T17:09:21Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.781,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "agent trust levels"
+  },
+  {
+   "full_name": "AAI-Society/vsla",
+   "url": "https://github.com/AAI-Society/vsla",
+   "description": "VSLA: Supply-chain Levels for Machine-to-Machine Vulnerability Disclosure. A graded, verifiable trust framework for disclosures made by agents, modelled on SLSA.",
+   "stars": 9,
+   "pushed_at": "2026-12-17T07:25:20Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.776,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "agent trust levels"
+  },
+  {
+   "full_name": "aashish254/agentvault",
+   "url": "https://github.com/aashish254/agentvault",
+   "description": "Runtime permission firewall for AI agents - YAML policies, one-tap approvals (macOS popup/Telegram), tamper-evident signed audit log. Benchmarked: 103/103 attacks blocked, 8/8 normal dev ops allowed.",
+   "stars": 81,
+   "pushed_at": "2026-12-21T21:36:01Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.774,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "agent permission policy"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

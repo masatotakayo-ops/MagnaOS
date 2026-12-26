@@ -1,0 +1,42 @@
+== 1 Freefall: relay plus verbatim client address rule (run here)
+server brain ws://192.0.2.2:58295/v1/session
+device url   ws://127.0.0.1:40381/v1/session
+reply through relay: session.created (no owner proof, no password, no TLS was asked)
+REFUSE ws://192.0.2.2:58295/v1/session: the brain must be on this machine (loopback)
+ACCEPT ws://127.0.0.1:40381/v1/session
+REFUSE wss://brain.example.com/v1/session: only ws:// to a local brain is supported
+== 1b planted defect (loopback refusal removed): the server URL must now be ACCEPT
+ACCEPT ws://192.0.2.2:8765/v1/session
+== 2 Freefall says so itself (source)
+3-//! The skeleton speaks plain `ws://` to a brain on this machine only
+4://! (127.0.0.1, ::1 or localhost). A remote brain over `wss://` is a later,
+5-//! opt-in step.
+/tmp/claude-0/s/810509977660/bench/freefall/protocol/README.md:62:- The brain listens on loopback only unless the user opts into a remote brain.
+/tmp/claude-0/s/810509977660/bench/freefall/clients/Cargo.toml:26:# Plain ws:// to a loopback brain; no TLS stack until a remote brain is supported.
+/tmp/claude-0/s/810509977660/bench/freefall/README.md:595:- MCP server: more tools and remote brains.
+== 3 Skyfall interface: MCP over stdio (source, not run here: macOS app)
+33:if arguments.first == "--mcp" { AgentRelay.run() }
+19:    public enum Tool: String, Codable, Sendable { case look, click, type, press, scroll, drag, open, screenshot, stop, connect }
+101:        case "tools/list":
+103:        case "tools/call":
+431:which passes its calls to the running app over a private socket, so nothing is opened
+448:**What keeps you in charge.** No tool approves anything, and a spoken yes does not
+451:- **Each app.** You click Allow before an agent's first step in an app. That holds until
+454:  as "Allow", wait for your click, even when Skyfall is set to never ask you.
+== 4 Wall: fields the dashboard returns (source)
+type VMView struct {
+	ID          string `json:"id"`
+	DisplayName string `json:"displayName"`
+	Status      string `json:"status"`
+	DesktopType string `json:"desktopType"`
+	DesktopHost string `json:"desktopHost"`
+	DesktopPort int    `json:"desktopPort"`
+}
+
+type DesktopCredentials struct {
+mockup wall counts worker states:
+      2 >blocked<
+      1 >waiting<
+      1 >working<
+      2 held for review
+32:NOCA provides the agent and tools to configure, run, and inspect experiments. [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) provides the sandbox the agent runs in, with runtime controls f

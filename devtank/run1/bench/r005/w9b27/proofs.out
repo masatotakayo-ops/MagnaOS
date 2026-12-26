@@ -1,0 +1,8 @@
+chains exit=0
+ROWS PROVEN 13/13
+SELFTEST caught 54/54 planted defects
+gate exit=0
+CHECKS PASSED: 2 granted routes, key quoted into header, default 403 no grant (also with 0 grants)
+=================== 42 passed, 11 subtests passed in 12.95s ====================
+..........                                                               [100%]
+store manifests: 978

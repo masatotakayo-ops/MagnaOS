@@ -1,0 +1,39 @@
+## E0022 master, no links
+rows=55 stated covered=10 partial=30 missing=15
+plain gapfind: GAPS covered=10 partial=30 missing=15
+citations=309 bad=252 bad_rows=55 covered_rows_fully_resolving=0
+linked 10 clones into master
+## E0022 master, linked
+rows=55 stated covered=10 partial=30 missing=15
+plain gapfind: GAPS covered=10 partial=30 missing=15
+citations=309 bad=0 bad_rows=0 covered_rows_fully_resolving=10
+## all columns (interface and licence citations too)
+rows=55 stated covered=10 partial=30 missing=15
+plain gapfind: GAPS covered=10 partial=30 missing=15
+citations=405 bad=0 bad_rows=0 covered_rows_fully_resolving=10
+## selftest
+file renamed                   row=projects plaincheck=CAUGHT | GAPS covered=10 partial=30 missing=15
+line past end                  row=projects plaincheck=CAUGHT | GAPS covered=10 partial=30 missing=15
+clone folder wrong             row=projects plaincheck=CAUGHT | GAPS covered=10 partial=30 missing=15
+all sources fake, proof kept   row=projects plaincheck=CAUGHT | GAPS covered=10 partial=30 missing=15
+no citation at all             row=projects plaincheck=CAUGHT | GAPS covered=9 partial=31 missing=15
+every covered row faked (10): plain gapfind says GAPS covered=10 partial=30 missing=15; plaincheck bad rows added=10
+5 of 5 plants caught
+## plain command, typed as in the charter
+GAPS covered=10 partial=30 missing=15
+## with --roots and --reuse
+GAPS covered=10 partial=30 missing=15 unsearched=0
+## a master that scores 0 covered plain (r003 w0563), no links then linked
+GAPS covered=0 partial=40 missing=15
+linked 10 clones into old
+GAPS covered=11 partial=29 missing=15
+GAPS covered=11 partial=29 missing=15
+## other round 4 masters after linking
+-- wf0b5/master
+rows=55 stated covered=11 partial=29 missing=15
+plain gapfind: GAPS covered=11 partial=29 missing=15
+citations=309 bad=0 bad_rows=0 covered_rows_fully_resolving=11
+-- wf96e/master
+rows=55 stated covered=13 partial=27 missing=15
+plain gapfind: GAPS covered=13 partial=27 missing=15
+citations=311 bad=0 bad_rows=0 covered_rows_fully_resolving=13

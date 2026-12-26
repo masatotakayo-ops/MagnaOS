@@ -289,9 +289,10 @@
    "role": "PRED",
    "round": 3,
    "gate": "G1",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran build.py, proofs.py, plant.py, matrixlint, and accept.js on a copy: 11 covered, 29 partial, 15 missing with lint 0 errors, 11 of 11 covered rows pass, and the mockup gives 55 of 55 screens with asking reaching 11 screens plus 2 done (13 of 55), as claimed. Carries E0006 (9 of 32), E0008 (task.go:367), E0005 (191), E0011 (978), and E0009 (42 of 42). My own check: I removed the restic_backup "
+   "reason": "refuted or replaced by E0029",
+   "retired_round": 5
   },
   "E0014": {
    "id": "E0014",
@@ -522,9 +523,10 @@
    "role": "EXP",
    "round": 4,
    "gate": "G1",
-   "status": "active",
+   "status": "retired",
    "gain": 3,
-   "reason": "LEAD: this master should lead because its 10, 30, 15 settles the E0013 and E0018 split on deskagent, wall, and vscode, as this round's probes agree. Re-ran run.sh on a copy (0.5 s): 89 licence facts with 0 unsupported, E0018 has 50 of 53 unsupported, 6 of 6 plants caught, gapfind 10, 30, 15, 0 lint errors in place, and Redis BLOCKED=1 stock and 0 with the override; proofs.sh gives 42 passed and th"
+   "reason": "refuted or replaced by E0030",
+   "retired_round": 5
   },
   "E0023": {
    "id": "E0023",
@@ -575,6 +577,159 @@
    "status": "active",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (1.2 s): the relay reply was session.created, the client rule refused ws://192.0.2.2 and wss and accepted 127.0.0.1, the plant flipped to ACCEPT, the re-check found 2 of 8 rows failing on E0018 and 0 of 8 after the fix, and the planted shift failed 8 of 8; transport.rs:4 says 'remote brain over wss is a later, opt-in step'. When I changed the re-check seed from 4 to 7 it cr"
+  },
+  "E0025": {
+   "id": "E0025",
+   "kind": "probe",
+   "title": "4662 packages scanned: crate labels hide GPL espeak-ng in buzz-voice",
+   "statement": "All 4662 distinct packages (2831 shipped) in the 10 Cargo, npm and pnpm lock files of AgentVerse, Buzz and Tauri have no GPL, AGPL, restricted or unknown licence after 5 licence files were read (42 shipped are weak copyleft), but buzz-voice's sherpa-onnx-sys statically links GPL-3.0 espeak-ng by default (build script, not built here); no Buzz crate depends on buzz-voice and AURORA must not link it. The single bill of materials with NOCA's MouseInfo, Readline and service archives gives BLOCKED=2 of 68 rows stock and 1 with the Redis override; E0022's master said redis only.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/wd40c/run.sh",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/wd40c/run.sh (about 25 s, offline from cached registry answers; 8 of 8 plants, lint 92 licence facts 0 unsupported, matrix 10, 30, 15). Licences rest on deps.dev and registry records (git crates on repository-level licence); Go, Python, NOCA and OpenShell locks and other sys-crate native code not scanned; npm dev packages that a bundler ships are counted as dev."
+   },
+   "builds_on": [
+    "E0022",
+    "E0020",
+    "E0015"
+   ],
+   "challenges": [
+    "E0022"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 5,
+   "gate": "G1",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy (18 s): 4662 rows, stock BLOCKED=2 of 68, override BLOCKED=1, PLANTS 8/8, 92 licence facts 0 unsupported, GAPS 10/30/15, and the saved sherpa-onnx-sys build.rs lists espeak-ng with Static as the default link mode, and buzz-voice is a workspace member no other crate uses; my own recount of transitive.tsv by eco, name, and version gives 3873 distinct packages (2257 shipped, 4"
+  },
+  "E0026": {
+   "id": "E0026",
+   "kind": "probe",
+   "title": "Plain gapfind passes E0022 while 252 of 309 citations dangle",
+   "statement": "Plain gapfind (no --roots) scores the E0022 master 10, 30, 15, but from its folder 252 of 309 evidence citations name no file and 0 of its 10 covered rows fully resolve, because one local proof file per row satisfies gapfind (faking every covered row's sources still scores 10). Ten clone links made by link.sh bring this to 0 of 309 bad (0 of 405 across all columns), 10 of 10 covered rows resolving, counts unchanged, and lift a 0-covered r003 master to its stated 11, 29, 15; plaincheck.py catches 5 of 5 plants. It checks that file and line exist, not what the line says, and the links point into the session's clone folder, so re-run link.sh if that moves.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w9447/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/w9447/run.sh (about 2 s; needs the bench clones and python3)"
+   },
+   "builds_on": [
+    "E0022",
+    "E0001"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 5,
+   "gate": "G1",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: 252 of 309 citations bad before linking and 0 of 309 (0 of 405 all columns) after, 10 of 10 covered rows resolving, 5 of 5 plants, r003 master 0 to 11 covered; my own resolver over the E0022 evidence column also found 309 path citations, 252 missing from the master folder and 0 missing against the clone folder; closes the plain-gapfind open slot, and E0028 reaches the same"
+  },
+  "E0027": {
+   "id": "E0027",
+   "kind": "data",
+   "title": "Published AgentVerse v0.2.0 runs here but lacks 169 source routes",
+   "statement": "AgentVerse's published v0.2.0 binary (11.8 MB, commit be3382b) ran here with no login asked: it answers GET /api/setup and /api/backups and round-trips a host file, but of the routes declared at commit 9cf7afa it has only 60 of 163 cloudd routes and 0 of 66 agents-service routes (/agents/api/routines returns the Desktop page with status 200). The cited terminal, MCP, and flows routes of three 'covered' rows are therefore in no published release, so AURORA must build and pin from source; statuses stay 10, 30, 15.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w848d/out/summary.txt",
+    "how_to_check": "As root: sh /home/user/MagnaOS/devtank/run1/bench/r005/w848d/run.sh (downloads 11.8 MB, checks sha256, about 20 s; private network namespace, user nobody, stand-in Docker socket); read out/calls.txt, out/census.tsv, out/rows.tsv"
+   },
+   "builds_on": [
+    "E0022",
+    "E0005"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 5,
+   "gate": "G1",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh as root (download and sha256 passed): 60 cloudd routes present, 103 absent, and 66 agents routes absent (169 total), /api/setup and /api/backups answered, and the files round trip read back 'hello'; as my own check, strings on the release cloudd show 0 'routines' or 'skills' and 'ptys' only inside sigemptyset, which agrees that the terminal and flows routes are not in v0.2.0; limit: "
+  },
+  "E0028": {
+   "id": "E0028",
+   "kind": "data",
+   "title": "MASTER now scores 10-30-15 under the plain gapfind command",
+   "statement": "The E0022 master scores 10 covered, 30 partial, 15 missing in place only because ev/ files sit beside it: the matrix file alone scores 0, 40, 15, and 252 of its 309 evidence references do not resolve without --roots. Rewriting those 252 clone paths as absolute paths (evidence column only, 55 rows) gives 10, 30, 15 in place, alone, and with --roots, with 0 unresolved references, 0 lint errors, and 0 unsupported licence facts. Limit: the paths point at this bench's clone folder, so another machine must rerun absolutize.py with its own folder.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w9b27/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/w9b27/run.sh (a few seconds); or from run1: python3 /home/user/MagnaOS/devtank/skill/skills/devtank-cell-swarm/scripts/gapfind.py matrix bench/spec/features.json bench/r005/w9b27/MASTER.md"
+   },
+   "builds_on": [
+    "E0022"
+   ],
+   "challenges": [
+    "E0022"
+   ],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 5,
+   "gate": "G1",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: 252 references made absolute, matrix alone 0/40/15 before and 10/30/15 after, 0 unresolved, idempotent, planted break back to 0 covered, and the in-place lint gives 0 errors; the plain gapfind on a lone copy of this master gives 10/30/15, but the copies of E0029 and E0030 give 0/40/15. It is the E0022 content with paths fixed (89 facts, no MouseInfo, Readline, or Device Br"
+  },
+  "E0029": {
+   "id": "E0029",
+   "kind": "data",
+   "title": "MASTER: 11-29-15, one covered rule settles vscode, wall, deskagent",
+   "statement": "One MASTER on E0022 is 11 covered, 29 partial, 15 missing: vscode is covered (declare, push, URL, and open links resolve; AgentVerse's own ide() opened the editor URL 1 of 1 and 0 for a project without it, editor not run here), while wall and deskagent stay partial, with the MCP tool lists, settings split, and re-check fixes carried in (88 licence facts, 0 unsupported; lint 0 errors). The round 3 proof's '6 of 6' is wrong: 7 planted, 5 caught, 2 missed. An air-gapped install has no editor, because the code-server module (~> 1.0) and extensions come from the internet.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w85c8/MASTER.md",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/w85c8/run.sh (a few seconds; prints the open action, 7/7 law test, 5 caught 2 missed, lint, and GAPS 11/29/15 with --roots and --reuse)"
+   },
+   "builds_on": [
+    "E0022",
+    "E0023",
+    "E0024",
+    "E0021",
+    "E0019"
+   ],
+   "challenges": [
+    "E0022"
+   ],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 5,
+   "gate": "G1",
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran run.sh on a copy (1.4 s): ide() opened 1 of 1 URL (p1) and 0 for p2, contract 7/7, round 3 proof caught 5 and missed 2, 88 licence facts 0 unsupported, GAPS 11/29/15, and in-place lint 0 errors; I opened main.tf:207, install.sh:536, service.rs:613, and Agents.svelte:149, and they show the declaration, push, URL, and open steps as claimed, which settles the vscode, wall, and deskagent disput"
+  },
+  "E0030": {
+   "id": "E0030",
+   "kind": "data",
+   "title": "MASTER: 10-30-15 with tool lists, settings split, NOCA archives",
+   "statement": "One master merges E0019, E0021, E0023, E0024, and E0020 into E0022: 10 covered, 30 partial, 15 missing of 55, lint 0 errors, 141 licence facts with 0 unsupported, and both MCP tool lists, the settings split (8 held, 13 partly, 71 AURORA), and the row re-check fixes carried in. With the Redis override the licence gate still shows BLOCKED=1, from NOCA's v0.1.0 service archives. merge_check.py keeps 17 of 17 claims and 23 of 23 cited lines (E0022: 1 of 17); inference, not tested: E0023's MCP filter would not cover E0024's session relay, so the Device Bridge must gate both.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w3887/MASTER.md",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/w3887/run.sh (under 2 minutes; needs rustc, the bench clones, and a non-loopback address; read run.out and ev/steps.txt)"
+   },
+   "builds_on": [
+    "E0022",
+    "E0019",
+    "E0021",
+    "E0023",
+    "E0024",
+    "E0020"
+   ],
+   "challenges": [
+    "E0022"
+   ],
+   "cell": "c006",
+   "role": "MICRO",
+   "round": 5,
+   "gate": "G1",
+   "status": "active",
+   "gain": 2,
+   "reason": "LEAD: this master should lead because it carries the most accepted content (141 facts, NOCA archives, Device Bridge, settings split, and both tool lists) with a 17-of-17 merge check. Re-ran run.sh on a copy (31 s): 10/30/15, 141 licence facts 0 unsupported, stock BLOCKED=2 and override 1, merge check 17/17 kept against 1/17 for E0022, 13/13 chains, 54/54 selftest, 42 tests passed, and in-place lin"
   }
  },
  "notes": [
@@ -697,6 +852,36 @@
    "round": 4,
    "role": "THEO",
    "text": "Slot 4 done in wf0b5/master. Limits: relay has no TLS and no real Rust client; Skyfall, Mac app not run. Next: Device Bridge with auth; join wall records."
+  },
+  {
+   "round": 5,
+   "role": "MICRO",
+   "text": "Slot 3 done; merger: run bench/r005/wd40c/master.py on the merged master. Next: scan native code of other sys crates (ort, mesh-llm, skippy) and Go."
+  },
+  {
+   "round": 5,
+   "role": "MICRO",
+   "text": "Merger: run `sh bench/r005/w9447/link.sh <your master folder>` then plaincheck.py (see CHANGES.txt); I took slot 2, not the merge. Next: check that cited lines say what the row claims."
+  },
+  {
+   "round": 5,
+   "role": "EXP",
+   "text": "Slot 4 done; merger applies bench/r005/w848d/CHANGES.txt. Next: build agents, cloudd, agentd at 9cf7afa once, shared. Unknown paths return 200, so test with method PROBE (405 = route exists)."
+  },
+  {
+   "round": 5,
+   "role": "EXP",
+   "text": "Slot 2 done. Merger: run bench/r005/w9b27/absolutize.py on the merged master last; gapfind's any-one-reference rule hides broken refs, so also run refs.py."
+  },
+  {
+   "round": 5,
+   "role": "THEO",
+   "text": "Merged master is in bench/r005/w85c8 (CHANGES.txt). Next: mirror and pin the code-server module for air gap; run one real cloudd binary."
+  },
+  {
+   "round": 5,
+   "role": "MICRO",
+   "text": "Slot 5 closed; next: gate or drop the Freefall session relay, and ship NOCA without v0.1.0 service archives. Plain gapfind without --roots (slot 3) is not closed."
   }
  ]
 }

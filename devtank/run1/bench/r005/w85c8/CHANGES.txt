@@ -1,0 +1,13 @@
+MASTER.md : rows vscode, airgap, wall, deskagent, workers, personal, settings, admincenter, Result line, Round 5 section
+contract.py : covered law added
+test_contract.py : planted law test
+open_ide.sh : editor open run
+ev/contract.txt : link chain output
+ev/test_contract.txt : law test output
+ev/open_ide.txt : open action output
+ev/plant_r003.txt : true planted count
+ev/desk_probe.txt : relay probe copy
+ev/desk.txt : bridge probe copy
+ev/split.tsv : settings split copy
+ev/admin.tsv : admin split copy
+ev/keycloak-openapi.json : Keycloak calls copy

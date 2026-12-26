@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0025",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (18 s): 4662 rows, stock BLOCKED=2 of 68, override BLOCKED=1, PLANTS 8/8, 92 licence facts 0 unsupported, GAPS 10/30/15, and the saved sherpa-onnx-sys build.rs lists espeak-ng with Static as the default link mode, and buzz-voice is a workspace member no other crate uses; my own recount of transitive.tsv by eco, name, and version gives 3873 distinct packages (2257 shipped, 41 weak), so '4662 distinct' and '2831 shipped' are component-package pairs, not distinct packages; this closes the lock-file open slot and corrects E0022's 'Redis only' gate."
+  },
+  {
+   "id": "E0026",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: 252 of 309 citations bad before linking and 0 of 309 (0 of 405 all columns) after, 10 of 10 covered rows resolving, 5 of 5 plants, r003 master 0 to 11 covered; my own resolver over the E0022 evidence column also found 309 path citations, 252 missing from the master folder and 0 missing against the clone folder; closes the plain-gapfind open slot, and E0028 reaches the same end with absolute paths."
+  },
+  {
+   "id": "E0027",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh as root (download and sha256 passed): 60 cloudd routes present, 103 absent, and 66 agents routes absent (169 total), /api/setup and /api/backups answered, and the files round trip read back 'hello'; as my own check, strings on the release cloudd show 0 'routines' or 'skills' and 'ptys' only inside sigemptyset, which agrees that the terminal and flows routes are not in v0.2.0; limit: only the v0.2.0 release was checked, so 'no published release' rests on that one; this closes the open slot on calling a real AgentVerse binary."
+  },
+  {
+   "id": "E0028",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: 252 references made absolute, matrix alone 0/40/15 before and 10/30/15 after, 0 unresolved, idempotent, planted break back to 0 covered, and the in-place lint gives 0 errors; the plain gapfind on a lone copy of this master gives 10/30/15, but the copies of E0029 and E0030 give 0/40/15. It is the E0022 content with paths fixed (89 facts, no MouseInfo, Readline, or Device Bridge), so it moves forward only on path resolution and does not lead; the next merge should take its absolutize step."
+  },
+  {
+   "id": "E0029",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": ["E0013"],
+   "reason": "Re-ran run.sh on a copy (1.4 s): ide() opened 1 of 1 URL (p1) and 0 for p2, contract 7/7, round 3 proof caught 5 and missed 2, 88 licence facts 0 unsupported, GAPS 11/29/15, and in-place lint 0 errors; I opened main.tf:207, install.sh:536, service.rs:613, and Agents.svelte:149, and they show the declaration, push, URL, and open steps as claimed, which settles the vscode, wall, and deskagent dispute and refutes E0013's '6 of 6'. Missing or in conflict: on a lone copy the plain gapfind gives 0/40/15, NOCA MouseInfo and Readline (E0020) and E0025's BLOCKED=2 are absent, 88 facts against E0022's 89, and it conflicts with E0030 on the vscode status."
+  },
+  {
+   "id": "E0030",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0022"],
+   "reason": "LEAD: this master should lead because it carries the most accepted content (141 facts, NOCA archives, Device Bridge, settings split, and both tool lists) with a 17-of-17 merge check. Re-ran run.sh on a copy (31 s): 10/30/15, 141 licence facts 0 unsupported, stock BLOCKED=2 and override 1, merge check 17/17 kept against 1/17 for E0022, 13/13 chains, 54/54 selftest, 42 tests passed, and in-place lint 0 errors. The lint in my copy shows 1 error because its run-folder check is path-bound. Still missing or in conflict: its vscode row keeps E0014's 'only a remote module declaration', which E0029's chain refutes, and on a lone copy the plain gapfind gives 0/40/15 (needs E0028's absolute paths or E0026's links); E0025's 3873 distinct packages and E0027's 169 routes missing from the release are not in it."
+  }
+ ]
+}

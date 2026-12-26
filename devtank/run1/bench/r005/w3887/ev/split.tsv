@@ -1,0 +1,93 @@
+key	label	mockup_source	verdict	held_by	evidence	missing
+me.name	Display name	Keycloak	H	Keycloak	Keycloak doc: PUT /admin/realms/{realm}/users/{user-id} [UserRepresentation.firstName]	
+me.email	Sign-in email	Keycloak	H	Keycloak	Keycloak doc: PUT /admin/realms/{realm}/users/{user-id} [UserRepresentation.email]	
+me.passkey	Sign in with a passkey	Keycloak	H	Keycloak	Keycloak doc: GET /admin/realms/{realm}/users/{user-id}/credentials; Keycloak doc: PUT /admin/realms/{realm}/users/{user-id}/execute-actions-email	enrol by required action; the user finishes it in the browser
+me.theme	Scape	AURORA	P	AgentVerse	AgentVerse-OS/cloudd/src/api.rs:281; AgentVerse-OS/desktop/src/lib/theme.ts:2	one document for the whole server, not per person
+me.sky	Sky	AURORA	A	AURORA		
+me.mode	Mode	AURORA	A	AURORA		
+me.sound	Sound effects	AURORA	A	AURORA		
+me.amb	Ambience	AURORA	A	AURORA		
+me.lang	Language	AURORA	A	AURORA		
+me.region	Date and number format	AURORA	A	AURORA		
+me.vhold	Hold to talk	LiveKit	A	AURORA		
+me.vread	Read replies aloud	LiveKit	A	AURORA		
+me.vlocal	Voice stays on the server	LiveKit	A	AURORA		
+me.voice	Voice	ElevenLabs	A	AURORA		
+me.quiet	Quiet hours	AURORA	A	AURORA		
+me.quietFrom	Quiet hours start	AURORA	A	AURORA		
+me.quietTo	Quiet hours end	AURORA	A	AURORA		
+me.nbanners	Banners for finished work	AURORA	A	AURORA		
+me.npush	Push to my phone	AgentVerse	P	AgentVerse	AgentVerse-OS/agents/src/push.rs:48	five event switches, one set for everyone
+me.ndigest	Daily digest	AURORA	A	AURORA		
+me.motion	Reduce motion	Tauri	A	AURORA		
+me.text	Text size	Tauri	A	AURORA		
+me.contrast	Higher contrast	Tauri	A	AURORA		
+me.captions	Captions everywhere	LiveKit	A	AURORA		
+me.ss	Screensaver	Tauri	A	AURORA		
+me.ssmin	Screensaver starts after	Tauri	A	AURORA		
+aur.model	Model for new agents	AgentVerse	P	AgentVerse	AgentVerse-OS/agents/src/api.rs:137	one default for everyone, not per person
+aur.maxag	Agents working at once	AgentVerse	A	AURORA		
+aur.review	Independent reviewer	AURORA	A	AURORA		
+aur.autonomy	Autonomy for new work	AURORA	A	AURORA		
+aur.earn	Earn more autonomy	AURORA	A	AURORA		
+aur.budget	Budget for each work order	AURORA	P	AgentVerse	AgentVerse-OS/agents/src/api.rs:175	daily limit per scope, not per work order
+aur.warn	Warn at	AURORA	A	AURORA		
+aur.gate	Five-question safety gate	AgentVerse	A	AURORA		
+aur.taint	Hold web content with hidden instructions	AgentVerse	A	AURORA		
+aur.learn	Learn from finished work	AURORA	A	AURORA		
+aur.quar	Confirmations before a lesson is trusted	AURORA	A	AURORA		
+aur.evolve	Evolve suggests improvements	AURORA	A	AURORA		
+aur.evrun	Evolve runs	AURORA	A	AURORA		
+desk.plant.cloud	Cloud models	AgentVerse	A	AURORA		
+desk.plant.agents	Default agents	AURORA	A	AURORA		
+desk.plant.clear	Data clearance	Keycloak	P	Keycloak	Keycloak doc: PUT /admin/realms/{realm}/groups/{group-id} [GroupRepresentation.attributes]	stores an attribute only; AURORA enforces clearance
+desk.finance.cloud	Cloud models	AgentVerse	A	AURORA		
+desk.finance.agents	Default agents	AURORA	A	AURORA		
+desk.finance.clear	Data clearance	Keycloak	P	Keycloak	Keycloak doc: PUT /admin/realms/{realm}/groups/{group-id} [GroupRepresentation.attributes]	same
+desk.personal.cloud	Cloud models	AgentVerse	A	AURORA		
+desk.personal.agents	Default agents	AURORA	A	AURORA		
+desk.personal.clear	Data clearance	Keycloak	P	Keycloak	Keycloak doc: PUT /admin/realms/{realm}/groups/{group-id} [GroupRepresentation.attributes]	same
+comm.captions	Live captions	LiveKit	A	AURORA		
+comm.consent	Recording consent	LiveKit	A	AURORA		
+comm.notes	Notes agent joins my meetings	AURORA	A	AURORA		
+comm.sort	Sort my inbox	AURORA	A	AURORA		
+comm.cal	Calendar sync	AgentVerse	A	AURORA		
+comm.focus	Protect focus time	AURORA	A	AURORA		
+comm.teams	Microsoft Teams	Teams	A	AURORA		
+comm.zoom	Zoom	Zoom	A	AURORA		
+comm.webex	Webex	Webex	A	AURORA		
+app.yield.thr	Yield Analyst: alert below	Yield Analyst	A	AURORA		
+app.shift.time	Shift Handover: write the note at	Shift Handover	A	AURORA		
+app.inv.tol	Invoice Matcher: price tolerance	Invoice Matcher	A	AURORA		
+app.graf.ref	Grafana: refresh dashboards	Grafana	A	AURORA		
+app.nc.sync	Nextcloud: sync files to project tools	Nextcloud	A	AURORA		
+app.vs.ext	VS Code: allow extensions from the store	VS Code	A	AURORA		
+priv.retention	Keep chat history for	AURORA	A	AURORA		
+priv.ledger	Sign every change in the Work Ledger	AURORA	A	AURORA		
+priv.mail	Agents may read my email	AURORA	A	AURORA		
+priv.label	Default label for new files	Keycloak	A	AURORA		
+priv.usage	Share usage with Evolve	AURORA	A	AURORA		
+priv.export	Let people export their own data	AURORA	A	AURORA		
+sys.magicdns	MagicDNS	Tailscale	A	AURORA		
+sys.exit	Exit node	Tailscale	A	AURORA		
+sys.upchan	Update channel	AgentVerse	H	AgentVerse	AgentVerse-OS/cloudd/src/api.rs:289	
+sys.upnight	Install updates at night	AgentVerse	A	AURORA		
+sys.bk	Backup schedule	AgentVerse	H	AgentVerse	AgentVerse-OS/cloudd/src/api.rs:260; AgentVerse-OS/cloudd/src/backup.rs:29	enabled, hourly, daily, weekly
+sys.bkkeep	Snapshots to keep	AgentVerse	H	AgentVerse	AgentVerse-OS/cloudd/src/backup.rs:43	
+sys.sso	Sign in with	Keycloak	H	Keycloak	Keycloak doc: POST /admin/realms/{realm}/identity-provider/instances; Keycloak doc: POST /admin/realms/{realm}/components	Entra ID and Google as identity providers; Active Directory as a user storage component
+sys.engine	Default local model	AgentVerse	P	AgentVerse	AgentVerse-OS/agents/src/api.rs:141	simple chat route and model only
+sys.cloudgate	Cloud models through the model gate	AgentVerse	A	AURORA		
+sys.workers	Screen workers in sealed sandboxes	NOCA	A	AURORA		
+sys.dagent	Desktop agent	Freefall	P	Freefall	freefall/src/freefall/config.py:237	config on that computer, no server setter
+sys.dmode	Desktop agent may	Freefall	P	Freefall	freefall/src/freefall/config.py:190; freefall/src/freefall/config.py:227; skyfall/swift/Sources/SkyfallSession/AgentTask.swift:17	config on that computer, no server setter
+sys.skymodel	Skyfall model on the Mac	Skyfall	P	Skyfall	skyfall/config/models.lock:1	pinned on the Mac; no server setter
+sys.airgap	Air-gapped mode	AURORA	A	AURORA		
+ws.lang	Default language for new people	AURORA	P	Keycloak	Keycloak doc: PUT /admin/realms/{realm} [RealmRepresentation.defaultLocale]	sign-in pages only, not the AURORA interface
+ws.guests	Guests may join meetings	Keycloak	A	AURORA		
+models.cloud	Cloud models	AURORA	A	AURORA		
+agents.trust.max	Highest agent trust	AURORA	A	AURORA		
+updates.auto	Automatic updates	AgentVerse	A	AURORA		
+signin.passkey	Passkeys for everyone	Keycloak	H	Keycloak	Keycloak doc: PUT /admin/realms/{realm} [RealmRepresentation.webAuthnPolicyPasswordlessPasskeysEnabled]	realm wide
+net.private	Private network only	Tailscale	A	AURORA		
+share.guests	Share with guests	Buzz	P	Buzz	buzz/crates/buzz-core/src/channel.rs:287	a guest member role per channel, not a sharing policy
+agent.desktop.mac	Desktop agent on Macs	Freefall	A	AURORA		

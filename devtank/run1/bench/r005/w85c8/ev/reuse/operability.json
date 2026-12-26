@@ -1,0 +1,163 @@
+{
+ "id": "operability",
+ "clones": [
+  "run1/bench/reuse/repos/gonzaroman__acornix"
+ ],
+ "queries": [
+  "natural language app control",
+  "voice assistant app automation"
+ ],
+ "fetched": "2026-12-25 23:58",
+ "results": [
+  {
+   "full_name": "AnubhavChaturvedi-GitHub/jarvis-ai-assistant",
+   "url": "https://github.com/AnubhavChaturvedi-GitHub/jarvis-ai-assistant",
+   "description": "Talk to your Windows PC: a Python voice assistant that opens apps and websites, presses keys, sets alarms and answers out loud. From 2024, with an honest list of what works today and what needs repair.",
+   "stars": 415,
+   "pushed_at": "2026-12-25T21:22:43Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.911,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Python",
+   "query": "voice assistant app automation"
+  },
+  {
+   "full_name": "gonzaroman/acornix",
+   "url": "https://github.com/gonzaroman/acornix",
+   "description": "Shortcuts for Android like iPhone Shortcuts (Atajos para Android), Android automation, Tasker alternative. No code app creator, AI app generator, Free AI App builder for Android, AI Game Builder, AI coding assistant, create apps from voice, Vibe Code APK download",
+   "stars": 179,
+   "pushed_at": "2026-11-10T20:14:09Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.869,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Kotlin",
+   "query": "voice assistant app automation"
+  },
+  {
+   "full_name": "judejulius/jarvis",
+   "url": "https://github.com/judejulius/jarvis",
+   "description": "Jarvis is an open-source Android AI voice assistant that controls your apps hands-free using natural language, offline speech recognition, and cloud or local LLMs.",
+   "stars": 75,
+   "pushed_at": "2026-12-21T07:19:03Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.863,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Kotlin",
+   "query": "natural language app control"
+  },
+  {
+   "full_name": "AndorinaAI/Andorina-WhatsApp-Agent-for-Hermes",
+   "url": "https://github.com/AndorinaAI/Andorina-WhatsApp-Agent-for-Hermes",
+   "description": "Turn Hermes into an autonomous WhatsApp manager. Take full control of your messaging. Forget typing: schedule messages, send voice notes, share PC files, and search your contacts instantly. Your WhatsApp, on total autopilot.",
+   "stars": 70,
+   "pushed_at": "2026-10-27T18:06:42Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.836,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "voice assistant app automation"
+  },
+  {
+   "full_name": "fdaneluzzi/voice-assist-improver",
+   "url": "https://github.com/fdaneluzzi/voice-assist-improver",
+   "description": "Home Assistant app: an LLM fallback for Assist that learns from what Assist couldn't handle and suggests aliases, automations and scenes",
+   "stars": 29,
+   "pushed_at": "2026-11-09T20:40:36Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.82,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "voice assistant app automation"
+  },
+  {
+   "full_name": "UnifiedOblivion/Vellum",
+   "url": "https://github.com/UnifiedOblivion/Vellum",
+   "description": "Native Windows 11 voice dictation & assistant (installer & portable): hardware notch widgets, multi-monitor edge sidebar, automatic memory, PC/app control, visible diffs, mail, calendar & MCP \u2014 with your own OpenRouter key.",
+   "stars": 12,
+   "pushed_at": "2026-12-13T16:17:38Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.814,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "voice assistant app automation"
+  },
+  {
+   "full_name": "Cyber-05/Spider_Desktop_Assitant",
+   "url": "https://github.com/Cyber-05/Spider_Desktop_Assitant",
+   "description": "\ud83c\udf10 https://benevolent-parfait-c90457.netlify.app/  \ud83d\udd77\ufe0f SPIDER is an intelligent AI voice assistant platform featuring six specialized AI roles for smart assistance, information analysis, and task automation.",
+   "stars": 14,
+   "pushed_at": "2026-12-05T18:55:31Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.814,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "HTML",
+   "query": "voice assistant app automation"
+  },
+  {
+   "full_name": "sandraschi/resonite-mcp",
+   "url": "https://github.com/sandraschi/resonite-mcp",
+   "description": "FastMCP server for natural language control of Resonite social VR platform.. with webapp and tauri windows app",
+   "stars": 12,
+   "pushed_at": "2026-12-25T03:32:57Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.812,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "natural language app control"
+  },
+  {
+   "full_name": "watscho/chat-gpt-telegram-bot",
+   "url": "https://github.com/watscho/chat-gpt-telegram-bot",
+   "description": "Private Telegram AI assistant with text and voice chat, image generation and editing, web research, document analysis, projects and memory. Daily planning, expense tracking, spaced repetition, reply follow-ups, RSS digests and reviewed automations. Includes a Mini App workspace and usage controls. Built with TypeScript and OpenAI.",
+   "stars": 18,
+   "pushed_at": "2026-12-16T04:08:18Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.812,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "voice assistant app automation"
+  },
+  {
+   "full_name": "nemesismr008/JARVIS-AI-Android",
+   "url": "https://github.com/nemesismr008/JARVIS-AI-Android",
+   "description": "An Iron Man-inspired AI assistant for Android with Multi-Provider LLM routing (Free AI, Gemini, ChatGPT, Claude, Grok, DeepSeek, Qwen), Root & Non-Root In-App Wireless ADB automation, Screen Vision Agent, and EN/Bengali Voice.",
+   "stars": 8,
+   "pushed_at": "2026-12-18T14:10:51Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.806,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Java",
+   "query": "voice assistant app automation"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

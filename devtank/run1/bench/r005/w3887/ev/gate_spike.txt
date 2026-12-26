@@ -1,0 +1,24 @@
+gate.rs at 9cf7afa, 42 lines extracted
+# gate проекта beta — рендерит cloudd из grants; правки руками перезапишутся
+{
+  auto_https off
+  admin localhost:2019
+}
+
+http://db.gate, http://db.gate:80 {
+  reverse_proxy postgres:5432
+}
+
+http://llm.gate, http://llm.gate:80 {
+  reverse_proxy https://api.example.com {
+    header_up Host {upstream_hostport}
+    header_up Authorization "Bearer sk-TEST\"quote"
+    header_up x-api-key "sk-TEST\"quote"
+    header_up x-goog-api-key "sk-TEST\"quote"
+  }
+}
+
+http:// {
+  respond "no grant" 403
+}
+CHECKS PASSED: 2 granted routes, key quoted into header, default 403 no grant (also with 0 grants)

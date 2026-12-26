@@ -1,0 +1,5 @@
+open Notes                               -> action=allow backend='local' reason=''
+press cmd+delete                         -> action=confirm backend='' reason='deletes: cmd+delete'
+press cmd+q                              -> action=confirm backend='' reason='quits or closes: cmd+q'
+type "my password is hunter2"            -> action=confirm backend='local' reason='risk 1.00 >= 0.6'
+press return                             -> action=confirm backend='local' reason='the focused element is unknown'

@@ -1,0 +1,10 @@
+vscode: covered
+  declare AgentVerse-OS/templates/incus/main.tf:207
+  deliver AgentVerse-OS/bootstrap/install.sh:536
+  list    AgentVerse-OS/cloudd/src/service.rs:613
+  act     AgentVerse-OS/desktop/src/lib/Agents.svelte:149
+wall: partial missing piece built by AURORA Workforce service
+  list    NOCA/internal/vmdashboard/server.go:197
+deskagent: partial missing piece built by AURORA Device Bridge
+  declare freefall/src/freefall/mcp/__init__.py:188
+  declare skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19

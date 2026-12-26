@@ -1,0 +1,10 @@
+livekit-agents hard dependency
+  agents/livekit-agents/pyproject.toml:33: "livekit-local-inference>=0.3.0,<0.4",
+imported at module level
+  agents/livekit-agents/livekit/agents/inference/vad.py:27: from livekit.local_inference import VAD as _NativeVAD, VAD_WINDOW_SAMPLES
+the voice session imports inference
+  agents/livekit-agents/livekit/agents/voice/agent_session.py:34: from .. import cli, inference, llm, stt, tts, utils, vad
+Buzz Redis pin
+  buzz/deploy/compose/compose.yml:71: image: redis:7-alpine
+Buzz silo pin
+  buzz/deploy/compose/compose.yml:89: image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46

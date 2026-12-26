@@ -1,0 +1,163 @@
+{
+ "id": "desktops",
+ "clones": [
+  "run1/bench/reuse/repos/Minidoracat__mcp-feedback-enhanced"
+ ],
+ "queries": [
+  "web desktop environment",
+  "virtual desktop web os"
+ ],
+ "fetched": "2026-12-25 23:57",
+ "results": [
+  {
+   "full_name": "eythaann/Seelen-UI",
+   "url": "https://github.com/eythaann/Seelen-UI",
+   "description": "The Fully Customizable Desktop Environment for Windows 10/11.",
+   "stars": 19203,
+   "pushed_at": "2026-12-23T22:53:14Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.998,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Rust",
+   "query": "web desktop environment"
+  },
+  {
+   "full_name": "linuxserver/docker-webtop",
+   "url": "https://github.com/linuxserver/docker-webtop",
+   "description": "Ubuntu, Alpine, Arch, Debian, and Fedora based Webtop images, Linux in a web browser supporting popular desktop environments.",
+   "stars": 4586,
+   "pushed_at": "2026-12-25T18:09:46Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.979,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "Dockerfile",
+   "query": "web desktop environment"
+  },
+  {
+   "full_name": "Minidoracat/mcp-feedback-enhanced",
+   "url": "https://github.com/Minidoracat/mcp-feedback-enhanced",
+   "description": "MCP server for interactive user feedback in AI-assisted development, featuring dual interface support (Web UI and Desktop Application) with intelligent environment detection and cross-platform compatibility.",
+   "stars": 3747,
+   "pushed_at": "2026-12-20T10:51:32Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.971,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "web desktop environment"
+  },
+  {
+   "full_name": "anil-lopez35/httpie-desktop",
+   "url": "https://github.com/anil-lopez35/httpie-desktop",
+   "description": "Composes and sends HTTP, GraphQL and REST requests with environment variables and response inspection in HTTPie Desktop.",
+   "stars": 399,
+   "pushed_at": "2026-12-24T15:32:25Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.912,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Rust",
+   "query": "web desktop environment"
+  },
+  {
+   "full_name": "LikhithSP/MacOS-Web-Simulator",
+   "url": "https://github.com/LikhithSP/MacOS-Web-Simulator",
+   "description": "\ud83d\udcbb A fully interactive macOS-style web simulator built with React complete with first time boot sequence, lock screen, desktop environment, draggable app windows, a working dock, and real macOS UI polish.",
+   "stars": 121,
+   "pushed_at": "2026-12-21T18:08:43Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.875,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "JavaScript",
+   "query": "web desktop environment"
+  },
+  {
+   "full_name": "zoom/skills",
+   "url": "https://github.com/zoom/skills",
+   "description": "Skills for building with Zoom SDKs, APIs, MCP servers, and integrations across web, mobile, desktop, and server environments.",
+   "stars": 101,
+   "pushed_at": "2026-11-27T09:09:55Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.854,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": null,
+   "query": "web desktop environment"
+  },
+  {
+   "full_name": "cevheri/flutter-bloc-advanced",
+   "url": "https://github.com/cevheri/flutter-bloc-advanced",
+   "description": "Flutter Template : Feature-First Clean-Arch - BLoC Pattern, Environments, Configuration, Themes, Desktop, Mobile and Web",
+   "stars": 148,
+   "pushed_at": "2026-10-21T23:34:38Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.853,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Dart",
+   "query": "web desktop environment"
+  },
+  {
+   "full_name": "nirholas/CTRL",
+   "url": "https://github.com/nirholas/CTRL",
+   "description": "CTRL is a browser-based web desktop (web OS) packaged as a PWA: apps run inside a simulated virtual system with a file system, permissions and themes. Plain HTML, vanilla JavaScript and CSS, local-first, opt-in offline mode, no build step.",
+   "stars": 17,
+   "pushed_at": "2026-12-15T01:12:59Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.824,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "HTML",
+   "query": "virtual desktop web os"
+  },
+  {
+   "full_name": "shamisen-dev/gemini-mcp-hub",
+   "url": "https://github.com/shamisen-dev/gemini-mcp-hub",
+   "description": "\u96f6\u4f9d\u8d56 Go \u5355\u6587\u4ef6 Windows MCP Server (32 \u5de5\u5177)\uff1a\u5185\u6838\u7ea7\u96f6\u6253\u6270\u9694\u79bb\u684c\u9762 Computer Use\u3001\u5b9e\u65f6\u4fa7\u8fb9\u680f\u76d1\u89c6\u63a5\u7ba1\u4e0e Cloudflare \u6c38\u4e45\u96a7\u9053 | Zero-dependency Go MCP Hub for Gemini Web with OS-isolated virtual desktop & live Side Panel",
+   "stars": 9,
+   "pushed_at": "2026-12-20T14:29:13Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.808,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Go",
+   "query": "virtual desktop web os"
+  },
+  {
+   "full_name": "LovesWorking/react-query-external-sync",
+   "url": "https://github.com/LovesWorking/react-query-external-sync",
+   "description": "A powerful debugging tool that syncs React Query state, device storage (MMKV, AsyncStorage, SecureStorage), and environment variables from your React/React Native app to an external dashboard via Socket.IO. Perfect for real-time debugging across web, mobile, desktop, and TV platforms with zero production impact.",
+   "stars": 114,
+   "pushed_at": "2026-07-09T19:55:21Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.794,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "web desktop environment"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

@@ -1,0 +1,163 @@
+{
+ "id": "workspace",
+ "clones": [
+  "run1/bench/reuse/repos/egret-data__platform"
+ ],
+ "queries": [
+  "multi tenant workspace",
+  "tenant onboarding self-hosted"
+ ],
+ "fetched": "2026-12-25 23:57",
+ "results": [
+  {
+   "full_name": "miabi-io/miabi",
+   "url": "https://github.com/miabi-io/miabi",
+   "description": "The open-source platform for building and operating your own cloud: apps, managed databases, multi-tenant workspaces, GitOps and CI/CD across servers, clusters and regions. No Kubernetes required.",
+   "stars": 112,
+   "pushed_at": "2026-12-25T17:37:35Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.876,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Go",
+   "query": "multi tenant workspace"
+  },
+  {
+   "full_name": "CraazzzyyFoxx/overwatch-tournaments",
+   "url": "https://github.com/CraazzzyyFoxx/overwatch-tournaments",
+   "description": "OWT is a multi-tenant platform for running Overwatch tournaments from registration to post-tournament analytics. It combines public tournament history and player statistics with organizer tooling for workspaces, brackets, live drafts, map vetoes, match-log processing, achievements, streams, and access control.",
+   "stars": 47,
+   "pushed_at": "2026-12-25T22:05:32Z",
+   "license": "NOASSERTION",
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.838,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "multi tenant workspace"
+  },
+  {
+   "full_name": "egret-data/platform",
+   "url": "https://github.com/egret-data/platform",
+   "description": "Open-source, multi-tenant data platform: isolated workspaces with BI, Data API, workflows and data apps on a shared Iceberg lakehouse, with access policy enforced in Trino and StarRocks. Written in Rust.",
+   "stars": 29,
+   "pushed_at": "2026-12-25T22:03:58Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.823,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Rust",
+   "query": "multi tenant workspace"
+  },
+  {
+   "full_name": "Huskyauto/VisionClaw-Agent-Public-Release",
+   "url": "https://github.com/Huskyauto/VisionClaw-Agent-Public-Release",
+   "description": "Open-source multi-tenant AI agent workspace \u00b7 18 personas \u00b7 429 tools \u00b7 68 skills \u00b7 204 declared/285 live development tables \u00b7 152 capabilities \u00b7 909 platform indexes \u00b7 104 core AI models \u00b7 self-hosted, BYO-keys",
+   "stars": 26,
+   "pushed_at": "2026-12-25T08:28:30Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.822,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "multi tenant workspace"
+  },
+  {
+   "full_name": "SimplerDevelopment/SimplerDevelopment",
+   "url": "https://github.com/SimplerDevelopment/SimplerDevelopment",
+   "description": "Open-source multi-tenant SaaS platform: admin + client portal + per-tenant sites + CRM + Company Brain (AI/RAG) + automations + Google Workspace + Stripe billing. Next.js 16, React 19, Drizzle/Postgres. Self-host or managed hosting.",
+   "stars": 20,
+   "pushed_at": "2026-12-19T23:10:47Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.804,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "multi tenant workspace"
+  },
+  {
+   "full_name": "sireto/custom-domain",
+   "url": "https://github.com/sireto/custom-domain",
+   "description": "Self-hosted custom domains for multi-tenant SaaS: customers bring their own hostnames, get exact DNS records and automatic HTTPS (Caddy on-demand TLS), and every request reaches your app with a signed workspace assertion. API, Python SDK, webhooks, operator portal.",
+   "stars": 19,
+   "pushed_at": "2026-11-08T10:32:55Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 0.804,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "multi tenant workspace"
+  },
+  {
+   "full_name": "Simbaorz/zhizhi",
+   "url": "https://github.com/Simbaorz/zhizhi",
+   "description": "Zhizhi (\u81f4\u77e5) is an enterprise knowledge agent platform built on Gewu, providing multi-tenant resource governance, managed knowledge workspaces, and integration-ready streaming Agent APIs.",
+   "stars": 20,
+   "pushed_at": "2026-10-08T13:22:03Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.795,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "multi tenant workspace"
+  },
+  {
+   "full_name": "king-bcolor/dsh-multi-tenant-projects",
+   "url": "https://github.com/king-bcolor/dsh-multi-tenant-projects",
+   "description": "Multi-tenant projects & users plugin for DeepSeek Harness (DSH): per-user symlinked workspaces, login gate, session isolation, workspace-write lock and system-prompt guard",
+   "stars": 31,
+   "pushed_at": "2026-08-16T11:51:41Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.778,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "TypeScript",
+   "query": "multi tenant workspace"
+  },
+  {
+   "full_name": "zeynelvardar/hotel-qr-crm",
+   "url": "https://github.com/zeynelvardar/hotel-qr-crm",
+   "description": "Production-grade Multi-Tenant Real-Time CRM for hospitality. Features app-less QR onboarding, Django Channels & Redis WebSockets, strict schema-level data isolation, and self-hosted AI translation. Built with Docker, DRF, and event-driven Vanilla JS architecture.",
+   "stars": 0,
+   "pushed_at": "2026-12-20T23:51:15Z",
+   "license": null,
+   "license_note": "no detectable license (all rights reserved by default)",
+   "score": 0.748,
+   "confidence": 1.0,
+   "excluded": [
+    "license: no detectable license (all rights reserved by default)"
+   ],
+   "language": "Python",
+   "query": "tenant onboarding self-hosted"
+  },
+  {
+   "full_name": "mikeshu2001/newsparser-public",
+   "url": "https://github.com/mikeshu2001/newsparser-public",
+   "description": "Universal self-hosted AI news aggregator: multi-tenant Telegram workspaces, BYOK OpenRouter, editorial moderation flow",
+   "stars": 7,
+   "pushed_at": "2026-07-06T18:40:41Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.724,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "Python",
+   "query": "multi tenant workspace"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

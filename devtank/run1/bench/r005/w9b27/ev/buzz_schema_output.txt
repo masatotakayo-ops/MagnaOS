@@ -1,0 +1,35 @@
+buzz commit 82f5941
+migrations applied=167 failed=0
+T1 person and owned agent
+T2 private channel with person owner and agent bot
+ display_name | role  | is_agent 
+--------------+-------+----------
+ agent        | bot   | t
+ person       | owner | f
+(2 rows)
+
+T3 remove agent
+ active_members 
+----------------
+              1
+(1 row)
+
+T4 unknown role must fail
+ERROR:  invalid input value for enum member_role: "superuser"
+LINE 1: UPDATE channel_members SET role='superuser' WHERE pubkey=dec...
+                                        ^
+T5 31-byte identity key must fail
+ERROR:  new row for relation "users" violates check constraint "chk_users_pubkey_len"
+DETAIL:  Failing row contains (11111111-1111-1111-1111-111111111111, \xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc, null, null, null, null, null, null, null, 2026-12-25 23:50:49.460355+00, 2026-12-25 23:50:49.460355+00, null, null, null, anyone).
+T6 owner key absent from that community: accepted, latest schema has no foreign key (migration 0102)
+ orphan_agent_rows 
+-------------------
+                 1
+(1 row)
+
+T7 the group channel type exists in the database, people-only is enforced by relay code (groups.rs:331)
+               enum_range                
+-----------------------------------------
+ {stream,forum,dm,workflow,system,group}
+(1 row)
+

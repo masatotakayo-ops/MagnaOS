@@ -1,22 +1,22 @@
 [
  {
-  "line": "A 'held by component X' label is a claim: check the field or route for each item, not the component for the group; mockup source labels were often wrong.",
-  "from": "E0016"
+  "line": "A source route is not a shipped route: check the published build's version and probe each cited path before calling it run-ready.",
+  "from": "E0022"
  },
  {
-  "line": "Before writing AURORA code for an admin feature, search the component's published API for whole subsystems (Keycloak authorization services held the permission matrix).",
-  "from": "E0016"
+  "line": "Check the field, route, and behaviour item by item; a component-level 'held by' label often fails on the running binary.",
+  "from": "E0021"
  },
  {
-  "line": "Before calling a row missing, grep the service's own handler doc comments, not only feature words.",
-  "from": "E0003"
- },
- {
-  "line": "A dependency is only 'hard' after you remove it and run; check the resolver override and import failure separately.",
+  "line": "A dependency is only hard after you run without it: stand in a stub (socket, service) and see what still works.",
   "from": "E0009"
  },
  {
-  "line": "Licence rows: read every compose and chart image tag and resolve floating tags by digest.",
-  "from": "E0015"
+  "line": "Before calling a row missing, read the service's own handler code, not only feature words.",
+  "from": "E0003"
+ },
+ {
+  "line": "Before writing AURORA code for an admin feature, search the component's published API for whole subsystems.",
+  "from": "E0016"
  }
 ]

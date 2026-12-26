@@ -1,0 +1,2 @@
+MASTER.md: append notes.tsv texts to the ten rows, statuses unchanged
+ev/release_run/: add run.sh, inner.sh, probe.py, fakedocker.py, routes.py, rows.py, base_E0022.md, out/ (release run evidence)

@@ -1,0 +1,9 @@
+caught  route removed (updates)
+caught  acting line commented out (updates)
+caught  acting call replaced by todo (terminal)
+caught  acting line in block comment (backups)
+caught  handler rewired (store)
+missed  acting line in dead branch (updates)
+missed  early return before acting line (mcp)
+as expected
+planted=7 caught=5 missed=2

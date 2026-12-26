@@ -1,0 +1,7 @@
+2026-12-26T00:44:00.074266Z  WARN cloudd::store: создан новый мастер-ключ /mnt/state/age.key — сделайте офлайн-копию
+2026-12-26T00:44:00.075201Z  INFO cloudd: cloudd слушает http://127.0.0.1:7100
+2026-12-26T00:44:00.205750Z  INFO cloudd::store: записан probe/a.txt kind="files" subject="apps"
+2026-12-26T00:44:00.206943Z  WARN cloudd::api: api error 500: incus GET /1.0/networks/net-demo: client error (Connect): No such file or directory (os error 2)
+2026-12-26T00:44:00.206957Z ERROR tower_http::trace::on_failure: response failed classification=Status code: 500 Internal Server Error latency=0 ms
+2026-12-26T00:44:00.208903Z  WARN cloudd::api: api error 500: zfs snapshot -r tank/core@cloudos-manual-20261226-004400: No such file or directory (os error 2)
+2026-12-26T00:44:00.208915Z ERROR tower_http::trace::on_failure: response failed classification=Status code: 500 Internal Server Error latency=0 ms

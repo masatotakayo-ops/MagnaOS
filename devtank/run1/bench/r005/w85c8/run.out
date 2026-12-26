@@ -1,0 +1,19 @@
+hasIde p1=true p2=false
+wm.open ws:p1:code-server https://h:8444/@admin/p1.main/apps/code-server/
+opened=1
+vscode: covered
+  declare AgentVerse-OS/templates/incus/main.tf:207
+  deliver AgentVerse-OS/bootstrap/install.sh:536
+  list    AgentVerse-OS/cloudd/src/service.rs:613
+  act     AgentVerse-OS/desktop/src/lib/Agents.svelte:149
+wall: partial missing piece built by AURORA Workforce service
+  list    NOCA/internal/vmdashboard/server.go:197
+deskagent: partial missing piece built by AURORA Device Bridge
+  declare freefall/src/freefall/mcp/__init__.py:188
+  declare skyfall/swift/Sources/SkyfallSession/AgentLink.swift:19
+7/7
+round 3 proof: caught=5 missed=2
+LICENCE FACTS=88 UNSUPPORTED=0 rule lines=1 supporting citations=70
+planted defects caught 6/6
+LINT rows=55 features=55 covered=11 partial=29 missing=15 errors=0
+GAPS covered=11 partial=29 missing=15 unsearched=0

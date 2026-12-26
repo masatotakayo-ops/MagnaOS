@@ -13,6 +13,7 @@ Usage:
       every probe matches some file under ROOT, partial when some match, missing when none do.
   --roots A,B  extra folders (for example the shared bench clones) that evidence and source paths
       may be relative to; a trailing :line is ignored when checking a path exists.
+  --strict  a covered row needs EVERY cited path to resolve, not just one.
   --reuse DIR  a feature marked missing (or partial) with no DIR/<id>.json from reusecheck.py is
       reported as "unsearched": nothing may be called missing until reuse-first looked for it.
 Exit code: 0 always; the counts are on the last line as GAPS covered=N partial=N missing=N.
@@ -32,6 +33,7 @@ def table_rows(md):
     return rows
 
 ROOTS = []
+STRICT = False
 
 def matrix(features, path):
     base = os.path.dirname(os.path.abspath(path))
@@ -49,7 +51,9 @@ def matrix(features, path):
         src = (r.get('source') or '').strip('` ')
         if st == 'covered':
             paths = [re.sub(r':\d+(-\d+)?$', '', p) for p in re.split(r'[ ,;]+', ev + ' ' + src) if p]
-            ok = any(p.startswith('http') or any(os.path.exists(os.path.join(b, p)) for b in [base] + ROOTS) for p in paths)
+            res_ = [p.startswith('http') or any(os.path.exists(os.path.join(b, p)) for b in [base] + ROOTS) for p in paths]
+            ok = all(res_) if STRICT and res_ else any(res_)
+            if STRICT and res_ and not all(res_): ev = (ev or '') + ' (' + str(res_.count(False)) + ' cited paths do not resolve)'
             if not ok: st, ev = 'partial', (ev or 'no evidence') + ' (evidence not found)'
         out.append((f, st, ev))
     return out
@@ -85,6 +89,8 @@ def code(features, root):
 def main():
     if len(sys.argv) < 4 or sys.argv[1] not in ('matrix', 'code'):
         print(__doc__); return
+    global STRICT
+    STRICT = '--strict' in sys.argv
     if '--roots' in sys.argv: ROOTS.extend(sys.argv[sys.argv.index('--roots') + 1].split(','))
     features = json.load(open(sys.argv[2], encoding='utf-8'))
     res = matrix(features, sys.argv[3]) if sys.argv[1] == 'matrix' else code(features, sys.argv[3])

@@ -1,0 +1,614 @@
+[
+ {
+  "name": "agentverse-os",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/AgentVerse-OS/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "noca",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "openshell",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/OpenShell/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "freefall",
+  "licence": "MIT",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/freefall/LICENSE",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "skyfall",
+  "licence": "MIT",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/skyfall/LICENSE",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "hover",
+  "licence": "MIT",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/hover/LICENSE",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "buzz",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/buzz/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "livekit-server",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/livekit/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "livekit-agents",
+  "licence": "Apache-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/agents/LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "livekit-local-inference",
+  "licence": "Apache-2.0 AND LicenseRef-LiveKit-Model",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r004/w40d2/ev/upstream/livekit-local-inference.json",
+  "pattern": "LicenseRef-LiveKit-Model"
+ },
+ {
+  "name": "tauri",
+  "licence": "MIT OR Apache-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/tauri/LICENSE-MIT",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "keycloak",
+  "licence": "Apache-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r004/w40d2/ev/upstream/keycloak.LICENSE",
+  "pattern": "Apache License"
+ },
+ {
+  "name": "coder",
+  "licence": "AGPL-3.0",
+  "mode": "service",
+  "distributed": false,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r004/w40d2/ev/upstream/coder.LICENSE",
+  "pattern": "AFFERO GENERAL PUBLIC"
+ },
+ {
+  "name": "komodo",
+  "licence": "GPL-3.0",
+  "mode": "service",
+  "distributed": false,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r004/w40d2/ev/upstream/komodo.LICENSE",
+  "pattern": "GNU GENERAL PUBLIC"
+ },
+ {
+  "name": "noca-novnc",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": true,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/THIRD_PARTY_DEPENDENCIES.csv",
+  "pattern": "noVNC.*MPL-2\\.0"
+ },
+ {
+  "name": "noca-image-gpl-packages",
+  "licence": "GPL-3.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/THIRD_PARTY_DEPENDENCIES.csv",
+  "pattern": "^bash,.*GPL-3\\.0"
+ },
+ {
+  "name": "skyfall-espeak-data",
+  "licence": "GPL-3.0",
+  "mode": "service",
+  "distributed": false,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/skyfall/THIRD_PARTY_NOTICES.md",
+  "pattern": "eSpeak NG.*GPL-3\\.0"
+ },
+ {
+  "name": "agents-ui-elkjs",
+  "licence": "EPL-2.0 OR GPL-3.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/AgentVerse-OS/agents/ui/package-lock.json",
+  "pattern": "EPL-2\\.0 OR GPL-3\\.0"
+ },
+ {
+  "name": "store-n8n",
+  "licence": "LicenseRef-SustainableUse",
+  "mode": "host",
+  "distributed": false,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r004/w40d2/ev/upstream/n8n.LICENSE",
+  "pattern": "Sustainable Use License"
+ },
+ {
+  "name": "buzz-silo",
+  "licence": "AGPL-3.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r004/w40d2/upstream/silo.LICENSE",
+  "pattern": "GNU AFFERO"
+ },
+ {
+  "name": "silero-vad",
+  "licence": "MIT",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r004/w40d2/upstream/silero-vad.LICENSE",
+  "pattern": "MIT License"
+ },
+ {
+  "name": "buzz-redis-7.4",
+  "licence": "LicenseRef-RSALv2 OR SSPL-1.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r004/w40d2/upstream/redis-7.4.LICENSE.txt",
+  "pattern": "Redis"
+ },
+ {
+  "name": "noca-mouseinfo-0.1.3",
+  "licence": "GPL-3.0-or-later",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/controllers/scripts/stage_package.py",
+  "pattern": "\"mouseinfo\", \"0\\.1\\.3\"\\): \\(\"GPL-3\\.0-or-later\""
+ },
+ {
+  "name": "noca-image-libreadline",
+  "licence": "GPL-3.0-or-later",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/agent/compliance/COPYLEFT_USAGE.md",
+  "pattern": "libreadline8t64 8\\.2 \\| GPL-3\\.0-or-later"
+ },
+ {
+  "name": "noca-service-archives",
+  "licence": "LicenseRef-outbound-not-established",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/tmp/claude-0/s/810509977660/bench/NOCA/third_party/inventories/controllers/FULL_RELEASE_REVIEW.md",
+  "pattern": "does not establish the outbound terms"
+ },
+ {
+  "name": "buzz-voice-espeak-ng (static, via sherpa-onnx-sys)",
+  "licence": "GPL-3.0-or-later",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/upstream/sherpa-onnx-sys-1.13.4.build.rs",
+  "pattern": "^    \"espeak-ng\","
+ },
+ {
+  "name": "AgentVerse:cargo:ece@2.4.2",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:ece@2\\.4\\.2\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "AgentVerse:npm:elkjs@0.12.1",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:elkjs@0\\.12\\.1\\|EPL\\-2\\.0\\ OR\\ GPL\\-3\\.0\\-or\\-later\\|"
+ },
+ {
+  "name": "Buzz:cargo:attohttpc@0.30.1",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:attohttpc@0\\.30\\.1\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:minidom@0.16.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:minidom@0\\.16\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:option-ext@0.2.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:option\\-ext@0\\.2\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-bundle-flac@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-bundle\\-flac@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-bundle-mp3@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-bundle\\-mp3@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-codec-aac@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-codec\\-aac@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-codec-alac@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-codec\\-alac@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-codec-pcm@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-codec\\-pcm@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-codec-vorbis@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-codec\\-vorbis@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-core@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-core@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-format-isomp4@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-format\\-isomp4@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-format-ogg@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-format\\-ogg@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-format-riff@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-format\\-riff@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-metadata@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-metadata@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:cargo:symphonia-utils-xiph@0.5.5",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:symphonia\\-utils\\-xiph@0\\.5\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-android-arm64@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-android\\-arm64@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-darwin-arm64@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-darwin\\-arm64@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-darwin-x64@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-darwin\\-x64@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-freebsd-x64@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-freebsd\\-x64@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-linux-arm-gnueabihf@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-linux\\-arm\\-gnueabihf@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-linux-arm64-gnu@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-linux\\-arm64\\-gnu@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-linux-arm64-musl@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-linux\\-arm64\\-musl@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-linux-x64-gnu@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-linux\\-x64\\-gnu@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-linux-x64-musl@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-linux\\-x64\\-musl@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-win32-arm64-msvc@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-win32\\-arm64\\-msvc@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Buzz:npm:lightningcss-win32-x64-msvc@1.32.0",
+  "licence": "MPL-2.0",
+  "mode": "service",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "npm:lightningcss\\-win32\\-x64\\-msvc@1\\.32\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:colored@2.2.0",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:colored@2\\.2\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:colored@3.1.1",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:colored@3\\.1\\.1\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:cssparser@0.29.6",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:cssparser@0\\.29\\.6\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:cssparser@0.38.0",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:cssparser@0\\.38\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:cssparser-macros@0.6.1",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:cssparser\\-macros@0\\.6\\.1\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:cssparser-macros@0.7.0",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:cssparser\\-macros@0\\.7\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:dtoa-short@0.3.5",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:dtoa\\-short@0\\.3\\.5\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:freedesktop_entry_parser@2.0.1",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:freedesktop_entry_parser@2\\.0\\.1\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:option-ext@0.2.0",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:option\\-ext@0\\.2\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:selectors@0.24.0",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:selectors@0\\.24\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:selectors@0.41.0",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:selectors@0\\.41\\.0\\|MPL\\-2\\.0\\|"
+ },
+ {
+  "name": "Tauri:cargo:x509-certificate@0.25.0",
+  "licence": "MPL-2.0",
+  "mode": "linked",
+  "distributed": true,
+  "modified": false,
+  "evidence": "/home/user/MagnaOS/devtank/run1/bench/r005/wd40c/licence_evidence.tsv",
+  "pattern": "cargo:x509\\-certificate@0\\.25\\.0\\|MPL\\-2\\.0\\|"
+ }
+]

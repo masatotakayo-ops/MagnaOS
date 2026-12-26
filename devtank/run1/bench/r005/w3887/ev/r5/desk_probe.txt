@@ -1,0 +1,16 @@
+skyfall tools/list (source, not run here): ['look', 'click', 'type', 'press', 'scroll', 'drag', 'open', 'screenshot', 'stop']
+ok   skyfall contract == listed tools
+ok   skyfall socket enum == listed + connect
+ok   planted tenth tool is caught
+freefall tools/list (run here): {"freefall_observe": [], "freefall_run_task": ["decider", "mode", "provider", "text"], "freefall_task_status": ["id"], "freefall_tasks": [], "freefall_act": ["lines"], "freefall_point": ["instruction"], "freefall_decide": ["questions"], "freefall_stop": [], "freefall_set_mode": ["mode"]}
+ok   freefall contract == live tools
+ok   11 refused calls reach the app 0 times reached=0
+ok   5 allowed calls arrive unchanged
+direct socket reply: {'value': {'task_id': 7}} app calls: [('run_task', {'text': 'email the report', 'mode': None, 'provider': None, 'decider': None}), ('run_task', {'text': 'email the report'})]
+ok   bypass: same-user process starts a planner task without the relay
+Freefall's own parser accepts as an act line: point "Click the Send button" -> point
+Freefall's own parser accepts as an act line: task add "email the report" -> task
+ok   step verbs are real parser verbs
+parser verbs: 36 forwarded: 9 plus 3 element forms
+FAILS: []
+exit=0

@@ -1,0 +1,54 @@
+{
+ "cell": "c001",
+ "round": 5,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Test a checker on planted defects, confirm the unplanted copy first, and state misses beside the count.",
+   "from": "E0001"
+  },
+  {
+   "line": "A licence or name in metadata is a label; read the file or build script that actually acts before trusting it.",
+   "from": "E0007"
+  },
+  {
+   "line": "Ask what a part pulls in when built: the binary it downloads can differ from the manifest that names it.",
+   "from": "E0013"
+  },
+  {
+   "line": "Before writing 'unknown' or 'none', try every other source: registry, licence file, repository, lock file.",
+   "from": "E0019"
+  },
+  {
+   "line": "A service archive's outbound terms are separate from the project's licence; give it its own bill of materials row.",
+   "from": "E0020"
+  }
+ ],
+ "read": [
+  "E0022",
+  "E0020",
+  "E0015",
+  "E0011"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "4662 packages scanned: crate labels hide GPL espeak-ng in buzz-voice",
+   "statement": "All 4662 distinct packages (2831 shipped) in the 10 Cargo, npm and pnpm lock files of AgentVerse, Buzz and Tauri have no GPL, AGPL, restricted or unknown licence after 5 licence files were read (42 shipped are weak copyleft), but buzz-voice's sherpa-onnx-sys statically links GPL-3.0 espeak-ng by default (build script, not built here); no Buzz crate depends on buzz-voice and AURORA must not link it. The single bill of materials with NOCA's MouseInfo, Readline and service archives gives BLOCKED=2 of 68 rows stock and 1 with the Redis override; E0022's master said redis only.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/wd40c/run.sh",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/wd40c/run.sh (about 25 s, offline from cached registry answers; 8 of 8 plants, lint 92 licence facts 0 unsupported, matrix 10, 30, 15). Licences rest on deps.dev and registry records (git crates on repository-level licence); Go, Python, NOCA and OpenShell locks and other sys-crate native code not scanned; npm dev packages that a bundler ships are counted as dev."
+   },
+   "builds_on": [
+    "E0022",
+    "E0020",
+    "E0015"
+   ],
+   "challenges": [
+    "E0022"
+   ]
+  }
+ ],
+ "note": "Slot 3 done; merger: run bench/r005/wd40c/master.py on the merged master. Next: scan native code of other sys crates (ort, mesh-llm, skippy) and Go."
+}

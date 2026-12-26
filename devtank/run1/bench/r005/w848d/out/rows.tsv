@@ -1,0 +1,41 @@
+id	status	cited_routes	in_release	absent	absent_paths
+ask	partial	3	0	3	/agents/api/chat /agents/api/chats/{id}/messages /api/projects/{name}/sessions/{id}/prompt
+inbox	missing	2	0	2	/agents/api/inbox /api/projects/{name}/mcp
+decide	partial	2	0	2	/agents/api/inbox /api/projects/{name}/sessions/{id}/permission
+artifacts	missing	3	2	1	/api/projects/{name}/fs/file
+agents	partial	1	0	1	/agents/api/agents
+calendar	missing	1	0	1	/api/projects/{name}/mcp
+activity	partial	2	1	1	/agents/api/runs
+projects	covered	1	1	0	
+files	covered	3	2	1	/api/projects/{name}/fs
+terminal	covered	1	0	1	/api/projects/{name}/ptys/{id}/ws
+engines	partial	2	0	2	/api/projects/{name}/engines /api/llm/routes
+mcp	covered	2	0	2	/agents/api/skills /api/projects/{name}/mcp
+store	covered	1	1	0	
+gate	covered	1	1	0	
+opcap	missing	2	2	0	
+flows	covered	3	0	3	/agents/api/routines /agents/api/routines/{id}/run /agents/api/hooks/{token}
+evolve	partial	2	0	2	/agents/api/skills/{name}/accept /agents/api/runs
+ledger	partial	3	0	3	/api/projects/{name}/sessions/{id}/events /api/usage/record /api/usage/export.csv
+budgets	partial	3	0	3	/api/usage/record /api/agents/budgets /api/agents/budgets/state
+autonomy	missing	2	0	2	/api/projects/{name}/sessions/{id}/permission /api/agents/policy
+safety	partial	1	0	1	/api/projects/{name}/sessions/{id}/permission
+voice	partial	2	0	2	/agents/api/voice/speak /agents/api/voice/transcribe
+settings	missing	3	2	1	/agents/api/settings
+setup	partial	3	3	0	
+compliance	partial	1	0	1	/api/usage/export.csv
+integrations	missing	1	0	1	/api/projects/{name}/mcp
+passwords	partial	3	2	1	/api/api/internal/secrets/{scope}/{key}
+updates	covered	2	2	0	
+backups	covered	2	2	0	
+channels	partial	2	0	2	/agents/api/notify/channels /agents/api/notify/channels/{id}/test
+devices	partial	1	0	1	/agents/api/push/subscribe
+network	partial	1	1	0	
+airgap	partial	1	1	0	
+desktops	missing	2	1	1	/api/agents/layout
+widgets	partial	1	1	0	
+scapes	missing	1	1	0	
+fidelity	missing	2	1	1	/agents/api/core/{*path}
+operability	missing	2	1	1	/api/projects/{name}/mcp
+search	partial	2	0	2	/agents/api/search /api/projects/{name}/search
+models	partial	2	0	2	/api/llm/routes /api/llm/routes/{id}/chat

@@ -1,0 +1,1 @@
+MASTER.md: changed, absolute clone paths (on a merged master run: python3 absolutize.py IN.md MASTER.md)

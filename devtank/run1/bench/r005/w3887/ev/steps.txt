@@ -1,0 +1,7 @@
+base E0022: LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0 ; licence facts 89, unsupported 0
+E0019 tool lists: LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0 ; licence facts 89, unsupported 0
+E0021 settings split: LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0 ; licence facts 89, unsupported 0
+E0023 closed tool list: LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0 ; licence facts 89, unsupported 0
+E0024 Device Bridge and row re-check: LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0 ; licence facts 89, unsupported 0
+E0020 NOCA archives: LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0 ; licence facts 141, unsupported 0
+sections carried in: LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0 ; licence facts 141, unsupported 0

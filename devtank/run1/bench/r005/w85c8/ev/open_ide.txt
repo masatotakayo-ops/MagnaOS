@@ -1,0 +1,3 @@
+hasIde p1=true p2=false
+wm.open ws:p1:code-server https://h:8444/@admin/p1.main/apps/code-server/
+opened=1

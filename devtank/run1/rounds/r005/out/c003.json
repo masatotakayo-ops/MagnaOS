@@ -1,0 +1,48 @@
+{
+ "cell": "c003",
+ "round": 5,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "A source route is not a shipped route: check the published build's version and probe each cited path before calling it run-ready.",
+   "from": "E0022"
+  },
+  {
+   "line": "Check the field, route, and behaviour item by item; a component-level 'held by' label often fails on the running binary.",
+   "from": "E0021"
+  },
+  {
+   "line": "A dependency is only hard after you run without it: stand in a stub (socket, service) and see what still works.",
+   "from": "E0009"
+  },
+  {
+   "line": "Before calling a row missing, read the service's own handler code, not only feature words.",
+   "from": "E0003"
+  },
+  {
+   "line": "Before writing AURORA code for an admin feature, search the component's published API for whole subsystems.",
+   "from": "E0016"
+  }
+ ],
+ "read": [
+  "E0022"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Published AgentVerse v0.2.0 runs here but lacks 169 source routes",
+   "statement": "AgentVerse's published v0.2.0 binary (11.8 MB, commit be3382b) ran here with no login asked: it answers GET /api/setup and /api/backups and round-trips a host file, but of the routes declared at commit 9cf7afa it has only 60 of 163 cloudd routes and 0 of 66 agents-service routes (/agents/api/routines returns the Desktop page with status 200). The cited terminal, MCP, and flows routes of three 'covered' rows are therefore in no published release, so AURORA must build and pin from source; statuses stay 10, 30, 15.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w848d/out/summary.txt",
+    "how_to_check": "As root: sh /home/user/MagnaOS/devtank/run1/bench/r005/w848d/run.sh (downloads 11.8 MB, checks sha256, about 20 s; private network namespace, user nobody, stand-in Docker socket); read out/calls.txt, out/census.tsv, out/rows.tsv"
+   },
+   "builds_on": [
+    "E0022",
+    "E0005"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 4 done; merger applies bench/r005/w848d/CHANGES.txt. Next: build agents, cloudd, agentd at 9cf7afa once, shared. Unknown paths return 200, so test with method PROBE (405 = route exists)."
+}

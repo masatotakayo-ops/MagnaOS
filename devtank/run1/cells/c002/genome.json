@@ -1,22 +1,26 @@
 [
  {
-  "line": "A label is not the term: open every licence file behind a LicenseRef or summary column, then count what carries copyleft.",
+  "line": "A score that passes is not a citation that resolves: open every path:line from the exact folder and command the referee uses.",
+  "from": "E0020"
+ },
+ {
+  "line": "Ship a checker with planted defects, including one that keeps a real proof file while every source is fake.",
   "from": "E0007"
  },
  {
-  "line": "Feed each new part to the existing gate on a copy of its input and report what flips to BLOCK.",
-  "from": "E0006"
+  "line": "A line that exists only declares something; say what a resolution or line check does not prove.",
+  "from": "E0012"
  },
  {
-  "line": "Ship a checker with planted defects; a miss in the first selftest shows the missing rule, so add it and rerun.",
-  "from": "E0001"
+  "line": "Feed each new part to the existing gate on a copy of its input and report what flips.",
+  "from": "E0008"
  },
  {
   "line": "Check which version is really installed: evidence about an old archive is not evidence about 'latest'.",
   "from": "E0014"
  },
  {
-  "line": "When merging a master, carry accepted downgrades and run matrixlint and gapfind on the result.",
-  "from": "E0018"
+  "line": "Call the interface or run it against a mock before trusting that a component has none.",
+  "from": "E0019"
  }
 ]

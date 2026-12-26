@@ -1,0 +1,1 @@
+MASTER.md (section 4 only, apply with: python3 bench/r005/wd40c/master.py MASTER.md MASTER.md) : transitive licences added

@@ -1,0 +1,31 @@
+{
+ "core_operations": 191,
+ "core_paths": 161,
+ "openapi_listed_operations": 33,
+ "agents_operations": 79,
+ "internal_operations": 3,
+ "min_role_counts": {
+  "viewer": 74,
+  "admin": 109,
+  "guest": 4,
+  "member": 82
+ },
+ "store_apps_on_host_network": 45,
+ "facts": {
+  "no_authorization": "cloudd/src/api.rs:3",
+  "core_upstream_env": "cloudd/src/config.rs:135",
+  "agents_upstream_env": "cloudd/src/config.rs:136",
+  "pinned_used_as_given": "cloudd/src/config.rs:154",
+  "edge_config_owned_by_cloudd": "cloudd/src/service.rs:1456",
+  "relay_route": "agents/src/main.rs:177",
+  "apps_bypass_cloudd": "cloudd/src/caddy.rs:198",
+  "license": "README.md:323",
+  "openapi": "cloudd/src/api.rs:298"
+ },
+ "rust_lines": {
+  "cloudd": 16573,
+  "agents": 10360,
+  "agentd": 8755
+ }
+}
+CONTRACT OK: all routes classified, deny by default, relay equivalent

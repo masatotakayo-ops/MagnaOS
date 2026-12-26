@@ -1,0 +1,11 @@
+id	append_to_row_note
+files	Run here on the published v0.2.0 binary (commit be3382b): host-root mkdir, write, read, and list; project files not run.
+backups	Run here on v0.2.0: GET /api/backups answers; snapshot fails without ZFS; no restore was run.
+updates	Run here on v0.2.0: GET /api/updates answers; apply and rollback routes exist and were not run.
+store	Run here on v0.2.0: GET /api/apps lists the 6 packaged apps; install not run.
+projects	Run here on v0.2.0: POST /api/projects records the project, then returns 500 without Incus.
+setup	Run here on v0.2.0: GET /api/setup answers.
+settings	Run here on v0.2.0: desktop settings GET and PUT; this release replaces the whole document, while commit 9cf7afa merges by top-level key.
+terminal	The cited route is not in the published v0.2.0 binary; needs a build from commit 9cf7afa.
+mcp	The cited routes are not in the published v0.2.0 binary; needs a build from commit 9cf7afa.
+flows	The routines service is not in the published v0.2.0 binary; needs a build from commit 9cf7afa.

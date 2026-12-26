@@ -1,0 +1,191 @@
+$ GET /api/status
+  200 application/json 674 bytes
+  {"edge_host":"bench.invalid","edge_alt_hosts":[],"coder_url":"https://bench.invalid:8444","coder_user":"admin@cloudos.local","coder_password_set":false,"components":[{"name":"docker","status":"error","detail":"Docker responded with status code 404: no docker on this bench"},{"name":"incus","status":"error","detail":"incus GET /1.0"},{"name":"coder","status":"error","detail":"error sending request 
+
+$ GET /api/setup
+  200 application/json 763 bytes
+  {"done":false,"tailscale":{"installed":false,"state":"Missing","auth_url":null,"dns_name":null,"ips":[],"tailnet":null,"magic_dns":false,"https_certs":false,"cert_domains":[],"health":[],"version":null,"error":null},"edge":{"host":"bench.invalid","alt_hosts":[],"tls_internal":true,"matches_tailscale":false,"reachable":false,"dns_ok":false,"cert_ok":null,"error":"error sending request for url (http
+
+$ GET /api/settings/desktop
+  200 application/json 2 bytes
+  {}
+
+$ GET /api/projects
+  200 application/json 2 bytes
+  []
+
+$ GET /api/events
+  200 application/json 2 bytes
+  []
+
+$ GET /api/monitor
+  200 application/json 339 bytes
+  {"host":{"at":"2026-12-26T00:44:00.074788371Z","cpu_pct":12.14172,"mem_used":1064075264,"mem_total":16868503552,"load1":0.94,"load5":0.51,"load15":0.52,"uptime_s":4959},"disks":[{"mount":"/","total":270553174016,"avail":49231020032,"fs":"ext4"}],"containers":[],"instances":[],"history_cpu":[12.14172],"history_mem":[1064075264],"cores":4}
+
+$ GET /api/updates
+  200 application/json 348 bytes
+  {"system":{"version":"0.2.0","build":"20260912-be3382b","arch":"x86_64","binary":"/mnt/cloudd","channel_url":null,"latest":null,"available":false,"check_error":null,"checked_at":null,"packages":[],"can_rollback":false,"prev_version":null,"last_applied":null},"apps":[],"components":[],"catalog":{"importing":false,"manifests":6,"last_import":null}}
+
+$ GET /api/usage
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi
+
+$ GET /api/agents
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi
+
+$ GET /api/accounts
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi
+
+$ GET /api/agents/budgets
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi
+
+$ GET /api/hosts
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi
+
+$ GET /api/openapi.json
+  200 application/json 31194 bytes
+  {"openapi":"3.1.0","info":{"title":"Cloud OS · cloudd API","description":"Cloud OS core: projects, workspaces (Coder → Incus), apps (App Runtime), grants (gate), routes (Caddy)","license":{"name":"Apache-2.0","identifier":"Apache-2.0"},"version":"0.1.0"},"paths":{"/api/apps":{"get":{"tags":[],"operationId":"list_apps","responses":{"200":{"description":"","content":{"application/json":{"schema":
+
+$ GET /api/backups
+  200 application/json 294 bytes
+  {"config":{"enabled":false,"hourly":24,"daily":7,"weekly":4,"restic":true,"restic_keep_daily":7,"restic_keep_weekly":4,"restic_keep_monthly":6,"remote":""},"datasets":[],"restic_installed":false,"restic_repo":"/srv/backups/restic","restic_snapshots":0,"restic_size":0,"last":{},"running":false}
+
+$ GET /agents/api/routines
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi
+
+$ GET /agents/api/inbox
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi
+
+$ PUT /api/settings/desktop  body={"appearance": {"theme": "dark"}}
+  200 application/json 31 bytes
+  {"appearance":{"theme":"dark"}}
+
+$ PUT /api/settings/desktop  body={"widgets": [1]}
+  200 application/json 15 bytes
+  {"widgets":[1]}
+
+$ GET /api/settings/desktop
+  200 application/json 15 bytes
+  {"widgets":[1]}
+
+$ GET /api/apps
+  200 application/json 18183 bytes
+  [{"name":"dozzle","manifest":{"schema":1,"name":"dozzle","title":"Dozzle","description":"Live logs of Docker containers","i18n":{"es":{"description":"Registros en vivo de los contenedores Docker"},"ru":{"description":"Живые логи Docker-контейнеров"},"uk":{"description":"Живі логи Docker-контейнерів"}},"icon":"📜","type":"app","compose":"./compose.yaml","pro
+
+$ GET /api/files/roots
+  200 application/json 163 bytes
+  [{"id":"apps","title":"Данные приложений (tank/apps)","kind":"host"},{"id":"store","title":"Store: манифесты и overrides","kind":"host"}]
+
+$ POST /api/files/apps/mkdir?path=probe
+  204  0 bytes
+  
+
+$ PUT /api/files/apps/write?path=probe/a.txt  body={"content": "hello"}
+  204  0 bytes
+  
+
+$ GET /api/files/apps/read?path=probe/a.txt
+  200 text/plain 5 bytes
+  hello
+
+$ GET /api/files/apps/list?path=probe
+  200 application/json 135 bytes
+  {"root":"apps","path":"probe","entries":[{"name":"a.txt","dir":false,"size":5,"modified":"2026-12-26T00:44:00.20465862Z","text":true}]}
+
+$ POST /api/projects  body={"schema": 1, "project": "demo", "workspace": {"runtime": "incus"}, "agents": ["claude-code"], "capabilities": []}
+  500 application/json 108 bytes
+  {"error":"incus GET /1.0/networks/net-demo: client error (Connect): No such file or directory (os error 2)"}
+
+$ GET /api/projects
+  200 application/json 394 bytes
+  [{"name":"demo","spec":{"schema":1,"project":"demo","workspace":{"runtime":"incus","cpu":2,"memory":"4GiB","home":"50GiB","image":null},"agents":["claude-code"],"capabilities":[]},"network":"net-demo","subnet":"10.77.1.0/24","gate":{"name":"gate-demo","status":"missing","detail":"10.77.1.250"},"workspace":null,"grants":[],"missing_capabilities":[],"grant_env":{},"available_capabilities":[]}]
+
+$ POST /api/backups/snapshot
+  500 application/json 108 bytes
+  {"error":"zfs snapshot -r tank/core@cloudos-manual-20261226-004400: No such file or directory (os error 2)"}
+
+$ GET /api/projects/demo/mcp
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi
+
+$ GET /api/projects/demo/ptys
+  200 application/octet-stream 6562 bytes
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentVerse OS</title>
+  <meta name="theme-color" content="#121416">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapi

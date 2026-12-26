@@ -1,0 +1,10 @@
+unplanted copy: BLOCKED = 1
+ok   GPL crate in tauri's dependencies (delta 1, expected 1)
+ok   same crate as a dev-dependency (delta 0, expected 0)
+ok   MIT OR GPL is permissive (delta 0, expected 0)
+ok   MIT AND GPL is strong (delta 1, expected 1)
+ok   SSPL deep in Buzz's web tree (delta 1, expected 1)
+ok   unrecorded package in npm lock (delta 1, expected 1)
+ok   AGPL npm in a service: duty, not block (delta 0, expected 0)
+ok   licence file removed from upstream/ (delta 4, expected 4)
+PLANTS 8/8

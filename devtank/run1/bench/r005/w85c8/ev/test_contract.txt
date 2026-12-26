@@ -1,0 +1,8 @@
+OK  vscode: main.tf changed -> unproven
+OK  vscode: install.sh changed -> unproven
+OK  vscode: service.rs changed -> unproven
+OK  vscode: Agents.svelte changed -> unproven
+OK  wall: types.go changed -> covered
+OK  deskagent: transport.rs changed -> covered
+OK  unknown link kind refused
+7/7

@@ -5,3 +5,4 @@ Every choice made for the user: by the user, by the orchestrator when it fixed t
 Format: - [date] [round] question | options | choice | reason | who decided
 
 - [2026-12-25 23:36] [round 1] cell model | strongest for all, mid-size for all | mid-size (sonnet) for cells, strongest for referees and examiner | cost and speed standing order; the method needs one model for all cells; quality guarded by referees and sealed exam | user
+- [2026-12-26 00:48] [round 5] NOCA GPL service archives | legal review; fetch at install; replace NOCA | legal review plus automatic fetch at install, NOCA kept behind the adapter | owner decision | user

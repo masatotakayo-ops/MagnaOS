@@ -1,0 +1,7 @@
+## stock
+BLOCK buzz-redis-7.4            service LicenseRef-RSALv2                        no recorded licence
+BLOCK noca-service-archives     service LicenseRef-outbound-not-established      no recorded licence
+BLOCKED=2
+## override
+BLOCK noca-service-archives     service LicenseRef-outbound-not-established      no recorded licence
+BLOCKED=1

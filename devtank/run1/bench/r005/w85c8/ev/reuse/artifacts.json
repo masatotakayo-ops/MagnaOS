@@ -1,0 +1,167 @@
+{
+ "id": "artifacts",
+ "clones": [
+  "run1/bench/reuse/repos/ether__etherpad"
+ ],
+ "queries": [
+  "collaborative document editor",
+  "office suite self-hosted"
+ ],
+ "fetched": "2026-12-25 23:56",
+ "results": [
+  {
+   "full_name": "ether/etherpad",
+   "url": "https://github.com/ether/etherpad",
+   "description": "Etherpad: A modern really-real-time collaborative document editor.",
+   "stars": 18677,
+   "pushed_at": "2026-12-25T18:58:48Z",
+   "license": "Apache-2.0",
+   "license_note": "permissive",
+   "score": 1.0,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "collaborative document editor"
+  },
+  {
+   "full_name": "suitenumerique/docs",
+   "url": "https://github.com/suitenumerique/docs",
+   "description": "Docs is an open-source text editor: web-native, made for real-time collaboration, cleanly structured documents and sub-documents with full ownership of your data. Built to scale with Django and React.",
+   "stars": 17055,
+   "pushed_at": "2026-12-23T15:58:51Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.996,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "collaborative document editor"
+  },
+  {
+   "full_name": "nyblnet/bento",
+   "url": "https://github.com/nyblnet/bento",
+   "description": "Bento, the office suite that fits in a file",
+   "stars": 5806,
+   "pushed_at": "2026-12-25T21:04:59Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.983,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "office suite self-hosted"
+  },
+  {
+   "full_name": "ONLYOFFICE/Docker-DocumentServer",
+   "url": "https://github.com/ONLYOFFICE/Docker-DocumentServer",
+   "description": "ONLYOFFICE Document Server is an online office suite comprising viewers and editors for texts, spreadsheets and presentations, fully compatible with Office Open XML formats: .docx, .xlsx, .pptx and enabling collaborative editing in real time.",
+   "stars": 2598,
+   "pushed_at": "2026-12-25T23:55:49Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.962,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Shell",
+   "query": "collaborative document editor"
+  },
+  {
+   "full_name": "ONLYOFFICE/DocumentServer",
+   "url": "https://github.com/ONLYOFFICE/DocumentServer",
+   "description": "ONLYOFFICE Docs is a free collaborative online office suite comprising viewers and editors for texts, spreadsheets and presentations, forms and PDF, fully compatible with Office Open XML formats: .docx, .xlsx, .pptx and enabling collaborative editing in real time.",
+   "stars": 7232,
+   "pushed_at": "2026-11-13T11:49:08Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.946,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Shell",
+   "query": "collaborative document editor"
+  },
+  {
+   "full_name": "superdoc/docx-editor",
+   "url": "https://github.com/superdoc/docx-editor",
+   "description": "SuperDoc - DOCX Editor and Agent SDK for reviewing, filling, and editing documents. Fully customizable.",
+   "stars": 1193,
+   "pushed_at": "2026-12-24T22:13:00Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.931,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "TypeScript",
+   "query": "collaborative document editor"
+  },
+  {
+   "full_name": "nemorize/officeflare",
+   "url": "https://github.com/nemorize/officeflare",
+   "description": "A self-deployable office workspace suite built on Cloudflare.",
+   "stars": 18,
+   "pushed_at": "2026-12-16T13:49:54Z",
+   "license": "GPL-3.0",
+   "license_note": "strong copyleft (GPL-3.0): derived work must use the same license",
+   "score": 0.823,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (GPL-3.0): derived work must use the same license"
+   ],
+   "language": "TypeScript",
+   "query": "office suite self-hosted"
+  },
+  {
+   "full_name": "Taloan/dmOffice",
+   "url": "https://github.com/Taloan/dmOffice",
+   "description": "Self-hosted office suite in the browser: mail, calendar, contacts, tasks, notes and files \u2013 with its own CalDAV/CardDAV/WebDAV server, one encrypted database per user. Unraid template and Android app. Website: https://dmoffice.de",
+   "stars": 11,
+   "pushed_at": "2026-12-21T13:32:32Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.803,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "C#",
+   "query": "office suite self-hosted"
+  },
+  {
+   "full_name": "docs-plus/docs.plus",
+   "url": "https://github.com/docs-plus/docs.plus",
+   "description": "Free and open-source real-time collaborative document editor. Hierarchical table of contents, per-heading chat, built on Tiptap, ProseMirror and Yjs.",
+   "stars": 101,
+   "pushed_at": "2026-12-25T15:43:12Z",
+   "license": "MIT",
+   "license_note": "permissive",
+   "score": 0.794,
+   "confidence": 1.0,
+   "excluded": [],
+   "language": "TypeScript",
+   "query": "collaborative document editor"
+  },
+  {
+   "full_name": "vaxjc/rustmail",
+   "url": "https://github.com/vaxjc/rustmail",
+   "description": "Self-hosted mail and office suite in Rust: mail, calendar, meetings, Drive, documents, spreadsheets and presentations on your own server and domain.",
+   "stars": 6,
+   "pushed_at": "2026-12-25T13:09:46Z",
+   "license": "AGPL-3.0",
+   "license_note": "strong copyleft (AGPL-3.0): derived work must use the same license",
+   "score": 0.792,
+   "confidence": 1.0,
+   "excluded": [
+    "license: strong copyleft (AGPL-3.0): derived work must use the same license"
+   ],
+   "language": "Rust",
+   "query": "office suite self-hosted"
+  }
+ ],
+ "blueprints": [],
+ "errors": []
+}

@@ -1,0 +1,22 @@
+SETTINGS 92: held 8, partly 13, AURORA only 71
+  Keycloak: held 5, partly 4
+  AgentVerse: held 3, partly 5
+MOCKUP SOURCE LABELS naming a non-AURORA holder: 56; naming an adopted component: 43, of which not held there: 25
+  other labels (vendors, demo apps, Tailscale not cloned, ElevenLabs not adopted): 13
+  AgentVerse: 10 -> aur.maxag, aur.gate, aur.taint, desk.plant.cloud, desk.finance.cloud, desk.personal.cloud, comm.cal, sys.upnight, sys.cloudgate, updates.auto
+  Freefall: 1 -> agent.desktop.mac
+  Keycloak: 2 -> priv.label, ws.guests
+  LiveKit: 6 -> me.vhold, me.vread, me.vlocal, me.captions, comm.captions, comm.consent
+  NOCA: 1 -> sys.workers
+  Tauri: 5 -> me.motion, me.text, me.contrast, me.ss, me.ssmin
+ABSENT five-question gate (aur.gate is labelled AgentVerse): 0 hits
+ABSENT calendar (comm.cal is labelled AgentVerse): 0 hits
+ABSENT per-desktop cloud switch (desk.*.cloud is labelled AgentVerse): 0 hits
+ABSENT recording consent or captions setting (labelled LiveKit): 0 hits
+APP settings: 433 of 978 store manifests declare at least one (environment variables, written by PUT /api/apps/{name}/settings)
+APP app.graf.ref: store/grafana declares settings []
+APP app.nc.sync: store/nextcloud declares settings ['NEXTCLOUD_ADMIN_USER', 'NEXTCLOUD_ADMIN_PASSWORD']
+APP app.vs.ext: store/code-server declares settings ['CODESERVER_PASSWORD', 'CODESERVER_SUDO_PASSWORD']
+ADMIN pages 13: with a Keycloak call 10, with AgentVerse or Buzz 5, with neither 0
+Keycloak user has manager field: False | authz or licence paths: 22
+CHECKS 59, failed 0

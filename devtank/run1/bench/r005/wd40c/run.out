@@ -1,0 +1,99 @@
+## lock files (entries, of them shipped)
+  380   378  AgentVerse-OS/cloudd/Cargo.lock
+  147   147  AgentVerse-OS/agentd/Cargo.lock
+  371   371  AgentVerse-OS/agents/Cargo.lock
+  409     4  AgentVerse-OS/desktop/package-lock.json
+  524   119  AgentVerse-OS/agents/ui/package-lock.json
+ 1115   878  buzz/Cargo.lock
+  449   272  buzz/pnpm-lock.yaml
+    2     0  buzz/previews/invite-video/package-lock.json
+ 1037  1021  tauri/Cargo.lock
+  944     0  tauri/pnpm-lock.yaml
+## distinct component packages: 4662; shipped: 2831
+## cross-check: 575 have both a lock-file licence and a deps.dev answer; class differs on 0
+## class: shipped / dev only
+  permissive  2789 / 1804
+  weak          42 / 27
+  strong         0 / 0
+  network        0 / 0
+  restricted     0 / 0
+  unknown        0 / 0
+## every non-permissive package
+  SHIP weak     AgentVerse cargo:ece@2.4.2 [MPL-2.0] deps.dev <- web-push@0.11.0 < agents@0.1.0
+  SHIP weak     AgentVerse npm:elkjs@0.12.1 [EPL-2.0 OR GPL-3.0-or-later] deps.dev <- node_modules/elkjs
+  SHIP weak     Buzz       cargo:attohttpc@0.30.1 [MPL-2.0] deps.dev <- aws-creds@0.40.0 < rust-s3@0.38.0 < buzz-media@0.1.0
+  SHIP weak     Buzz       npm:lightningcss@1.32.0 [MPL-2.0] deps.dev <- vite@8.0.16
+  SHIP weak     Buzz       npm:lightningcss-android-arm64@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-darwin-arm64@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-darwin-x64@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-freebsd-x64@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-linux-arm-gnueabihf@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-linux-arm64-gnu@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-linux-arm64-musl@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-linux-x64-gnu@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-linux-x64-musl@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-win32-arm64-msvc@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       npm:lightningcss-win32-x64-msvc@1.32.0 [MPL-2.0] deps.dev <- lightningcss@1.32.0
+  SHIP weak     Buzz       cargo:minidom@0.16.0 [MPL-2.0] deps.dev <- rust-s3@0.38.0 < buzz-media@0.1.0
+  SHIP weak     Buzz       cargo:option-ext@0.2.0 [MPL-2.0] deps.dev <- dirs-sys@0.5.0 < dirs@6.0.0 < buzz-cli@0.1.0
+  SHIP weak     Buzz       cargo:symphonia@0.5.5 [MPL-2.0] deps.dev <- buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-bundle-flac@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-bundle-mp3@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-codec-aac@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-codec-alac@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-codec-pcm@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-codec-vorbis@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-core@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-format-isomp4@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-format-ogg@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-format-riff@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-metadata@0.5.5 [MPL-2.0] deps.dev <- symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Buzz       cargo:symphonia-utils-xiph@0.5.5 [MPL-2.0] deps.dev <- symphonia-bundle-flac@0.5.5 < symphonia@0.5.5 < buzz-voice@0.1.0
+  SHIP weak     Tauri      cargo:colored@2.2.0 [MPL-2.0] deps.dev <- cargo-mobile2@0.23.0 < tauri-cli@2.13.1
+  SHIP weak     Tauri      cargo:colored@3.1.1 [MPL-2.0] deps.dev <- tauri-cli@2.13.1
+  SHIP weak     Tauri      cargo:cssparser@0.29.6 [MPL-2.0] deps.dev <- kuchikiki@0.8.8-speedreader < tauri-utils@2.11.1
+  SHIP weak     Tauri      cargo:cssparser@0.38.0 [MPL-2.0] deps.dev <- dom_query@0.30.0 < tauri-utils@2.11.1
+  SHIP weak     Tauri      cargo:cssparser-macros@0.6.1 [MPL-2.0] deps.dev <- cssparser@0.29.6 < kuchikiki@0.8.8-speedreader < tauri-utils@2.11.1
+  SHIP weak     Tauri      cargo:cssparser-macros@0.7.0 [MPL-2.0] deps.dev <- cssparser@0.38.0 < dom_query@0.30.0 < tauri-utils@2.11.1
+  SHIP weak     Tauri      cargo:dtoa-short@0.3.5 [MPL-2.0] deps.dev <- cssparser@0.38.0 < dom_query@0.30.0 < tauri-utils@2.11.1
+  SHIP weak     Tauri      cargo:freedesktop_entry_parser@2.0.1 [MPL-2.0] deps.dev <- cargo-mobile2@0.23.0 < tauri-cli@2.13.1
+  SHIP weak     Tauri      cargo:option-ext@0.2.0 [MPL-2.0] deps.dev <- dirs-sys@0.5.0 < dirs@7.0.0 < tauri@2.13.1
+  SHIP weak     Tauri      cargo:selectors@0.24.0 [MPL-2.0] deps.dev <- kuchikiki@0.8.8-speedreader < tauri-utils@2.11.1
+  SHIP weak     Tauri      cargo:selectors@0.41.0 [MPL-2.0] deps.dev <- dom_query@0.30.0 < tauri-utils@2.11.1
+  SHIP weak     Tauri      cargo:x509-certificate@0.25.0 [MPL-2.0] deps.dev <- tauri-macos-sign@2.5.0
+  dev  weak     Buzz       cargo:colored@3.1.1 [MPL-2.0] deps.dev <- 
+  dev  weak     Tauri      npm:@img/sharp-libvips-darwin-arm64@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-darwin-x64@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-linux-arm@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-linux-arm64@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-linux-ppc64@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-linux-riscv64@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-linux-s390x@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-linux-x64@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-linuxmusl-arm64@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-libvips-linuxmusl-x64@1.3.5 [LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-wasm32@0.35.6 [Apache-2.0 AND LGPL-3.0-or-later AND MIT] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-win32-arm64@0.35.6 [Apache-2.0 AND LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-win32-ia32@0.35.6 [Apache-2.0 AND LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:@img/sharp-win32-x64@0.35.6 [Apache-2.0 AND LGPL-3.0-or-later] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-android-arm64@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-darwin-arm64@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-darwin-x64@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-freebsd-x64@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-linux-arm-gnueabihf@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-linux-arm64-gnu@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-linux-arm64-musl@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-linux-x64-gnu@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-linux-x64-musl@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-win32-arm64-msvc@1.33.0 [MPL-2.0] deps.dev <- dev tree
+  dev  weak     Tauri      npm:lightningcss-win32-x64-msvc@1.33.0 [MPL-2.0] deps.dev <- dev tree
+## gate stock: 68 rows, BLOCKED=2
+  BLOCK buzz-redis-7.4            service LicenseRef-RSALv2                        needs a vendor licence to ship
+  BLOCK noca-service-archives     service LicenseRef-outbound-not-established      no recorded licence
+  DUTY  buzz-voice-espeak-ng (static, via sherpa-onnx-sys) service GPL-3.0-or-later                         offer source of this part
+## gate override: 68 rows, BLOCKED=1
+  BLOCK noca-service-archives     service LicenseRef-outbound-not-established      no recorded licence
+  DUTY  buzz-voice-espeak-ng (static, via sherpa-onnx-sys) service GPL-3.0-or-later                         offer source of this part
+## Buzz crates that depend on buzz-voice: none
+## if AURORA linked buzz-voice: BLOCK would force AURORA code open

@@ -1,0 +1,29 @@
+{
+ "cell": "c002",
+ "round": 5,
+ "role": "MICRO",
+ "genome": [
+  {"line": "A score that passes is not a citation that resolves: open every path:line from the exact folder and command the referee uses.", "from": "E0020"},
+  {"line": "Ship a checker with planted defects, including one that keeps a real proof file while every source is fake.", "from": "E0007"},
+  {"line": "A line that exists only declares something; say what a resolution or line check does not prove.", "from": "E0012"},
+  {"line": "Feed each new part to the existing gate on a copy of its input and report what flips.", "from": "E0008"},
+  {"line": "Check which version is really installed: evidence about an old archive is not evidence about latest.", "from": "E0014"},
+  {"line": "Call the interface or run it against a mock before trusting that a component has none.", "from": "E0019"}
+ ],
+ "read": ["E0022", "E0020", "E0024", "E0001"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Plain gapfind passes E0022 while 252 of 309 citations dangle",
+   "statement": "Plain gapfind (no --roots) scores the E0022 master 10, 30, 15, but from its folder 252 of 309 evidence citations name no file and 0 of its 10 covered rows fully resolve, because one local proof file per row satisfies gapfind (faking every covered row's sources still scores 10). Ten clone links made by link.sh bring this to 0 of 309 bad (0 of 405 across all columns), 10 of 10 covered rows resolving, counts unchanged, and lift a 0-covered r003 master to its stated 11, 29, 15; plaincheck.py catches 5 of 5 plants. It checks that file and line exist, not what the line says, and the links point into the session's clone folder, so re-run link.sh if that moves.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w9447/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/w9447/run.sh (about 2 s; needs the bench clones and python3)"
+   },
+   "builds_on": ["E0022", "E0001"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: run `sh bench/r005/w9447/link.sh <your master folder>` then plaincheck.py (see CHANGES.txt); I took slot 2, not the merge. Next: check that cited lines say what the row claims."
+}

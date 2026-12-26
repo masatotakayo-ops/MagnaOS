@@ -1,0 +1,43 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 1,
+  "V3": 1,
+  "V4": 0.5,
+  "V5": 1,
+  "V6": 1
+ },
+ "reran": [
+  {
+   "entry": "E0030",
+   "what": "gapfind.py matrix on bench/r005/w3887/MASTER.md with --roots bench,run1 --reuse bench/reuse --strict; covered count (partial 30, missing 15, unsearched 0, matches the 55 table rows counted by awk)",
+   "got": "10"
+  },
+  {
+   "entry": "E0030",
+   "what": "prove.py on a /tmp copy for six covered rows (projects, files, mcp, gate, workers, flows); rows proven",
+   "got": "6"
+  },
+  {
+   "entry": "E0030",
+   "what": "awk over the matrix: partial or missing rows whose component column names no AURORA service (vscode)",
+   "got": "1"
+  },
+  {
+   "entry": "E0030",
+   "what": "ev/gate_spike.sh on a /tmp copy (rustc), granted routes rendered",
+   "got": "2"
+  },
+  {
+   "entry": "E0025",
+   "what": "grep of MASTER.md for buzz-voice or sherpa (clone has buzz/crates/buzz-voice/Cargo.toml:20 sherpa-onnx)",
+   "got": "0"
+  }
+ ],
+ "open_questions": [
+  "The current master's licence section says Rust and npm dependency licences were not scanned and gives BLOCKED counts on 23 rows, while a separate scan of 4662 lock-file packages found buzz-voice statically linking GPL-3.0 espeak-ng through sherpa-onnx-sys and gave BLOCKED=2 of 68 rows. Which is right? Carry the package scan, the buzz-voice finding with path:line, and one reconciled bill of materials count into the master's licence tables.",
+  "The vscode row is partial but names no AURORA service and only a Coder module declaration as its interface. Which AURORA service, or which adopted part, delivers VS Code in project tools, including an air-gapped install where code-server and its extensions cannot be fetched? Name the service, the outside interface it builds on with path:line, and what exactly is missing.",
+  "Covered rows such as projects, files, terminal, mcp, flows, updates, and backups rest on source chains only, never executed, while the published AgentVerse v0.2.0 binary lacks most source routes. Can one shared, cached build of cloudd, agents, and agentd at the pinned commit be made here so at least three of these covered rows are shown by a real call to a running service? Save the commands and outputs, or state precisely what blocks the build.",
+  "Several partial rows (personal, wall, deskagent, settings, admincenter) list an interface without a line-checked outside call that the AURORA service would use. For each of these five rows, give the exact adopted route, RPC, or tool it calls, with path:line in the bench clones, and say whether that interface sits behind the default-deny role proxy."
+ ]
+}

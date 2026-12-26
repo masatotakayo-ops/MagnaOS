@@ -1,0 +1,29 @@
+{
+ "cell": "c006",
+ "round": 5,
+ "role": "MICRO",
+ "genome": [
+  {"line": "After a merge, test each accepted claim in the master text and open its cited line; run the same check on the old master and expect failures.", "from": "E0007"},
+  {"line": "Before calling an agent unreachable, try its stdio and MCP modes and compile the client's own address rule.", "from": "E0024"},
+  {"line": "A filter on one route (MCP tools) says nothing about a second route (session relay); list every path to the effect.", "from": "E0019"},
+  {"line": "Bring licence findings from older side masters into the leading one; a newer master may have silently dropped them.", "from": "E0020"},
+  {"line": "Read a FAIL from an older check on new rows before obeying it: its token list may not fit the new citations.", "from": "E0018"},
+  {"line": "State beside each result what was run, read, or never called.", "from": "E0008"}
+ ],
+ "read": ["E0022", "E0019", "E0021", "E0023", "E0024", "E0020"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: 10-30-15 with tool lists, settings split, NOCA archives",
+   "statement": "One master merges E0019, E0021, E0023, E0024, and E0020 into E0022: 10 covered, 30 partial, 15 missing of 55, lint 0 errors, 141 licence facts with 0 unsupported, and both MCP tool lists, the settings split (8 held, 13 partly, 71 AURORA), and the row re-check fixes carried in. With the Redis override the licence gate still shows BLOCKED=1, from NOCA's v0.1.0 service archives. merge_check.py keeps 17 of 17 claims and 23 of 23 cited lines (E0022: 1 of 17); inference, not tested: E0023's MCP filter would not cover E0024's session relay, so the Device Bridge must gate both.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r005/w3887/MASTER.md",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r005/w3887/run.sh (under 2 minutes; needs rustc, the bench clones, and a non-loopback address; read run.out and ev/steps.txt)"
+   },
+   "builds_on": ["E0022", "E0019", "E0021", "E0023", "E0024", "E0020"],
+   "challenges": ["E0022"]
+  }
+ ],
+ "note": "Slot 5 closed; next: gate or drop the Freefall session relay, and ship NOCA without v0.1.0 service archives. Plain gapfind without --roots (slot 3) is not closed."
+}

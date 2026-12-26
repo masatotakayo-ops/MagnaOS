@@ -8,7 +8,7 @@
  "gate": 0,
  "round": 5,
  "gate_round": 2,
- "phase": "dispatch",
+ "phase": "gate",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -97,18 +97,33 @@
    "retired": 1,
    "score": 83.3,
    "explore": false
+  },
+  {
+   "round": 5,
+   "gate": "G1",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 3,
+    "THEO": 1,
+    "PRED": 0
+   },
+   "accepted": 6,
+   "rejected": 0,
+   "retired": 2,
+   "score": 83.3,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "8cbd3a7d0a82d421",
  "open_questions": [
-  "Active matrices disagree on the covered count: 10, 11, and 12. The vscode row is covered on one line, a module \"code-server\" declaration at AgentVerse-OS/templates/incus/main.tf:207, and deskagent and wall move between covered and partial. Settle each contested row with source showing the capability acts (the editor opens inside a project; the agent reaches a remote server), or downgrade it naming the exact missing piece and the AURORA service. Also explain why plant.py prints 5 caught and 2 missed while the claim is 6 of 6, and report one count.",
-  "The gap finder run exactly as the charter writes it (gapfind.py matrix bench/spec/features.json MASTER.md, no --roots) scores the current master 0 covered, 40 partial, 15 missing, because clone paths like AgentVerse-OS/... do not resolve from the matrix's folder; only with --roots naming the run folder and the bench clones does it give 11, 29, 15. Make the matrix's evidence resolve under the plain command (for example a symlink to the clones beside the matrix, or absolute paths) and show the plain command's output equals the stated count.",
-  "The licence table of the current master omits copyleft parts NOCA ships in its service archives: MouseInfo 0.1.3 GPL-3.0-or-later (NOCA/controllers/scripts/stage_package.py:33) and GNU Readline (NOCA/agent/compliance/COPYLEFT_USAGE.md:17), and its 19-row bill of materials shows BLOCKED=0 while its own text says stock Buzz Redis cannot be sold. Rust crate and npm trees of AgentVerse, Buzz, and Tauri were never scanned. Using their Cargo.lock and package-lock files, list every transitive package with its licence, add copyleft ones to one bill of materials, and report the blocked count.",
-  "No AgentVerse cloudd or agents interface has ever been called: every covered AgentVerse row is a route-to-line chain, and the build stopped at cargo metadata --offline with exit 101. Find the cheapest way to run one real cloudd or agents binary here (a release binary or container image published by the project, or a minimal offline build of one crate), then call at least three cited routes such as GET /api/setup, GET /agents/api/routines, and GET /api/backups. Save outputs and state which rows move from source only to run here."
+  "The current master's licence section says Rust and npm dependency licences were not scanned and gives BLOCKED counts on 23 rows, while a separate scan of 4662 lock-file packages found buzz-voice statically linking GPL-3.0 espeak-ng through sherpa-onnx-sys and gave BLOCKED=2 of 68 rows. Which is right? Carry the package scan, the buzz-voice finding with path:line, and one reconciled bill of materials count into the master's licence tables.",
+  "The vscode row is partial but names no AURORA service and only a Coder module declaration as its interface. Which AURORA service, or which adopted part, delivers VS Code in project tools, including an air-gapped install where code-server and its extensions cannot be fetched? Name the service, the outside interface it builds on with path:line, and what exactly is missing.",
+  "Covered rows such as projects, files, terminal, mcp, flows, updates, and backups rest on source chains only, never executed, while the published AgentVerse v0.2.0 binary lacks most source routes. Can one shared, cached build of cloudd, agents, and agentd at the pinned commit be made here so at least three of these covered rows are shown by a real call to a running service? Save the commands and outputs, or state precisely what blocks the build.",
+  "Several partial rows (personal, wall, deskagent, settings, admincenter) list an interface without a line-checked outside call that the AURORA service would use. For each of these five rows, give the exact adopted route, RPC, or tool it calls, with path:line in the bench clones, and say whether that interface sits behind the default-deny role proxy."
  ],
  "gate_fails": 1,
- "next_id": 25,
+ "next_id": 31,
  "lab": {
   "G1": [
    {
@@ -158,5 +173,5 @@
  "deferred_why": "The master must carry every evidence file it cites inside its own folder, and every covered row must have a command a checker can rerun from the bench clones that prints proof; downgrade any row that cannot be proven. Also cite the reuse-first cache in run1/bench/reuse for every missing row and say which candidate, if any, could deliver it.",
  "handover_round": 3,
  "handovers": 1,
- "lead_master": "E0022"
+ "lead_master": "E0030"
 }

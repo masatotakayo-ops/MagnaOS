@@ -1,0 +1,10 @@
+TOOLS ['freefall_observe', 'freefall_run_task', 'freefall_task_status', 'freefall_tasks', 'freefall_act', 'freefall_point', 'freefall_decide', 'freefall_stop', 'freefall_set_mode']
+A observe : ok {'jpeg': '<22172 b64 chars>', 'seq': 3, 'label': 'Listening', 'mode': 'dry-run', 'tasks': []}
+A act     : ok ['click 640 360 (ok, would ask user)']
+A client got: [('click 640 360', 'dry-run')]
+A drive   : ValueError: mode unavailable on this client
+A local fallback used: False
+B two clients : ValueError: connect only one app for MCP control
+C no client tasks  : ok []
+C no client observe: CaptureError: sck: No module named 'ScreenCaptureKit'; mss: No module named 'mss'
+C local fallback used (session on the brain host): True | owner session: False

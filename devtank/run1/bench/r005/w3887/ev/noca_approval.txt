@@ -1,0 +1,22 @@
+NOCA 0807956: pytest tests/test_controls.py
+tests/test_controls.py::ControlTests::test_approval_executes_once_and_retry_cannot_resume_terminal_task PASSED [  2%]
+tests/test_controls.py::ControlTests::test_changed_target_requires_new_approval PASSED [ 11%]
+tests/test_controls.py::ControlTests::test_configuration_change_cannot_reuse_approval PASSED [ 14%]
+tests/test_controls.py::ControlTests::test_denial_never_executes_the_deferred_action PASSED [ 16%]
+tests/test_controls.py::ControlTests::test_failure_save_reconsiders_pause_winning_revision_race PASSED [ 21%]
+tests/test_controls.py::ControlTests::test_first_browser_action_can_be_approved_without_existing_session PASSED [ 26%]
+tests/test_controls.py::ControlTests::test_grid_action_approval_restores_the_observed_capture PASSED [ 28%]
+tests/test_controls.py::ControlTests::test_pause_cannot_hide_interrupted_work_and_stop_remains_available PASSED [ 42%]
+tests/test_controls.py::ControlTests::test_pause_racing_renewal_cannot_reuse_old_approval PASSED [ 45%]
+tests/test_controls.py::ControlTests::test_pause_settles_action_and_resume_does_not_repeat_it PASSED [ 47%]
+tests/test_controls.py::ControlTests::test_process_loss_does_not_replay_consumed_approval PASSED [ 54%]
+tests/test_controls.py::ControlTests::test_recommended_configs_require_approval_before_clicking 
+tests/test_controls.py::ControlTests::test_recommended_configs_require_approval_before_clicking PASSED [ 57%]
+tests/test_controls.py::ControlTests::test_replan_invalidates_previous_action_approval PASSED [ 64%]
+tests/test_controls.py::ControlTests::test_replan_supersedes_unanswered_approval PASSED [ 66%]
+tests/test_controls.py::ControlTests::test_same_pixels_with_changed_root_renew_action_approval PASSED [ 76%]
+tests/test_controls.py::ControlTests::test_state_bound_action_approval_preserves_observed_state PASSED [ 78%]
+tests/test_controls.py::ControlTests::test_stop_arriving_during_pause_wins PASSED [ 85%]
+tests/test_controls.py::ControlTests::test_stop_during_approval_revalidation_supersedes_old_input PASSED [ 88%]
+tests/test_controls.py::ControlTests::test_unavailable_target_preserves_unconsumed_approval PASSED [ 97%]
+=================== 42 passed, 11 subtests passed in 10.98s ====================

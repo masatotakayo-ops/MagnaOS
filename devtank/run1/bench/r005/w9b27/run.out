@@ -1,0 +1,20 @@
+evidence references made absolute: 252
+## before (E0022 master)
+in place:       GAPS covered=10 partial=30 missing=15
+matrix alone:   GAPS covered=0 partial=40 missing=15
+UNRESOLVED ask AgentVerse-OS/cloudd/src/api.rs:171
+UNRESOLVED ask AgentVerse-OS/agents/src/main.rs:137
+UNRESOLVED ask AgentVerse-OS/agents/src/main.rs:146
+REFS=309 UNRESOLVED=252
+## after
+in place:       GAPS covered=10 partial=30 missing=15
+matrix alone:   GAPS covered=10 partial=30 missing=15
+with --roots:   GAPS covered=10 partial=30 missing=15 unsearched=0
+REFS=309 UNRESOLVED=0
+## plant: every absolute clone path broken, matrix alone
+planted:        GAPS covered=0 partial=40 missing=15
+LINT rows=55 features=55 covered=10 partial=30 missing=15 errors=0
+LICENCE FACTS=89 UNSUPPORTED=0 rule lines=1 supporting citations=70
+planted defects caught 6/6
+evidence references made absolute: 0
+idempotent: yes

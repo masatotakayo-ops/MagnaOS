@@ -1,26 +1,26 @@
 [
  {
-  "line": "Plant a defect in each check, then count catches before trusting a clean result.",
-  "from": "E0001"
- },
- {
-  "line": "Test a client's reach by compiling its own address rule; a WebSocket in the server does not mean a client may use it remotely.",
-  "from": "E0018"
- },
- {
-  "line": "No socket is not no interface: search stdio and MCP modes too (Skyfall --mcp).",
-  "from": "E0006"
- },
- {
-  "line": "A route-to-effect chain proves one act; check each thing the feature sentence names (Watch, worker state).",
-  "from": "E0014"
- },
- {
-  "line": "Open the cited line and ask whether it says the claim's number or qualifier.",
+  "line": "After a merge, test each accepted claim in the master text and open its cited line; run the same check on the old master and expect failures.",
   "from": "E0007"
  },
  {
-  "line": "State beside each probe what was run, read, or never called.",
+  "line": "Before calling an agent unreachable, try its stdio and MCP modes and compile the client's own address rule.",
+  "from": "E0024"
+ },
+ {
+  "line": "A filter on one route (MCP tools) says nothing about a second route (session relay); list every path to the effect.",
+  "from": "E0019"
+ },
+ {
+  "line": "Bring licence findings from older side masters into the leading one; a newer master may have silently dropped them.",
+  "from": "E0020"
+ },
+ {
+  "line": "Read a FAIL from an older check on new rows before obeying it: its token list may not fit the new citations.",
+  "from": "E0018"
+ },
+ {
+  "line": "State beside each result what was run, read, or never called.",
   "from": "E0008"
  }
 ]
