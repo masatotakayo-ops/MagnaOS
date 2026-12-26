@@ -1,0 +1,10 @@
+== unchanged master: new tests
+FAILED tests/test_worker_plug.py::test_core_reads_nothing_of_the_worker - Ass...
+FAILED tests/test_worker_plug.py::test_the_checker_reads_the_file_and_not_the_worker
+FAILED tests/test_worker_plug.py::test_an_approved_worker_mail_is_counted_through_the_adapter
+3 failed, 1 passed in 0.97s
+== unchanged master, stand-in deleted: full story
+AttributeError: module 'aurora_slice.mocks' has no attribute 'MockNoca'
+== changed, stand-in deleted: browser and server tests
+.................................                                        [100%]
+33 passed in 102.89s (0:01:42)

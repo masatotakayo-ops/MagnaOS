@@ -1,0 +1,16 @@
+stand-in present: core.py 51967353db0177c6  stand-in deleted: core.py 51967353db0177c6
+== stand-in
+story.json MockNoca done group 1 outside 0
+injection.json MockNoca done group 1 outside 0
+clean | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points | single kill: 60 points, 60 end as the unbroken run
+reject | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 91 kill points | single kill: 91 points, 91 end as the unbroken run
+approve | unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 93 kill points | single kill: 93 points, 93 end as the unbroken run
+== ticket worker, stand-in deleted
+story.json Adapter done group 1 outside 0
+injection.json Adapter done group 1 outside 0
+clean | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points | single kill: 60 points, 60 end as the unbroken run
+reject | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 91 kill points | single kill: 91 points, 91 end as the unbroken run
+approve | unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 93 kill points | single kill: 93 points, 93 end as the unbroken run
+MockNoca still defined in the deleted copy: False
+double, clean | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points | single kill: 20 points, 20 end as the unbroken run | double kill: 217 pairs, 217 end as the unbroken run
+double, reject | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 91 kill points | single kill: 31 points, 31 end as the unbroken run | double kill: 501 pairs, 501 end as the unbroken run

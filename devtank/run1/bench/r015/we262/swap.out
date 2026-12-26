@@ -1,0 +1,15 @@
+      1 26 failed, 668 passed, 10 skipped in 316.47s (0:05:16)
+      1 FAILED tests/test_conformance.py::test_worker
+      1 FAILED tests/test_r14.py::test_a_token_made_at_the_gate_does_not_go_round_decide
+      2 FAILED tests/test_r14.py::test_an_empty_facts_list_means_replan
+      1 FAILED tests/test_slice.py::test_mocks_are_named_in_the_signed_record
+      4 FAILED tests/test_worker_answer.py::test_a_person_can_reject_in_every_mode_even_inside_the_scope
+      4 FAILED tests/test_worker_answer.py::test_a_token_made_at_the_gate_does_not_go_round_decide
+      1 FAILED tests/test_worker_answer.py::test_approvable_set_by_sentence
+      1 FAILED tests/test_worker_answer.py::test_default_is_in_scope_and_outside_it_can_be_rejected
+      5 FAILED tests/test_worker_answer.py::test_in_scope_refuses_anything_not_listed_exactly
+      1 FAILED tests/test_worker_answer.py::test_in_scope_releases_the_listed_call
+      1 FAILED tests/test_worker_answer.py::test_in_scope_with_no_list_refuses
+      2 FAILED tests/test_worker_answer.py::test_refuse_only_refuses_every_approval
+      1 FAILED tests/test_worker_answer.py::test_the_refused_try_names_the_person_who_tried
+      1 FAILED tests/test_worker_answer.py::test_tightening_after_the_hold_applies_and_loosening_restores

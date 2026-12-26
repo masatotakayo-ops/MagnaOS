@@ -1,0 +1,12 @@
+== clean
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points
+single kill: 60 points, 60 end as the unbroken run
+== reject
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 91 kill points
+single kill: 91 points, 91 end as the unbroken run
+== approve
+unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 93 kill points
+single kill: 93 points, 93 end as the unbroken run
+== jail
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 75 kill points
+single kill: 75 points, 75 end as the unbroken run

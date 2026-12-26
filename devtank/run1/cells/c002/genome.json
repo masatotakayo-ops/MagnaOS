@@ -1,14 +1,22 @@
 [
  {
-  "line": "Try every gate rule with an agent caller carrying the asker's own id, so only the kind check stops it.",
-  "from": "E0044"
- },
- {
-  "line": "To test a record, kill or refuse at every write and compare what it says.",
+  "line": "Kill at every write on each branch of the story (yes, no, jailed), not only the clean one: a clean sweep passed while the reject path lost 13 points.",
   "from": "E0008"
  },
  {
-  "line": "Parallel fixes on an older base merge by topic, not file copy: run one entry's objects through the other's rule.",
+  "line": "Parallel fixes on one base: three-way merge against that base, re-run all tests after each entry, and treat two answers to one rule as a choice to name.",
   "from": "E0068"
+ },
+ {
+  "line": "When an entry replaces a setting or key, run the old master's fault probe unchanged: it finds names that are now silently ignored.",
+  "from": "E0079"
+ },
+ {
+  "line": "Before trusting a swap test, delete the thing swapped out: a stand-in still present hides direct reach-ins.",
+  "from": "E0074"
+ },
+ {
+  "line": "A planted-break run must count a timeout as not caught, or slow tests inflate the score.",
+  "from": "E0079"
  }
 ]

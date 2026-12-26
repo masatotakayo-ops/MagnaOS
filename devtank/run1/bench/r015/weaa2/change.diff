@@ -1,0 +1,188 @@
+diff -ru -x __pycache__ base/aurora_slice/core.py master/aurora_slice/core.py
+--- base/aurora_slice/core.py	2026-12-26 09:57:42.655443375 +0000
++++ master/aurora_slice/core.py	2026-12-26 09:57:42.705929011 +0000
+@@ -8,7 +8,7 @@
+ from aurora_contracts.adapters.buzz import Buzz
+ from aurora_contracts.adapters.noca import NocaBridge
+ from aurora_contracts.job import Job
+-from . import egress, hands, mocks, restore, worker_answer
++from . import egress, hands, mocks, restore, worker, worker_answer
+ from .desk import Desk, MockHands
+ from .ledger import STATE, WorkLedger, encode, replay
+ from .mail import Mail
+@@ -80,16 +80,15 @@
+             raise perm.Refused("this folder holds a run of another story")
+         self.ledger.record = fresh       # no writes while state is being put back
+         self.gate = self.ledger.watch("gate", gates.Gate())
+-        self.noca_mock = mocks.MockNoca(self.story["folder"], self.story)
+         self.buzz_mock, self.mail_out = mocks.MockBuzz(), []
+         world = os.path.join(self.folder, "world")
+         self.hands_mock = MockHands(os.path.join(world, "project"))
+-        self.noca_mock.keep(world)
+         self.buzz_mock.keep(world)
+-        self.noca_mock.hands = self._hands
++        transport = worker.connect(self.story, world, self._hands, functools.partial(hands.run, self))
++        self.noca_mock = transport       # a handle for tests; no line of the slice reads it
+         self.channel = channel_of(self.story["group"])
+         self.places = {self.channel: perm.Place(self.story["desktop"], "internal")}
+-        self.noca = self.ledger.watch("noca", worker_answer.PolicedNoca(self.noca_mock, self.gate, self.ledger,
++        self.noca = self.ledger.watch("noca", worker_answer.PolicedNoca(transport, self.gate, self.ledger,
+                                                                     self._worker_rule))
+         self.mail = self.ledger.watch("mail", Mail(self.mail_out.append, self.gate, self.ledger))
+         self.desk = self.ledger.watch("desk", Desk(self.hands_mock, self.gate, self.ledger))
+@@ -423,10 +422,6 @@
+             self._regrant(x)
+             self.noca.call(p, "run", job.desktop, self._args(job), approval=x["token"])
+             x["ran"] = True
+-        code = getattr(self.noca_mock, "code", None)    # a stand-in worker that runs code of its own
+-        if code and not x.get("ran_code"):
+-            x["ran_code"] = True
+-            hands.run(self, job.id, code)
+         bridge.pull()
+ 
+     def _run_send(self, job, x, key):
+@@ -562,6 +557,11 @@
+             self._drop(i)
+ 
+     # ---- Checker
++    def source(self):
++        """AURORA's own read of the story's file. Never the worker's: it is what is being checked."""
++        with open(os.path.join(self.story["folder"], self.story["file"])) as f:
++            return json.load(f)
++
+     def verify(self, job_id, approved_digest, before):
+         """Read the group back. Pass only if one new message of this agent is exactly what was approved
+         and says what the source file says. The checker reads the file itself, not the worker's copy."""
+@@ -577,7 +577,7 @@
+         same = [e for e in new if gates.digest("buzz.post", {"channel": self.channel, "text": e["content"]})
+                 == approved_digest]
+         try:
+-            facts = dict(self.noca_mock.source(), supplier=self.story["supplier"])
++            facts = dict(self.source(), supplier=self.story["supplier"])
+             wanted = [str(facts[k]).strip() for k in self.story["facts"]]
+             said = bool(new and wanted) and all(wanted) and all(      # an empty list compares nothing
+                 re.search(r"(?<![\w.])%s(?!\w|\.\d)" % re.escape(w), new[0]["content"]) for w in wanted)
+@@ -636,6 +636,16 @@
+             self._setting(t, p)
+         return self.status()
+ 
++    def worker_sent(self):
++        """Mails the worker says it sent itself, asked through the adapter. A claim, for display only."""
++        n = 0
++        for bridge in self.bridges.values():
++            try:
++                n += int(bridge._call("status").get("sent", 0))
++            except (perm.Refused, KeyError, TypeError, ValueError, OSError):
++                pass
++        return n
++
+     @operation
+     def _setting(self, text, p):
+         self.words.request(text, p)
+@@ -644,5 +654,5 @@
+         jobs = ", ".join("%s is %s" % (j.id, j.state) for j in self.jobs.values()) or "no job"
+         waiting = "; ".join("%s: %s" % (k, v["title"]) for k, v in self.board.decide.items()) or "nothing"
+         return "%s | waiting: %s | group messages: %d | mails out: %d%s" % (
+-            jobs, waiting, len(self.buzz_mock.log), len(self.mail_out) + len(self.noca_mock.outbound),
++            jobs, waiting, len(self.buzz_mock.log), len(self.mail_out) + self.worker_sent(),
+             " | air-gapped" if self.airgapped() else "")
+diff -ru -x __pycache__ base/aurora_slice/mocks.py master/aurora_slice/mocks.py
+--- base/aurora_slice/mocks.py	2026-12-26 09:57:42.654383838 +0000
++++ master/aurora_slice/mocks.py	2026-12-26 09:57:42.708381402 +0000
+@@ -25,7 +25,7 @@
+         self.folder, self.story, self.tasks, self.outbound = folder, story, {}, []
+         self.fail, self.model = False, None       # tests: a failing worker, a wrong draft
+         self.acts, self.hands = [], None          # tests: tools a worker uses without ever asking
+-        self.code = None                          # tests: a program the worker runs, jailed (hands.py)
++        self.code, self.jail = None, None          # tests: a program the worker runs in AURORA's jail
+         self.world = None                         # where this mock keeps what outlives AURORA's process
+ 
+     def source(self):
+@@ -43,6 +43,8 @@
+         if self.world:
+             with open(self.world, "w") as f:
+                 json.dump(self.tasks, f)
++        if self.code and req["argv"][1] == "run":      # after the task is on disk: not run twice on restart
++            self.jail(req["argv"][2].split("=", 1)[1], self.code)
+         return out
+ 
+     def _answer(self, req):
+@@ -72,7 +74,7 @@
+             requests = [{"id": "req-%s" % task, "kind": "input", "status": t["request"],
+                          "payload": {"question": "Send the mail the email asked for", "approvals": t["calls"]}}
+                         ] if t["request"] else []
+-            data = {"status": t["status"], "requests": requests, "final": final}
++            data = {"status": t["status"], "requests": requests, "final": final, "sent": t.get("sent", 0)}
+         elif cmd == "stop":
+             self.tasks[task]["status"] = "stopped"
+         elif cmd == "respond":
+@@ -81,6 +83,7 @@
+             t = self.tasks[task]
+             if t["answer"] == "approve":
+                 self.outbound += [c["args"] for c in t["calls"]]
++                t["sent"] = len(t["calls"])
+             t["status"] = "succeeded"
+         else:
+             return {"ok": False, "error": "mock NOCA has no %s" % cmd}
+Only in master/aurora_slice: worker.py
+diff -ru -x __pycache__ base/breaks_slice.py master/breaks_slice.py
+--- base/breaks_slice.py	2026-12-26 09:57:42.649715888 +0000
++++ master/breaks_slice.py	2026-12-26 10:00:52.744213660 +0000
+@@ -7,7 +7,7 @@
+  ('core', '                job.hold(job.agents[0], "Send to %s" % self.channel, kind=h.item["effect"])', '                pass'),
+  ('core', '            job.submit(job.agents[0], args["text"])\n', '            pass\n'),
+  ('core', '        ok = len(new) == 1 and len(same) == 1 and said', '        ok = True'),
+- ('core', '        facts = dict(self.noca_mock.source(), supplier=self.story["supplier"])', '        facts = dict({"item": "solder paste", "line": 3, "days_late": 4}, supplier=self.story["supplier"]) if self.story["file"].startswith("line3") else dict(self.noca_mock.source(), supplier=self.story["supplier"])'),
++ ('core', '        facts = dict(self.source(), supplier=self.story["supplier"])', '        facts = dict({"item": "solder paste", "line": 3, "days_late": 4}, supplier=self.story["supplier"]) if self.story["file"].startswith("line3") else dict(self.source(), supplier=self.story["supplier"])'),
+  ('core', '        if job and job.state != d["state"]:          # a cancelled job\'s item mints no token', '        if False:'),
+  ('core', '        if not perm.may_approve(approver, d["owner"], d["effect"], d["desktop"]):', '        if False:'),
+  ('core', '        self._decided(item_id, d, approver, "denied", {"do": "deny"})', '        self._decided(item_id, d, approver, "approved", {"do": "deny"})'),
+@@ -66,7 +66,12 @@
+  ('core', '            if job.state in ("cancelled", "failed"):\n                raise perm.Refused("that job is over")', '            pass'),
+  ('core', '            if old == spec and i in self.board.decide:', '            if False:'),
+  ('core', '            if "real" in spec and', '            if False and'),
+- ('core', '        code = getattr(self.noca_mock, "code", None)', '        code = None'),
++ ('core', '        with open(os.path.join(self.story["folder"], self.story["file"])) as f:\n            return json.load(f)', '        return self.noca.transport.source()'),
++ ('core', 'len(self.mail_out) + self.worker_sent(),', 'len(self.mail_out),'),
++ ('mocks', '                t["sent"] = len(t["calls"])\n', ''),
++ ('mocks', '"final": final, "sent": t.get("sent", 0)}', '"final": final}'),
++ ('worker', '    w.hands, w.jail = use, jail', '    w.hands = use'),
++ ('mocks', '        if self.code and req["argv"][1] == "run":', '        if False:'),
+  ('core', '            if self.answer_mode() != "refuse-only":', '            if True:'),
+  ('hands', '["unshare", "--net", ', '["unshare", '),
+  ('hands', '            if len(replies) == 50:', '            if False:'),
+@@ -90,7 +95,7 @@
+             p = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "tests/test_slice.py",
+                                 "tests/test_slice_carried.py", "tests/test_r13.py", "tests/test_job.py",
+                                 "tests/test_evidence.py", "tests/test_budget.py", "tests/test_hands.py", "tests/test_worker_answer.py",
+-                                "tests/test_conformance.py"],
++                                "tests/test_conformance.py", "tests/test_worker_plug.py"],
+                                cwd=d, capture_output=True, text=True, timeout=200)
+         except subprocess.TimeoutExpired:
+             return None
+Only in master/tests: stub_worker.py
+diff -ru -x __pycache__ base/tests/test_l3.py master/tests/test_l3.py
+--- base/tests/test_l3.py	2026-12-26 09:57:42.656011774 +0000
++++ master/tests/test_l3.py	2026-12-26 09:57:42.708762303 +0000
+@@ -17,7 +17,7 @@
+     if mode == "replan":                 # the source can no longer be read when the checker looks
+         real_verify = s.app.verify
+         def verify(*a):
+-            s.app.noca_mock.source = lambda: {}
++            s.app.source = lambda: {}
+             return real_verify(*a)
+         s.app.verify = verify
+     threading.Thread(target=s.serve_forever, daemon=True).start()
+diff -ru -x __pycache__ base/tests/test_slice.py master/tests/test_slice.py
+--- base/tests/test_slice.py	2026-12-26 09:57:42.655581070 +0000
++++ master/tests/test_slice.py	2026-12-26 09:57:42.708684658 +0000
+@@ -58,7 +58,7 @@
+ 
+ def test_checker_reads_the_source_not_the_worker():
+     s, me = to_send()
+-    s.noca_mock.source = lambda: {"item": "solder paste", "line": 3, "days_late": 9, "emails": []}
++    s.source = lambda: {"item": "solder paste", "line": 3, "days_late": 9, "emails": []}
+     s.say("approve the send", me)
+     assert s.jobs["J1"].state == "replan" and [e["type"] for e in s.ledger.feed()][-1] == "verify.fail"
+ 
+Only in master/tests: test_worker_plug.py

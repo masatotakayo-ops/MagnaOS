@@ -1,0 +1,36 @@
+######## A: stand-in worker
+core.py sha256 a54115e9cde25bb9   worker.py d348c9c0d3a6d52d
+stand-in class present: 1
+== full story
+SAY    lena: approve the send
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0
+CHECK  1 new message(s) in plant-leads; approved digest d563169a6c84, matching message(s) 1; source facts present: True
+LEDGER 55 entries in /tmp/tmp.C22QOTgqQG/a: VERIFIED
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, Incus, or macOS)
+exit 0
+== injection and adapter tests
+....                                                                     [100%]
+4 passed in 1.00s
+== kill sweep
+state messages asked answered jobs
+kill points: 55, same end as an unbroken run: 55
+== double kill
+double kills: 142 of 142 ended done, 1 message, 2 approvals, ledger verified (every 4th first, 3th second line)
+######## B: stand-in deleted, second worker
+core.py sha256 a54115e9cde25bb9   worker.py 4dc94b48ee283d1a
+stand-in class present: 0
+== full story
+SAY    lena: approve the send
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0
+CHECK  1 new message(s) in plant-leads; approved digest d563169a6c84, matching message(s) 1; source facts present: True
+LEDGER 55 entries in /tmp/tmp.C22QOTgqQG/b: VERIFIED
+MOCKED NOCA worker (MOCK stub_worker.Port, a generator; no real NOCA or desktop)
+exit 0
+== injection and adapter tests
+....                                                                     [100%]
+4 passed in 1.01s
+== kill sweep
+state messages asked answered jobs
+kill points: 55, same end as an unbroken run: 55
+== double kill
+double kills: 142 of 142 ended done, 1 message, 2 approvals, ledger verified (every 4th first, 3th second line)

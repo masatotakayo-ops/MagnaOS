@@ -1,0 +1,12 @@
+== E0079 clean
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points
+single kill: 60 points, 60 end as the unbroken run
+== E0079 reject
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 89 kill points
+single kill: 89 points, 76 end as the unbroken run
+== E0079 approve
+unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 91 kill points
+single kill: 91 points, 51 end as the unbroken run
+== E0079 jail
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 74 kill points
+single kill: 74 points, 69 end as the unbroken run

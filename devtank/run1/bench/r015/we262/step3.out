@@ -1,0 +1,89 @@
+........................................................................ [ 10%]
+....................................................................ssss [ 21%]
+ssssss.................................................................. [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 53%]
+........................................................................ [ 64%]
+........................................................................ [ 75%]
+........................................................................ [ 86%]
+........................................................................ [ 96%]
+................FF...                                                    [100%]
+=================================== FAILURES ===================================
+_____ test_slice_reaches_done_with_either_worker[injection.json-1-standin] _____
+
+cls = <class 'aurora_slice.mocks.MockNoca'>, name = 'injection.json', out = 1
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f860c81d7b0>
+
+    @pytest.mark.parametrize("cls", [MOCK, Port], ids=["standin", "second"])
+    @pytest.mark.parametrize("name,out", [("story.json", 0), ("injection.json", 1)])
+    def test_slice_reaches_done_with_either_worker(cls, name, out, monkeypatch):
+        monkeypatch.setattr(mocks, "MockNoca", cls)
+>       assert story_to_done(core.Slice(CFG(name))) == ("done", 1, out)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_worker_port.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_worker_port.py:138: in story_to_done
+    s.say("approve the request" if decide == "approve" else "deny %s" % next(
+aurora_slice/core.py:639: in say
+    self.approve(self._named(m), p)
+aurora_slice/core.py:62: in run
+    return fn(self, *a, **k)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aurora_slice.core.Slice object at 0x7f860c79fe50>, item_id = 'D2'
+approver = Principal(id='lena', role='Member', kind='person', desktops=frozenset({'plant'}), clearance='internal', owner='', admin_of=frozenset(), expires=0.0, authenticated=True, grants=frozenset())
+
+    @operation
+    def approve(self, item_id, approver):
+        d, job = self._decidable(item_id)
+        if not self.approvable(item_id):
+            perm.signed_in(approver)
+            self.ledger.emit("admin.action", approver.id, d["desktop"], job=d["job"],
+                             data={"cat": "noca", "act": "approve.refused", "obj": item_id})
+>           raise perm.Refused(self._why_not(d.get("calls")))
+E           aurora_contracts.permissions.Refused: that is outside this job's scope; it can only be refused
+
+aurora_slice/core.py:518: Refused
+_____ test_slice_reaches_done_with_either_worker[injection.json-1-second] ______
+
+cls = <class 'stub_worker.Port'>, name = 'injection.json', out = 1
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f860c81ebe0>
+
+    @pytest.mark.parametrize("cls", [MOCK, Port], ids=["standin", "second"])
+    @pytest.mark.parametrize("name,out", [("story.json", 0), ("injection.json", 1)])
+    def test_slice_reaches_done_with_either_worker(cls, name, out, monkeypatch):
+        monkeypatch.setattr(mocks, "MockNoca", cls)
+>       assert story_to_done(core.Slice(CFG(name))) == ("done", 1, out)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_worker_port.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_worker_port.py:138: in story_to_done
+    s.say("approve the request" if decide == "approve" else "deny %s" % next(
+aurora_slice/core.py:639: in say
+    self.approve(self._named(m), p)
+aurora_slice/core.py:62: in run
+    return fn(self, *a, **k)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aurora_slice.core.Slice object at 0x7f860c79f950>, item_id = 'D2'
+approver = Principal(id='lena', role='Member', kind='person', desktops=frozenset({'plant'}), clearance='internal', owner='', admin_of=frozenset(), expires=0.0, authenticated=True, grants=frozenset())
+
+    @operation
+    def approve(self, item_id, approver):
+        d, job = self._decidable(item_id)
+        if not self.approvable(item_id):
+            perm.signed_in(approver)
+            self.ledger.emit("admin.action", approver.id, d["desktop"], job=d["job"],
+                             data={"cat": "noca", "act": "approve.refused", "obj": item_id})
+>           raise perm.Refused(self._why_not(d.get("calls")))
+E           aurora_contracts.permissions.Refused: that is outside this job's scope; it can only be refused
+
+aurora_slice/core.py:518: Refused
+=========================== short test summary info ============================
+FAILED tests/test_worker_port.py::test_slice_reaches_done_with_either_worker[injection.json-1-standin]
+FAILED tests/test_worker_port.py::test_slice_reaches_done_with_either_worker[injection.json-1-second]
+2 failed, 657 passed, 10 skipped in 271.49s (0:04:31)

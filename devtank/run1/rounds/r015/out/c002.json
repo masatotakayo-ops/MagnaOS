@@ -1,0 +1,28 @@
+{
+ "cell": "c002",
+ "round": 15,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Kill at every write on each branch of the story (yes, no, jailed), not only the clean one: a clean sweep passed while the reject path lost 13 points.", "from": "E0008"},
+  {"line": "Parallel fixes on one base: three-way merge against that base, re-run all tests after each entry, and treat two answers to one rule as a choice to name.", "from": "E0068"},
+  {"line": "When an entry replaces a setting or key, run the old master's fault probe unchanged: it finds names that are now silently ignored.", "from": "E0079"},
+  {"line": "Before trusting a swap test, delete the thing swapped out: a stand-in still present hides direct reach-ins.", "from": "E0074"},
+  {"line": "A planted-break run must count a timeout as not caught, or slow tests inflate the score.", "from": "E0079"}
+ ],
+ "read": ["E0079", "E0081", "E0082", "E0083", "E0084"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: merged slice, reject recovery repaired, four slots closed",
+   "statement": "One slice merges E0081, E0082, E0083's recovery, and E0084 into E0079 (695 tests pass, 10 skips; slice plants 109 of 109, contract plants 171 of 171): E0079 lost 13 of 89 kill points on a rejected worker request and 40 of 91 on an approved one, this one loses 0 of 91 and 0 of 93. All four open slots are closed on mocks: warning at exactly 80 percent in Ledger and browser, stand-in deleted with core.py hash unchanged, ticket-worker double kills 217 of 217 and 501 of 501, and an outside witness that refuses 54 of 54 rollback points the ledger alone accepts. Limits: no real NOCA, OpenShell, or Buzz; 26 tests that use the stand-in's own fields fail with another stub swapped in; the witness is a mock that must run on another machine and lets one invented entry pass.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r015/we262/merge.md",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r015/we262 && (cd master && sh run.sh quick) ; sh t.sh t.out (about 5.5 min) ; control on E0079: sh control.sh ; model: python3 model.py notests (about 6 min, reads final.out, 36 of 36 rows) ; breaks: cd master && python3 breaks_slice.py 0 37, 37 75, 75 92, 92 99, 99 109 ; contract plants from a copy of master: python3 ../contract_plants.py 0 90 and 90 200. Root on Linux."
+   },
+   "builds_on": ["E0079", "E0081", "E0082", "E0083", "E0084"],
+   "challenges": ["E0079"]
+  }
+ ],
+ "note": "Closed all 4 trunk slots in bench/r015/we262/master. Open: real NOCA, OpenShell, Buzz; make test_worker_answer worker-neutral; put the witness on a second account; owner confirms warn at 80."
+}

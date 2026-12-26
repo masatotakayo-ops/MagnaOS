@@ -1,0 +1,37 @@
+P1   pass model=12 measured=12  story event types in order (count matching the 12 written by hand)
+P2   pass model=0,0,1 measured=0,0,1  group messages after each of the 3 sentences
+P3   pass model=2 measured=2  decisions per story
+P4   pass model=cancelled,0 measured=cancelled,0  deny at the send: state and messages
+P5   pass model=15 measured=15  front gate refusals (401 or 403)
+P6a  pass model=0 measured=0  poisoned email: mails that left
+P6b  pass model=2 measured=2  poisoned email: refusals in the Ledger
+P7   pass model=done,5,5 measured=done,5,5  air gap on: job state, refused, recorded
+P8   pass model=0 measured=0  tampered ledgers accepted, of 14
+P9   pass model=0 measured=0  operations after which Ledger replay differs from live state
+P10  pass model=9 measured=9  l1probe rules passing, of 12 (probe updated for the Replan state)
+P11  pass model=2,1,1 measured=2,1,1  browser: bell, held glow, sweep on job window
+H1   pass model=done,1,12 measured=done,1,12  second story (config written after the engine): state, messages, event types matching
+T1   pass model=219 measured=219  edits, deletions, repeats, swaps refused over all 55 entries
+695 passed, 10 skipped in 318.50s (0:05:18) (from final.out: sh t.sh final.out)
+N1   pass model=0,4,1 measured=0,4,1  worker that never asked: effects done unheld, holds in Decide, refused by role
+N2   pass model=refused,0,failed measured=refused,0,failed  refuse-only: approval, mails out, job after deny
+N3   pass model=refused,approved measured=refused,approved  in scope only: request outside, then inside the scope
+N4   pass model=in-scope measured=in-scope  default value of the worker request setting
+N5   pass model=6 measured=6  killed at six points, restarted: done, 1 message, 2 approvals, ledger verifies
+N5b  pass model=4 measured=4  four more kill points (approved not yet done, hold not yet shown, head behind)
+N6   pass model=replan,done measured=replan,done  source deleted after submit: state, then after the good run
+N7   pass model=0 measured=0  bare 'approve' typed twice after the request: messages
+N8   pass model=15 measured=15  agent, guest, open clearance on 5 routes: refused 403
+N9   pass model=0 measured=0  kill points (one per ledger line, 55 now) that did not end the same
+B0   pass model=1,4,4,1,1,1 measured=1,4,4,1,1,1  probe B1..B6 on the UNCHANGED E0074 master (bad counts)
+B7   pass model=0,0,0,0,0,0 measured=0,0,0,0,0,0  probe B1..B6 on this master (bad counts)
+D1   pass model=0 measured=0  E0075 double kill on this master: cases that did not recover (of 142)
+M-reject pass model=0 measured=0  E0083: kill points not ending as the unbroken run, story reject
+M-approve pass model=0 measured=0  E0083: kill points not ending as the unbroken run, story approve
+M-jail pass model=0 measured=0  E0083: kill points not ending as the unbroken run, story jail
+M-look pass model=6 passed measured=6 passed  E0081: looks (2 Scapes and Signature, day and night) that react and read
+M-warn pass model=2 passed measured=2 passed  slot 1: warning at exactly 80 percent in Ledger and browser, none below
+M-port pass model=24 passed measured=24 passed  E0084: 12 port rules on 2 shapes
+S2   pass model=1,2 measured=1,2  slot 2: stand-in deleted: core.py hashes that differ, stories Done
+S3   pass model=0 measured=0  slot 3: ticket worker, single and double kills not ending the same
+S4   pass model=54,54 measured=54,54  slot 4: rollback points accepted by the ledger alone, refused with the witness

@@ -6,5 +6,9 @@
  {
   "line": "A checker that compares an empty list passes: require something was compared",
   "from": "E0062"
+ },
+ {
+  "line": "Merge with git merge-file against the common base, one entry at a time, and run the suite between each",
+  "from": "E0079"
  }
 ]

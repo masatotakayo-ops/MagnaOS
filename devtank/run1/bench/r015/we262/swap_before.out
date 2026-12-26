@@ -1,0 +1,23 @@
+FAILED tests/test_conformance.py::test_worker[a_tool_it_asks_for_runs_only_after_yes-stand-in]
+FAILED tests/test_worker_answer.py::test_default_is_in_scope_and_outside_it_can_be_rejected
+FAILED tests/test_worker_answer.py::test_a_person_can_reject_in_every_mode_even_inside_the_scope[None]
+FAILED tests/test_worker_answer.py::test_a_person_can_reject_in_every_mode_even_inside_the_scope[refuse only]
+FAILED tests/test_worker_answer.py::test_a_person_can_reject_in_every_mode_even_inside_the_scope[approvable]
+FAILED tests/test_worker_answer.py::test_a_person_can_reject_in_every_mode_even_inside_the_scope[in scope]
+FAILED tests/test_worker_answer.py::test_approvable_set_by_sentence - ValueEr...
+FAILED tests/test_worker_answer.py::test_refuse_only_refuses_every_approval[wanted0]
+FAILED tests/test_worker_answer.py::test_refuse_only_refuses_every_approval[wanted1]
+FAILED tests/test_worker_answer.py::test_the_refused_try_names_the_person_who_tried
+FAILED tests/test_worker_answer.py::test_in_scope_releases_the_listed_call - ...
+FAILED tests/test_worker_answer.py::test_in_scope_refuses_anything_not_listed_exactly[calls0]
+FAILED tests/test_worker_answer.py::test_in_scope_refuses_anything_not_listed_exactly[calls1]
+FAILED tests/test_worker_answer.py::test_in_scope_refuses_anything_not_listed_exactly[calls2]
+FAILED tests/test_worker_answer.py::test_in_scope_refuses_anything_not_listed_exactly[calls3]
+FAILED tests/test_worker_answer.py::test_in_scope_refuses_anything_not_listed_exactly[calls4]
+FAILED tests/test_worker_answer.py::test_in_scope_with_no_list_refuses - Valu...
+FAILED tests/test_worker_answer.py::test_a_token_made_at_the_gate_does_not_go_round_decide[respond-refuse only]
+FAILED tests/test_worker_answer.py::test_a_token_made_at_the_gate_does_not_go_round_decide[respond-in scope]
+FAILED tests/test_worker_answer.py::test_a_token_made_at_the_gate_does_not_go_round_decide[answer-refuse only]
+FAILED tests/test_worker_answer.py::test_a_token_made_at_the_gate_does_not_go_round_decide[answer-in scope]
+FAILED tests/test_worker_answer.py::test_tightening_after_the_hold_applies_and_loosening_restores
+22 failed, 637 passed, 10 skipped in 254.91s (0:04:14)

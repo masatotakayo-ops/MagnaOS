@@ -1,0 +1,57 @@
+{
+ "cell": "c001",
+ "round": 15,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Probe the unchanged master for each way evidence can vanish, and write predictions before the first run",
+   "from": "E0049"
+  },
+  {
+   "line": "A checker that compares an empty list passes: require something was compared",
+   "from": "E0062"
+  },
+  {
+   "line": "A sweep over one story proves only that story: rerun the previous master under the rival's kill script",
+   "from": "E0083"
+  },
+  {
+   "line": "Merge with git merge-file against the common base, one entry at a time, and run the suite between each",
+   "from": "E0079"
+  },
+  {
+   "line": "After swapping in a second implementation, check which tests still silently build the first",
+   "from": "E0084"
+  }
+ ],
+ "read": [
+  "E0079",
+  "E0081",
+  "E0082",
+  "E0083",
+  "E0084"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: all G3 entries merged; worker-request recovery fault closed",
+   "statement": "E0079 ends like an unbroken run at only 76 of 89 (rejected worker request), 51 of 91 (approved), and 69 of 74 (jailed) kill points; this master merges E0081, E0082, E0084, and E0083's recovery repair and reaches 60 of 60, 91 of 91, 93 of 93, 75 of 75, and 1565 of 1565 double kills. On mocks, from an empty HOME: 659 tests pass with 10 skips (also with the second worker stub), 33 of 33 model rows pass (repair rows marked), and planted breaks are caught 85 of 85 (slice), 171 of 171 (contracts), and 19 of 19 (budget). Budget warns AT 80 percent as E0082 built, while architecture.md line 80 says past 80: owner to confirm.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r015/w59c7/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r015/w59c7; previous master fault: sh control.sh (1 min, root); all tests: sh check.sh (4 min); model: python3 -B model.py notests (4.5 min, rewrites ledger.md); second worker: sh second.sh tests (5 min); breaks: cd master && python3 breaks_slice.py 0 24, 24 46, 46 65, 65 66, 66 85 (up to 5 min each); contracts: from a copy of master python3 <w59c7>/plants.py 0 90 then 90 180; budget: python3 ../plants_budget.py $PWD. Changed files: CHANGES.txt; document: ledger.md"
+   },
+   "builds_on": [
+    "E0079",
+    "E0081",
+    "E0082",
+    "E0083",
+    "E0084"
+   ],
+   "challenges": [
+    "E0079"
+   ]
+  }
+ ],
+ "note": "Closed: budget at 80 (Ledger only, interface drawing unchecked), second-worker restart sweeps. Partly: core.py still calls keep, code, outbound on the stand-in. Open: ledger rollback or stolen key."
+}

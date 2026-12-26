@@ -1,0 +1,8 @@
+aurora_slice/worker.py : added : one worker plug
+aurora_slice/core.py : changed : no worker reach-ins
+aurora_slice/mocks.py : changed : jail, sent count
+breaks_slice.py : changed : five new plants
+tests/test_worker_plug.py : added : adapter-only test
+tests/stub_worker.py : added : second worker, E0084
+tests/test_slice.py : changed : patches new source
+tests/test_l3.py : changed : patches new source

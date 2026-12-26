@@ -1,0 +1,5 @@
+Written before E0083's crash.py first ran on the merged master (E0079 + E0081 + E0082 + E0084). Tolerance exact.
+C1 story clean: every single kill point ends as the unbroken run
+C2 story reject: every single kill point ends as the unbroken run
+C3 story approve: every single kill point ends as the unbroken run (approved worker call runs exactly once)
+C4 story jail: every single kill point ends as the unbroken run

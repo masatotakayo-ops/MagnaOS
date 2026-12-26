@@ -1,0 +1,3 @@
+caught 6 of 8
+MISSED (95, 'core', 'survived', '            x["ran_code"] = True\n')
+MISSED (99, 'workers', 'survived', '        return len(getattr(self.worker, "outbound", ()))')

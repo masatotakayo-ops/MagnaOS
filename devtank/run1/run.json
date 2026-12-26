@@ -8,7 +8,7 @@
  "gate": 2,
  "round": 15,
  "gate_round": 5,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -258,7 +258,7 @@
   "The Work Ledger still cannot tell a ledger rolled back to an older signed head from the real one, and a stolen signing key lets anyone write a valid history. Propose and test a remedy kept outside the slice's folder (for example a witnessed head counter or a second key held by the gate) and measure how many rollback points across a full story are refused."
  ],
  "gate_fails": 0,
- "next_id": 85,
+ "next_id": 88,
  "lab": {
   "G1": [
    {
@@ -383,10 +383,27 @@
    ]
   }
  ],
- "late": [],
+ "late": [
+  {
+   "round": 15,
+   "cell": "c004"
+  },
+  {
+   "round": 15,
+   "cell": "c005"
+  },
+  {
+   "round": 15,
+   "cell": "c006"
+  }
+ ],
  "deferred_at": 14,
  "deferred_why": "ONE JOB for the merge cell only: carry into E0079 the reject-recovery fix from E0083 and the checker repair from E0084, each with its tests, and run the full slice and contract checks from an empty copy; submit it as MASTER. Other cells: one change with its test, or check the merge and report what is missing.",
  "handover_round": 8,
  "handovers": 2,
- "lead_master": "E0079"
+ "lead_master": "E0079",
+ "_round_problems": [
+  "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)",
+  "no submission from: c004, c005, c006"
+ ]
 }

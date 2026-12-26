@@ -1,0 +1,9 @@
+Written by c002 before any new code of round 13 ran. Exact tolerance.
+N1 worker that never asked (send, delete, pay, write outside, grant): effects done before a person decides = 0; holds shown in Decide = 4; refused by role (grant) = 1
+N2 poisoned story, setting refuse-only: approve refused, mails out 0, after deny job = failed
+N3 setting scoped: out-of-scope request refuses approval, in-scope request can be approved: "refused,approved"
+N4 setting default = approvable
+N5 process killed at 6 points (queued, held at start, running, held at send, sent but unrecorded, verifying): every restart reaches done with 1 message and 2 approvals = 6 of 6
+N6 source file deleted after submit: state replan, never done before the good run, then done
+N7 bare "approve" typed twice after the request: messages 0
+N8 front gate: agent, guest, open-cleared caller on 5 endpoints: 15 of 15 refused (403)

@@ -1,0 +1,64 @@
+"""L3: the slice emits the contract events in order and the mockup reacts. Real headless Chromium."""
+import json, os, subprocess, threading, time
+import pytest
+from aurora_contracts import events
+from aurora_slice.core import load_story
+from aurora_slice.server import make
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SLICE = os.path.join(os.path.dirname(HERE), "aurora_slice")
+# Written by hand from the job model's MOVES table before the first run.
+ORDER = ["job.created", "decision.needed", "decision.done", "worker.started", "worker.step", "worker.step",
+         "worker.held", "decision.needed", "decision.done", "worker.released", "worker.done", "verify.pass"]
+
+def run(mode, *look):
+    story = load_story()
+    s = make(0, story)
+    if mode == "replan":                 # the source can no longer be read when the checker looks
+        real_verify = s.app.verify
+        def verify(*a):
+            s.app.source = lambda: {}
+            return real_verify(*a)
+        s.app.verify = verify
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    try:
+        p = subprocess.run(["node", os.path.join(SLICE, "browser_check.js"), "http://127.0.0.1:%d" % s.server_port,
+                            s.realm.token("lena", now=time.time()), mode, story["request"], *look],
+                           capture_output=True, text=True, timeout=120)
+    finally:
+        s.shutdown()
+    assert p.returncode == 0, p.stderr
+    out = json.loads(p.stdout)
+    if os.environ.get("AURORA_OUT"):
+        with open(os.path.join(os.environ["AURORA_OUT"], mode + ".json"), "w") as f:
+            json.dump(out, f, indent=1)
+    return out
+
+@pytest.fixture(scope="module")
+def real():
+    return run("real")
+
+def test_events_reach_the_browser_in_contract_order(real):
+    seen = real["obs"]["events"]
+    assert [e["type"] for e in seen] == ORDER
+    for e in seen:
+        events.check_payload(e["type"], e["data"])
+    assert [e for e in real["ledger"] if e["type"] != "admin.action"] == seen
+    assert real["chainOk"] and real["errors"] == []
+
+def test_hold_waits_for_a_person(real):
+    assert real["sentBefore"] == 0 and real["sentAfter"] == 1
+    assert real["job"]["state"] == "done" and real["job"]["evidence"]
+
+def test_bell_glow_and_sweep(real):
+    o = real["obs"]
+    assert o["bell"] == 2 and real["held"]["card"]
+    assert [(g["win"], g["hasJob"]) for g in o["glow"]] == [("work", True)] and "245,158,11" in o["glow"][0]["color"]
+    assert [(s["win"], s["hasJob"], s["bar"]) for s in o["sweep"]] == [("work", True, False)]
+    assert real["ended"] and ("Done" in real["ended"]["text"] or real["ended"]["column"] == "done")
+
+def test_control_events_alone_do_not_glow():
+    """Same events, no job window: the glow is dropped and the sweep moves to the top bar (E0064)."""
+    out = run("naive")
+    assert [e["type"] for e in out["obs"]["events"]] == ORDER
+    assert out["obs"]["glow"] == [] and [s["bar"] for s in out["obs"]["sweep"]] == [True]

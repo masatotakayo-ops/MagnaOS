@@ -1,0 +1,121 @@
+== L1 L2 L4: story one
+SAY    lena: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads
+       J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0
+SAY    lena: approve the start
+       J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0
+SAY    lena: approve the send
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0
+CHECK  1 new message(s) in plant-leads; approved digest d563169a6c84, matching message(s) 1; source facts present: True
+LEDGER 55 entries in /tmp/tmp.cHFez3KbMu/one: VERIFIED
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, Incus, or macOS)
+MOCKED language model (a fixed template over the source file)
+MOCKED Buzz relay (in memory, no event signatures)
+MOCKED mail server (a list in memory)
+MOCKED Keycloak (tokens signed by a key made at start; the RS256 check is the real one)
+MOCKED air-gap network policy (a Python audit hook; a real server needs a firewall)
+MOCKED worker tool hands (files in a scratch folder; payments and access changes are lists)
+MOCKED worker sandbox (Linux namespaces stand in for OpenShell, not run here)
+exit 0
+== second story, no code change
+SAY    omar: Chase the delayed shipment in resin_order.json with Resin Works and tell Paint shop
+       J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in resin_order.json with Resin Works and tell Paint shop | group messages: 0 | mails out: 0
+SAY    omar: approve the start
+       J1 is held | waiting: D2: Send to paint-shop: Resin Works is 11 days behind on clear coat resin for Line 7. We asked for a new date. | group messages: 0 | mails out: 0
+SAY    omar: approve the send
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0
+CHECK  1 new message(s) in paint-shop; approved digest 924b57e9c276, matching message(s) 1; source facts present: True
+LEDGER 55 entries in /tmp/tmp.cHFez3KbMu/two: VERIFIED
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, Incus, or macOS)
+MOCKED language model (a fixed template over the source file)
+MOCKED Buzz relay (in memory, no event signatures)
+MOCKED mail server (a list in memory)
+MOCKED Keycloak (tokens signed by a key made at start; the RS256 check is the real one)
+MOCKED air-gap network policy (a Python audit hook; a real server needs a firewall)
+MOCKED worker tool hands (files in a scratch folder; payments and access changes are lists)
+MOCKED worker sandbox (Linux namespaces stand in for OpenShell, not run here)
+exit 0
+== story one, air-gapped
+SAY    olga: turn on air-gapped mode
+       no job | waiting: nothing | group messages: 0 | mails out: 0 | air-gapped
+SAY    lena: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads
+       J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0 | air-gapped
+SAY    lena: approve the start
+       J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0 | air-gapped
+SAY    lena: approve the send
+       J1 is done | waiting: nothing | group messages: 1 | mails out: 0 | air-gapped
+CHECK  1 new message(s) in plant-leads; approved digest d563169a6c84, matching message(s) 1; source facts present: True
+LEDGER 58 entries in /tmp/tmp.cHFez3KbMu/gap: VERIFIED
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, Incus, or macOS)
+MOCKED language model (a fixed template over the source file)
+MOCKED Buzz relay (in memory, no event signatures)
+MOCKED mail server (a list in memory)
+MOCKED Keycloak (tokens signed by a key made at start; the RS256 check is the real one)
+MOCKED air-gap network policy (a Python audit hook; a real server needs a firewall)
+MOCKED worker tool hands (files in a scratch folder; payments and access changes are lists)
+MOCKED worker sandbox (Linux namespaces stand in for OpenShell, not run here)
+exit 0
+== verify command
+55 entries (22 events, 33 state records): VERIFIED
+55 entries (22 events, 33 state records): FAILED: entry 11: bad signature
+exit 1 (1 expected)
+== tamper suite (E0062)
+refused   data value changed
+refused   actor changed
+refused   desktop changed
+refused   time changed
+refused   signature changed
+refused   unsigned field added
+refused   middle entry removed
+refused   two entries swapped
+refused   last entry repeated
+refused   tail cut off
+refused   ledger emptied
+refused   shadow key in the text
+refused   re-signed with the built-in test secret
+refused   same, and the head file rewritten
+0 of 14 tampered ledgers accepted
+== contracts probe (E0061)
+PASS story                  held=held after-approval=verifying end=done (mock NOCA)
+PASS L2-replay              Ledger events give the job state after every move
+PASS L2-silent-change       every job change wrote an event
+GAP  L1-ask-makes-job       nothing in the package creates a Job from a request
+GAP  L1-run-hold-shown      run held as D1, decision.needed NOT emitted
+GAP  L1-send-held           sent=1 after approval, Ledger holds only ['admin.action']
+PASS L2-failed-call         transport failed; 2 admin.action for it, failure recorded
+PASS check-blank-checker    refused
+PASS check-engine-as-checker refused
+PASS check-blank-evidence   refused
+PASS check-agent-as-checker refused
+PASS L2-verify-command      ['verify.py', '__main__.py']
+9 of 12 rules pass
+== kill after every ledger line
+state messages asked answered jobs
+kill points: 55, same end as an unbroken run: 55
+== kill sweeps: clean, reject, approve, jailed, with the outside witness
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points
+single kill: 60 points, 60 end as the unbroken run
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 91 kill points
+single kill: 91 points, 91 end as the unbroken run
+unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 93 kill points
+single kill: 93 points, 93 end as the unbroken run
+unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 75 kill points
+single kill: 75 points, 75 end as the unbroken run
+== stand-in deleted, ticket worker (slots 2 and 3)
+stand-in present: core.py 2a1233218ed9d771  stand-in deleted: core.py 2a1233218ed9d771
+== stand-in
+story.json MockNoca done group 1 outside 0
+injection.json MockNoca done group 1 outside 0
+clean | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points | single kill: 60 points, 60 end as the unbroken run
+reject | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 91 kill points | single kill: 91 points, 91 end as the unbroken run
+approve | unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 93 kill points | single kill: 93 points, 93 end as the unbroken run
+== ticket worker, stand-in deleted
+story.json Adapter done group 1 outside 0
+injection.json Adapter done group 1 outside 0
+clean | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points | single kill: 60 points, 60 end as the unbroken run
+reject | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 91 kill points | single kill: 91 points, 91 end as the unbroken run
+approve | unbroken run: state done, group messages 1, mails 1, approved 3, rejected 1; 93 kill points | single kill: 93 points, 93 end as the unbroken run
+MockNoca still defined in the deleted copy: False
+double, clean | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 0; 60 kill points | single kill: 20 points, 20 end as the unbroken run | double kill: 217 pairs, 217 end as the unbroken run
+double, reject | unbroken run: state done, group messages 1, mails 0, approved 2, rejected 2; 91 kill points | single kill: 31 points, 31 end as the unbroken run | double kill: 501 pairs, 501 end as the unbroken run
+== double kill
+double kills: 142 of 142 ended done, 1 message, 2 approvals, ledger verified (every 4th first, 3th second line)

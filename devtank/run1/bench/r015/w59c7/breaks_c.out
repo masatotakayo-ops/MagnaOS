@@ -1,0 +1,2 @@
+caught 19 of 20
+MISSED (58, 'core', 'anchor', '        for i in [i for i in self.gate.pending if i not in s')
