@@ -250,7 +250,7 @@
   }
  ],
  "explore_left": 0,
- "charter_sha": "5afd172ae4998f02",
+ "charter_sha": "cad34770b39b6f27",
  "open_questions": [
   "The slice's budget warning fires only when spend goes past 80 percent of the limit; a job that reaches exactly 80 percent raises no warning, and the master says it chose this against the slot wording. Settle the threshold with the architecture document and the contract, make the slice and its test agree on one rule that includes the exact 80 percent point, and show the Ledger and the interface carrying the warning at that point, with the change reproducible from one command.",
   "The checker in aurora_slice/core.py (verify, near line 580) still calls self.noca_mock.source(), and the slice builds MockNoca and calls keep, hands, code, and outbound on it directly; the conformance test swaps only the transport, so the stand-in is still present. Remove every reach-in so the slice touches a worker only through the adapter, then run the full story, the kill sweep, and the injection test with the stand-in deleted and a second worker plugged in, hashing core.py in both runs.",

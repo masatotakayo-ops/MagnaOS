@@ -88,3 +88,4 @@
 - 2026-12-26 09:55  gate review deferred by the orchestrator: ONE JOB for the merge cell only: carry into E0079 the reject-recovery fix from E0083 and the checker repair from E0084, each with its tests, and run the full slice and contract checks from an empty copy; submit it as MASTER. Other cells: one change with its test, or check the merge and report what is missing.
 - 2026-12-26 09:55  round 15 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-26 12:04  round 15 collected: 3 candidates pending, 3 cells silent
+- 2026-12-26 12:04  charter amended: Mac results recorded
