@@ -1,4 +1,4 @@
-# Trunk - gate G4 DESIGN, after round 18
+# Trunk - gate G4 DESIGN, after round 19
 
 The swarm's shared canon: the 20 most valuable accepted entries, rebuilt every round, plus 4 open slots. Everything else accepted is on the whiteboard.
 
@@ -19,10 +19,10 @@ The swarm's shared canon: the 20 most valuable accepted entries, rebuilt every r
 - E0088 [probe] Stand-in register and probe: 12 stand-ins, 3 gaps, jail fails - deploy/standins.json lists 12 stand-ins with adapter, replacement step, check, gate, and blocker; standins.py checks it against the round 15 master (8 MOCKED lines, 9 mock modules, 4 mock classes, 11 architecture components; 0 failures, 9 of 9 planted breaks caught) and finds 3 L4 gaps: the cloud model and the local model have no adapter, and the slice never calls the AgentVerse adapter. The master's worker jail refuses every worker in python:3.12-alpine (even privileged) and in a util-linux image with default rights; it runs, blocking writes and network, once that image (util-linux, /usr/bin/python3) has CAP_SYS_ADMIN.
 
 ## Open slots
-- Every failure-mode table in the 40 service designs in the master still has only what breaks, what AURORA does, and a test; none says how the failure is noticed while running. A separate entry (E0100) built a 'Detected by' column for 133 rows, but it never reached the master tree. Merge that column into all 136 rows of the master's specs, make the design test refuse a row without it, and carry the counts (signal today, build-time, still to build) into the one design document.
-- When a failure is detected on staging today, nothing is logged or pushed to any person: a tampered Ledger only turns Docker's health red. Design and build the alarm path for the design's live signals: which event goes where, who is told (a Decide item, a Buzz message to the desktop Admin, or a log line), and in what time. Show it live for at least three failure modes on the staging stack, with times and counts.
-- An admin who asks for an access change (Buzz group set-up or a budget raise) may approve it herself, so one person alone can widen access. Decide and build the rule (for example a second approver, or the workspace owner for budget raises above a limit), show on the live stack that the asker's own yes is refused and another right person's yes is accepted, with counts, and record the rule as an open decision if the owner must choose.
-- Staging keeps one Ledger per desktop, while the architecture names one Work Ledger for the workspace, so workspace-wide settings have no single holder. Design how desktop Ledgers roll up into, or are replaced by, one workspace Ledger without letting one desktop read another's entries; build it or a spike, and show on the stack that a workspace setting is held once, seen by both desktops, and that isolation between desktops still holds.
+- Fold the detection column (what signal, check, or alarm notices each failure, and who sees it) from E0100 into every failure table of the master, and record refused approval attempts in the Ledger as refusals.
+- Desktops are a list, not two hard-coded names: add the personal desktop (the person is their own Admin) and show three jobs on three desktops at once, each isolated, from realm groups, with no code change needed to add a fourth.
+- An agent joining a LiveKit meeting must emit a meeting.join event in the state event stream and a signed entry in that desktop's Ledger. Prove it on the live stack with a real LiveKit join.
+- When Buzz goes down while a job is held at its send, or is approved during the outage, the job must go back to held with a Decide item, nothing is lost, and once Buzz is healthy the send completes exactly once. Prove it on the live stack by stopping and starting the Buzz container, and make the staging failure table match what really happens.
 
 ## Canon from earlier gates (settled; full text in gates/)
 - E0065 [law] Workers draft, AURORA sends the approved bytes: L1 slice runs  (G3)

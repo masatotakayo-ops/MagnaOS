@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 3,
- "round": 18,
- "gate_round": 3,
- "phase": "gate",
+ "round": 19,
+ "gate_round": 1,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -312,12 +312,12 @@
  "explore_left": 0,
  "charter_sha": "d421d7a99baf9b22",
  "open_questions": [
-  "Every failure-mode table in the 40 service designs in the master still has only what breaks, what AURORA does, and a test; none says how the failure is noticed while running. A separate entry (E0100) built a 'Detected by' column for 133 rows, but it never reached the master tree. Merge that column into all 136 rows of the master's specs, make the design test refuse a row without it, and carry the counts (signal today, build-time, still to build) into the one design document.",
-  "When a failure is detected on staging today, nothing is logged or pushed to any person: a tampered Ledger only turns Docker's health red. Design and build the alarm path for the design's live signals: which event goes where, who is told (a Decide item, a Buzz message to the desktop Admin, or a log line), and in what time. Show it live for at least three failure modes on the staging stack, with times and counts.",
-  "An admin who asks for an access change (Buzz group set-up or a budget raise) may approve it herself, so one person alone can widen access. Decide and build the rule (for example a second approver, or the workspace owner for budget raises above a limit), show on the live stack that the asker's own yes is refused and another right person's yes is accepted, with counts, and record the rule as an open decision if the owner must choose.",
-  "Staging keeps one Ledger per desktop, while the architecture names one Work Ledger for the workspace, so workspace-wide settings have no single holder. Design how desktop Ledgers roll up into, or are replaced by, one workspace Ledger without letting one desktop read another's entries; build it or a spike, and show on the stack that a workspace setting is held once, seen by both desktops, and that isolation between desktops still holds."
+  "Fold the detection column (what signal, check, or alarm notices each failure, and who sees it) from E0100 into every failure table of the master, and record refused approval attempts in the Ledger as refusals.",
+  "Desktops are a list, not two hard-coded names: add the personal desktop (the person is their own Admin) and show three jobs on three desktops at once, each isolated, from realm groups, with no code change needed to add a fourth.",
+  "An agent joining a LiveKit meeting must emit a meeting.join event in the state event stream and a signed entry in that desktop's Ledger. Prove it on the live stack with a real LiveKit join.",
+  "When Buzz goes down while a job is held at its send, or is approved during the outage, the job must go back to held with a Decide item, nothing is lost, and once Buzz is healthy the send completes exactly once. Prove it on the live stack by stopping and starting the Buzz container, and make the staging failure table match what really happens."
  ],
- "gate_fails": 0,
+ "gate_fails": 1,
  "next_id": 106,
  "lab": {
   "G1": [

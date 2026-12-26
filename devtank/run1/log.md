@@ -113,3 +113,5 @@
 - 2026-12-26 20:31  round 18 verdicts applied: +5 accepted, 1 rejected, 1 retired
 - 2026-12-26 20:31  leading master set to E0105 by the orchestrator
 - 2026-12-26 20:34  round 18 settled: +5 accepted, 1 rejected, 1 retired, score 93.8 - GATE DUE
+- 2026-12-26 20:44  gate G4 review 1: FAILED (4/8)
+- 2026-12-26 20:44  round 19 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
