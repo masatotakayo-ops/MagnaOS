@@ -100,6 +100,21 @@ it as a second source.
 - Run toolchain commands from outside the shared clones. A `cargo --version` inside a clone with a
   `rust-toolchain` file made rustup download a whole toolchain. Packets say so.
 
+## Lessons from devtank run 1 (G1 to G3 on AURORA OS)
+
+Measured: about 1.2 million tokens and 10 to 20 minutes per round of 6 cells on the mid-size model; G1 took 5 rounds, G2 5, G3 4 or more. Merge cells are the long pole (30 to 90 minutes).
+
+1. **Map every sealed check to a visible sibling before sealing.** G2 scored 92 on validation and 2 of 7 on the exam because the sealed set tested kinds of work no visible check named. G3 was sealed with a sibling for each and the gap closed. `seal` also needs at least as many sealed checks as validation checks.
+2. **Only the merge cell submits a MASTER.** Never write "fold it into the MASTER" in an open question for other cells: in one round four of six cells each submitted a whole master. Write other questions as "send one change with its test".
+3. **Give each open question to one cell.** Duplicate pairs happened three times (settings defaults, clearance, theme test). Until the script deals questions one per cell, say in the question which cell role should take it, or keep questions to distinct areas.
+4. **Set the lead before the scorer reads.** The referee marks a LEAD master; run `lead` right after `settle`, then append a one-line note naming the lead to the scorer packet, because `settle` writes the packet first.
+5. **Check the master before every exam.** The newest master lags its fixes by one round. Before `gate --open`, list the last round's accepted fixes and confirm each is in the lead; if not, run one merge round. After a failed exam no review is "due", so add the merge job to every packet in the same words instead of `gate --defer`.
+6. **Write a complete constitution before G2 and treat it as owner-locked.** Two cells spent their turns rewriting it; cells propose changes as a note, not a candidate.
+7. **Run the gap finder with `--roots`, `--reuse`, and `--strict` at gates,** and put the exact command in the charter, or covered rows look unproven.
+8. **Product decisions found mid-run go to the owner's register, and the work goes on behind a setting.** When cells disagree on a policy (for example how a person may answer a worker's own request), ask the owner, and have cells build every option behind one setting with the current behaviour as default, so the answer is a one-line switch.
+9. **Long checks need long timeouts.** A contract check that re-runs tests per planted break took over 5 minutes; give it 40.
+10. **Pre-cloning and cached reuse searches paid off**; clone only missing rows' top candidates and keep clones out of git.
+
 ## Cost and speed rules (owner's standing order: cut cost without lowering quality; speed is paramount)
 
 1. **Pay once for shared work.** The orchestrator clones every adopted repository once, shallow,
@@ -708,7 +723,7 @@ Never report the skill as updated: the user decides whether to save it.
 
 **6. Read past learnings first.** At the start of every run, read this file's rules and, if the user has them, the `learnings.md` files of past runs, and apply them from round 1.
 
-Skill version: devtank 2 (25 December 2026: Spec Kit as the spec layer, reuse-first required before anything is called missing, Trove deferred to the server, bench hygiene. Devtank 1, 25 December 2026: adapted from thinktank version 14 for software: software gates and roles, gap finder, git masters, cost and speed rules. Thinktank history: 21 December 2026: brief tool fits five option cards. Version 13: every case and brief explains the concept, and how anything that held actually works, before results, stages or options. Version 12: 21 December 2026, the owner's think tank mandate: three pillars in his words; an idea that passes pillars 1 and 3 and fails pillar 2 by one method is not closed, the run searches for a different way to realize it (`pathway`, the outcome stated without a method, four classes of claim), and only a law of nature on every pathway or the owner closes it. Version 11 added `purpose`, `close`, `reopen`, `lead` and the lessons of the two energy runs; version 10 the case presentation and brief video; version 9 the four-part report for claims from tradition; version 8 the purpose test; version 7 the plain-language rules; version 6 the automatic context handover). History is in `CHANGELOG.md`.
+Skill version: devtank 3 (26 December 2026: lessons from devtank run 1 on AURORA OS, gap finder strict and roots modes. Devtank 2: 25 December 2026: Spec Kit as the spec layer, reuse-first required before anything is called missing, Trove deferred to the server, bench hygiene. Devtank 1, 25 December 2026: adapted from thinktank version 14 for software: software gates and roles, gap finder, git masters, cost and speed rules. Thinktank history: 21 December 2026: brief tool fits five option cards. Version 13: every case and brief explains the concept, and how anything that held actually works, before results, stages or options. Version 12: 21 December 2026, the owner's think tank mandate: three pillars in his words; an idea that passes pillars 1 and 3 and fails pillar 2 by one method is not closed, the run searches for a different way to realize it (`pathway`, the outcome stated without a method, four classes of claim), and only a law of nature on every pathway or the owner closes it. Version 11 added `purpose`, `close`, `reopen`, `lead` and the lessons of the two energy runs; version 10 the case presentation and brief video; version 9 the four-part report for claims from tradition; version 8 the purpose test; version 7 the plain-language rules; version 6 the automatic context handover). History is in `CHANGELOG.md`.
 
 ## Crowd bench (optional)
 

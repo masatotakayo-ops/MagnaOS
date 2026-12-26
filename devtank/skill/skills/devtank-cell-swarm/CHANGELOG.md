@@ -1,3 +1,9 @@
+## devtank 3, 26 December 2026
+
+- Lessons from devtank run 1 (G1 to G3): sealed checks need visible siblings; only the merge cell submits a MASTER; one open question per cell; set the lead before the scorer; check the master before every exam; owner-locked constitution; gap finder at gates with --roots, --reuse, --strict; product decisions behind a setting; long timeouts for mutation checks.
+- `gapfind.py`: `--roots` (paths relative to shared clones, :line ignored) and `--strict` (every cited path must resolve).
+- `reusecheck.py`: shallow clones of top results instead of API blueprints, rate-limit retry.
+
 ## devtank 2, 25 December 2026
 
 - Spec Kit (MIT) vendored as the spec layer: constitution, a spec, plan, and tasks per feature from G2, converge every round, checklists as lab checks, analyze for inspectors, bug process at G6.

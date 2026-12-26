@@ -9,3 +9,4 @@
 - (26 December 2026) NOCA licence: legal review, and do not bundle the GPL service archives; the installation package downloads them from NVIDIA automatically during setup, with no customer step. Keep NOCA behind the worker adapter.
 - (26 December 2026) Worker requests: option (c), approval only inside the job's scope; a person can always reject any worker request manually. Make (c) the default of the three-value setting.
 - (26 December 2026) NOCA legal review is deferred to the very end; keep working with NOCA meanwhile.
+- (26 December 2026) Build machines: the owner's Mac plus a Hetzner bare-metal GPU server, both through Claude Code Remote Control. The owner orders the server.

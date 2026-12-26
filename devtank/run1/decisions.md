@@ -8,3 +8,4 @@ Format: - [date] [round] question | options | choice | reason | who decided
 - [2026-12-26 00:48] [round 5] NOCA GPL service archives | legal review; fetch at install; replace NOCA | legal review plus automatic fetch at install, NOCA kept behind the adapter | owner decision | user
 - [2026-12-26 06:31] [round 12] worker's own action requests: approvable, refuse-only, or scope-bound | (a) approvable (b) refuse-only (c) approvable only inside the job's scope | pending owner | product safety policy, sent to the register | orchestrator
 - [2026-12-26 07:39] [round 13] worker's own action requests | (a) (b) (c) | (c) default, manual reject always available | owner decision | user
+- [2026-12-26 09:23] [round 14] build machines | Mac only; Mac plus Hetzner; hourly cloud | Mac plus Hetzner | owner decision | user
