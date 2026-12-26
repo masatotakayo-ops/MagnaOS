@@ -1,0 +1,4 @@
+lena asks       200
+lena asks again (409, {'error': 'one job at a time in this slice'})
+pete state      (403, {'error': 'not on desktop plant'})
+pete asks       (403, {'error': 'not on desktop plant'})

@@ -1,18 +1,26 @@
 [
  {
-  "line": "Probe the unchanged master for each way evidence can vanish, and write predictions before the first run",
+  "line": "Write predictions, then run the merged whole on real parts: every seam bug shows on the first run.",
   "from": "E0049"
  },
  {
-  "line": "A checker that compares an empty list passes: require something was compared, and count a planted break only on FAIL, not on a crash",
+  "line": "Count a planted break only when the named check prints FAIL and the probe reaches its end.",
   "from": "E0049"
  },
  {
-  "line": "A stand-in register must be checked against the code: each mock found by parsing needs a row, each row an adapter the product really calls",
+  "line": "A stand-in is replaced only when the product calls the real part; re-run the register after each swap.",
+  "from": "E0088"
+ },
+ {
+  "line": "Test inside the deployment containers; a host pass says nothing about the stack.",
+  "from": "E0088"
+ },
+ {
+  "line": "Restart with a new process and real outside state: names held only in memory vanish there.",
   "from": "E0086"
  },
  {
-  "line": "Run the component inside its deployment container before claiming a stand-in will work there",
+  "line": "Generate the document's counts from the files it describes, never by hand.",
   "from": "E0086"
  }
 ]

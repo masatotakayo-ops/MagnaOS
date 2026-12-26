@@ -1,0 +1,43 @@
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+== old staging check (E0092)
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+Traceback (most recent call last):
+  File "/app/deploy/staging/up_check.py", line 34, in <module>
+    before = call(S + "/state", lena)[1]["sent"]        # a second run on the same ledger still passes
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'sent'
+up_check.py exit 1
+== two desktops, first pass
+Traceback (most recent call last):
+  File "/app/deploy/staging/two_desktops_check.py", line 90, in <module>
+    sent0 = {d: state("olga", d)[1]["sent"] for d in STORY}
+                ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'sent'
+two_desktops_check.py exit 1
+== two desktops, second pass, same stack
+Traceback (most recent call last):
+  File "/app/deploy/staging/two_desktops_check.py", line 90, in <module>
+    sent0 = {d: state("olga", d)[1]["sent"] for d in STORY}
+                ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'sent'
+two_desktops_check.py exit 1
+== health after the runs
+14 entries (7 events, 7 state records): VERIFIED
+14 entries (7 events, 7 state records): VERIFIED
+health exit 0
+buzz healthy
+contracts healthy
+keycloak healthy
+livekit healthy
+model healthy
+postgres healthy
+redis healthy
+slice healthy

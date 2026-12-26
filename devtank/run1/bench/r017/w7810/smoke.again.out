@@ -1,0 +1,17 @@
+===== second smoke run, same stack
+PASS lena says: approve the send (200, {'said': 'J1 is done, J2 is done, J3 is done, J4 is done | waiting: nothing | group messages: 4 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 4, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+PASS  two users on two desktops at once, each held approval only for its desktop (pete refused on plant; lena refused on finance; both jobs done, items {'finance': 'D3', 'plant': 'D9'})
+PASS  real Buzz: the AURORA group's message is read back from the relay (5 message(s) read back from a private stream, agent is bot, outsider gets 200)
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+PASS  budget stops a job before its first effect and raising it lets it continue (J6 stopped before its first effect, Decide said 'Stopped by budget: desktop budget: cost 1, left 0. Nothing w', done a
+PROBE-END
+smoke: 33 passed, 0 failed, 0 skipped
+
+real	0m54.453s
+user	0m0.763s
+sys	0m0.387s

@@ -1,0 +1,19 @@
+PASS J1 done, J2 cancelled, J3 held {'J1': 'done', 'J2': 'cancelled', 'J3': 'held'}
+PASS J3 has open Decide items ['D12', 'D13']
+DOWN containers left: 0, volumes kept: r17c6b_kc r17c6b_ledger r17c6b_pg 
+PASS R1 the ledger still holds every entry seen before the restart 142 before, 143 now
+PASS R2 the chain and state verify []
+PASS R3 jobs are unchanged, on disk and in the running process {'J1': 'done', 'J2': 'cancelled', 'J3': 'held'}
+PASS R4 open Decide items are unchanged, on disk and in the running process ['D12', 'D13']
+PASS R5 group messages are unchanged, on disk and in the running process (1, 1)
+COUNTS before-down {"jobs": 3, "by_state": {"done": 1, "cancelled": 1, "held": 1}, "open_decide": 2, "ledger_entries": 142, "events": 49, "messages": 1, "chain": "verified"}
+COUNTS after-up    {"jobs": 3, "by_state": {"done": 1, "cancelled": 1, "held": 1}, "open_decide": 2, "ledger_entries": 143, "events": 50, "messages": 1, "chain": "verified"}
+PASS R6 a sign-in made before the restart still works 
+PASS R7 a finance member cannot release the held plant job (403, {'error': 'not on desktop plant'})
+PASS R8 a job refused before the restart cannot be approved after it (409, {'error': 'nothing to decide'})
+PASS R9 the held job completes when approved after the restart (200, 'done', 2)
+PASS R10 the same yes cannot be used twice (409, {'error': 'nothing to decide'})
+PASS R11 the chain verifies after the job, on the same history []
+COUNTS after-approve {"jobs": 3, "by_state": {"done": 2, "cancelled": 1}, "open_decide": 0, "ledger_entries": 159, "events": 56, "messages": 2, "chain": "verified"}
+PASS R12 a new hold gets a new number, so an old yes cannot release it (['D14'], 409, 'queued')
+12 of 12 passed

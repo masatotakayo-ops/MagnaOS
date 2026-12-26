@@ -1,0 +1,8 @@
+{"desktop": "finance",
+ "person": {"id": "pete", "role": "Member"},
+ "group": "Finance office",
+ "supplier": "PaperCo",
+ "file": "invoice_paper.json",
+ "request": "Chase the delayed shipment in invoice_paper.json with PaperCo and tell Finance office",
+ "message": "Chasing {supplier}: {item} for order {line} is {days_late} days late. New date requested.",
+ "facts": ["supplier", "item", "line", "days_late"]}

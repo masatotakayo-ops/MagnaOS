@@ -1,0 +1,8 @@
+aurora_slice/buzz_relay.py  (added: real relay transport)
+tests/test_buzz_relay.py  (added: signer, translation test)
+deploy/staging/buzz_check.py  (added: live relay check)
+deploy/staging/slice_service.py  (changed: use real Buzz; from E0092 version)
+deploy/compose.yaml  (changed: slice Buzz settings; from E0092 version)
+deploy/up.sh  (changed: one more secret; from E0092 version)
+deploy/smoke.py  (changed: Buzz round trip; from E0091 version)
+deploy/smoke.sh  (changed: Redis password fallback; from E0091 version)

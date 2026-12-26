@@ -1,0 +1,5 @@
+== both doors write one Ledger folder
+RED at start-up: 
+== workspace settings allowed through a desktop door
+RED at start-up: 
+== the finance door never serves

@@ -1,0 +1,11 @@
+== both doors write one Ledger folder
+RED at start-up: slice exited
+why: File "/app/aurora_slice/core.py", line 80, in __init__
+    raise perm.Refused("this folder holds a run of another story")
+aurora_contracts.permissions.Refused: this folder holds a run of another story
+== the finance door never serves
+RED at start-up: slice running starting
+health check says: 1 14 entries (7 events, 7 state records): VERIFIED
+1 14 entries (7 events, 7 state records): VERIFIED
+1 14 entries (7 events, 7 state records): VERIFIED
+1 14 entries (7 events, 7 state records): VERIFIED

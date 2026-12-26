@@ -1,0 +1,56 @@
+{
+ "cell": "c005",
+ "round": 17,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A health check is a law only if a planted break turns it red; a ready page can stay green without the data.",
+   "from": "E0065"
+  },
+  {
+   "line": "Confirm each red is for the intended reason: a start-up timeout on a loaded machine is not a caught fault; read the log.",
+   "from": "E0065"
+  },
+  {
+   "line": "Keep slow dependencies up between planted breaks; recreate only the service and its volume.",
+   "from": "E0092"
+  },
+  {
+   "line": "Probe the front with a tampered token, a same-desktop colleague, and another desktop's admin, not only the owner.",
+   "from": "E0053"
+  },
+  {
+   "line": "Before calling a restart-safe law, run the flow twice with the restart between asking and approving.",
+   "from": "E0084"
+  },
+  {
+   "line": "Prefer an adapter boundary that leaves engine files unchanged; then list what that boundary does not share.",
+   "from": "E0093"
+  }
+ ],
+ "read": [
+  "E0092",
+  "E0086",
+  "E0048",
+  "E0041"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "One engine per desktop: two jobs at once stay isolated",
+   "statement": "The unchanged slice engine does not filter status by desktop (a finance principal's 'show status' returns the plant job), so on staging each desktop gets its own engine, door, Ledger, and Decide: two users' jobs waited and were approved concurrently, 8 of 8 and 11 of 11 checks passed in each of two rounds with a slice restart between, the other desktop's member and Admin got 403 on all 7 calls, a same-desktop colleague could not approve, and a finance Admin could approve only finance. Limits: this is per desktop, not one workspace Ledger, so workspace settings are refused at these doors until they have one holder; one job at a time per desktop; Keycloak and the stack are real, the worker, model text, Buzz, and mail stand-ins; Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/wf81c/run.txt",
+    "how_to_check": "cd bench/r017/wf81c && sh run.sh <project>  (about 200 s; saved run.txt). Engine leak: python3 shared_engine.py (shared_engine.txt). Planted faults: python3 breaks.py <project> 1 2 (breaks.txt, breaks2.txt), 0 3 4 5 (breaks3.txt, breaks4.txt): all 5 turn red; run at most 3 numbers per call."
+   },
+   "builds_on": [
+    "E0092",
+    "E0086",
+    "E0048"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 closed (bench/r017/wf81c, apply CHANGES.txt). Next: one holder for workspace settings and one workspace Ledger view across desktop engines; my first break run left no stack behind after cleanup."
+}

@@ -1,0 +1,11 @@
+== no fault
+start: 8 of 8 passed
+finish: 11 of 11 passed
+== both doors write one Ledger folder
+RED at start-up: slice exited
+== workspace settings allowed through a desktop door
+FAIL a workspace setting cannot be changed through one desktop (200, {'said': 'J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in invoice_paper.json with PaperCo and tell Fina
+start: 7 of 8 passed
+finish: 11 of 11 passed
+== the finance door never serves
+RED at start-up: slice running starting

@@ -1,0 +1,10 @@
+== no fault
+start: 8 of 8 passed
+finish: 11 of 11 passed
+== front does not check the door's desktop
+FAIL pete is refused all 7 calls at the plant door, with nothing of it in the answers ([200, 200, 409, 409, 409, 409, 200], ['SolderCo', 'line3_shipment', 'Plant leads', 'lena'])
+FAIL lena is refused all 7 calls at the finance door, with nothing of it in the answers ([200, 200, 409, 409, 409, 409, 200], ['PaperCo', 'invoice_paper', 'Finance office', 'pete'])
+FAIL ina (finance Admin) is refused all 7 calls at the plant door, with nothing of it in the answers ([200, 200, 409, 409, 409, 409, 200], ['SolderCo', 'line3_shipment', 'Plant leads', 'lena'])
+start: 5 of 8 passed
+finish: 11 of 11 passed
+== any member of a desktop may approve a colleague's hold

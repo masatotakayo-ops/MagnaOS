@@ -1,0 +1,48 @@
+ Container r17c001-buzz-1 Waiting 
+ Container r17c001-keycloak-1 Waiting 
+ Container r17c001-livekit-1 Waiting 
+ Container r17c001-model-1 Waiting 
+ Container r17c001-contracts-1 Waiting 
+ Container r17c001-slice-1 Waiting 
+ Container r17c001-postgres-1 Waiting 
+ Container r17c001-redis-1 Healthy 
+ Container r17c001-postgres-1 Healthy 
+ Container r17c001-keycloak-1 Healthy 
+ Container r17c001-livekit-1 Healthy 
+ Container r17c001-buzz-1 Healthy 
+ Container r17c001-model-1 Healthy 
+ Container r17c001-contracts-1 Healthy 
+container r17c001-slice-1 exited (1)
+PASS  service keycloak: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service postgres: healthy
+PASS  service redis: healthy
+PASS  service buzz: healthy
+PASS  service contracts: healthy
+FAIL  service slice: exited 1 unhealthy
+FAIL  redis version 'none', want 7.2
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+Error response from daemon: container a8b3b96f8020d2f674e33424058b2aac83baf2d448b5232893d984bd25c56dc7 is not running
+FAIL  behaviour probe did not finish (exit 1)
+Error response from daemon: container a8b3b96f8020d2f674e33424058b2aac83baf2d448b5232893d984bd25c56dc7 is not running
+FAIL  up_check.py did not finish cleanly (exit 1)
+Error response from daemon: container a8b3b96f8020d2f674e33424058b2aac83baf2d448b5232893d984bd25c56dc7 is not running
+FAIL  live_check.py did not finish (exit 1)
+smoke: 9 passed, 5 failed, 0 skipped
+slice-1  | Traceback (most recent call last):
+slice-1  |   File "/app/deploy/staging/slice_service.py", line 177, in <module>
+slice-1  |     sys.exit(health() if sys.argv[1:] == ["health"] else main())
+slice-1  |                                                          ^^^^^^
+slice-1  |   File "/app/deploy/staging/slice_service.py", line 63, in main
+slice-1  |     make_group(apps[d])
+slice-1  |   File "/app/deploy/staging/slice_service.py", line 36, in make_group
+slice-1  |     plan = plan_group([(person, person.id), (agent, agent.id)], app.story["desktop"], name=app.story["group"],
+slice-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+slice-1  |   File "/app/aurora_contracts/adapters/buzz.py", line 28, in plan_group
+slice-1  |     perm.check(caller, "access", desktop, data_class=data_class, now=now)  # no half-made group
+slice-1  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+slice-1  |   File "/app/aurora_contracts/permissions.py", line 106, in check
+slice-1  |     raise Refused("role %s may not %s" % (p.role, effect))
+slice-1  | aurora_contracts.permissions.Refused: role Member may not access

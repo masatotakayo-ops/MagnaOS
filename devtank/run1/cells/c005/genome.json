@@ -4,19 +4,23 @@
   "from": "E0065"
  },
  {
-  "line": "Swap a mock for the real part at its one door and correct the signed MOCKED label too.",
-  "from": "E0084"
+  "line": "Confirm each red is for the intended reason: a start-up timeout on a loaded machine is not a caught fault; read the log.",
+  "from": "E0065"
  },
  {
-  "line": "Probe the front with a tampered token and a second person on another desktop, not only the owner.",
+  "line": "Keep slow dependencies up between planted breaks; recreate only the service and its volume.",
+  "from": "E0092"
+ },
+ {
+  "line": "Probe the front with a tampered token, a same-desktop colleague, and another desktop's admin, not only the owner.",
   "from": "E0053"
  },
  {
-  "line": "Run every check twice and after a restart; counts that assume a fresh ledger fail or hide loss.",
-  "from": "E0078"
+  "line": "Before calling a restart-safe law, run the flow twice with the restart between asking and approving.",
+  "from": "E0084"
  },
  {
-  "line": "A break probe must be checked itself: confirm the broken case is broken for the intended reason.",
-  "from": "E0065"
+  "line": "Prefer an adapter boundary that leaves engine files unchanged; then list what that boundary does not share.",
+  "from": "E0093"
  }
 ]

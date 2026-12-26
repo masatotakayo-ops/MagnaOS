@@ -1,0 +1,99 @@
+diff -ru deploy.before/compose.yaml master/deploy/compose.yaml
+--- deploy.before/compose.yaml	2026-12-26 18:40:57.435227771 +0000
++++ master/deploy/compose.yaml	2026-12-26 18:41:13.226088247 +0000
+@@ -115,7 +115,15 @@
+     <<: *python
+     command: ["python", "deploy/staging/slice_service.py"]
+     volumes: ["..:/app:ro", "ledger:/data"]
++    environment:
++      <<: *pyenv
++      AURORA_BUZZ_URL: http://buzz:3000
++      AURORA_BUZZ_SECRET: ${BUZZ_USER_SECRET:?run deploy/up.sh}
++      AURORA_BUZZ_AGENTS: ${AURORA_BUZZ_AGENTS:-yield-analyst,checker}
++      AURORA_MODEL_URL: http://model:11434
++      AURORA_MODEL: ${AURORA_MODEL:-stand-in}
+     depends_on:
++      buzz: {condition: service_healthy}
+       contracts: {condition: service_healthy}
+       model: {condition: service_healthy}
+     healthcheck:
+diff -ru deploy.before/smoke.py master/deploy/smoke.py
+--- deploy.before/smoke.py	2026-12-26 18:40:57.435554277 +0000
++++ master/deploy/smoke.py	2026-12-26 18:40:57.459071725 +0000
+@@ -145,5 +145,13 @@
+ if not E.get("BUZZ_STANDIN"):
+     check("buzz relay ready", buzz_ready)
+     check("buzz relay information", buzz_info)
++def buzz_round_trip():
++    sys.path.insert(0, os.path.join(os.getcwd(), "deploy", "staging"))
++    import buzz_check
++    r = buzz_check.run()
++    return "private stream, agent as bot, event %s read back" % r["event"][:12]
++
++if not E.get("BUZZ_STANDIN"):
++    check("buzz: an agent posts to a new AURORA group through the adapter and reads it back", buzz_round_trip)
+ check("model answers", model)
+ print("PROBE-END")
+diff -ru deploy.before/smoke.sh master/deploy/smoke.sh
+--- deploy.before/smoke.sh	2026-12-26 18:40:57.435538028 +0000
++++ master/deploy/smoke.sh	2026-12-26 18:40:57.459451763 +0000
+@@ -52,7 +52,7 @@
+ 
+ # 2. Redis, PostgreSQL, and the Buzz build
+ c=$(cid "$SVC_REDIS")
+-v=$([ -n "$c" ] && docker exec "$c" sh -c 'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli info server' 2>/dev/null | tr -d '\r' | sed -n 's/^redis_version://p')
++v=$([ -n "$c" ] && docker exec "$c" sh -c 'REDISCLI_AUTH="${REDIS_PASSWORD:-$REDISCLI_AUTH}" redis-cli info server' 2>/dev/null | tr -d '\r' | sed -n 's/^redis_version://p')
+ case $v in 7.2.*) ok "redis version $v (pinned 7.2)";; *) bad "redis version '${v:-none}', want 7.2";; esac
+ c=$(cid "$SVC_POSTGRES")
+ v=$([ -n "$c" ] && docker exec "$c" sh -c 'psql -U "${POSTGRES_USER:-postgres}" -d "${POSTGRES_DB:-${POSTGRES_USER:-postgres}}" -tAc "select 1"' 2>/dev/null)
+Only in master/deploy/staging: buzz_check.py
+diff -ru deploy.before/staging/slice_service.py master/deploy/staging/slice_service.py
+--- deploy.before/staging/slice_service.py	2026-12-26 18:40:57.433980059 +0000
++++ master/deploy/staging/slice_service.py	2026-12-26 18:40:57.458266562 +0000
+@@ -1,8 +1,9 @@
+ """The slice as a service, signed in by the real Keycloak. No file of the slice changes.
+-Still mocks: worker, model text, Buzz (in memory), mail, tool hands, network policy, jail."""
+-import json, sys, urllib.error, urllib.request
++Real Buzz when AURORA_BUZZ_URL is set.
++Still mocks: worker, model text, mail, tool hands, network policy, jail."""
++import json, os, sys, urllib.error, urllib.request
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+-from aurora_slice import core, mocks, server, verify
++from aurora_slice import buzz_relay, core, mocks, server, verify
+ import keycloak
+ 
+ class Realm:
+@@ -11,8 +12,21 @@
+     def __init__(self):
+         self.jwks = keycloak.keys()[0]
+ 
++def real_buzz():
++    """Put the real relay where the slice keeps its mock, and make the story's group there."""
++    url, secret = os.environ["AURORA_BUZZ_URL"], os.environ["AURORA_BUZZ_SECRET"]
++    story = core.load_story()
++    relay = buzz_relay.RelayBuzz(url, secret)
++    # "checker" reads the group back after a send; a private stream shows nothing to a non-member
++    relay.provision(core.channel_of(story["group"]), story["person"]["id"],
++                    os.environ.get("AURORA_BUZZ_AGENTS", "yield-analyst,checker").split(","), story["group"])
++    mocks.MockBuzz = lambda: buzz_relay.RelayBuzz(url, secret)
++    mocks.MOCKED = tuple(m for m in mocks.MOCKED if not m.startswith("Buzz"))
++
+ def main():
+     server.MockRealm = Realm
++    if os.environ.get("AURORA_BUZZ_URL"):
++        real_buzz()
+     # the signed record must not call Keycloak a mock here
+     mocks.MOCKED = tuple(m for m in mocks.MOCKED if not m.startswith("Keycloak"))
+     server.make(8765, core.load_story(), "/data/ledger").serve_forever()
+diff -ru deploy.before/up.sh master/deploy/up.sh
+--- deploy.before/up.sh	2026-12-26 18:40:57.435242136 +0000
++++ master/deploy/up.sh	2026-12-26 18:40:57.458588632 +0000
+@@ -5,7 +5,7 @@
+ rnd() { od -An -N32 -tx1 /dev/urandom | tr -d ' \n'; }
+ if [ ! -f .env ]; then
+   ( umask 077
+-    for n in DB_PASSWORD REDIS_PASSWORD BUZZ_RELAY_KEY BUZZ_HOOK_SECRET KC_ADMIN_PASSWORD STAGING_PASSWORD LIVEKIT_SECRET; do
++    for n in DB_PASSWORD REDIS_PASSWORD BUZZ_RELAY_KEY BUZZ_HOOK_SECRET KC_ADMIN_PASSWORD STAGING_PASSWORD LIVEKIT_SECRET BUZZ_USER_SECRET; do
+       echo "$n=$(rnd)"
+     done > .env
+     if [ "$(uname)" = Darwin ]; then

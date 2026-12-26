@@ -1,0 +1,29 @@
+{
+ "cell": "c006",
+ "round": 17,
+ "role": "THEO",
+ "genome": [
+  {"line": "Run the new check on the unchanged master first; its one baseline failure was the clause to add.", "from": "E0065"},
+  {"line": "A held yes is policed where used: after restart test reuse, a refused job, and a new hold's number.", "from": "E0042"},
+  {"line": "Plant one break per clause; a break that survives means two layers guard it, so break both.", "from": "E0054"},
+  {"line": "A health or verify check proves what it reads: compare with an anchor held outside the thing checked.", "from": "E0092"},
+  {"line": "After adding files, run the old suite's directory walkers.", "from": "E0030"},
+  {"line": "A stand-in must keep what the real component keeps across restarts, or say it does not.", "from": "E0006"}
+ ],
+ "read": ["E0092", "E0091", "E0086", "E0065", "E0042"],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Restart is proven against an outside anchor, not chain verification",
+   "statement": "After compose down (volumes kept) and up, 3 jobs, 2 open Decide items, 1 message, and all 142 Ledger entries survive, the chain verifies, and the held job completes on approval (159 entries, 2 jobs done, 1 cancelled, 0 open, 2 messages; 12 of 12 checks). A verifying chain alone is not proof: an older copy of the ledger volume still passes verification and fails 9 other checks. On the E0092 compose a sign-in token from before the restart is refused (10 of 11 checks); with a volume on Keycloak's data it is accepted.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/w8341/stack_injection.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r017/w8341 && python3 plants.py ; cd master && export AURORA_STORY=aurora_slice/config/injection.json && sh deploy/up.sh r17ref && sh deploy/restart.sh r17ref ; docker compose -p r17ref -f deploy/compose.yaml --env-file deploy/.env down -v ; rm deploy/.env   (saved: plants.txt, baseline_unchanged_compose.txt, up_check_default.txt, suite.txt, CHANGES.txt). Limits: restart_check needs a fresh ledger volume; the anchor lasts only for one restart run (no standing witness in staging); Buzz, mail, and worker are stand-ins, so messages survive in the slice's volume, not in Buzz; Mac not run; the finance refusal is held by two layers (removing the front door alone is not detected)."
+   },
+   "builds_on": ["E0092", "E0086"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 3: merger applies bench/r017/w8341/CHANGES.txt. Open: staging has no standing witness (AURORA_WITNESS unset), mail stand-in forgets sent mail on restart."
+}

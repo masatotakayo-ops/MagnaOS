@@ -1,0 +1,90 @@
+PASS lena asks on plant 
+PASS pete asks on finance 
+PASS both jobs open and held at the same time 
+PASS lena: own state shows nothing of finance 
+PASS lena: own status shows nothing of finance 
+PASS lena: own state does show own job 
+PASS lena: read state of finance is 403 and tells nothing 
+PASS lena: read status of finance is 403 and tells nothing 
+PASS lena: ask of finance is 403 and tells nothing 
+PASS lena: approve of finance is 403 and tells nothing 
+PASS lena: deny of finance is 403 and tells nothing 
+PASS lena: an unknown desktop answers like a forbidden one 
+PASS lena: finance's sentence on own desktop is refused 
+PASS lena: finance unchanged after all attempts 
+PASS pete: own state shows nothing of plant 
+PASS pete: own status shows nothing of plant 
+PASS pete: own state does show own job 
+PASS pete: read state of plant is 403 and tells nothing 
+PASS pete: read status of plant is 403 and tells nothing 
+PASS pete: ask of plant is 403 and tells nothing 
+PASS pete: approve of plant is 403 and tells nothing 
+PASS pete: deny of plant is 403 and tells nothing 
+PASS pete: an unknown desktop answers like a forbidden one 
+PASS pete: plant's sentence on own desktop is refused 
+PASS pete: plant unchanged after all attempts 
+PASS plant start: one held item 
+PASS plant start: pete may not approve (403) 
+PASS plant start: pete may not deny (403) 
+PASS plant start: frank may not approve (403) 
+PASS plant start: frank may not deny (403) 
+PASS plant start: mia may not approve (409) 
+PASS plant start: mia may not deny (409) 
+PASS plant start: vera may not approve (409) 
+PASS plant start: vera may not deny (409) 
+PASS plant start: still held after 8 refusals 
+PASS plant start: lena may approve 
+PASS finance start: one held item 
+PASS finance start: lena may not approve (403) 
+PASS finance start: lena may not deny (403) 
+PASS finance start: ada may not approve (403) 
+PASS finance start: ada may not deny (403) 
+PASS finance start: mia may not approve (403) 
+PASS finance start: mia may not deny (403) 
+PASS finance start: vera may not approve (403) 
+PASS finance start: vera may not deny (403) 
+PASS finance start: still held after 8 refusals 
+PASS finance start: pete may approve 
+PASS plant send: one held item 
+PASS plant send: pete may not approve (403) 
+PASS plant send: pete may not deny (403) 
+PASS plant send: frank may not approve (403) 
+PASS plant send: frank may not deny (403) 
+PASS plant send: mia may not approve (409) 
+PASS plant send: mia may not deny (409) 
+PASS plant send: vera may not approve (409) 
+PASS plant send: vera may not deny (409) 
+PASS plant send: still held after 8 refusals 
+PASS plant send: ada may approve 
+PASS finance send: one held item 
+PASS finance send: lena may not approve (403) 
+PASS finance send: lena may not deny (403) 
+PASS finance send: ada may not approve (403) 
+PASS finance send: ada may not deny (403) 
+PASS finance send: mia may not approve (403) 
+PASS finance send: mia may not deny (403) 
+PASS finance send: vera may not approve (403) 
+PASS finance send: vera may not deny (403) 
+PASS finance send: still held after 8 refusals 
+PASS finance send: frank may approve 
+PASS plant job done, one message, chain ok 
+PASS finance job done, one message, chain ok 
+PASS olga status covers both desktops 
+PASS olga must name a desktop to decide 
+PASS olga turns on air-gapped mode for both desktops 
+PASS olga turns off air-gapped mode for both desktops 
+PASS parallel round 1: both done, one message each, no crossing 
+PASS parallel round 2: both done, one message each, no crossing 
+PASS parallel round 3: both done, one message each, no crossing 
+PASS parallel round 4: both done, one message each, no crossing 
+PASS parallel round 5: both done, one message each, no crossing 
+PASS requests of the two users were in flight together 
+overlapping request pairs per round: [3, 3, 3, 3, 3]
+PASS finance is served while plant's desk is busy 
+PASS plant Ledger file holds nothing of finance (261 entries) 
+PASS plant Ledger actors all belong to plant 
+PASS plant decisions given only by its people: ['ada', 'lena'] 
+PASS finance Ledger file holds nothing of plant (261 entries) 
+PASS finance Ledger actors all belong to finance 
+PASS finance decisions given only by its people: ['frank', 'pete'] 
+88 of 88 passed

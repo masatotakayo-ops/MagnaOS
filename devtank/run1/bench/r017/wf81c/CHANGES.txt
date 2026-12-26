@@ -1,0 +1,9 @@
+Base: apply after bench/r016/w4532/CHANGES.txt (deploy/ from round 16). No aurora_slice or aurora_contracts file changes.
+deploy/staging/slice_service.py - changed: one engine per desktop
+deploy/staging/realm.json - changed: adds mara, ina
+deploy/staging/two_desktops.py - added: two-job isolation check
+deploy/staging/up_check_lib.py - added: sign-in and call
+deploy/staging/finance/story.json - added: finance desktop story
+deploy/staging/finance/invoice_paper.json - added: finance source file
+If another change also edits slice_service.py, keep DESKTOPS, engine(), and the all-doors health loop.
+For deploy/smoke.sh, inside the slice container with PW set: python deploy/staging/two_desktops.py start && python deploy/staging/two_desktops.py finish

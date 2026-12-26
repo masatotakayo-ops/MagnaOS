@@ -1,0 +1,27 @@
+{
+ "cell": "c002",
+ "round": 17,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Green counts only with red beside it: plant a wrong secret, and run the same check on the unrepaired build.", "from": "E0086"},
+  {"line": "Do not accept a signed token as proof: join the real server and read the participant list it keeps.", "from": "E0074"},
+  {"line": "Drive the running service, not a fresh in-process copy; a story-file shortcut hides that no user can change the value.", "from": "E0091"},
+  {"line": "After a repair changes state, restart and read it again from the Ledger.", "from": "E0085"}
+ ],
+ "read": ["E0092", "E0082", "E0091"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Slot 4 closed: agent joins LiveKit, raised budget resumes job",
+   "statement": "On the E0092 staging stack, an agent token from a new adapter module is validated by livekit-server v1.14.1, joins over a real signal WebSocket and is listed as kind AGENT that cannot publish, while 4 bad tokens get 401: 21 of 21 checks pass, and a wrong-secret plant turns 3 red. The unchanged stack had no token issuer and no way for any user to raise a budget (4 pass, 7 fail: the job ignores the request to set one); the repair lets an Admin raise it, Decide shows why the start stopped, and the same job then finishes. Full suite 696 passed, 10 skipped. Limits: signalling only (no media), desktop budget only (the 120 job cap is unchanged), compose still passes the LiveKit secret to no AURORA service (the check passes it in), real Buzz not used, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/wfc6d/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r017/wfc6d && sh run.sh   (about 3 minutes; expect 21 passed 0 failed, then 18 passed 3 failed with the plant, up_check 9 of 9, then 4 passed 7 failed unchanged). Unit and restart: cd master && python3 -B -m pytest -q -p no:cacheprovider tests (about 8 minutes, saved in tests.out) or tests/test_budget_raise.py alone. Merge list: CHANGES.txt"
+   },
+   "builds_on": ["E0092", "E0082"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r017/wfc6d/CHANGES.txt (core.py gains set_budget, caps, two say phrases; rerun design generator if it counts lines). Next: give the slice service LIVEKIT_SECRET; add slot4_check.py to smoke."
+}

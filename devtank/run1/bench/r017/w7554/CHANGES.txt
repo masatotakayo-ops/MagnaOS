@@ -1,0 +1,9 @@
+Apply on the E0086 master plus E0092's deploy/ (w4532). Paths are inside the master.
+added   aurora_slice/workspace.py                 one slice per desktop
+added   deploy/staging/finance/story.json         second desktop story
+added   deploy/staging/finance/q4_invoice.json    its source file
+added   deploy/staging/two_desktops_check.py      slot two check
+changed deploy/staging/slice_service.py           serves both desktops (ledgers now /data/ledger/plant and /data/ledger/finance)
+changed deploy/staging/up_check.py                one line: pete asks ?desktop=plant
+changed deploy/staging/realm.json                 five test users
+smoke.sh (E0091), if merged, can run: python deploy/staging/two_desktops_check.py inside the slice service with PW set.

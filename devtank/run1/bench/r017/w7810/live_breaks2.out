@@ -1,0 +1,3 @@
+CAUGHT relay keys not named again after a restart -> FAIL  jobs, Decide items, and Ledger survive the restart: AssertionError ({'id': 'J1', 'state': 'replan', 'evidence': ['0 new message(s) in plant-leads', 'approved digest d563169a6c84, matching message(s) 0', 'source fac
+CAUGHT restart drops the volumes -> FAIL  jobs, Decide items, and Ledger survive the restart: AssertionError None
+2 of 2 planted breaks caught

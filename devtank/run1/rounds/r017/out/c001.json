@@ -1,0 +1,62 @@
+{
+ "cell": "c001",
+ "round": 17,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Write predictions, then run the merged whole on real parts: every seam bug shows on the first run.",
+   "from": "E0049"
+  },
+  {
+   "line": "Count a planted break only when the named check prints FAIL and the probe reaches its end.",
+   "from": "E0049"
+  },
+  {
+   "line": "A stand-in is replaced only when the product calls the real part; re-run the register after each swap.",
+   "from": "E0088"
+  },
+  {
+   "line": "Test inside the deployment containers; a host pass says nothing about the stack.",
+   "from": "E0088"
+  },
+  {
+   "line": "Restart with a new process and real outside state: names held only in memory vanish there.",
+   "from": "E0086"
+  },
+  {
+   "line": "Generate the document's counts from the files it describes, never by hand.",
+   "from": "E0086"
+  }
+ ],
+ "read": [
+  "E0086",
+  "E0088",
+  "E0091",
+  "E0092",
+  "E0093",
+  "E0087"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: G4 design, staging on real Buzz, four slots closed",
+   "statement": "One DESIGN.md and tree merge E0086, E0088, E0091, E0092, and E0093: 40 designs, 12 stand-ins (1 adapter gap, AgentVerse), and a staging stack where smoke.sh gives 33 passed, 0 failed, with a message read back from real Buzz (private stream), two desktops' jobs at once, an agent joining LiveKit, a budget stop then raise, and held jobs completing after a full down and up. The first restart run failed (relay keys lost their names in a new process), fixed; 6 of 6 planted live breaks are caught and the suite gives 705 passed, 10 skipped. Limits: not run on the Mac; group set-up and budget changes do not pass the safety gate; Buzz signing is not constant time; NOCA, AgentVerse, model, and mail remain stand-ins.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/w7810/master/DESIGN.md",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r017/w7810/master && sh deploy/up.sh ref && sh deploy/smoke.sh ref && sh deploy/restart_check.sh ref; docker compose -p ref -f deploy/compose.yaml --env-file deploy/.env down -v; rm deploy/.env  (about 6 min; saved ../final.out). Breaks: cd .. && python3 -B live_breaks.py 0 4 ; 4 6. Full suite: cd master && python3 -m pytest -q tests (6 min)."
+   },
+   "builds_on": [
+    "E0086",
+    "E0088",
+    "E0091",
+    "E0092",
+    "E0093"
+   ],
+   "challenges": [
+    "E0086"
+   ]
+  }
+ ],
+ "note": "Closed all 4 trunk slots and L1-L4 in bench/r017/w7810/master (DESIGN.md). Open: Mac run, gate on group set-up and budget, AgentVerse adapter unused, ledger-volume loss with pg kept."
+}

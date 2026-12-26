@@ -1,0 +1,6 @@
+aurora_slice/core.py - admin raises budget
+aurora_slice/restore.py - budget survives restart
+aurora_contracts/adapters/livekit_token.py - agent join token
+deploy/staging/realm.json - plant admin olga
+deploy/staging/slot4_check.py - slot four check
+tests/test_budget_raise.py - raise then restart

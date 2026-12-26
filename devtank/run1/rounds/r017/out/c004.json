@@ -1,0 +1,50 @@
+{
+ "cell": "c004",
+ "round": 17,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "A planted fault counts only if its own FAIL line appears; keep a green baseline first.",
+   "from": "E0070"
+  },
+  {
+   "line": "Run every check twice on the same live stack; a check that only passes fresh is not a check.",
+   "from": "E0064"
+  },
+  {
+   "line": "Run the unchanged component first and save what it refuses, then plant changes in a copy.",
+   "from": "E0046"
+  },
+  {
+   "line": "Write expected status codes first (403 wrong desktop, 409 wrong person), then read the service.",
+   "from": "E0034"
+  },
+  {
+   "line": "A mock-realm run is not the live run: key loading in the service wiring broke only against real Keycloak.",
+   "from": "E0091"
+  }
+ ],
+ "read": [
+  "E0092",
+  "E0086",
+  "E0091"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Two desktops, two jobs at once: 87 of 87 live checks",
+   "statement": "The unchanged slice on the E0092 stack cannot do this (second job: 409 one job at a time; finance user: 403). With one new module (aurora_slice/workspace.py: one slice, Ledger, Decide board, and lock per desktop), real Keycloak users on Plant and Finance hold jobs at once, 87 of 87 checks pass twice on one stack plus the old 9 of 9, the other desktop's state, status, ask, approve, and deny give 403, all 32 approve and deny attempts by wrong users are refused, and 7 of 7 planted faults are caught without Docker (88 of 88 clean). Limits: two Ledgers, not the one Work Ledger the architecture names; Buzz and worker are mocks; live overlap shows requests in flight together, not parallel execution; Mac, browser view of Finance, and the full test suite not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/w7554/live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r017/w7554 && sh run.sh (about 4 min, project r17c004, tears down); without Docker: cd master && python3 deploy/staging/two_desktops_check.py --local (20 s); python3 faults.py (about 3 min); baseline on unchanged stack: sh baseline.sh (baseline.txt); repair list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0086",
+    "E0092"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2: merger applies bench/r017/w7554/CHANGES.txt. Open: one shared Work Ledger with per-desktop views; AURORA_WITNESS now needs one folder per desktop (handled in workspace.py)."
+}

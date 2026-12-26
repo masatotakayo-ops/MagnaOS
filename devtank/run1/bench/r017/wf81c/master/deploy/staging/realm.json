@@ -1,0 +1,23 @@
+{"realm": "aurora", "enabled": true, "sslRequired": "none",
+ "roles": {"realm": [{"name": "Owner"}, {"name": "Admin"}, {"name": "Member"}, {"name": "Viewer"}, {"name": "Guest"}]},
+ "groups": [{"name": "plant"}, {"name": "finance"}],
+ "users": [
+  {"id": "lena", "username": "lena", "enabled": true, "emailVerified": true, "email": "lena@example.invalid",
+   "firstName": "Lena", "lastName": "Staging", "realmRoles": ["Member"], "groups": ["/plant"],
+   "credentials": [{"type": "password", "value": "${STAGING_PASSWORD}"}]},
+  {"id": "pete", "username": "pete", "enabled": true, "emailVerified": true, "email": "pete@example.invalid",
+   "firstName": "Pete", "lastName": "Staging", "realmRoles": ["Member"], "groups": ["/finance"],
+   "credentials": [{"type": "password", "value": "${STAGING_PASSWORD}"}]},
+  {"id": "mara", "username": "mara", "enabled": true, "emailVerified": true, "email": "mara@example.invalid",
+   "firstName": "Mara", "lastName": "Staging", "realmRoles": ["Member"], "groups": ["/plant"],
+   "credentials": [{"type": "password", "value": "${STAGING_PASSWORD}"}]},
+  {"id": "ina", "username": "ina", "enabled": true, "emailVerified": true, "email": "ina@example.invalid",
+   "firstName": "Ina", "lastName": "Staging", "realmRoles": ["Admin"], "groups": ["/finance"],
+   "credentials": [{"type": "password", "value": "${STAGING_PASSWORD}"}]}],
+ "clients": [{"clientId": "aurora", "enabled": true, "publicClient": true, "directAccessGrantsEnabled": true,
+   "standardFlowEnabled": false,
+   "protocolMappers": [
+    {"name": "audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+     "config": {"included.custom.audience": "aurora", "access.token.claim": "true"}},
+    {"name": "desktops", "protocol": "openid-connect", "protocolMapper": "oidc-group-membership-mapper",
+     "config": {"claim.name": "aurora_desktops", "full.path": "false", "access.token.claim": "true"}}]}]}

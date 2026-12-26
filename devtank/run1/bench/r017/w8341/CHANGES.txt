@@ -1,0 +1,5 @@
+Base: E0092 (bench/r016/w4532/master deploy/). Apply these four; if a file has moved on, repeat the edit, do not overwrite.
+deploy/staging/restart_check.py  added: restart contract checker
+deploy/restart.sh  added: one restart command
+deploy/compose.yaml  changed: volume kc:/opt/keycloak/data on keycloak (and under volumes:), AURORA_STORY env on slice
+deploy/staging/slice_service.py  changed: reads AURORA_STORY (import os)

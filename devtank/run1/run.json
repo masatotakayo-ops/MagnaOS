@@ -6,8 +6,8 @@
  "mode": "full",
  "cells": 6,
  "gate": 3,
- "round": 16,
- "gate_round": 1,
+ "round": 17,
+ "gate_round": 2,
  "phase": "referee",
  "config": {
   "accept_gain_min": 2,
@@ -262,13 +262,33 @@
    "retired": 2,
    "score": 100.0,
    "explore": false
+  },
+  {
+   "round": 16,
+   "gate": "G4",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 4,
+   "rejected": 2,
+   "retired": 0,
+   "score": 43.8,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "d421d7a99baf9b22",
- "open_questions": [],
+ "open_questions": [
+  "The staging slice still talks to an in-memory Buzz. With the real Buzz 82f5941 container on the compose network, create an AURORA group that has an agent as a member, post a message into it through the slice's Buzz adapter, and read the same message back from the relay. Remember Buzz's group type refuses agents and direct messages cap at 9 members, so say which Buzz object you used and why. Save the command and its output, and add it to deploy/smoke.sh.",
+  "No run yet shows two jobs at once. Start two jobs from two different users on two different desktops (for example Plant and Finance) against the staging stack at the same time, and show with saved output that neither job, its Ledger entries, nor its Decide items are visible to the other user, and that each held approval can be given only by a user whose Keycloak role covers that desktop, while the other user is refused.",
+  "The restart check only shows one job record surviving a slice restart. Bring the whole compose stack down without removing volumes and back up, then show that jobs, open Decide items, and the signed Ledger chain all survive with the chain still verifying, and that a job held for approval before the restart completes once it is approved after. Save before and after counts for each.",
+  "LiveKit is checked for room create, list, and delete, but no agent joins. Issue a participant token for an agent identity from the slice or its LiveKit adapter, have it accepted by the running livekit-server v1.14.1 (a real join or a server-side validation call), and show a wrongly signed agent token refused. Also confirm the budget follow-up end to end on staging: a job over its desktop budget stops before its first effect, Decide shows the reason, and raising the budget lets it continue."
+ ],
  "gate_fails": 0,
- "next_id": 94,
+ "next_id": 100,
  "lab": {
   "G1": [
    {
@@ -439,5 +459,7 @@
  "handover_round": 15,
  "handovers": 3,
  "lead_master": "E0086",
- "_round_problems": []
+ "_round_problems": [
+  "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

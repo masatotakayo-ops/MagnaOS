@@ -1,0 +1,136 @@
+ Network r17c005_default Creating 
+ Volume r17c005_pg Creating 
+ Volume r17c005_ledger Creating 
+ Volume r17c005_pg Created 
+ Volume r17c005_ledger Created 
+ Network r17c005_default Created 
+ Container r17c005-livekit-1 Creating 
+ Container r17c005-model-1 Creating 
+ Container r17c005-postgres-1 Creating 
+ Container r17c005-keycloak-1 Creating 
+ Container r17c005-redis-1 Creating 
+ Container r17c005-livekit-1 Created 
+ Container r17c005-keycloak-1 Created 
+ Container r17c005-contracts-1 Creating 
+ Container r17c005-model-1 Created 
+ Container r17c005-postgres-1 Created 
+ Container r17c005-redis-1 Created 
+ Container r17c005-buzz-1 Creating 
+ Container r17c005-buzz-1 Created 
+ Container r17c005-contracts-1 Created 
+ Container r17c005-slice-1 Creating 
+ Container r17c005-slice-1 Created 
+ Container r17c005-keycloak-1 Starting 
+ Container r17c005-redis-1 Starting 
+ Container r17c005-livekit-1 Starting 
+ Container r17c005-model-1 Starting 
+ Container r17c005-postgres-1 Starting 
+ Container r17c005-keycloak-1 Started 
+ Container r17c005-keycloak-1 Waiting 
+ Container r17c005-redis-1 Started 
+ Container r17c005-redis-1 Waiting 
+ Container r17c005-livekit-1 Started 
+ Container r17c005-model-1 Started 
+ Container r17c005-model-1 Waiting 
+ Container r17c005-postgres-1 Started 
+ Container r17c005-postgres-1 Waiting 
+ Container r17c005-redis-1 Healthy 
+ Container r17c005-model-1 Healthy 
+ Container r17c005-postgres-1 Healthy 
+ Container r17c005-buzz-1 Starting 
+ Container r17c005-buzz-1 Started 
+ Container r17c005-keycloak-1 Healthy 
+ Container r17c005-contracts-1 Starting 
+ Container r17c005-contracts-1 Started 
+ Container r17c005-contracts-1 Waiting 
+ Container r17c005-contracts-1 Healthy 
+ Container r17c005-slice-1 Starting 
+ Container r17c005-slice-1 Started 
+ Container r17c005-postgres-1 Waiting 
+ Container r17c005-redis-1 Waiting 
+ Container r17c005-buzz-1 Waiting 
+ Container r17c005-keycloak-1 Waiting 
+ Container r17c005-livekit-1 Waiting 
+ Container r17c005-model-1 Waiting 
+ Container r17c005-contracts-1 Waiting 
+ Container r17c005-slice-1 Waiting 
+ Container r17c005-keycloak-1 Healthy 
+ Container r17c005-livekit-1 Healthy 
+ Container r17c005-contracts-1 Healthy 
+ Container r17c005-redis-1 Healthy 
+ Container r17c005-buzz-1 Healthy 
+ Container r17c005-model-1 Healthy 
+ Container r17c005-postgres-1 Healthy 
+ Container r17c005-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+== round 1: start
+PASS two users ask at the same time ((200, {'said': 'J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0'}), (200, {'said': 'J1 is queued | waiting: D1:
+PASS both jobs wait at once, one Decide item each ({'id': 'J1', 'state': 'queued', 'evidence': []}, ['D1'], {'id': 'J1', 'state': 'queued', 'evidence': []}, ['D1'])
+PASS pete is refused all 7 calls at the plant door, with nothing of it in the answers ([403, 403, 403, 403, 403, 403, 403], [])
+PASS lena is refused all 7 calls at the finance door, with nothing of it in the answers ([403, 403, 403, 403, 403, 403, 403], [])
+PASS ina (finance Admin) is refused all 7 calls at the plant door, with nothing of it in the answers ([403, 403, 403, 403, 403, 403, 403], [])
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS mara (same desktop, not the asker) sees the hold but cannot approve it ((409, {'error': 'this person may not approve it'}), ['D1'])
+PASS a workspace setting cannot be changed through one desktop (409, {'error': "a workspace setting cannot change through one desktop's door on staging"})
+8 of 8 passed
+== round 1: restart slice
+== round 1: finish
+PASS both held jobs are there before approval ({'id': 'J1', 'state': 'queued', 'evidence': []}, ['D1'], {'id': 'J1', 'state': 'queued', 'evidence': []}, ['D1'])
+PASS lena and ina (finance Admin) approve the starts at the same time ((200, {'said': 'J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'}), (200, {'said': 'J1 is held | waiting: D2: Send to
+PASS lena and pete approve the sends at the same time ((200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'}), (200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'}))
+PASS plant job done, one new message, chain ok ('done', 1, True, [])
+PASS plant sees its own Ledger and Decide events and none of finance (22, 4, [])
+PASS plant status names nothing of finance (200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'})
+55 entries (22 events, 33 state records): VERIFIED
+PASS plant Ledger file verifies and holds nothing of finance ('55 lines', 'own', ['SolderCo', 'line3_shipment', 'Plant leads', 'lena'], 'foreign', [])
+PASS finance job done, one new message, chain ok ('done', 1, True, [])
+PASS finance sees its own Ledger and Decide events and none of plant (22, 4, [])
+PASS finance status names nothing of plant (200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'})
+55 entries (22 events, 33 state records): VERIFIED
+PASS finance Ledger file verifies and holds nothing of plant ('55 lines', 'own', ['PaperCo', 'invoice_paper', 'Finance office', 'pete'], 'foreign', [])
+11 of 11 passed
+== round 2: start
+PASS two users ask at the same time ((200, {'said': 'J1 is done, J2 is queued | waiting: D3: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 1 | mails out: 0'}), (200, {'said': 'J1 is done, J2 
+PASS both jobs wait at once, one Decide item each ({'id': 'J2', 'state': 'queued', 'evidence': []}, ['D3'], {'id': 'J2', 'state': 'queued', 'evidence': []}, ['D3'])
+PASS pete is refused all 7 calls at the plant door, with nothing of it in the answers ([403, 403, 403, 403, 403, 403, 403], [])
+PASS lena is refused all 7 calls at the finance door, with nothing of it in the answers ([403, 403, 403, 403, 403, 403, 403], [])
+PASS ina (finance Admin) is refused all 7 calls at the plant door, with nothing of it in the answers ([403, 403, 403, 403, 403, 403, 403], [])
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS mara (same desktop, not the asker) sees the hold but cannot approve it ((409, {'error': 'this person may not approve it'}), ['D3'])
+PASS a workspace setting cannot be changed through one desktop (409, {'error': "a workspace setting cannot change through one desktop's door on staging"})
+8 of 8 passed
+== round 2: restart slice
+== round 2: finish
+PASS both held jobs are there before approval ({'id': 'J2', 'state': 'queued', 'evidence': []}, ['D3'], {'id': 'J2', 'state': 'queued', 'evidence': []}, ['D3'])
+PASS lena and ina (finance Admin) approve the starts at the same time ((200, {'said': 'J1 is done, J2 is held | waiting: D4: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 1 | mails out: 0'}), (200, {'said': 'J1 is done, J2 is hel
+PASS lena and pete approve the sends at the same time ((200, {'said': 'J1 is done, J2 is done | waiting: nothing | group messages: 2 | mails out: 0'}), (200, {'said': 'J1 is done, J2 is done | waiting: nothing | group messages: 2 | mails out: 0'}))
+PASS plant job done, one new message, chain ok ('done', 2, True, [])
+PASS plant sees its own Ledger and Decide events and none of finance (37, 8, [])
+PASS plant status names nothing of finance (200, {'said': 'J1 is done, J2 is done | waiting: nothing | group messages: 2 | mails out: 0'})
+96 entries (37 events, 59 state records): VERIFIED
+PASS plant Ledger file verifies and holds nothing of finance ('96 lines', 'own', ['SolderCo', 'line3_shipment', 'Plant leads', 'lena'], 'foreign', [])
+PASS finance job done, one new message, chain ok ('done', 2, True, [])
+PASS finance sees its own Ledger and Decide events and none of plant (37, 8, [])
+PASS finance status names nothing of plant (200, {'said': 'J1 is done, J2 is done | waiting: nothing | group messages: 2 | mails out: 0'})
+96 entries (37 events, 59 state records): VERIFIED
+PASS finance Ledger file verifies and holds nothing of plant ('96 lines', 'own', ['PaperCo', 'invoice_paper', 'Finance office', 'pete'], 'foreign', [])
+11 of 11 passed
+== the older staging check
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is done, J2 is done, J3 is queued | waiting: D5: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 2 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is done, J2 is done, J3 is held | waiting: D6: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 2 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done, J2 is done, J3 is done | waiting: nothing | group messages: 3 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 3, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+exit 0

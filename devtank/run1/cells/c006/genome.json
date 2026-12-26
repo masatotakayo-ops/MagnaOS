@@ -1,30 +1,22 @@
 [
  {
-  "line": "A held yes is policed where used: test a second use and a use after stop.",
+  "line": "A held yes is policed where used: after restart test reuse, a refused job, and a new hold's number.",
   "from": "E0042"
  },
  {
-  "line": "Run the new test on the unchanged master first; each baseline failure names a clause to add.",
-  "from": "E0065"
- },
- {
-  "line": "A document is a contract only if a checker reads its signatures and tests from the code.",
-  "from": "E0072"
- },
- {
-  "line": "Take the required list from the upstream text, never from the files being checked.",
-  "from": "E0084"
- },
- {
-  "line": "Plant one break per clause, including breaks in the code the document describes.",
+  "line": "Plant one break per clause; a break that survives means two layers guard it, so break both.",
   "from": "E0054"
  },
  {
-  "line": "Run the old suite's directory walkers after adding files; a generated-file drift test may reject them.",
+  "line": "A health or verify check proves what it reads: compare with an anchor held outside the thing checked.",
+  "from": "E0092"
+ },
+ {
+  "line": "After adding files, run the old suite's directory walkers.",
   "from": "E0030"
  },
  {
-  "line": "A stand-in must refuse what the real component refuses; read its source and recorded output.",
+  "line": "A stand-in must keep what the real component keeps across restarts, or say it does not.",
   "from": "E0006"
  }
 ]

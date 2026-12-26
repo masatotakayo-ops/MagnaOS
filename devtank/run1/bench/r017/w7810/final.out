@@ -1,0 +1,66 @@
+ Network r17c001_default Creating 
+ Volume r17c001_ledger Creating 
+ Volume r17c001_pg Creating 
+ Volume r17c001_ledger Created 
+ Volume r17c001_pg Created 
+ Network r17c001_default Created 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+PASS  service redis: healthy
+PASS  service postgres: healthy
+PASS  service buzz: healthy
+PASS  service keycloak: healthy
+PASS  service contracts: healthy
+PASS  service livekit: healthy
+PASS  service model: healthy
+PASS  service slice: healthy
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+PASS  keycloak refuses a wrong password
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  buzz relay ready
+PASS  buzz relay information (Buzz Relay)
+PASS  model answers (stand-in at http://model:11434)
+PROBE-END
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 1, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+PASS  two users on two desktops at once, each held approval only for its desktop (pete refused on plant; lena refused on finance; both jobs done, items {'finance': 'D1', 'plant': 'D3'})
+PASS  real Buzz: the AURORA group's message is read back from the relay (2 message(s) read back from a private stream, agent is bot, outsider gets 200)
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+PASS  budget stops a job before its first effect and raising it lets it continue (J3 stopped before its first effect, Decide said 'Stopped by budget: desktop budget: cost 1, left 0. Nothing w', done after the raise)
+PROBE-END
+smoke: 33 passed, 0 failed, 0 skipped
+===== second smoke run
+smoke: 33 passed, 0 failed, 0 skipped
+===== restart check
+BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=294 sent=6 chain_ok=True relay_messages=6
+BEFORE finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=120 sent=2 chain_ok=True relay_messages=2
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=295 sent=6 chain_ok=True relay_messages=6
+AFTER finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=121 sent=2 chain_ok=True relay_messages=2
+DONE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done'} open=0 ledger_entries=308 sent=7 chain_ok=True relay_messages=7
+DONE finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done'} open=0 ledger_entries=134 sent=3 chain_ok=True relay_messages=3
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END
+left: 0 containers

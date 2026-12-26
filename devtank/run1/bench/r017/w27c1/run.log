@@ -1,0 +1,84 @@
+=== A: base stack
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 1, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+relay rows: kind-9 events: 0
+=== B: changed stack
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is done | waiting: nothing | group messages: 1 | mails out: 0'})
+PASS job done, one message, chain ok ('done', 1, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+9 of 9 passed
+relay rows: kind-9 events: 1
+Plant leads|stream|private|Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.
+members of the story group:
+owner|1
+admin|1
+bot|2
+--- buzz_check
+adapter create_group stream allowed
+adapter add_member service held, then approved
+adapter add_member agent held, then approved
+agent post bbd7fb08ff9fcb9275d9ece0c53241885a1c658099de45c9ccae83bf62c32fd0 held, then approved
+read back bbd7fb08ff9fcb9275d9ece0c53241885a1c658099de45c9ccae83bf62c32fd0 signed by the agent's key
+outsider read 200 []
+changed event 400 {"error":"invalid: invalid event id: computed 707a21a040ac81e09158f57532158530d4f312454e8b790f5f0c4db14ae9ac77, got cc00029e71a4f127bc1989d8d5247fd4079ee4b32b803a593ef2d692aaf9b1e9"}
+make Buzz type group, private 400 {"error":"invalid: a group is always open"}
+make Buzz type group, open 200 {'accepted': True, 'event_id': '64d660d2351e6c46bb78c4d2e85f5da1d0e0542a69204a48319fcc30dbe1c4d6', 'message': ''}
+add a bot to that group 400 {"error":"invalid: a group's members must be people, not agents"}
+make a private stream 200 {'accepted': True, 'event_id': '32a0ca3dd4c610b416de2f947f2523890c26c5eca0c03c8ffb31324118ff7aee', 'message': ''}
+add a bot to the stream 200 {'accepted': True, 'event_id': '8427f1438d780e424d30a281c0656567119b493d7b1bfd50d4a8ab7f3d513e1f', 'message': ''}
+add member by the name the plan carries ('aurora-service') 400 {"error":"invalid: p tag must be a 32-byte hex pubkey"}
+direct message, 10 people 400 {"error":"invalid: a DM may hold at most 9 people; agents do not count"}
+PASS {'channel': '97e77503-9eb2-4b4b-bbc7-8cdb08704abe', 'event': 'bbd7fb08ff9fcb9275d9ece0c53241885a1c658099de45c9ccae83bf62c32fd0', 'tag': 'b2508a9f'}
+--- restart the slice (group is provisioned a second time)
+slice healthy
+--- smoke
+PASS  service redis: healthy
+PASS  service postgres: healthy
+PASS  service buzz: healthy
+PASS  service keycloak: healthy
+PASS  service contracts: healthy
+PASS  service model: healthy
+PASS  service slice: healthy
+PASS  service livekit: healthy
+PASS  redis version 7.2.17 (pinned 7.2)
+PASS  postgres answers a query
+PASS  buzz image aurora/buzz:82f5941 is the pinned build
+PASS  aurora running service refuses a missing and a forged token
+PASS  aurora story over HTTP (NOCA, Buzz, mail, and Keycloak are mocks inside the slice) (job done, 1 message, ledger verifies)
+PASS  keycloak issues a signed token (RS256 token, key published)
+PASS  keycloak refuses a wrong password
+PASS  livekit room calls with the server key (create, list, delete)
+PASS  livekit refuses a forged token
+PASS  buzz relay ready
+PASS  buzz relay information (Buzz Relay)
+PASS  buzz: an agent posts to a new AURORA group through the adapter and reads it back (private stream, agent as bot, event 6e832c2e4015 read back)
+PASS  model answers (stand-in at http://model:11434)
+PROBE-END
+smoke: 21 passed, 0 failed, 0 skipped
+=== C: planted break, checker not a member
+PASS contracts reads a real token (200, {'id': 'lena', 'role': 'Member', 'desktops': ['plant']})
+PASS a changed signature is refused (401, {'error': 'token not accepted'})
+PASS lena says: Chase the delayed shipment in  (200, {'said': 'J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0'})
+PASS lena says: approve the start (200, {'said': 'J1 is held | waiting: D2: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. | group messages: 0 | mails out: 0'})
+PASS lena says: approve the send (200, {'said': 'J1 is replan | waiting: nothing | group messages: 1 | mails out: 0'})
+FAIL job done, one message, chain ok ('replan', 1, True)
+PASS a finance member cannot read plant (403, {'error': 'not on desktop plant'})
+PASS model service ready {'model': 'stand-in', 'stand_in': True, 'ready': True}
+PASS Buzz refuses an unsigned caller 401
+8 of 9 passed
+relay rows: kind-9 events: 1
+Plant leads|stream|private|Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.

@@ -2155,7 +2155,9 @@
    "role": "MICRO",
    "round": 16,
    "gate": "G4",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran standins.py, breaks.py, and jail.sh on a copy: 12 rows, 0 failures, 3 gaps, 9 of 9 breaks caught, and the jail refuses in stock alpine (even privileged) but runs with write and net blocked once SYS_ADMIN is added, as claimed; my own check pointed standins.py at the round 16 staging master (w4532) and got the same 3 gaps, so the staging stack still has no model adapter, and the jail result i"
   },
   "E0089": {
    "id": "E0089",
@@ -2175,7 +2177,9 @@
    "role": "MICRO",
    "round": 16,
    "gate": "G4",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran stackprobe on bad.yml (16 FAIL) and good.yml live (4 FAIL, all missing_role, 4 of 4 empty-box and freeze ok, pg_isready WARN with a wrong user), and the Buzz compose names minio at line 14 with pgsty/silo at line 89, as claimed; my own check ran it against E0092's staging compose.yaml and got 8 of 8 empty-box passes and 1 FAIL (BUZZ_S3_ENDPOINT not set), so it is a useful checker but moves "
   },
   "E0090": {
    "id": "E0090",
@@ -2195,7 +2199,9 @@
    "role": "EXP",
    "round": 16,
    "gate": "G4",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran run.sh on a copy: 43 designs (25 services, 18 adapters), 151 passed and 10 skipped, 10 of 10 plants caught by the new test and 0 by the old ones, as claimed; my own count shows 42 designs with 4 failure modes and 1 with 3, but the failure table has no detection column, 0 of 43 designs say how a failure is detected, and every failure check is 'to write or confirm', so it overlaps E0093 while"
   },
   "E0091": {
    "id": "E0091",
@@ -2215,7 +2221,9 @@
    "role": "EXP",
    "round": 16,
    "gate": "G4",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy under project r16ref91: 15 passed, 0 failed, 1 skipped on both clean runs, 7 of 7 faults caught, 0 containers left, as claimed; my own read of the PASS lines shows LiveKit room create, list, and delete plus a forged token refused, but no agent participant token (V5 half), Keycloak tokens checked only directly while the slice story uses its mock Keycloak (V3 half), and Buzz "
   },
   "E0092": {
    "id": "E0092",
@@ -2237,7 +2245,9 @@
    "role": "THEO",
    "round": 16,
    "gate": "G4",
-   "status": "pending"
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran up.sh on a copy under r16ref92: 8 of 8 healthy in 33 s, up_check 9 of 9 (real Keycloak token read, changed signature refused 401, finance member refused plant 403), and health_breaks 10 of 10, as claimed; my own check ran docker compose config (valid, 8 of 8 images pinned, 8 of 8 health checks, no published ports) and E0089's stackprobe over the same file (8 of 8 checks go red with no servi"
   },
   "E0093": {
    "id": "E0093",
@@ -2259,40 +2269,146 @@
    "role": "THEO",
    "round": 16,
    "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran pytest on tests/test_designs.py and tests/test_specs.py on a copy: 10 passed, 40 designs, and my own recount of failure rows gives 27 designs with 3 and 13 with 4, which is 133, matching counts.txt (57 existing tests, 76 todo); as my own perturbation I removed specs/budgets/design.md and the test failed (2 failed), so the architecture-driven list holds, and each failure row names a handling"
+  },
+  "E0094": {
+   "id": "E0094",
+   "kind": "data",
+   "title": "MASTER: G4 design, staging on real Buzz, four slots closed",
+   "statement": "One DESIGN.md and tree merge E0086, E0088, E0091, E0092, and E0093: 40 designs, 12 stand-ins (1 adapter gap, AgentVerse), and a staging stack where smoke.sh gives 33 passed, 0 failed, with a message read back from real Buzz (private stream), two desktops' jobs at once, an agent joining LiveKit, a budget stop then raise, and held jobs completing after a full down and up. The first restart run failed (relay keys lost their names in a new process), fixed; 6 of 6 planted live breaks are caught and the suite gives 705 passed, 10 skipped. Limits: not run on the Mac; group set-up and budget changes do not pass the safety gate; Buzz signing is not constant time; NOCA, AgentVerse, model, and mail remain stand-ins.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/w7810/master/DESIGN.md",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r017/w7810/master && sh deploy/up.sh ref && sh deploy/smoke.sh ref && sh deploy/restart_check.sh ref; docker compose -p ref -f deploy/compose.yaml --env-file deploy/.env down -v; rm deploy/.env  (about 6 min; saved ../final.out). Breaks: cd .. && python3 -B live_breaks.py 0 4 ; 4 6. Full suite: cd master && python3 -m pytest -q tests (6 min)."
+   },
+   "builds_on": [
+    "E0086",
+    "E0088",
+    "E0091",
+    "E0092",
+    "E0093"
+   ],
+   "challenges": [
+    "E0086"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 17,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0095": {
+   "id": "E0095",
+   "kind": "probe",
+   "title": "Slot 4 closed: agent joins LiveKit, raised budget resumes job",
+   "statement": "On the E0092 staging stack, an agent token from a new adapter module is validated by livekit-server v1.14.1, joins over a real signal WebSocket and is listed as kind AGENT that cannot publish, while 4 bad tokens get 401: 21 of 21 checks pass, and a wrong-secret plant turns 3 red. The unchanged stack had no token issuer and no way for any user to raise a budget (4 pass, 7 fail: the job ignores the request to set one); the repair lets an Admin raise it, Decide shows why the start stopped, and the same job then finishes. Full suite 696 passed, 10 skipped. Limits: signalling only (no media), desktop budget only (the 120 job cap is unchanged), compose still passes the LiveKit secret to no AURORA service (the check passes it in), real Buzz not used, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/wfc6d/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r017/wfc6d && sh run.sh   (about 3 minutes; expect 21 passed 0 failed, then 18 passed 3 failed with the plant, up_check 9 of 9, then 4 passed 7 failed unchanged). Unit and restart: cd master && python3 -B -m pytest -q -p no:cacheprovider tests (about 8 minutes, saved in tests.out) or tests/test_budget_raise.py alone. Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0092",
+    "E0082"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 17,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0096": {
+   "id": "E0096",
+   "kind": "data",
+   "title": "Slice posts to real Buzz: agent in private stream, read back",
+   "statement": "With a standard-library signing transport behind the unchanged Buzz adapter, the staging story puts 1 kind-9 message in Buzz 82f5941 (base stack: job done, 0 events in the relay), a new private stream with an agent as bot member posts and reads back the same event id, and smoke.sh gives 21 passed, 0 failed. The relay needs what the in-memory Buzz hid: UUID channel ids, a hex key for 'aurora-service', and the checker as a member (without it the job ends 'replan'); Buzz type group refuses the bot ('members must be people') and a 10-person direct message is refused. Limits: relay membership not required, agent add policy not set to owner_only, signing is not constant time, Mac not run, 134 selected tests pass (full test.sh did not finish in 280 s).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/w27c1/run.log",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r017/w27c1/run.sh (about 4 minutes, project r17c3, removes itself); offline: cd bench/r017/w27c1/master && python3 -m pytest -q tests/test_buzz_relay.py"
+   },
+   "builds_on": [
+    "E0092",
+    "E0091",
+    "E0010",
+    "E0054"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 17,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0097": {
+   "id": "E0097",
+   "kind": "data",
+   "title": "Two desktops, two jobs at once: 87 of 87 live checks",
+   "statement": "The unchanged slice on the E0092 stack cannot do this (second job: 409 one job at a time; finance user: 403). With one new module (aurora_slice/workspace.py: one slice, Ledger, Decide board, and lock per desktop), real Keycloak users on Plant and Finance hold jobs at once, 87 of 87 checks pass twice on one stack plus the old 9 of 9, the other desktop's state, status, ask, approve, and deny give 403, all 32 approve and deny attempts by wrong users are refused, and 7 of 7 planted faults are caught without Docker (88 of 88 clean). Limits: two Ledgers, not the one Work Ledger the architecture names; Buzz and worker are mocks; live overlap shows requests in flight together, not parallel execution; Mac, browser view of Finance, and the full test suite not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/w7554/live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r017/w7554 && sh run.sh (about 4 min, project r17c004, tears down); without Docker: cd master && python3 deploy/staging/two_desktops_check.py --local (20 s); python3 faults.py (about 3 min); baseline on unchanged stack: sh baseline.sh (baseline.txt); repair list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0086",
+    "E0092"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 17,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0098": {
+   "id": "E0098",
+   "kind": "law",
+   "title": "One engine per desktop: two jobs at once stay isolated",
+   "statement": "The unchanged slice engine does not filter status by desktop (a finance principal's 'show status' returns the plant job), so on staging each desktop gets its own engine, door, Ledger, and Decide: two users' jobs waited and were approved concurrently, 8 of 8 and 11 of 11 checks passed in each of two rounds with a slice restart between, the other desktop's member and Admin got 403 on all 7 calls, a same-desktop colleague could not approve, and a finance Admin could approve only finance. Limits: this is per desktop, not one workspace Ledger, so workspace settings are refused at these doors until they have one holder; one job at a time per desktop; Keycloak and the stack are real, the worker, model text, Buzz, and mail stand-ins; Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/wf81c/run.txt",
+    "how_to_check": "cd bench/r017/wf81c && sh run.sh <project>  (about 200 s; saved run.txt). Engine leak: python3 shared_engine.py (shared_engine.txt). Planted faults: python3 breaks.py <project> 1 2 (breaks.txt, breaks2.txt), 0 3 4 5 (breaks3.txt, breaks4.txt): all 5 turn red; run at most 3 numbers per call."
+   },
+   "builds_on": [
+    "E0092",
+    "E0086",
+    "E0048"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 17,
+   "gate": "G4",
+   "status": "pending"
+  },
+  "E0099": {
+   "id": "E0099",
+   "kind": "law",
+   "title": "Restart is proven against an outside anchor, not chain verification",
+   "statement": "After compose down (volumes kept) and up, 3 jobs, 2 open Decide items, 1 message, and all 142 Ledger entries survive, the chain verifies, and the held job completes on approval (159 entries, 2 jobs done, 1 cancelled, 0 open, 2 messages; 12 of 12 checks). A verifying chain alone is not proof: an older copy of the ledger volume still passes verification and fails 9 other checks. On the E0092 compose a sign-in token from before the restart is refused (10 of 11 checks); with a volume on Keycloak's data it is accepted.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r017/w8341/stack_injection.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r017/w8341 && python3 plants.py ; cd master && export AURORA_STORY=aurora_slice/config/injection.json && sh deploy/up.sh r17ref && sh deploy/restart.sh r17ref ; docker compose -p r17ref -f deploy/compose.yaml --env-file deploy/.env down -v ; rm deploy/.env   (saved: plants.txt, baseline_unchanged_compose.txt, up_check_default.txt, suite.txt, CHANGES.txt). Limits: restart_check needs a fresh ledger volume; the anchor lasts only for one restart run (no standing witness in staging); Buzz, mail, and worker are stand-ins, so messages survive in the slice's v"
+   },
+   "builds_on": [
+    "E0092",
+    "E0086"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 17,
+   "gate": "G4",
    "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 10,
-   "role": "PRED",
-   "text": "Merger: take E0050 (wf539) for NOCA, union breaks.py and tests, then run bench/r010/we039/change/apply.py. Next: approver clearance (slot 2), then Ask grammar for adapter operations."
-  },
-  {
-   "round": 10,
-   "role": "MICRO",
-   "text": "Slots 1, 2, 3 closed in bench/r010/w4b5e/master; slot 4 (unread reuse candidates) is not. E0051 chosen over E0050 (live deny). Owner: an area label now needs a grant to approve, even for an Owner."
-  },
-  {
-   "round": 10,
-   "role": "EXP",
-   "text": "Merger: E0053+E0054 text-merges (keep both sides in breaks.py, test_adapters.py) but the Buzz group test then fails 'unknown place': register new channel in places (run4.sh); then run wfa64/apply.py."
-  },
-  {
-   "round": 10,
-   "role": "EXP",
-   "text": "Merger: apply bench/r010/w5c05/CHANGES.txt after E0049. Owner: confirm the five adoptions. Next: scan dependency licences of etherpad, tsdav, mail-use, Vexa, and reg-cli."
-  },
-  {
-   "round": 10,
-   "role": "THEO",
-   "text": "Slot 2 closed: merger runs bench/r010/wfaac/apply.py (see CHANGES.txt for E0054 and NOCA merge traps). Next: give NocaBridge holds the job's label."
-  },
-  {
-   "round": 10,
-   "role": "THEO",
-   "text": "Slot 2 done: merger runs bench/r010/wf871/edit.py on E0053 (other r009 masters lack its anchors). Next: label Keycloak add_to_group, pass job.hold its data."
-  },
   {
    "round": 11,
    "role": "MICRO",
@@ -2457,6 +2573,36 @@
    "round": 16,
    "role": "THEO",
    "text": "Slot 1: merger applies bench/r016/w3cbf/CHANGES.txt; if services or cited code change, rerun tools/make_designs.py. Open: 76 todo tests; full suite not rerun (only design, spec, and cited tests)."
+  },
+  {
+   "round": 17,
+   "role": "MICRO",
+   "text": "Closed all 4 trunk slots and L1-L4 in bench/r017/w7810/master (DESIGN.md). Open: Mac run, gate on group set-up and budget, AgentVerse adapter unused, ledger-volume loss with pg kept."
+  },
+  {
+   "round": 17,
+   "role": "MICRO",
+   "text": "Merger: apply bench/r017/wfc6d/CHANGES.txt (core.py gains set_budget, caps, two say phrases; rerun design generator if it counts lines). Next: give the slice service LIVEKIT_SECRET; add slot4_check.py to smoke."
+  },
+  {
+   "round": 17,
+   "role": "EXP",
+   "text": "Merger: apply bench/r017/w27c1/CHANGES.txt after E0092 and E0091 files. Open: require relay membership, owner_only agents, per-group checker membership for non-story groups."
+  },
+  {
+   "round": 17,
+   "role": "EXP",
+   "text": "Slot 2: merger applies bench/r017/w7554/CHANGES.txt. Open: one shared Work Ledger with per-desktop views; AURORA_WITNESS now needs one folder per desktop (handled in workspace.py)."
+  },
+  {
+   "round": 17,
+   "role": "THEO",
+   "text": "Slot 2 closed (bench/r017/wf81c, apply CHANGES.txt). Next: one holder for workspace settings and one workspace Ledger view across desktop engines; my first break run left no stack behind after cleanup."
+  },
+  {
+   "round": 17,
+   "role": "THEO",
+   "text": "Slot 3: merger applies bench/r017/w8341/CHANGES.txt. Open: staging has no standing witness (AURORA_WITNESS unset), mail stand-in forgets sent mail on restart."
   }
  ]
 }

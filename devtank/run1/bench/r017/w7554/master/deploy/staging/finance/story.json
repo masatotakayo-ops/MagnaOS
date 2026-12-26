@@ -1,0 +1,8 @@
+{"desktop": "finance",
+ "person": {"id": "pete", "role": "Member"},
+ "group": "Finance leads",
+ "supplier": "PaperWorks",
+ "file": "q4_invoice.json",
+ "request": "Chase the delayed shipment in q4_invoice.json with PaperWorks and tell Finance leads",
+ "message": "{supplier} is {days_late} days late with {item}. New date requested.",
+ "facts": ["supplier", "item", "days_late"]}

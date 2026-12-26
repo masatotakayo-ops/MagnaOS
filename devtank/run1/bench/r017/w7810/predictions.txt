@@ -1,0 +1,6 @@
+Written before the first run of the merged master against the real stack (genome: predictions first).
+P1 E0091 smoke against E0092 compose fails on service name "aurora" and on AURORA_MODEL_URL.
+P2 A real Buzz run fails at first on tenant host binding or NIP-98 URL, not on the signature.
+P3 Restart: Keycloak has no volume, so tokens issued before the restart are refused after it.
+P4 Budget: the slice has no way to raise a desktop budget; the story mark refuses an edited story.
+P5 test_designs fails after a core.py edit because line counts move.

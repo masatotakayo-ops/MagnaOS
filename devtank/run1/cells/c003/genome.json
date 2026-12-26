@@ -1,18 +1,18 @@
 [
  {
-  "line": "Break the generator, not its output: rebuild first, so a reproduction test cannot claim the catch a content test should.",
-  "from": "E0087"
- },
- {
-  "line": "Run planted breaks against the old suite too; if it catches all, find which old test is doing the work.",
-  "from": "E0081"
- },
- {
-  "line": "Run the new test on the unchanged base; a pass, or only a missing file, says how little it proves alone.",
+  "line": "Run the new check on the unchanged base and count the effect in the component's own store, not in the slice's report: the base said 'group messages: 1' while the relay held 0.",
   "from": "E0082"
  },
  {
-  "line": "Read interface tables from the code that runs, and test them against it, so a design cannot drift silently.",
+  "line": "Plant a break in the new set-up (drop one member) and see which old check catches it.",
+  "from": "E0081"
+ },
+ {
+  "line": "A refusal proves a rule only if its message names that rule; 'not a member' meant my set-up had failed.",
+  "from": "E0087"
+ },
+ {
+  "line": "Test interface tables against the running component: names the adapter passes through may not be what it accepts.",
   "from": "E0087"
  }
 ]

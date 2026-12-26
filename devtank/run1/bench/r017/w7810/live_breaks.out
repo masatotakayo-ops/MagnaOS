@@ -1,0 +1,5 @@
+CAUGHT a member of another desktop may read -> FAIL  two users on two desktops at once, each held approval only for its desktop: AssertionError ('pete', 'reads', 'plant', 200, {'desktop': 'plant', 'job': {'id': 'J1', 'state': 'queued', 'evidence': []}, 'jobs': {'J1':
+CAUGHT agent added as plain member, not bot -> FAIL  real Buzz: the AURORA group's message is read back from the relay: AssertionError the agent's message is not on the relay: 0 events
+CAUGHT LiveKit server holds another key than the slice -> FAIL  an agent joins a LiveKit room with its own token; a wrong signature is refused: AssertionError (401, [])
+CAUGHT a raised budget is ignored -> FAIL  budget stops a job before its first effect and raising it lets it continue: AssertionError approve after raise
+4 of 4 planted breaks caught

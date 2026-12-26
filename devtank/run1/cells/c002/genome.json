@@ -1,22 +1,14 @@
 [
  {
-  "line": "Kill at every write on each branch (yes, no, jailed), not only the clean one.",
-  "from": "E0085"
+  "line": "Green counts only with red beside it: plant a wrong secret, and run the same check on the unrepaired build.",
+  "from": "E0086"
  },
  {
-  "line": "Before trusting a swap or a health signal, take the real thing away: a stand-in or a vacuous check hides the gap.",
+  "line": "Do not accept a signed token as proof: join the real server and read the participant list it keeps.",
   "from": "E0074"
  },
  {
-  "line": "A planted-break run must count a timeout or a never-run check as not caught.",
-  "from": "E0086"
- },
- {
-  "line": "Break the input after the producer reports success, then see whether the checker still says done.",
-  "from": "E0073"
- },
- {
-  "line": "A green check proves nothing until one planted fault turns it red; show both runs.",
-  "from": "E0086"
+  "line": "After a repair changes state, restart and read it again from the Ledger.",
+  "from": "E0085"
  }
 ]

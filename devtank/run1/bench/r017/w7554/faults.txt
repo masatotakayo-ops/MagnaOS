@@ -1,0 +1,25 @@
+OK   no fault (baseline): exit 0, 0 FAIL lines
+OK   state reads any desktop: exit 1, 1 FAIL lines
+      FAIL lena: read state of finance is 403 and tells nothing (200, {'desktop': 'finance', 'job': {'id': 'J1', 'state': 'queued', 'evidence': []}, 'text': 'Chase the delayed 
+OK   no desktop check at either door: exit 1, 5 FAIL lines
+      FAIL lena: read state of finance is 403 and tells nothing (200, {'desktop': 'finance', 'job': {'id': 'J1', 'state': 'queued', 'evidence': []}, 'text': 'Chase the delayed 
+      FAIL lena: read status of finance is 403 and tells nothing (200, {'said': 'J1 is queued | waiting: D1: Start the worker: Chase the delayed shipment in q4_invoice.json wit
+      FAIL lena: ask of finance is 403 and tells nothing (409, {'error': 'not on desktop finance'})
+OK   a member approves another member's effect: exit 1, 7 FAIL lines
+      FAIL plant start: mia may not approve (409) (200, {})
+      FAIL plant start: still held after 8 refusals ((('J1', 'queued'), ['D1'], 0), (('J1', 'held'), ['D2'], 0))
+      FAIL plant start: lena may approve (409, {'error': 'nothing to decide'})
+OK   state merges every desktop's events: exit 1, 7 FAIL lines
+      FAIL lena: own state shows nothing of finance (200, ['PaperWorks', 'Finance leads', 'q4_invoice', 'pete'])
+      FAIL pete: own state shows nothing of plant (200, ['SolderCo', 'Plant leads', 'line3', 'lena'])
+      FAIL parallel round 1: both done, one message each, no crossing ({'finance': [(200, {'said': 'J1 is done, J2 is queued | waiting: D3: Start the worker: Chase the delayed 
+OK   one Decide board for all desktops: exit 1, 3 FAIL lines
+      FAIL lena: own status shows nothing of finance (200, ['PaperWorks', 'Finance leads', 'q4_invoice'])
+      FAIL finance start: pete may approve (409, {'error': 'that job is queued now'})
+      FAIL plant send: one held item []
+OK   Owner setting reaches one desktop only: exit 1, 2 FAIL lines
+      FAIL olga status covers both desktops {'said': 'plant: J1 is done | waiting: nothing | group messages: 1 | mails out: 0'}
+      FAIL olga turns on air-gapped mode for both desktops (200, {'plant': True, 'finance': False})
+OK   one lock for all desktops: exit 1, 1 FAIL lines
+      FAIL finance is served while plant's desk is busy 
+missed: 0

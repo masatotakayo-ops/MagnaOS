@@ -1,0 +1,14 @@
+===== restart check
+BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=294 sent=6 chain_ok=True relay_messages=6
+BEFORE finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=120 sent=2 chain_ok=True relay_messages=2
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=295 sent=6 chain_ok=True relay_messages=6
+AFTER finance: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=121 sent=2 chain_ok=True relay_messages=2
+FAIL  jobs, Decide items, and Ledger survive the restart: AssertionError ({'id': 'J7', 'state': 'replan', 'evidence': ['0 new message(s) in plant-leads', 'approved digest d563169a6c84, matching message(s) 0', 'source facts present: False']}, 7)
+PROBE-END
+
+real	2m47.836s
+user	0m0.618s
+sys	0m0.122s
