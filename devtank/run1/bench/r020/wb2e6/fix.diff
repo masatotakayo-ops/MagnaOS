@@ -1,0 +1,11 @@
+--- red/aurora_slice/core.py	2026-12-26 20:49:41.442527040 +0000
++++ master/aurora_slice/core.py	2026-12-26 22:33:05.460837275 +0000
+@@ -385,6 +385,8 @@
+         raise perm.Refused("the gate did not hold a send")
+ 
+     def _hold_send_again(self, job, key, x, args):
++        if job.state == "verifying":     # died after submit: the message is out. Keep the record, so that
++            return                       # the next start reads the group and finishes the check
+         self.gate._approved.pop(x["token"], None)        # an unused yes does not stay usable
+         del self.doing[key]
+         if job.state == "running":

@@ -1,0 +1,16 @@
+FAILED tests/test_outage.py::test_buzz_down_holds_the_send_again_and_it_goes_out_once
+FAILED tests/test_outage.py::test_a_lost_reply_never_posts_twice[reply to the post]
+FAILED tests/test_outage.py::test_a_lost_reply_never_posts_twice[everything after the post]
+FAILED tests/test_outage.py::test_one_lost_read_back_is_read_again_and_the_job_is_done
+FAILED tests/test_outage.py::test_a_restart_during_the_outage_starts_and_holds_the_send
+FAILED tests/test_meeting_hook.py::test_a_signed_join_names_desktop_agent_room_and_time
+FAILED tests/test_meeting_hook.py::test_what_livekit_did_not_sign_is_refused[secret]
+FAILED tests/test_meeting_hook.py::test_what_livekit_did_not_sign_is_refused[body]
+FAILED tests/test_meeting_hook.py::test_what_livekit_did_not_sign_is_refused[expired]
+FAILED tests/test_meeting_hook.py::test_what_livekit_did_not_sign_is_refused[empty]
+FAILED tests/test_meeting_hook.py::test_only_an_agent_joining_its_own_desktop_counts[change0]
+FAILED tests/test_meeting_hook.py::test_only_an_agent_joining_its_own_desktop_counts[change1]
+FAILED tests/test_meeting_hook.py::test_only_an_agent_joining_its_own_desktop_counts[change2]
+FAILED tests/test_meeting_hook.py::test_only_an_agent_joining_its_own_desktop_counts[change3]
+FAILED tests/test_meeting_hook.py::test_one_entry_per_join_also_after_a_restart
+19 failed in 1.58s

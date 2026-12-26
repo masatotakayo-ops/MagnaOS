@@ -1,0 +1,28 @@
+Base: the E0107 master (bench/r019/w13f5/master). master/ is the complete new version. edit.py makes it from that base.
+aurora_slice/core.py                signed refusals, safer resend
+aurora_slice/buzz_live.py           transport errors unified
+aurora_slice/meeting.py             webhook join added
+aurora_slice/mocks.py               outage fails reads
+deploy/staging/slice_service.py     hook, outsider refusals
+deploy/compose.yaml                 webhook, health timeout
+deploy/smoke.sh                     two checks added
+deploy/outage_check.sh              restart during outage
+deploy/staging/refusal_check.py     added from E0106
+deploy/staging/meeting_check.py     added from E0110
+deploy/join_live.py                 added from E0110
+deploy/join.js                      added from E0110
+tests/test_refusals.py              added from E0106
+tests/test_outage.py                added from E0109
+tests/test_meeting_hook.py          added from E0110
+tests/test_budget.py                one refusal entry
+deploy/STANDINS.md                  LiveKit line updated
+tools/make_designs.py               failure rows added
+tools/detections.py                 new rows' detections
+tools/design_head.md                open points updated
+DESIGN.md                           regenerated
+specs/ask/design.md                 regenerated
+specs/budgets/design.md             regenerated
+specs/buzz/design.md                regenerated
+specs/decide/design.md              regenerated
+specs/livekit/design.md             regenerated
+specs/model-gate/design.md          regenerated

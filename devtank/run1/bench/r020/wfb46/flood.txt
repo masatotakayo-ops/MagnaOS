@@ -1,0 +1,6 @@
+before: entries=559 bytes=340041 health(rc, s)=(0, 5.42)
+after 400 refused tries: codes=[409] 12.5 a second, entries=959, 410 bytes each, health(rc, s)=(0, 6.27)
+after 800 refused tries: codes=[409] 12.1 a second, entries=1359, 410 bytes each, health(rc, s)=(0, 8.67)
+after 1200 refused tries: codes=[409] 12.8 a second, entries=1759, 410 bytes each, health(rc, s)=(0, 12.53)
+after 1600 refused tries: codes=[409] 17.0 a second, entries=2159, 410 bytes each, health(rc, s)=(0, 10.01)
+PROBE-END

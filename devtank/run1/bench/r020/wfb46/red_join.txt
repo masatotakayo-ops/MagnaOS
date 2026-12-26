@@ -1,0 +1,13 @@
+===== join (23:03:59)
+PASS  a token alone records nothing: {'plant': 0, 'finance': 0}
+PASS  a signal socket with no media records nothing, also after LiveKit gives up on it: {'plant': 0, 'finance': 0}
+FAIL  a real join writes one meeting.join on its desktop only: ({'plant': 0, 'finance': 0}, None)
+Traceback (most recent call last):
+  File "/home/user/MagnaOS/devtank/run1/bench/r020/wfb46/red/deploy/join_live.py", line 113, in <module>
+    "sig %d hex, %s line(s) in the plant file" % (len(e["sig"]), line))
+                                                      ~^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+===== join exit 1 (23:05:37)
+===== down (23:05:37)
+left: 0 containers
+===== down exit 0 (23:05:58)

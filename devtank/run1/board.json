@@ -2623,9 +2623,10 @@
    "role": "MICRO",
    "round": 19,
    "gate": "G4",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran run.sh smoke desktops outage restart desktops on one stack: smoke 44 passed, 0 failed (E0105's gated set-up and 22 refused, 10 accepted carried), 3 then 4 desktops at once with 17 calls refused, outage held twice with 503 and the relay going 10 to 11, restart keeps 590 and 253 entries and both held jobs finish; plants.py 6 of 6 caught and my count of the design tables gives 138 rows, 51 'no"
+   "reason": "refuted or replaced by E0112",
+   "retired_round": 20
   },
   "E0108": {
    "id": "E0108",
@@ -2722,39 +2723,88 @@
    "status": "rejected",
    "gain": 0,
    "reason": "not reproduced. Rebuilt master with build.sh (identical to the submitted tree), plants.py 8 of 8 caught, suite part a 319 passed, 10 skipped, and my count of the design tables gives 138 rows, 51 'now'. But the live claim did not reproduce: two fresh runs of run.sh both gave smoke 36 passed, 1 failed, because 'every refused approve and deny is in a signed Ledger' finds only approve.refused for D999 and no deny.ref"
+  },
+  "E0112": {
+   "id": "E0112",
+   "kind": "data",
+   "title": "MASTER: E0107 plus signed refusals, meeting join, second-person approval",
+   "statement": "On E0107, the asker's own yes to an access change is now refused (the Owner and one's own personal desktop excepted), with E0106's signed refusals, E0109's outage read-back and restart, and E0110's webhook join folded in; E0107's desktop list is kept for E0108. On two fresh live stacks each: smoke 48 passed, 0 failed (12 own yeses refused and 6 second-admin yeses accepted, 20 of 20 refusals signed, Buzz stopped then exactly one message, fourth desktop), restart passes, and a real media join check gives 9 of 9. Tests give 737 passed, 10 skipped, and 9 of 9 planted breaks fail a test; limits: Mac and test.sh not run, frozen relay not rerun, no rate limit on refusal entries, a new server needs an Owner or two admins per desktop.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r020/wff0d/run2_smoke.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r020/wff0d && sh run.sh NAME up smoke (about 4 min) ; sh run.sh NAME restart join down (about 4 min; join needs Node Playwright). Saved run1_smoke.txt, run1_rj.txt, run2_smoke.txt, run2_rj.txt. No Docker: python3 -B plants.py (plants.txt); tests in suite_a/b/c.txt; merge list CHANGES.txt"
+   },
+   "builds_on": [
+    "E0107",
+    "E0106",
+    "E0109",
+    "E0110",
+    "E0108"
+   ],
+   "challenges": [
+    "E0107"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 20,
+   "gate": "G4",
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran run.sh up smoke restart down on a copy: smoke 48 passed, 0 failed, COUNT own_yes_refused=12 second_admin_accepted=6, refused=22 accepted=10, restart passes, and plants.py gives 9 of 9 caught; my own input change (an Admin with a realm group named p_fin) is refused as a reserved desktop, so the personal exemption cannot be borrowed, while the asker's own access yes on plant is False and a se"
+  },
+  "E0113": {
+   "id": "E0113",
+   "kind": "data",
+   "title": "MASTER: E0107 plus signed refusals, meeting joins, safer resend",
+   "statement": "On E0107, every refused approve or deny is one signed policy.block (20 of 20 live), a real Chromium media join writes one meeting.join while a forged report gets 401 (9 of 9), and the send is read back before the job leaves 'running'; on two fresh stacks smoke gives 49 passed, 0 failed, restart passes and join_live passes 9 of 9, the tests give 731 passed, 10 skipped, and 8 of 8 planted breaks fail a test (E0108's desktops were already in E0107). Refusal entries need a rate limit, not built (owner decision): one Viewer made 12 to 17 entries a second at 410 bytes each and the health check rose from 5.4 s at 559 entries to 10.0 to 12.5 s near 2,000. Limits: Mac not run, the live outage check also passes on unchanged E0107 (its read-back gap is shown by unit tests only), join_live needs host Python and Node Playwright so it is outside smoke.sh, people's joins and meeting.end are not recorded.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r020/wfb46/live1_smoke.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r020/wfb46 && sh run.sh NAME up smoke (about 4 min), then sh run.sh NAME restart join down (about 5 min). Saved: live1_smoke.txt, live1_rj.txt, live2_smoke.txt, live2_rj.txt, flood.txt (flood.py run in the slice container). Red on E0107: TREE=red sh run.sh NAME up smoke, then join down (red_smoke.txt 46 passed 3 failed, red_join.txt, red_unit.txt). python3 plants.py; tests: python3 -m pytest -q -p no:cacheprovider tests in master (run in three parts: suite_a.txt, suite_b.txt, suite_c.txt). Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0107",
+    "E0106",
+    "E0109",
+    "E0110",
+    "E0108"
+   ],
+   "challenges": [
+    "E0107"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 20,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh up smoke restart join down on a copy: smoke 49 passed, 0 failed, restart passes, join_live 9 passed, 0 failed, plants.py 8 of 8, and the saved flood figures recompute to 400 entries per step at 410 bytes with health rising 5.42 s to 12.53 s; as a changed input I ran E0114's kill-after-send test against it and it passes (its hold-again returns when the job is past running), but it lac"
+  },
+  "E0114": {
+   "id": "E0114",
+   "kind": "data",
+   "title": "Kill after send, Buzz down at restart: desktop stranded forever",
+   "statement": "On E0107, if the slice dies between a send's submit and its read-back and Buzz is stopped when it returns, the job stays 'verifying' with 0 Decide items even after Buzz is healthy, and every new job on that desktop gets 409 (real containers: 1 round red; the second round cannot even start). A 2-line change in core._hold_send_again keeps the record until the read-back: live, 2 of 2 rounds give 503, 503 while Buzz is stopped, then the job done with exactly 1 new message and the next job accepted; smoke 44 passed, 0 failed, restart passes, and tests give 713 passed, 10 skipped (two halves, design tests re-run after regenerating line counts). Limits: the kill is os._exit at the read-back in a one-off slice container on the real volume, not a signal to the running service; a relay drop at the read-back without a kill still ends in replan; Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r020/wb2e6/green.log",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r020/wb2e6 && sh run.sh red kill kill (red); sh run.sh master kill kill (green); sh run.sh master smoke restart; unit: cd red or master && python3 -m pytest -q tests/test_verify_kill.py"
+   },
+   "builds_on": [
+    "E0107",
+    "E0109"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 20,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran tests/test_verify_kill.py on copies: red 1 failed, fixed master 1 passed, and with my changed input of 5 refused restarts while Buzz is away instead of 2 it still passes; saved green.log shows 10 of 10 live PASS lines and red.log the 409 stranding, so it refutes the E0107 master's outage handling, and the same test fails on E0112's master, so the next merge must carry this 2-line fix (E0113 al"
   }
  },
  "notes": [
-  {
-   "round": 13,
-   "role": "MICRO",
-   "text": "Slot 4 closed on E0067: apply bench/r013/wda78/CHANGES.txt (edit.py). Restart slot must also rebuild replan and the asker; contract plants (171) not re-run after job.py edit."
-  },
-  {
-   "round": 13,
-   "role": "MICRO",
-   "text": "Closed all four open slots in bench/r013/w50d3/master. Open: owner decides worker-request mode and ask-approves-start; OpenShell egress deny, real NOCA and Buzz not run."
-  },
-  {
-   "round": 13,
-   "role": "EXP",
-   "text": "Merger: restore.py overrides approve, deny, _after_worker, _show, _handoff; slot 2's answer setting must go in _answer, slot 4's Replan in END and LIFE, then rerun crash.py."
-  },
-  {
-   "round": 13,
-   "role": "EXP",
-   "text": "Slot 2 closed: merger applies bench/r013/we50e/change.diff to E0067; do not also remove the gate item as E0072 does, or approvable stops working. Next: Decide UI hides Approve."
-  },
-  {
-   "round": 13,
-   "role": "THEO",
-   "text": "Slot 1: merger applies bench/r013/w45f9/CHANGES.txt on E0067's master. Next: restart must rebuild held worker effects (args are in the Decide body); run real NOCA behind the port."
-  },
-  {
-   "round": 13,
-   "role": "THEO",
-   "text": "Slot 2 done on E0067: merger takes bench/r013/wd55c/CHANGES.txt. If E0072 is also merged, branch its refuse-only code on aur.worker_answer. Owner must pick the value and what a job's scope is."
-  },
   {
    "round": 14,
    "role": "MICRO",
@@ -2919,6 +2969,21 @@
    "round": 19,
    "role": "THEO",
    "text": "Slot 1 closed: merger runs w5d58/build.sh or copies the CHANGES.txt files. Next: rate-limit refusal entries and push health and refusal signals to a person."
+  },
+  {
+   "round": 20,
+   "role": "MICRO",
+   "text": "Owner decision for the register: who may approve an access change (built: a second admin or the Owner; own personal desktop excepted; sole-admin desktops wait). Next: rate limit refusals, push signals to a person, Mac run."
+  },
+  {
+   "round": 20,
+   "role": "MICRO",
+   "text": "Merger: take bench/r020/wfb46/master (CHANGES.txt). Next: rate limit on refusal entries (owner decision), health check verifying only new Ledger entries, Mac run."
+  },
+  {
+   "round": 20,
+   "role": "EXP",
+   "text": "Merger: apply bench/r020/wb2e6/CHANGES.txt, then re-run verify_kill_check.sh. Master slot left to c001 and c002 per orchestrator. Open: relay drop at read-back still gives replan."
   }
  ]
 }

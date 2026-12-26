@@ -1,22 +1,26 @@
 [
  {
-  "line": "See the named signal fire on the live stack: a unit test passed while the other-desktop refusal was written after the 403, so the live read found nothing.",
+  "line": "See the signal fire on the live stack: a check script that dies part way leaves items held and fails six unrelated checks, so read the first FAIL.",
   "from": "E0088"
  },
  {
-  "line": "Plant each break in a copy and count it only when pytest reaches its end with a FAIL.",
+  "line": "Plant each break in a copy and count it only when pytest reaches its end with a failure.",
   "from": "E0049"
  },
  {
-  "line": "Measure what a health check costs before tightening it; its own run time decides when a healthy service reads as broken.",
+  "line": "A merge with no conflict markers can still name objects the base no longer has: grep every merged door for the old names before running.",
+  "from": "E0107"
+ },
+ {
+  "line": "A new refusal rule must be tried against every script that says yes, and needs a second real identity on each desktop it covers.",
+  "from": "E0101"
+ },
+ {
+  "line": "A fault test must stop or fail the real part at each call: a lost read back and a lost reply break differently.",
   "from": "E0100"
  },
  {
-  "line": "A fault test must stop and freeze the real part: a refused connection and a silent one fail differently.",
-  "from": "E0100"
- },
- {
-  "line": "Regenerate every table and count from the files, then rerun the live checks on that final tree.",
+  "line": "Regenerate every table and count from the files, hash the tree, then rerun the live checks on that final tree.",
   "from": "E0101"
  }
 ]

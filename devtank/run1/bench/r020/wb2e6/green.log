@@ -1,0 +1,21 @@
+===== kill (22:33:56)
+PASS  a job is held at its send (J1 is held at its send)
+DIES job verifying, relay 1
+buzz stopped
+PASS  died before the read-back, Buzz stopped: the desktop waits (the desktop answered 503, 503)
+PASS  Buzz stayed stopped through that check
+buzz healthy again
+PASS  Buzz back: the job finishes with exactly one message (J1 done; the relay went from 0 to 1)
+PASS  the desktop is free for the next job (a new job was accepted, 200)
+exit kill: 0
+===== kill (22:34:28)
+PASS  a job is held at its send (J3 is held at its send)
+DIES job verifying, relay 2
+buzz stopped
+PASS  died before the read-back, Buzz stopped: the desktop waits (the desktop answered 503, 503)
+PASS  Buzz stayed stopped through that check
+buzz healthy again
+PASS  Buzz back: the job finishes with exactly one message (J3 done; the relay went from 1 to 2)
+PASS  the desktop is free for the next job (a new job was accepted, 200)
+exit kill: 0
+left: 0 containers

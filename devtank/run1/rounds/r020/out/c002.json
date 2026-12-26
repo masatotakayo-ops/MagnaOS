@@ -1,0 +1,62 @@
+{
+ "cell": "c002",
+ "round": 20,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Green counts only with red beside it: run each new check on the unchanged base, and say which ones it already passes.",
+   "from": "E0086"
+  },
+  {
+   "line": "A signed record a refused caller can trigger is also a load: measure what a flood of refusals costs the health check before calling it done.",
+   "from": "E0106"
+  },
+  {
+   "line": "When merging onto lazily opened desktops, every new door (webhook, outsider record) must open the engine through the same list, never a fixed map.",
+   "from": "E0107"
+  },
+  {
+   "line": "Merged rows cite moved functions: regenerate the designs and let the design test name each row without a signal.",
+   "from": "E0100"
+  },
+  {
+   "line": "An effect proves no approval: require the Ledger's decision, then read the component's own list.",
+   "from": "E0074"
+  },
+  {
+   "line": "A new principal made at runtime has a UUID subject: test it, not only imported users.",
+   "from": "E0101"
+  }
+ ],
+ "read": [
+  "E0107",
+  "E0106",
+  "E0108",
+  "E0109",
+  "E0110",
+  "E0100"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: E0107 plus signed refusals, meeting joins, safer resend",
+   "statement": "On E0107, every refused approve or deny is one signed policy.block (20 of 20 live), a real Chromium media join writes one meeting.join while a forged report gets 401 (9 of 9), and the send is read back before the job leaves 'running'; on two fresh stacks smoke gives 49 passed, 0 failed, restart passes and join_live passes 9 of 9, the tests give 731 passed, 10 skipped, and 8 of 8 planted breaks fail a test (E0108's desktops were already in E0107). Refusal entries need a rate limit, not built (owner decision): one Viewer made 12 to 17 entries a second at 410 bytes each and the health check rose from 5.4 s at 559 entries to 10.0 to 12.5 s near 2,000. Limits: Mac not run, the live outage check also passes on unchanged E0107 (its read-back gap is shown by unit tests only), join_live needs host Python and Node Playwright so it is outside smoke.sh, people's joins and meeting.end are not recorded.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r020/wfb46/live1_smoke.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r020/wfb46 && sh run.sh NAME up smoke (about 4 min), then sh run.sh NAME restart join down (about 5 min). Saved: live1_smoke.txt, live1_rj.txt, live2_smoke.txt, live2_rj.txt, flood.txt (flood.py run in the slice container). Red on E0107: TREE=red sh run.sh NAME up smoke, then join down (red_smoke.txt 46 passed 3 failed, red_join.txt, red_unit.txt). python3 plants.py; tests: python3 -m pytest -q -p no:cacheprovider tests in master (run in three parts: suite_a.txt, suite_b.txt, suite_c.txt). Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0107",
+    "E0106",
+    "E0109",
+    "E0110",
+    "E0108"
+   ],
+   "challenges": [
+    "E0107"
+   ]
+  }
+ ],
+ "note": "Merger: take bench/r020/wfb46/master (CHANGES.txt). Next: rate limit on refusal entries (owner decision), health check verifying only new Ledger entries, Mac run."
+}

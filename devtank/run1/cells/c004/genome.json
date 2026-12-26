@@ -1,22 +1,22 @@
 [
  {
-  "line": "A live break is a container stopped for real: run the same check on the unchanged master first and keep its red lines.",
+  "line": "Cross two proven sweeps: kill the process at a step AND stop the outside service for its restart; each passed alone.",
+  "from": "E0109"
+ },
+ {
+  "line": "After stopping a container, assert it is still stopped after the check: compose start revived Buzz as a dependency and voided my first run; use docker start.",
   "from": "E0070"
  },
  {
-  "line": "Ask what the stand-in never fails: a mock that still answers reads while down hides the outage path.",
+  "line": "A stand-in that still answers reads while down hides the outage path: make the mock fail reads too.",
   "from": "E0096"
  },
  {
-  "line": "Run each live check twice on one stack and count at the outside component as a difference, not a total.",
+  "line": "Run each live check twice on one stack and count at the outside component as a difference.",
   "from": "E0064"
  },
  {
-  "line": "Name the expected status codes first (503, 503, 200, then 409) and assert them.",
+  "line": "Name the expected status codes first (503, 503, then done, then 200) and assert them.",
   "from": "E0034"
- },
- {
-  "line": "A mock test of an outage is not the staging outage; repeat it against the real stack.",
-  "from": "E0091"
  }
 ]

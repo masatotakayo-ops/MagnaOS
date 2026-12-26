@@ -1,0 +1,62 @@
+{
+ "cell": "c001",
+ "round": 20,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "See the signal fire on the live stack: a check script that dies part way leaves items held and fails six unrelated checks, so read the first FAIL.",
+   "from": "E0088"
+  },
+  {
+   "line": "Plant each break in a copy and count it only when pytest reaches its end with a failure.",
+   "from": "E0049"
+  },
+  {
+   "line": "A merge with no conflict markers can still name objects the base no longer has: grep every merged door for the old names before running.",
+   "from": "E0107"
+  },
+  {
+   "line": "A new refusal rule must be tried against every script that says yes, and needs a second real identity on each desktop it covers.",
+   "from": "E0101"
+  },
+  {
+   "line": "A fault test must stop or fail the real part at each call: a lost read back and a lost reply break differently.",
+   "from": "E0100"
+  },
+  {
+   "line": "Regenerate every table and count from the files, hash the tree, then rerun the live checks on that final tree.",
+   "from": "E0101"
+  }
+ ],
+ "read": [
+  "E0101",
+  "E0106",
+  "E0107",
+  "E0108",
+  "E0109",
+  "E0110"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: E0107 plus signed refusals, meeting join, second-person approval",
+   "statement": "On E0107, the asker's own yes to an access change is now refused (the Owner and one's own personal desktop excepted), with E0106's signed refusals, E0109's outage read-back and restart, and E0110's webhook join folded in; E0107's desktop list is kept for E0108. On two fresh live stacks each: smoke 48 passed, 0 failed (12 own yeses refused and 6 second-admin yeses accepted, 20 of 20 refusals signed, Buzz stopped then exactly one message, fourth desktop), restart passes, and a real media join check gives 9 of 9. Tests give 737 passed, 10 skipped, and 9 of 9 planted breaks fail a test; limits: Mac and test.sh not run, frozen relay not rerun, no rate limit on refusal entries, a new server needs an Owner or two admins per desktop.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r020/wff0d/run2_smoke.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r020/wff0d && sh run.sh NAME up smoke (about 4 min) ; sh run.sh NAME restart join down (about 4 min; join needs Node Playwright). Saved run1_smoke.txt, run1_rj.txt, run2_smoke.txt, run2_rj.txt. No Docker: python3 -B plants.py (plants.txt); tests in suite_a/b/c.txt; merge list CHANGES.txt"
+   },
+   "builds_on": [
+    "E0107",
+    "E0106",
+    "E0109",
+    "E0110",
+    "E0108"
+   ],
+   "challenges": [
+    "E0107"
+   ]
+  }
+ ],
+ "note": "Owner decision for the register: who may approve an access change (built: a second admin or the Owner; own personal desktop excepted; sole-admin desktops wait). Next: rate limit refusals, push signals to a person, Mac run."
+}

@@ -1,0 +1,26 @@
+===== restart (22:45:31)
+BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'cancelled', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done', 'J8': 'done', 'J9': 'done', 'J10': 'held'} open=1 ledger_entries=535 sent=8 chain_ok=True relay_messages=8
+BEFORE finance: jobs={'J1': 'cancelled', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'held'} open=1 ledger_entries=199 sent=3 chain_ok=True relay_messages=3
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+PASS  history and sign-in match the anchor kept on the host (history of 535 and 199 entries kept; a sign-in from before the restart still works)
+AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'cancelled', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done', 'J8': 'done', 'J9': 'done', 'J10': 'held'} open=1 ledger_entries=536 sent=8 chain_ok=True relay_messages=8
+AFTER finance: jobs={'J1': 'cancelled', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'held'} open=1 ledger_entries=200 sent=3 chain_ok=True relay_messages=3
+DONE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'cancelled', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done', 'J8': 'done', 'J9': 'done', 'J10': 'done'} open=0 ledger_entries=549 sent=9 chain_ok=True relay_messages=9
+DONE finance: jobs={'J1': 'cancelled', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done'} open=0 ledger_entries=213 sent=4 chain_ok=True relay_messages=4
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END
+===== restart exit 0 (22:47:02)
+===== join (22:47:02)
+PASS  a token alone records nothing: {'plant': 0, 'finance': 0}
+PASS  a signal socket with no media records nothing, also after LiveKit gives up on it: {'plant': 0, 'finance': 0}
+PASS  a real join writes one meeting.join on its desktop only: ({'plant': 1, 'finance': 0}, {'seq': 549, 'type': 'meeting.join', 'actor': 'yield-analyst', 'desktop': 'plant', 'data': {'id': 'plant-standup-1798325222', 'name': 'plant-standup-1798325222', 'plat': 'livekit'}})
+PASS  the entry is signed, on disk, and both Ledgers verify: sig 128 hex, 1 line(s) in the plant file
+PASS  a finance join goes to the finance Ledger: {'plant': 1, 'finance': 1}
+PASS  a report signed with another secret is refused: (401, {'plant': 1, 'finance': 1})
+PASS  the same join delivered twice is one entry: ((200, {'recorded': False}), {'plant': 1, 'finance': 1})
+PASS  a rejoin is a second entry: {'plant': 2, 'finance': 1}
+PASS  after a slice restart the entries stay, verify, and a late redelivery adds nothing: ((200, {'recorded': False}), {'plant': 2, 'finance': 1})
+join_live: 9 passed, 0 failed
+===== join exit 0 (22:49:07)

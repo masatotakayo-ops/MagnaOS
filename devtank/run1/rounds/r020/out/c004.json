@@ -1,0 +1,28 @@
+{
+ "cell": "c004",
+ "round": 20,
+ "role": "EXP",
+ "genome": [
+  {"line": "Cross two proven sweeps: kill the process at a step AND stop the outside service for its restart; each passed alone.", "from": "E0109"},
+  {"line": "After stopping a container, assert it is still stopped after the check: compose start revived Buzz as a dependency and voided my first run; use docker start.", "from": "E0070"},
+  {"line": "A stand-in that still answers reads while down hides the outage path: make the mock fail reads too.", "from": "E0096"},
+  {"line": "Run each live check twice on one stack and count at the outside component as a difference.", "from": "E0064"},
+  {"line": "Name the expected status codes first (503, 503, then done, then 200) and assert them.", "from": "E0034"}
+ ],
+ "read": ["E0107", "E0109", "E0106"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Kill after send, Buzz down at restart: desktop stranded forever",
+   "statement": "On E0107, if the slice dies between a send's submit and its read-back and Buzz is stopped when it returns, the job stays 'verifying' with 0 Decide items even after Buzz is healthy, and every new job on that desktop gets 409 (real containers: 1 round red; the second round cannot even start). A 2-line change in core._hold_send_again keeps the record until the read-back: live, 2 of 2 rounds give 503, 503 while Buzz is stopped, then the job done with exactly 1 new message and the next job accepted; smoke 44 passed, 0 failed, restart passes, and tests give 713 passed, 10 skipped (two halves, design tests re-run after regenerating line counts). Limits: the kill is os._exit at the read-back in a one-off slice container on the real volume, not a signal to the running service; a relay drop at the read-back without a kill still ends in replan; Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r020/wb2e6/green.log",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r020/wb2e6 && sh run.sh red kill kill (red); sh run.sh master kill kill (green); sh run.sh master smoke restart; unit: cd red or master && python3 -m pytest -q tests/test_verify_kill.py"
+   },
+   "builds_on": ["E0107", "E0109"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r020/wb2e6/CHANGES.txt, then re-run verify_kill_check.sh. Master slot left to c001 and c002 per orchestrator. Open: relay drop at read-back still gives replan."
+}

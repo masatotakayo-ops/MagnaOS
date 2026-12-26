@@ -120,3 +120,6 @@
 - 2026-12-26 22:17  leading master set to E0107 by the orchestrator
 - 2026-12-26 22:25  round 19 settled: +5 accepted, 1 rejected, 1 retired, score 100.0
 - 2026-12-26 22:25  round 20 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 23:06  round 20 collected: 3 candidates pending, 3 cells silent
+- 2026-12-26 23:20  round 20 verdicts applied: +3 accepted, 0 rejected, 1 retired
+- 2026-12-26 23:20  leading master set to E0112 by the orchestrator

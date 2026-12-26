@@ -1,0 +1,6 @@
+FAILED tests/test_outage.py::test_buzz_down_holds_the_send_again_and_it_goes_out_once
+FAILED tests/test_outage.py::test_a_lost_reply_never_posts_twice[reply to the post]
+FAILED tests/test_outage.py::test_a_lost_reply_never_posts_twice[everything after the post]
+FAILED tests/test_outage.py::test_one_lost_read_back_is_read_again_and_the_job_is_done
+FAILED tests/test_outage.py::test_a_restart_during_the_outage_starts_and_holds_the_send
+5 failed in 1.17s

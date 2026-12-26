@@ -1,0 +1,6 @@
+
+tests/test_designs.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_designs.py::test_every_named_part_has_a_checked_design - As...
+FAILED tests/test_designs.py::test_the_generator_reproduces_the_designs - Ass...
+2 failed, 378 passed, 10 skipped in 243.66s (0:04:03)

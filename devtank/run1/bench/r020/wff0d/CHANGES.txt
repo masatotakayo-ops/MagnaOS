@@ -1,0 +1,21 @@
+Base: the E0107 master (bench/r019/w13f5/master). master/ is the complete new version; copying it whole is the safe way.
+aurora_contracts/permissions.py   second person rule
+aurora_contracts/gate.py          says why refused
+aurora_slice/core.py              signed refusals, outage
+aurora_slice/buzz_live.py         transport errors uniform
+aurora_slice/mocks.py             stand-in fails reads
+aurora_slice/desktops.py          shared personal prefix
+aurora_slice/meeting.py           webhook join record
+deploy/compose.yaml               LiveKit webhook line
+deploy/smoke.sh                   two checks added
+deploy/desktop_check.sh           second admin joins
+deploy/join.js, deploy/join_live.py                 added: media join
+deploy/staging/meeting_check.py, refusal_check.py   added: live checks
+deploy/staging/gate_check.py, live_check.py, outage_check.py, desktop_check.py   second admin approves
+deploy/staging/realm.json         second admin bo
+deploy/staging/slice_service.py   hook and refusals
+deploy/STANDINS.md, deploy/standins.json            LiveKit line updated
+tests/test_meeting_hook.py, test_outage.py, test_refusals.py, test_roles.py, test_second_person.py   added tests
+tests/test_adapters.py, test_staging.py, test_budget.py   match new rules
+tools/design_head.md, detections.py, make_designs.py      design text rows
+DESIGN.md, specs/*/design.md      regenerated, not hand-edited

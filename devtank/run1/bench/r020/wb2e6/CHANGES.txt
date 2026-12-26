@@ -1,0 +1,9 @@
+On top of E0107 (bench/r019/w13f5/master). master/ is the full copy; red/ is E0107 plus only the check files.
+  aurora_slice/core.py            _hold_send_again: 2 lines (fix.diff)
+  tests/test_verify_kill.py       new
+  deploy/verify_kill_check.sh     new (live: real containers stopped)
+  deploy/staging/verify_kill_check.py  new
+  specs/*/design.md, DESIGN.md    regenerate: python3 tools/make_designs.py && python3 tools/make_design_doc.py
+                                  (core.py line count 806 -> 808; two design tests fail without it)
+If another change already rewrites _run_send or _hold_send_again (E0109), re-run verify_kill_check.sh after merging.
+red_compose_start_voided.log: a first red run is void, because `docker compose start slice` also started Buzz.

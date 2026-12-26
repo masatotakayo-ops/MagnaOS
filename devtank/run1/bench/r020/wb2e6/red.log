@@ -1,0 +1,24 @@
+ Container r20c004-postgres-1 Healthy 
+ Container r20c004-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+===== kill (22:31:59)
+PASS  a job is held at its send (J1 is held at its send)
+DIES job verifying, relay 1
+buzz stopped
+FAIL  died before the read-back, Buzz stopped: the desktop waits: AssertionError ['200 job verifying, 0 open', '200 job verifying, 0 open']
+PASS  Buzz stayed stopped through that check
+buzz healthy again
+FAIL  Buzz back: the job finishes with exactly one message: AssertionError ('job', 'J1', 'verifying', 'open', [])
+FAIL  the desktop is free for the next job: AssertionError (409, {'error': 'one job at a time in this slice'})
+exit kill: 1
+===== kill (22:32:31)
+FAIL  a job is held at its send: AssertionError ('plant', 'ask', 409, {'error': 'one job at a time in this slice'})
+exit kill: 1
+left: 0 containers

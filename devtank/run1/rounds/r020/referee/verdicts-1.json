@@ -1,0 +1,28 @@
+{
+ "verdicts": [
+  {
+   "id": "E0112",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": ["E0107"],
+   "reason": "Re-ran run.sh up smoke restart down on a copy: smoke 48 passed, 0 failed, COUNT own_yes_refused=12 second_admin_accepted=6, refused=22 accepted=10, restart passes, and plants.py gives 9 of 9 caught; my own input change (an Admin with a realm group named p_fin) is refused as a reserved desktop, so the personal exemption cannot be borrowed, while the asker's own access yes on plant is False and a second plant Admin's is True. LEAD: this master should lead because it alone closes the self-approval slot as well as merging E0106 and E0110. Still missing: E0114's kill-after-send fix (E0114's test fails here with DID NOT RAISE OSError, while E0113 passes it), refusal rate limit, join not rerun by me, Mac not run."
+  },
+  {
+   "id": "E0113",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0107"],
+   "reason": "Re-ran run.sh up smoke restart join down on a copy: smoke 49 passed, 0 failed, restart passes, join_live 9 passed, 0 failed, plants.py 8 of 8, and the saved flood figures recompute to 400 entries per step at 410 bytes with health rising 5.42 s to 12.53 s; as a changed input I ran E0114's kill-after-send test against it and it passes (its hold-again returns when the job is past running), but it lacks the second-approver rule (may_approve still lets an Admin approve her own access change), so the open slot stays open."
+  },
+  {
+   "id": "E0114",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Ran tests/test_verify_kill.py on copies: red 1 failed, fixed master 1 passed, and with my changed input of 5 refused restarts while Buzz is away instead of 2 it still passes; saved green.log shows 10 of 10 live PASS lines and red.log the 409 stranding, so it refutes the E0107 master's outage handling, and the same test fails on E0112's master, so the next merge must carry this 2-line fix (E0113 already behaves this way). Live kill check not rerun by me."
+  }
+ ]
+}

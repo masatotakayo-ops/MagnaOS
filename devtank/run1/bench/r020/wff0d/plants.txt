@@ -1,0 +1,10 @@
+second person rule removed       CAUGHT  2 failed, 1 passed in 0.24s
+personal exemption removed       CAUGHT  1 failed, 2 passed in 0.26s
+asker cannot take back           CAUGHT  1 failed, 2 passed in 0.30s
+refusals not signed              CAUGHT  4 failed in 0.51s
+meeting signature not checked    CAUGHT  1 failed, 9 passed in 0.06s
+join counted twice               CAUGHT  1 failed, 9 passed in 0.04s
+no start during outage           CAUGHT  1 failed, 4 passed in 2.80s
+lost reply forgets before        CAUGHT  2 failed, 3 passed in 2.81s
+read back not retried            CAUGHT  1 failed, 4 passed in 3.15s
+9 of 9 caught

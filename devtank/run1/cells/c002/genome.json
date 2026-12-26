@@ -1,22 +1,26 @@
 [
  {
-  "line": "Green counts only with red beside it: run the new check on the unrepaired master before claiming the repair.",
+  "line": "Green counts only with red beside it: run each new check on the unchanged base, and say which ones it already passes.",
   "from": "E0086"
  },
  {
-  "line": "An effect on the component proves no approval: require the Ledger's decision, then read the component's own list.",
+  "line": "A signed record a refused caller can trigger is also a load: measure what a flood of refusals costs the health check before calling it done.",
+  "from": "E0106"
+ },
+ {
+  "line": "When merging onto lazily opened desktops, every new door (webhook, outsider record) must open the engine through the same list, never a fixed map.",
+  "from": "E0107"
+ },
+ {
+  "line": "Merged rows cite moved functions: regenerate the designs and let the design test name each row without a signal.",
+  "from": "E0100"
+ },
+ {
+  "line": "An effect proves no approval: require the Ledger's decision, then read the component's own list.",
   "from": "E0074"
  },
  {
-  "line": "A user made by hand has a UUID subject, not the user name: test a new principal created at runtime, not only imported ones.",
+  "line": "A new principal made at runtime has a UUID subject: test it, not only imported users.",
   "from": "E0101"
- },
- {
-  "line": "A stand-in raises its own error type; stop the real part to learn what the code really catches.",
-  "from": "E0088"
- },
- {
-  "line": "Rows merged from an older tree cite moved functions: regenerate and let the design test name each one.",
-  "from": "E0100"
  }
 ]
