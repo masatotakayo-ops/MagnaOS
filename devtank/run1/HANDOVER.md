@@ -1,6 +1,6 @@
 # HANDOVER - Thinktank Cell Swarm run
 
-Written 2026-12-26 01:58 by `handover`. This file replaces the conversation: a session that has read it needs nothing else from the chat.
+Written 2026-12-26 12:42 by `handover`. This file replaces the conversation: a session that has read it needs nothing else from the chat.
 
 ## 1. How to resume (do these in order, without asking the user)
 
@@ -17,20 +17,17 @@ Written 2026-12-26 01:58 by `handover`. This file replaces the conversation: a s
 ```
 Run: run1
 Idea: AURORA OS can be built by adopting AgentVerse OS, NOCA with OpenShell, Freefall, Hover, Skyfall, Buzz, LiveKit, Keycloak, and Tauri, writing only the glue and the AURORA services, so that every feature in the specification maps to a real component or a named AURORA service
-Mode full | 6 cells | gate G2 CONTRACTS (2 of 7) | round 8 (round 3 in this gate) | phase referee
-Entries: active 5, canon 23, pending 6, rejected 6, retired 8, queued 0
-Last rounds (round: accepted / score): 2: 6 / 83  3: 6 / 100  4: 6 / 83  5: 6 / 83  6: 3 / 42  7: 5 / 100
-Purpose test (G2, round 5): pillar 1 met; pillar 2 met; pillar 3 met
-NEXT: dispatch every referee packet to a fresh subagent, then `settle`
+Mode full | 6 cells | gate G4 DESIGN (4 of 7) | round 15 (round 0 in this gate) | phase frame
+Entries: active 0, canon 60, pending 0, rejected 11, retired 16, queued 0
+Last rounds (round: accepted / score): 10: 4 / 92  11: 5 / 38  12: 6 / 71  13: 5 / 79  14: 5 / 92  15: 3 / 100
+Purpose test (G3, round 10): pillar 1 met; pillar 2 met; pillar 3 met
+NEXT: fill charter.md, write the checks file for the current gate, `seal` it, then `frame`
 ```
 
-Gate records on disk: G1-canon.md
+Gate records on disk: G1-canon.md, G2-canon.md, G3-canon.md
 
 Open questions now set for the cells:
-- The merged AgentVerse file adapter still accepts a path with a leading space or a leading tilde (' /etc/cron.d/x', '~/.claude/settings.json'), and write_file sends a JSON object with a content key instead of the file bytes cloudd stores. Bring the fix into the merged package: validate each argument after the component's own rewriting, send the wire bytes cloudd expects, and add tests that fail on the current merged adapter.
-- The sign-in front verifies HMAC tokens, but the plan relies on Keycloak, which signs with RS256 and publishes keys by JWKS. Replace or extend the identity contract so the Principal is built only from an RS256 token checked against a pinned key set, with tests for a wrong key, a wrong algorithm (including none and HS256 with the public key), an expired token, and a missing role, each refused before any adapter call.
-- Four mockup emit calls cannot fit the event contract (job.created twice with no id, decision.needed from a toast with no id, decision.done by reaction with no id or outcome), and reaction.add has no fields at all. Decide for each whether the contract or the mockup is wrong, give reaction.add a typed payload, and add a test that runs every mockup emit site through the payload check with zero exceptions left.
-- The settings service returns AURORA's last write instead of reading the owning part, does not type check values against the default, and the safety gate ignores the aur.gate setting. Give each setting a value type, refuse a wrong-typed value in a test, make get() read through the owning part's writer interface with a fake that can disagree, and decide and test what the gate does when aur.gate is off.
+- none
 
 ## 3. Standing orders from the user (`standing_orders.md`)
 
@@ -43,10 +40,13 @@ Open questions now set for the cells:
 - One short narrated explainer film at the end of each run.
 - No build on open decisions (CLAUDE.md rule 1); keep the live progress view current (rule 2).
 - (26 December 2026) NOCA licence: legal review, and do not bundle the GPL service archives; the installation package downloads them from NVIDIA automatically during setup, with no customer step. Keep NOCA behind the worker adapter.
+- (26 December 2026) Worker requests: option (c), approval only inside the job's scope; a person can always reject any worker request manually. Make (c) the default of the three-value setting.
+- (26 December 2026) NOCA legal review is deferred to the very end; keep working with NOCA meanwhile.
+- (26 December 2026) Build machines: the owner's Mac plus a Hetzner bare-metal GPU server, both through Claude Code Remote Control. The owner orders the server.
 
 ## 4. Output files still missing in the current round
 
-- referee: packet run1/rounds/r008/referee/packet-1.md -> verdicts-1.json
+- none
 
 ## 5. In flight when this was written (agent ids, background jobs, timers)
 
@@ -58,30 +58,41 @@ Swarm watchdog: read /home/user/MagnaOS/devtank/run1/HANDOVER.md, run `status`, 
 
 ## 7. Next actions, in order
 
-1. settle round 8 when verdicts-1.json exists, lead the referee's LEAD master, append scorer note, scorer, score
-2. if review due and master has the path fix: gate --open, examiner
+1. G4 DESIGN needs the real server (Hetzner) for anything beyond design documents; write and seal G4 checks with visible siblings
+2. carry G3 open risks: concurrent jobs across desktops, one budget case
+3. fold Skyfall results from devtank/mac/skyfall.md when the Mac is on macOS 27
 
 ## 8. Outputs produced so far
 
 Nothing below is in the conversation; it is all on disk or at the place named. Do not rebuild any of it: open it.
 
 Found in the run folder:
-- Leading master document: E0038 "MASTER: G2 contracts, specs, constitution, 67 of 67 breaks" (round 7), file `bench/r007/w3ebb/model.py`
+- Leading master document: E0086 "MASTER: merged slice, reject recovery repaired, four slots closed" (round 15), file `bench/r015/we262/merge.md`
 - Gate file: `gates/G1-active.md` (16 KB)
 - Gate file: `gates/G1-canon.md` (17 KB)
 - Gate file: `gates/G1-examiner-try1.md` (5 KB)
 - Gate file: `gates/G1-examiner.md` (4 KB)
 - Gate file: `gates/G1-review-1.md` (5 KB)
 - Gate file: `gates/G1-review-2.md` (4 KB)
-- Run file: `charter.md` (8 KB)
+- Gate file: `gates/G2-active.md` (12 KB)
+- Gate file: `gates/G2-canon.md` (13 KB)
+- Gate file: `gates/G2-examiner-try1.md` (5 KB)
+- Gate file: `gates/G2-examiner.md` (5 KB)
+- Gate file: `gates/G2-review-1.md` (5 KB)
+- Gate file: `gates/G2-review-2.md` (5 KB)
+- Gate file: `gates/G3-active.md` (16 KB)
+- Gate file: `gates/G3-canon.md` (16 KB)
+- Gate file: `gates/G3-examiner.md` (6 KB)
+- Gate file: `gates/G3-review-1.md` (6 KB)
+- Run file: `charter.md` (9 KB)
 - Run file: `decisions.md` (1 KB)
-- Run file: `learnings.md` (4 KB)
-- Run file: `log.md` (4 KB)
+- Run file: `learnings.md` (7 KB)
+- Run file: `log.md` (7 KB)
 - Run file: `needs_human.md` (1 KB)
 - Run file: `purpose.md` (1 KB)
 - Run file: `standing_orders.md` (1 KB)
-- Run file: `trunk.md` (7 KB)
-- Bench work of every round (scripts, inputs, raw results): `bench/rNNN/` for 10 rounds; an accepted entry's files are at the path in its entry file under `board/entries/`
+- Run file: `trunk.md` (2 KB)
+- Bench work of every round (scripts, inputs, raw results): `bench/rNNN/` for 17 rounds; an accepted entry's files are at the path in its entry file under `board/entries/`
 
 Delivered or stored outside the run folder (`outputs.md`, kept by the orchestrator: one line per file sent to the user, document, link, note or archive, with date and where it is):
 - none recorded. Add a line to `outputs.md` every time something is sent, published or saved outside the run folder.
@@ -93,6 +104,9 @@ Every choice made for the user: by the user, by the orchestrator when it fixed t
 Format: - [date] [round] question | options | choice | reason | who decided
 - [2026-12-25 23:36] [round 1] cell model | strongest for all, mid-size for all | mid-size (sonnet) for cells, strongest for referees and examiner | cost and speed standing order; the method needs one model for all cells; quality guarded by referees and sealed exam | user
 - [2026-12-26 00:48] [round 5] NOCA GPL service archives | legal review; fetch at install; replace NOCA | legal review plus automatic fetch at install, NOCA kept behind the adapter | owner decision | user
+- [2026-12-26 06:31] [round 12] worker's own action requests: approvable, refuse-only, or scope-bound | (a) approvable (b) refuse-only (c) approvable only inside the job's scope | pending owner | product safety policy, sent to the register | orchestrator
+- [2026-12-26 07:39] [round 13] worker's own action requests | (a) (b) (c) | (c) default, manual reject always available | owner decision | user
+- [2026-12-26 09:23] [round 14] build machines | Mac only; Mac plus Hetzner; hourly cloud | Mac plus Hetzner | owner decision | user
 
 ## 10. Lessons of this run so far (last 25 of `learnings.md`)
 
@@ -109,28 +123,36 @@ Format: - [date] [round] [category] what happened | cost | what fixed it | rule 
 - [2026-12-26 00:29] [round 3] [gates] G1 review 1: FAILED, sealed 4 of 7, 3 rounds in this gate, last validation scores 50 83 100 | biggest reason: master cited summaries instead of clone lines for licences, missed the Skyfall MCP tool list, and named no Keycloak part for settings and Admin center write it now, from the examiner report
 - [2026-12-26 00:40] [round 4] [script] lead can only be set after settle, but settle has already written the scorer packet, so the scorer twice scored the old master | two scores on the wrong master | none in-run | script change: settle should apply the referee's LEAD mark itself before writing the scorer packet
 - [2026-12-26 00:42] [round 5] [script] gapfind accepted a covered row if any one cited path existed; a cell showed 252 of 309 citations in the master dangled | could have passed a weak master | added --strict (every cited path must resolve) | use --strict at gates
-- [2026-12-26 00:55] [round 5] [gates] G1 review 2: PASSED, sealed 6 of 7, 2 rounds in this gate, last validation scores 50 83 100 83 83 | biggest reason: TODO write it now, from the examiner report
+- [2026-12-26 00:55] [round 5] [gates] G1 review 2: PASSED, sealed 6 of 7, 2 rounds in this gate, last validation scores 50 83 100 83 83 | biggest reason: validation 92 vs exam 2 of 7; the orchestrator wrote sealed checks for kinds of test the validation set never asked for (inbound adapter events into Decide, Guest and agent permissions, Ask as a settings source, a full group mapping, spec consistency). Rule: map every sealed check to a validation sibling before sealing write it now, from the examiner report
 - [2026-12-26 00:56] [round 6] [cost] G1 calibration totals: 5 rounds, about 6.4M tokens (cells 4.9M on the mid-size model, referees and scorers 1.2M, two examiners 0.3M), about 1.2M per round, 10 to 20 minutes per round, about 2.5 hours for the gate | baseline | none | biggest wastes: two rival masters per round, the master lagging its fixes, and the scorer scoring the old master; each cost about one round
 - [2026-12-26 00:57] [round 6] [cost] two G2 round 1 cells both spent their turn rewriting the constitution (13 of 25 and gaps found) | about two cell turns | none yet | the orchestrator writes a complete, checkable constitution before G2 and marks it owner-locked, so cells propose changes as a note, not a candidate
 - [2026-12-26 01:12] [round 7] [cells] G2 round 2: two cells both added defaults and locks for all 92 settings (101 and 103 tests) | one cell turn duplicated | none | when an open question is one job, the script should give it to one cell and the merge, not let two cells pick it
+- [2026-12-26 02:07] [round 8] [gates] G2 review 1: FAILED, sealed 2 of 7, 3 rounds in this gate, last validation scores 100 83 83 42 100 92 | biggest reason: validation 92 vs exam 2 of 7; the orchestrator wrote sealed checks for kinds of test the validation set never asked for (inbound adapter events into Decide, Guest and agent permissions, Ask as a settings source, a full group mapping, spec consistency). Rule: map every sealed check to a validation sibling before sealing write it now, from the examiner report
+- [2026-12-26 02:07] [round 8] [checks] G2 sealed set tested five kinds of work the validation set never named, so validation read 92 while the exam passed 2 of 7 | one exam try | open questions name the missing kinds | before sealing, map each sealed check to a validation sibling of the same kind (the skill already says so; the orchestrator skipped it under time pressure)
+- [2026-12-26 02:50] [round 9] [cells] G2 round 9: four of six cells each submitted a whole MASTER, each with a different repair | three merges wasted, one more merge round needed | none in-run | only the cell holding the merge slot may submit a MASTER; others send a change with its test (the skill says so for G2 but cells ignored it when open questions each said fold it into the MASTER: do not write that phrase in open questions)
+- [2026-12-26 03:18] [round 10] [script] third duplicate pair (approver and joiner clearance, round 10) | one cell turn | none in-run | script change: deal each open question to exactly one non-merge cell and say so in the packet, so two cells never pick the same one
+- [2026-12-26 05:10] [round 10] [gates] G2 review 2: PASSED, sealed 7 of 7, 2 rounds in this gate, last validation scores 83 42 100 92 100 92 | biggest reason: after exam 1, open questions named the five missing kinds of work and one merge round folded them in; all seven sealed checks then passed write it now, from the examiner report
+- [2026-12-26 09:56] [round 15] [cost] merge-only round after a deferral: dispatched only the two merge cells and one checker instead of six | about half a round of tokens saved | none | after a deferral, dispatch only the merge cells plus one checker
+- [2026-12-26 12:04] [round 15] [infrastructure] Mac results: contracts pass on M4 Max in 178 s (CHECK_JOBS=8); qwen3.5 9B at about 57 tokens per second on Apple GPU; Keycloak 26.8.4, LiveKit 1.14.1, Buzz 0.3.0 with Redis 7.2 all healthy; Tauri shell builds (4.4 MB) and shows the mockup; Skyfall not run, macOS 26.3 | none | none | published Buzz image (86 migrations) is behind pinned commit 82f5941 (167): build Buzz from source; bundle fonts for offline; set a CSP in Tauri
+- [2026-12-26 12:42] [round 15] [gates] G3 review 1: PASSED, sealed 10 of 12, 5 rounds in this gate, last validation scores 92 38 71 79 92 100 | biggest reason: sealed checks had visible siblings, so validation 100 matched exam 10 of 12; the two misses (concurrent jobs across desktops, one budget case) carry to G4 write it now, from the examiner report
 
 ## 11. Last events (`log.md`)
 
-- 2026-12-26 00:55  sealed checks for G2: 4 lab, 6 validation, 7 sealed
-- 2026-12-26 00:55  charter amended: G2 opened: constitution, code home, carried risks
-- 2026-12-26 00:55  framed gate G2 CONTRACTS
-- 2026-12-26 00:55  round 6 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
-- 2026-12-26 01:02  round 6 collected: 6 candidates pending, 0 cells silent
-- 2026-12-26 01:07  round 6 verdicts applied: +3 accepted, 3 rejected, 0 retired
-- 2026-12-26 01:09  round 6 settled: +3 accepted, 3 rejected, 0 retired, score 41.7
-- 2026-12-26 01:09  round 7 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
-- 2026-12-26 01:17  round 7 collected: 6 candidates pending, 0 cells silent
-- 2026-12-26 01:26  round 7 verdicts applied: +5 accepted, 1 rejected, 3 retired
-- 2026-12-26 01:26  leading master set to E0038 by the orchestrator
-- 2026-12-26 01:29  round 7 settled: +5 accepted, 1 rejected, 3 retired, score 100.0 - GATE DUE
-- 2026-12-26 01:29  gate review deferred by the orchestrator: Merge E0042's path-escape fix into the master: the AgentVerse file adapter must refuse any write that resolves outside the project, including through a dangling symlink, with a test against a real socket; also reconcile the three mockup event call sites that disagree with the typed payloads. Submit it as MASTER.
-- 2026-12-26 01:29  round 8 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
-- 2026-12-26 01:49  round 8 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 07:56  leading master set to E0074 by the orchestrator
+- 2026-12-26 07:59  round 13 settled: +5 accepted, 1 rejected, 1 retired, score 79.2
+- 2026-12-26 07:59  round 14 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 09:21  round 14 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 09:50  round 14 verdicts applied: +5 accepted, 1 rejected, 1 retired
+- 2026-12-26 09:50  leading master set to E0079 by the orchestrator
+- 2026-12-26 09:55  round 14 settled: +5 accepted, 1 rejected, 1 retired, score 91.7 - GATE DUE
+- 2026-12-26 09:55  gate review deferred by the orchestrator: ONE JOB for the merge cell only: carry into E0079 the reject-recovery fix from E0083 and the checker repair from E0084, each with its tests, and run the full slice and contract checks from an empty copy; submit it as MASTER. Other cells: one change with its test, or check the merge and report what is missing.
+- 2026-12-26 09:55  round 15 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 12:04  round 15 collected: 3 candidates pending, 3 cells silent
+- 2026-12-26 12:04  charter amended: Mac results recorded
+- 2026-12-26 12:23  round 15 verdicts applied: +3 accepted, 0 rejected, 2 retired
+- 2026-12-26 12:23  leading master set to E0086 by the orchestrator
+- 2026-12-26 12:29  round 15 settled: +3 accepted, 0 rejected, 2 retired, score 100.0 - GATE DUE
+- 2026-12-26 12:42  gate G3 review 1: PASSED (10/12)
 
 ## 12. Other files to read only when needed
 

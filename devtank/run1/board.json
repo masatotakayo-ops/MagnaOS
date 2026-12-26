@@ -1492,7 +1492,7 @@
    "role": "MICRO",
    "round": 11,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: master 2 of 12 rules, repaired 7 of 12, 13 of 13 plants caught, and repaired tests give 440 passed, 10 skipped, all as claimed; my own check was to point l1probe at another slice (E0063's w6d51), where it ran and scored 3 of 12, so the probe works on other slices and shows the L1 gaps (no Ask to Job, no decision.needed on held run and send, failed call logged as success) t"
   },
@@ -1514,7 +1514,7 @@
    "role": "MICRO",
    "round": 11,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (2.8 s): gate 2 of 2 silent steps, 10 of 10 entries at time 0.0, E0056 check accepts 6 of 14 by default and 3 of 14 with the head, the reference verifier accepts 0 of 14, and each guard off lets 1 or 2 through, all as claimed; my own check was to re-sign with a fresh key, which the right key accepts (exit 0) and a wrong key refuses (exit 1), and deleting entry 5 is refused "
   },
@@ -1536,7 +1536,7 @@
    "role": "EXP",
    "round": 11,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (2 min 31 s): 8 silent operations in the baseline, 98 entries VERIFIED, one changed byte FAILED at entry 9, 488 tampered ledgers caught, and 450 passed, 11 skipped on an empty HOME, as claimed (I did not rerun the 454 count with clones); my own check was deleting entry 50 (chain broken at 49), deleting the last entry, and truncating to 60 entries, and all three were refused"
   },
@@ -1559,7 +1559,7 @@
    "role": "EXP",
    "round": 11,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh -v on a copy in headless Chromium: 8 passed in 27 s, as claimed; my own check was to change the viewport to 1100 by 700 and force a dark colour scheme in browser_check.js, and it still gave 8 passed (26 s), so the interface step of the gate goal holds; it does not yet test the mockup's light and dark themes for V11, and the ask enters through an injected bridge, not the assistant pat"
   },
@@ -1585,7 +1585,7 @@
    "role": "THEO",
    "round": 11,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 3,
    "reason": "Re-ran run.sh on a copy (3.9 s): story exit 0, 13-entry ledger verifies, 21 passed, 14 of 14 breaks caught, and the separating test passes (the G2 NocaBridge approves the text showing 4.1 while the worker sends 'Line 3 is fine.' and the job still reaches verifying); my own check was changing the yield in the findings from 4.1 to 7.25, and the story still held, sent the new digest once, and closed "
   },
@@ -1661,7 +1661,7 @@
    "role": "MICRO",
    "round": 12,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: story exit 0, 32 tests passed, 14 of 14 old breaks and 11 of 11 guard-off plants caught. My own check, changing the email to a different address (evil@attacker.test) and the copies to 3, gave 3 worker items in Decide, 3 refusals, outbox 0, and the honest send still reached Done with 1 Buzz message. This closes the injection slot (V8) on mocks. It overlaps E0072, which take"
   },
@@ -1683,7 +1683,7 @@
    "role": "EXP",
    "round": 12,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: both stories ran with the same code hash 7b18b86ab167ac81, Solderco and Delta Metals each reached Done with 1 message, 'yes','yes' sent 0 against 1 in without_fix, 48 tests passed, and 14 of 14 plus 8 of 8 breaks were caught. My own check, a third story file (Acme Cast, line 7, maint-leads) with 3 typed sentences and no code change, reached Done with 1 message and a 13-ent"
   },
@@ -1705,7 +1705,7 @@
    "role": "EXP",
    "round": 12,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: the base control shows 1 cloud call and 0 refusals. With the fix, all 4 runs were done with sent=1 (also inside unshare -rn), the open plus on run refused models.cloud.invalid, 36 tests passed, and 14 of 14 breaks were caught. My own check with air gap on: a TCP connect to 10.1.2.3, urllib to example.org, and os.system were each refused, and all 3 were signed in a ledger t"
   },
@@ -1729,7 +1729,7 @@
    "role": "THEO",
    "round": 12,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (it needs bench/r011/w389f beside it, so I mirrored that layout): the unrepaired server gave 200 to a no-token ask, a 2458-byte state read, and a send; repaired, I counted 144 refusals (96 at 401, 48 at 403), all 8 L3 Chromium tests passed, and 12 of 12 plants were caught. My own check: 7 off-list calls with no token (//state, /ask?x=1, /decide/, a query string, PUT, HEAD, "
   },
@@ -1753,7 +1753,7 @@
    "role": "THEO",
    "round": 12,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy, including the live part against the real NOCA clone: the base left gate_pending 1 and outside 1 through the leftover item; repaired, 33 tests passed, 25 of 25 breaks were caught, and live NOCA ended with job failed, NOCA stopped, outside 0, and the ledger verifies, against outside 1 in the control. My own check, an ftp://9.9.9.9 address: approval was refused for both a Mem"
   },
@@ -1776,7 +1776,7 @@
    "role": "MICRO",
    "round": 13,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran wda78/run.sh on temp copies: master leaves 3 of 5 faults stuck in verifying and closes an empty facts list as done, patched gives replan 5 of 5, 492 passed 10 skipped, 10 of 10 plants caught; my own inputs (dropping days_late or item from the source, facts [''] or [' ']) also give replan, and the same empty facts list on the E0074 master still ends done with 1 message, so this closes the Re"
   },
@@ -1830,7 +1830,7 @@
    "role": "EXP",
    "round": 13,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran crash.py on a copy of w4661: 650 of 650 kills recovered with 0 second messages, the double sweep at step 2 recovered 2331 of 2331 with the same state counts as double.out, control.sh without the read-back gives 644 of 650 and 6 second messages, real Ed25519 clean story covers 158 kill points, and tests give 496 passed 10 skipped; my own coarser double sweep at step 7 recovered 216 of 216 wi"
   },
@@ -1877,7 +1877,7 @@
    "role": "THEO",
    "round": 13,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran w45f9/run.sh as root: 12 of 12 new tests pass, 496 passed 10 skipped on the master with CHANGES applied, story and air-gapped story verify (47 entries), 14 of 14 plants caught; my own hostile code run in its jail had TCP to 1.1.1.1, writes to /tmp, /dev/shm, and /var/tmp, and root uid all blocked (0 files appeared), so it closes the unasked-effect slot with execution, though Linux namespace"
   },
@@ -1901,7 +1901,7 @@
    "role": "THEO",
    "round": 13,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran wd55c/run.sh: unchanged master refuses the setting sentence and sends 1 mail on the asker's approval, changed gives 505 passed 10 skipped, 20 new tests, 17 of 17 new, 32 of 32 slice, and 28 of 28 settings and ask plants caught, and the real NOCA request shape follows all three values; my own check showed a Member's 'set worker requests to refuse only' is refused (1 mail still out) while the"
   },
@@ -1929,9 +1929,10 @@
    "role": "MICRO",
    "round": 14,
    "gate": "G3",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran check.sh on a copy: 585 passed, 10 skipped; probe.py gives 6 of 6 faults on the E0074 master and 0 of 6 on this one; breaks_slice 54 71 caught 17 of 17; my own coarser double kill (every 5th first, every 3rd second) ended done 115 of 115. LEAD: this master should lead because it carries more than E0083 (budget stop, the look test, worker conformance, and closed dead-job holds; E0083 still f"
+   "reason": "refuted or replaced by E0085",
+   "retired_round": 15
   },
   "E0080": {
    "id": "E0080",
@@ -1975,7 +1976,7 @@
    "role": "EXP",
    "round": 14,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran test_l3_themes.py on a copy: 6 of 6 passed in 101 s; my own plant (Decide body text #999) failed all 3 day looks (body 2.7 to 1 against the 4.5 floor) and passed all 3 night looks, so the test separates light from dark through the mockup's own handlers in two Scapes and Signature. It closes the look slot (V11) at the WCAG AA small-text bar."
   },
@@ -1999,7 +2000,7 @@
    "role": "EXP",
    "round": 14,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (fixed only its relative base path): base runs the worker and sends 1 message with spend 0, changed copy gives policy.block with 0 runs, files, and messages; 19 of 19 plants, 7 of 7 job plants, 54 of 54 kill points, 532 passed with 10 skipped. My own boundary sweep at desktop budget 20: cost 15 gives no warn, 16 and 20 warn once and finish, 21 is blocked before any effect, "
   },
@@ -2027,9 +2028,10 @@
    "role": "THEO",
    "round": 14,
    "gate": "G3",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Ran control.sh: E0074 closes an empty facts list as done, sends 1 poisoned mail outside under the default, has 0 Reject buttons, and fails kill points on the reject story; ran master/run.sh nobreaks: tamper 0 of 14 accepted, l1probe 9 of 12, sweep 52 of 52, 547 passed with 10 skipped; crash.py --story reject --single ends right at 88 of 88 points. My own cross-check: E0079's probe.py on this maste"
+   "reason": "refuted or replaced by E0085",
+   "retired_round": 15
   },
   "E0084": {
    "id": "E0084",
@@ -2051,7 +2053,7 @@
    "role": "THEO",
    "round": 14,
    "gate": "G3",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (fixed only its relative base path): 6 of 62 new tests fail on the unchanged master, 62 of 62 pass changed, 578 passed with 10 skipped with both the stand-in and the second-shape stub, and the kill sweep ends right at 52 of 52 for both. My own check: the same 62 rules on the E0079 master fail 7, including the lying worker's message reaching done instead of replan and a stop"
   },
@@ -2079,7 +2081,9 @@
    "role": "MICRO",
    "round": 15,
    "gate": "G3",
-   "status": "pending"
+   "status": "canon",
+   "gain": 2,
+   "reason": "Re-ran control.sh: E0079 ends as unbroken at 76 of 89, 51 of 91, and 69 of 74, and this master's crash.py on a copy gives 60 of 60, 91 of 91, 93 of 93, and 75 of 75; the full suite on an empty HOME gave 659 passed, 10 skipped, as claimed. My own check: changing the warn test's costs to 15.99, 16.01, 19.99, and 12 against a desktop budget of 20 still gives 4 of 4 (no warning just under 80 percent, "
   },
   "E0086": {
    "id": "E0086",
@@ -2105,7 +2109,9 @@
    "role": "MICRO",
    "round": 15,
    "gate": "G3",
-   "status": "pending"
+   "status": "canon",
+   "gain": 3,
+   "reason": "Re-ran control.sh: E0079 gives 76 of 89 and 51 of 91; run.sh quick on a temp copy gives 60, 91, 93, and 75 of 75 kill points, 55 of 55 line kills, 142 of 142 double kills, and 0 of 14 tampered ledgers accepted. With the stand-in deleted the core.py hash stays 51967353db0177c6, and the ticket worker gives double kills of 217 of 217 and 501 of 501; the full suite gave 695 passed, 10 skipped. My own "
   },
   "E0087": {
    "id": "E0087",
@@ -2126,7 +2132,9 @@
    "role": "EXP",
    "round": 15,
    "gate": "G3",
-   "status": "pending"
+   "status": "canon",
+   "gain": 2,
+   "reason": "Re-ran run.sh: core.py hash a54115e9cde25bb9 is the same with the stand-in present and with class MockNoca deleted and the generator worker plugged in, and both give a Done story, 4 of 4 injection and adapter tests, 55 of 55 kill points, and 142 of 142 double kills. control.sh shows the unchanged master fails 3 of 4 new tests and stops with AttributeError, while 33 of 33 browser and server tests p"
   }
  },
  "notes": [

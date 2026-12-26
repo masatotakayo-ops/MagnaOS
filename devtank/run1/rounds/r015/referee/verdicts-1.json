@@ -1,0 +1,28 @@
+{
+ "verdicts": [
+  {
+   "id": "E0085",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0079", "E0083"],
+   "reason": "Re-ran control.sh: E0079 ends as unbroken at 76 of 89, 51 of 91, and 69 of 74, and this master's crash.py on a copy gives 60 of 60, 91 of 91, 93 of 93, and 75 of 75; the full suite on an empty HOME gave 659 passed, 10 skipped, as claimed. My own check: changing the warn test's costs to 15.99, 16.01, 19.99, and 12 against a desktop budget of 20 still gives 4 of 4 (no warning just under 80 percent, one at or over), so the at-80 rule holds. It carries E0081, E0082, E0084, and E0083's recovery with no new contradiction and flags the at-80 versus past-80 wording for the owner. Still open: core.py still calls the stand-in directly in 6 places (lines 83 to 707), so slot 2 is open, and the ticket-worker restart and rollback witness slots are not addressed. E0086 is the stronger master."
+  },
+  {
+   "id": "E0086",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": ["E0079", "E0083"],
+   "reason": "Re-ran control.sh: E0079 gives 76 of 89 and 51 of 91; run.sh quick on a temp copy gives 60, 91, 93, and 75 of 75 kill points, 55 of 55 line kills, 142 of 142 double kills, and 0 of 14 tampered ledgers accepted. With the stand-in deleted the core.py hash stays 51967353db0177c6, and the ticket worker gives double kills of 217 of 217 and 501 of 501; the full suite gave 695 passed, 10 skipped. My own checks: the witness rollback test run on story2.json instead of story one still gives 54 rollback points, 54 accepted by the ledger alone and 54 refused with the witness; budget costs of 15.99, 16.0, 16.01, and 12 give 4 of 4. LEAD: this master should lead because it closes all four open slots on top of the same merge as E0085, with more tests. It settles the 80 percent threshold (at aur.warn, from the setting text) but leaves the architecture wording for the owner. Still missing: core.py keeps a noca_mock property for tests, 26 tests still need the stand-in, the witness is a local mock, and one invented entry past the witness passes. I did not re-run the planted breaks or model.py."
+  },
+  {
+   "id": "E0087",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh: core.py hash a54115e9cde25bb9 is the same with the stand-in present and with class MockNoca deleted and the generator worker plugged in, and both give a Done story, 4 of 4 injection and adapter tests, 55 of 55 kill points, and 142 of 142 double kills. control.sh shows the unchanged master fails 3 of 4 new tests and stops with AttributeError, while 33 of 33 browser and server tests pass with the stand-in deleted. My own check: grep finds 1 remaining noca_mock line in its core.py, an unread handle, against 6 live reach-ins in E0085's master. It closes slot 2 and moves V12, but the restart sweeps run only on the clean story, and E0086 covers the same slot more broadly, with reject and approve sweeps on the ticket worker."
+  }
+ ]
+}

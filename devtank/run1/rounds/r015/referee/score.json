@@ -1,0 +1,49 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 1,
+  "V7": 1,
+  "V8": 1,
+  "V9": 1,
+  "V10": 1,
+  "V11": 1,
+  "V12": 1
+ },
+ "reran": [
+  {
+   "entry": "E0086",
+   "what": "python3 -m aurora_slice on a temp copy, then verify, then delete ledger line 20 and verify again",
+   "got": "55 entries VERIFIED (exit 0); after deleting one entry: FAILED entry 19 chain broken (exit 1)"
+  },
+  {
+   "entry": "E0086",
+   "what": "pytest on a copy, empty HOME: test_ask, test_front, test_evidence, test_budget, test_l3_budget, test_permissions, test_worker_port, test_hands, test_r14_crash",
+   "got": "195 passed"
+  },
+  {
+   "entry": "E0086",
+   "what": "pytest on a copy, empty HOME: test_slice, test_l3_themes, test_l3 (Chromium, six looks)",
+   "got": "35 passed"
+  },
+  {
+   "entry": "E0086",
+   "what": "own probe: finance-only Member against the server while J1 waits in Decide (GET /state, POST /decide, POST /say approve the start)",
+   "got": "3 of 3 refused with 403; job stays queued, 1 Decide item"
+  },
+  {
+   "entry": "E0086",
+   "what": "second story (Resin Works, resin_order.json, Paint shop) and air-gapped run, same code",
+   "got": "both exit 0; air-gapped run ends J1 done with 1 group message"
+  }
+ ],
+ "open_questions": [
+  "With the second worker stub swapped in for the whole test suite, 26 tests fail because they read or set the stand-in's own fields. Rewrite those tests so they observe the worker only through the port and the slice's own records, then show the full suite gives the same pass count with either worker, with the counts and the command.",
+  "Typed approvals work through the slice's say function and the server, but nothing shows a person typing the request and both approvals into the mockup's own assistant panel in Chromium and the job reaching Done with no button pressed. Add that browser test in both dark and light, with a control where a bare 'yes' releases nothing.",
+  "The air-gap guard is a Python audit hook in one process, so a child process, a C extension, or a connection opened before the switch can still reach outside. Show a host-level rule (for example a network namespace or nftables set applied by the slice) that refuses a cloud call from a child process the hook cannot see, with the refusal signed in the Ledger and a count of attempts refused.",
+  "The checker matches facts, not meaning: a message that negates or contradicts the source facts still passes and reaches Done. Build a check that catches at least negation, a swapped number, and a wrong supplier name in the drafted message, send such jobs to Replan, and report how many of a planted set it catches against the current checker."
+ ]
+}

@@ -89,3 +89,7 @@
 - 2026-12-26 09:55  round 15 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-26 12:04  round 15 collected: 3 candidates pending, 3 cells silent
 - 2026-12-26 12:04  charter amended: Mac results recorded
+- 2026-12-26 12:23  round 15 verdicts applied: +3 accepted, 0 rejected, 2 retired
+- 2026-12-26 12:23  leading master set to E0086 by the orchestrator
+- 2026-12-26 12:29  round 15 settled: +3 accepted, 0 rejected, 2 retired, score 100.0 - GATE DUE
+- 2026-12-26 12:42  gate G3 review 1: PASSED (10/12)
