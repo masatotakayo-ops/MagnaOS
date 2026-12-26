@@ -1,0 +1,8 @@
+{
+  "file": "delta_line5.json",
+  "class": "internal",
+  "group": {"channel": "quality-leads", "desktop": "plant", "label": "internal"},
+  "message": "Supplier {supplier}, lot {lot}: Line {line} scrap rose {scrap_rise} percent because of {cause}. Please quarantine the lot.",
+  "must_say": ["Line {line}", "{cause}", "{scrap_rise}", "{supplier}", "{lot}"],
+  "steps": ["Read the incoming inspection record", "Write the notice"]
+}

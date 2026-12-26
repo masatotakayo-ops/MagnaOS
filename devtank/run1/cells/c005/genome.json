@@ -1,30 +1,26 @@
 [
  {
-  "line": "Bind an approval to every label it was judged on, or a later call spends it on higher data.",
-  "from": "E0042"
+  "line": "Hand the verified principal down to job and approval; a fixed Owner behind a gated door still approves for anyone.",
+  "from": "E0065"
  },
  {
-  "line": "Approval must cover the exact bytes that leave: let workers draft, let an AURORA adapter send.",
-  "from": "E0059"
- },
- {
-  "line": "A check that reads the world back beats a success claim: compare with the approved digest, exactly once.",
-  "from": "E0054"
- },
- {
-  "line": "Check who receives or approves against the same label list as who asks, including agent taint.",
+  "line": "Check who reads or approves against the same label list as who asks, including agent taint; reading is not deciding.",
   "from": "E0053"
  },
  {
-  "line": "Break the failure path at each component call, not only the send: the read before it failed too.",
-  "from": "E0054"
- },
- {
-  "line": "Plant breaks in your own check; a surviving break often means two conditions say the same thing.",
-  "from": "E0048"
+  "line": "Plant breaks in your own check; a survivor often means the test identity equals the hard-coded one.",
+  "from": "E0065"
  },
  {
   "line": "Run one separating test on the old path and the new; an old pass may encode the hole.",
   "from": "E0047"
+ },
+ {
+  "line": "A check that reads state back beats a status code: snapshot ledger, job, and outbox around every refusal.",
+  "from": "E0054"
+ },
+ {
+  "line": "Bind an approval to every label it was judged on, and let AURORA send the exact approved bytes.",
+  "from": "E0059"
  }
 ]

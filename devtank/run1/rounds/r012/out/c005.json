@@ -1,0 +1,60 @@
+{
+ "cell": "c005",
+ "round": 12,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Put one front(route, token) table before any body read or app call; a route or verifier not given admits nobody.",
+   "from": "E0048"
+  },
+  {
+   "line": "Hand the verified principal down to job and approval; a fixed Owner behind a gated door still approves for anyone.",
+   "from": "E0065"
+  },
+  {
+   "line": "Check who reads or approves against the same label list as who asks, including agent taint; reading is not deciding.",
+   "from": "E0053"
+  },
+  {
+   "line": "Plant breaks in your own check; a survivor often means the test identity equals the hard-coded one.",
+   "from": "E0065"
+  },
+  {
+   "line": "Run one separating test on the old path and the new; an old pass may encode the hole.",
+   "from": "E0047"
+  },
+  {
+   "line": "A check that reads state back beats a status code: snapshot ledger, job, and outbox around every refusal.",
+   "from": "E0054"
+  },
+  {
+   "line": "Bind an approval to every label it was judged on, and let AURORA send the exact approved bytes.",
+   "from": "E0059"
+  }
+ ],
+ "read": [
+  "E0064",
+  "E0065",
+  "E0048",
+  "E0005"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "One front gate before every slice endpoint; caller becomes actor",
+   "statement": "Law (repair to E0064): each route names the effect a verified person must hold on the job's desktop and label, checked before the body or the slice is touched, and that principal, not a fixed Owner, is the job's asker and approver. The unrepaired server lets a caller with no token create a job, read 2458 bytes of state, and approve the send (1 message sent); repaired, 4 endpoints refuse 12 bad callers in 3 job states (144 refusals, state unchanged), a signed-in Member's story ends Done with 1 send, the 8 L3 browser tests still pass, and 12 of 12 planted breaks are caught. Limits: tokens come from a labelled mock realm (no Keycloak run); the browser gets the header from the test harness, so a plain browser cannot open the page until a shell or proxy adds it; an Owner passes on any desktop by the contract's rule; refusals are not written to the Ledger.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/wc987/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/wc987/run.sh (about 1 minute; needs Python 3.11+, pytest, node Playwright)"
+   },
+   "builds_on": [
+    "E0064",
+    "E0048",
+    "E0005"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1 closed: merger applies bench/r012/wc987/CHANGES.txt to E0064's server; if merging with E0065's core.py, keep front() and pass its principal to ask and approve."
+}

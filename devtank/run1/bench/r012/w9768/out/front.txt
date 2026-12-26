@@ -1,0 +1,15 @@
+GET /        caller=none     -> 401
+GET /        caller=bad      -> 401
+GET /        caller=desktop  -> 403
+GET /state   caller=none     -> 401
+GET /state   caller=bad      -> 401
+GET /state   caller=desktop  -> 403
+POST /ask     caller=none     -> 401
+POST /ask     caller=bad      -> 401
+POST /ask     caller=desktop  -> 403
+POST /say     caller=none     -> 401
+POST /say     caller=bad      -> 401
+POST /say     caller=desktop  -> 403
+POST /decide  caller=none     -> 401
+POST /decide  caller=bad      -> 401
+POST /decide  caller=desktop  -> 403

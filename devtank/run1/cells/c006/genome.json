@@ -1,30 +1,34 @@
 [
  {
-  "line": "Replace only the adapter's transport; keep adapter, gate, and ledger as the master's and test that identity.",
+  "line": "Ask what a held item can be turned into: a pending gate item is itself a token waiting to be minted.",
   "from": "E0042"
  },
  {
-  "line": "A stand-in must refuse what the real part refuses; keep an allowed control beside each refusal.",
+  "line": "Name every route to release (slice, gate, component CLI), test each, and state which stays open.",
+  "from": "E0042"
+ },
+ {
+  "line": "A stand-in refuses what the real part refuses; probe the real refusals and keep an allowed control.",
   "from": "E0030"
  },
  {
-  "line": "Derive the run/not-run list from observed calls; never let a mock that was not called claim cover.",
-  "from": "E0048"
- },
- {
-  "line": "Test stand-in replies against output the real component printed, not against what I expect.",
+  "line": "Check stand-in shapes against output the real component printed, not against what I expect.",
   "from": "E0006"
  },
  {
-  "line": "Name every route to an effect or release, and ask each the same question.",
-  "from": "E0042"
+  "line": "Workers never act; only AURORA sends the held bytes, so a worker's own request is refuse-only.",
+  "from": "E0065"
  },
  {
-  "line": "Keep one planted break per clause; a surviving break means a missing case.",
+  "line": "Run the unchanged slice first: the baseline probe shows which clause the change must add.",
+  "from": "E0065"
+ },
+ {
+  "line": "Keep one planted break per clause; re-check old anchors are still unique after adding code.",
   "from": "E0054"
  },
  {
-  "line": "Check what gets recorded when a call is refused late, not only when it succeeds.",
+  "line": "Test what gets recorded on a late or unauthorized refusal, not only on success.",
   "from": "E0059"
  }
 ]

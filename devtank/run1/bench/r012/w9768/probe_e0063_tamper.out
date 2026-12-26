@@ -1,0 +1,15 @@
+refused   data value changed
+refused   actor changed
+refused   desktop changed
+refused   time changed
+refused   signature changed
+refused   unsigned field added
+refused   middle entry removed
+refused   two entries swapped
+refused   last entry repeated
+refused   tail cut off
+refused   ledger emptied
+ACCEPTED  shadow key in the text
+refused   re-signed with the built-in test secret
+refused   same, and the head file rewritten
+1 of 14 tampered ledgers accepted

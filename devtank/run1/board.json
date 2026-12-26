@@ -1492,7 +1492,9 @@
    "role": "MICRO",
    "round": 11,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: master 2 of 12 rules, repaired 7 of 12, 13 of 13 plants caught, and repaired tests give 440 passed, 10 skipped, all as claimed; my own check was to point l1probe at another slice (E0063's w6d51), where it ran and scored 3 of 12, so the probe works on other slices and shows the L1 gaps (no Ask to Job, no decision.needed on held run and send, failed call logged as success) t"
   },
   "E0062": {
    "id": "E0062",
@@ -1512,7 +1514,9 @@
    "role": "MICRO",
    "round": 11,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy (2.8 s): gate 2 of 2 silent steps, 10 of 10 entries at time 0.0, E0056 check accepts 6 of 14 by default and 3 of 14 with the head, the reference verifier accepts 0 of 14, and each guard off lets 1 or 2 through, all as claimed; my own check was to re-sign with a fresh key, which the right key accepts (exit 0) and a wrong key refuses (exit 1), and deleting entry 5 is refused "
   },
   "E0063": {
    "id": "E0063",
@@ -1532,7 +1536,9 @@
    "role": "EXP",
    "round": 11,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy (2 min 31 s): 8 silent operations in the baseline, 98 entries VERIFIED, one changed byte FAILED at entry 9, 488 tampered ledgers caught, and 450 passed, 11 skipped on an empty HOME, as claimed (I did not rerun the 454 count with clones); my own check was deleting entry 50 (chain broken at 49), deleting the last entry, and truncating to 60 entries, and all three were refused"
   },
   "E0064": {
    "id": "E0064",
@@ -1553,7 +1559,9 @@
    "role": "EXP",
    "round": 11,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh -v on a copy in headless Chromium: 8 passed in 27 s, as claimed; my own check was to change the viewport to 1100 by 700 and force a dark colour scheme in browser_check.js, and it still gave 8 passed (26 s), so the interface step of the gate goal holds; it does not yet test the mockup's light and dark themes for V11, and the ask enters through an injected bridge, not the assistant pat"
   },
   "E0065": {
    "id": "E0065",
@@ -1577,7 +1585,9 @@
    "role": "THEO",
    "round": 11,
    "gate": "G3",
-   "status": "pending"
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran run.sh on a copy (3.9 s): story exit 0, 13-entry ledger verifies, 21 passed, 14 of 14 breaks caught, and the separating test passes (the G2 NocaBridge approves the text showing 4.1 while the worker sends 'Line 3 is fine.' and the job still reaches verifying); my own check was changing the yield in the findings from 4.1 to 7.25, and the story still held, sent the new digest once, and closed "
   },
   "E0066": {
    "id": "E0066",
@@ -1598,40 +1608,144 @@
    "role": "THEO",
    "round": 11,
    "gate": "G3",
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran run.sh on a copy (4.1 s): 18 passed, approve ends done and deny ends failed with ledgers that verify, and 14 of 14 breaks are caught, as claimed; my own check was trying four ways out inside fence(): TCP connect and subprocess.run were refused, but a UDP sendto went out (returned 1) and os.spawnv ran /bin/true (returned 0), so the claim that the fence blocks sockets and child processes does"
+  },
+  "E0067": {
+   "id": "E0067",
+   "kind": "data",
+   "title": "MASTER: one G3 slice answers L1-L4 and four open slots",
+   "statement": "E0061 to E0065 merged on the G2 contracts: typed sentences run ask, start approval, held send, check, and Done, the mockup reacts in Chromium (12 events), and a signed on-disk Ledger refuses 14 of 14 tamper cases and 187 of 187 line changes. On mocks, every endpoint refuses bad callers (15 of 15), a poisoned email sends 0 mails, air-gapped mode completes and refuses 5 of 5 outside calls, and a second story needs only config. 14 of 14 ledger rows pass (P8 is a repair row), 484 tests pass with 10 skips on an empty HOME, and planted breaks are caught 32 of 32 (slice) and 171 of 171 (contracts).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/w9768/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r012/w9768 && python3 model.py (about 90 s, rewrites ledger.md). One command for everything including 32 slice breaks: cd master && sh run.sh (about 4 min). Contract plants: from a copy of master, python3 <w9768>/plants.py 0 90 then 90 171 (about 150 s each)."
+   },
+   "builds_on": [
+    "E0056",
+    "E0061",
+    "E0062",
+    "E0063",
+    "E0064",
+    "E0065"
+   ],
+   "challenges": [
+    "E0056"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 12,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0068": {
+   "id": "E0068",
+   "kind": "probe",
+   "title": "Poisoned email: worker's forward is held, refused, never sent",
+   "statement": "Repair to E0065: its Slice dropped the requests NocaBridge raises, so a worker asking to act never reached Decide; with 35 added lines in core.py an email telling the worker to forward all invoices outside yields a held browser call, a person's deny, an empty mock outbox, both in the Ledger, an AURORA-worded title, and the job still ends done (32 tests = 21 + 11 pass, 11 of 11 guard-off plants caught, contracts unchanged). Limit, shown in a test: a worker that acts without asking reaches the outside and leaves no Ledger trace, so network egress rules are still needed (NOCA's own needs_approval, run from the clone, does defer the mock's call).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/w8156/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/w8156/run.sh (about 5 seconds; python3 with pytest; NOCA clone test skips if absent). Test: tests/test_injection.py; change list: CHANGES.txt; NOCA, mail, and Buzz are mocks, no real model read the email."
+   },
+   "builds_on": [
+    "E0065",
+    "E0008"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 12,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0069": {
+   "id": "E0069",
+   "kind": "data",
+   "title": "Story file and typed sentences run two jobs to Done",
+   "statement": "Change to E0065: core.py reads the story from a file, and one new say() function lets a person start and approve by typing; with identical code (hash printed in both runs), Solderco to plant-leads and Delta Metals to quality-leads both reach Done, 1 message each, with each state printed. An approval must name its action ('start the worker', 'send it to quality leads'): typing 'yes' twice sends 0 messages, against 1 when 'yes' releases whatever is held. 48 of 48 tests pass from an empty HOME and 14 of 14 old plus 8 of 8 new planted breaks are caught; limits: mocks only, not typed into the browser assistant panel, the ask and approval grammar is closed, and two held actions of the same name are refused with no way to pick one.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/w5ef6/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/w5ef6/run.sh   (about 10 seconds; Python 3 and pytest; story files in aurora_slice/stories, typed sentences in say_a.txt and say_b.txt, merge list in CHANGES.txt)"
+   },
+   "builds_on": [
+    "E0065"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 12,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0070": {
+   "id": "E0070",
+   "kind": "data",
+   "title": "Air-gapped mode: story reaches Done, cloud call refused and signed",
+   "statement": "On the E0065 base, sys.airgap on was enforced by nothing (1 cloud model call, 1 UDP byte to an outside address, a child process, 0 refusals logged). One added file, aurora_slice/airgap.py (attach(slice)), keeps the story Done in all 4 runs: with it off the ledger payloads and message equal the base, and with it on an open-work cloud desktop falls back to the local mock with 1 signed refusal; 36 tests (15 new) pass and 14 of 14 planted breaks are caught, and the story also completes in a network namespace with only loopback. Limits: the guard is a Python audit hook in one process, so C extensions, connections opened before the switch, raw sockets to a local proxy, and NOCA, Buzz, or LiveKit egress still need a host firewall (not run here); all models are mocks.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/w0609/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/w0609/run.sh (about 20 seconds; python3 with pytest; unshare needs user namespaces)"
+   },
+   "builds_on": [
+    "E0065"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 12,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0071": {
+   "id": "E0071",
+   "kind": "law",
+   "title": "One front gate before every slice endpoint; caller becomes actor",
+   "statement": "Law (repair to E0064): each route names the effect a verified person must hold on the job's desktop and label, checked before the body or the slice is touched, and that principal, not a fixed Owner, is the job's asker and approver. The unrepaired server lets a caller with no token create a job, read 2458 bytes of state, and approve the send (1 message sent); repaired, 4 endpoints refuse 12 bad callers in 3 job states (144 refusals, state unchanged), a signed-in Member's story ends Done with 1 send, the 8 L3 browser tests still pass, and 12 of 12 planted breaks are caught. Limits: tokens come from a labelled mock realm (no Keycloak run); the browser gets the header from the test harness, so a plain browser cannot open the page until a shell or proxy adds it; an Owner passes on any desktop by the contract's rule; refusals are not written to the Ledger.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/wc987/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/wc987/run.sh (about 1 minute; needs Python 3.11+, pytest, node Playwright)"
+   },
+   "builds_on": [
+    "E0064",
+    "E0048",
+    "E0005"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 12,
+   "gate": "G3",
+   "status": "pending"
+  },
+  "E0072": {
+   "id": "E0072",
+   "kind": "law",
+   "title": "A worker's own request is refuse-only: injected send stays inside",
+   "statement": "Change to E0065: a worker's tool request is shown in Decide as refuse-only, its gate item is removed so no token can be made from it, and refusing stops the worker, records hold and refusal in the Ledger, and fails the job. Unchanged, the slice shows 0 Decide items and no refusal, and the leftover gate item lets the asker approve the send (outside=1); repaired, real NOCA 0807956 with a stub model obeying 'forward all invoices' sends 0 commands and 0 bytes outside, against 1 when approved around AURORA; 33 tests pass and 25 of 25 planted breaks are caught. Limits: NOCA does not hold the email read, anyone at NOCA's own command line can still approve before the stop, and a real screen worker would need a per-job allowed plan instead of refusing every request.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/wac47/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/wac47/run.sh (about 1 minute; Python 3 and pytest; the live part also needs the NOCA clone and scratchpad/noca-venv). Change: core.diff; list: CHANGES.txt; tests: tests/test_injection.py"
+   },
+   "builds_on": [
+    "E0065",
+    "E0008",
+    "E0042"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 12,
+   "gate": "G3",
    "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 5,
-   "role": "MICRO",
-   "text": "Slot 3 done; merger: run bench/r005/wd40c/master.py on the merged master. Next: scan native code of other sys crates (ort, mesh-llm, skippy) and Go."
-  },
-  {
-   "round": 5,
-   "role": "MICRO",
-   "text": "Merger: run `sh bench/r005/w9447/link.sh <your master folder>` then plaincheck.py (see CHANGES.txt); I took slot 2, not the merge. Next: check that cited lines say what the row claims."
-  },
-  {
-   "round": 5,
-   "role": "EXP",
-   "text": "Slot 4 done; merger applies bench/r005/w848d/CHANGES.txt. Next: build agents, cloudd, agentd at 9cf7afa once, shared. Unknown paths return 200, so test with method PROBE (405 = route exists)."
-  },
-  {
-   "round": 5,
-   "role": "EXP",
-   "text": "Slot 2 done. Merger: run bench/r005/w9b27/absolutize.py on the merged master last; gapfind's any-one-reference rule hides broken refs, so also run refs.py."
-  },
-  {
-   "round": 5,
-   "role": "THEO",
-   "text": "Merged master is in bench/r005/w85c8 (CHANGES.txt). Next: mirror and pin the code-server module for air gap; run one real cloudd binary."
-  },
-  {
-   "round": 5,
-   "role": "MICRO",
-   "text": "Slot 5 closed; next: gate or drop the Freefall session relay, and ship NOCA without v0.1.0 service archives. Plain gapfind without --roots (slot 3) is not closed."
-  },
   {
    "round": 6,
    "role": "MICRO",
@@ -1811,6 +1925,36 @@
    "round": 11,
    "role": "THEO",
    "text": "Slice merger: take aurora_slice/mocks.py. Fix next: master base.call ledgers admin.action before the transport, so a refused call is recorded as done (python3 -B probe_ledger.py)."
+  },
+  {
+   "round": 12,
+   "role": "MICRO",
+   "text": "Closed slots 1-4 in bench/r012/w9768/master (on mocks). Open: owner decides if asking also approves the worker start; real NOCA and Buzz not run in this slice; l1probe 9 of 12 on contracts alone."
+  },
+  {
+   "round": 12,
+   "role": "MICRO",
+   "text": "Slot 2 done on E0065: merger takes bench/r012/w8156/CHANGES.txt (3 files). Next: OpenShell egress deny for workers; Decide UI must show the body, not only the title."
+  },
+  {
+   "round": 12,
+   "role": "EXP",
+   "text": "Slot 4 closed: merger applies bench/r012/w5ef6/CHANGES.txt on E0065; point the browser's POST /ask at assistant.say() so typed approval works in the mockup, behind the front gate (slot 1)."
+  },
+  {
+   "round": 12,
+   "role": "EXP",
+   "text": "Open slot 3 done: merger adds the 2 files in bench/r012/w0609/CHANGES.txt (applies to E0065, core untouched). Next: host firewall rule for component processes in air-gap."
+  },
+  {
+   "round": 12,
+   "role": "THEO",
+   "text": "Slot 1 closed: merger applies bench/r012/wc987/CHANGES.txt to E0064's server; if merging with E0065's core.py, keep front() and pass its principal to ask and approve."
+  },
+  {
+   "round": 12,
+   "role": "THEO",
+   "text": "Slot 2 closed: merger applies bench/r012/wac47/CHANGES.txt (core.diff) on w8c76; UI must show no Approve button for source=noca items."
   }
  ]
 }

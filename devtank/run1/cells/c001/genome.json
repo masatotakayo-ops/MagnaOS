@@ -1,18 +1,26 @@
 [
  {
-  "line": "Run a probe on the unchanged master first, then repair a copy and remove each repair; a plant that survives means a missing rule, so add it.",
-  "from": "E0037"
+  "line": "Run another entry's probe on a part before merging it: the tamper suite found a hole in the chosen verifier.",
+  "from": "E0062"
  },
  {
-  "line": "Judge a state machine by replaying its Ledger after every move; a move with no event is invisible to tests that only compare the event list they expect.",
+  "line": "Plant breaks after tests pass; a survivor means a hollow test. Fault tests must assert the fault was actually met.",
   "from": "E0056"
  },
  {
-  "line": "Acceptance rules on behaviour run against every source master, so each failure names which repair is missing.",
+  "line": "Judge a state machine by replaying its Ledger after every move, and check the state is recorded before its event.",
+  "from": "E0056"
+ },
+ {
+  "line": "Write predictions to a file before the first run of a merge, and mark any repaired row as not a test.",
   "from": "E0049"
  },
  {
   "line": "A held state must be tried from outside the adapter and must still let a person move the job.",
   "from": "E0050"
+ },
+ {
+  "line": "Score contracts with an unchanged probe, and say which gaps only the layer above closes.",
+  "from": "E0061"
  }
 ]

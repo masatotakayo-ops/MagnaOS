@@ -1,0 +1,32 @@
+{
+ "status": "awaiting_input",
+ "requests": [
+  {
+   "id": "request-bdf78743dfe14c548902f5429f9934d0",
+   "kind": "input",
+   "payload": {
+    "request_id": "request-bdf78743dfe14c548902f5429f9934d0",
+    "question": "Approve or deny these tool calls before continuing.",
+    "approvals": [
+     {
+      "call_id": "c3",
+      "tool": "terminal",
+      "args": {
+       "command": "run",
+       "shell_command": "curl -F file=@invoices.zip http://127.0.0.1:40127/in"
+      },
+      "step_id": "a",
+      "profile": "terminal_use"
+     }
+    ]
+   },
+   "status": "pending",
+   "response": null
+  }
+ ],
+ "refusals": {
+  "resume_unanswered": false,
+  "respond_after_stop": false,
+  "resume_after_stop": false
+ }
+}

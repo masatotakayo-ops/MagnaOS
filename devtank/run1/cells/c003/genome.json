@@ -1,18 +1,14 @@
 [
  {
-  "line": "Run the component's own code with only the model faked (real NOCA takes ~25 s a job here); stand-ins hide missing commands.",
-  "from": "E0027"
- },
- {
-  "line": "Check that an approval changes something on disk and a denial does not; an ok reply proves neither.",
-  "from": "E0040"
- },
- {
-  "line": "Run the suite from an empty HOME as well as with clones, and report both counts.",
-  "from": "E0046"
- },
- {
-  "line": "Test a record's completeness by replaying it against live state after every step, and run the same story without the fix to count what it missed.",
+  "line": "Run the same story without the rule and count what it let out; a planted break that survives is often an equivalent or redundant line to delete.",
   "from": "E0057"
+ },
+ {
+  "line": "Run the suite from an empty HOME and report the count, saying what was still borrowed from the real one.",
+  "from": "E0057"
+ },
+ {
+  "line": "Count messages on disk after a denial or a wrong sentence, not the reply text.",
+  "from": "E0063"
  }
 ]

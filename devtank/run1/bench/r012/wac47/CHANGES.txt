@@ -1,0 +1,6 @@
+# Applies to entry E0065 (bench/r011/w8c76). aurora_contracts unchanged. core.diff is the same change as a patch.
+aurora_slice/core.py  (changed)  refuse worker requests
+tests/injected.py  (added)  injected worker stand-in
+tests/test_injection.py  (added)  injection story tests
+tests/noca_injection_record.json  (added)  real NOCA output
+breaks.py  (changed)  ten new plants

@@ -1,0 +1,12 @@
+Base: bench/r011/w8c76 (E0065). Contracts unchanged.
+aurora_slice/assistant.py - added - approve by sentence
+aurora_slice/stories/default.json - added - E0065 story, unchanged
+aurora_slice/stories/solderco.json - added - first configured story
+aurora_slice/stories/solderco_line3.json - added - its source record
+aurora_slice/stories/delta.json - added - second configured story
+aurora_slice/stories/delta_line5.json - added - its source record
+aurora_slice/core.py - changed - reads story file
+aurora_slice/mocks.py - changed - wording and steps
+tests/test_assistant.py - added - sentence path tests
+breaks.py - changed - one anchor moved
+breaks_say.py - added - planted assistant breaks

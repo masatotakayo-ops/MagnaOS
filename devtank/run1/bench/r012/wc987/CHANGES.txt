@@ -1,0 +1,8 @@
+aurora_slice/server.py - changed: front() gate (edit.py)
+aurora_slice/flow.py - changed: caller is principal (edit.py)
+aurora_slice/__main__.py - changed: passes verifier (edit.py)
+aurora_slice/mockrealm.py - added: mock token issuer
+aurora_slice/browser_check.js - changed: sends token (edit.py)
+test_l3.py - changed: signs in (edit.py)
+test_front_gate.py - added: refusal matrix test
+(aurora_contracts untouched. Apply: python3 -I edit.py <slice root>, then copy the two added files from new/.)

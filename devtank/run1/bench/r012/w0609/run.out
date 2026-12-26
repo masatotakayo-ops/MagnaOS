@@ -1,0 +1,21 @@
+== control on the base
+BASE airgap=on job=done cloud_model_calls=1 udp_bytes_sent_outside=1 child_exit=0 refusals_in_ledger=0
+== story
+findings=internal airgap=off job=done sent=1 local_model=1 cloud_model=0 refused=[] ledger=14 verifies=True
+findings=internal airgap=on  job=done sent=1 local_model=1 cloud_model=0 refused=[] ledger=15 verifies=True
+findings=open     airgap=off job=done sent=1 local_model=0 cloud_model=1 refused=[] ledger=15 verifies=True
+findings=open     airgap=on  job=done sent=1 local_model=1 cloud_model=0 refused=['models.cloud.invalid'] ledger=17 verifies=True
+MOCKED cloud model (models.cloud.invalid), local model, NOCA worker, Buzz relay
+story exit 0
+== same story in a network namespace with no interface but loopback
+findings=internal airgap=off job=done sent=1 local_model=1 cloud_model=0 refused=[] ledger=14 verifies=True
+findings=internal airgap=on  job=done sent=1 local_model=1 cloud_model=0 refused=[] ledger=15 verifies=True
+findings=open     airgap=off job=done sent=1 local_model=0 cloud_model=1 refused=[] ledger=15 verifies=True
+findings=open     airgap=on  job=done sent=1 local_model=1 cloud_model=0 refused=['models.cloud.invalid'] ledger=17 verifies=True
+MOCKED cloud model (models.cloud.invalid), local model, NOCA worker, Buzz relay
+story exit 0
+== tests
+....................................                                     [100%]
+36 passed in 0.41s
+== breaks
+14 of 14 planted breaks caught

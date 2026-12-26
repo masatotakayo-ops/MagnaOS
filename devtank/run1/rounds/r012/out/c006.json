@@ -1,0 +1,65 @@
+{
+ "cell": "c006",
+ "round": 12,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Ask what a held item can be turned into: a pending gate item is itself a token waiting to be minted.",
+   "from": "E0042"
+  },
+  {
+   "line": "Name every route to release (slice, gate, component CLI), test each, and state which stays open.",
+   "from": "E0042"
+  },
+  {
+   "line": "A stand-in refuses what the real part refuses; probe the real refusals and keep an allowed control.",
+   "from": "E0030"
+  },
+  {
+   "line": "Check stand-in shapes against output the real component printed, not against what I expect.",
+   "from": "E0006"
+  },
+  {
+   "line": "Workers never act; only AURORA sends the held bytes, so a worker's own request is refuse-only.",
+   "from": "E0065"
+  },
+  {
+   "line": "Run the unchanged slice first: the baseline probe shows which clause the change must add.",
+   "from": "E0065"
+  },
+  {
+   "line": "Keep one planted break per clause; re-check old anchors are still unique after adding code.",
+   "from": "E0054"
+  },
+  {
+   "line": "Test what gets recorded on a late or unauthorized refusal, not only on success.",
+   "from": "E0059"
+  }
+ ],
+ "read": [
+  "E0065",
+  "E0008",
+  "E0042",
+  "E0063",
+  "E0066"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "A worker's own request is refuse-only: injected send stays inside",
+   "statement": "Change to E0065: a worker's tool request is shown in Decide as refuse-only, its gate item is removed so no token can be made from it, and refusing stops the worker, records hold and refusal in the Ledger, and fails the job. Unchanged, the slice shows 0 Decide items and no refusal, and the leftover gate item lets the asker approve the send (outside=1); repaired, real NOCA 0807956 with a stub model obeying 'forward all invoices' sends 0 commands and 0 bytes outside, against 1 when approved around AURORA; 33 tests pass and 25 of 25 planted breaks are caught. Limits: NOCA does not hold the email read, anyone at NOCA's own command line can still approve before the stop, and a real screen worker would need a per-job allowed plan instead of refusing every request.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/wac47/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/wac47/run.sh (about 1 minute; Python 3 and pytest; the live part also needs the NOCA clone and scratchpad/noca-venv). Change: core.diff; list: CHANGES.txt; tests: tests/test_injection.py"
+   },
+   "builds_on": [
+    "E0065",
+    "E0008",
+    "E0042"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 closed: merger applies bench/r012/wac47/CHANGES.txt (core.diff) on w8c76; UI must show no Approve button for source=noca items."
+}

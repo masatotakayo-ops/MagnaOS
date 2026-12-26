@@ -1,0 +1,49 @@
+{
+ "cell": "c004",
+ "round": 12,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Run a control on the unchanged base first and print what goes wrong there, so the fix has a measured before and after.",
+   "from": "E0046"
+  },
+  {
+   "line": "Hand-write the whole expected stream including admin.action; a wrong guess at the order shows what the code really does.",
+   "from": "E0034"
+  },
+  {
+   "line": "Run from a throwaway copy with empty HOME and stripped env, and assert counters and new ledger entries, not presence.",
+   "from": "E0022"
+  },
+  {
+   "line": "A break runner must first pass the unbroken copy, else failing tests count every plant as caught (seen this round on the E0065 base).",
+   "from": "E0065"
+  },
+  {
+   "line": "A fence needs named escape tests (UDP, spawn, local proxy, ctypes) and a stated list of what it cannot stop.",
+   "from": "E0064"
+  }
+ ],
+ "read": [
+  "E0065",
+  "E0066",
+  "E0063"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Air-gapped mode: story reaches Done, cloud call refused and signed",
+   "statement": "On the E0065 base, sys.airgap on was enforced by nothing (1 cloud model call, 1 UDP byte to an outside address, a child process, 0 refusals logged). One added file, aurora_slice/airgap.py (attach(slice)), keeps the story Done in all 4 runs: with it off the ledger payloads and message equal the base, and with it on an open-work cloud desktop falls back to the local mock with 1 signed refusal; 36 tests (15 new) pass and 14 of 14 planted breaks are caught, and the story also completes in a network namespace with only loopback. Limits: the guard is a Python audit hook in one process, so C extensions, connections opened before the switch, raw sockets to a local proxy, and NOCA, Buzz, or LiveKit egress still need a host firewall (not run here); all models are mocks.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/w0609/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/w0609/run.sh (about 20 seconds; python3 with pytest; unshare needs user namespaces)"
+   },
+   "builds_on": [
+    "E0065"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Open slot 3 done: merger adds the 2 files in bench/r012/w0609/CHANGES.txt (applies to E0065, core untouched). Next: host firewall rule for component processes in air-gap."
+}

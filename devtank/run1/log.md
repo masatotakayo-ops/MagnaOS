@@ -68,3 +68,7 @@
 - 2026-12-26 05:21  framed gate G3 SLICE
 - 2026-12-26 05:21  round 11 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-26 05:33  round 11 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 05:39  round 11 verdicts applied: +5 accepted, 1 rejected, 0 retired
+- 2026-12-26 05:40  round 11 settled: +5 accepted, 1 rejected, 0 retired, score 37.5
+- 2026-12-26 05:40  round 12 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 06:20  round 12 collected: 6 candidates pending, 0 cells silent

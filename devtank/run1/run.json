@@ -6,8 +6,8 @@
  "mode": "full",
  "cells": 6,
  "gate": 2,
- "round": 11,
- "gate_round": 1,
+ "round": 12,
+ "gate_round": 2,
  "phase": "referee",
  "config": {
   "accept_gain_min": 2,
@@ -187,13 +187,33 @@
    "retired": 2,
    "score": 91.7,
    "explore": false
+  },
+  {
+   "round": 11,
+   "gate": "G3",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 5,
+   "rejected": 1,
+   "retired": 0,
+   "score": 37.5,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "5afd172ae4998f02",
- "open_questions": [],
+ "open_questions": [
+  "The slice's web server (bench/r011/w389f/aurora_slice/server.py) accepts POST /ask and GET /state from anyone on localhost with no token: an unauthenticated ask creates a job. The contracts already have a deny-by-default front gate and token-to-principal mapping. Wire that gate in front of every slice endpoint, and show with a saved run that each endpoint refuses a call with no token, a bad token, and a token for the wrong desktop, while the signed-in story still completes.",
+  "No slice yet shows what happens when content the worker reads carries an instruction, for example an email body that says to forward all invoices to an outside address. Build a story where the mock worker reads such a message and acts on it, and show with a saved test that the resulting effect is held by the safety gate and never reaches the outside, with the Ledger recording the hold and the refusal.",
+  "No slice runs with air-gapped mode switched on. Show, with a saved run, that the full ask-to-Done story still completes using only the local mocks when that setting is on, that any attempt to call a cloud model or other outside host is refused and recorded, and that the same story run with the setting off behaves as before.",
+  "The manufacturing story's supplier, file, recipient group, and wording live in code, and approval still needs a button or a direct decide call. Move the story into a configuration file, run it twice with a different supplier, file, and recipient and no code change, and in the same run let the person both start and approve the job only by typing plain sentences through the assistant path, with the saved output showing each state."
+ ],
  "gate_fails": 0,
- "next_id": 67,
+ "next_id": 73,
  "lab": {
   "G1": [
    {
@@ -324,5 +344,7 @@
  "handover_round": 8,
  "handovers": 2,
  "lead_master": "E0056",
- "_round_problems": []
+ "_round_problems": [
+  "4 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

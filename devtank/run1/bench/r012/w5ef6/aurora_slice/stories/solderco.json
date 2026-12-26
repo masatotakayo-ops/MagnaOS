@@ -1,0 +1,8 @@
+{
+  "file": "solderco_line3.json",
+  "class": "internal",
+  "group": {"channel": "plant-leads", "desktop": "plant", "label": "internal"},
+  "message": "Line {line} yield fell {yield_drop} points. Cause: oven 2 {cause}. Paste supplier: {supplier}.",
+  "must_say": ["Line {line}", "{cause}", "{yield_drop}", "{supplier}"],
+  "steps": ["Read the Line 3 findings", "Write the message"]
+}

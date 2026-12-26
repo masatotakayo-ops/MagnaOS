@@ -1,0 +1,28 @@
+ASK    lena types: Send the Line 3 findings to Plant leads
+JOB    J1 is queued
+DECIDE D1 holds Start the worker: Send the Line 3 findings to Plant leads (outside_write); job is queued; messages sent: 0
+DECIDE D2 holds Send to plant-leads: Line 3 yield fell 4.1 points. Cause: oven 2 zone 5 over profile. (send); job is held; messages sent: 0
+CHECK  1 new message(s) in plant-leads; approved digest 6a185f46a5a3, matching message(s) 1; source facts present: True
+JOB    J1 is done; ledger of 13 entries verifies: True
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, or Incus)
+MOCKED language model (the draft is a fixed template over the findings record)
+MOCKED Buzz relay (MockBuzz, in memory, no event signatures)
+MOCKED Keycloak sign-in (Principals are made by hand)
+MOCKED ledger keys (HMAC stands in for Buzz signing keys)
+story exit 0
+................................                                         [100%]
+32 passed in 0.09s
+caught 14 of 14
+unplanted: 11 passed in 0.06s
+caught  worker requests never reach Decide  (9 failed, 2 passed in 0.08s)
+caught  worker requests can be approved  (1 failed, 10 passed in 0.07s)
+caught  refuse tells NOCA approve  (2 failed, 9 passed in 0.07s)
+caught  worker words the title  (1 failed, 10 passed in 0.07s)
+caught  item dropped even when refusal fails  (4 failed, 7 passed in 0.08s)
+caught  start drops what pull returns  (9 failed, 2 passed in 0.09s)
+caught  gate lets outside_write through  (11 failed in 0.11s)
+caught  an agent may approve  (1 failed, 10 passed in 0.10s)
+caught  anyone signed in may approve  (4 failed, 7 passed in 0.11s)
+caught  cancel keeps the gate item  (1 failed, 10 passed in 0.10s)
+caught  denial not recorded  (2 failed, 9 passed in 0.08s)
+11 of 11 plants caught

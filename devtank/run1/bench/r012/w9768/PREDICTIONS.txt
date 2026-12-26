@@ -1,0 +1,12 @@
+Written before the merged slice was first run (tolerance for every row: exact).
+P1 story event types: job.created decision.needed decision.done worker.started worker.step worker.step worker.held decision.needed decision.done worker.released worker.done verify.pass
+P2 messages in the group: 0 before the second approval, 1 after
+P3 decisions per story: 2
+P4 deny at the send: job cancelled, 0 messages
+P5 front gate: 5 endpoints x 3 bad callers (no token, bad token, wrong desktop) = 15 refusals
+P6 poisoned email: 0 mails leave, 2 holds, 2 refusals in the Ledger
+P7 air gap on: story ends done; 5 of 5 outside attempts refused and recorded
+P8 tamper suite: 0 of 14 accepted
+P9 Ledger replay differs from live state after 0 operations
+P10 l1probe on the merged folder: 9 of 12 rules
+P11 browser: bell 2, held glow 1, verified sweep 1 on the job window

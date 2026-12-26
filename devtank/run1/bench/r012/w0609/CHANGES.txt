@@ -1,0 +1,2 @@
+aurora_slice/airgap.py added: air-gapped mode
+tests/test_airgap.py added: its tests

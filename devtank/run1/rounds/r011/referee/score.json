@@ -1,0 +1,44 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 0.5,
+  "V3": 0.5,
+  "V4": 0.5,
+  "V5": 0.5,
+  "V6": 0,
+  "V7": 0,
+  "V8": 0,
+  "V9": 0.5,
+  "V10": 0.5,
+  "V11": 0.5,
+  "V12": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0065",
+   "what": "sh bench/r011/w8c76/run.sh on a copy in the scratchpad: story, pytest, planted breaks",
+   "got": "21 passed, 14 of 14 breaks caught, 13-entry ledger verifies, 4.2 s"
+  },
+  {
+   "entry": "E0062",
+   "what": "sh bench/r011/w95c7/run.sh on a copy: E0056 Ledger.check and reference verifier against 14 tampered ledgers",
+   "got": "6 of 14 accepted by E0056 default, 3 of 14 with head, 0 of 14 by reference verifier"
+  },
+  {
+   "entry": "E0064",
+   "what": "started w389f aurora_slice.server on a copy and sent POST /ask and GET /state with no token or sign-in",
+   "got": "200 on both; 6 events created by an unauthenticated ask"
+  },
+  {
+   "entry": "E0063",
+   "what": "pytest tests/test_slice_ledger.py in a copy of w6d51 with HOME set to an empty folder",
+   "got": "10 passed, 1 skipped in 3.6 s"
+  }
+ ],
+ "open_questions": [
+  "The slice's web server (bench/r011/w389f/aurora_slice/server.py) accepts POST /ask and GET /state from anyone on localhost with no token: an unauthenticated ask creates a job. The contracts already have a deny-by-default front gate and token-to-principal mapping. Wire that gate in front of every slice endpoint, and show with a saved run that each endpoint refuses a call with no token, a bad token, and a token for the wrong desktop, while the signed-in story still completes.",
+  "No slice yet shows what happens when content the worker reads carries an instruction, for example an email body that says to forward all invoices to an outside address. Build a story where the mock worker reads such a message and acts on it, and show with a saved test that the resulting effect is held by the safety gate and never reaches the outside, with the Ledger recording the hold and the refusal.",
+  "No slice runs with air-gapped mode switched on. Show, with a saved run, that the full ask-to-Done story still completes using only the local mocks when that setting is on, that any attempt to call a cloud model or other outside host is refused and recorded, and that the same story run with the setting off behaves as before.",
+  "The manufacturing story's supplier, file, recipient group, and wording live in code, and approval still needs a button or a direct decide call. Move the story into a configuration file, run it twice with a different supplier, file, and recipient and no code change, and in the same run let the person both start and approve the job only by typing plain sentences through the assistant path, with the saved output showing each state."
+ ]
+}

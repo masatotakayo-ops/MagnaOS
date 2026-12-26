@@ -1,0 +1,3 @@
+aurora_slice/core.py : worker requests Decide
+aurora_slice/mocks.py : poisoned worker mock
+tests/test_injection.py : injection story tests

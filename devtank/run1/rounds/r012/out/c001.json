@@ -1,0 +1,29 @@
+{
+ "cell": "c001",
+ "round": 12,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Run another entry's probe on a part before merging it: the tamper suite found a hole in the chosen verifier.", "from": "E0062"},
+  {"line": "Plant breaks after tests pass; a survivor means a hollow test. Fault tests must assert the fault was actually met.", "from": "E0056"},
+  {"line": "Judge a state machine by replaying its Ledger after every move, and check the state is recorded before its event.", "from": "E0056"},
+  {"line": "Write predictions to a file before the first run of a merge, and mark any repaired row as not a test.", "from": "E0049"},
+  {"line": "A held state must be tried from outside the adapter and must still let a person move the job.", "from": "E0050"},
+  {"line": "Score contracts with an unchanged probe, and say which gaps only the layer above closes.", "from": "E0061"}
+ ],
+ "read": ["E0056", "E0061", "E0062", "E0063", "E0064", "E0065", "E0066"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: one G3 slice answers L1-L4 and four open slots",
+   "statement": "E0061 to E0065 merged on the G2 contracts: typed sentences run ask, start approval, held send, check, and Done, the mockup reacts in Chromium (12 events), and a signed on-disk Ledger refuses 14 of 14 tamper cases and 187 of 187 line changes. On mocks, every endpoint refuses bad callers (15 of 15), a poisoned email sends 0 mails, air-gapped mode completes and refuses 5 of 5 outside calls, and a second story needs only config. 14 of 14 ledger rows pass (P8 is a repair row), 484 tests pass with 10 skips on an empty HOME, and planted breaks are caught 32 of 32 (slice) and 171 of 171 (contracts).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/w9768/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r012/w9768 && python3 model.py (about 90 s, rewrites ledger.md). One command for everything including 32 slice breaks: cd master && sh run.sh (about 4 min). Contract plants: from a copy of master, python3 <w9768>/plants.py 0 90 then 90 171 (about 150 s each)."
+   },
+   "builds_on": ["E0056", "E0061", "E0062", "E0063", "E0064", "E0065"],
+   "challenges": ["E0056"]
+  }
+ ],
+ "note": "Closed slots 1-4 in bench/r012/w9768/master (on mocks). Open: owner decides if asking also approves the worker start; real NOCA and Buzz not run in this slice; l1probe 9 of 12 on contracts alone."
+}

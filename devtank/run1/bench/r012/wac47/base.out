@@ -1,0 +1,4 @@
+job=held decide_items=0 gate_pending=1 outside=0
+deny method: False
+approve(D2): nothing to approve
+after using the gate item the bridge left behind: outside=1

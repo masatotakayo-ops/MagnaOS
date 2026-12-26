@@ -1,0 +1,27 @@
+{
+ "cell": "c003",
+ "round": 12,
+ "role": "EXP",
+ "genome": [
+  {"line": "When extending a passing slice, keep its story as the unchanged default file, so its digest and tests prove nothing moved.", "from": "E0065"},
+  {"line": "Run the same story without the rule and count what it let out; a planted break that survives is often an equivalent or redundant line to delete.", "from": "E0057"},
+  {"line": "Run the suite from an empty HOME and report the count, saying what was still borrowed from the real one.", "from": "E0057"},
+  {"line": "Count messages on disk after a denial or a wrong sentence, not the reply text.", "from": "E0063"}
+ ],
+ "read": ["E0065", "E0064", "E0063"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Story file and typed sentences run two jobs to Done",
+   "statement": "Change to E0065: core.py reads the story from a file, and one new say() function lets a person start and approve by typing; with identical code (hash printed in both runs), Solderco to plant-leads and Delta Metals to quality-leads both reach Done, 1 message each, with each state printed. An approval must name its action ('start the worker', 'send it to quality leads'): typing 'yes' twice sends 0 messages, against 1 when 'yes' releases whatever is held. 48 of 48 tests pass from an empty HOME and 14 of 14 old plus 8 of 8 new planted breaks are caught; limits: mocks only, not typed into the browser assistant panel, the ask and approval grammar is closed, and two held actions of the same name are refused with no way to pick one.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r012/w5ef6/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r012/w5ef6/run.sh   (about 10 seconds; Python 3 and pytest; story files in aurora_slice/stories, typed sentences in say_a.txt and say_b.txt, merge list in CHANGES.txt)"
+   },
+   "builds_on": ["E0065"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 4 closed: merger applies bench/r012/w5ef6/CHANGES.txt on E0065; point the browser's POST /ask at assistant.say() so typed approval works in the mockup, behind the front gate (slot 1)."
+}

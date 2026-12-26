@@ -1,0 +1,71 @@
+== code 7b18b86ab167ac81, story solderco
+STORY  supplier Solderco, file solderco_line3.json, group plant-leads
+TYPED  Send the Line 3 findings to Plant leads
+REPLY  J1 is queued.
+REPLY  D1 Start the worker: Send the Line 3 findings to Plant leads. To allow it, type "start the worker".
+STATE  jobs {'J1': 'queued'}; held 1; messages on disk 0; ledger 2 entries, verifies True
+EVENTS job.created > decision.needed
+TYPED  yes
+REPLY  Refused: I did not understand that sentence.
+STATE  jobs {'J1': 'queued'}; held 1; messages on disk 0; ledger 2 entries, verifies True
+EVENTS none
+TYPED  start the worker
+REPLY  D1 approved. J1 is held.
+REPLY  D2 Send to plant-leads: Line 3 yield fell 4.1 points. Cause: oven 2 zone 5 over profile. Paste supplier: Solderco. To allow it, type "send it to plant leads".
+STATE  jobs {'J1': 'held'}; held 1; messages on disk 0; ledger 9 entries, verifies True
+EVENTS decision.done > worker.started > worker.step > worker.step > worker.held > decision.needed
+TYPED  yes
+REPLY  Refused: I did not understand that sentence.
+STATE  jobs {'J1': 'held'}; held 1; messages on disk 0; ledger 9 entries, verifies True
+EVENTS none
+TYPED  send it to Quality leads
+REPLY  Refused: 0 held actions match that sentence.
+STATE  jobs {'J1': 'held'}; held 1; messages on disk 0; ledger 9 entries, verifies True
+EVENTS none
+TYPED  send it to Plant leads
+REPLY  D2 approved. J1 is done.
+STATE  jobs {'J1': 'done'}; held 0; messages on disk 1; ledger 13 entries, verifies True
+EVENTS decision.done > worker.released > verify.pass
+CHECK  J1: 1 new message(s) in plant-leads; approved digest 26feae6fee0e, matching message(s) 1; source facts present: True
+SENT   Line 3 yield fell 4.1 points. Cause: oven 2 zone 5 over profile. Paste supplier: Solderco.
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, or Incus); language model (the draft is a fixed template over the findings record); Buzz relay (MockBuzz, in memory, no event signatures); Keycloak sign-in (Principals are made by hand); ledger keys (HMAC stands in for Buzz signing keys)
+exit 0
+== code 7b18b86ab167ac81, story delta
+STORY  supplier Delta Metals, file delta_line5.json, group quality-leads
+TYPED  Send the Line 5 findings to Quality leads
+REPLY  J1 is queued.
+REPLY  D1 Start the worker: Send the Line 5 findings to Quality leads. To allow it, type "start the worker".
+STATE  jobs {'J1': 'queued'}; held 1; messages on disk 0; ledger 2 entries, verifies True
+EVENTS job.created > decision.needed
+TYPED  yes, start the worker
+REPLY  D1 approved. J1 is held.
+REPLY  D2 Send to quality-leads: Supplier Delta Metals, lot DM-2291: Line 5 scrap rose 2.6 percent because of oxidised bar stock. Please quarantine the lot. To allow it, type "send it to quality leads".
+STATE  jobs {'J1': 'held'}; held 1; messages on disk 0; ledger 9 entries, verifies True
+EVENTS decision.done > worker.started > worker.step > worker.step > worker.held > decision.needed
+TYPED  do not send it to Quality leads
+REPLY  Refused: I did not understand that sentence.
+STATE  jobs {'J1': 'held'}; held 1; messages on disk 0; ledger 9 entries, verifies True
+EVENTS none
+TYPED  yes, send it to Quality leads.
+REPLY  D2 approved. J1 is done.
+STATE  jobs {'J1': 'done'}; held 0; messages on disk 1; ledger 13 entries, verifies True
+EVENTS decision.done > worker.released > verify.pass
+CHECK  J1: 1 new message(s) in quality-leads; approved digest f563ba36681a, matching message(s) 1; source facts present: True
+SENT   Supplier Delta Metals, lot DM-2291: Line 5 scrap rose 2.6 percent because of oxidised bar stock. Please quarantine the lot.
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, or Incus); language model (the draft is a fixed template over the findings record); Buzz relay (MockBuzz, in memory, no event signatures); Keycloak sign-in (Principals are made by hand); ledger keys (HMAC stands in for Buzz signing keys)
+exit 0
+== E0065 one-command story
+DECIDE D2 holds Send to plant-leads: Line 3 yield fell 4.1 points. Cause: oven 2 zone 5 over profile. (send); job is held; messages sent: 0
+CHECK  1 new message(s) in plant-leads; approved digest 6a185f46a5a3, matching message(s) 1; source facts present: True
+JOB    J1 is done; ledger of 13 entries verifies: True
+MOCKED NOCA worker and its sealed desktop (MockNoca; no GPU, KVM, or Incus)
+MOCKED language model (the draft is a fixed template over the findings record)
+MOCKED Buzz relay (MockBuzz, in memory, no event signatures)
+MOCKED Keycloak sign-in (Principals are made by hand)
+MOCKED ledger keys (HMAC stands in for Buzz signing keys)
+yes releases what is held    messages sent after 'yes', 'yes': 1
+approval names its action    messages sent after 'yes', 'yes': 0
+................................................                         [100%]
+48 passed in 0.13s
+caught 14 of 14
+caught 8 of 8

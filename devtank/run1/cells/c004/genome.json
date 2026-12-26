@@ -1,14 +1,18 @@
 [
  {
-  "line": "Write a UI test against the bare event path as a control; it must show what silently goes missing (run the new test on the base first).",
+  "line": "Run a control on the unchanged base first and print what goes wrong there, so the fix has a measured before and after.",
   "from": "E0046"
  },
  {
-  "line": "Hand-write the expected event stream and compare the whole stream: a filter by id hides the duplicates and strays the UI emits itself.",
+  "line": "Hand-write the whole expected stream including admin.action; a wrong guess at the order shows what the code really does.",
   "from": "E0034"
  },
  {
-  "line": "Prove tests from a throwaway copy with an empty HOME and stripped env; assert a change in a counter, not its presence, since demo data may preset it.",
+  "line": "Run from a throwaway copy with empty HOME and stripped env, and assert counters and new ledger entries, not presence.",
   "from": "E0022"
+ },
+ {
+  "line": "A fence needs named escape tests (UDP, spawn, local proxy, ctypes) and a stated list of what it cannot stop.",
+  "from": "E0064"
  }
 ]

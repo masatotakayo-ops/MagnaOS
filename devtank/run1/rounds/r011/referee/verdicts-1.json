@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0061",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy: master 2 of 12 rules, repaired 7 of 12, 13 of 13 plants caught, and repaired tests give 440 passed, 10 skipped, all as claimed; my own check was to point l1probe at another slice (E0063's w6d51), where it ran and scored 3 of 12, so the probe works on other slices and shows the L1 gaps (no Ask to Job, no decision.needed on held run and send, failed call logged as success) that the slice must close for V1 and V3."
+  },
+  {
+   "id": "E0062",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (2.8 s): gate 2 of 2 silent steps, 10 of 10 entries at time 0.0, E0056 check accepts 6 of 14 by default and 3 of 14 with the head, the reference verifier accepts 0 of 14, and each guard off lets 1 or 2 through, all as claimed; my own check was to re-sign with a fresh key, which the right key accepts (exit 0) and a wrong key refuses (exit 1), and deleting entry 5 is refused (exit 1); the silent-change part overlaps E0061 in part, but the reusable tamper suite is new and moves V10."
+  },
+  {
+   "id": "E0063",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (2 min 31 s): 8 silent operations in the baseline, 98 entries VERIFIED, one changed byte FAILED at entry 9, 488 tampered ledgers caught, and 450 passed, 11 skipped on an empty HOME, as claimed (I did not rerun the 454 count with clones); my own check was deleting entry 50 (chain broken at 49), deleting the last entry, and truncating to 60 entries, and all three were refused, which closes V10 and gives V4 a replayable state; ledger.key sits beside the ledger, which the author lists as a limit."
+  },
+  {
+   "id": "E0064",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh -v on a copy in headless Chromium: 8 passed in 27 s, as claimed; my own check was to change the viewport to 1100 by 700 and force a dark colour scheme in browser_check.js, and it still gave 8 passed (26 s), so the interface step of the gate goal holds; it does not yet test the mockup's light and dark themes for V11, and the ask enters through an injected bridge, not the assistant path."
+  },
+  {
+   "id": "E0065",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (3.9 s): story exit 0, 13-entry ledger verifies, 21 passed, 14 of 14 breaks caught, and the separating test passes (the G2 NocaBridge approves the text showing 4.1 while the worker sends 'Line 3 is fine.' and the job still reaches verifying); my own check was changing the yield in the findings from 4.1 to 7.25, and the story still held, sent the new digest once, and closed done, but 2 of 21 tests then fail because they hard-code '4.1' and the line number is hard-coded in the ask, so V7 (configuration alone) is not met yet; the slice runs the whole gate goal and exposes a real approval-binding hole in the G2 master."
+  },
+  {
+   "id": "E0066",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (4.1 s): 18 passed, approve ends done and deny ends failed with ledgers that verify, and 14 of 14 breaks are caught, as claimed; my own check was trying four ways out inside fence(): TCP connect and subprocess.run were refused, but a UDP sendto went out (returned 1) and os.spawnv ran /bin/true (returned 0), so the claim that the fence blocks sockets and child processes does not hold, which weakens it as an air-gap proof for V6; also, the Buzz stand-in was called 0 times, so the story does not test Buzz."
+  }
+ ]
+}

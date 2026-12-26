@@ -1,0 +1,169 @@
+== before: E0064 server
+POST /ask no token 200 job WO-S1
+GET /state no token 200 2458 bytes
+POST /decide no token 200 sent 1
+== after: gate test
+empty  GET  /        no token                   401 {}
+empty  GET  /        empty bearer               401 {}
+empty  GET  /        junk                       401 {}
+empty  GET  /        other key                  401 {}
+empty  GET  /        expired                    401 {}
+empty  GET  /        other audience             401 {}
+empty  GET  /        not Bearer                 401 {}
+empty  GET  /        member of another desktop  403 {}
+empty  GET  /        admin of another desktop   403 {}
+empty  GET  /        agent on this desktop      403 {}
+empty  GET  /        cleared only for open      403 {}
+empty  GET  /        guest                      403 {}
+empty  GET  /state   no token                   401 {}
+empty  GET  /state   empty bearer               401 {}
+empty  GET  /state   junk                       401 {}
+empty  GET  /state   other key                  401 {}
+empty  GET  /state   expired                    401 {}
+empty  GET  /state   other audience             401 {}
+empty  GET  /state   not Bearer                 401 {}
+empty  GET  /state   member of another desktop  403 {}
+empty  GET  /state   admin of another desktop   403 {}
+empty  GET  /state   agent on this desktop      403 {}
+empty  GET  /state   cleared only for open      403 {}
+empty  GET  /state   guest                      403 {}
+empty  POST /ask     no token                   401 {}
+empty  POST /ask     empty bearer               401 {}
+empty  POST /ask     junk                       401 {}
+empty  POST /ask     other key                  401 {}
+empty  POST /ask     expired                    401 {}
+empty  POST /ask     other audience             401 {}
+empty  POST /ask     not Bearer                 401 {}
+empty  POST /ask     member of another desktop  403 {}
+empty  POST /ask     admin of another desktop   403 {}
+empty  POST /ask     agent on this desktop      403 {}
+empty  POST /ask     cleared only for open      403 {}
+empty  POST /ask     guest                      403 {}
+empty  POST /decide  no token                   401 {}
+empty  POST /decide  empty bearer               401 {}
+empty  POST /decide  junk                       401 {}
+empty  POST /decide  other key                  401 {}
+empty  POST /decide  expired                    401 {}
+empty  POST /decide  other audience             401 {}
+empty  POST /decide  not Bearer                 401 {}
+empty  POST /decide  member of another desktop  403 {}
+empty  POST /decide  admin of another desktop   403 {}
+empty  POST /decide  agent on this desktop      403 {}
+empty  POST /decide  cleared only for open      403 {}
+empty  POST /decide  guest                      403 {}
+held   GET  /        no token                   401 {}
+held   GET  /        empty bearer               401 {}
+held   GET  /        junk                       401 {}
+held   GET  /        other key                  401 {}
+held   GET  /        expired                    401 {}
+held   GET  /        other audience             401 {}
+held   GET  /        not Bearer                 401 {}
+held   GET  /        member of another desktop  403 {}
+held   GET  /        admin of another desktop   403 {}
+held   GET  /        agent on this desktop      403 {}
+held   GET  /        cleared only for open      403 {}
+held   GET  /        guest                      403 {}
+held   GET  /state   no token                   401 {}
+held   GET  /state   empty bearer               401 {}
+held   GET  /state   junk                       401 {}
+held   GET  /state   other key                  401 {}
+held   GET  /state   expired                    401 {}
+held   GET  /state   other audience             401 {}
+held   GET  /state   not Bearer                 401 {}
+held   GET  /state   member of another desktop  403 {}
+held   GET  /state   admin of another desktop   403 {}
+held   GET  /state   agent on this desktop      403 {}
+held   GET  /state   cleared only for open      403 {}
+held   GET  /state   guest                      403 {}
+held   POST /ask     no token                   401 {}
+held   POST /ask     empty bearer               401 {}
+held   POST /ask     junk                       401 {}
+held   POST /ask     other key                  401 {}
+held   POST /ask     expired                    401 {}
+held   POST /ask     other audience             401 {}
+held   POST /ask     not Bearer                 401 {}
+held   POST /ask     member of another desktop  403 {}
+held   POST /ask     admin of another desktop   403 {}
+held   POST /ask     agent on this desktop      403 {}
+held   POST /ask     cleared only for open      403 {}
+held   POST /ask     guest                      403 {}
+held   POST /decide  no token                   401 {}
+held   POST /decide  empty bearer               401 {}
+held   POST /decide  junk                       401 {}
+held   POST /decide  other key                  401 {}
+held   POST /decide  expired                    401 {}
+held   POST /decide  other audience             401 {}
+held   POST /decide  not Bearer                 401 {}
+held   POST /decide  member of another desktop  403 {}
+held   POST /decide  admin of another desktop   403 {}
+held   POST /decide  agent on this desktop      403 {}
+held   POST /decide  cleared only for open      403 {}
+held   POST /decide  guest                      403 {}
+signed in: done sent 1 chain True [('job.created', 'lena'), ('decision.done', 'lena')]
+done   GET  /        no token                   401 {}
+done   GET  /        empty bearer               401 {}
+done   GET  /        junk                       401 {}
+done   GET  /        other key                  401 {}
+done   GET  /        expired                    401 {}
+done   GET  /        other audience             401 {}
+done   GET  /        not Bearer                 401 {}
+done   GET  /        member of another desktop  403 {}
+done   GET  /        admin of another desktop   403 {}
+done   GET  /        agent on this desktop      403 {}
+done   GET  /        cleared only for open      403 {}
+done   GET  /        guest                      403 {}
+done   GET  /state   no token                   401 {}
+done   GET  /state   empty bearer               401 {}
+done   GET  /state   junk                       401 {}
+done   GET  /state   other key                  401 {}
+done   GET  /state   expired                    401 {}
+done   GET  /state   other audience             401 {}
+done   GET  /state   not Bearer                 401 {}
+done   GET  /state   member of another desktop  403 {}
+done   GET  /state   admin of another desktop   403 {}
+done   GET  /state   agent on this desktop      403 {}
+done   GET  /state   cleared only for open      403 {}
+done   GET  /state   guest                      403 {}
+done   POST /ask     no token                   401 {}
+done   POST /ask     empty bearer               401 {}
+done   POST /ask     junk                       401 {}
+done   POST /ask     other key                  401 {}
+done   POST /ask     expired                    401 {}
+done   POST /ask     other audience             401 {}
+done   POST /ask     not Bearer                 401 {}
+done   POST /ask     member of another desktop  403 {}
+done   POST /ask     admin of another desktop   403 {}
+done   POST /ask     agent on this desktop      403 {}
+done   POST /ask     cleared only for open      403 {}
+done   POST /ask     guest                      403 {}
+done   POST /decide  no token                   401 {}
+done   POST /decide  empty bearer               401 {}
+done   POST /decide  junk                       401 {}
+done   POST /decide  other key                  401 {}
+done   POST /decide  expired                    401 {}
+done   POST /decide  other audience             401 {}
+done   POST /decide  not Bearer                 401 {}
+done   POST /decide  member of another desktop  403 {}
+done   POST /decide  admin of another desktop   403 {}
+done   POST /decide  agent on this desktop      403 {}
+done   POST /decide  cleared only for open      403 {}
+done   POST /decide  guest                      403 {}
+..
+2 passed in 1.75s
+== after: L3 browser story, signed in
+........                                                                 [100%]
+8 passed in 27.72s
+== planted breaks
+1 caught 'if scheme != "Bearer" or verify is None:' -> 'if verify is None:'
+2 caught 'if p.kind != "person":' -> 'if False:'
+3 caught 'perm.check(p, ROUTES[method, path], DESKTOP, data_' -> 'pass'
+4 caught 'ROUTES[method, path], DESKTOP, data_class=LABEL' -> '"read", DESKTOP, data_class=LABEL'
+5 caught 'DESKTOP, data_class=LABEL)' -> 'DESKTOP)'
+6 caught 'DESKTOP, data_class=LABEL)' -> '(list(p.desktops) or [DESKTOP])[0], data_class=LAB'
+7 caught '            if not self._enter("GET", u.path):\n   ' -> ''
+8 caught '            if not p:\n                return\n' -> '            p = p or perm.Principal("x", "Owner")\n'
+9 caught 'def make(port=0, mockup=None, verify=None):\n' -> 'def make(port=0, mockup=None, verify=None):\n    ve'
+10 caught 'app.ask(a["text"], p)' -> 'app.ask(a["text"], perm.Principal("olga", "Owner",'
+11 caught 'app.decide(a["id"], a["decision"], p)' -> 'app.decide(a["id"], a["decision"], perm.Principal('
+12 caught '("GET", "/state"): "read"' -> '("GET", "/state"): "send"'
+12 of 12 planted breaks caught
