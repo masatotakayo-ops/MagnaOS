@@ -1,0 +1,69 @@
+{
+ "cell": "c005",
+ "round": 8,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "A boundary is a closed table of who may pass or be refused; test every row over a real socket.",
+   "from": "E0005"
+  },
+  {
+   "line": "Break each new guard and require pytest exit 1; a survivor names the missing assertion.",
+   "from": "E0042"
+  },
+  {
+   "line": "A static key check is not enough: run the mockup and type check what it emits.",
+   "from": "E0023"
+  },
+  {
+   "line": "Merge by diffing each entry against its own base, never by copying its folder over the master.",
+   "from": "E0041"
+  },
+  {
+   "line": "When two entries disagree, keep the one that read the running thing or the licence file.",
+   "from": "E0041"
+  },
+  {
+   "line": "Vendor the facts a check needs, and drift check them against the source when present.",
+   "from": "E0029"
+  },
+  {
+   "line": "No part and no screen is trusted to hold a lock: read it back, then write or refuse.",
+   "from": "E0024"
+  },
+  {
+   "line": "Validate what the component will see after its own rewriting, and send its wire bytes.",
+   "from": "E0042"
+  }
+ ],
+ "read": [
+  "E0037",
+  "E0038",
+  "E0040",
+  "E0041",
+  "E0042"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: G2 merged, four open slots closed, 88 of 88 breaks",
+   "statement": "E0037, E0040, E0041, and E0042 merged into E0038: on an empty copy 298 of 306 tests pass (8 drift checks skipped, 306 of 306 with clones and mockup), 88 of 88 planted breaks are caught, and 55 of 55 features have specs. All four open slots are closed: path escape and RS256 refusals reach the socket mock 0 times, 51 of 51 mockup emit sites fit after 7 mockup corrections (42 runtime events of 25 types pass the typed check), and settings are typed, read through the owning part, and cannot turn the gate off. Running the mockup also showed 6 event shapes the E0038 key-only check missed; no live component was run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w7e85/model.py",
+    "how_to_check": "cd bench/r008/w7e85 && python3 -B model.py --hazards; empty copy: cp -r master /tmp/x && sh /tmp/x/test.sh; drift: cd master && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q -p no:cacheprovider tests (about 1 minute). Report: report.txt"
+   },
+   "builds_on": [
+    "E0038",
+    "E0037",
+    "E0040",
+    "E0041",
+    "E0042"
+   ],
+   "challenges": [
+    "E0038"
+   ]
+  }
+ ],
+ "note": "Slots 1-4 closed in bench/r008/w7e85/master; merger copies constitution.md and runs tools/mockup_fix.py on the mockup. Owner: confirm aur.gate stays on."
+}

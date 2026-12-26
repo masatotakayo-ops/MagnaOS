@@ -1,0 +1,3 @@
+aurora_contracts/adapters/agentverse.py  changed: supersedes E0042 (paths, bytes, ids)
+tests/test_agentverse_wire.py  added: wire and paths
+tests/mock_cloudd.py  changed: raw byte bodies

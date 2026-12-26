@@ -1,0 +1,43 @@
+MASTER G2 (cell c001, round 8). Previous master: E0038. Merged in order: E0037, E0040, E0041, E0042.
+The E0030 matrix is carried as master/spec/matrix.md: 10 covered, 30 partial, 15 missing of 55.
+
+RUN     python3 -B model.py --hazards --entries --before ../../r007/w3ebb/master   (model.out, under 2 minutes;
+        AURORA_CLONES=<clones> and rustc for the E0042 line)
+EMPTY   copy master/ anywhere; sh test.sh   (empty.out, 22 s; Python 3.11+ and pytest; run here on 3.13 only)
+DRIFT   in master/: AURORA_CLONES=<clones> AURORA_RUN=<run1> python3 -B -m pytest -q tests   (steps/drift.txt)
+        also needs node, playwright, rustc, patch
+
+PREDICTS  empty copy: 193 of 202 tests (9 drift checks skipped), 19 contracts, 91 of 91 breaks, 55 of 55 specs.
+          With clones and run folder: 202 passed. Valid only for this features.json and matrix (else refused).
+
+WHAT CHANGED AGAINST E0038, AND EACH DISAGREEMENT
+E0037 reuse decisions. E0038 and E0037 both put a candidate in 15 of 15 missing-row plans.
+  Kept E0037: E0038's check caught 0 of 15 reversed reasons, its plans cited the missing path ev/reuse (15),
+  and it wrote "Adopted in part" for choices nobody made. E0037 says not adopted, still open.
+  Now 90 of 90 removed lines and 15 of 15 reversals are caught. 14 rows have 75 unread results.
+E0040 typed payloads. Both typed the events. Kept E0038's one table (events.json); E0040's second table
+  (payloads.json) is not carried, so each shape appears once. Taken from E0040: unsignable values are
+  refused (E0038 took 27 of 33, now 0 of 30) and setup.done.written is a number (E0038 said list).
+  setting.changed keeps from and to (E0038, what the mockup sends), not value (E0040).
+  Not taken: optional decision.needed id, record.step index, record.blocked label. The mockup is fixed instead.
+E0041 settings. Kept E0041's service and tests (E0038's failed 7 of its 16): 6 settings start locked for
+  a company (E0038: 0), none for one person; unlock; desktop read check. The event payload stays E0038's
+  from and to. E0038's refusal of a saved lock for an unknown setting is kept.
+E0042 sign-in and file adapter. Taken whole; the HMAC sign-in (identity.py) is removed, so front.py with
+  RS256 is the one front door. E0038's route table is replaced: it missed 8 routes and doubled /api on 2.
+  Against agentd's own resolve() compiled from 9cf7afa, over 7164 paths: E0038 accepted 405 that open
+  outside the project, now 0. Added: a project name ending in a newline was accepted, now refused; writes
+  through dangling links are refused over a real socket.
+
+MOCKUP (master/spec/mockup.patch, not applied to bench/spec; the owner asked for mockup updates as needed,
+so the orchestrator should apply it: patch bench/spec/mockup.html master/spec/mockup.patch)
+  job.created carries id (one event per job from a meeting); decision.needed from a toast carries an id;
+  decision.done by reaction carries id and outcome; reaction.add carries group, msg, kind; demo events
+  carry their required fields. Emit sites that do not fit: E0038 4, now 0 (no exceptions list).
+  Running demo events accepted: 15 of 24 on the old mockup, 24 of 24 patched.
+
+NOT DONE AND LIMITS
+  Settings get() still returns AURORA's last write, not the owning part's; values are not type checked;
+  the gate ignores aur.gate (trunk slot 4). DECISION open: should aur.gate be fixed on?
+  Keycloak claim names rest on documentation. No component was run live; the file check does not cover
+  a link swapped between check and write, and needs AURORA to see the project's files.

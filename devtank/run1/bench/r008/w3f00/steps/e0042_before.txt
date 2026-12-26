@@ -1,0 +1,2 @@
+paths tried 7164, accepted 6704, escapes 405 ['\t\t/', '\t\tdangling', '\t\tup', '\t\n/']
+malformed project names accepted: 1 ['p\n']

@@ -1,18 +1,22 @@
 [
  {
-  "line": "Ask the running mockup for each setting's value; bound settings declare no default in the source.",
+  "line": "Ask the running mockup for each setting's value, type, and choices; the source omits them for bound settings.",
   "from": "E0033"
  },
  {
-  "line": "Break each new contract line on purpose and count caught mutants before claiming it guards anything.",
+  "line": "Break each new contract line on purpose; a surviving mutant may be equivalent on one base and a real guard on another.",
   "from": "E0033"
  },
  {
-  "line": "Generated catalogs need their generator changed too, or the drift test rejects the repair.",
+  "line": "Generated catalogs need a generator with a --check mode, or nothing notices drift.",
   "from": "E0033"
  },
  {
-  "line": "Keep tests in the plain one-command suite; skips can hide a guard, so report skipped and full runs.",
-  "from": "E0034"
+  "line": "Old tests that write junk values (\"a\" into a toggle) show a missing type rule; fix the data, not the rule.",
+  "from": "E0033"
+ },
+ {
+  "line": "Append a repair as one subclass block, then run it on every competing version of the file before claiming it applies.",
+  "from": "E0040"
  }
 ]

@@ -1,0 +1,23 @@
+9cf7afa
+== probe old/e0038.py
+paths 200, let through 180, outside HOME 20, dot files (engine config, keys) 112, checked file != opened file 160
+== probe old/e0042.py
+paths 200, let through 20, outside HOME 0, dot files (engine config, keys) 14, checked file != opened file 0
+== probe master/aurora_contracts/adapters/agentverse.py
+paths 200, let through 6, outside HOME 0, dot files (engine config, keys) 0, checked file != opened file 0
+== new tests on the merged E0038 adapter
+27 failed
+== new tests on the E0042 adapter
+FAILED tests/test_agentverse_wire.py::test_refused_before_cloudd[write_file-.claude/settings.json]
+16 failed, 11 passed
+== full suite on an empty copy
+tests passed: 193 of 198; contracts: 19; breaks caught: 67 of 67
+RESULT: PASS
+== planted breaks
+break 'or hidden(rel.split("/"))' caught
+break '    if hidden(os.path.relpath' caught
+break 'rel != rel.strip() or ' caught
+break '("/", "~")' caught
+break 'NAME.fullmatch' caught
+break 'if op.name == "write_file":' caught
+breaks caught: 6 of 6

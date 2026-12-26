@@ -1,0 +1,10 @@
+wrong-typed values refused: 92 of 92
+get() after the part changed: 'changed in Keycloak'
+undo over an outside change refused: True
+aur.gate=False refused: True
+FAILED tests/test_settings.py::test_undo - aurora_contracts.permissions.Refus...
+FAILED tests/test_settings.py::test_admin_can_change_a_lock_and_only_owner_undoes_personal
+FAILED tests/test_settings.py::test_reset_returns_the_default - aurora_contra...
+FAILED tests/test_settings.py::test_who_may_unlock_and_read - aurora_contract...
+4 failed, 95 passed, 4 skipped in 0.19s
+E0041 base: the wrong-type test passes with the lock override and fails without it (checked 2026-12-26)

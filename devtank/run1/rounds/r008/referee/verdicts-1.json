@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0043",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0038"],
+   "reason": "Ran test.sh on an empty copy: 193 of 202 passed, 91 of 91 breaks; 202 passed with clones; model.py gave 405 escapes before and 0 now over 7164 paths, 0 of 30 unsignable values, and 15 of 15 reversed reasons, as claimed. It carries E0037, E0040, E0041, and E0042, but settings carry no value type (0 of 92), so slot 4 stays open. My check with E0044's probe on agentd's compiled resolve(): this adapter still passes 20 of 200 spellings, 14 of them dot files such as .claude/settings.json. Its front is E0042's unchanged, so E0048's 11 of 28 bad tokens still get through. Its reaction.add shape (group, kind, msg) disagrees with E0046 and E0047."
+  },
+  {
+   "id": "E0044",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Ran run.sh on a copy: E0038 passed 180 of 200, E0042 20 with 14 dot files, and the repair 6 with 0; 193 of 198 tests and 6 of 6 new breaks caught, as claimed. My own check with the same probe on both new masters: E0043 and E0047 each still pass 20 with 14 dot files, so this repair is not yet merged anywhere. It refines E0042's law without refuting it. Limits stand: agentd and cloudd were not run, and the claim that engines treat dot files as permissions rests on agy.rs source only."
+  },
+  {
+   "id": "E0045",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Ran run.sh on a copy: wrong-typed refusals rose from 0 to 92 of 92, get() read the part's value ('changed in Keycloak'), undo over an outside change was refused, aur.gate=False was refused, and 174 of 179 passed with 86 of 86 breaks, all as claimed; this closes open slot 4. My own check fed True, 1.5, NaN, '3', and -1 to three choice settings, and fits() refused all 15. That includes bool True where an int-like value goes. Only fake parts were used, and keeping the gate always on still needs the owner's decision."
+  },
+  {
+   "id": "E0046",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Ran run.sh on a copied run tree: the old contract refused 5 of 52 literal sites; after mockup_fix.py the page matched, 172 of 179 passed with 71 of 71 breaks, drift gave 73 passed, and the real page gave 31 of 31 events of 24 types, as claimed; this closes slot 3. My own comparison: reaction.add now has three typings across this round's candidates. This one uses group, index, and kind, E0043 uses group, kind, and msg, and E0047 uses id and emoji. The next merge has to choose one. Site counts also differ (52 here, 51 in E0047)."
+  },
+  {
+   "id": "E0047",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0038"],
+   "reason": "Ran test.sh on an empty copy: 298 of 306 passed, 88 of 88 breaks; 306 of 306 with clones and the run folder. E0043's own probes run on it give 0 escapes over 7164 paths, 0 of 29 unsignable values, and 15 of 15 reversed reasons, so it carries everything E0043 carries. It also adds typed settings (92 of 92; garbage choices refused) and the gate held on. LEAD: this master should lead because it carries more than E0043 and also closes slots 3 and 4. Still missing: it lets project name 'p\\n' through (NAME.match, where E0043 uses fullmatch), still passes 14 dot-file paths (E0044), keeps E0042's front with 11 of 28 bad tokens unrefused (E0048), and its reaction.add shape conflicts with E0043 and E0046. Its claim of 0 RS256 socket hits holds only for the cases it tests."
+  },
+  {
+   "id": "E0048",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Ran run.sh on a copy: identity 43 tests with 24 of 24 breaks, 198 of 203 passed, 89 of 89 breaks. old.py run against E0042's front gave 11 of 28 bad tokens not refused cleanly (1 RecursionError), and an ended guest's write_file still sent a PUT, against 0 requests on the new front, as claimed. My own boundary check refused exp equal to now, a wrong issuer, and a string exp, and accepted exp now+1 and a list aud containing aurora. Both new masters carry E0042's front byte for byte, so this fix is unmerged. Real Keycloak was not run, and the claim names come from documentation."
+  }
+ ]
+}

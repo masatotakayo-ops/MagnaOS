@@ -1,0 +1,16 @@
+== before (E0038 as merged)
+wrong-typed values refused: 0 of 92
+get() after the part changed: 'Olga'
+undo over an outside change refused: False
+aur.gate=False refused: False
+== after
+wrong-typed values refused: 92 of 92
+get() after the part changed: 'changed in Keycloak'
+undo over an outside change refused: True
+aur.gate=False refused: True
+job                        test_job              9       7 of 7
+permissions                test_permissions     18       6 of 6
+settings                   test_settings        23      29 of 29
+specs                      test_specs            2       1 of 1
+tests passed: 174 of 179; contracts: 19; breaks caught: 86 of 86
+RESULT: PASS

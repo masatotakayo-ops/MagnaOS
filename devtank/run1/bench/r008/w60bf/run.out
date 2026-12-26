@@ -1,0 +1,20 @@
+identity                   test_identity        43      24 of 24
+tests passed: 198 of 203; contracts: 19; breaks caught: 89 of 89
+RESULT: PASS
+ACCEPTED  ID token                         role=Owner clearance=internal desktops=['plant']
+ACCEPTED  agent without an owner           role=Owner clearance=internal desktops=['plant']
+ACCEPTED  desktops as one string           role=Member clearance=internal desktops=['a', 'l', 'n', 'p', 't']
+ACCEPTED  endless expiry                   role=Owner clearance=internal desktops=['plant']
+ACCEPTED  guest after the end date         role=Guest clearance=internal desktops=['plant']
+ACCEPTED  junk in the signature            role=Owner clearance=internal desktops=['plant']
+CRASHED   nested header                    RecursionError
+ACCEPTED  not yet valid                    role=Owner clearance=internal desktops=['plant']
+ACCEPTED  too long                         role=Owner clearance=internal desktops=['plant']
+ACCEPTED  unknown clearance                role=Owner clearance=secret desktops=['plant']
+ACCEPTED  unknown crit header              role=Owner clearance=internal desktops=['plant']
+old check: 11 of 28 cases not refused cleanly
+old front, ended guest write_file, requests sent: ['PUT']
+new refused: token not accepted
+new front, ended guest write_file, requests sent: []
+openssl-signed token: Owner
+HS256 with public PEM: refused, token not accepted

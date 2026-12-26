@@ -1,19 +1,19 @@
 [
  {
-  "line": "Run the unplanted copy first, then remove each required line and reverse its meaning; report misses beside the catch count.",
-  "from": "E0001"
+  "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches, on the old version and the new.",
+  "from": "E0037"
  },
  {
-  "line": "Say whether a check tests presence or truth: agreement with a matrix note does not prove the note is true of the project.",
-  "from": "E0007"
+  "line": "Before merging two repairs, run one probe on both and keep the winner by its misses, not its claim.",
+  "from": "E0038"
  },
  {
-  "line": "Before calling something absent or rejected, count the candidates nobody read in the search cache.",
-  "from": "E0030"
+  "line": "Test a guard against the component's own function compiled from the pin, over generated inputs, not hand-picked ones.",
+  "from": "E0038"
  },
  {
-  "line": "Have the checker exit on a source it cannot find, and check a licence against the licence file, not only the cache.",
-  "from": "E0026"
+  "line": "A static read of emit sites is not the program: run it too, since payloads built from tables escape the read.",
+  "from": "E0037"
  },
  {
   "line": "Patch the generator as well as its output, or the next regeneration drops the repair.",

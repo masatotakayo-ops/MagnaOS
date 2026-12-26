@@ -1,0 +1,2 @@
+paths tried 7164, accepted 2077, escapes 0 []
+malformed project names accepted: 0 []

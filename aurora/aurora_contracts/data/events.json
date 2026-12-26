@@ -1,99 +1,213 @@
 {
  "admin.action": {
-  "required": [],
+  "fields": {
+   "act": "str",
+   "cat": "str",
+   "obj": "str",
+   "src": "str?"
+  },
+  "required": [
+   "act",
+   "cat",
+   "obj"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "airgap.off": {
-  "required": [],
+  "fields": {
+   "src": "str"
+  },
+  "required": [
+   "src"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "airgap.on": {
-  "required": [],
+  "fields": {
+   "src": "str"
+  },
+  "required": [
+   "src"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "artifact.created": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str",
+   "type": "str"
+  },
+  "required": [
+   "id",
+   "name",
+   "type"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "budget.warn": {
+  "fields": {
+   "cap": "num",
+   "id": "str",
+   "used": "num"
+  },
   "required": [
+   "cap",
    "id",
-   "used",
-   "cap"
+   "used"
   ],
   "sound": "warn",
   "source": "architecture",
   "visual": "amber ripple and a banner"
  },
  "calendar.book": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str"
+  },
+  "required": [
+   "id",
+   "name"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "company.renamed": {
-  "required": [],
+  "fields": {
+   "from": "str",
+   "src": "str",
+   "to": "str"
+  },
+  "required": [
+   "from",
+   "src",
+   "to"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "decision.done": {
-  "required": [],
+  "fields": {
+   "by": "str?",
+   "id": "str",
+   "name": "str?",
+   "outcome": "str"
+  },
+  "required": [
+   "id",
+   "outcome"
+  ],
   "sound": "approve-or-deny",
   "source": "architecture",
   "visual": "ripple"
  },
  "decision.needed": {
-  "required": [],
+  "fields": {
+   "body": "str?",
+   "id": "str",
+   "source": "str?",
+   "title": "str?"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "decision",
   "source": "architecture",
   "visual": "the bell swings, the badge springs, an AURORA ring"
  },
  "engine.connected": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str"
+  },
+  "required": [
+   "id",
+   "name"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "group.created": {
-  "required": [],
+  "fields": {
+   "name": "str"
+  },
+  "required": [
+   "name"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "huddle.end": {
-  "required": [],
+  "fields": {
+   "hid": "str",
+   "src": "str?"
+  },
+  "required": [
+   "hid"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "huddle.start": {
-  "required": [],
+  "fields": {
+   "ags": "strs",
+   "hid": "str",
+   "ppl": "strs",
+   "src": "str",
+   "where": "str"
+  },
+  "required": [
+   "ags",
+   "hid",
+   "ppl",
+   "src",
+   "where"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "inbox.reply": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "to": "str"
+  },
+  "required": [
+   "id",
+   "to"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "job.cancelled": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": null,
   "source": "added-by-contract",
   "visual": null
  },
  "job.created": {
+  "fields": {
+   "from": "str?",
+   "id": "str"
+  },
   "required": [
    "id"
   ],
@@ -102,36 +216,71 @@
   "visual": null
  },
  "job.failed": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": null,
   "source": "added-by-contract",
   "visual": null
  },
  "meeting.end": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str"
+  },
+  "required": [
+   "id",
+   "name"
+  ],
   "sound": "done",
   "source": "architecture",
   "visual": "the meeting bar appears or folds away"
  },
  "meeting.join": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str",
+   "plat": "str"
+  },
+  "required": [
+   "id",
+   "name",
+   "plat"
+  ],
   "sound": "begin",
   "source": "architecture",
   "visual": "the meeting bar appears or folds away"
  },
  "meeting.notetaker": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "message.post": {
-  "required": [],
+  "fields": {
+   "group": "str"
+  },
+  "required": [
+   "group"
+  ],
   "sound": "tap",
   "source": "architecture",
   "visual": "the group\u2019s unread count rises"
  },
  "policy.block": {
+  "fields": {
+   "id": "str",
+   "rule": "str"
+  },
   "required": [
    "id",
    "rule"
@@ -141,126 +290,253 @@
   "visual": "red ripple and a banner"
  },
  "reaction.add": {
-  "required": [],
+  "fields": {
+   "emoji": "str",
+   "id": "str"
+  },
+  "required": [
+   "emoji",
+   "id"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "record.blocked": {
-  "required": [],
+  "fields": {
+   "label": "str?",
+   "reason": "str"
+  },
+  "required": [
+   "reason"
+  ],
   "sound": "warn",
   "source": "architecture",
   "visual": "amber ripple"
  },
  "record.discard": {
-  "required": [],
+  "fields": {
+   "steps": "int"
+  },
+  "required": [
+   "steps"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "record.mic": {
-  "required": [],
+  "fields": {
+   "on": "bool"
+  },
+  "required": [
+   "on"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "record.start": {
-  "required": [],
+  "fields": {
+   "at": "num"
+  },
+  "required": [
+   "at"
+  ],
   "sound": "recStart",
   "source": "architecture",
   "visual": "breathing AURORA line on the bar while recording"
  },
  "record.step": {
-  "required": [],
+  "fields": {
+   "index": "int?",
+   "label": "str"
+  },
+  "required": [
+   "label"
+  ],
   "sound": "chip",
   "source": "architecture",
   "visual": "a dot travels along the recording line"
  },
  "record.stop": {
-  "required": [],
+  "fields": {
+   "discarded": "bool?",
+   "seconds": "num?",
+   "steps": "int"
+  },
+  "required": [
+   "steps"
+  ],
   "sound": "recStop",
   "source": "architecture",
   "visual": "breathing AURORA line on the bar while recording"
  },
  "setting.changed": {
+  "fields": {
+   "from": "scalar|null",
+   "key": "str",
+   "src": "str",
+   "to": "scalar"
+  },
   "required": [
+   "from",
    "key",
-   "value"
+   "src",
+   "to"
   ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "setup.done": {
-  "required": [],
+  "fields": {
+   "airgap": "bool",
+   "done": "strs",
+   "path": "str",
+   "skipped": "strs",
+   "values": "obj",
+   "workspace": "str",
+   "written": "int"
+  },
+  "required": [
+   "airgap",
+   "done",
+   "path",
+   "skipped",
+   "values",
+   "workspace",
+   "written"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "store.installed": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str"
+  },
+  "required": [
+   "id",
+   "name"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "verify.fail": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "fail",
   "source": "architecture",
   "visual": "soft red ripple and red window edge"
  },
  "verify.pass": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str?"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "verify",
   "source": "architecture",
   "visual": "ripple and a gradient sweep over the window, plus a world reaction"
  },
  "window.resize": {
-  "required": [],
+  "fields": {
+   "h": "int",
+   "id": "str",
+   "w": "int"
+  },
+  "required": [
+   "h",
+   "id",
+   "w"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "work.started": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str?"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "install",
   "source": "architecture",
   "visual": "ripple and a world reaction"
  },
  "worker.click": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "worker.done": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "done",
   "source": "architecture",
   "visual": "ripple and a world reaction"
  },
  "worker.handback": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "handback",
   "source": "architecture",
   "visual": "lighter vignette and ripple"
  },
  "worker.held": {
+  "fields": {
+   "effect": "str",
+   "id": "str"
+  },
   "required": [
-   "id",
-   "effect"
+   "effect",
+   "id"
   ],
   "sound": "held",
   "source": "architecture",
   "visual": "amber ripple and amber glow on the worker\u2019s window"
  },
  "worker.released": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "release",
   "source": "architecture",
   "visual": "AURORA ripple"
  },
  "worker.started": {
+  "fields": {
+   "id": "str",
+   "name": "str"
+  },
   "required": [
    "id",
    "name"
@@ -270,48 +546,95 @@
   "visual": "AURORA ripple on the top bar edge, plus a world reaction"
  },
  "worker.step": {
+  "fields": {
+   "id": "str",
+   "index": "int",
+   "label": "str",
+   "total": "int"
+  },
   "required": [
    "id",
    "index",
-   "total",
-   "label"
+   "label",
+   "total"
   ],
   "sound": "step",
   "source": "architecture",
   "visual": "small tick on the bar edge, step of total"
  },
  "worker.takeover": {
-  "required": [],
+  "fields": {
+   "id": "str"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "takeover",
   "source": "architecture",
   "visual": "full-screen AURORA vignette pulse"
  },
  "workflow.created": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str",
+   "steps": "strs?"
+  },
+  "required": [
+   "id",
+   "name"
+  ],
   "sound": "install",
   "source": "architecture",
   "visual": "ripple"
  },
  "workflow.run": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "name": "str?"
+  },
+  "required": [
+   "id"
+  ],
   "sound": "release",
   "source": "architecture",
   "visual": "ripple and a world reaction"
  },
  "workflow.scheduled": {
-  "required": [],
+  "fields": {
+   "id": "str",
+   "next": "str|null?",
+   "when": "str|null"
+  },
+  "required": [
+   "id",
+   "when"
+  ],
   "sound": "flip",
   "source": "architecture",
   "visual": "the top bar clock flips"
  },
  "workspace.mode": {
-  "required": [],
+  "fields": {
+   "mode": "str",
+   "src": "str"
+  },
+  "required": [
+   "mode",
+   "src"
+  ],
   "sound": null,
   "source": "mockup-only",
   "visual": null
  },
  "workspace.switch": {
-  "required": [],
+  "fields": {
+   "from": "str?",
+   "index": "int?",
+   "name": "str"
+  },
+  "required": [
+   "name"
+  ],
   "sound": "whoosh",
   "source": "architecture",
   "visual": "a colour wash from the switcher, windows ease in"

@@ -1,0 +1,6 @@
+orig_sites.json: 52 sites, 5 refused
+  line 12850: decision.needed lacks ['id']
+  line 14112: decision.done lacks ['id', 'outcome']
+  line 15222: job.created lacks ['id']
+  line 15270: job.created lacks ['id']
+  line 18640: setup.done has the wrong type in ['written']

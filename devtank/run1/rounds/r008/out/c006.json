@@ -1,0 +1,46 @@
+{
+ "cell": "c006",
+ "round": 8,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "An identity gate names every path to an effect (call and approval), and takes the Principal from verified bytes only, never the caller.",
+   "from": "E0042"
+  },
+  {
+   "line": "Run new refusal cases on the previous check, not the oldest one, and report which gaps are real and who can reach them.",
+   "from": "E0030"
+  },
+  {
+   "line": "A test named for an attack must perform it: HS256 confusion needs an HMAC keyed with the public key, not a relabelled header.",
+   "from": "E0042"
+  },
+  {
+   "line": "State beside each result what was run, documented, or never called; try the repair against the other repair due for merge.",
+   "from": "E0038"
+  }
+ ],
+ "read": [
+  "E0038",
+  "E0042",
+  "E0005"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Pinned RS256 front: 28 bad tokens refused before adapters",
+   "statement": "For the E0038 master, identity.py now builds a Principal only from an RS256 access token checked against keys pinned by RFC 7638 thumbprint; 28 bad-token cases (wrong key, none, HS256 with the public key, expired, missing role, ended guest) make 0 adapter calls, 198 tests pass with 5 drift skips (203 with clones), and 89 of 89 planted breaks are caught (identity 24). Law: check every claim type and date at the door, because E0042's RS256 check does not refuse 11 of the 28 cleanly (one crashes) and, since adapters pass no clock to permissions.check, lets an ended guest's write_file send its PUT. Most of those 11 need a realm-signed token (a wrong mapper or token type); real Keycloak was not run, and its claim names come from documentation.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w60bf/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r008/w60bf/run.sh (about 1 minute; python3 3.11+, pytest, openssl); sh .../mix.sh runs it with E0042's front and adapter (66 pass)"
+   },
+   "builds_on": [
+    "E0038",
+    "E0042"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2: merger applies bench/r008/w60bf/CHANGES.txt (read its NOTE: E0042 files collide on cloudd_routes.json). Next: permissions.check defaults now=0.0, so pass a real clock through Adapter.call."
+}

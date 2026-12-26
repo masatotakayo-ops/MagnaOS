@@ -1,10 +1,18 @@
 [
  {
-  "line": "Generate from the real thing and compare: reading the mockup's emit calls showed setting.changed sends from and to, not value.",
-  "from": "E0019"
+  "line": "Compile the component's own path or parse function and run it against the adapter on a generated corpus; hand-picked bad inputs miss spellings.",
+  "from": "E0038"
  },
  {
-  "line": "Cross-check generated artifacts against the accepted matrix: names, licences, and verdicts must match the cache.",
+  "line": "Cross-check an accepted fix for the same target under another spelling (~/.claude vs .claude), not only the reported string.",
+  "from": "E0038"
+ },
+ {
+  "line": "Generate from the real thing and compare: read the component source for what it does with each argument before judging a contract.",
+  "from": "E0038"
+ },
+ {
+  "line": "Cross-check generated artifacts against the accepted matrix and cache: names, licences, and verdicts must match.",
   "from": "E0026"
  }
 ]

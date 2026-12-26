@@ -1,0 +1,43 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 1
+ },
+ "reran": [
+  {
+   "entry": "E0038",
+   "what": "sh test.sh on a fresh copy of bench/r007/w3ebb/master in the scratchpad",
+   "got": "166 of 171 passed, 19 contracts, 67 of 67 breaks caught"
+  },
+  {
+   "entry": "E0038",
+   "what": "names in architecture.md interface table (pairs split) checked against aurora_contracts/data/events.json",
+   "got": "25 of 25 present in the 49-event catalog; a malformed meeting.join payload refused"
+  },
+  {
+   "entry": "E0038",
+   "what": "own probe: job queued to done, Viewer and Owner on aur.taint, Member and Admin on a locked me.sound, unauthenticated and forged AgentVerse calls against mock_cloudd",
+   "got": "7 states; queued to done refused; Viewer refused, Owner ok; Member refused, Admin ok; 0 requests seen by the mock"
+  },
+  {
+   "entry": "E0038",
+   "what": "15 missing-row plans: Reuse-first candidate line matched against bench/reuse/<id>.json",
+   "got": "15 of 15 candidates found in the cache"
+  },
+  {
+   "entry": "E0042",
+   "what": "master safe_path on ' /etc/cron.d/x' and '~/.claude/settings.json'",
+   "got": "2 of 2 still pass in the master: E0042's fix is not merged"
+  }
+ ],
+ "open_questions": [
+  "The merged AgentVerse file adapter still accepts a path with a leading space or a leading tilde (' /etc/cron.d/x', '~/.claude/settings.json'), and write_file sends a JSON object with a content key instead of the file bytes cloudd stores. Bring the fix into the merged package: validate each argument after the component's own rewriting, send the wire bytes cloudd expects, and add tests that fail on the current merged adapter.",
+  "The sign-in front verifies HMAC tokens, but the plan relies on Keycloak, which signs with RS256 and publishes keys by JWKS. Replace or extend the identity contract so the Principal is built only from an RS256 token checked against a pinned key set, with tests for a wrong key, a wrong algorithm (including none and HS256 with the public key), an expired token, and a missing role, each refused before any adapter call.",
+  "Four mockup emit calls cannot fit the event contract (job.created twice with no id, decision.needed from a toast with no id, decision.done by reaction with no id or outcome), and reaction.add has no fields at all. Decide for each whether the contract or the mockup is wrong, give reaction.add a typed payload, and add a test that runs every mockup emit site through the payload check with zero exceptions left.",
+  "The settings service returns AURORA's last write instead of reading the owning part, does not type check values against the default, and the safety gate ignores the aur.gate setting. Give each setting a value type, refuse a wrong-typed value in a test, make get() read through the owning part's writer interface with a fake that can disagree, and decide and test what the gate does when aur.gate is off."
+ ]
+}

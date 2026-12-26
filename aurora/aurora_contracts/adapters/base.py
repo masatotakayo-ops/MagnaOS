@@ -50,5 +50,5 @@ class Adapter:
         request = self.build(op, args)
         if op.effect != "read":
             self.ledger.emit("admin.action", p.id, desktop,
-                             data={"component": self.component, "op": op_name})
+                             data={"cat": self.component, "act": op_name, "obj": str(args.get(op.params[0], "")) if op.params else ""})
         return self.transport(request)

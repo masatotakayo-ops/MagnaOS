@@ -1,0 +1,27 @@
+# Tasks: One Settings app: scopes, locks, search, history and undo, by asking
+
+**Input**: [Design documents](./)
+
+**Prerequisites**: plan.md, spec.md
+
+## Phase 1: Setup (Shared Infrastructure)
+
+- [ ] T001 Create `aurora/services/settings/` and import `aurora_contracts.settings`, `aurora_contracts.permissions`, `aurora_contracts.adapters.agentverse`, `aurora_contracts.adapters.keycloak`
+
+## Phase 3: User Story 1 and User Story 2
+
+Tests come first and must fail before the code is written.
+
+- [ ] T002 [US1] Contract test that fails when `aurora_contracts.settings`, `aurora_contracts.permissions`, `aurora_contracts.adapters.agentverse`, `aurora_contracts.adapters.keycloak` is broken, in `tests/contract/test_settings.py`
+- [ ] T003 [US1] Implement One Settings app: scopes in `aurora/services/settings/`
+- [ ] T004 [US1] Implement One Settings app: locks in `aurora/services/settings/`
+- [ ] T005 [US1] Implement One Settings app: search in `aurora/services/settings/`
+- [ ] T006 [US1] Implement One Settings app: history and undo in `aurora/services/settings/`
+- [ ] T007 [US1] Implement One Settings app: by asking in `aurora/services/settings/`
+- [ ] T008 [US1] Close the gap. Keycloak (documentation, not run): users, credentials, identity providers, realm policy. AgentVerse: two whole-server documents, backups, update channel, app environment settings; no scopes, locks, history, or undo. AURORA writes the store for 71 settings, the scope and lock rules, search, history, undo, and every write-through. 25 mockup source labels name an adopted component that does not hold the setting (10 AgentVerse, 6 LiveKit, 5 Tauri).
+- [ ] T009 [US2] Contract test that each screen action has an assistant action, in `tests/contract/test_settings_ask.py`
+- [ ] T010 [US2] Register the actions of One Settings app with the assistant and the gate
+
+## Dependencies & Execution Order
+
+The contracts exist before T001. Story 2 follows story 1.

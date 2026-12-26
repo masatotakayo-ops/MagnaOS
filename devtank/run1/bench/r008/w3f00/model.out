@@ -1,0 +1,30 @@
+E0030 matrix: 10 covered, 30 partial, 15 missing of 55
+E0033 and E0034 contracts and guard: tests passed: 193 of 202; contracts: 19; breaks caught: 91 of 91 RESULT: PASS
+E0032 specs: L3 features clean: 55/55; errors: 0; contracts named: 17, resolved against .
+events typed: 49 of 49 have fields (the rest take none: [])
+settings with default and lock field: 92 of 92
+missing rows with a reuse-first candidate: 15 of 15
+missing rows with unread permissive results: 14, unread results 75
+--- the same probes on w3ebb
+E0037 removed: 15 of 15 caught
+      reversed: 0 of 15 caught
+      broken ev/reuse paths in plans: 15
+E0040 unsignable values accepted: 27 of 33
+      budget.warn.cap budget.warn.used huddle.start.ags huddle.start.ppl record.start.at record.stop.seconds setting.changed.from setting.changed.to setup.done.done setup.done.skipped setup.done.values setup.done.written workflow.created.steps
+E0041 settings 92, with default and lock field 92, locked for a new company 0
+E0042 paths tried 7164, accepted 6704, escapes 405 ['\t\t/', '\t\tdangling', '\t\tup', '\t\n/']
+      malformed project names accepted: 1 ['p\n']
+--- this master
+E0037 removed: 90 of 90 caught
+      reversed: 15 of 15 caught
+      broken ev/reuse paths in plans: 0
+E0040 unsignable values accepted: 0 of 30
+E0041 settings 92, with default and lock field 92, locked for a new company 6
+E0042 paths tried 7164, accepted 2077, escapes 0 []
+      malformed project names accepted: 0 []
+hazard test file deleted                      check.py exit 1
+hazard new contract with no test              check.py exit 1
+hazard contract deleted with its test         check.py exit 1
+hazard skipped test                           check.py exit 1
+hazard test file gutted                       check.py exit 1
+hazards caught: 5 of 5

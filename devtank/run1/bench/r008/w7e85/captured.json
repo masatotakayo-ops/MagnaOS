@@ -1,0 +1,355 @@
+[
+ {
+  "type": "worker.started",
+  "data": {
+   "id": "demo-1",
+   "name": "Yield Analyst"
+  }
+ },
+ {
+  "type": "worker.step",
+  "data": {
+   "id": "demo-1",
+   "index": 3,
+   "total": 8,
+   "label": "Sources gathered and checked"
+  }
+ },
+ {
+  "type": "worker.held",
+  "data": {
+   "id": "demo-1",
+   "effect": "Send email to supplier"
+  }
+ },
+ {
+  "type": "worker.released",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "worker.takeover",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "worker.handback",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "verify.pass",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "verify.fail",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "worker.done",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "record.start",
+  "data": {
+   "at": 1798249227062
+  }
+ },
+ {
+  "type": "record.step",
+  "data": {
+   "label": "Opened the supplier portal"
+  }
+ },
+ {
+  "type": "record.blocked",
+  "data": {
+   "reason": "A password field was skipped"
+  }
+ },
+ {
+  "type": "record.stop",
+  "data": {
+   "steps": 4
+  }
+ },
+ {
+  "type": "workflow.created",
+  "data": {
+   "id": "wf-demo",
+   "name": "Morning yield brief"
+  }
+ },
+ {
+  "type": "workflow.scheduled",
+  "data": {
+   "id": "wf-demo",
+   "when": "Weekdays at 07:00"
+  }
+ },
+ {
+  "type": "workflow.run",
+  "data": {
+   "id": "wf-demo"
+  }
+ },
+ {
+  "type": "workspace.switch",
+  "data": {
+   "name": "Quality"
+  }
+ },
+ {
+  "type": "decision.done",
+  "data": {
+   "id": "demo",
+   "outcome": "approved"
+  }
+ },
+ {
+  "type": "work.started",
+  "data": {
+   "id": "WO-demo",
+   "name": "Demo work order"
+  }
+ },
+ {
+  "type": "budget.warn",
+  "data": {
+   "id": "WO-2414",
+   "used": 96,
+   "cap": 120
+  }
+ },
+ {
+  "type": "policy.block",
+  "data": {
+   "id": "demo-1",
+   "rule": "No external email without review"
+  }
+ },
+ {
+  "type": "budget.warn",
+  "data": {
+   "id": "WO-2414",
+   "used": 96,
+   "cap": 120
+  }
+ },
+ {
+  "type": "policy.block",
+  "data": {
+   "id": "demo-1",
+   "rule": "No external email without review"
+  }
+ },
+ {
+  "type": "setting.changed",
+  "data": {
+   "key": "me.sound",
+   "from": true,
+   "to": false,
+   "src": "settings"
+  }
+ },
+ {
+  "type": "record.start",
+  "data": {
+   "at": 1798249229510
+  }
+ },
+ {
+  "type": "record.step",
+  "data": {
+   "label": "Opened Mail",
+   "index": 1
+  }
+ },
+ {
+  "type": "record.step",
+  "data": {
+   "label": "Read the new order question",
+   "index": 2
+  }
+ },
+ {
+  "type": "record.blocked",
+  "data": {
+   "reason": "password field",
+   "label": "Not recorded: password field"
+  }
+ },
+ {
+  "type": "record.stop",
+  "data": {
+   "steps": 2,
+   "seconds": 6
+  }
+ },
+ {
+  "type": "workflow.created",
+  "data": {
+   "id": "wf-tmy3r5ydo",
+   "name": "Answer order value questions",
+   "steps": [
+    "Start when a new email arrives",
+    "Open Mail and the newest message",
+    "Read the order question and note the customer reference",
+    "Repeat for each new order question"
+   ]
+  }
+ },
+ {
+  "type": "workspace.switch",
+  "data": {
+   "name": "Finance",
+   "from": "Plant",
+   "index": 1
+  }
+ },
+ {
+  "type": "workspace.switch",
+  "data": {
+   "name": "Plant",
+   "from": "Finance",
+   "index": 0
+  }
+ },
+ {
+  "type": "setting.changed",
+  "data": {
+   "key": "me.passkey",
+   "from": true,
+   "to": false,
+   "src": "setup"
+  }
+ },
+ {
+  "type": "setting.changed",
+  "data": {
+   "key": "me.quiet",
+   "from": false,
+   "to": true,
+   "src": "setup"
+  }
+ },
+ {
+  "type": "setting.changed",
+  "data": {
+   "key": "aur.autonomy",
+   "from": "Act with review",
+   "to": "Propose",
+   "src": "setup"
+  }
+ },
+ {
+  "type": "setting.changed",
+  "data": {
+   "key": "desk.finance.cloud",
+   "from": "cloud",
+   "to": "local",
+   "src": "setup"
+  }
+ },
+ {
+  "type": "setting.changed",
+  "data": {
+   "key": "setup.groups",
+   "from": "Plant-Leads: Plant, Line-Operators: Plant, Quality: Plant, Maintenance: Plant, Finance-Team: Finance, Procurement: Finance, Leadership: Finance, All-Staff: Personal",
+   "to": "Plant-Leads: Plant, Line-Operators: Plant, Quality: Plant, Maintenance: Plant, Finance-Team: Finance, Procurement: Finan",
+   "src": "setup"
+  }
+ },
+ {
+  "type": "setup.done",
+  "data": {
+   "path": "company",
+   "workspace": "Fabline",
+   "airgap": false,
+   "values": {
+    "me.name": "Mei Tan",
+    "me.email": "mei@fabline.example",
+    "me.passkey": false,
+    "me.theme": "humain",
+    "me.lang": "en",
+    "me.quiet": true,
+    "me.quietFrom": 1320,
+    "me.quietTo": 420,
+    "aur.autonomy": "Propose",
+    "priv.retention": "2 years",
+    "sys.sso": "Entra ID",
+    "sys.airgap": false,
+    "sys.cloudgate": true,
+    "sys.dagent": "freefall",
+    "sys.bk": "Every 6 hours",
+    "sys.bkkeep": 30,
+    "sys.upnight": true,
+    "desk.plant.cloud": "local",
+    "desk.finance.cloud": "local",
+    "desk.personal.cloud": "cloud",
+    "ws.name": "Fabline",
+    "ws.domain": "fabline.example",
+    "ws.mode": "company",
+    "setup.region": "sa",
+    "setup.twofactor": "off",
+    "setup.network": "tailscale",
+    "setup.desktops": "Plant, Finance, Personal",
+    "setup.groups": "Plant-Leads: Plant, Line-Operators: Plant, Quality: Plant, Maintenance: Plant, Finance-Team: Finance, Procurement: Finance, Leadership: Finance, All-Staff: Personal",
+    "setup.cloud": "Plant: local, Finance: local, Personal: cloud",
+    "setup.agents": "Yield Analyst, Planner, Docs, Reviewer, Vision, Sentinel, Invoice Matcher",
+    "setup.engines": "AURORA, Claude Code, Codex",
+    "setup.connections": "",
+    "setup.apps": "Nextcloud, Paperless-ngx, Vaultwarden, Grafana",
+    "setup.deskbudget": 250,
+    "setup.backup": true,
+    "setup.backupdest": "disk",
+    "setup.updates": "security",
+    "setup.laptop": false,
+    "setup.phone": false
+   },
+   "done": [
+    "welcome",
+    "review"
+   ],
+   "skipped": [],
+   "written": 39
+  }
+ },
+ {
+  "type": "reaction.add",
+  "data": {
+   "id": "line3-0",
+   "emoji": "thumb"
+  }
+ },
+ {
+  "type": "reaction.add",
+  "data": {
+   "id": "line3-0",
+   "emoji": "thumb"
+  }
+ },
+ {
+  "type": "reaction.add",
+  "data": {
+   "id": "line3-0",
+   "emoji": "thumb"
+  }
+ },
+ {
+  "type": "job.created",
+  "data": {
+   "id": "WO-2431",
+   "from": "inbox"
+  }
+ }
+]

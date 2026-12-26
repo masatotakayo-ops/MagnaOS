@@ -8,7 +8,9 @@ NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 
 def safe_path(root, rel):
     """Stay inside the project, following symlinks, including dangling ones (E0014)."""
-    if not rel or rel.startswith("/") or "\0" in rel or ".." in rel.split("/"):
+    # agentd trims the path and expands "~" (agentd/src/fs.rs:27-33), so check what agentd will see.
+    if (not isinstance(rel, str) or not rel or rel != rel.strip() or rel.startswith(("/", "~"))
+            or "\0" in rel or ".." in rel.split("/")):
         raise perm.Refused("path must be relative and inside the project")
     base = os.path.realpath(root)
     full = os.path.realpath(os.path.join(base, rel))
@@ -52,5 +54,10 @@ class AgentVerse(Adapter):
         path = path.format(**{k: quote(str(v), safe="") for k, v in args.items()})
         if "path" in args:
             path += "?path=" + quote(args["path"])
+        if op.name == "write_file":   # cloudd api.rs:765 passes the raw body; agentd writes it verbatim
+            if not isinstance(args["content"], (str, bytes)):
+                raise perm.Refused("file content is text or bytes")
+            raw = args["content"]
+            return {"method": method, "path": path, "body": raw.encode() if isinstance(raw, str) else raw}
         body = {k: v for k, v in args.items() if k not in ("name", "session", "path")}
         return {"method": method, "path": path, "body": body or None}

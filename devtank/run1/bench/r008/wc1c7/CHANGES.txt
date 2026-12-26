@@ -1,0 +1,6 @@
+Base: bench/r007/w3ebb/master (model entry E0038). Copy each file from bench/r008/wc1c7/master.
+aurora_contracts/settings.py               changed: typed read-through block appended (block.py)
+aurora_contracts/data/setting_types.json   added: 92 value types
+tools/dump_types.js                        added: regenerates the types
+tests/test_settings.py                     changed: typed values, new tests
+breaks.py                                  changed: nineteen new breaks

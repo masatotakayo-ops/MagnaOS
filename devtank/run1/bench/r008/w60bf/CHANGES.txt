@@ -1,0 +1,4 @@
+aurora_contracts/identity.py  changed: RS256, pinned JWKS
+tests/test_identity.py  changed: 28 refusal cases
+breaks.py  changed: replace two ('identity', ...) lines with the 24 in this folder's master/breaks.py
+NOTE if E0042's front.py is also applied: in front.py delete verify_token (and _SHA256, _b64) and add `from .identity import _SHA256, authenticate as verify_token`; in tests/test_front_http.py add "typ": "Bearer" to the token() claims and copy its tests/cloudd_routes.json as tests/front_routes.json (the name collides with mock_cloudd's file). Tried: sh mix.sh.

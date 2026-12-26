@@ -1,0 +1,14 @@
+E0030 matrix: 10 covered, 30 partial, 15 missing of 55
+E0033 and E0034 contracts and guard: tests passed: 298 of 306; contracts: 19; breaks caught: 88 of 88 RESULT: PASS
+E0032 specs: L3 features clean: 55/55; errors: 0; contracts named: 16, resolved against .
+E0040 events typed: 49 of 49 have typed fields
+E0041 settings with type, default, and lock: 92 of 92; company locks: 6
+E0037 missing rows with a reuse-first decision: 15 of 15 (unread permissive results in 14)
+slot 3 mockup emit sites: 51, not fitting the contract: 0
+E0042 planted breaks in the token front and the AgentVerse adapter: 16
+hazard test file deleted                      check.py exit 1
+hazard new contract with no test              check.py exit 1
+hazard contract deleted with its test         check.py exit 1
+hazard skipped test                           check.py exit 1
+hazard test file gutted                       check.py exit 1
+hazards caught: 5 of 5

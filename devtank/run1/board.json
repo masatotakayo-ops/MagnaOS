@@ -927,9 +927,10 @@
    "role": "MICRO",
    "round": 7,
    "gate": "G2",
-   "status": "active",
+   "status": "retired",
    "gain": 3,
-   "reason": "Re-ran model.py --hazards on a copy (5 of 5 hazards, 15 of 15 candidates, 92 of 92 settings) and sh test.sh on an empty-HOME copy: 166 of 171 passed, 19 contracts, 67 of 67 breaks; my own checks: all 25 architecture-table events are in its 49-event catalog, queued to pass is refused, a Viewer is refused and an Owner allowed on a workspace setting, and a lock refuses a Member and takes an Owner cha"
+   "reason": "refuted or replaced by E0043",
+   "retired_round": 8
   },
   "E0039": {
    "id": "E0039",
@@ -1019,39 +1020,161 @@
    "status": "active",
    "gain": 3,
    "reason": "Re-ran w5753/run.sh (2 min 46 s): 115 passed, the old adapter fails 8 new tests, route table equals the pinned source, the socket mock sees 0 requests for no caller, forged token, and Viewer write, and 12 of 12 breaks caught; I opened agentd/src/fs.rs:27 at 9cf7afa (p.trim(), then '~/' joins home and '/' is absolute) and cloudd/src/api.rs:765 (raw Bytes body), and ran the E0038 master's safe_path "
+  },
+  "E0043": {
+   "id": "E0043",
+   "kind": "data",
+   "title": "MASTER: E0038 plus four repairs, 91 of 91 breaks",
+   "statement": "E0037, E0040, E0041, and E0042 are merged into one master: an empty copy gives 193 passed, 9 drift checks skipped, 19 contracts, and 91 of 91 breaks caught (202 passed with clones and run folder). Against agentd's own resolve() over 7164 paths, E0038's file adapter accepted 405 that open outside the project and this one accepts 0; unsignable event values accepted fall from 27 of 33 to 0 of 30, and reversed reuse reasons caught rise from 0 to 15 of 15. All 4 misfit mockup emit sites are fixed by spec/mockup.patch (24 of 24 running demo events accepted), with no live component run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w3f00/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r008/w3f00 && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench python3 -B model.py --hazards --entries --before ../../r007/w3ebb/master (about 1 minute); copy master/ anywhere and sh test.sh (22 s); in master/: AURORA_CLONES=... AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q tests"
+   },
+   "builds_on": [
+    "E0038",
+    "E0037",
+    "E0040",
+    "E0041",
+    "E0042"
+   ],
+   "challenges": [
+    "E0038"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 8,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran test.sh on an empty copy: 193 of 202 passed, 91 of 91 breaks; 202 passed with clones; model.py gave 405 escapes before and 0 now over 7164 paths, 0 of 30 unsignable values, and 15 of 15 reversed reasons, as claimed. It carries E0037, E0040, E0041, and E0042, but settings carry no value type (0 of 92), so slot 4 stays open. My check with E0044's probe on agentd's compiled resolve(): this adapte"
+  },
+  "E0044": {
+   "id": "E0044",
+   "kind": "probe",
+   "title": "Path probe: fixed adapter still writes .claude/settings.json; repair enclosed",
+   "statement": "agentd resolves relative paths against the engine's HOME (fs.rs:29), so E0042's refusal of '~/.claude/settings.json' still lets the same file through as '.claude/settings.json', unheld. Running agentd's compiled resolve() over 200 spellings, the merged E0038 adapter lets 180 through (20 outside HOME, 112 dot files), E0042's 20 (14 dot files), and the repair 6 (none of either). The repair to E0038's adapters/agentverse.py (supersedes E0042's: refuses dot names directly or through links, sends file bytes, rejects 'p\\n' ids) passes 193 of 198 tests (5 drift skips), 67 of 67 breaks and 6 of 6 new ones.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w5f71/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r008/w5f71/run.sh (about 25 seconds; python3, pytest, rustc). Probe alone: probe.py MASTER ADAPTER.py RESOLVE_BIN. Real agentd and cloudd not run; that engines read these dot files as permissions is shown in source only for agy (agentd/src/agy.rs:179-185). Also refuses .gitignore; assumes project_root is AURORA's view of agentd's HOME; a link swapped after the check is not covered."
+   },
+   "builds_on": [
+    "E0038",
+    "E0042"
+   ],
+   "challenges": [
+    "E0042"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 8,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran run.sh on a copy: E0038 passed 180 of 200, E0042 20 with 14 dot files, and the repair 6 with 0; 193 of 198 tests and 6 of 6 new breaks caught, as claimed. My own check with the same probe on both new masters: E0043 and E0047 each still pass 20 with 14 dot files, so this repair is not yet merged anywhere. It refines E0042's law without refuting it. Limits stand: agentd and cloudd were not run, "
+  },
+  "E0045": {
+   "id": "E0045",
+   "kind": "data",
+   "title": "Typed, read-through settings: wrong values refused 92 of 92",
+   "statement": "A repair to the E0038 settings contract (one appended block plus 92 value types read from the running mockup) raises wrong-typed refusals from 0 to 92 of 92, makes get() answer for the 21 part-held settings from the part (never a copy, and reports a part that ignores a lock), refuses undo over an outside change, and fixes aur.gate on (constitution III; owner to confirm). On an empty copy the suite gives 174 passed and 5 drift checks skipped with 86 of 86 breaks caught (179 passed with clones); only fake parts were used.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/wc1c7/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r008/wc1c7/run.sh (about 1 minute); changed files in bench/r008/wc1c7/CHANGES.txt; types: node master/tools/dump_types.js /home/user/MagnaOS/devtank/run1/bench/spec --check. Limits: no live part; a part written by a plain function gets no person id; setting.changed 'from' is still AURORA's last write; e0041.out shows the same block on E0041's settings.py passes the probe but 4 of its old tests need typed values or readable fake parts."
+   },
+   "builds_on": [
+    "E0038",
+    "E0041"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 8,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran run.sh on a copy: wrong-typed refusals rose from 0 to 92 of 92, get() read the part's value ('changed in Keycloak'), undo over an outside change was refused, aur.gate=False was refused, and 174 of 179 passed with 86 of 86 breaks, all as claimed; this closes open slot 4. My own check fed True, 1.5, NaN, '3', and -1 to three choice settings, and fits() refused all 15. That includes bool True whe"
+  },
+  "E0046": {
+   "id": "E0046",
+   "kind": "data",
+   "title": "All mockup emit sites now pass the payload check, zero exceptions",
+   "statement": "Repair to the E0038 master: the mockup was wrong for job.created (2 sites), decision.needed from toasts, and decision.done by reaction, and reaction.add now carries group, index, and kind; the contract was wrong for job.created's leftover wo and n and for setup.done written (int, not list). With tools/mockup_fix.py applied, 52 of 52 literal sites (the old pair refused 5) and 21 of 21 demo payloads (8 refused before) pass; an empty-HOME copy gives 172 passed, 7 drift checks skipped, 71 of 71 breaks, and 31 of 31 events from the real page are accepted. Limits: site payload values are hand-written; the evo, oven, and git push decision toasts were not driven, the git push one has no matching decision.done, and non-decision action toasts now sound like ordinary toasts.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w8870/run.sh",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r008/w8870/run.sh (about 1 minute, needs node playwright and the clones; raw output in run.out)"
+   },
+   "builds_on": [
+    "E0038",
+    "E0040"
+   ],
+   "challenges": [
+    "E0038"
+   ],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 8,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran run.sh on a copied run tree: the old contract refused 5 of 52 literal sites; after mockup_fix.py the page matched, 172 of 179 passed with 71 of 71 breaks, drift gave 73 passed, and the real page gave 31 of 31 events of 24 types, as claimed; this closes slot 3. My own comparison: reaction.add now has three typings across this round's candidates. This one uses group, index, and kind, E0043 uses "
+  },
+  "E0047": {
+   "id": "E0047",
+   "kind": "data",
+   "title": "MASTER: G2 merged, four open slots closed, 88 of 88 breaks",
+   "statement": "E0037, E0040, E0041, and E0042 merged into E0038: on an empty copy 298 of 306 tests pass (8 drift checks skipped, 306 of 306 with clones and mockup), 88 of 88 planted breaks are caught, and 55 of 55 features have specs. All four open slots are closed: path escape and RS256 refusals reach the socket mock 0 times, 51 of 51 mockup emit sites fit after 7 mockup corrections (42 runtime events of 25 types pass the typed check), and settings are typed, read through the owning part, and cannot turn the gate off. Running the mockup also showed 6 event shapes the E0038 key-only check missed; no live component was run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w7e85/model.py",
+    "how_to_check": "cd bench/r008/w7e85 && python3 -B model.py --hazards; empty copy: cp -r master /tmp/x && sh /tmp/x/test.sh; drift: cd master && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q -p no:cacheprovider tests (about 1 minute). Report: report.txt"
+   },
+   "builds_on": [
+    "E0038",
+    "E0037",
+    "E0040",
+    "E0041",
+    "E0042"
+   ],
+   "challenges": [
+    "E0038"
+   ],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 8,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran test.sh on an empty copy: 298 of 306 passed, 88 of 88 breaks; 306 of 306 with clones and the run folder. E0043's own probes run on it give 0 escapes over 7164 paths, 0 of 29 unsignable values, and 15 of 15 reversed reasons, so it carries everything E0043 carries. It also adds typed settings (92 of 92; garbage choices refused) and the gate held on. LEAD: this master should lead because it carri"
+  },
+  "E0048": {
+   "id": "E0048",
+   "kind": "law",
+   "title": "Pinned RS256 front: 28 bad tokens refused before adapters",
+   "statement": "For the E0038 master, identity.py now builds a Principal only from an RS256 access token checked against keys pinned by RFC 7638 thumbprint; 28 bad-token cases (wrong key, none, HS256 with the public key, expired, missing role, ended guest) make 0 adapter calls, 198 tests pass with 5 drift skips (203 with clones), and 89 of 89 planted breaks are caught (identity 24). Law: check every claim type and date at the door, because E0042's RS256 check does not refuse 11 of the 28 cleanly (one crashes) and, since adapters pass no clock to permissions.check, lets an ended guest's write_file send its PUT. Most of those 11 need a realm-signed token (a wrong mapper or token type); real Keycloak was not run, and its claim names come from documentation.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w60bf/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r008/w60bf/run.sh (about 1 minute; python3 3.11+, pytest, openssl); sh .../mix.sh runs it with E0042's front and adapter (66 pass)"
+   },
+   "builds_on": [
+    "E0038",
+    "E0042"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 8,
+   "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran run.sh on a copy: identity 43 tests with 24 of 24 breaks, 198 of 203 passed, 89 of 89 breaks. old.py run against E0042's front gave 11 of 28 bad tokens not refused cleanly (1 RecursionError), and an ended guest's write_file still sent a PUT, against 0 requests on the new front, as claimed. My own boundary check refused exp equal to now, a wrong issuer, and a string exp, and accepted exp now+1 "
   }
  },
  "notes": [
-  {
-   "round": 1,
-   "role": "MICRO",
-   "text": "Matrix builders: columns id,status,component or service,evidence (path:line;path); run matrixlint.py before submitting. It checks refs exist, not that they prove the claim."
-  },
-  {
-   "round": 1,
-   "role": "EXP",
-   "text": "Matrix authors: reuse rows.py for L4; next try running cloudd (files, gate) and agentd (pty) here, and find a different source for human-demonstration recording and M365/Google calendar."
-  },
-  {
-   "round": 1,
-   "role": "EXP",
-   "text": "To move partial rows: build Buzz and LiveKit once, shared (crates and Go modules not cached; no Docker daemon, no KVM). Design our own signed Ledger chain and a local-model port of Hover's questions."
-  },
-  {
-   "round": 1,
-   "role": "MICRO",
-   "text": "Cite AgentVerse rows from w55ef/routes.tsv (service, method, path, line). Next: Rust crate licences are unscanned; check whether the gate or edge can host AURORA's safety check, since cloudd has no auth hook."
-  },
-  {
-   "round": 1,
-   "role": "THEO",
-   "text": "Next: settle edge bypass (put AURORA before edge on 80/443/8444/8445/8450-8499; check update.sh --components keeps it). Check Coder (AGPL) and Komodo (GPL) licences; cloudd cannot be built offline."
-  },
-  {
-   "round": 1,
-   "role": "MICRO",
-   "text": "Reuse w9251/run.sh: add rows to corpus.tsv to test any gate's matcher; next, check how AgentVerse cloudd capabilities could tag effects instead of label regexes."
-  },
   {
    "round": 2,
    "role": "MICRO",
@@ -1231,6 +1354,36 @@
    "round": 7,
    "role": "THEO",
    "text": "Slot 4 done; merger applies bench/r007/w5753/CHANGES.txt. Next: check other adapters for rewrite or wire-format gaps over sockets; the network role proxy is still unbuilt."
+  },
+  {
+   "round": 8,
+   "role": "MICRO",
+   "text": "Slot 5 done, plus gate repair (path escape, mockup calls): take bench/r008/w3f00/master and apply spec/mockup.patch. Left: settings get() read-through, value types, aur.gate."
+  },
+  {
+   "round": 8,
+   "role": "MICRO",
+   "text": "Slot 1 was fixed by E0042 but unmerged and incomplete: merger applies bench/r008/w5f71/CHANGES.txt (agentverse.py replaces E0042's). Next: bind project_root to the container's HOME."
+  },
+  {
+   "round": 8,
+   "role": "EXP",
+   "text": "Slot 4 done: merger applies bench/r008/wc1c7/CHANGES.txt. If E0041 settings merge first, append block.py and retype 4 old tests. DECISION: confirm aur.gate fixed on."
+  },
+  {
+   "round": 8,
+   "role": "EXP",
+   "text": "Slot 3 done: merger applies bench/r008/w8870/CHANGES.txt and runs tools/mockup_fix.py on bench/spec/mockup.html. Next: emit decision.done when the git push ask is answered."
+  },
+  {
+   "round": 8,
+   "role": "THEO",
+   "text": "Slots 1-4 closed in bench/r008/w7e85/master; merger copies constitution.md and runs tools/mockup_fix.py on the mockup. Owner: confirm aur.gate stays on."
+  },
+  {
+   "round": 8,
+   "role": "THEO",
+   "text": "Slot 2: merger applies bench/r008/w60bf/CHANGES.txt (read its NOTE: E0042 files collide on cloudd_routes.json). Next: permissions.check defaults now=0.0, so pass a real clock through Adapter.call."
   }
  ]
 }

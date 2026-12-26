@@ -5,4 +5,4 @@ AURORA OS code built by the devtank swarm. Each accepted master is copied here a
 - `aurora_contracts/`: the G2 contracts (job model, events, settings, permissions, adapters) with tests.
 - Run the tests: `sh test.sh` (three drift tests also need `AURORA_CLONES` set to the adopted repositories).
 
-Current master: devtank run 1, entry E0033 (round 6).
+Current master: devtank run 1, entry E0047 (round 8), with the path-escape fix.

@@ -1,0 +1,3 @@
+ERROR tests/test_identity.py - AttributeError: module 'aurora_contracts.ident...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.04s

@@ -1,0 +1,23 @@
+[
+{"event":"worker.started","data":{"id":"mail","name":"Yield Analyst"}},
+{"event":"worker.step","data":{"id":"mail","index":3,"total":8,"label":"Sources gathered and checked"}},
+{"event":"worker.held","data":{"id":"mail","effect":"Send email to supplier"}},
+{"event":"worker.released","data":{"id":"mail"}},
+{"event":"worker.takeover","data":{"id":"mail"}},
+{"event":"worker.handback","data":{"id":"mail"}},
+{"event":"verify.pass","data":{"id":"mail"}},
+{"event":"verify.fail","data":{"id":"mail"}},
+{"event":"worker.done","data":{"id":"mail"}},
+{"event":"record.start","data":{"at":1798248779459}},
+{"event":"record.step","data":{"label":"Opened the supplier portal","index":1}},
+{"event":"record.blocked","data":{"reason":"A password field was skipped","label":"Password"}},
+{"event":"record.stop","data":{"steps":3}},
+{"event":"workflow.created","data":{"id":"wf-demo","name":"Morning yield brief","steps":["Read","Send"]}},
+{"event":"workflow.scheduled","data":{"id":"wf-demo","when":"Weekdays at 07:00","next":null}},
+{"event":"workflow.run","data":{"id":"wf-demo","name":"Morning yield brief"}},
+{"event":"workspace.switch","data":{"name":"Quality","from":"Plant floor","index":1}},
+{"event":"decision.done","data":{"id":"demo","outcome":"approved"}},
+{"event":"work.started","data":{"id":"WO-demo","name":"Demo work order"}},
+{"event":"budget.warn","data":{"id":"WO-2414","used":96,"cap":120}},
+{"event":"policy.block","data":{"id":"mail","rule":"No external email without review"}}
+]

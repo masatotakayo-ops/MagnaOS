@@ -1,0 +1,29 @@
+# Tasks: Admin center: people, roles, permissions, desktops, agents, devices, policies
+
+**Input**: [Design documents](./)
+
+**Prerequisites**: plan.md, spec.md
+
+## Phase 1: Setup (Shared Infrastructure)
+
+- [ ] T001 Create `aurora/services/admincenter/` and import `aurora_contracts.permissions`, `aurora_contracts.settings`, `aurora_contracts.adapters.keycloak`, `aurora_contracts.adapters.buzz`, `aurora_contracts.adapters.agentverse`
+
+## Phase 3: User Story 1 and User Story 2
+
+Tests come first and must fail before the code is written.
+
+- [ ] T002 [US1] Contract test that fails when `aurora_contracts.permissions`, `aurora_contracts.settings`, `aurora_contracts.adapters.keycloak`, `aurora_contracts.adapters.buzz`, `aurora_contracts.adapters.agentverse` is broken, in `tests/contract/test_admincenter.py`
+- [ ] T003 [US1] Implement Admin center: people in `aurora/services/admincenter/`
+- [ ] T004 [US1] Implement Admin center: roles in `aurora/services/admincenter/`
+- [ ] T005 [US1] Implement Admin center: permissions in `aurora/services/admincenter/`
+- [ ] T006 [US1] Implement Admin center: desktops in `aurora/services/admincenter/`
+- [ ] T007 [US1] Implement Admin center: agents in `aurora/services/admincenter/`
+- [ ] T008 [US1] Implement Admin center: devices in `aurora/services/admincenter/`
+- [ ] T009 [US1] Implement Admin center: policies in `aurora/services/admincenter/`
+- [ ] T010 [US1] Close the gap. No manager field (org chart) and no seat licence.
+- [ ] T011 [US2] Contract test that each screen action has an assistant action, in `tests/contract/test_admincenter_ask.py`
+- [ ] T012 [US2] Register the actions of Admin center with the assistant and the gate
+
+## Dependencies & Execution Order
+
+The contracts exist before T001. Story 2 follows story 1.

@@ -1,0 +1,51 @@
+== old contract against the unchanged mockup
+orig_sites.json: 52 sites, 5 refused
+  line 12850: decision.needed lacks ['id']
+  line 14112: decision.done lacks ['id', 'outcome']
+  line 15222: job.created lacks ['id']
+  line 15270: job.created lacks ['id']
+  line 18640: setup.done has the wrong type in ['written']
+== mockup.html equals the spec mockup plus tools/mockup_fix.py
+same
+== empty copy, empty HOME, stripped env
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters        50       4 of 4
+adapters/base              test_adapters        50       2 of 2
+adapters/buzz              test_adapters        50       3 of 3
+adapters/freefall          test_adapters        50       3 of 3
+adapters/hover             test_adapters        50       2 of 2
+adapters/keycloak          test_adapters        50       2 of 2
+adapters/livekit           test_adapters        50       2 of 2
+adapters/livekit_agents    test_adapters        50       1 of 1
+adapters/nemo              test_adapters        50       1 of 1
+adapters/noca              test_adapters        50       2 of 2
+adapters/openshell         test_adapters        50       2 of 2
+adapters/skyfall           test_adapters        50       2 of 2
+adapters/tauri             test_adapters        50       2 of 2
+constitution               test_constitution      1       1 of 1
+events                     test_events          66      14 of 14
+gate                       test_permissions     18       2 of 2
+identity                   test_identity        11       2 of 2
+job                        test_job              9       7 of 7
+permissions                test_permissions     18       6 of 6
+settings                   test_settings        15      10 of 10
+specs                      test_specs            2       1 of 1
+tests passed: 172 of 179; contracts: 19; breaks caught: 71 of 71
+RESULT: PASS
+== drift, with the fixed mockup
+........................................................................ [ 98%]
+.                                                                        [100%]
+73 passed in 0.69s
+== real page
+clicked: {'inbox': True, 'meeting': True, 'approve': True, 'react': True} | page errors: []
+runtime events accepted: 31 of 31, 24 types
+   demo decision.needed {"id": "demo", "title": "Decision due 11:00", "body": "Approve the Line 2 changeover plan?", "source": "toast"}
+   demo decision.done {"id": "demo", "outcome": "approved"}
+   inbox job.created {"id": "WO-2431", "from": "inbox"}
+   meeting job.created {"id": "WO-2432", "from": "meeting"}
+   meeting job.created {"id": "WO-2433", "from": "meeting"}
+   meeting job.created {"id": "WO-2434", "from": "meeting"}
+   meeting job.created {"id": "WO-2435", "from": "meeting"}
+   reaction decision.done {"id": "appr-oven2", "outcome": "approved", "name": "Change the oven 2 setpoint", "by": "reaction"}
+   reaction reaction.add {"group": "Line 3", "index": 0, "kind": "thumb"}
+changed sites not seen: [] | decision.needed with no id: 0

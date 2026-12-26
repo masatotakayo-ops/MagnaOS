@@ -1,3 +1,3 @@
 #!/bin/sh
-# One command: sh test.sh   (needs python3 and pytest)
-cd "$(dirname "$0")" && exec python3 -B -m pytest -q -p no:cacheprovider -rs tests "$@"
+# One command: sh test.sh   (needs Python 3.11+ and pytest). Prints pass counts and breaks caught.
+cd "$(dirname "$0")" && exec python3 -B check.py "$@"

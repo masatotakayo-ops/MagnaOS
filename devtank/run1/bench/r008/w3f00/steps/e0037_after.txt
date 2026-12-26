@@ -1,0 +1,3 @@
+removed: 90 of 90 caught
+reversed: 15 of 15 caught
+broken ev/reuse paths in plans: 0

@@ -1,0 +1,43 @@
+MASTER G2 (cell c005, round 8). Previous master: E0038. Merged in order: E0037, E0040, E0041, E0042.
+
+RUN     python3 -B model.py --hazards                     (from this folder; model.out)
+EMPTY   copy master/ anywhere; sh test.sh                 (empty.out; Python 3.11+ and pytest; run here on 3.13 only)
+DRIFT   in master/: AURORA_CLONES=<clones> AURORA_RUN=<run1> python3 -B -m pytest -q tests   (drift.out; needs node, playwright)
+
+PREDICTS  empty copy: 298 of 306 tests pass, the 8 skipped are drift checks; 19 contracts; 88 of 88 breaks caught.
+          With clones and mockup: 306 passed. 55 of 55 specs. Matrix 10 covered, 30 partial, 15 missing.
+VALID     only for this features.json and matrix (model.py refuses another, exit 3).
+
+LAB CHECKS
+L1 master/constitution.md. MERGER: copy it over bench/spec/constitution.md.
+L2 job, events, settings, permissions, gate, front, and 13 adapter modules, each with a planted break.
+L3 master/specs; 15 missing-row plans carry a Reuse-first decision section (licence file, decision, reason, unread results).
+L4 sh test.sh.
+
+WHERE ENTRIES DISAGREED
+- Reuse decision: E0038 one-line "Adopted in part" against E0037 "Not adopted, still open". E0037 kept: it reads the licence file,
+  follows the matrix sentence, and does not record an adoption nobody decided. tools/candidates.py removed; candidates.json is
+  rebuilt from bench/reuse by tools/reuse_decision.py and drift checked.
+- Payloads: E0038 one shape in events.json against E0040 alternative shapes in payloads.json. One catalog kept (E0038), with
+  E0040's value checks (no NaN or infinity, string lists, object payload only). E0040 was right on optional fields: the running
+  mockup refused 6 shapes under E0038 (record.step, record.blocked, workflow.created, run, scheduled, workspace.switch);
+  those fields are now optional. setup.done written is a number (E0038 said list).
+- Settings lock: E0038 no locks at start against E0041 six company locks read from the running mockup. E0041 kept.
+  E0038's event shape (from, to, src) kept over E0041's value, because the mockup sends it.
+- Identity: E0033 and E0038 HMAC stand-in against E0042 RS256 front. RS256 kept; identity.py removed.
+
+TRUNK OPEN SLOTS CLOSED
+1 AgentVerse adapter: leading space or tilde refused, write_file sends the bytes, and four dangling or outward link layouts are
+  refused over a real socket with 0 requests seen.
+2 RS256 against a pinned key set: wrong key, none, HS256 keyed with the public key, expired, missing role, and a padded
+  signature are refused before any adapter call.
+3 All four misfits: the mockup is wrong. tools/mockup_fix.py corrects 7 places; reaction.add is {id, emoji}; 51 of 51 literal
+  emit sites fit by key, and 42 events of 25 types captured from the running mockup pass the typed check.
+  MERGER: python3 master/tools/mockup_fix.py bench/spec/mockup.html bench/spec/mockup.html
+4 Settings: every setting has a type (choices and range where the mockup has them); get() reads the owning part; a locked part
+  setting is written back or refused; aur.gate cannot be turned off.
+
+NOT PROVEN
+- No live component. Keycloak claim names come from documentation; test keys are 1024-bit. Owning parts are fakes.
+- 24 of 49 event types were not produced by the running mockup capture.
+FOR THE OWNER: aur.gate is shown as a switch in the mockup. The contract holds it on (reversible). Confirm, or say what off means.

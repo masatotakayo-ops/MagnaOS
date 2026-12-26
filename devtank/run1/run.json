@@ -6,8 +6,8 @@
  "mode": "full",
  "cells": 6,
  "gate": 1,
- "round": 7,
- "gate_round": 2,
+ "round": 8,
+ "gate_round": 3,
  "phase": "score",
  "config": {
   "accept_gain_min": 2,
@@ -127,18 +127,33 @@
    "retired": 0,
    "score": 41.7,
    "explore": false
+  },
+  {
+   "round": 7,
+   "gate": "G2",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 5,
+   "rejected": 1,
+   "retired": 3,
+   "score": 100.0,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "71326249b48e2f72",
  "open_questions": [
-  "The event catalog in aurora_contracts (bench/r006/w0b7a/master, data/events.json) lists 49 events, but 42 of them have an empty required list, and the rest name fields without types, so a payload with a wrong type or missing field passes for most events. Give every event, including meeting, message, setting, and setup events, a typed payload (field name and type), and add a test per family that a payload of the wrong type or with a missing field is refused.",
-  "The settings catalog in aurora_contracts (bench/r006/w0b7a/master, data/settings.json) has 92 settings with key, scope, owner, and adminOnly, but none carries a default value, and the lock record lives only in memory rather than in the schema. Add a default for every setting and a lock field to the schema, check each default against the mockup, and add a test that a reset returns the default and that a locked setting refuses a member and accepts an admin change to a new value.",
-  "The L3 plans in bench/r006/w8fc9/specs cite the reuse cache only as a broken path (ev/reuse/<id>.json) and never name a candidate. For the features the gap matrix marks missing (for example calendar, inbox, artifacts, orgchart), read bench/reuse/<id>.json and write into each plan the best candidate project found, its licence, and the plain reason it was adopted or rejected, then make l3check.py fail a missing-row plan that lacks this.",
-  "Every adapter in aurora_contracts is tested against a fake transport only. Stand up a small mock of AgentVerse cloudd (HTTP, standard library) that serves real route paths from the pinned source, drive the AgentVerse adapter against it over a socket, and save output showing a call with no signed-in caller, a call with a forged token, and a Viewer calling a write route are each refused before the mock sees a request, while an Owner read succeeds."
+  "The merged AgentVerse file adapter still accepts a path with a leading space or a leading tilde (' /etc/cron.d/x', '~/.claude/settings.json'), and write_file sends a JSON object with a content key instead of the file bytes cloudd stores. Bring the fix into the merged package: validate each argument after the component's own rewriting, send the wire bytes cloudd expects, and add tests that fail on the current merged adapter.",
+  "The sign-in front verifies HMAC tokens, but the plan relies on Keycloak, which signs with RS256 and publishes keys by JWKS. Replace or extend the identity contract so the Principal is built only from an RS256 token checked against a pinned key set, with tests for a wrong key, a wrong algorithm (including none and HS256 with the public key), an expired token, and a missing role, each refused before any adapter call.",
+  "Four mockup emit calls cannot fit the event contract (job.created twice with no id, decision.needed from a toast with no id, decision.done by reaction with no id or outcome), and reaction.add has no fields at all. Decide for each whether the contract or the mockup is wrong, give reaction.add a typed payload, and add a test that runs every mockup emit site through the payload check with zero exceptions left.",
+  "The settings service returns AURORA's last write instead of reading the owning part, does not type check values against the default, and the safety gate ignores the aur.gate setting. Give each setting a value type, refuse a wrong-typed value in a test, make get() read through the owning part's writer interface with a fake that can disagree, and decide and test what the gate does when aur.gate is off."
  ],
  "gate_fails": 0,
- "next_id": 43,
+ "next_id": 49,
  "lab": {
   "G1": [
    {
@@ -224,29 +239,26 @@
   }
  ],
  "late": [],
- "deferred_at": 2,
- "deferred_why": "The master must carry every evidence file it cites inside its own folder, and every covered row must have a command a checker can rerun from the bench clones that prints proof; downgrade any row that cannot be proven. Also cite the reuse-first cache in run1/bench/reuse for every missing row and say which candidate, if any, could deliver it.",
- "handover_round": 3,
- "handovers": 1,
- "lead_master": "E0038",
+ "deferred_at": 7,
+ "deferred_why": "Merge E0042's path-escape fix into the master: the AgentVerse file adapter must refuse any write that resolves outside the project, including through a dangling symlink, with a test against a real socket; also reconcile the three mockup event call sites that disagree with the typed payloads. Submit it as MASTER.",
+ "handover_round": 8,
+ "handovers": 2,
+ "lead_master": "E0047",
  "_round_problems": [
-  "4 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+  "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
  ],
  "_settle": {
   "accepted": [
-   "E0037",
-   "E0038",
-   "E0040",
-   "E0041",
-   "E0042"
+   "E0043",
+   "E0044",
+   "E0045",
+   "E0046",
+   "E0047",
+   "E0048"
   ],
-  "rejected": [
-   "E0039"
-  ],
+  "rejected": [],
   "killed": [
-   "E0033",
-   "E0034",
-   "E0032"
+   "E0038"
   ],
   "pruned": []
  }

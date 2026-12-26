@@ -1,0 +1,10 @@
+runtime events accepted: 15 of 24, 22 distinct types
+decision.needed lacks ['id']
+record.blocked lacks ['label']
+record.start lacks ['at']
+record.step lacks ['index']
+record.stop lacks ['steps']
+workflow.created lacks ['steps']
+workflow.run lacks ['name']
+workflow.scheduled lacks ['next']
+workspace.switch lacks ['from', 'index']

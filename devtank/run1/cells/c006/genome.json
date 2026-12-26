@@ -1,18 +1,18 @@
 [
  {
-  "line": "A gate rule names every path to an effect, and checks the argument as the component will rewrite it (trim, ~), not as sent.",
-  "from": "E0019"
+  "line": "An identity gate names every path to an effect (call and approval), and takes the Principal from verified bytes only, never the caller.",
+  "from": "E0042"
  },
  {
-  "line": "Run new tests on the old version, expect failures, and report which are real gaps.",
+  "line": "Run new refusal cases on the previous check, not the oldest one, and report which gaps are real and who can reach them.",
   "from": "E0030"
  },
  {
-  "line": "Open every cited line with a test.",
-  "from": "E0026"
+  "line": "A test named for an attack must perform it: HS256 confusion needs an HMAC keyed with the public key, not a relabelled header.",
+  "from": "E0042"
  },
  {
-  "line": "State beside each result what was run, read, or never called.",
-  "from": "E0008"
+  "line": "State beside each result what was run, documented, or never called; try the repair against the other repair due for merge.",
+  "from": "E0038"
  }
 ]

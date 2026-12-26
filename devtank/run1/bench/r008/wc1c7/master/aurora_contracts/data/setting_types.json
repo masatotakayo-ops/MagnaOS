@@ -1,0 +1,490 @@
+{
+ "agent.desktop.mac": {
+  "kind": "choice",
+  "of": [
+   "Freefall",
+   "Skyfall"
+  ]
+ },
+ "agents.trust.max": {
+  "kind": "choice",
+  "of": [
+   "Propose",
+   "Act with review",
+   "Act and report"
+  ]
+ },
+ "app.graf.ref": {
+  "kind": "choice",
+  "of": [
+   "10 s",
+   "30 s",
+   "1 min",
+   "5 min"
+  ]
+ },
+ "app.inv.tol": {
+  "kind": "range",
+  "min": 0,
+  "max": 5,
+  "step": 0.5
+ },
+ "app.nc.sync": {
+  "kind": "bool"
+ },
+ "app.shift.time": {
+  "kind": "choice",
+  "of": [
+   "05:45",
+   "06:00",
+   "06:15"
+  ]
+ },
+ "app.vs.ext": {
+  "kind": "bool"
+ },
+ "app.yield.thr": {
+  "kind": "range",
+  "min": 85,
+  "max": 99,
+  "step": 0.5
+ },
+ "aur.autonomy": {
+  "kind": "choice",
+  "of": [
+   "Propose",
+   "Act with review",
+   "Act and report"
+  ]
+ },
+ "aur.budget": {
+  "kind": "range",
+  "min": 10,
+  "max": 500,
+  "step": 10
+ },
+ "aur.earn": {
+  "kind": "bool"
+ },
+ "aur.evolve": {
+  "kind": "bool"
+ },
+ "aur.evrun": {
+  "kind": "choice",
+  "of": [
+   "Nightly",
+   "Weekly",
+   "Only when I ask"
+  ]
+ },
+ "aur.gate": {
+  "kind": "fixed",
+  "value": true
+ },
+ "aur.learn": {
+  "kind": "bool"
+ },
+ "aur.maxag": {
+  "kind": "range",
+  "min": 1,
+  "max": 24,
+  "step": 1
+ },
+ "aur.model": {
+  "kind": "choice",
+  "of": [
+   "gpt-oss-120b",
+   "qwen3-235b",
+   "llama-3.3-70b",
+   "nemotron-super"
+  ]
+ },
+ "aur.quar": {
+  "kind": "choice",
+  "of": [
+   1,
+   3,
+   5
+  ]
+ },
+ "aur.review": {
+  "kind": "bool"
+ },
+ "aur.taint": {
+  "kind": "bool"
+ },
+ "aur.warn": {
+  "kind": "range",
+  "min": 50,
+  "max": 95,
+  "step": 5
+ },
+ "comm.cal": {
+  "kind": "choice",
+  "of": [
+   "Outlook",
+   "Google",
+   "Both"
+  ]
+ },
+ "comm.captions": {
+  "kind": "bool"
+ },
+ "comm.consent": {
+  "kind": "choice",
+  "of": [
+   "Ask everyone each time",
+   "Ask the host only"
+  ]
+ },
+ "comm.focus": {
+  "kind": "bool"
+ },
+ "comm.notes": {
+  "kind": "bool"
+ },
+ "comm.sort": {
+  "kind": "bool"
+ },
+ "comm.teams": {
+  "kind": "bool"
+ },
+ "comm.webex": {
+  "kind": "bool"
+ },
+ "comm.zoom": {
+  "kind": "bool"
+ },
+ "desk.finance.agents": {
+  "kind": "text"
+ },
+ "desk.finance.clear": {
+  "kind": "choice",
+  "of": [
+   "Internal",
+   "Confidential",
+   "Restricted"
+  ]
+ },
+ "desk.finance.cloud": {
+  "kind": "choice",
+  "of": [
+   "local",
+   "cloud"
+  ]
+ },
+ "desk.personal.agents": {
+  "kind": "text"
+ },
+ "desk.personal.clear": {
+  "kind": "choice",
+  "of": [
+   "Internal",
+   "Confidential",
+   "Restricted"
+  ]
+ },
+ "desk.personal.cloud": {
+  "kind": "choice",
+  "of": [
+   "local",
+   "cloud"
+  ]
+ },
+ "desk.plant.agents": {
+  "kind": "text"
+ },
+ "desk.plant.clear": {
+  "kind": "choice",
+  "of": [
+   "Internal",
+   "Confidential",
+   "Restricted"
+  ]
+ },
+ "desk.plant.cloud": {
+  "kind": "choice",
+  "of": [
+   "local",
+   "cloud"
+  ]
+ },
+ "me.amb": {
+  "kind": "bool"
+ },
+ "me.captions": {
+  "kind": "bool"
+ },
+ "me.contrast": {
+  "kind": "bool"
+ },
+ "me.email": {
+  "kind": "text"
+ },
+ "me.lang": {
+  "kind": "choice",
+  "of": [
+   "en",
+   "ru",
+   "uk",
+   "es",
+   "ar"
+  ]
+ },
+ "me.mode": {
+  "kind": "choice",
+  "of": [
+   "simple",
+   "pro"
+  ]
+ },
+ "me.motion": {
+  "kind": "bool"
+ },
+ "me.name": {
+  "kind": "text"
+ },
+ "me.nbanners": {
+  "kind": "bool"
+ },
+ "me.ndigest": {
+  "kind": "choice",
+  "of": [
+   "Off",
+   "07:00",
+   "08:00",
+   "09:00"
+  ]
+ },
+ "me.npush": {
+  "kind": "bool"
+ },
+ "me.passkey": {
+  "kind": "bool"
+ },
+ "me.quiet": {
+  "kind": "bool"
+ },
+ "me.quietFrom": {
+  "kind": "minutes"
+ },
+ "me.quietTo": {
+  "kind": "minutes"
+ },
+ "me.region": {
+  "kind": "choice",
+  "of": [
+   "iso",
+   "us",
+   "eu"
+  ]
+ },
+ "me.sky": {
+  "kind": "choice",
+  "of": [
+   "auto",
+   "dawn",
+   "day",
+   "dusk",
+   "night"
+  ]
+ },
+ "me.sound": {
+  "kind": "bool"
+ },
+ "me.ss": {
+  "kind": "bool"
+ },
+ "me.ssmin": {
+  "kind": "choice",
+  "of": [
+   3,
+   10,
+   30
+  ]
+ },
+ "me.text": {
+  "kind": "choice",
+  "of": [
+   "Default",
+   "Large",
+   "Larger"
+  ]
+ },
+ "me.theme": {
+  "kind": "choice",
+  "of": [
+   "humain",
+   "ksa",
+   "taiwan",
+   "japan",
+   "uae",
+   "qatar",
+   "france",
+   "germany",
+   "malaysia",
+   "singapore",
+   "magna",
+   "signature"
+  ]
+ },
+ "me.vhold": {
+  "kind": "bool"
+ },
+ "me.vlocal": {
+  "kind": "bool"
+ },
+ "me.voice": {
+  "kind": "choice",
+  "of": [
+   "Aria",
+   "Noor",
+   "Kai",
+   "Lumen"
+  ]
+ },
+ "me.vread": {
+  "kind": "bool"
+ },
+ "models.cloud": {
+  "kind": "choice",
+  "of": [
+   "Unclassified work only",
+   "Off"
+  ]
+ },
+ "net.private": {
+  "kind": "bool"
+ },
+ "priv.export": {
+  "kind": "bool"
+ },
+ "priv.label": {
+  "kind": "choice",
+  "of": [
+   "Unclassified",
+   "Internal",
+   "Confidential"
+  ]
+ },
+ "priv.ledger": {
+  "kind": "bool"
+ },
+ "priv.mail": {
+  "kind": "bool"
+ },
+ "priv.retention": {
+  "kind": "choice",
+  "of": [
+   "90 days",
+   "1 year",
+   "2 years",
+   "Forever"
+  ]
+ },
+ "priv.usage": {
+  "kind": "bool"
+ },
+ "share.guests": {
+  "kind": "bool"
+ },
+ "signin.passkey": {
+  "kind": "bool"
+ },
+ "sys.airgap": {
+  "kind": "bool"
+ },
+ "sys.bk": {
+  "kind": "choice",
+  "of": [
+   "Hourly",
+   "Every 6 hours",
+   "Daily"
+  ]
+ },
+ "sys.bkkeep": {
+  "kind": "range",
+  "min": 7,
+  "max": 90,
+  "step": 1
+ },
+ "sys.cloudgate": {
+  "kind": "bool"
+ },
+ "sys.dagent": {
+  "kind": "choice",
+  "of": [
+   "freefall",
+   "skyfall"
+  ]
+ },
+ "sys.dmode": {
+  "kind": "choice",
+  "of": [
+   "watch",
+   "drive"
+  ]
+ },
+ "sys.engine": {
+  "kind": "choice",
+  "of": [
+   "gpt-oss-120b",
+   "qwen3-235b",
+   "llama-3.3-70b"
+  ]
+ },
+ "sys.exit": {
+  "kind": "choice",
+  "of": [
+   "None",
+   "The server",
+   "Office router"
+  ]
+ },
+ "sys.magicdns": {
+  "kind": "bool"
+ },
+ "sys.skymodel": {
+  "kind": "choice",
+  "of": [
+   "qwen3-8b",
+   "llama-3.2-3b"
+  ]
+ },
+ "sys.sso": {
+  "kind": "choice",
+  "of": [
+   "Entra ID",
+   "Active Directory",
+   "Google",
+   "Email and passkey"
+  ]
+ },
+ "sys.upchan": {
+  "kind": "choice",
+  "of": [
+   "Stable",
+   "Preview"
+  ]
+ },
+ "sys.upnight": {
+  "kind": "bool"
+ },
+ "sys.workers": {
+  "kind": "bool"
+ },
+ "updates.auto": {
+  "kind": "bool"
+ },
+ "ws.guests": {
+  "kind": "bool"
+ },
+ "ws.lang": {
+  "kind": "choice",
+  "of": [
+   "English",
+   "Arabic",
+   "Spanish"
+  ]
+ }
+}

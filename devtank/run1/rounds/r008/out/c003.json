@@ -1,0 +1,28 @@
+{
+ "cell": "c003",
+ "round": 8,
+ "role": "EXP",
+ "genome": [
+  {"line": "Ask the running mockup for each setting's value, type, and choices; the source omits them for bound settings.", "from": "E0033"},
+  {"line": "Break each new contract line on purpose; a surviving mutant may be equivalent on one base and a real guard on another.", "from": "E0033"},
+  {"line": "Generated catalogs need a generator with a --check mode, or nothing notices drift.", "from": "E0033"},
+  {"line": "Old tests that write junk values (\"a\" into a toggle) show a missing type rule; fix the data, not the rule.", "from": "E0033"},
+  {"line": "Append a repair as one subclass block, then run it on every competing version of the file before claiming it applies.", "from": "E0040"}
+ ],
+ "read": ["E0038", "E0041", "E0033"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Typed, read-through settings: wrong values refused 92 of 92",
+   "statement": "A repair to the E0038 settings contract (one appended block plus 92 value types read from the running mockup) raises wrong-typed refusals from 0 to 92 of 92, makes get() answer for the 21 part-held settings from the part (never a copy, and reports a part that ignores a lock), refuses undo over an outside change, and fixes aur.gate on (constitution III; owner to confirm). On an empty copy the suite gives 174 passed and 5 drift checks skipped with 86 of 86 breaks caught (179 passed with clones); only fake parts were used.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/wc1c7/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r008/wc1c7/run.sh (about 1 minute); changed files in bench/r008/wc1c7/CHANGES.txt; types: node master/tools/dump_types.js /home/user/MagnaOS/devtank/run1/bench/spec --check. Limits: no live part; a part written by a plain function gets no person id; setting.changed 'from' is still AURORA's last write; e0041.out shows the same block on E0041's settings.py passes the probe but 4 of its old tests need typed values or readable fake parts."
+   },
+   "builds_on": ["E0038", "E0041"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 4 done: merger applies bench/r008/wc1c7/CHANGES.txt. If E0041 settings merge first, append block.py and retype 4 old tests. DECISION: confirm aur.gate fixed on."
+}

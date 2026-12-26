@@ -1,19 +1,23 @@
 [
  {
-  "line": "Prove tests from a throwaway copy with an empty HOME and stripped env, never only where written.",
-  "from": "E0022"
+  "line": "Evaluate every emit site's payload with types, not only key names: it found setup.done written declared list but sent int.",
+  "from": "E0040"
+ },
+ {
+  "line": "Drive the real page by clicks: calling a global from outside can reach a stale function and prove nothing.",
+  "from": "E0040"
+ },
+ {
+  "line": "Test the generic dispatcher's table too; a literal-site scan misses it (8 of 21 demo payloads refused).",
+  "from": "E0040"
  },
  {
   "line": "Test fixtures are written by hand, not derived from the schema under test, or a loosened schema passes.",
   "from": "E0034"
  },
  {
-  "line": "Plant a break per field (loosen type, drop, make optional) by script, not a few hand-picked mutants.",
-  "from": "E0016"
- },
- {
-  "line": "A catalog with names but no types is a gap: count how many bad inputs the old code accepts, then the new.",
-  "from": "E0033"
+  "line": "Prove tests from a throwaway copy with an empty HOME and stripped env, never only where written.",
+  "from": "E0022"
  },
  {
   "line": "Check a new contract against what the mockup really emits, at call sites and at runtime.",

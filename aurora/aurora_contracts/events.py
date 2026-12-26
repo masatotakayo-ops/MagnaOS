@@ -9,6 +9,44 @@ FIELDS = ("seq", "type", "ts", "actor", "desktop", "job", "data", "prev", "sig")
 class BadEvent(Exception):
     pass
 
+TYPES = {"str": (str,), "int": (int,), "num": (int, float), "bool": (bool,), "strs": (list,),
+         "obj": (dict,), "scalar": (str, int, float, bool)}
+
+def _json(value):
+    try:
+        json.dumps(value, allow_nan=False)      # no NaN, no infinity, nothing a client cannot read
+    except (TypeError, ValueError):
+        return False
+    return True
+
+def _fits(value, spec):
+    spec = spec.rstrip("?")
+    if spec.endswith("|null"):
+        if value is None:
+            return True
+        spec = spec[:-5]
+    if isinstance(value, bool) and spec in ("int", "num"):
+        return False
+    if spec == "strs" and not (isinstance(value, list) and all(isinstance(x, str) for x in value)):
+        return False
+    return isinstance(value, TYPES[spec]) and _json(value)
+
+def check_payload(event_type, data):
+    """Raise BadEvent unless data has every required field, no unknown field, and the right types."""
+    spec = CATALOG.get(event_type)
+    if spec is None:
+        raise BadEvent("not in the event contract: %s" % event_type)
+    fields = spec["fields"]
+    missing = [k for k in spec["required"] if k not in data]
+    if missing:
+        raise BadEvent("%s lacks %s" % (event_type, missing))
+    unknown = sorted(k for k in data if k not in fields)
+    if unknown:
+        raise BadEvent("%s has no field %s" % (event_type, unknown))
+    wrong = sorted(k for k, v in data.items() if not _fits(v, fields[k]))
+    if wrong:
+        raise BadEvent("%s has the wrong type in %s" % (event_type, wrong))
+
 def plays(event_type, quiet=False):
     """The sound to play, or None. Quiet hours mute all but decision.needed."""
     s = CATALOG[event_type]["sound"]
@@ -23,13 +61,10 @@ class Ledger:
         self.sign, self.verify, self.events = sign, verify, []
 
     def emit(self, event_type, actor, desktop, job=None, data=None, ts=0.0):
-        spec = CATALOG.get(event_type)
-        if spec is None:
-            raise BadEvent("not in the event contract: %s" % event_type)
-        data = data or {}
-        missing = [k for k in spec["required"] if k not in data]
-        if missing:
-            raise BadEvent("%s lacks %s" % (event_type, missing))
+        data = {} if data is None else data
+        if not isinstance(data, dict):
+            raise BadEvent("%s payload is not an object" % event_type)
+        check_payload(event_type, data)
         if not actor:
             raise BadEvent("every event names who acted")
         e = {"seq": len(self.events), "type": event_type, "ts": ts, "actor": actor,

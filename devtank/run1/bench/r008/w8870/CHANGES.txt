@@ -1,0 +1,12 @@
+aurora_contracts/data/events.json : job.created, reaction.add, written
+tools/build_data.py : same three shapes
+tools/mockup_fix.py : added, mockup edits
+tools/mockup_sites.py : added, lists sites
+tools/sample_sites.js : added, evaluates payloads
+tests/mockup_sites.json : added, 52 sites
+tests/mockup_demo.json : added, 21 demos
+tests/mockup_emits.json : regenerated, fixed mockup
+tests/test_events.py : no-exception tests, PIN
+tests/test_drift.py : two drift checks
+breaks.py : four new breaks
+AFTER MERGE (outside master): python3 tools/mockup_fix.py <run>/bench/spec/mockup.html  (required, else drift checks fail)

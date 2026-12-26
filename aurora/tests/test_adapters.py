@@ -221,3 +221,31 @@ def test_signed_out_caller_is_refused_before_any_check(ledger):
     ad, _ = av(ledger)
     with pytest.raises(perm.Refused, match="not signed in"):
         ad.call(None, "read_file", "plant", {"name": "p", "path": "../x"})
+
+def test_nemo_screening_fails_closed():
+    from aurora_contracts.adapters.nemo import screen
+    assert screen("hi", lambda t: True) == "hi"
+    for rail in (lambda t: False, lambda t: "yes", lambda t: 1 / 0):
+        with pytest.raises(perm.Refused):
+            screen("hi", rail)
+
+def test_livekit_agents_blocked_package():
+    from aurora_contracts.adapters.livekit_agents import check_packages
+    assert check_packages(["livekit-agents"]) == ["livekit-agents"]
+    with pytest.raises(perm.Refused):
+        check_packages(["LiveKit_Local_Inference"])
+
+@pytest.mark.parametrize("path", [" /etc/passwd", "~", "~/.claude/settings.json", " ~/x", "a.txt "])
+def test_agentverse_refuses_a_path_agentd_would_rewrite(path, g, ledger, owner, tmp_path):
+    from aurora_contracts.adapters import AgentVerse
+    ad = AgentVerse(lambda req: req, g, ledger, lambda n: str(tmp_path))
+    with pytest.raises(perm.Refused):
+        ad.call(owner, "write_file", "plant", {"name": "p", "path": path, "content": "x"})
+
+def test_agentverse_sends_the_file_bytes_not_a_json_object(g, ledger, owner, tmp_path):
+    from aurora_contracts.adapters import AgentVerse
+    ad = AgentVerse(lambda req: req, g, ledger, lambda n: str(tmp_path))
+    sent = ad.call(owner, "write_file", "plant", {"name": "p", "path": "a.txt", "content": "hi\n"})
+    assert sent["body"] == b"hi\n"
+    with pytest.raises(perm.Refused):
+        ad.call(owner, "write_file", "plant", {"name": "p", "path": "a.txt", "content": {"a": 1}})

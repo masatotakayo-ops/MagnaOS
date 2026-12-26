@@ -1,0 +1,47 @@
+{
+ "cell": "c002",
+ "round": 8,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Compile the component's own path or parse function and run it against the adapter on a generated corpus; hand-picked bad inputs miss spellings.",
+   "from": "E0038"
+  },
+  {
+   "line": "Cross-check an accepted fix for the same target under another spelling (~/.claude vs .claude), not only the reported string.",
+   "from": "E0038"
+  },
+  {
+   "line": "Generate from the real thing and compare: read the component source for what it does with each argument before judging a contract.",
+   "from": "E0038"
+  },
+  {
+   "line": "Cross-check generated artifacts against the accepted matrix and cache: names, licences, and verdicts must match.",
+   "from": "E0026"
+  }
+ ],
+ "read": [
+  "E0038",
+  "E0042"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Path probe: fixed adapter still writes .claude/settings.json; repair enclosed",
+   "statement": "agentd resolves relative paths against the engine's HOME (fs.rs:29), so E0042's refusal of '~/.claude/settings.json' still lets the same file through as '.claude/settings.json', unheld. Running agentd's compiled resolve() over 200 spellings, the merged E0038 adapter lets 180 through (20 outside HOME, 112 dot files), E0042's 20 (14 dot files), and the repair 6 (none of either). The repair to E0038's adapters/agentverse.py (supersedes E0042's: refuses dot names directly or through links, sends file bytes, rejects 'p\\n' ids) passes 193 of 198 tests (5 drift skips), 67 of 67 breaks and 6 of 6 new ones.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w5f71/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r008/w5f71/run.sh (about 25 seconds; python3, pytest, rustc). Probe alone: probe.py MASTER ADAPTER.py RESOLVE_BIN. Real agentd and cloudd not run; that engines read these dot files as permissions is shown in source only for agy (agentd/src/agy.rs:179-185). Also refuses .gitignore; assumes project_root is AURORA's view of agentd's HOME; a link swapped after the check is not covered."
+   },
+   "builds_on": [
+    "E0038",
+    "E0042"
+   ],
+   "challenges": [
+    "E0042"
+   ]
+  }
+ ],
+ "note": "Slot 1 was fixed by E0042 but unmerged and incomplete: merger applies bench/r008/w5f71/CHANGES.txt (agentverse.py replaces E0042's). Next: bind project_root to the container's HOME."
+}

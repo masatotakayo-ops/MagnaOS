@@ -1,0 +1,92 @@
+{
+ "admincenter": {
+  "licence": "MIT",
+  "reason": "a second user stack beside Keycloak.",
+  "repo": "hasinhayder/tyro-dashboard",
+  "verdict": "Rejected"
+ },
+ "artifacts": {
+  "licence": "Apache-2.0",
+  "reason": "versioned text documents only, no sheets, decks, or media.",
+  "repo": "ether/etherpad",
+  "verdict": "Adopted in part"
+ },
+ "autonomy": {
+  "licence": "Apache-2.0",
+  "reason": "allow, deny, one-time approval policy for agent tool calls; earned trust levels not seen in its README.",
+  "repo": "openguardrails/openguardrails",
+  "verdict": "Adopted in part"
+ },
+ "calendar": {
+  "licence": "MIT",
+  "reason": "CalDAV client library; no Outlook or find-a-time.",
+  "repo": "natelindev/tsdav",
+  "verdict": "Adopted in part"
+ },
+ "desktops": {
+  "licence": "MIT",
+  "reason": "unrelated search hit (feedback MCP server).",
+  "repo": "Minidoracat/mcp-feedback-enhanced",
+  "verdict": "Rejected"
+ },
+ "events": {
+  "licence": "MIT",
+  "reason": "plugin for another tool.",
+  "repo": "mohak34/opencode-notifier",
+  "verdict": "Rejected"
+ },
+ "fidelity": {
+  "licence": "Apache-2.0",
+  "reason": "compares screenshots with the mockup; builds no interface.",
+  "repo": "americanexpress/jest-image-snapshot",
+  "verdict": "Adopted as test aid only"
+ },
+ "inbox": {
+  "licence": "MIT",
+  "reason": "IMAP and Gmail read, triage, send by CLI and MCP; mail only, no Teams, Zoom, Webex, or Buzz merge.",
+  "repo": "leeguooooo/mail-use",
+  "verdict": "Adopted in part"
+ },
+ "integrations": {
+  "licence": "Apache-2.0",
+  "reason": "meeting bots and transcripts for Teams and Zoom (and Meet); Webex only as a link keyword; no chat or mail.",
+  "repo": "Vexa-ai/vexa",
+  "verdict": "Adopted in part"
+ },
+ "opcap": {
+  "licence": "MIT",
+  "reason": "drives apps on devices; no capability cards or score.",
+  "repo": "callstack/agent-device",
+  "verdict": "Adopted in part"
+ },
+ "operability": {
+  "licence": "MIT",
+  "reason": "Android shortcuts app.",
+  "repo": "gonzaroman/acornix",
+  "verdict": "Rejected"
+ },
+ "orgchart": {
+  "licence": "Apache-2.0",
+  "reason": "a Splunk dashboard demo.",
+  "repo": "whackyhack/Splunk-org-chart",
+  "verdict": "Rejected"
+ },
+ "scapes": {
+  "licence": "MIT",
+  "reason": "Wayland wallpaper daemon, not usable in the web or Tauri client.",
+  "repo": "programmersd21/wallr",
+  "verdict": "Rejected"
+ },
+ "settings": {
+  "licence": "BSD-3-Clause",
+  "reason": "a feature flag and remote config service, not a settings store: rejected for the whole feature.",
+  "repo": "Flagsmith/flagsmith",
+  "verdict": "Rejected"
+ },
+ "workspace": {
+  "licence": "Apache-2.0",
+  "reason": "a multi-tenant data platform.",
+  "repo": "egret-data/platform",
+  "verdict": "Rejected"
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "admincenter": {
+  "licence": "MIT",
+  "licence_file": "bench/reuse/repos/hasinhayder__tyro-dashboard/LICENSE",
+  "reason": "no: a second user stack beside Keycloak.",
+  "repo": "hasinhayder/tyro-dashboard",
+  "unread": [
+   "mmtaee/ocserv-dashboard",
+   "zexahq/better-auth-starter",
+   "LandmineHQ/duckai-cpa",
+   "ZerosAndOnesLLC/rIDM"
+  ],
+  "verdict": "no"
+ },
+ "artifacts": {
+  "licence": "Apache-2.0",
+  "licence_file": "bench/reuse/repos/ether__etherpad/LICENSE",
+  "reason": "partial: versioned text documents only, no sheets, decks, or media.",
+  "repo": "ether/etherpad",
+  "unread": [
+   "suitenumerique/docs",
+   "nyblnet/bento",
+   "docs-plus/docs.plus"
+  ],
+  "verdict": "partial"
+ },
+ "autonomy": {
+  "licence": "Apache-2.0",
+  "licence_file": "bench/reuse/repos/openguardrails__openguardrails/LICENSE",
+  "reason": "partial: allow, deny, one-time approval policy for agent tool calls; earned trust levels not seen in its README.",
+  "repo": "openguardrails/openguardrails",
+  "unread": [
+   "Govcraft/emergent",
+   "mwolff44/pi-secured-setup",
+   "NVIDIA/Nomos",
+   "MasuRii/pi-permission-system",
+   "Garrus800-stack/genesis-agent",
+   "AAI-Society/vsla",
+   "aashish254/agentvault"
+  ],
+  "verdict": "partial"
+ },
+ "calendar": {
+  "licence": "MIT",
+  "licence_file": "bench/reuse/repos/natelindev__tsdav/LICENSE",
+  "reason": "partial: CalDAV client library; no Outlook or find-a-time.",
+  "repo": "natelindev/tsdav",
+  "unread": [
+   "bergercookie/syncall",
+   "smanookian/calinator",
+   "DouglasdeMoura/chroncal",
+   "eigen-is/eigen",
+   "promaaa/sync-calendar-omarchy"
+  ],
+  "verdict": "partial"
+ },
+ "desktops": {
+  "licence": "MIT",
+  "licence_file": "bench/reuse/repos/Minidoracat__mcp-feedback-enhanced/LICENSE",
+  "reason": "no: unrelated search hit (feedback MCP server).",
+  "repo": "Minidoracat/mcp-feedback-enhanced",
+  "unread": [
+   "LikhithSP/MacOS-Web-Simulator",
+   "zoom/skills",
+   "cevheri/flutter-bloc-advanced",
+   "shamisen-dev/gemini-mcp-hub",
+   "LovesWorking/react-query-external-sync"
+  ],
+  "verdict": "no"
+ },
+ "events": {
+  "licence": "MIT",
+  "licence_file": "bench/reuse/repos/mohak34__opencode-notifier/LICENSE",
+  "reason": "no: plugin for another tool.",
+  "repo": "mohak34/opencode-notifier",
+  "unread": [
+   "wyattjoh/claude-code-notification",
+   "Melinda-Mel/qq-chime-skill",
+   "Laplace-bit/dsh-bell-notify",
+   "Ninju153311/soundcloud-api-ts-next",
+   "RonitSachdev/ccnudge"
+  ],
+  "verdict": "no"
+ },
+ "fidelity": {
+  "licence": "Apache-2.0",
+  "licence_file": "bench/reuse/repos/americanexpress__jest-image-snapshot/LICENSE.txt",
+  "reason": "test aid only: compares screenshots with the mockup; builds no interface.",
+  "repo": "americanexpress/jest-image-snapshot",
+  "unread": [
+   "reg-viz/reg-suit",
+   "cypress-visual-regression/cypress-visual-regression",
+   "oblador/loki",
+   "reg-viz/reg-cli",
+   "Visual-Regression-Tracker/Visual-Regression-Tracker",
+   "samihalawa/visual-ui-debug-agent-mcp",
+   "snap-diff/snap_diff-capybara"
+  ],
+  "verdict": "test aid only"
+ },
+ "inbox": {
+  "licence": "MIT",
+  "licence_file": "bench/reuse/repos/leeguooooo__mail-use/LICENSE",
+  "reason": "partial: IMAP and Gmail read, triage, send by CLI and MCP; mail only, no Teams, Zoom, Webex, or Buzz merge.",
+  "repo": "leeguooooo/mail-use",
+  "unread": [
+   "fazlerocks/jevmail",
+   "Rajat25022005/Intelligent-Mail-Assistant",
+   "Ha22yX/auto-email-system",
+   "AgriciDaniel/claude-email",
+   "Airmail/airmail-mcp",
+   "U-C4N/Thunderbird-MCP"
+  ],
+  "verdict": "partial"
+ },
+ "integrations": {
+  "licence": "Apache-2.0",
+  "licence_file": "bench/reuse/repos/Vexa-ai__vexa/LICENSE",
+  "reason": "partial: meeting bots and transcripts for Teams and Zoom (and Meet); Webex only as a link keyword; no chat or mail.",
+  "repo": "Vexa-ai/vexa",
+  "unread": [
+   "CopilotKit/OpenTag",
+   "microsoft/Agents",
+   "microsoft/teams-sdk",
+   "screenappai/meeting-bot",
+   "zoom/arlo",
+   "voximir-p/zoom-flooder-bot"
+  ],
+  "verdict": "partial"
+ },
+ "opcap": {
+  "licence": "MIT",
+  "licence_file": "bench/reuse/repos/callstack__agent-device/LICENSE",
+  "reason": "partial at most: drives apps on devices; no capability cards or score.",
+  "repo": "callstack/agent-device",
+  "unread": [
+   "alfredfrancis/ai-chatbot-framework",
+   "openai/openai-cua-sample-app",
+   "AMAP-ML/LongHorizon-Harness",
+   "jamesstringer90/appsandbox",
+   "iffiX/neutrino",
+   "alchaincyf/huashu-mac-use",
+   "myco-ai/myco"
+  ],
+  "verdict": "partial"
+ },
+ "operability": {
+  "licence": "MIT",
+  "licence_file": "bench/reuse/repos/gonzaroman__acornix/LICENSE",
+  "reason": "no: Android shortcuts app.",
+  "repo": "gonzaroman/acornix",
+  "unread": [
+   "fdaneluzzi/voice-assist-improver",
+   "UnifiedOblivion/Vellum",
+   "sandraschi/resonite-mcp",
+   "watscho/chat-gpt-telegram-bot",
+   "nemesismr008/JARVIS-AI-Android"
+  ],
+  "verdict": "no"
+ },
+ "orgchart": {
+  "licence": "Apache-2.0",
+  "licence_file": "bench/reuse/repos/whackyhack__Splunk-org-chart/LICENSE",
+  "reason": "no: a Splunk dashboard demo.",
+  "repo": "whackyhack/Splunk-org-chart",
+  "unread": [],
+  "verdict": "no"
+ },
+ "scapes": {
+  "licence": "MIT",
+  "licence_file": "bench/reuse/repos/programmersd21__wallr/LICENSE",
+  "reason": "no: Wayland wallpaper daemon, not usable in the web or Tauri client.",
+  "repo": "programmersd21/wallr",
+  "unread": [
+   "championkazekagemold/wallpaper-engine-free",
+   "isshiki-works/wallpaper-engine-baker",
+   "WallpaperEngineLover/we_manager",
+   "NOOB-3301/LiveWallpaper"
+  ],
+  "verdict": "no"
+ },
+ "settings": {
+  "licence": "BSD-3-Clause",
+  "licence_file": "bench/reuse/repos/Flagsmith__flagsmith/LICENSE.md",
+  "reason": "no for the whole feature.",
+  "repo": "Flagsmith/flagsmith",
+  "unread": [
+   "thomaspoignant/go-feature-flag",
+   "featbit/featbit",
+   "Ryware/nona-config",
+   "basb7/flagward",
+   "PranshulSoni/FlowWatch",
+   "luonianxin/dsh-mcp-studio"
+  ],
+  "verdict": "no"
+ },
+ "workspace": {
+  "licence": "Apache-2.0",
+  "licence_file": "bench/reuse/repos/egret-data__platform/LICENSE",
+  "reason": "no: a multi-tenant data platform.",
+  "repo": "egret-data/platform",
+  "unread": [
+   "Huskyauto/VisionClaw-Agent-Public-Release",
+   "SimplerDevelopment/SimplerDevelopment",
+   "sireto/custom-domain",
+   "Simbaorz/zhizhi",
+   "mikeshu2001/newsparser-public"
+  ],
+  "verdict": "no"
+ }
+}

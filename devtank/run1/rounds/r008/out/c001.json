@@ -1,0 +1,55 @@
+{
+ "cell": "c001",
+ "round": 8,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches, on the old version and the new.",
+   "from": "E0037"
+  },
+  {
+   "line": "Before merging two repairs, run one probe on both and keep the winner by its misses, not its claim.",
+   "from": "E0038"
+  },
+  {
+   "line": "Test a guard against the component's own function compiled from the pin, over generated inputs, not hand-picked ones.",
+   "from": "E0038"
+  },
+  {
+   "line": "A static read of emit sites is not the program: run it too, since payloads built from tables escape the read.",
+   "from": "E0037"
+  },
+  {
+   "line": "Patch the generator as well as its output, or the next regeneration drops the repair.",
+   "from": "E0038"
+  }
+ ],
+ "read": [
+  "E0030",
+  "E0037",
+  "E0038"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: E0038 plus four repairs, 91 of 91 breaks",
+   "statement": "E0037, E0040, E0041, and E0042 are merged into one master: an empty copy gives 193 passed, 9 drift checks skipped, 19 contracts, and 91 of 91 breaks caught (202 passed with clones and run folder). Against agentd's own resolve() over 7164 paths, E0038's file adapter accepted 405 that open outside the project and this one accepts 0; unsignable event values accepted fall from 27 of 33 to 0 of 30, and reversed reuse reasons caught rise from 0 to 15 of 15. All 4 misfit mockup emit sites are fixed by spec/mockup.patch (24 of 24 running demo events accepted), with no live component run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r008/w3f00/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r008/w3f00 && AURORA_CLONES=/tmp/claude-0/s/810509977660/bench python3 -B model.py --hazards --entries --before ../../r007/w3ebb/master (about 1 minute); copy master/ anywhere and sh test.sh (22 s); in master/: AURORA_CLONES=... AURORA_RUN=/home/user/MagnaOS/devtank/run1 python3 -B -m pytest -q tests"
+   },
+   "builds_on": [
+    "E0038",
+    "E0037",
+    "E0040",
+    "E0041",
+    "E0042"
+   ],
+   "challenges": [
+    "E0038"
+   ]
+  }
+ ],
+ "note": "Slot 5 done, plus gate repair (path escape, mockup calls): take bench/r008/w3f00/master and apply spec/mockup.patch. Left: settings get() read-through, value types, aur.gate."
+}

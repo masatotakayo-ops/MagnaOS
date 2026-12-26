@@ -1,0 +1,174 @@
+[
+ {
+  "type": "worker.started",
+  "data": {
+   "id": "demo-1",
+   "name": "Yield Analyst"
+  }
+ },
+ {
+  "type": "worker.step",
+  "data": {
+   "id": "demo-1",
+   "index": 3,
+   "total": 8,
+   "label": "Sources gathered and checked"
+  }
+ },
+ {
+  "type": "worker.held",
+  "data": {
+   "id": "demo-1",
+   "effect": "Send email to supplier"
+  }
+ },
+ {
+  "type": "worker.released",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "worker.takeover",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "worker.handback",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "verify.pass",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "verify.fail",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "worker.done",
+  "data": {
+   "id": "demo-1"
+  }
+ },
+ {
+  "type": "record.start",
+  "data": {
+   "at": 1798248837135
+  }
+ },
+ {
+  "type": "record.step",
+  "data": {
+   "label": "Opened the supplier portal",
+   "index": 1
+  }
+ },
+ {
+  "type": "record.blocked",
+  "data": {
+   "reason": "A password field was skipped",
+   "label": "Password field"
+  }
+ },
+ {
+  "type": "record.stop",
+  "data": {
+   "steps": 3
+  }
+ },
+ {
+  "type": "workflow.created",
+  "data": {
+   "id": "wf-demo",
+   "name": "Morning yield brief",
+   "steps": [
+    "Open the portal",
+    "Send the brief"
+   ]
+  }
+ },
+ {
+  "type": "workflow.scheduled",
+  "data": {
+   "id": "wf-demo",
+   "when": "Weekdays at 07:00",
+   "next": "Monday 07:00"
+  }
+ },
+ {
+  "type": "workflow.run",
+  "data": {
+   "id": "wf-demo",
+   "name": "Morning yield brief"
+  }
+ },
+ {
+  "type": "workspace.switch",
+  "data": {
+   "name": "Plant floor",
+   "from": "Plant floor",
+   "index": 0
+  }
+ },
+ {
+  "type": "decision.needed",
+  "data": {
+   "id": "toast-1",
+   "title": "Decision due 11:00",
+   "body": "Approve the Line 2 changeover plan?",
+   "source": "toast"
+  }
+ },
+ {
+  "type": "decision.done",
+  "data": {
+   "id": "demo",
+   "outcome": "approved"
+  }
+ },
+ {
+  "type": "work.started",
+  "data": {
+   "id": "WO-demo",
+   "name": "Demo work order"
+  }
+ },
+ {
+  "type": "budget.warn",
+  "data": {
+   "id": "WO-2414",
+   "used": 96,
+   "cap": 120
+  }
+ },
+ {
+  "type": "policy.block",
+  "data": {
+   "id": "demo-1",
+   "rule": "No external email without review"
+  }
+ },
+ {
+  "type": "budget.warn",
+  "data": {
+   "id": "WO-2414",
+   "used": 96,
+   "cap": 120
+  }
+ },
+ {
+  "type": "policy.block",
+  "data": {
+   "id": "demo-1",
+   "rule": "No external email without review"
+  }
+ }
+]

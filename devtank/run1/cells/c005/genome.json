@@ -1,22 +1,30 @@
 [
  {
-  "line": "A boundary is a closed table of who may read, change, or be refused; test every row, including the delegated admin.",
+  "line": "A boundary is a closed table of who may pass or be refused; test every row over a real socket.",
   "from": "E0005"
  },
  {
-  "line": "Break each new guard on a copy and require pytest exit 1; a survivor names the missing assertion, so add it.",
-  "from": "E0017"
+  "line": "Break each new guard and require pytest exit 1; a survivor names the missing assertion.",
+  "from": "E0042"
  },
  {
-  "line": "Take values from the running component or mockup, not from its source text: 17 settings had no literal default.",
+  "line": "A static key check is not enough: run the mockup and type check what it emits.",
   "from": "E0023"
  },
  {
-  "line": "Pin data to the source that shows it, and print a skip when that source or its tool is absent.",
+  "line": "Merge by diffing each entry against its own base, never by copying its folder over the master.",
+  "from": "E0041"
+ },
+ {
+  "line": "When two entries disagree, keep the one that read the running thing or the licence file.",
+  "from": "E0041"
+ },
+ {
+  "line": "Vendor the facts a check needs, and drift check them against the source when present.",
   "from": "E0029"
  },
  {
-  "line": "A device or screen part is never trusted to stop itself; the server-side rule decides each change.",
-  "from": "E0024"
+  "line": "Validate what the component will see after its own rewriting, and send its wire bytes.",
+  "from": "E0042"
  }
 ]

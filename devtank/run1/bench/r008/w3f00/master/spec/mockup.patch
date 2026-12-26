@@ -1,0 +1,64 @@
+--- a/bench/spec/mockup.html
++++ b/bench/spec/mockup.html
+@@ -12844,10 +12844,10 @@
+  /* ---------- wiring into the existing flows, after the whole script has run ---------- */
+  setTimeout(()=>{
+   // toasts: an action toast is a decision; quiet hours hide other banners but keep them in the notifications list
+-  const _t=toast; let lastDec=0;
++  const _t=toast; let lastDec=0, toastN=0;
+   toast=function(title,body,opts){ opts=opts||{}; const dec=!!(opts.action&&!/^undo$/i.test(opts.action)), q=quietNow(); if(dec||q) opts=Object.assign({},opts,{quiet:true});
+    const el=_t.call(this,title,body,opts); if(q&&!dec&&el&&el.classList) el.classList.add('chor-q');
+-   if(dec){ lastDec=Date.now(); AUR.emit('decision.needed',{title,body,source:'toast'}); } return el; };
++   if(dec){ lastDec=Date.now(); AUR.emit('decision.needed',{id:opts.id||('toast-'+(++toastN)),title,body,source:'toast'}); } return el; };
+   // pending decisions: a new one appearing, or one returned by Undo
+   let pl=(st.pending||[]).length; setInterval(()=>{ const n=(st.pending||[]).length; if(n>pl&&Date.now()-lastDec>1500){ lastDec=Date.now(); AUR.emit('decision.needed',{id:(st.pending[st.pending.length-1]||{}).id,source:'pending'}); } pl=n; },500);
+   const _ap=approve; approve=function(id){ const had=st.pending.some(p=>p.id===id); const r=_ap.apply(this,arguments); if(had) AUR.emit('decision.done',{id,outcome:'approved'}); return r; };
+@@ -12878,9 +12878,9 @@
+   'worker.held':()=>({id:demoId(),effect:'Send email to supplier'}),
+   'worker.released':()=>({id:demoId()}),'worker.takeover':()=>({id:demoId()}),'worker.handback':()=>({id:demoId()}),
+   'verify.pass':()=>({id:demoId()}),'verify.fail':()=>({id:demoId()}),'worker.done':()=>({id:demoId()}),
+-  'record.start':()=>({}),'record.step':()=>({label:'Opened the supplier portal'}),'record.blocked':()=>({reason:'A password field was skipped'}),'record.stop':()=>({}),
+-  'workflow.created':()=>({id:'wf-demo',name:'Morning yield brief'}),'workflow.scheduled':()=>({id:'wf-demo',when:'Weekdays at 07:00'}),'workflow.run':()=>({id:'wf-demo'}),
+-  'workspace.switch':()=>({name:['Plant floor','Quality','Suppliers'][Math.floor(Math.random()*3)]}),
++  'record.start':()=>({at:Date.now()}),'record.step':()=>({label:'Opened the supplier portal',index:1}),'record.blocked':()=>({reason:'A password field was skipped',label:'Password field'}),'record.stop':()=>({steps:3}),
++  'workflow.created':()=>({id:'wf-demo',name:'Morning yield brief',steps:['Open the portal','Send the brief']}),'workflow.scheduled':()=>({id:'wf-demo',when:'Weekdays at 07:00',next:'Monday 07:00'}),'workflow.run':()=>({id:'wf-demo',name:'Morning yield brief'}),
++  'workspace.switch':()=>{ const i=Math.floor(Math.random()*3); return {name:['Plant floor','Quality','Suppliers'][i],from:'Plant floor',index:i}; },
+   'decision.done':()=>({id:'demo',outcome:'approved'}),'work.started':()=>({id:'WO-demo',name:'Demo work order'}),
+   'budget.warn':()=>({id:'WO-2414',used:96,cap:120}),'policy.block':()=>({id:demoId(),rule:'No external email without review'})
+  };
+@@ -14088,7 +14088,7 @@
+   if(b=g('[data-tmthx]')){ stop(); TM.th=null; draw('groups'); return; }
+   if(b=g('[data-tmappr]')){ stop(); const m=curG().msgs[+b.dataset.tmappr]; approve(m); return; }
+   if(b=g('[data-tmrx]')){ stop(); const m=curG().msgs[+b.dataset.tmrx], r=m.rx[+b.dataset.ri]; if(r.k==='thumb'&&m.appr&&!m.appr.done){ approve(m); return; } r.mine=!r.mine; r.n+=r.mine?1:-1; if(!r.n) m.rx.splice(+b.dataset.ri,1); snd.tap&&snd.tap(); draw('groups'); return; }
+-  if(b=g('[data-tmrxadd]')){ stop(); const m=curG().msgs[+b.dataset.tmrxadd]; if(m.appr&&!m.appr.done){ approve(m); return; } m.rx=m.rx||[]; const r=m.rx.find(x=>x.k==='thumb'); if(r){ if(!r.mine){ r.mine=true; r.n++; } } else m.rx.push(R('thumb',1,1)); snd.tap&&snd.tap(); AUR.emit('reaction.add',{}); draw('groups'); return; }
++  if(b=g('[data-tmrxadd]')){ stop(); const m=curG().msgs[+b.dataset.tmrxadd]; if(m.appr&&!m.appr.done){ approve(m); return; } m.rx=m.rx||[]; const r=m.rx.find(x=>x.k==='thumb'); if(r){ if(!r.mine){ r.mine=true; r.n++; } } else m.rx.push(R('thumb',1,1)); snd.tap&&snd.tap(); AUR.emit('reaction.add',{group:curG().n,msg:String(b.dataset.tmrxadd),kind:'thumb'}); draw('groups'); return; }
+   if(b=g('[data-tmcanvas]')){ stop(); toast('Opening '+b.dataset.tmcanvas,'A shared canvas. Edits from people and agents are signed and kept in its history.',{icon:'tm_canvas',life:3200}); return; }
+   if(b=g('[data-tmmedia]')){ stop(); toast(b.dataset.tmmedia,'Plays with 3 comments pinned to exact frames. Click a marker to jump to it.',{icon:'tm_video',life:3200}); return; }
+   if(b=g('[data-tmpost]')){ stop(); const G2=curG(); TM.post[G2.id]=+b.dataset.tmpost; draw('groups'); const i=st.wins.groups&&st.wins.groups.querySelector('[data-tmin="g"]'); i&&i.focus(); return; }
+@@ -14109,7 +14109,7 @@
+   if(b=g('[data-tmconn]')){ stop(); open('sovconn'); return; }
+  },true);
+  function approve(m){ if(!m||!m.appr||m.appr.done) return; m.appr.done=1; m.appr.when=nowHM(); m.rx=m.rx||[]; const r=m.rx.find(x=>x.k==='thumb'); if(r){ r.mine=true; r.n++; } else m.rx.push(R('thumb',1,1));
+-  snd.verify&&snd.verify(); AUR.emit('decision.done',{name:m.appr.t,by:'reaction'}); toast('Approved by reaction',m.appr.t+'. Your thumbs up is a signed approval in the audit log.',{icon:'tm_verified',life:3600}); draw('groups'); }
++  snd.verify&&snd.verify(); AUR.emit('decision.done',{id:m.appr.id||m.appr.t,outcome:'approved',name:m.appr.t,by:'reaction'}); toast('Approved by reaction',m.appr.t+'. Your thumbs up is a signed approval in the audit log.',{icon:'tm_verified',life:3600}); draw('groups'); }
+  function pickMen(a){ if(!a||!TM.men) return; const k=TM.men.k; TM.dr[k]=(TM.dr[k]||'').replace(/@([\w ]*)$/,'')+'@'+a.n+' '; TM.men=null; draw('groups'); const i=st.wins.groups&&st.wins.groups.querySelector(`[data-tmin="${k}"]`); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } }
+  document.addEventListener('input',e=>{ const t=e.target; if(!t.closest||!t.closest('.tm-root')) return;
+   if(t.dataset.tmdl){ TM.dlg[{n:'n',d:'d',c:'c'}[t.dataset.tmdl]]=t.value; return; }
+@@ -15219,7 +15219,7 @@
+   AUR.emit('inbox.reply',{id:i.id,to:who(i.from).n}); }
+  function itemAct(i,k){ if(!i) return;
+   if(k==='reply'){ C.draft={id:i.id,t:i.draft}; draw('inbox'); setTimeout(()=>{ const n=st.wins.inbox&&st.wins.inbox.querySelector('[data-ucin="draft"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } },30); return; }
+-  if(k==='job'){ i.job=nextWO(); snd.notify&&snd.notify(); toast('Job '+i.job+' created',`${i.subj}. Planner 1 will plan the steps, and you can watch it in Now.`,{icon:'uc_job',life:3400}); AUR.emit('job.created',{wo:i.job,from:'inbox'}); }
++  if(k==='job'){ i.job=nextWO(); snd.notify&&snd.notify(); toast('Job '+i.job+' created',`${i.subj}. Planner 1 will plan the steps, and you can watch it in Now.`,{icon:'uc_job',life:3400}); AUR.emit('job.created',{id:i.job,wo:i.job,from:'inbox'}); }
+   if(k==='decide'){ i.dec=1; toDecide('uc-'+i.id,i.subj,`${who(i.from).n} via ${SRCN[i.src]}: ${i.sum}`,'Inbox'); toast('Sent to Decide',`${i.subj} is waiting for you in Decide.`,{icon:'decide',life:3200}); }
+   if(k==='snooze'){ i.snz=1; C.draft=null; C.isel[C.ws]=null; snd.tap&&snd.tap(); toast('Snoozed',`${i.subj} comes back tomorrow at 08:00.`,{icon:'uc_snooze',life:2800}); }
+   if(k==='done'){ i.sec='done'; i.u=false; C.draft=null; snd.tap&&snd.tap(); toast('Marked done',`${i.subj} moved to Done.`,{icon:'uc_ok',life:2400}); }
+@@ -15267,7 +15267,7 @@
+   if(b=g('[data-uctl]')){ stop(); const r=b.getBoundingClientRect(); C.pos=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); draw('meetings'); return; }
+   if(b=g('[data-ucseek]')){ stop(); C.pos=(+b.dataset.ucseek)/100; draw('meetings'); return; }
+   if(b=g('[data-ucjobs]')){ stop(); const m=mtg().find(x=>x.id===b.dataset.ucjobs), r=m.rec; r.jobs=r.act.map(()=>nextWO()); snd.notify&&snd.notify();
+-   toast(r.jobs.length+(r.jobs.length===1?' job created':' jobs created'),`${r.jobs.length>1?r.jobs[0]+' to '+r.jobs[r.jobs.length-1]:r.jobs[0]}, from ${m.t}. Each has its owner and due date, and you can watch them in Now.`,{icon:'uc_job',life:3800}); AUR.emit('job.created',{from:'meeting',n:r.jobs.length}); draw('meetings'); return; }
++   toast(r.jobs.length+(r.jobs.length===1?' job created':' jobs created'),`${r.jobs.length>1?r.jobs[0]+' to '+r.jobs[r.jobs.length-1]:r.jobs[0]}, from ${m.t}. Each has its owner and due date, and you can watch them in Now.`,{icon:'uc_job',life:3800}); r.jobs.forEach(id=>AUR.emit('job.created',{id,from:'meeting',n:r.jobs.length})); draw('meetings'); return; }
+   if(b=g('[data-ucmdec]')){ stop(); const m=mtg().find(x=>x.id===b.dataset.ucmdec), r=m.rec; r.dec2=1; toDecide('uc-m-'+m.id,'Approve the decisions from '+m.t,`${r.dec.length} ${r.dec.length===1?'decision':'decisions'} from ${m.t}: ${r.dec.join('. ')}.`,'Meeting','Notes by Docs 1, saved to Artifacts');
+    toast('Sent to Decide',`The decisions from ${m.t} are waiting for approval in Decide.`,{icon:'decide',life:3200}); draw('meetings'); return; }
+   if(b=g('[data-ucnew]')){ stop(); C.nm={t:'',plat:'aurora',d:TD+1,s:10,dur:30,ppl:[],ags:[],nt:true}; C.find=null; C.pop=null; snd.tap&&snd.tap(); draw(root.classList.contains('uc-cal')?'calendar':'meetings'); setTimeout(()=>{ const n=document.querySelector('.uc-dlg [data-ucin="nmt"]'); n&&n.focus(); },40); return; }
