@@ -8,7 +8,7 @@
  "gate": 3,
  "round": 17,
  "gate_round": 2,
- "phase": "referee",
+ "phase": "score",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -458,8 +458,21 @@
  "deferred_why": "ONE JOB for the merge cell only: carry into E0079 the reject-recovery fix from E0083 and the checker repair from E0084, each with its tests, and run the full slice and contract checks from an empty copy; submit it as MASTER. Other cells: one change with its test, or check the merge and report what is missing.",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0086",
+ "lead_master": "E0094",
  "_round_problems": [
   "2 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ]
+ ],
+ "_settle": {
+  "accepted": [
+   "E0094",
+   "E0095",
+   "E0096",
+   "E0097",
+   "E0098",
+   "E0099"
+  ],
+  "rejected": [],
+  "killed": [],
+  "pruned": []
+ }
 }

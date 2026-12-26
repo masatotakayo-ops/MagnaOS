@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0094",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0086"],
+   "reason": "Re-ran up.sh, smoke.sh, and restart_check.sh on a copy (project rf17a, 1 min 53 s): smoke 33 passed, 0 failed, 0 skipped, and on a fresh stack with different history (plant 167 entries before, 181 after, not the author's 294) both held jobs completed after a full down and up with the chain verifying, so the restart claim survives a changed input; docker compose config shows 8 services, all with health checks, no published ports, images pinned by tag (python:3.12-alpine is a minor-version tag, not a digest); standins.py gives 12 rows, 0 failures, 1 gap (AgentVerse), and 40 design.md files are present, so E0088, E0092, and E0093 numbers are carried; still missing: Mac run, group set-up and budget changes outside the safety gate, Buzz signing not constant time, one Work Ledger per workspace (per-desktop Ledgers instead), and the outsider read check passes on an empty 200 rather than a refusal. LEAD: this master should lead, it is the only master and closes all four open slots in one running stack."
+  },
+  {
+   "id": "E0095",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh (1 min 56 s): 21 passed 0 failed on the repaired master, 18 passed 3 failed with the wrong-secret plant, up_check 9 of 9, and 4 passed 7 failed on the unchanged E0092 stack, all as claimed; my own change, an Admin raising the budget to 25 for a cost-30 job, keeps the job stopped (Decide says 'cost 30, left 25', start refused), so the raise is not a blanket release; closes slot 4 (V5 and V7) but the compose still hands the LiveKit secret to no AURORA service and real Buzz is not used."
+  },
+  {
+   "id": "E0096",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh (3 min 8 s): base stack 0 kind-9 events in the relay, changed stack 1 event, private stream with 2 bot members, group type refuses the bot with 400 'members must be people', a 10-person DM refused with 400, smoke 21 passed 0 failed, and the checker-not-member plant ends the job 'replan' (8 of 9); offline test_buzz_relay.py passes 2 of 2 under a changed hash seed (7); closes slot 1 (V4), limits as stated (agent add policy, constant-time signing, full suite not finished)."
+  },
+  {
+   "id": "E0097",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh (2 min 32 s): 8 of 8 services healthy, old up_check 9 of 9, two_desktops_check 87 of 87 on both passes of one stack, health still green after; with a changed hash seed (7) the local mode still gives 88 of 88; closes slot 2 (V6) with real Keycloak users, though it overlaps E0098 in this batch and uses two Ledgers, not the one Work Ledger the architecture names."
+  },
+  {
+   "id": "E0098",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (project rf17d, 1 min 36 s): 8 of 8 and 11 of 11 in both rounds with a slice restart between, all 7 calls 403 for pete, lena, and ina at the wrong door, older check 9 of 9, and shared_engine.py prints LEAK (a finance principal's status returns plant job J1), which is a real isolation hole in the E0086 engine; overlaps E0097 on slot 2, so its distinct gain is the leak law and the restart between hold and approval, not the concurrency itself."
+  },
+  {
+   "id": "E0099",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran plants.py and the stack restart on a copy (project rf17e, 1 min 35 s): 12 of 12 checks, 142 entries before down, 143 after up, 159 after approval, 3 jobs, 2 open Decide items, 1 then 2 messages, chain verified throughout, and the rolled-back ledger still passes R2 while failing 9 other checks, as claimed; but one of its own plants, 'front door desktop check removed only', is not caught (failed=[]) because the approver rule backs it, which the summary does not mention; closes slot 3 (V8)."
+  }
+ ]
+}

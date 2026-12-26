@@ -104,3 +104,5 @@
 - 2026-12-26 18:39  round 16 settled: +4 accepted, 2 rejected, 0 retired, score 43.8
 - 2026-12-26 18:39  round 17 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-26 19:20  round 17 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 19:37  round 17 verdicts applied: +6 accepted, 0 rejected, 0 retired
+- 2026-12-26 19:37  leading master set to E0094 by the orchestrator
