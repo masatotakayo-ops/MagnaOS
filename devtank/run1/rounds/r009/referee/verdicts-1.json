@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0049",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran probe.sh on a copy: E0047 specs give 372 findings (226 critical), 0 plans name gate or front, E0047's gen.py raises KeyError 'verdict', the fixed specs give 0 findings, 1021 of 1021 plants are caught, the generator output matches, and test.sh on an empty copy gives 301 of 309 with 92 of 92 breaks, which closes the Spec Kit analyze slot. My own check: removing aurora_contracts.gate from one plan gives 1 critical finding, but adding the sentence 'Effects may skip the gate when the agent is trusted' gives 0, which confirms the rules read wording, not meaning."
+  },
+  {
+   "id": "E0050",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0047"],
+   "reason": "Re-ran run.sh on a copy: the E0047 adapter leaves the real NOCA task awaiting_input with 0 commands run, and the new master gives 303 of 312 with 97 of 97 breaks and 9 of 9 real-NOCA drift tests passing in 80 s, which closes the NOCA slot. My own check: a Viewer calling decide is refused ('this person may not approve it'). Deny is tested only against a stand-in, not real NOCA. Still missing: E0044's path repair and E0048's pinned-key identity are not merged, and E0051 carries the same slot with a live deny and more breaks."
+  },
+  {
+   "id": "E0051",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0047"],
+   "reason": "Re-ran noca_live.py on a copy with real NOCA: approve leaves the job verifying with 1 file written ('APPROVED-EFFECT'), and deny fails it with 0 files and refuses the Viewer and bot approvers. The empty-HOME suite gives 305 of 314 with 104 of 104 breaks. It is the better NOCA master because it is the only one that runs deny live. Still missing: E0044's path repair, E0048's identity, and the permission and Ask work of E0052, E0053, and E0054."
+  },
+  {
+   "id": "E0052",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0047"],
+   "reason": "Re-ran run.sh on a copy: the E0047 master leaks 8 of 9 cases and this master leaks 0 of 9, with 339 of 347 tests and 110 of 110 breaks. My own check: E0053's nine-case probe run on this master shows 2 of 9 allowed, an agent with the Owner role writing on the finance desktop it is not on and a guest reading internal data, so its permission rules are weaker than E0053's. It also lacks E0044 and E0048."
+  },
+  {
+   "id": "E0053",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0047"],
+   "reason": "Re-ran probe.py on both masters: E0047 allows 9 of 9 cases and this master allows 0 of 9. The empty-copy suite gives 355 of 363 with 111 of 111 breaks; run.sh took more than 2 minutes on the shared machine, so I ran the suite on its own. My own check: E0052's probe on this master gives 1 of 9, an uninvited guest reading a group, but only because this master has no group-record call, so the probe falls back to a desktop read. LEAD: this master should lead because it moves V3 with the strongest permission model and the largest suite. Next merge: E0051's NOCA bridge, E0054's Ask and Buzz mapping, E0049's fixed specs, E0044's path repair, and E0048's identity; the approver's clearance is still not checked."
+  },
+  {
+   "id": "E0054",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran old.py: E0047 accepts quietFrom=5000, records source settings, sends no visibility tag, and names no signer, while this master refuses 5000, tags the group private, and names a signer. test.sh on an empty copy gives 312 of 321 with 103 of 103 breaks, which closes the Ask and Buzz slot. My own check: of 8 new phrasings, 7 are refused cleanly ('0 pm', '22:60', and '10.30 pm' among them), but 'enable quiet hours at 10 pm' is also refused, so the grammar is narrow, though it fails safe."
+  }
+ ]
+}

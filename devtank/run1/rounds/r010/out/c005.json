@@ -1,0 +1,55 @@
+{
+ "cell": "c005",
+ "round": 10,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Clearance has two ends: check who receives or approves against the same label list as who asks, including agent taint.",
+   "from": "E0053"
+  },
+  {
+   "line": "Bind an approval to every label it was judged on, or a later call spends it on higher data.",
+   "from": "E0042"
+  },
+  {
+   "line": "Take the joiner's kind and clearance from a directory record; refuse when the claimed kind differs.",
+   "from": "E0048"
+  },
+  {
+   "line": "Write who passes as a hand table per joiner and group label, then drive it over a real socket.",
+   "from": "E0053"
+  },
+  {
+   "line": "Run one must-refuse probe on the old and new master; an old test that now fails may encode the hole.",
+   "from": "E0047"
+  },
+  {
+   "line": "Before shipping a repair, list where it collides with sibling changes the merger must also apply.",
+   "from": "E0054"
+  }
+ ],
+ "read": [
+  "E0053",
+  "E0047",
+  "E0054",
+  "E0050",
+  "E0051"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Clear approvers and joiners: 10 of 10 leaks close to 0",
+   "statement": "Law: whoever approves an action or joins a group must be cleared for every label it touches (sources, agent taint, place), and an approval is bound to those labels. On the E0053 master 10 of 10 probed cases reach a socket relay (6 uncleared people or agents added to confidential, restricted, or Personnel groups, and 4 posts released by approvers below the label); with this repair 0 of 10 do. The repaired master passes 389 of 397 tests (8 drift skips, not run with clones) and catches 119 of 119 planted breaks; no live Buzz was run, and NOCA's gate.hold() still passes no labels.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/wfaac/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r010/wfaac/run.sh (about 1 minute; add the argument full for the planted breaks, about 8 minutes; earlier full output in bench/r010/wfaac/check.out)"
+   },
+   "builds_on": [
+    "E0053"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 closed: merger runs bench/r010/wfaac/apply.py (see CHANGES.txt for E0054 and NOCA merge traps). Next: give NocaBridge holds the job's label."
+}

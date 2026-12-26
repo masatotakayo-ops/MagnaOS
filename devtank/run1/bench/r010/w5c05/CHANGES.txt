@@ -1,0 +1,7 @@
+Change applies to E0049 (bench/r009/w187c/master). Merge E0049 first, then these. No aurora_contracts file is touched.
+spec/decisions.json: added from change/spec/decisions.json, 35 judged candidates
+spec/reuse_ev/: added from change/spec/reuse_ev/, cited source files
+tests/test_decisions.py: added from change/tests/test_decisions.py, 4 new tests
+tools/reuse_decision.py: block replaced by tools_w/edit.py, writes decisions
+tests/test_specs.py: one test replaced by tools_w/edit.py, inbox now adopts
+spec/candidates.json, specs/*: regenerate, do not copy: python3 tools/reuse_decision.py RUN && python3 tools/gen.py specs && python3 tools/analyze.py > spec/analyze.txt

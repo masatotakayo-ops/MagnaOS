@@ -1,0 +1,8 @@
+ ('gate', 'aurora_contracts/gate.py', 'if not all(perm.cleared(approver, c) for c in item["labels"]):', 'if False:'),
+ ('gate', 'aurora_contracts/gate.py', '== (key, p.id, desktop, labels):', '[:3] == (key, p.id, desktop):'),
+ ('gate', 'aurora_contracts/gate.py', 'kw.get("data_class", "open"), kw.get("target_class")', '"open", kw.get("target_class")'),
+ ('adapters/buzz', 'aurora_contracts/adapters/buzz.py', 'self.admit(args)', 'pass'),
+ ('adapters/buzz', 'aurora_contracts/adapters/buzz.py', 'if not perm.cleared(joiner, place.label):', 'if False:'),
+ ('adapters/buzz', 'aurora_contracts/adapters/buzz.py', 'if joiner is not None and joiner.kind != kind:', 'if False:'),
+ ('adapters/buzz', 'aurora_contracts/adapters/buzz.py', 'level < perm.CLASSES.index("confidential")', 'level < perm.CLASSES.index("restricted")'),
+ ('job', 'aurora_contracts/job.py', 'if not all(perm.cleared(approver, c) for c in self.held_labels):', 'if False:'),

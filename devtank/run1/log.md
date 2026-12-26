@@ -53,3 +53,8 @@
 - 2026-12-26 02:07  gate G2 review 1: FAILED (2/7)
 - 2026-12-26 02:07  round 9 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-26 02:29  round 9 collected: 6 candidates pending, 0 cells silent
+- 2026-12-26 02:50  round 9 verdicts applied: +6 accepted, 0 rejected, 1 retired
+- 2026-12-26 02:50  leading master set to E0053 by the orchestrator
+- 2026-12-26 02:52  round 9 settled: +6 accepted, 0 rejected, 1 retired, score 100.0
+- 2026-12-26 02:52  round 10 planned: {'EXP': 2, 'MICRO': 1, 'THEO': 2, 'PRED': 1}
+- 2026-12-26 04:25  round 10 collected: 6 candidates pending, 0 cells silent

@@ -6,8 +6,8 @@
  "mode": "full",
  "cells": 6,
  "gate": 1,
- "round": 9,
- "gate_round": 1,
+ "round": 10,
+ "gate_round": 2,
  "phase": "referee",
  "config": {
   "accept_gain_min": 2,
@@ -157,18 +157,33 @@
    "retired": 1,
    "score": 91.7,
    "explore": false
+  },
+  {
+   "round": 9,
+   "gate": "G2",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 6,
+   "rejected": 0,
+   "retired": 1,
+   "score": 100.0,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "71326249b48e2f72",
  "open_questions": [
-  "The NOCA adapter only sends commands; it never reads what a worker reports back. Make it turn a worker's inbound events (step, approval request, verdict) into AURORA events and Decide items, with a test where a stand-in NOCA worker asks for approval, the adapter raises worker.held and a Decide item, and approving resumes the job. Fold it into the MASTER.",
-  "Permissions are tested only for Members. Add tests for every role and for agents: a Guest must not read a classified group, an agent without clearance must not write a confidential artifact into an open group, and a Viewer must not change a workspace setting. Fold them into the MASTER.",
-  "Settings changes always record their source as settings. Add Ask as a source: route a plain-language request (for example turn on quiet hours at 10 pm) to the settings contract, record it with source Ask in history, and undo it, all in a test. Also finish the Buzz mapping: one AURORA group with an agent member must map onto a Buzz type that accepts agents, honouring the direct message cap, in one test.",
-  "Run Spec Kit's analyze steps across spec, plan, and tasks for every feature and fix every contradiction you find between them and the constitution, then submit the fixed specs inside the MASTER with the analyze output saved."
+  "The current contracts master records a setting change without saying where it came from (the settings app, a request in words, a policy, or an undo). History tuples hold key, place, old, and new only. Add a source to every recorded change and to setting.changed, carry in the request-in-words path that turns 'turn on quiet hours at 10 pm' into an admitted change list, and write a test that fails when the source is dropped or wrong.",
+  "In the current master the safety gate lets a person approve an action without checking that person's clearance for the data the action touches, and adding a member to a group never checks the joiner's clearance. Close both: an approver below the action's label is refused, and a member add into a restricted or confidential group is refused unless the joiner is cleared, with tests for people and agents that reach a socket mock zero times.",
+  "The NOCA adapter in the current master cannot resume a worker after a person approves, because NOCA's respond only records the answer. Merge a working approve, deny, and resume path into the master so a held worker becomes a Decide item, runs nothing until decided, resumes, and stops at verifying, and so paused or interrupted workers map to job states. Show tests that fail on the old adapter.",
+  "Several missing-row plans reject or leave open a partial-fit candidate while other permissive search results were never read (for example six for the Teams, Zoom, and Webex connectors, five for calendar). For the rows with unread results, read the best two candidates in the clones, record licence and what each delivers with file and line evidence, and turn every 'adopting that part is still open' into a decision with a reason."
  ],
  "gate_fails": 1,
- "next_id": 55,
+ "next_id": 61,
  "lab": {
   "G1": [
    {
@@ -258,6 +273,8 @@
  "deferred_why": "Merge E0042's path-escape fix into the master: the AgentVerse file adapter must refuse any write that resolves outside the project, including through a dangling symlink, with a test against a real socket; also reconcile the three mockup event call sites that disagree with the typed payloads. Submit it as MASTER.",
  "handover_round": 8,
  "handovers": 2,
- "lead_master": "E0047",
- "_round_problems": []
+ "lead_master": "E0053",
+ "_round_problems": [
+  "6 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

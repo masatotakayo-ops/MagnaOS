@@ -1,0 +1,7 @@
+1 '        key = digest(op, args)\n        if approval'
+1 '== (key, p.id, desktop):'
+1 '"owner": p.owner or p.id,'
+1 '(item["digest"], item["requester"], item["desktop"])'
+1 '            raise perm.Refused("this person may not approve it")\n'
+1 'desktop, via=None):'
+1 'raise Held(self.hold(p, op, args, effect, desktop))'

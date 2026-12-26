@@ -1,0 +1,555 @@
+{
+ "admincenter": {
+  "also": [
+   {
+    "commit": "a665f8583fdf1f90cadf8c69aaeab579831c2977",
+    "delivers": "an identity server with its own admin console",
+    "evidence": {
+     "file": "README.md",
+     "line": 8,
+     "text": "multi-tenant Identity Management server"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "It would replace Keycloak, and it is before version 1.0.",
+    "repo": "ZerosAndOnesLLC/rIDM",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "696dc61190ae0c392966d5e3eeb31d98168dbe5d",
+    "delivers": "a web starter with Admin and User roles",
+    "evidence": {
+     "file": "README.md",
+     "line": 11,
+     "text": "Role-based Access Control"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "It adds a second user store beside Keycloak.",
+    "repo": "zexahq/better-auth-starter",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": null
+ },
+ "artifacts": {
+  "also": [
+   {
+    "commit": "3c7a51e96e7dec53076c3b852b6da7264e229538",
+    "delivers": "collaborative documents and slides",
+    "evidence": {
+     "file": "README.md",
+     "line": 137,
+     "text": "These packages are licensed under GPL"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "A second text editor, and some of its features need GPL packages.",
+    "repo": "suitenumerique/docs",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "746b250bda6ec5ee3677b1d73c9e42786babfaad",
+    "delivers": "single-file slides; a spreadsheet and notes app are starting",
+    "evidence": {
+     "file": "CLAUDE.md",
+     "line": 5,
+     "text": "are starting"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Files with no server side version store, and only slides are past the starting stage.",
+    "repo": "nyblnet/bento",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": {
+   "commit": "f5e90ffc61264ab8b03e7113dd614385f13e8f60",
+   "delivers": "text pads with revisions and restore over an HTTP API",
+   "evidence": {
+    "file": "src/node/db/API.ts",
+    "line": 627,
+    "text": "exports.restoreRevision"
+   },
+   "licence": "Apache-2.0",
+   "licence_file": "LICENSE",
+   "reason": "Use as the text document editor behind an AURORA adapter. AURORA still writes the artifact model, sheets, decks, and media.",
+   "repo": "ether/etherpad",
+   "verdict": "Adopt"
+  }
+ },
+ "autonomy": {
+  "also": [
+   {
+    "commit": "0c96df62b00114397033f8a7a52d9e5c52242659",
+    "delivers": "a model council that approves a command and signs it",
+    "evidence": {
+     "file": "README.md",
+     "line": 82,
+     "text": "the chairman assesses risk"
+    },
+    "licence": "Apache-2.0",
+    "licence_file": "LICENSE",
+    "reason": "A second policy engine would break the one safety gate. No earned trust levels seen.",
+    "repo": "NVIDIA/Nomos",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "fa4f6394671e8d5bb1d6ab0c3d46d407e61a76af",
+    "delivers": "YAML rules and popup or phone approvals around an agent process",
+    "evidence": {
+     "file": "README.md",
+     "line": 3,
+     "text": "A runtime permission firewall"
+    },
+    "licence": "Apache-2.0",
+    "licence_file": "LICENSE",
+    "reason": "A second policy engine would break the one safety gate.",
+    "repo": "aashish254/agentvault",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": {
+   "commit": "5310724ecd76ecc2df28c5271ba19ab9b21e64ab",
+   "delivers": "allow, deny, or ask rules for tool calls",
+   "evidence": {
+    "file": "README.md",
+    "line": 30,
+    "text": "Allow, deny or require one-time approval"
+   },
+   "licence": "Apache-2.0",
+   "licence_file": "LICENSE",
+   "reason": "A second policy engine would break the one safety gate.",
+   "repo": "openguardrails/openguardrails",
+   "verdict": "Rejected"
+  }
+ },
+ "calendar": {
+  "also": [
+   {
+    "commit": "d1641a3345bc0c8d0112a4570686753fdc7f27c3",
+    "delivers": "a terminal calendar with CalDAV sync and free or busy",
+    "evidence": {
+     "file": "internal/caldav/freebusy.go",
+     "line": 18,
+     "text": "func QueryFreeBusy"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "A one person terminal program with its own database, not a service library.",
+    "repo": "DouglasdeMoura/chroncal",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "a8b74eed08035a4c2f1eadb965f8c30423f552e8",
+    "delivers": "sync between Taskwarrior and calendar or task services",
+    "evidence": {
+     "file": "README.md",
+     "line": 77,
+     "text": "Generic <a href"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Built around Taskwarrior, so it cannot hold the company calendar.",
+    "repo": "bergercookie/syncall",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": {
+   "commit": "3db6dd12b20ffdbf7217a1f687cf57c44e3e635b",
+   "delivers": "CalDAV calendar sync and free or busy queries as a library",
+   "evidence": {
+    "file": "src/calendar.ts",
+    "line": 760,
+    "text": "export const freeBusyQuery"
+   },
+   "licence": "MIT",
+   "licence_file": "LICENSE",
+   "reason": "Use as the CalDAV client of the AURORA calendar service. Find a time, Outlook, and Google stay AURORA code.",
+   "repo": "natelindev/tsdav",
+   "verdict": "Adopt"
+  }
+ },
+ "desktops": {
+  "also": [
+   {
+    "commit": "01d2b4e519b10af30b6f3b9edec1ef08eb90466c",
+    "delivers": "a browser imitation of a Mac desktop",
+    "evidence": {
+     "file": "README.md",
+     "line": 25,
+     "text": "Desktop Environment"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "A demo with simulated files, not a shell over projects.",
+    "repo": "LikhithSP/MacOS-Web-Simulator",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "4386e36dc8fe8a69e073ad4eb5e54c71d2d2552a",
+    "delivers": "a Windows tool server with a hidden desktop",
+    "evidence": {
+     "file": "README.md",
+     "line": 57,
+     "text": "WinSta0"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Windows only.",
+    "repo": "shamisen-dev/gemini-mcp-hub",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": null
+ },
+ "events": {
+  "also": [
+   {
+    "commit": "17dde3d5074825d66c580e8d61970191c9f2ec3e",
+    "delivers": "a desktop notification command",
+    "evidence": {
+     "file": "README.md",
+     "line": 3,
+     "text": "desktop notifications as a Claude Code hook"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Not usable inside the client.",
+    "repo": "wyattjoh/claude-code-notification",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "a2d2440f0905a5b6fc48584e59ab45a8c58bcc38",
+    "delivers": "tones for another agent tool, made with Web Audio",
+    "evidence": {
+     "file": "README.md",
+     "line": 9,
+     "text": "Web Audio"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "A plugin for one other product.",
+    "repo": "Laplace-bit/dsh-bell-notify",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": null
+ },
+ "fidelity": {
+  "also": [
+   {
+    "commit": "c4e26b88392da64b4f47f889832f97fc983ed44d",
+    "delivers": "a command that compares screenshot folders and writes HTML, JSON, and JUnit reports",
+    "evidence": {
+     "file": "README.md",
+     "line": 7,
+     "text": "visual regression testing CLI"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Use as a test tool only, to compare client screenshots with the mockup. It ships nothing to users.",
+    "repo": "reg-viz/reg-cli",
+    "verdict": "Adopt"
+   },
+   {
+    "commit": "3740a62b630495dc82afd8c98e434ac9f77f2538",
+    "delivers": "a server with baselines and human review of differences",
+    "evidence": {
+     "file": "README.md",
+     "line": 27,
+     "text": "changed ones wait for review"
+    },
+    "licence": "Apache-2.0",
+    "licence_file": "LICENSE",
+    "reason": "A whole server to run for a check one command covers.",
+    "repo": "Visual-Regression-Tracker/Visual-Regression-Tracker",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": {
+   "commit": "1a9a025c1699e3186b6875020658d2641a7f6984",
+   "delivers": "screenshot comparison inside Jest tests",
+   "evidence": {
+    "file": "README.md",
+    "line": 51,
+    "text": "expect(image).toMatchImageSnapshot();"
+   },
+   "licence": "Apache-2.0",
+   "licence_file": "LICENSE.txt",
+   "reason": "Needs Jest. reg-cli compares two folders of screenshots with any runner.",
+   "repo": "americanexpress/jest-image-snapshot",
+   "verdict": "Rejected"
+  }
+ },
+ "inbox": {
+  "also": [
+   {
+    "commit": "f6f20af9c2805efd924c29cbea59547e72c558fc",
+    "delivers": "read only Gmail sorting",
+    "evidence": {
+     "file": "README.md",
+     "line": 21,
+     "text": "gmail.readonly"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Gmail only and cannot send.",
+    "repo": "fazlerocks/jevmail",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "c741b96066bb24863adc227cb0b3432291839ca5",
+    "delivers": "a Gmail triage service with drafts",
+    "evidence": {
+     "file": "README.md",
+     "line": 8,
+     "text": "triages Gmail inboxes"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Gmail only, and its sorting would duplicate the AURORA inbox agent.",
+    "repo": "Rajat25022005/Intelligent-Mail-Assistant",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": {
+   "commit": "137a1628d320686d029b6c4b365b5446434fa73a",
+   "delivers": "IMAP and SMTP mail by CLI and MCP",
+   "evidence": {
+    "file": "README.md",
+    "line": 9,
+    "text": "or another IMAP/SMTP mailbox"
+   },
+   "licence": "MIT",
+   "licence_file": "LICENSE",
+   "reason": "Use as the IMAP mail connector, with every send behind the gate. The merged inbox, Teams, Zoom, Webex, and Buzz stay AURORA code.",
+   "repo": "leeguooooo/mail-use",
+   "verdict": "Adopt"
+  }
+ },
+ "integrations": {
+  "also": [
+   {
+    "commit": "6ca9b54cda9a9b3619e97f2081a7d0ff2b11d597",
+    "delivers": "documentation and a command line tool; the SDK code is elsewhere",
+    "evidence": {
+     "file": "README.md",
+     "line": 13,
+     "text": "The SDK code for each language are in individual repos"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "This repository holds no connector code to adopt.",
+    "repo": "microsoft/teams-sdk",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "1447ed3a38ce052a694872141a9b7085189e8513",
+    "delivers": "bots that join and record Teams, Zoom, and Meet",
+    "evidence": {
+     "file": "src/app/zoom.ts",
+     "line": 128,
+     "text": "router.post('/join'"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Vexa covers the same calls and also transcribes.",
+    "repo": "screenappai/meeting-bot",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": {
+   "commit": "bbbf71cea62334ba6627943cf187e3d2f798598d",
+   "delivers": "meeting bots and live transcripts for Teams and Zoom",
+   "evidence": {
+    "file": "README.md",
+    "line": 9,
+    "text": "A bot joins your Google Meet, Microsoft Teams, and Zoom calls"
+   },
+   "licence": "Apache-2.0",
+   "licence_file": "LICENSE",
+   "reason": "Use for Teams and Zoom meeting bots only, pinned. Chat, mail, and Webex stay AURORA code. Its dependency licences are not yet scanned.",
+   "repo": "Vexa-ai/vexa",
+   "verdict": "Adopt"
+  }
+ },
+ "opcap": {
+  "also": [
+   {
+    "commit": "dd58733d6f09f5ce02dd69dc21750db5866991be",
+    "delivers": "a whole assistant with a sandbox per user and MCP apps",
+    "evidence": {
+     "file": "README.md",
+     "line": 58,
+     "text": "App connections (MCP)"
+    },
+    "licence": "MIT",
+    "licence_file": "License.txt",
+    "reason": "A second assistant product, with no coverage score for app functions.",
+    "repo": "alfredfrancis/ai-chatbot-framework",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "390a286eb272cb78833aa8015ce38f65a57ebe5d",
+    "delivers": "virtual machines on Windows and Mac hosts",
+    "evidence": {
+     "file": "README.md",
+     "line": 4,
+     "text": "virtual machines for Windows 11"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "AURORA runs on a Linux server.",
+    "repo": "jamesstringer90/appsandbox",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": {
+   "commit": "81692888c0b3244e9a9f545463eb55bc5bb97394",
+   "delivers": "control of apps on devices and simulators",
+   "evidence": {
+    "file": "README.md",
+    "line": 16,
+    "text": "Open source device layer for AI coding agents"
+   },
+   "licence": "MIT",
+   "licence_file": "LICENSE",
+   "reason": "It drives devices and has no capability cards or coverage score.",
+   "repo": "callstack/agent-device",
+   "verdict": "Rejected"
+  }
+ },
+ "operability": {
+  "also": [
+   {
+    "commit": "288c1251243d36202af7606c18fbcf0e1a3d6788",
+    "delivers": "a voice fallback for Home Assistant",
+    "evidence": {
+     "file": "README.md",
+     "line": 42,
+     "text": "Home Assistant. It calls"
+    },
+    "licence": "Apache-2.0",
+    "licence_file": "LICENSE",
+    "reason": "Bound to Home Assistant.",
+    "repo": "fdaneluzzi/voice-assist-improver",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "b67110902b185f84b65a3524cf7c9884451668c4",
+    "delivers": "language control of one VR platform",
+    "evidence": {
+     "file": "README.md",
+     "line": 14,
+     "text": "social VR platform"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Bound to that platform.",
+    "repo": "sandraschi/resonite-mcp",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": null
+ },
+ "scapes": {
+  "also": [
+   {
+    "commit": "04e459a08e27d342984b1ee0a4369776d9a87d33",
+    "delivers": "a download page for a Windows wallpaper program",
+    "evidence": {
+     "file": "README.md",
+     "line": 20,
+     "text": "downloadable releases"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "No theme engine in the source read.",
+    "repo": "championkazekagemold/wallpaper-engine-free",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "f4d5146614aff56721b42b5947175e28fe649000",
+    "delivers": "a Windows tool that turns scenes into video",
+    "evidence": {
+     "file": "README.md",
+     "line": 62,
+     "text": "Requires Windows 10/11"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Windows only, and it needs another paid product.",
+    "repo": "isshiki-works/wallpaper-engine-baker",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": null
+ },
+ "settings": {
+  "also": [
+   {
+    "commit": "29fa64816328625e08380b99c5bdc2ee299a5012",
+    "delivers": "feature flags",
+    "evidence": {
+     "file": "README.md",
+     "line": 24,
+     "text": "self-hosted cloud native feature flag solution"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "Flags are not scoped settings with locks, history, and undo.",
+    "repo": "thomaspoignant/go-feature-flag",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "97ad20560695561de325bfaa4e56c38eb5d53f52",
+    "delivers": "settings and flags per environment with release rollback",
+    "evidence": {
+     "file": "README.md",
+     "line": 5,
+     "text": "roll back by activating an earlier release"
+    },
+    "licence": "Apache-2.0",
+    "licence_file": "LICENSE.txt",
+    "reason": "A second settings store, and its README shows environments, not per person scopes or locks.",
+    "repo": "Ryware/nona-config",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": null
+ },
+ "workspace": {
+  "also": [
+   {
+    "commit": "7352c3e279391bd93d86fc0a8bd81d3c4bbe737c",
+    "delivers": "a business platform for agencies",
+    "evidence": {
+     "file": "README.md",
+     "line": 22,
+     "text": "platform for agencies and operators"
+    },
+    "licence": "Apache-2.0",
+    "licence_file": "LICENSE",
+    "reason": "A different product, not a company workspace service.",
+    "repo": "SimplerDevelopment/SimplerDevelopment",
+    "verdict": "Rejected"
+   },
+   {
+    "commit": "9abc7660929ced4e2d50236c890dbdf4989e56eb",
+    "delivers": "a knowledge agent service with tenants",
+    "evidence": {
+     "file": "README.md",
+     "line": 19,
+     "text": "arbitrary-depth organization tree"
+    },
+    "licence": "MIT",
+    "licence_file": "LICENSE",
+    "reason": "It serves knowledge answers, not a renamable company workspace.",
+    "repo": "Simbaorz/zhizhi",
+    "verdict": "Rejected"
+   }
+  ],
+  "first": null
+ }
+}

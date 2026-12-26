@@ -1,0 +1,20 @@
+E       AssertionError: assert {'kind': 9000...'content': ''} == {'kind': 9000...rora-service'}
+tests/test_adapters.py:169: AssertionError
+E       ImportError: cannot import name 'plan_group' from 'aurora_contracts.adapters.buzz' (/tmp/tmp.LKOcETRnER/aurora_contracts/adapters/buzz.py)
+tests/test_adapters.py:357: ImportError
+FAILED tests/test_adapters.py::test_buzz_events - AssertionError: assert {'ki...
+FAILED tests/test_adapters.py::test_a_group_with_an_agent_maps_to_a_buzz_type_that_takes_agents
+FAILED tests/test_adapters.py::test_an_uncleared_joiner_never_reaches_the_relay[k-low-person]
+FAILED tests/test_adapters.py::test_an_uncleared_joiner_never_reaches_the_relay[k-bot-agent]
+FAILED tests/test_adapters.py::test_an_uncleared_joiner_never_reaches_the_relay[k-nobody-person]
+FAILED tests/test_adapters.py::test_an_uncleared_joiner_never_reaches_the_relay[k-ok-agent]
+FAILED tests/test_adapters.py::test_a_cleared_joiner_is_added_after_a_cleared_person_approves
+FAILED tests/test_adapters.py::test_an_approver_below_the_label_cannot_release_an_agents_post
+FAILED tests/test_adapters.py::test_a_new_groups_label_is_recorded_once_and_cannot_be_lowered
+FAILED tests/test_adapters.py::test_agentverse_refuses_engine_settings_and_other_dot_files[.claude/settings.json]
+FAILED tests/test_adapters.py::test_agentverse_refuses_engine_settings_and_other_dot_files[.bashrc]
+FAILED tests/test_adapters.py::test_agentverse_refuses_engine_settings_and_other_dot_files[a/.ssh/authorized_keys]
+FAILED tests/test_permissions.py::test_the_gate_refuses_an_approver_below_what_the_action_touches[member]
+FAILED tests/test_permissions.py::test_the_gate_refuses_an_approver_below_what_the_action_touches[owner]
+FAILED tests/test_permissions.py::test_the_gate_refuses_an_approver_below_what_the_action_touches[admin]
+15 failed, 126 passed in 14.29s

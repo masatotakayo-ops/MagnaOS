@@ -1,0 +1,70 @@
+== 1 unpatched E0054
+E         
+E         At index 2 diff: 'settings' != 'undo'
+E         Use -v to get more diff
+
+tests/test_source.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_source.py::test_each_way_of_changing_a_setting_names_its_source
+1 failed, 6 passed in 0.02s
+== patched e54
+applied
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters        57       8 of 8
+adapters/base              test_adapters        57       2 of 2
+adapters/buzz              test_adapters        57      10 of 10
+adapters/freefall          test_adapters        57       3 of 3
+adapters/hover             test_adapters        57       2 of 2
+adapters/keycloak          test_adapters        57       2 of 2
+adapters/livekit           test_adapters        57       2 of 2
+adapters/livekit_agents    test_adapters        57       1 of 1
+adapters/nemo              test_adapters        57       1 of 1
+adapters/noca              test_adapters        57       2 of 2
+adapters/openshell         test_adapters        57       2 of 2
+adapters/skyfall           test_adapters        57       2 of 2
+adapters/tauri             test_adapters        57       2 of 2
+ask                        test_ask             13       8 of 8
+constitution               test_constitution      1       1 of 1
+events                     test_events          68      13 of 13
+front                      test_front           32       8 of 8
+gate                       test_permissions     18       2 of 2
+job                        test_job              9       7 of 7
+permissions                test_permissions     18       6 of 6
+settings                   test_settings       118      23 of 23
+specs                      test_specs            3       1 of 1
+tests passed: 319 of 328; contracts: 20; breaks caught: 108 of 108
+RESULT: PASS
+== patched both
+applied
+        ad, sent = make(A.Buzz, ledger)
+        plan = plan_group([boss, bot], "plant", "stream", "Line 3", ch)
+        for op, args in plan:
+>           approved(ad, owner, op, "plant", args)
+
+tests/test_adapters.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapters.py:20: in approved
+    return ad.call(owner, op, desktop, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aurora_contracts/adapters/base.py:57: in call
+    perm.enter(p, desktop, place)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+p = Principal(id='olga', role='Owner', kind='person', desktops=frozenset(), clearance='restricted', owner='', admin_of=frozenset(), expires=0.0, authenticated=True, grants=frozenset())
+desktop = 'plant', place = None
+
+    def enter(p, desktop, place):
+        """The place must be known, on the named desktop, and open to this principal."""
+        signed_in(p)
+        if place is None:
+>           raise Refused("unknown place")
+E           aurora_contracts.permissions.Refused: unknown place
+
+aurora_contracts/permissions.py:127: Refused
+=========================== short test summary info ============================
+FAILED tests/test_adapters.py::test_a_group_with_an_agent_maps_to_a_buzz_type_that_takes_agents
+1 failed, 375 passed, 9 skipped in 27.14s
+
+RESULT: FAIL
+== 4 patched merge plus one test line: register the new channel as a workspace place
+applied

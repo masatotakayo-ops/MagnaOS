@@ -1,0 +1,27 @@
+== 4 patched merge plus one test line: register the new channel as a workspace place
+applied
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters        78       8 of 8
+adapters/base              test_adapters        78       6 of 6
+adapters/buzz              test_adapters        78      11 of 11
+adapters/freefall          test_adapters        78       3 of 3
+adapters/hover             test_adapters        78       2 of 2
+adapters/keycloak          test_adapters        78       2 of 2
+adapters/livekit           test_adapters        78       3 of 3
+adapters/livekit_agents    test_adapters        78       1 of 1
+adapters/nemo              test_adapters        78       1 of 1
+adapters/noca              test_adapters        78       2 of 2
+adapters/openshell         test_adapters        78       2 of 2
+adapters/skyfall           test_adapters        78       2 of 2
+adapters/tauri             test_adapters        78       2 of 2
+ask                        test_ask             13       8 of 8
+constitution               test_constitution      1       1 of 1
+events                     test_events          68      13 of 13
+front                      test_front           33       9 of 9
+gate                       test_permissions     39       2 of 2
+job                        test_job              9       7 of 7
+permissions                test_permissions     39      20 of 20
+settings                   test_settings       132      25 of 25
+specs                      test_specs            3       1 of 1
+tests passed: 376 of 385; contracts: 20; breaks caught: 131 of 131
+RESULT: PASS

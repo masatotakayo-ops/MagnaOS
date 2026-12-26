@@ -1,0 +1,28 @@
+{
+ "cell": "c004",
+ "round": 10,
+ "role": "EXP",
+ "genome": [
+  {"line": "Run the new test on the unchanged base first; it must fail there.", "from": "E0046"},
+  {"line": "A test's expected set is written by hand from the source records.", "from": "E0034"},
+  {"line": "Prove tests from a throwaway copy with an empty HOME and stripped env.", "from": "E0022"},
+  {"line": "Pin what you read: commit, path, line, and copy the file beside the test.", "from": "E0037"},
+  {"line": "Change the generator, never the generated specs; then rerun analyze and plants.", "from": "E0049"}
+ ],
+ "read": ["E0037", "E0049", "E0053", "E0054"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Open adoptions decided: 35 candidates judged, 0 left open",
+   "statement": "One replaced block in E0049's tools/reuse_decision.py turns all 7 'still open' rows into decisions and judges 28 unread candidates (two in each of 14 rows; unread falls from 75 to 47): adopt etherpad, tsdav, mail-use, Vexa (bots only), and reg-cli as a test tool in place of jest-image-snapshot; reject the other 30. An empty HOME copy gives 305 of 313 tests passed (8 drift skips; 313 of 313 with clones), 92 of 92 breaks, 1021 of 1021 plants, and 0 analyze findings; 3 of the 4 new tests fail on the unchanged base. Limits: no candidate was run, verdicts are this cell's reading of one cited line or passage each, 6 large repositories were read as licence and README only, and dependency licences of the adopted five were not scanned.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/w5c05/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r010/w5c05/run.sh (no network, about 2 minutes). Cited files: bench/r010/w5c05/change/spec/reuse_ev; verdicts and commits: change/spec/decisions.json; apply list: CHANGES.txt"
+   },
+   "builds_on": ["E0049", "E0037"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r010/w5c05/CHANGES.txt after E0049. Owner: confirm the five adoptions. Next: scan dependency licences of etherpad, tsdav, mail-use, Vexa, and reg-cli."
+}

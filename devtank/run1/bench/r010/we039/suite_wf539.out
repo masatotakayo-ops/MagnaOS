@@ -1,0 +1,15 @@
+
+p = Principal(id='olga', role='Owner', kind='person', desktops=frozenset(), clearance='restricted', owner='', admin_of=frozenset(), expires=0.0, authenticated=True, grants=frozenset())
+desktop = 'plant', place = None
+
+    def enter(p, desktop, place):
+        """The place must be known, on the named desktop, and open to this principal."""
+        signed_in(p)
+        if place is None:
+>           raise Refused("unknown place")
+E           aurora_contracts.permissions.Refused: unknown place
+
+aurora_contracts/permissions.py:127: Refused
+=========================== short test summary info ============================
+FAILED tests/test_adapters.py::test_a_group_with_an_agent_maps_to_a_buzz_type_that_takes_agents
+1 failed, 376 passed, 10 skipped in 29.17s

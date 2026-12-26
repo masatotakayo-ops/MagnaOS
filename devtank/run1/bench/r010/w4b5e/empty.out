@@ -1,0 +1,26 @@
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters        99       9 of 9
+adapters/base              test_adapters        99       6 of 6
+adapters/buzz              test_adapters        99      14 of 14
+adapters/freefall          test_adapters        99       3 of 3
+adapters/hover             test_adapters        99       2 of 2
+adapters/keycloak          test_adapters        99       2 of 2
+adapters/livekit           test_adapters        99       3 of 3
+adapters/livekit_agents    test_adapters        99       1 of 1
+adapters/nemo              test_adapters        99       1 of 1
+adapters/noca              test_adapters        99      21 of 21
+adapters/openshell         test_adapters        99       2 of 2
+adapters/skyfall           test_adapters        99       2 of 2
+adapters/tauri             test_adapters        99       2 of 2
+ask                        test_ask             13       8 of 8
+constitution               test_constitution      1       1 of 1
+events                     test_events          68      13 of 13
+front                      test_front           33       1 of 1
+gate                       test_permissions     42       3 of 3
+identity                   test_identity        44      25 of 25
+job                        test_job              9       7 of 7
+permissions                test_permissions     42      20 of 20
+settings                   test_settings       125      20 of 20
+specs                      test_specs            6       5 of 5
+tests passed: 440 of 450; contracts: 21; breaks caught: 171 of 171
+RESULT: PASS

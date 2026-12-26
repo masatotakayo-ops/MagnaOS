@@ -1,0 +1,62 @@
+## /tmp/claude-0/s/810509977660/scratchpad/tm_wf539
+E       AssertionError: Ask accepts 0 of 57 adapter phrases
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_J4_a_group_with_an_agent_can_really_be_made
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+5 failed, 4 passed in 0.13s
+## /tmp/claude-0/s/810509977660/scratchpad/fix
+E       AssertionError: Ask accepts 0 of 57 adapter phrases
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+2 failed, 7 passed in 0.12s
+## /tmp/claude-0/s/810509977660/scratchpad/tm_w0bd5
+E       AssertionError: Ask accepts 0 of 57 adapter phrases
+FAILED acceptance_test.py::test_J1_held_worker_runs_nothing_until_a_person_decides_then_resumes
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_J4_a_group_with_an_agent_can_really_be_made
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+6 failed, 3 passed in 0.14s
+## ../../r009/w91da/master
+FAILED acceptance_test.py::test_J1_held_worker_runs_nothing_until_a_person_decides_then_resumes
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_J3_ask_turns_on_quiet_hours_and_undoes_it - I...
+FAILED acceptance_test.py::test_J4_a_group_with_an_agent_can_really_be_made
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_K1_spec_plan_and_tasks_have_no_contradictions
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+8 failed, 1 passed in 0.08s
+## ../../r009/wf539/master
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_J3_ask_turns_on_quiet_hours_and_undoes_it - I...
+FAILED acceptance_test.py::test_J4_a_group_with_an_agent_can_really_be_made
+FAILED acceptance_test.py::test_S1_labels_come_from_the_workspace - Attribute...
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_K1_spec_plan_and_tasks_have_no_contradictions
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+8 failed, 1 passed in 0.07s
+## ../../r009/w35ac/master
+E       AssertionError: Ask accepts 0 of 54 adapter phrases
+FAILED acceptance_test.py::test_J1_held_worker_runs_nothing_until_a_person_decides_then_resumes
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_S1_labels_come_from_the_workspace - Attribute...
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_K1_spec_plan_and_tasks_have_no_contradictions
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+7 failed, 2 passed in 0.08s
+## ../../r009/w187c/master
+FAILED acceptance_test.py::test_J1_held_worker_runs_nothing_until_a_person_decides_then_resumes
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_J3_ask_turns_on_quiet_hours_and_undoes_it - I...
+FAILED acceptance_test.py::test_J4_a_group_with_an_agent_can_really_be_made
+FAILED acceptance_test.py::test_S1_labels_come_from_the_workspace - Attribute...
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+8 failed, 1 passed in 0.18s

@@ -1,0 +1,20 @@
+== w35ac
+AssertionError: aurora_contracts/permissions.py: anchor found 0 times: '        raise Refused("clearance too low")\n    if target_class is None:\n        return\n'
+........................................................................ [ 85%]
+............                                                             [100%]
+84 passed in 0.19s
+== w0bd5
+AssertionError: aurora_contracts/permissions.py: anchor found 0 times: '        raise Refused("clearance too low")\n    if target_class is None:\n        return\n'
+........................................................................ [ 80%]
+..................                                                       [100%]
+90 passed in 0.18s
+== w187c
+AssertionError: aurora_contracts/permissions.py: anchor found 0 times: '        raise Refused("clearance too low")\n    if target_class is None:\n        return\n'
+........................................................................ [ 86%]
+...........                                                              [100%]
+83 passed in 0.16s
+== wf539
+AssertionError: aurora_contracts/permissions.py: anchor found 0 times: '        raise Refused("clearance too low")\n    if target_class is None:\n        return\n'
+........................................................................ [ 81%]
+................                                                         [100%]
+88 passed in 0.11s

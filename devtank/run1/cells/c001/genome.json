@@ -1,22 +1,14 @@
 [
  {
-  "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches, old and new.",
+  "line": "Write acceptance tests on behaviour and run them against every source master, so each failure names which repair is missing.",
+  "from": "E0049"
+ },
+ {
+  "line": "Test a held state by changing it from outside the adapter (component CLI), live where possible, and check a person can still move the job.",
+  "from": "E0050"
+ },
+ {
+  "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches.",
   "from": "E0037"
- },
- {
-  "line": "Regenerate with the shipped generator and diff before trusting it: E0047's gen.py crashes on candidates.json.",
-  "from": "E0037"
- },
- {
-  "line": "Patch the generator as well as its output, and add a test that the two agree.",
-  "from": "E0037"
- },
- {
-  "line": "A prefix such as 'Skip the' beats an unanchored text rule; anchor rules at the task start and plant that negation.",
-  "from": "E0043"
- },
- {
-  "line": "Test a guard against the component's own function compiled from the pin, over generated inputs.",
-  "from": "E0044"
  }
 ]

@@ -1,0 +1,50 @@
+{
+ "cell": "c001",
+ "round": 10,
+ "role": "PRED",
+ "genome": [
+  {
+   "line": "Trial-merge the source masters on their common base and run the union suite before the merger does; clean library merges hid a real clash.",
+   "from": "E0054"
+  },
+  {
+   "line": "Write acceptance tests on behaviour and run them against every source master, so each failure names which repair is missing.",
+   "from": "E0049"
+  },
+  {
+   "line": "Test a held state by changing it from outside the adapter (component CLI), live where possible, and check a person can still move the job.",
+   "from": "E0050"
+  },
+  {
+   "line": "Run the unplanted copy first, then remove and reverse each required line; report misses beside catches.",
+   "from": "E0037"
+  }
+ ],
+ "read": [
+  "E0049",
+  "E0050",
+  "E0051",
+  "E0053",
+  "E0054"
+ ],
+ "candidates": [
+  {
+   "kind": "forecast",
+   "title": "Trial merge passes 4 of 9 acceptance tests; two repairs give 7",
+   "statement": "A trial merge of E0053, E0050, E0049, and E0054 keeps every test function but fails 1 test, because no Buzz group made from a plan gets a workspace record, and neither NOCA master holds a job when the worker is paused. apply.py fixes both (383 of 393 tests on an empty HOME, 10 drift skips, 144 of 144 breaks; 393 of 393 with clones; real NOCA pause then approve runs 1 command and stops at verifying) and moves the acceptance score from 4 to 7 of 9. Forecast for the gate: still failing are an uncleared Admin approving a confidential post, and operability, where Ask accepts 0 of 57 adapter phrases.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/we039/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r010/we039/run.sh (about 5 minutes; rebuilds the merge and repair, runs acceptance_test.py, test.sh, and live_pause.py)"
+   },
+   "builds_on": [
+    "E0053",
+    "E0050",
+    "E0049",
+    "E0054"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: take E0050 (wf539) for NOCA, union breaks.py and tests, then run bench/r010/we039/change/apply.py. Next: approver clearance (slot 2), then Ask grammar for adapter operations."
+}

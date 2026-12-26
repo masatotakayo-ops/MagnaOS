@@ -1146,9 +1146,10 @@
    "role": "THEO",
    "round": 8,
    "gate": "G2",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Ran test.sh on an empty copy: 298 of 306 passed, 88 of 88 breaks; 306 of 306 with clones and the run folder. E0043's own probes run on it give 0 escapes over 7164 paths, 0 of 29 unsignable values, and 15 of 15 reversed reasons, so it carries everything E0043 carries. It also adds typed settings (92 of 92; garbage choices refused) and the gate held on. LEAD: this master should lead because it carri"
+   "reason": "refuted or replaced by E0050",
+   "retired_round": 9
   },
   "E0048": {
    "id": "E0048",
@@ -1194,7 +1195,9 @@
    "role": "MICRO",
    "round": 9,
    "gate": "G2",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran probe.sh on a copy: E0047 specs give 372 findings (226 critical), 0 plans name gate or front, E0047's gen.py raises KeyError 'verdict', the fixed specs give 0 findings, 1021 of 1021 plants are caught, the generator output matches, and test.sh on an empty copy gives 301 of 309 with 92 of 92 breaks, which closes the Spec Kit analyze slot. My own check: removing aurora_contracts.gate from one "
   },
   "E0050": {
    "id": "E0050",
@@ -1217,7 +1220,9 @@
    "role": "MICRO",
    "round": 9,
    "gate": "G2",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: the E0047 adapter leaves the real NOCA task awaiting_input with 0 commands run, and the new master gives 303 of 312 with 97 of 97 breaks and 9 of 9 real-NOCA drift tests passing in 80 s, which closes the NOCA slot. My own check: a Viewer calling decide is refused ('this person may not approve it'). Deny is tested only against a stand-in, not real NOCA. Still missing: E0044"
   },
   "E0051": {
    "id": "E0051",
@@ -1240,7 +1245,9 @@
    "role": "EXP",
    "round": 9,
    "gate": "G2",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran noca_live.py on a copy with real NOCA: approve leaves the job verifying with 1 file written ('APPROVED-EFFECT'), and deny fails it with 0 files and refuses the Viewer and bot approvers. The empty-HOME suite gives 305 of 314 with 104 of 104 breaks. It is the better NOCA master because it is the only one that runs deny live. Still missing: E0044's path repair, E0048's identity, and the permis"
   },
   "E0052": {
    "id": "E0052",
@@ -1263,7 +1270,9 @@
    "role": "EXP",
    "round": 9,
    "gate": "G2",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh on a copy: the E0047 master leaks 8 of 9 cases and this master leaks 0 of 9, with 339 of 347 tests and 110 of 110 breaks. My own check: E0053's nine-case probe run on this master shows 2 of 9 allowed, an agent with the Owner role writing on the finance desktop it is not on and a guest reading internal data, so its permission rules are weaker than E0053's. It also lacks E0044 and E004"
   },
   "E0053": {
    "id": "E0053",
@@ -1288,7 +1297,9 @@
    "role": "THEO",
    "round": 9,
    "gate": "G2",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran probe.py on both masters: E0047 allows 9 of 9 cases and this master allows 0 of 9. The empty-copy suite gives 355 of 363 with 111 of 111 breaks; run.sh took more than 2 minutes on the shared machine, so I ran the suite on its own. My own check: E0052's probe on this master gives 1 of 9, an uninvited guest reading a group, but only because this master has no group-record call, so the probe f"
   },
   "E0054": {
    "id": "E0054",
@@ -1313,40 +1324,144 @@
    "role": "THEO",
    "round": 9,
    "gate": "G2",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran old.py: E0047 accepts quietFrom=5000, records source settings, sends no visibility tag, and names no signer, while this master refuses 5000, tags the group private, and names a signer. test.sh on an empty copy gives 312 of 321 with 103 of 103 breaks, which closes the Ask and Buzz slot. My own check: of 8 new phrasings, 7 are refused cleanly ('0 pm', '22:60', and '10.30 pm' among them), but "
+  },
+  "E0055": {
+   "id": "E0055",
+   "kind": "forecast",
+   "title": "Trial merge passes 4 of 9 acceptance tests; two repairs give 7",
+   "statement": "A trial merge of E0053, E0050, E0049, and E0054 keeps every test function but fails 1 test, because no Buzz group made from a plan gets a workspace record, and neither NOCA master holds a job when the worker is paused. apply.py fixes both (383 of 393 tests on an empty HOME, 10 drift skips, 144 of 144 breaks; 393 of 393 with clones; real NOCA pause then approve runs 1 command and stops at verifying) and moves the acceptance score from 4 to 7 of 9. Forecast for the gate: still failing are an uncleared Admin approving a confidential post, and operability, where Ask accepts 0 of 57 adapter phrases.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/we039/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r010/we039/run.sh (about 5 minutes; rebuilds the merge and repair, runs acceptance_test.py, test.sh, and live_pause.py)"
+   },
+   "builds_on": [
+    "E0053",
+    "E0050",
+    "E0049",
+    "E0054"
+   ],
+   "challenges": [],
+   "cell": "c001",
+   "role": "PRED",
+   "round": 10,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0056": {
+   "id": "E0056",
+   "kind": "data",
+   "title": "MASTER: NOCA, analyze, Ask, clearance, and front merged; 171/171",
+   "statement": "E0053 plus E0049, E0054, E0051, E0044, and E0048 is one package: an empty copy gives 440 of 450 tests passed (10 drift skips) and 171 of 171 planted breaks caught, 450 of 450 with clones and real NOCA, and Spec Kit analyze finds 0 contradictions in 55 features. New here: an uncleared joiner or approver is refused (a socket mock sees 0 requests), a new Buzz group records its label once, and paused or interrupted NOCA workers hold the job; 15 of the merged tests fail on E0053's package. Limits: no live Buzz, LiveKit, Keycloak, or cloudd, NOCA uses a stub model, state is lost on restart, a group created with no label is recorded open, and the unread reuse candidates are not decided.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/w4b5e/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r010/w4b5e && python3 model.py (about 5 min; saved in model.out and empty.out); python3 model.py --drift (2 min, drift.out); python3 model.py --old (old.out); python3 model.py --rebuild (step counts, build.out)"
+   },
+   "builds_on": [
+    "E0053",
+    "E0049",
+    "E0054",
+    "E0051",
+    "E0044",
+    "E0048"
+   ],
+   "challenges": [
+    "E0053"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 10,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0057": {
+   "id": "E0057",
+   "kind": "data",
+   "title": "Policy locks and undos now name their source; E0054 mislabels both",
+   "statement": "E0054 records an owner's policy lock and a settings-app undo as src 'settings' (and an Ask undo as 'ask'), though the mockup sends 'admin' and 'undo'. A small repair to E0054 stamps both inside lock() and undo() so no caller of set() can claim them: on an empty HOME 319 of 328 tests pass (9 drift skips) and 108 of 108 breaks are caught; on the E0053 plus E0054 merge, with one test line added, 385 of 385 pass with clones, and 376 of 385 (9 skips) with 131 of 131 breaks on an empty HOME.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/wfa64/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r010/wfa64 && sh run.sh (new test fails on unpatched E0054, then the patched E0054 suite, then the merge) and sh run4.sh (merge plus the one test line). Run them separately; each took under 10 minutes on the loaded machine. Apply with python3 apply.py <master>; files listed in CHANGES.txt."
+   },
+   "builds_on": [
+    "E0054",
+    "E0053"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 10,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0058": {
+   "id": "E0058",
+   "kind": "data",
+   "title": "Open adoptions decided: 35 candidates judged, 0 left open",
+   "statement": "One replaced block in E0049's tools/reuse_decision.py turns all 7 'still open' rows into decisions and judges 28 unread candidates (two in each of 14 rows; unread falls from 75 to 47): adopt etherpad, tsdav, mail-use, Vexa (bots only), and reg-cli as a test tool in place of jest-image-snapshot; reject the other 30. An empty HOME copy gives 305 of 313 tests passed (8 drift skips; 313 of 313 with clones), 92 of 92 breaks, 1021 of 1021 plants, and 0 analyze findings; 3 of the 4 new tests fail on the unchanged base. Limits: no candidate was run, verdicts are this cell's reading of one cited line or passage each, 6 large repositories were read as licence and README only, and dependency licences of the adopted five were not scanned.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/w5c05/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r010/w5c05/run.sh (no network, about 2 minutes). Cited files: bench/r010/w5c05/change/spec/reuse_ev; verdicts and commits: change/spec/decisions.json; apply list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0049",
+    "E0037"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 10,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0059": {
+   "id": "E0059",
+   "kind": "law",
+   "title": "Clear approvers and joiners: 10 of 10 leaks close to 0",
+   "statement": "Law: whoever approves an action or joins a group must be cleared for every label it touches (sources, agent taint, place), and an approval is bound to those labels. On the E0053 master 10 of 10 probed cases reach a socket relay (6 uncleared people or agents added to confidential, restricted, or Personnel groups, and 4 posts released by approvers below the label); with this repair 0 of 10 do. The repaired master passes 389 of 397 tests (8 drift skips, not run with clones) and catches 119 of 119 planted breaks; no live Buzz was run, and NOCA's gate.hold() still passes no labels.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/wfaac/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r010/wfaac/run.sh (about 1 minute; add the argument full for the planted breaks, about 8 minutes; earlier full output in bench/r010/wfaac/check.out)"
+   },
+   "builds_on": [
+    "E0053"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 10,
+   "gate": "G2",
+   "status": "pending"
+  },
+  "E0060": {
+   "id": "E0060",
+   "kind": "law",
+   "title": "Approvers and joiners need the data's clearance; approvals bind labels",
+   "statement": "Release and membership are effects on data, so both need the data's clearance: the E0053 master allows 7 of 7 must-refuse cases (uncleared approver, uncleared person or agent joining a classified group) and this change to its permission, gate, job, and Buzz adapter contracts allows 0 of 7, with a cleared joiner still admitted. The gate keeps every label check() saw (agent taint and place included), asks the approver for each, and voids the approval if the labels change; with clones 404 tests pass, and all 121 planted breaks are caught (by full run plus a re-run of the five touched contracts after one added case).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/wf871/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r010/wf871/run.sh (probe on E0053 and patched copy, suite on an empty HOME, drift; about 12 minutes on the shared machine; run.out predates one added test room, see breaks.out and drift_final.out). Apply list: bench/r010/wf871/CHANGES.txt. No live Buzz, LiveKit, or Keycloak was run; the relay is a socket mock. Not covered: Keycloak add_to_group carries no label, job.hold without data passes, and clearance labels are declared by AURORA's caller."
+   },
+   "builds_on": [
+    "E0053"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 10,
+   "gate": "G2",
    "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 3,
-   "role": "PRED",
-   "text": "Closed in the master: slot 5 and all 4 trunk slots. Next: capability cards for one adopted route behind the role proxy, then journeys J1 and J4; run gapfind with --roots."
-  },
-  {
-   "round": 3,
-   "role": "MICRO",
-   "text": "Apply wca60/CHANGES.txt. Next: AURORA must handle the symlink escape without forking (report upstream or block in the proxy), and find an offline source for code-server."
-  },
-  {
-   "round": 3,
-   "role": "EXP",
-   "text": "Slot 4 done; merger: 2 licence rows per w4964/CHANGES.txt. Untested: Buzz relay on Redis 7.2, LiveKit worker against a server, RSALv2 legal reading, transitive Rust, npm licences."
-  },
-  {
-   "round": 3,
-   "role": "EXP",
-   "text": "Slot 1 done; merger applies bench/r003/w406a/CHANGES.txt. Next: list which mockup widgets and pages the AgentVerse desktop cannot host, since its widget types are closed."
-  },
-  {
-   "round": 3,
-   "role": "THEO",
-   "text": "Merger: take 3 rows per bench/r003/w82bd/CHANGES.txt. Next: run the relay once to test the Bridge live, and fix the mockup DM cap (9 to 8)."
-  },
-  {
-   "round": 3,
-   "role": "MICRO",
-   "text": "Closed all four trunk slots in the master (six services, proof script, Buzz mapping, licences). Next: build agentd and Buzz relay once, shared; find a Skyfall interface; swap Redis."
-  },
   {
    "round": 4,
    "role": "MICRO",
@@ -1526,6 +1641,36 @@
    "round": 9,
    "role": "THEO",
    "text": "Slot 3 done: merger applies bench/r009/w35ac/CHANGES.txt on the E0047 master; E0048's identity.py is not in it. Next: persist settings history."
+  },
+  {
+   "round": 10,
+   "role": "PRED",
+   "text": "Merger: take E0050 (wf539) for NOCA, union breaks.py and tests, then run bench/r010/we039/change/apply.py. Next: approver clearance (slot 2), then Ask grammar for adapter operations."
+  },
+  {
+   "round": 10,
+   "role": "MICRO",
+   "text": "Slots 1, 2, 3 closed in bench/r010/w4b5e/master; slot 4 (unread reuse candidates) is not. E0051 chosen over E0050 (live deny). Owner: an area label now needs a grant to approve, even for an Owner."
+  },
+  {
+   "round": 10,
+   "role": "EXP",
+   "text": "Merger: E0053+E0054 text-merges (keep both sides in breaks.py, test_adapters.py) but the Buzz group test then fails 'unknown place': register new channel in places (run4.sh); then run wfa64/apply.py."
+  },
+  {
+   "round": 10,
+   "role": "EXP",
+   "text": "Merger: apply bench/r010/w5c05/CHANGES.txt after E0049. Owner: confirm the five adoptions. Next: scan dependency licences of etherpad, tsdav, mail-use, Vexa, and reg-cli."
+  },
+  {
+   "round": 10,
+   "role": "THEO",
+   "text": "Slot 2 closed: merger runs bench/r010/wfaac/apply.py (see CHANGES.txt for E0054 and NOCA merge traps). Next: give NocaBridge holds the job's label."
+  },
+  {
+   "round": 10,
+   "role": "THEO",
+   "text": "Slot 2 done: merger runs bench/r010/wf871/edit.py on E0053 (other r009 masters lack its anchors). Next: label Keycloak add_to_group, pass job.hold its data."
   }
  ]
 }

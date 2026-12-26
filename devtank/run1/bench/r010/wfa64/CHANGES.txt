@@ -1,0 +1,5 @@
+NOTE: applies on top of E0054 (settings.py, ask tests). Run: python3 apply.py <master>  (exact replacements, all or nothing)
+aurora_contracts/settings.py  changed  stamp policy, undo
+tests/test_settings.py  changed  appended source tests
+tests/test_ask.py  changed  undo records undo
+breaks.py  changed  five source breaks

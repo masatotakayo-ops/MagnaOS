@@ -1,18 +1,22 @@
 [
  {
-  "line": "Make the stand-in from the real worker: real CLI and store, fake only the model and services; then replay its recorded output in the suite.",
+  "line": "After a merge, compare the test count with each parent: a bad union silently dropped tests while everything stayed green.",
+  "from": "E0043"
+ },
+ {
+  "line": "A new refusal test must be seen to fail with its guard off; a wrong argument name refused mine for free.",
+  "from": "E0049"
+ },
+ {
+  "line": "When two entries merge, run one's new objects through the other's rule: Buzz groups were unknown places.",
   "from": "E0038"
  },
  {
-  "line": "After an adapter sends an approval, count whether the component actually did the work; accepted is not resumed.",
+  "line": "After an adapter sends an approval, count whether the component did the work, and map its stopped states too.",
   "from": "E0008"
  },
  {
-  "line": "Read what the component does with each command before judging a contract.",
-  "from": "E0038"
- },
- {
-  "line": "Try every gate rule with the relaxed list set and with an agent caller, not only the default owner.",
+  "line": "Try every gate rule with an agent caller and with an approver below the label, not only the default owner.",
   "from": "E0044"
  }
 ]

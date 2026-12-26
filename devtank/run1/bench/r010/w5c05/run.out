@@ -1,0 +1,25 @@
+== new test on the unchanged base (must fail)
+tests/test_decisions.py:31: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_decisions.py::test_no_plan_leaves_an_adoption_open - Assert...
+FAILED tests/test_decisions.py::test_every_partial_fit_has_a_decision_in_its_plan
+FAILED tests/test_decisions.py::test_two_more_candidates_were_read_in_every_row_that_had_unread_results
+3 failed, 1 passed in 0.02s
+== apply, regenerate, analyze, plants
+wrote 165 files to specs
+findings: 0; critical: 0; features with a finding: 0 of 55
+total caught 1021 of 1021
+== suite, empty HOME, stripped env
+specs                      test_specs            6       5 of 5
+tests passed: 305 of 313; contracts: 19; breaks caught: 92 of 92
+RESULT: PASS
+== drift with clones and run folder
+........................................................................ [ 69%]
+........................................................................ [ 92%]
+.........................                                                [100%]
+313 passed in 54.38s
+== planted breaks of the new data (each must fail)
+decision: 1 failed, 3 passed in 0.02s
+line: 1 failed, 3 passed in 0.02s
+licence: 1 failed, 3 passed in 0.02s
+drop: 1 failed, 3 passed in 0.02s

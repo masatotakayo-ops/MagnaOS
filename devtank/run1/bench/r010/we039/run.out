@@ -1,0 +1,53 @@
+## /tmp/tmp.BFBxNPxEqX/m
+E        +  where 57 = len([Op(name='list_projects', effect='read', surface='agentverse.projects', ask='Show my projects', params=(), optional=()...rface='agentverse.prompt', ask='Ask the engine in project X', params=('name', 'session', 'content'), optional=()), ...])
+
+acceptance_test.py:86: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_J4_a_group_with_an_agent_can_really_be_made
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+5 failed, 4 passed in 0.14s
+## /tmp/tmp.BFBxNPxEqX/fix
+>       assert taken == len(ops), "Ask accepts %d of %d adapter phrases" % (taken, len(ops))
+E       AssertionError: Ask accepts 0 of 57 adapter phrases
+E       assert 0 == 57
+E        +  where 57 = len([Op(name='list_projects', effect='read', surface='agentverse.projects', ask='Show my projects', params=(), optional=()...rface='agentverse.prompt', ask='Ask the engine in project X', params=('name', 'session', 'content'), optional=()), ...])
+
+acceptance_test.py:86: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+2 failed, 7 passed in 0.13s
+## /home/user/MagnaOS/devtank/run1/bench/r010/we039/../../r009/w91da/master
+=========================== short test summary info ============================
+FAILED acceptance_test.py::test_J1_held_worker_runs_nothing_until_a_person_decides_then_resumes
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_J3_ask_turns_on_quiet_hours_and_undoes_it - I...
+FAILED acceptance_test.py::test_J4_a_group_with_an_agent_can_really_be_made
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_K1_spec_plan_and_tasks_have_no_contradictions
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+8 failed, 1 passed in 0.08s
+## /home/user/MagnaOS/devtank/run1/bench/r010/we039/../../r009/wf539/master
+=========================== short test summary info ============================
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[paused]
+FAILED acceptance_test.py::test_J2_stalled_worker_is_on_the_decide_screen[interrupted]
+FAILED acceptance_test.py::test_J3_ask_turns_on_quiet_hours_and_undoes_it - I...
+FAILED acceptance_test.py::test_J4_a_group_with_an_agent_can_really_be_made
+FAILED acceptance_test.py::test_S1_labels_come_from_the_workspace - Attribute...
+FAILED acceptance_test.py::test_S2_an_uncleared_admin_cannot_approve_a_confidential_post
+FAILED acceptance_test.py::test_K1_spec_plan_and_tasks_have_no_contradictions
+FAILED acceptance_test.py::test_O1_every_adapter_operation_can_be_asked_for_in_its_own_words
+8 failed, 1 passed in 0.07s
+specs                      test_specs            6       5 of 5
+tests passed: 383 of 393; contracts: 20; breaks caught: 144 of 144
+RESULT: PASS
+held: held items: 1
+pause at NOCA: True applied
+poll: paused job: held items: 1
+after approve: succeeded job: verifying commands run: 1
+outside: poll: paused job: held items: 1
+outside: after approve: succeeded job: verifying commands run: 1

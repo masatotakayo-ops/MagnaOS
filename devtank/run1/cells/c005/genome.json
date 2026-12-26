@@ -1,34 +1,26 @@
 [
  {
-  "line": "A boundary is a closed table of who passes: write the expected rows out by hand, per role and per kind, and drive refusals over a real socket.",
-  "from": "E0005"
+  "line": "Clearance has two ends: check who receives or approves against the same label list as who asks, including agent taint.",
+  "from": "E0053"
  },
  {
-  "line": "Break each new guard; a break only counts in the test file mapped to that contract, so put the test there.",
-  "from": "E0047"
+  "line": "Bind an approval to every label it was judged on, or a later call spends it on higher data.",
+  "from": "E0042"
  },
  {
-  "line": "A guard that reads a value the caller supplies is no guard: take labels, clocks, and roles from records AURORA holds.",
+  "line": "Take the joiner's kind and clearance from a directory record; refuse when the claimed kind differs.",
   "from": "E0048"
  },
  {
-  "line": "Run the same questions on the old master and the new one; report what the old one allowed.",
-  "from": "E0042"
+  "line": "Write who passes as a hand table per joiner and group label, then drive it over a real socket.",
+  "from": "E0053"
  },
  {
-  "line": "Read the running mockup for the real shape of a value (area labels, not just levels) before typing it.",
+  "line": "Run one must-refuse probe on the old and new master; an old test that now fails may encode the hole.",
   "from": "E0047"
  },
  {
-  "line": "When two entries disagree, keep the one that read the running thing or the licence file.",
-  "from": "E0041"
- },
- {
-  "line": "Validate what the component will see after its own rewriting, and send its wire bytes.",
-  "from": "E0042"
- },
- {
-  "line": "Vendor the facts a check needs, and drift check them against the pinned source when present.",
-  "from": "E0029"
+  "line": "Before shipping a repair, list where it collides with sibling changes the merger must also apply.",
+  "from": "E0054"
  }
 ]

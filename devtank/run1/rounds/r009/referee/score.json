@@ -1,0 +1,23 @@
+{
+ "validation": {
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 1
+ },
+ "reran": [
+  {"entry": "E0053", "what": "python3 -B probe.py master in bench/r009/w91da (permission leak probe)", "got": "0 of 9 allowed"},
+  {"entry": "E0053", "what": "pytest -q tests on an empty copy of bench/r009/w91da/master in scratchpad", "got": "355 passed, 8 skipped"},
+  {"entry": "E0053", "what": "count events in aurora_contracts/data/events.json and architecture event-table names missing from it", "got": "49 events, 0 architecture events missing"},
+  {"entry": "E0053", "what": "count settings in data/settings.json and those with a lock in a company workspace", "got": "92 settings, 6 locked"},
+  {"entry": "E0053", "what": "missing-row plans whose Reuse-first decision section names a candidate, licence, and reason (integrations, calendar, orgchart checked; matrix table rows)", "got": "15 candidates listed, 3 of 3 plans checked name one"}
+ ],
+ "open_questions": [
+  "The current contracts master records a setting change without saying where it came from (the settings app, a request in words, a policy, or an undo). History tuples hold key, place, old, and new only. Add a source to every recorded change and to setting.changed, carry in the request-in-words path that turns 'turn on quiet hours at 10 pm' into an admitted change list, and write a test that fails when the source is dropped or wrong.",
+  "In the current master the safety gate lets a person approve an action without checking that person's clearance for the data the action touches, and adding a member to a group never checks the joiner's clearance. Close both: an approver below the action's label is refused, and a member add into a restricted or confidential group is refused unless the joiner is cleared, with tests for people and agents that reach a socket mock zero times.",
+  "The NOCA adapter in the current master cannot resume a worker after a person approves, because NOCA's respond only records the answer. Merge a working approve, deny, and resume path into the master so a held worker becomes a Decide item, runs nothing until decided, resumes, and stops at verifying, and so paused or interrupted workers map to job states. Show tests that fail on the old adapter.",
+  "Several missing-row plans reject or leave open a partial-fit candidate while other permissive search results were never read (for example six for the Teams, Zoom, and Webex connectors, five for calendar). For the rows with unread results, read the best two candidates in the clones, record licence and what each delivers with file and line evidence, and turn every 'adopting that part is still open' into a decision with a reason."
+ ]
+}

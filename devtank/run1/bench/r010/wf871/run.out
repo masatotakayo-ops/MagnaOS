@@ -1,0 +1,48 @@
+== E0053 master
+ALLOWED  uncleared owner approves a person's Personnel post
+ALLOWED  uncleared owner approves an agent's Personnel post
+ALLOWED  uncleared owner approves a restricted post
+ALLOWED  uncleared person joins Personnel
+ALLOWED  uncleared agent joins Personnel
+ALLOWED  uncleared person joins restricted
+ALLOWED  uncleared agent joins confidential
+allowed 7 of 7; control (cleared agent joins Personnel) reaches the component: True
+== patched
+refused  uncleared owner approves a person's Personnel post
+refused  uncleared owner approves an agent's Personnel post
+refused  uncleared owner approves a restricted post
+refused  uncleared person joins Personnel
+refused  uncleared agent joins Personnel
+refused  uncleared person joins restricted
+refused  uncleared agent joins confidential
+allowed 0 of 7; control (cleared agent joins Personnel) reaches the component: True
+== suite, empty HOME
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters       104       8 of 8
+adapters/base              test_adapters       104       7 of 7
+adapters/buzz              test_adapters       104       7 of 8
+adapters/freefall          test_adapters       104       3 of 3
+adapters/hover             test_adapters       104       2 of 2
+adapters/keycloak          test_adapters       104       2 of 2
+adapters/livekit           test_adapters       104       3 of 3
+adapters/livekit_agents    test_adapters       104       1 of 1
+adapters/nemo              test_adapters       104       1 of 1
+adapters/noca              test_adapters       104       2 of 2
+adapters/openshell         test_adapters       104       2 of 2
+adapters/skyfall           test_adapters       104       2 of 2
+adapters/tauri             test_adapters       104       2 of 2
+constitution               test_constitution      1       1 of 1
+events                     test_events          68      13 of 13
+front                      test_front           33       9 of 9
+gate                       test_permissions     45       4 of 4
+job                        test_job             10       8 of 8
+permissions                test_permissions     45      22 of 22
+settings                   test_settings       125      20 of 20
+specs                      test_specs            3       1 of 1
+tests passed: 389 of 397; contracts: 19; breaks caught: 120 of 121
+FAIL: adapters/buzz: tests did not fail on break 'if not area and level' (exit 0)
+RESULT: FAIL
+== drift
+........................................................................ [ 90%]
+.....................................                                    [100%]
+397 passed in 76.42s (0:01:16)

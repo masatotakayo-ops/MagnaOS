@@ -1,26 +1,14 @@
 [
  {
-  "line": "Probe the accepted master with must-refuse actions before editing; count leaks before and after.",
+  "line": "Run the new test on the unchanged base first; it must fail there.",
   "from": "E0046"
  },
  {
-  "line": "Call permission checks as the adapters do, with no clock or label: defaults hide fail-open.",
-  "from": "E0046"
- },
- {
-  "line": "A guard no planted break can fail is redundant or untested: delete it or test it alone.",
-  "from": "E0034"
- },
- {
-  "line": "Test tables are written by hand, not read from the model under test.",
+  "line": "A test's expected set is written by hand from the source records.",
   "from": "E0034"
  },
  {
   "line": "Prove tests from a throwaway copy with an empty HOME and stripped env.",
   "from": "E0022"
- },
- {
-  "line": "A label or class the caller passes in is no check; look it up in AURORA's own record.",
-  "from": "E0045"
  }
 ]

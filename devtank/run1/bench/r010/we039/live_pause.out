@@ -1,0 +1,6 @@
+held: held items: 1
+pause at NOCA: True applied
+poll: paused job: held items: 1
+after approve: succeeded job: verifying commands run: 1
+outside: poll: paused job: held items: 1
+outside: after approve: succeeded job: verifying commands run: 1

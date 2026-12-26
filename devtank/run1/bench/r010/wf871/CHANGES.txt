@@ -1,0 +1,10 @@
+Apply on the E0053 master (bench/r009/w91da/master): python3 -I bench/r010/wf871/edit.py <master dir>
+aurora_contracts/permissions.py (changed): check returns labels
+aurora_contracts/gate.py (changed): approver cleared, bound
+aurora_contracts/job.py (changed): release needs clearance
+aurora_contracts/adapters/base.py (changed): admit hook added
+aurora_contracts/adapters/buzz.py (changed): joiner clearance check
+tests/test_permissions.py (changed): approver refusal cases
+tests/test_job.py (changed): release refusal case
+tests/test_adapters.py (changed): socket cases, one fix
+breaks.py (changed): ten planted breaks

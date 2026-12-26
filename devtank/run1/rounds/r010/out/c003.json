@@ -1,0 +1,29 @@
+{
+ "cell": "c003",
+ "round": 10,
+ "role": "EXP",
+ "genome": [
+  {"line": "Run the component's own code with only the model faked; stand-ins hide missing commands.", "from": "E0027"},
+  {"line": "Check that an approval changes something on disk and a denial does not; an ok reply proves neither.", "from": "E0040"},
+  {"line": "Run the suite from an empty HOME as well as with clones, and report both counts.", "from": "E0046"},
+  {"line": "Before repairing an accepted change, merge it onto the current master and run it: clean text merges can still fail tests.", "from": "E0054"},
+  {"line": "Put a new test in the file the contract's planted breaks run, or the breaks pass unnoticed.", "from": "E0054"},
+  {"line": "A provenance field the caller can pass is a claim; stamp it only on the path that did the deed.", "from": "E0054"}
+ ],
+ "read": ["E0053", "E0054", "E0047"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Policy locks and undos now name their source; E0054 mislabels both",
+   "statement": "E0054 records an owner's policy lock and a settings-app undo as src 'settings' (and an Ask undo as 'ask'), though the mockup sends 'admin' and 'undo'. A small repair to E0054 stamps both inside lock() and undo() so no caller of set() can claim them: on an empty HOME 319 of 328 tests pass (9 drift skips) and 108 of 108 breaks are caught; on the E0053 plus E0054 merge, with one test line added, 385 of 385 pass with clones, and 376 of 385 (9 skips) with 131 of 131 breaks on an empty HOME.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/wfa64/run.out",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r010/wfa64 && sh run.sh (new test fails on unpatched E0054, then the patched E0054 suite, then the merge) and sh run4.sh (merge plus the one test line). Run them separately; each took under 10 minutes on the loaded machine. Apply with python3 apply.py <master>; files listed in CHANGES.txt."
+   },
+   "builds_on": ["E0054", "E0053"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: E0053+E0054 text-merges (keep both sides in breaks.py, test_adapters.py) but the Buzz group test then fails 'unknown place': register new channel in places (run4.sh); then run wfa64/apply.py."
+}

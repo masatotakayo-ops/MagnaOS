@@ -1,0 +1,40 @@
+== E0053
+355 passed, 8 skipped in 26.38s
+== E0049
+new   ./spec/analyze.txt
+take  ./tests/test_specs.py
+take  ./tools/gen.py
+new   ./tools/analyze.py
+new   ./tools/plant.py
+breaks: +4 -0 = 115
+358 passed, 8 skipped in 28.89s
+== E0054
+take  ./check.py
+merge ./aurora_contracts/settings.py conflicts=0
+merge ./aurora_contracts/adapters/buzz.py conflicts=0
+new   ./aurora_contracts/ask.py
+take  ./tests/test_drift.py
+new   ./tests/test_ask.py
+merge ./tests/test_adapters.py conflicts=1
+breaks: +16 -1 = 130
+master/tests/test_adapters.py union blocks 1
+372 passed, 9 skipped in 28.91s
+== slot 2 (joiner, approver)
+382 passed, 9 skipped in 32.45s
+== E0051
+take  ./aurora_contracts/adapters/noca.py
+merge ./tests/test_drift.py conflicts=1
+merge ./tests/test_adapters.py conflicts=1
+new   ./tests/noca_recorded.json
+new   ./tools/noca_live.py
+new   ./tools/nocapath.py
+breaks: +17 -1 = 150
+master/tests/test_adapters.py union blocks 1
+master/tests/test_drift.py union blocks 1
+389 passed, 10 skipped in 32.50s
+== paused and interrupted workers
+392 passed, 10 skipped in 32.53s
+== specs
+findings: 0; critical: 0; features with a finding: 0 of 55
+== E0044 and E0048
+440 passed, 10 skipped in 34.78s

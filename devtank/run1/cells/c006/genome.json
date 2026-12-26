@@ -1,22 +1,30 @@
 [
  {
-  "line": "An identity gate names every path to an effect, and takes the Principal from verified bytes only, never the caller.",
+  "line": "Name every route to an effect or a release (gate.approve, job.release), and ask each the same question.",
   "from": "E0042"
  },
  {
-  "line": "Run new refusal cases on the previous master, and report which gaps are real and who can reach them.",
+  "line": "Run new refusal cases on the previous master through real adapters, and keep one allowed control.",
   "from": "E0030"
  },
  {
-  "line": "State beside each result what was run, documented, or never called.",
-  "from": "E0047"
+  "line": "State what was run, documented, or never called, and which edit version each output came from.",
+  "from": "E0048"
  },
  {
-  "line": "A new way in (words, chat) emits a closed intent and reuses the old refusals; admit all of it before writing any.",
-  "from": "E0041"
+  "line": "An approval is bound to the labels it was judged on, not only to the operation and arguments.",
+  "from": "E0053"
  },
  {
-  "line": "Set a component's risky defaults explicitly (Buzz streams open unless told private); check the rollback test can fail.",
-  "from": "E0047"
+  "line": "Who joins and who approves are read from workspace records, never from the call that benefits.",
+  "from": "E0053"
+ },
+ {
+  "line": "Keep one planted break per clause of a rule; a surviving break means a missing case.",
+  "from": "E0053"
+ },
+ {
+  "line": "Ship a repair as an anchored edit that fails loudly on the wrong base.",
+  "from": "E0054"
  }
 ]

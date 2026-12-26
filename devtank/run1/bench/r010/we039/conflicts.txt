@@ -1,0 +1,20 @@
+## noca=w0bd5
+noca: conflicts
+   breaks.py hunks=1
+   tests/test_adapters.py hunks=1
+E0049: conflicts
+   breaks.py hunks=2
+E0054: conflicts
+   breaks.py hunks=3
+   tests/test_adapters.py hunks=2
+   tests/test_drift.py hunks=1
+## noca=wf539
+noca: conflicts
+   tests/test_adapters.py hunks=1
+   tests/test_permissions.py hunks=1
+E0049: conflicts
+   breaks.py hunks=1
+E0054: conflicts
+   breaks.py hunks=2
+   tests/test_adapters.py hunks=2
+   tests/test_drift.py hunks=1

@@ -1,18 +1,10 @@
 [
  {
-  "line": "Run the component's own code with only the model faked; hand-written stand-ins hide missing commands, so record stand-in replies from that run.",
+  "line": "Run the component's own code with only the model faked; stand-ins hide missing commands.",
   "from": "E0027"
  },
  {
-  "line": "Send every built command to the real parser: an adapter op named answer is not a NOCA command.",
-  "from": "E0033"
- },
- {
-  "line": "A surviving mutant may be a duplicate of a guard elsewhere; delete the duplicate and break the real one.",
-  "from": "E0033"
- },
- {
-  "line": "Check that an approval changes something on disk and a denial does not; an ok reply alone proves neither.",
+  "line": "Check that an approval changes something on disk and a denial does not; an ok reply proves neither.",
   "from": "E0040"
  },
  {

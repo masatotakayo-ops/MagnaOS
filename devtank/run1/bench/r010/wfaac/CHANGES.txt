@@ -1,0 +1,15 @@
+# Repair to E0053 (w91da/master). Apply with: python3 bench/r010/wfaac/apply.py <master>   (every old text is asserted to occur once)
+aurora_contracts/permissions.py  changed: touched() lists labels
+aurora_contracts/gate.py  changed: approver cleared, labels bound (also fits E0050/E0051 hold())
+aurora_contracts/job.py  changed: release needs clearance
+aurora_contracts/adapters/buzz.py  changed: joiner clearance, people
+tests/test_adapters.py  changed: socket joiner/approver tests
+tests/test_permissions.py  changed: taint, label binding
+tests/test_job.py  changed: release clearance test
+breaks.py  changed: eight planted breaks
+# Merge notes:
+# - One old test changed: a Personnel post is now released only by an approver with that grant.
+# - E0054's service bot (member_kind "service") needs a directory record of kind agent, cleared, before it can join a classified group.
+# - E0054 gives the "admin" role to any pubkey sent with member_kind "service": pin it to the service key.
+# - E0054's plan adds members to a channel not yet in places; E0053 refuses unknown places, so register the place first.
+# - NOCA's gate.hold() passes no labels, so its items need no clearance until the bridge is given the job's label.

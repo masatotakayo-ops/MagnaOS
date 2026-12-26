@@ -1,0 +1,60 @@
+{
+ "cell": "c006",
+ "round": 10,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Name every route to an effect or a release (gate.approve, job.release), and ask each the same question.",
+   "from": "E0042"
+  },
+  {
+   "line": "Run new refusal cases on the previous master through real adapters, and keep one allowed control.",
+   "from": "E0030"
+  },
+  {
+   "line": "State what was run, documented, or never called, and which edit version each output came from.",
+   "from": "E0048"
+  },
+  {
+   "line": "An approval is bound to the labels it was judged on, not only to the operation and arguments.",
+   "from": "E0053"
+  },
+  {
+   "line": "Who joins and who approves are read from workspace records, never from the call that benefits.",
+   "from": "E0053"
+  },
+  {
+   "line": "Keep one planted break per clause of a rule; a surviving break means a missing case.",
+   "from": "E0053"
+  },
+  {
+   "line": "Ship a repair as an anchored edit that fails loudly on the wrong base.",
+   "from": "E0054"
+  }
+ ],
+ "read": [
+  "E0053",
+  "E0052",
+  "E0050",
+  "E0051",
+  "E0054",
+  "E0049"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Approvers and joiners need the data's clearance; approvals bind labels",
+   "statement": "Release and membership are effects on data, so both need the data's clearance: the E0053 master allows 7 of 7 must-refuse cases (uncleared approver, uncleared person or agent joining a classified group) and this change to its permission, gate, job, and Buzz adapter contracts allows 0 of 7, with a cleared joiner still admitted. The gate keeps every label check() saw (agent taint and place included), asks the approver for each, and voids the approval if the labels change; with clones 404 tests pass, and all 121 planted breaks are caught (by full run plus a re-run of the five touched contracts after one added case).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/wf871/run.out",
+    "how_to_check": "sh /home/user/MagnaOS/devtank/run1/bench/r010/wf871/run.sh (probe on E0053 and patched copy, suite on an empty HOME, drift; about 12 minutes on the shared machine; run.out predates one added test room, see breaks.out and drift_final.out). Apply list: bench/r010/wf871/CHANGES.txt. No live Buzz, LiveKit, or Keycloak was run; the relay is a socket mock. Not covered: Keycloak add_to_group carries no label, job.hold without data passes, and clearance labels are declared by AURORA's caller."
+   },
+   "builds_on": [
+    "E0053"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done: merger runs bench/r010/wf871/edit.py on E0053 (other r009 masters lack its anchors). Next: label Keycloak add_to_group, pass job.hold its data."
+}

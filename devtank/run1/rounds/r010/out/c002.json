@@ -1,0 +1,63 @@
+{
+ "cell": "c002",
+ "round": 10,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "After a merge, compare the test count with each parent: a bad union silently dropped tests while everything stayed green.",
+   "from": "E0043"
+  },
+  {
+   "line": "A new refusal test must be seen to fail with its guard off; a wrong argument name refused mine for free.",
+   "from": "E0049"
+  },
+  {
+   "line": "When two entries merge, run one's new objects through the other's rule: Buzz groups were unknown places.",
+   "from": "E0038"
+  },
+  {
+   "line": "After an adapter sends an approval, count whether the component did the work, and map its stopped states too.",
+   "from": "E0008"
+  },
+  {
+   "line": "Try every gate rule with an agent caller and with an approver below the label, not only the default owner.",
+   "from": "E0044"
+  }
+ ],
+ "read": [
+  "E0044",
+  "E0045",
+  "E0046",
+  "E0048",
+  "E0049",
+  "E0050",
+  "E0051",
+  "E0052",
+  "E0053",
+  "E0054"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: NOCA, analyze, Ask, clearance, and front merged; 171/171",
+   "statement": "E0053 plus E0049, E0054, E0051, E0044, and E0048 is one package: an empty copy gives 440 of 450 tests passed (10 drift skips) and 171 of 171 planted breaks caught, 450 of 450 with clones and real NOCA, and Spec Kit analyze finds 0 contradictions in 55 features. New here: an uncleared joiner or approver is refused (a socket mock sees 0 requests), a new Buzz group records its label once, and paused or interrupted NOCA workers hold the job; 15 of the merged tests fail on E0053's package. Limits: no live Buzz, LiveKit, Keycloak, or cloudd, NOCA uses a stub model, state is lost on restart, a group created with no label is recorded open, and the unread reuse candidates are not decided.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r010/w4b5e/model.py",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r010/w4b5e && python3 model.py (about 5 min; saved in model.out and empty.out); python3 model.py --drift (2 min, drift.out); python3 model.py --old (old.out); python3 model.py --rebuild (step counts, build.out)"
+   },
+   "builds_on": [
+    "E0053",
+    "E0049",
+    "E0054",
+    "E0051",
+    "E0044",
+    "E0048"
+   ],
+   "challenges": [
+    "E0053"
+   ]
+  }
+ ],
+ "note": "Slots 1, 2, 3 closed in bench/r010/w4b5e/master; slot 4 (unread reuse candidates) is not. E0051 chosen over E0050 (live deny). Owner: an area label now needs a grant to approve, even for an Owner."
+}

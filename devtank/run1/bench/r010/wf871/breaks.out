@@ -1,0 +1,15 @@
+adapters/buzz              test_adapters       111       8 of 8
+tests passed: 396 of 404; contracts: 19; breaks caught: 8 of 8
+RESULT: PASS
+adapters/base              test_adapters       111       7 of 7
+tests passed: 396 of 404; contracts: 19; breaks caught: 7 of 7
+RESULT: PASS
+gate                       test_permissions     45       4 of 4
+tests passed: 396 of 404; contracts: 19; breaks caught: 4 of 4
+RESULT: PASS
+job                        test_job             10       8 of 8
+tests passed: 396 of 404; contracts: 19; breaks caught: 8 of 8
+RESULT: PASS
+permissions                test_permissions     45      22 of 22
+tests passed: 396 of 404; contracts: 19; breaks caught: 22 of 22
+RESULT: PASS

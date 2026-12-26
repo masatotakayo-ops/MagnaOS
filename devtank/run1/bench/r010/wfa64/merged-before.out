@@ -1,0 +1,58 @@
+contract                   test file        passed  breaks caught
+adapters/agentverse        test_adapters        77       8 of 8
+adapters/base              test_adapters        77       6 of 6
+adapters/buzz              test_adapters        77      11 of 11
+adapters/freefall          test_adapters        77       3 of 3
+adapters/hover             test_adapters        77       2 of 2
+adapters/keycloak          test_adapters        77       2 of 2
+adapters/livekit           test_adapters        77       3 of 3
+adapters/livekit_agents    test_adapters        77       1 of 1
+adapters/nemo              test_adapters        77       1 of 1
+adapters/noca              test_adapters        77       2 of 2
+adapters/openshell         test_adapters        77       2 of 2
+adapters/skyfall           test_adapters        77       2 of 2
+adapters/tauri             test_adapters        77       2 of 2
+ask                        test_ask             13       8 of 8
+constitution               test_constitution      1       1 of 1
+events                     test_events          68      13 of 13
+front                      test_front           33       9 of 9
+gate                       test_permissions     39       2 of 2
+job                        test_job              9       7 of 7
+permissions                test_permissions     39      20 of 20
+settings                   test_settings       125      20 of 20
+specs                      test_specs            3       1 of 1
+tests passed: 368 of 378; contracts: 20; breaks caught: 126 of 126
+FAIL: pytest exit 1
+m.Principal(i, k.pop("role", "Member"), **k), "key-" + i
+        boss = (owner, "key-olga")
+        bot = who("bot", kind="agent", owner="olga")
+        ad, sent = make(A.Buzz, ledger)
+        plan = plan_group([boss, bot], "plant", "stream", "Line 3", ch)
+        for op, args in plan:
+>           approved(ad, owner, op, "plant", args)
+
+tests/test_adapters.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapters.py:20: in approved
+    return ad.call(owner, op, desktop, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aurora_contracts/adapters/base.py:57: in call
+    perm.enter(p, desktop, place)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+p = Principal(id='olga', role='Owner', kind='person', desktops=frozenset(), clearance='restricted', owner='', admin_of=frozenset(), expires=0.0, authenticated=True, grants=frozenset())
+desktop = 'plant', place = None
+
+    def enter(p, desktop, place):
+        """The place must be known, on the named desktop, and open to this principal."""
+        signed_in(p)
+        if place is None:
+>           raise Refused("unknown place")
+E           aurora_contracts.permissions.Refused: unknown place
+
+aurora_contracts/permissions.py:127: Refused
+=========================== short test summary info ============================
+FAILED tests/test_adapters.py::test_a_group_with_an_agent_maps_to_a_buzz_type_that_takes_agents
+1 failed, 368 passed, 9 skipped in 27.05s
+
+RESULT: FAIL

@@ -1,0 +1,5 @@
+Apply to the merged E0053 + E0050 (wf539) + E0049 + E0054 master: python3 -B change/apply.py <master>
+aurora_contracts/adapters/noca.py  changed: stalled workers held
+aurora_contracts/adapters/buzz.py  changed: record new group
+tests/test_adapters.py  changed: three new tests
+breaks.py  changed: five new breaks

@@ -1,0 +1,28 @@
+applied to /tmp/tmp.WO4VRg2wAx
+== E0053 master
+REACHED add uncleared person to conf group
+REACHED add uncleared person to restr group
+REACHED add uncleared person to hr group
+REACHED add uncleared agent to conf group
+REACHED add uncleared agent to restr group
+REACHED add uncleared agent to hr group
+REACHED person posts to conf, approver below label
+REACHED person posts to restr, approver below label
+REACHED person posts to hr, approver below label
+REACHED agent posts to hr, approver below label
+reached the relay: 10 of 10
+== repaired
+refused add uncleared person to conf group
+refused add uncleared person to restr group
+refused add uncleared person to hr group
+refused add uncleared agent to conf group
+refused add uncleared agent to restr group
+refused add uncleared agent to hr group
+refused person posts to conf, approver below label
+refused person posts to restr, approver below label
+refused person posts to hr, approver below label
+refused agent posts to hr, approver below label
+reached the relay: 0 of 10
+........................................................................ [ 90%]
+.....................................                                    [100%]
+389 passed, 8 skipped in 42.73s
