@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0124",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0117"],
+   "reason": "Re-ran run.sh screens on a copy (project r24ref1): 19 PASS, 0 failed, 4 of 4 browser plants caught, Ledger 34 on screen and 34 served; my own change, smoke with an 800 s limit instead of 400 s, finished at 63 passed, 0 failed, so the cut smoke run holds in full; board and brand tests 5 passed. LEAD: this master should lead, because it matches E0125 on smoke (63 of 63) and adds live workspace, restart, and kill checks with no lost controls. Still missing: sidebar counts, widgets, and other screens are mockup data, there is no desktop picker, no Ledger budget control, nothing on V2, V3, V5 to V8, and test.sh and the Mac were not run."
+  },
+  {
+   "id": "E0125",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0117"],
+   "reason": "Re-ran live.sh screens on a copy (project r24ref2) with my own change, the drift wait raised from 65 s to 140 s, past E0119's 133 s drift: 15 of 15 pass, server queued and page waiting, Ledger 34 on screen and 34 served; test_screens and test_brand 9 passed. Step forward over E0117, but it loses mockup controls (List and Board toggle, new work order, pause, and resume do nothing or are gone), so E0124 should lead. Still missing: no desktop switcher, other screens are mockup data, and the Ledger budget change was not run live."
+  },
+  {
+   "id": "E0126",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh on a copy (project r24ref3, 189 s): Keycloak went from 0 users to 3 (1 Owner, 2 Members) and from 0 groups to 3 desktops, pete and omar each saw only their own desktops in the switcher and on /desktops, the model service was asked for stand-in-large, a second setup was refused (409), 4 of 4 live plants went red, and unit_plants.py gave 12 of 12 red. That closes the wizard slot and moves V2. Limits: the first admin is the Owner role, the check restarts only the slice (no full down and up), and the other wizard steps are not saved."
+  },
+  {
+   "id": "E0127",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran settings_live.sh main on a copy (project r24ref5): failed=0, 4 of 4 desktops air-gapped on stand-in-b with no restart and again after a full down and up, setting.changed held once in the workspace chain and 0 times in 4 desktop chains, and the stack ended with 0 containers and 0 volumes; test_settings_screen gave 5 passed. My own check, planting holder=None in a copy, kept test_settings_screen, test_settings, and test_workspace green (143 passed), so the one-holder guard is caught only by the live run. That closes the Settings slot and moves V3. It overlaps E0129, and the air-gapped send refusal is still open."
+  },
+  {
+   "id": "E0128",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0117"],
+   "reason": "Re-ran plants.py on a copy: 4 of 4 planted breaks RED and the unbroken tree green (test_cards 1 passed in 6.6 s); the live suites were not re-run, but live4.txt shows the 20 checks. Step forward over E0117 and consistent with the other masters, but its own limit says sample cards remain on Work, Decide, and Ledger, which E0124 and E0125 removed (both verified live here), so it should not lead. Still missing: sample data on the three core screens and nothing on V2, V3, or V5 to V8."
+  },
+  {
+   "id": "E0129",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran live.py master full on a copy (project r24ref4) with my own change, the personal desktop read as pete instead of lena: 0 failed in 126 s, 9 of 9 desktop effects after the change with no restart and 9 of 9 after a full down and up, 3 setting.changed entries in the workspace chain and 0 in the desktop chains, and 409 for member, unknown model, and unconnected setting; test_settings_api gave 7 passed. Moves V3 with a stronger rule than E0127 (only 4 connected keys can be changed). Limits: the base has no sign-in or local fonts, the older /say path still records unconnected keys, and the chain count keeps one personal desktop per name."
+  }
+ ]
+}

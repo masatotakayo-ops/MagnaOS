@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 4,
- "round": 24,
- "gate_round": 2,
- "phase": "referee",
+ "round": 25,
+ "gate_round": 3,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -382,15 +382,30 @@
    "retired": 0,
    "score": 31.2,
    "explore": false
+  },
+  {
+   "round": 24,
+   "gate": "G5",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 6,
+   "rejected": 0,
+   "retired": 0,
+   "score": 37.5,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [
-  "The setup wizard screen writes nothing to the server today. Starting from an empty staging stack, can a person drive the wizard in a browser to create the workspace, the first Admin in Keycloak, at least two desktops, and the model setting, and can a second Keycloak user then sign in through the served sign-in page and see only the desktops they belong to? Save the browser run, the Keycloak and service state before and after, and a planted break that goes red.",
-  "Workspace settings such as air-gapped mode and the model are read once at slice start and are not written to the Ledger. Make Settings one served screen backed by a settings API: show that one change made there takes effect on every desktop without a restart, is recorded exactly once in the workspace chain, and is still in force after a full stack down and up. Save the live run with counts per desktop and a planted break.",
-  "Every Admin center screen shows mockup data, and no route lists users, roles, desktops, or budgets. Add read routes backed by Keycloak and the services, fill the Admin center from them on the live stack, and show that a role change or a budget change made in that screen is enforced by the API on the very next call (a refused or allowed request you can count). Keep the second-person rule off and do not depend on it.",
-  "No served screen has been checked in Arabic. Can the interface switch between English and Arabic on every served screen, with right-to-left layout, an Arabic face served by the stack itself, and no untranslated strings on Ask, Work, Decide, and Ledger? Measure in Chromium at 1280 by 800 and at phone width: count untranslated strings, elements that overflow, and screens whose direction stays left-to-right, and plant one break of each kind."
+  "On the leading build, Work, Decide, and Ledger read GET /board, but no screen shows what happens when the service behind it stops. Stop the slice or a backing service mid-session and show, in the browser, that each live screen turns to a clear unavailable state with no stale or invented data, then recovers. Also count how many of the remaining screens still show mockup sample data and wire the next most used one to its API.",
+  "The wizard (E0126) and the one-place Settings screen (E0127, E0129) were each shown on separate copies, not in the leading build, which has no /setup or /settings route. Fold both into one tree on the current master and show, on one fresh stack, wizard from empty, a second person signing in to only their desktops, and a Settings change that reaches every desktop and survives a full down and up.",
+  "There is no Admin center screen anywhere on the board. Build one served screen that lists users, desktops, roles, and budgets read from Keycloak and the services on the live stack, make one role change and one budget change there, and show the API enforces each at once (a refused call before, an accepted call after, or the reverse), with a planted break that turns the check red.",
+  "No entry shows the served interface in Arabic. Add an English and Arabic switch that reaches every served screen, with right to left layout in Arabic, and check in Chromium at 1280 by 800 and at phone width that core screens have no untranslated strings and no element overflows, with Arabic set in a font the stack serves. Also show, for a Member without approval rights, that Decide shows no approve control."
  ],
  "gate_fails": 0,
  "next_id": 130,
@@ -603,6 +618,5 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0117",
- "_round_problems": []
+ "lead_master": "E0124"
 }

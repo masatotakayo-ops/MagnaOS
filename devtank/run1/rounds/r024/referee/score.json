@@ -1,0 +1,40 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 0.5,
+  "V3": 0.5,
+  "V4": 0.5,
+  "V5": 0.5,
+  "V6": 0.5,
+  "V7": 0,
+  "V8": 0
+ },
+ "reran": [
+  {
+   "entry": "E0124",
+   "what": "full pytest suite on a copy of bench/r024/w55d5/master (python3 -B -m pytest -q -p no:cacheprovider tests/)",
+   "got": "806 passed, 10 skipped (entry: 805 plus 1 run separately)"
+  },
+  {
+   "entry": "E0124",
+   "what": "count of HTTP routes in master aurora_slice server.py and web.py (grep of path literals)",
+   "got": "5 routes (/ask, /board, /say, /state, /signin); 0 for /setup, /settings, /admin, /meetings, /groups"
+  },
+  {
+   "entry": "E0124",
+   "what": "count of PASS and FAIL lines in saved smoke.txt and screens.txt",
+   "got": "smoke 54 PASS, 0 FAIL; screens 19 PASS"
+  },
+  {
+   "entry": "E0124",
+   "what": "grep of aurora_slice Python for 503 or unavailable handling",
+   "got": "0 lines"
+  }
+ ],
+ "open_questions": [
+  "On the leading build, Work, Decide, and Ledger read GET /board, but no screen shows what happens when the service behind it stops. Stop the slice or a backing service mid-session and show, in the browser, that each live screen turns to a clear unavailable state with no stale or invented data, then recovers. Also count how many of the remaining screens still show mockup sample data and wire the next most used one to its API.",
+  "The wizard (E0126) and the one-place Settings screen (E0127, E0129) were each shown on separate copies, not in the leading build, which has no /setup or /settings route. Fold both into one tree on the current master and show, on one fresh stack, wizard from empty, a second person signing in to only their desktops, and a Settings change that reaches every desktop and survives a full down and up.",
+  "There is no Admin center screen anywhere on the board. Build one served screen that lists users, desktops, roles, and budgets read from Keycloak and the services on the live stack, make one role change and one budget change there, and show the API enforces each at once (a refused call before, an accepted call after, or the reverse), with a planted break that turns the check red.",
+  "No entry shows the served interface in Arabic. Add an English and Arabic switch that reaches every served screen, with right to left layout in Arabic, and check in Chromium at 1280 by 800 and at phone width that core screens have no untranslated strings and no element overflows, with Arabic set in a font the stack serves. Also show, for a Member without approval rights, that Decide shows no approve control."
+ ]
+}
