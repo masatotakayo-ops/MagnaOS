@@ -1,0 +1,19 @@
+PASS  unsigned browser gets the sign-in page
+PASS  sign-in page: no console errors
+PASS  sign-in copy: no em dash, no slash
+PASS  wrong password: message names the rule  (sign-in refused: the user name or password is wrong)
+PASS  signed in: the mockup is served  (MagnaOS Scapes)
+PASS  every app window opens  (47 apps )
+PASS  every theme switches  (humain ksa taiwan japan uae qatar france germany malaysia singapore magna signature)
+PASS  late font link points at the stack  (/fonts/fonts.css)
+PASS  Inter 500, 600 and DM Mono load from the stack  ({"500 14px Inter":true,"600 14px Inter":true,"400 14px \"DM Mono\"":true,"500 14px \"DM Mono\"":true})
+PASS  page calls the service on its cookie (say, state)  ([200,200,true])
+PASS  no script can read the token
+PASS  renewal gives a new token  (200)
+PASS  signed in: no console errors or warnings
+PASS  no response of 400 or more
+PASS  no request to any outside host  (20 requests; )
+PASS  the browser itself refuses an outside call  (error: Fetch API cannot load https://example.com/. Refused to connect because it violates the document's Content Security Policy.)
+PASS  after sign-out the sign-in page is back
+browser checks failed: 0
+left: 0 containers

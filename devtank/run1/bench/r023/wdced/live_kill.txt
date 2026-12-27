@@ -1,0 +1,30 @@
+===== up (02:59:02, load 3.54, 6.14, 9.90)
+ Container r23c005-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+exit up: 0
+===== gate (02:59:44, load 3.40, 5.81, 9.64)
+PASS  Buzz group set-up is held; setting off, the asker's own yes is taken (plant: 0 members before, 5 after one yes; finance: 0 members before, 5 after one yes)
+PASS  a budget change is held; setting off, the asker's own yes is taken (held D2; 3 members and viewers cannot ask or decide; applied once after the asker's own yes)
+PASS  80 percent warning, and same-desktop people without the right cannot decide (J2: desktop budget 2.50, spent 2, warn used=0.80 in the signed Ledger, Decide says 'Budget warning: 80 percent used')
+COUNT refused=22 accepted=10
+COUNT second_person=off own_yes_refused=0 second_admin_accepted=0 own_yes_accepted=6
+PROBE-END
+exit gate: 0
+===== kill (03:00:05, load 3.29, 5.63, 9.49)
+PASS  a job is held at its send (J3 is held at its send)
+DIES job verifying, relay 3
+buzz stopped
+PASS  died before the read-back, Buzz stopped: the desktop waits (the desktop answered 503, 503)
+PASS  Buzz stayed stopped through that check
+buzz healthy again
+PASS  Buzz back: the job finishes with exactly one message (J3 done; the relay went from 2 to 3)
+PASS  the desktop is free for the next job (a new job was accepted, 200)
+exit kill: 0
+down: 0 containers left

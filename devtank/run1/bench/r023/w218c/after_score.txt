@@ -1,0 +1,29 @@
+screens 111 strings 23767
+outside 0
+console 5
+     404 http://127.0.0.1:38595/logo_dark.png  @ console
+     Failed to load resource: the server responded with a status of 404 (Not Found)  @ console
+     404 http://127.0.0.1:38595/logo.png  @ console
+     404 http://127.0.0.1:38595/humain_layers.jpg  @ console
+     404 http://127.0.0.1:38595/humain_voice.jpg  @ console
+family 0
+weight 0
+emdash 0
+slash 0
+oxford 16
+     Your intelligence, at home and at work. A complete AI operating system where your apps, agents, and data live together, run on your own grou  @ gate p.
+     54 apps with every function mapped and tested. Ask for anything they do, by text or voice.  @ app:store#2 p.
+     Self-hosted, secure and highly customizable open-source communication...  @ app:store#2 p.sx-d
+     Affine is an open-source, all-in-one workspace and OS for knowledge...  @ app:store#3 p.sx-d
+     An open-source Identity Provider, focused on flexibility and versatility.  @ app:store#3 p.sx-d
+     A simple app, for your checklists and notes  @ app:store#7 p.sx-d
+     Fast, reliable, and simple file sync and share solution.  @ app:store#15 p.sx-d
+     Every step, for a company or just you  @ app:settings span.
+     Apps, Noticed and routines  @ app:widgets div.lbl
+     Apps, Updates and versions  @ app:widgets div.lbl
+     Apps, Today and 3 days  @ app:widgets div.lbl
+     The desktop installs as an app on laptop, tablet, and phone, with push and offline.  @ app:devices p.sub
+     Canvas, 4 sections, edited by Sofia and Docs 1  @ app:groups span.
+     First run, for a company or just you  @ app:setup#0 small.
+     Skyfall, with its model and voice on the Mac  @ app:admincenter span.ag-a
+     What every engine cost, by project and by model, and the daily limits that stop new turns.  @ live:ledger p.sub

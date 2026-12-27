@@ -1,0 +1,65 @@
+===== up (02:43:45, load 13.02, 12.51, 13.97)
+ Container r23c005-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+exit up: 0
+===== gate (02:45:53, load 11.19, 12.53, 13.82)
+PASS  Buzz group set-up is held; setting off, the asker's own yes is taken (plant: 0 members before, 5 after one yes; finance: 0 members before, 5 after one yes)
+PASS  a budget change is held; setting off, the asker's own yes is taken (held D2; 3 members and viewers cannot ask or decide; applied once after the asker's own yes)
+PASS  80 percent warning, and same-desktop people without the right cannot decide (J2: desktop budget 2.50, spent 2, warn used=0.80 in the signed Ledger, Decide says 'Budget warning: 80 percent used')
+COUNT refused=22 accepted=10
+COUNT second_person=off own_yes_refused=0 second_admin_accepted=0 own_yes_accepted=6
+PROBE-END
+exit gate: 0
+===== ask (02:46:35, load 12.28, 12.60, 13.78)
+PASS  Ask: a question becomes a done job, answered by the model service, in the Ledger (J3 done, 6 Ledger events)
+PASS  Ask: a Viewer, another desktop's member, and a command word make no job (vic 409, pete 403, lena 409)
+PASS  Ask: an answer job runs beside a held send and releases nothing (J5 answered while J4 waited in Decide)
+PROBE-END
+exit ask: 0
+===== outage (02:47:10, load 10.76, 12.20, 13.60)
+PASS  a job is held at its send (J6 is held at its send)
+buzz stopped
+PASS  approved while Buzz is stopped: held again, nothing lost (D13 answered 503, D14 answered 503; still held with a new Decide item, nothing sent)
+buzz healthy again
+PASS  Buzz back: the send completes exactly once (done; the relay went from 3 to 4 messages)
+exit outage: 0
+===== workspace (02:47:56, load 10.16, 11.88, 13.43)
+PASS  one holder for a workspace setting (set once on plant, in force on plant, finance, and a personal desktop, then off)
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+PASS  cross-desktop query keeps desktops apart (lena 2, pete 1, ada 2 desktops; no personal desktop shown to another; Ask gives the same)
+PASS  one history anchors each desktop (2 desktops match their anchor; top chain 70 entries, no request text)
+PASS  a setting and a desktop move before the fault (kept a finance copy of 40 entries; finance then grew to 52)
+PASS  the setting survives the restart (after a restart every desktop reads refuse-only)
+PASS  an older copy of finance is refused (health says 'FAILED: desktop finance has 40 entries, the workspace saw 52'; finance 503, plant served)
+PASS  a deleted finance ledger is refused (health says 'FAILED: desktop finance has 0 entries, the workspace saw 52'; finance 503, plant served)
+PASS  repair (the right copy is back: health passes and finance is served)
+exit workspace: 0
+===== restart (02:50:20, load 11.55, 12.07, 13.29)
+BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=339 sent=4 chain_ok=True relay_messages=4
+BEFORE finance: jobs={'J1': 'cancelled', 'J2': 'cancelled', 'J3': 'held'} open=1 ledger_entries=80 sent=0 chain_ok=True relay_messages=0
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+PASS  history and sign-in match the anchor kept on the host (history of 339 and 80 entries kept; a sign-in from before the restart still works)
+AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'held'} open=1 ledger_entries=340 sent=4 chain_ok=True relay_messages=4
+AFTER finance: jobs={'J1': 'cancelled', 'J2': 'cancelled', 'J3': 'held'} open=1 ledger_entries=81 sent=0 chain_ok=True relay_messages=0
+DONE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done'} open=0 ledger_entries=354 sent=5 chain_ok=True relay_messages=5
+DONE finance: jobs={'J1': 'cancelled', 'J2': 'cancelled', 'J3': 'done'} open=0 ledger_entries=95 sent=1 chain_ok=True relay_messages=1
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END
+exit restart: 0
+===== kill (02:52:47, load 8.47, 10.98, 12.71)
+PASS  a job is held at its send (J8 is held at its send)
+DIES job verifying, relay 6
+buzz stopped
+PASS  died before the read-back, Buzz stopped: the desktop waits (the desktop answered 503, 503)
+PASS  Buzz stayed stopped through that check
+Terminated
+down: 0 containers left

@@ -1,0 +1,708 @@
+{
+ "outside": [
+  "fonts.googleapis.com"
+ ],
+ "errors": [
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "calls": [
+  "GET /logo_dark.png",
+  "GET /logo.png",
+  "GET /logo.png",
+  "GET /humain_layers.jpg",
+  "GET /humain_voice.jpg",
+  "GET /state",
+  "GET /logo_dark.png",
+  "GET /logo.png",
+  "GET /logo.png",
+  "GET /humain_layers.jpg",
+  "GET /humain_voice.jpg",
+  "GET /logo_dark.png",
+  "GET /logo.png",
+  "GET /logo.png",
+  "GET /humain_layers.jpg",
+  "GET /humain_voice.jpg",
+  "GET /logo_dark.png",
+  "GET /logo.png",
+  "GET /logo.png",
+  "GET /humain_layers.jpg",
+  "GET /humain_voice.jpg"
+ ],
+ "screens": {
+  "shell:world": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:veil": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:fade": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:motto": {
+   "chars": 21,
+   "live": false
+  },
+  "shell:hmotto": {
+   "chars": 27,
+   "live": false
+  },
+  "shell:sigstat": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:bar": {
+   "chars": 351,
+   "live": false
+  },
+  "shell:hello": {
+   "chars": 26,
+   "live": false
+  },
+  "shell:simple": {
+   "chars": 953,
+   "live": false
+  },
+  "shell:widgets": {
+   "chars": 91,
+   "live": false
+  },
+  "shell:wins": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:dock": {
+   "chars": 39,
+   "live": false
+  },
+  "shell:cbar": {
+   "chars": 93,
+   "live": false
+  },
+  "shell:toasts": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:cmd": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:gate": {
+   "chars": 441,
+   "live": false
+  },
+  "shell:xwDefs": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:tkGlow": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:tkChips": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:tkPill": {
+   "chars": 51,
+   "live": false
+  },
+  "shell:en-srch": {
+   "chars": 79,
+   "live": false
+  },
+  "shell:sd-off": {
+   "chars": 157,
+   "live": false
+  },
+  "shell:sd-ss": {
+   "chars": 34,
+   "live": false
+  },
+  "shell:sd-pick": {
+   "chars": 441,
+   "live": false
+  },
+  "shell:sd-hl": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:sd-cur": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:sd-hint": {
+   "chars": 0,
+   "live": false
+  },
+  "shell:sd-safe": {
+   "chars": 0,
+   "live": false
+  },
+  "app:ask": {
+   "chars": 510,
+   "live": false,
+   "calls": []
+  },
+  "app:store": {
+   "chars": 3859,
+   "live": false,
+   "calls": []
+  },
+  "app:settings": {
+   "chars": 13729,
+   "live": false,
+   "calls": []
+  },
+  "app:work": {
+   "chars": 620,
+   "live": false,
+   "calls": []
+  },
+  "app:decide": {
+   "chars": 783,
+   "live": false,
+   "calls": []
+  },
+  "app:agents": {
+   "chars": 1543,
+   "live": false,
+   "calls": []
+  },
+  "app:evolve": {
+   "chars": 912,
+   "live": false,
+   "calls": []
+  },
+  "app:widgets": {
+   "chars": 7331,
+   "live": false,
+   "calls": []
+  },
+  "app:stage": {
+   "chars": 2910,
+   "live": false,
+   "calls": []
+  },
+  "app:wall": {
+   "chars": 18520,
+   "live": false,
+   "calls": []
+  },
+  "app:flows": {
+   "chars": 2316,
+   "live": false,
+   "calls": []
+  },
+  "app:aurora": {
+   "chars": 2316,
+   "live": false,
+   "calls": []
+  },
+  "app:opcap": {
+   "chars": 968,
+   "live": false,
+   "calls": []
+  },
+  "app:learn": {
+   "chars": 420,
+   "live": false,
+   "calls": []
+  },
+  "app:projects": {
+   "chars": 1174,
+   "live": false,
+   "calls": []
+  },
+  "app:files": {
+   "chars": 453,
+   "live": false,
+   "calls": []
+  },
+  "app:sovconn": {
+   "chars": 502,
+   "live": false,
+   "calls": []
+  },
+  "app:engines": {
+   "chars": 1727,
+   "live": false,
+   "calls": []
+  },
+  "app:passwords": {
+   "chars": 1834,
+   "live": false,
+   "calls": []
+  },
+  "app:updates": {
+   "chars": 748,
+   "live": false,
+   "calls": []
+  },
+  "app:backups": {
+   "chars": 1068,
+   "live": false,
+   "calls": []
+  },
+  "app:channels": {
+   "chars": 736,
+   "live": false,
+   "calls": []
+  },
+  "app:devices": {
+   "chars": 837,
+   "live": false,
+   "calls": []
+  },
+  "app:people": {
+   "chars": 1016,
+   "live": false,
+   "calls": []
+  },
+  "app:groups": {
+   "chars": 1887,
+   "live": false,
+   "calls": []
+  },
+  "app:huddles": {
+   "chars": 1426,
+   "live": false,
+   "calls": []
+  },
+  "app:artifacts": {
+   "chars": 1995,
+   "live": false,
+   "calls": []
+  },
+  "app:identity": {
+   "chars": 2916,
+   "live": false,
+   "calls": []
+  },
+  "app:integrations": {
+   "chars": 1777,
+   "live": false,
+   "calls": []
+  },
+  "app:orgchart": {
+   "chars": 1196,
+   "live": false,
+   "calls": []
+  },
+  "app:admin": {
+   "chars": 4045,
+   "live": false,
+   "calls": []
+  },
+  "app:compliance": {
+   "chars": 1701,
+   "live": false,
+   "calls": []
+  },
+  "app:inbox": {
+   "chars": 3094,
+   "live": false,
+   "calls": []
+  },
+  "app:meetings": {
+   "chars": 1426,
+   "live": false,
+   "calls": []
+  },
+  "app:calendar": {
+   "chars": 859,
+   "live": false,
+   "calls": []
+  },
+  "app:voice": {
+   "chars": 1022,
+   "live": false,
+   "calls": []
+  },
+  "app:deskagent": {
+   "chars": 1371,
+   "live": false,
+   "calls": []
+  },
+  "app:setup": {
+   "chars": 941,
+   "live": false,
+   "calls": []
+  },
+  "app:vscode": {
+   "chars": 1113,
+   "live": false,
+   "calls": []
+  },
+  "app:terminal": {
+   "chars": 331,
+   "live": false,
+   "calls": []
+  },
+  "app:mcp": {
+   "chars": 1142,
+   "live": false,
+   "calls": []
+  },
+  "app:convos": {
+   "chars": 1354,
+   "live": false,
+   "calls": []
+  },
+  "app:ledger": {
+   "chars": 2309,
+   "live": false,
+   "calls": []
+  },
+  "app:airgap": {
+   "chars": 1233,
+   "live": false,
+   "calls": []
+  },
+  "app:admincenter": {
+   "chars": 1701,
+   "live": false,
+   "calls": []
+  },
+  "app:sxapp": {
+   "chars": 103,
+   "live": false,
+   "calls": []
+  },
+  "app:sxgate": {
+   "chars": 1225,
+   "live": false,
+   "calls": []
+  },
+  "view:ask": {
+   "chars": 510,
+   "live": false
+  },
+  "view:inbox": {
+   "chars": 3094,
+   "live": false
+  },
+  "view:decide": {
+   "chars": 783,
+   "live": false
+  },
+  "view:artifacts": {
+   "chars": 1995,
+   "live": false
+  },
+  "view:people": {
+   "chars": 1061,
+   "live": false
+  },
+  "view:team": {
+   "chars": 1543,
+   "live": false
+  },
+  "view:groups": {
+   "chars": 1887,
+   "live": false
+  },
+  "view:meetings": {
+   "chars": 1426,
+   "live": false
+  },
+  "view:calendar": {
+   "chars": 859,
+   "live": false
+  },
+  "view:now": {
+   "chars": 616,
+   "live": false
+  },
+  "view:live": {
+   "chars": 18520,
+   "live": false
+  },
+  "view:scheduled": {
+   "chars": 2316,
+   "live": false
+  },
+  "view:done": {
+   "chars": 549,
+   "live": false
+  },
+  "view:improved": {
+   "chars": 912,
+   "live": false
+  },
+  "view:projects": {
+   "chars": 1174,
+   "live": false
+  },
+  "view:files": {
+   "chars": 453,
+   "live": false
+  },
+  "admin:overview": {
+   "chars": 4045,
+   "live": false
+  },
+  "admin:people": {
+   "chars": 2492,
+   "live": false
+  },
+  "admin:roles": {
+   "chars": 3353,
+   "live": false
+  },
+  "admin:permissions": {
+   "chars": 1769,
+   "live": false
+  },
+  "admin:desktops": {
+   "chars": 1038,
+   "live": false
+  },
+  "admin:agents": {
+   "chars": 5975,
+   "live": false
+  },
+  "admin:devices": {
+   "chars": 1216,
+   "live": false
+  },
+  "admin:policies": {
+   "chars": 1888,
+   "live": false
+  },
+  "admin:signin": {
+   "chars": 2916,
+   "live": false
+  },
+  "admin:compliance": {
+   "chars": 1701,
+   "live": false
+  },
+  "admin:licences": {
+   "chars": 1006,
+   "live": false
+  },
+  "admin:audit": {
+   "chars": 1748,
+   "live": false
+  },
+  "admin:orgchart": {
+   "chars": 1196,
+   "live": false
+  },
+  "settings:me": {
+   "chars": 13729,
+   "live": false
+  },
+  "settings:aurora": {
+   "chars": 13729,
+   "live": false
+  },
+  "settings:desktops": {
+   "chars": 13729,
+   "live": false
+  },
+  "settings:comm": {
+   "chars": 13729,
+   "live": false
+  },
+  "settings:apps": {
+   "chars": 13729,
+   "live": false
+  },
+  "settings:privacy": {
+   "chars": 13729,
+   "live": false
+  },
+  "settings:system": {
+   "chars": 13729,
+   "live": false
+  },
+  "settings:setup": {
+   "chars": 13729,
+   "live": false
+  },
+  "settings:workspace": {
+   "chars": 13729,
+   "live": false
+  },
+  "setup:Welcome": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Who it is for": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Your workspace": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Owner account": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:The server": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Sign-in and people": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Desktops": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Models": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:AI team": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Connections": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Starter apps": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Safety": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Backups and updates": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Devices": {
+   "chars": 941,
+   "live": false
+  },
+  "setup:Review and finish": {
+   "chars": 941,
+   "live": false
+  }
+ },
+ "ask": {
+  "ask-window": {
+   "found": true,
+   "calls": []
+  },
+  "home-ask-bar": {
+   "found": true,
+   "calls": []
+  },
+  "command-bar": {
+   "found": true,
+   "calls": []
+  }
+ },
+ "routes": {
+  "GET /state": {
+   "status": 200,
+   "known": true
+  },
+  "GET /desktops": {
+   "status": 200,
+   "known": true
+  },
+  "GET /workspace": {
+   "status": 200,
+   "known": true
+  },
+  "POST /say": {
+   "status": 409,
+   "known": true
+  },
+  "POST /decide": {
+   "status": 409,
+   "known": true
+  },
+  "POST /budget": {
+   "status": 409,
+   "known": true
+  },
+  "POST /model/ask": {
+   "status": 409,
+   "known": true
+  },
+  "POST /meeting/token": {
+   "status": 409,
+   "known": true
+  },
+  "POST /meeting/hook": {
+   "status": 401,
+   "known": true
+  },
+  "POST /ask": {
+   "status": 404,
+   "known": false
+  },
+  "GET /ledger": {
+   "status": 404,
+   "known": false
+  },
+  "GET /people": {
+   "status": 404,
+   "known": false
+  },
+  "GET /settings": {
+   "status": 404,
+   "known": false
+  }
+ },
+ "shownOnLoad": false,
+ "callsOnLoad": [
+  "GET /logo_dark.png",
+  "GET /logo.png",
+  "GET /logo.png",
+  "GET /humain_layers.jpg",
+  "GET /humain_voice.jpg"
+ ],
+ "nowView": "Ask AURORA | Now | List | Board | MAIN | Ask | Inbox | Decide | 3 | Artifacts | People | Agents | Groups | Meetings | Calendar | ACTIVITY | Now | 7 | Live | Scheduled | 8 | Done | Improved | DESKTOP | Projects | Files | Teach a task | View | Search work | Stage | Status | New | Running | 4 | WO-2416 | Now | Friday board brief | D | D | Watch | WO-2414 | 06:50 | AOI false calls, Line 2 | K | V | C | Watch | WO-2413 | 06:44 | ECN 4471 impact check | D | C | R | Watch | WO-2412 | Now | Customer complaint, 8D report | A | P | D | Watch | Waiting on you | 2 | WO-2417 | Waiting on you | Line 3 yield recovery | M | C | R | Watch | WO-2418 | Waiting on you | Supplier email, solder paste | M | H | Watch | Held | 1 | WO-2415 | Held | Supplier risk scan, 14 suppliers | P | H | Watch",
+ "work": {
+  "ids": [
+   "WO-2416",
+   "WO-2414",
+   "WO-2413",
+   "WO-2412",
+   "WO-2417",
+   "WO-2418",
+   "WO-2415"
+  ],
+  "live": false
+ }
+}

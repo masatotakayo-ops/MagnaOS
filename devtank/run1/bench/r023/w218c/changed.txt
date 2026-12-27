@@ -1,0 +1,11 @@
+Only in ../../r022/we0c1/master/aurora_contracts: __pycache__
+Only in ../../r022/we0c1/master/aurora_contracts/adapters: __pycache__
+Only in ../../r022/we0c1/master/aurora_slice: __pycache__
+Only in master/aurora_slice: brand.py
+Only in master/aurora_slice: fonts
+Files master/aurora_slice/server.py and ../../r022/we0c1/master/aurora_slice/server.py differ
+Files master/deploy/staging/slice_service.py and ../../r022/we0c1/master/deploy/staging/slice_service.py differ
+Files master/specs/events/design.md and ../../r022/we0c1/master/specs/events/design.md differ
+Files master/specs/interface/design.md and ../../r022/we0c1/master/specs/interface/design.md differ
+Only in master/tests: test_brand.py
+Only in master/tools: brand

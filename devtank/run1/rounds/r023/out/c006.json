@@ -1,0 +1,52 @@
+{
+ "cell": "c006",
+ "round": 23,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Put a door rule in the served bytes plus a browser check; runtime-only CSS misses elements shown mid-animation.",
+   "from": "E0054"
+  },
+  {
+   "line": "Computed style can lie (font named, glyph missing): check what the component really draws, not what it declares.",
+   "from": "E0042"
+  },
+  {
+   "line": "Open a route without sign-in only by closed name list; junk test: one answer per attempt, every other a refusal.",
+   "from": "E0048"
+  },
+  {
+   "line": "Plant each break and read the failure line; a missed plant means the assertion is too weak, fix it.",
+   "from": "E0084"
+  },
+  {
+   "line": "After adding code, run the whole old suite and regenerate design documents before submitting.",
+   "from": "E0030"
+  }
+ ],
+ "read": [
+  "E0117",
+  "E0054",
+  "E0042",
+  "E0048",
+  "E0084",
+  "E0030"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Brand holds at the door: served bytes rewritten, every screen walked",
+   "statement": "E0117's served page asked Google for 2 font sheets and showed Figtree, Inter 400 and 700, and lists without the last comma; one door rule (aurora_slice/brand.py: local fonts only, CSP, weights rewritten to 500 or 600, 28 listed replacements) plus a Chromium walk of 111 screen states gives 0 outside requests, 0 off-brand families or weights, 0 em dashes, 0 copy slashes, and 0 unreviewed comma candidates on the live staging stack, with 9 of 9 planted breaks caught and 757 tests passing, 10 skipped. A computed 'Inter' is not enough: with Latin faces only, Cyrillic words on the language screens fell back to another font, so the rule checks letter coverage too. Not covered: canvas text, Arabic (system font), whether data is set in DM Mono, commas outside English; 4 missing mockup images still log 404s (L1).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/w218c/staging.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/w218c && sh stage.sh r23c6check (stack up, walk, down -v; about 4 min). No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_brand.py (about 1 min); plants: python3 -B ../plants.py with names, 4 or 5 per 300 s (plants.txt). Before: base.json, then python3 -B master/tools/brand/score.py base.json -v. Full suite: suite_af.txt, suite_gl.txt, suite_mz.txt."
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: take brand.py, fonts, tools/brand, test_brand. Fix next: 4 mockup images 404; bridge SLICE.ask posts /ask, absent on staging; CSP allows 'self' only, so a LiveKit browser client needs connect-src."
+}

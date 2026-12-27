@@ -1,0 +1,48 @@
+{
+ "cell": "c001",
+ "round": 23,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Measure what backs a screen by marking the server's strings and looking for the mark; never trust the label.",
+   "from": "E0117"
+  },
+  {
+   "line": "Show the check red on a broken bridge and green on the served one, same stack, same run.",
+   "from": "E0113"
+  },
+  {
+   "line": "Pin the screen count and mockup digest; an enumeration that shrinks silently must fail.",
+   "from": "E0112"
+  },
+  {
+   "line": "Plant each break in a copy and count it only when the judge fails.",
+   "from": "E0049"
+  },
+  {
+   "line": "Hash the tree, run live checks on a copy, and compare the hash afterwards.",
+   "from": "E0101"
+  }
+ ],
+ "read": [
+  "E0117",
+  "E0116"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Screen inventory check: 8 of 128 served screens show server data",
+   "statement": "On a live E0117 stack, marking every server string shows server data on only 8 of 128 screens and panels, all mixed with mockup data (Work: 1 server job among 7 mockup cards); 120 are stand-ins, listed with features and reasons covering all 55. Of 3 typed Ask entry points only the home Ask bar reaches /say (the Ask window and command bar send nothing, /model/ask is never called), page load never calls /state, and the page asks fonts.googleapis.com plus 4 images that return 404. The judge fails 8 times when the bridge is switched to its broken mode and catches 8 of 8 planted inventory errors.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/w0d26/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/w0d26 && sh run.sh && python3 inventory.py && python3 judge.py && python3 judge.py inventory.json measured_naive.json; python3 -m pytest -q -p no:cacheprovider test_judge.py   (about 4 minutes; needs docker and node playwright; expect 0 failures, then 8 failures, then 10 passed)"
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "L2 closed by INVENTORY.md. Next: wire Ask window and command bar to /say plus /model/ask, pull /state on load, sign-in for a browser (GET / needs a bearer token), serve fonts and images; rerun: sh run.sh <your tree>."
+}

@@ -1,0 +1,12 @@
+Base: master E0117 (bench/r022/we0c1/master). master/ is that tree plus one change: Ask that is not a command.
+aurora_slice/answer.py          added: the law, 3 phases
+aurora_slice/core.py            answer jobs: no worker bridge, fail on restart, do not block the story job
+aurora_slice/model.py           reply() returns the whole report (done)
+aurora_slice/bridge.js          answer shown; later events paint their own job's card
+deploy/staging/slice_service.py /say routes a question to answer.ask; /state gives answers
+deploy/staging/model.py         stand-in answer carries a digest of the prompt
+deploy/smoke.sh                 one word: ask_check.py
+deploy/staging/ask_check.py     added: live check, 3 lines
+deploy/ask_browser.py, .js      added: browser check (Node Playwright, Linux)
+tests/test_ask_answer.py        added: 42 tests
+tools/make_designs.py, detections.py, specs/*/design.md   regenerated

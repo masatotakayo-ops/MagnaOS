@@ -1,0 +1,14 @@
+screens found 94, rows 94: live 5, live-input 1, stand-in 88 (of them 15 have a route the screen does not use)
+features 55: on a screen with any live wiring 8: activity, ask, decide, operability, personal, safety, search, widgets
+run file 1: API calls on page load []; screens with server data after reload: decision open 0, job done 0; outside hosts asked ['fonts.googleapis.com']; page errors 0
+run file 2: API calls on page load []; screens with server data after reload: decision open 0, job done 0; outside hosts asked ['fonts.googleapis.com']; page errors 0
+run file 3: API calls on page load []; screens with server data after reload: decision open 0, job done 0; outside hosts asked ['fonts.googleapis.com']; page errors 0
+problems: 0
+CAUGHT row dropped
+CAUGHT mockup screen claimed live
+CAUGHT live screen marked stand-in
+CAUGHT route that does not exist
+CAUGHT adapter file that does not exist
+CAUGHT feature left with no screen
+CAUGHT empty reason
+planted breaks caught 7 of 7

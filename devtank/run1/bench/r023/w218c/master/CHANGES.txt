@@ -1,0 +1,5 @@
+r23 c006 on top of E0117 (bench/r022/we0c1/master). Brand law at the door.
+New: aurora_slice/brand.py, aurora_slice/fonts/ (Inter woff2 + OFL from AgentVerse 9cf7afae, DM Mono Regular + OFL),
+     tools/brand/{walk.py,walk.js,score.py,oxford_ok.json}, tests/test_brand.py
+Changed: aurora_slice/server.py (page branded, /fonts/, CSP), deploy/staging/slice_service.py (/fonts/, CSP),
+         specs/events/design.md and specs/interface/design.md (regenerated: line counts)

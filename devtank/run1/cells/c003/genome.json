@@ -1,6 +1,6 @@
 [
  {
-  "line": "Plant a break in each new rule and count failing tests; a plant that stays green names the missing assertion.",
+  "line": "Plant a break in each new rule, unit and live; restart one service per plant on a single stack, so nine live plants cost one start-up.",
   "from": "E0081"
  },
  {
@@ -8,15 +8,15 @@
   "from": "E0087"
  },
  {
-  "line": "When a step moves in start-up order (here engines made on first use), rerun every live check that assumed it existed.",
+  "line": "Serving a page is not loading it: open every window and theme in a real browser; missing files and outside links show only then.",
+  "from": "E0081"
+ },
+ {
+  "line": "When a step moves in start-up order, rerun every live check that assumed it existed.",
   "from": "E0096"
  },
  {
-  "line": "Split long runs under 300 s and confirm the stack is gone; browser tests alone can take 6 min on a loaded machine.",
-  "from": "E0097"
- },
- {
-  "line": "Test with accounts created at run time: their token subject is a UUID, not the user name the seeded realm suggests.",
+  "line": "Test with accounts created at run time: their token subject is a UUID, not the seeded user name.",
   "from": "E0102"
  }
 ]

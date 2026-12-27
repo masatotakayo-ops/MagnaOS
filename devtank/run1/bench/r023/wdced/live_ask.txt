@@ -1,0 +1,27 @@
+===== up (02:24:40, load 18.86, 19.84, 15.88)
+ Container r23c005-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+exit up: 0
+===== ask (02:27:13, load 13.83, 17.72, 15.72)
+PASS  Ask: a question becomes a done job, answered by the model service, in the Ledger (J1 done, 6 Ledger events)
+PASS  Ask: a Viewer, another desktop's member, and a command word make no job (vic 409, pete 403, lena 409)
+PASS  Ask: an answer job runs beside a held send and releases nothing (J3 answered while J2 waited in Decide)
+PROBE-END
+exit ask: 0
+===== browser (02:28:06, load 16.79, 17.82, 15.87)
+PASS  the answer is on screen and carries the digest of the typed words: AURORA answered J4 STAND-IN: no model ran. Prompt cf396dc1ccee received.
+PASS  Work holds the job: typed words, done, asker, answer: ['What is slipping today? <img src=x onerror=window.PWNED=1>', 'done', 'lena', 'STAND-IN: no model ran. Prompt cf396dc1ccee received.']
+PASS  the Work window shows the job: ('J4', 'Ask AURORA\nNow\nList\nBoard\nMAIN\nAsk\nInbox\nDecide\n3\nArtifacts\nPeople\nAgents\nGroups\nMeetings\nCalendar\nACTIVITY\nNow\n7\nLive\nScheduled\n8\nDone\nImproved\nDESKTOP\nProjects\nFiles\nTeach a task\nView\nSearch work\nSt')
+PASS  the typed markup ran nowhere: False
+PASS  the desktop's Ledger has the job from created to verified: ['job.created', 'worker.started', 'admin.action', 'admin.action', 'worker.done', 'verify.pass']
+seen, not part of the verdict: console errors ['Failed to load resource: net::ERR_FAILED https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=DM+Mono:wght@400;500&display=swap', 'Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:45755/logo_dark.png', 'Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:45755/logo.png', 'Failed to load resource: net::ERR_FAILED https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&display=swap', 'Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:45755/humain_layers.jpg', 'Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:45755/humain_voice.jpg'], outside requests ['https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=DM+Mono:wght@400;500&display=swap', 'https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&display=swap']
+ask_browser: 0 failed
+exit browser: 0
+down: 0 containers left

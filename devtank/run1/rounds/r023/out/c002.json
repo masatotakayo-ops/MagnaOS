@@ -1,0 +1,52 @@
+{
+ "cell": "c002",
+ "round": 23,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Run each new check on the unchanged base first and report what already passes, so green sits beside red.",
+   "from": "E0086"
+  },
+  {
+   "line": "A screen is backed only if it shows server data that two data-blocked controls do not; a route existing proves nothing.",
+   "from": "E0117"
+  },
+  {
+   "line": "Walk a served page twice: in the session that acted and after a fresh reload; state that lives only in the tab vanishes.",
+   "from": "E0114"
+  },
+  {
+   "line": "Compare what a page claims with the server's own job state after waiting; the mockup's demo timers keep running over real data.",
+   "from": "E0074"
+  },
+  {
+   "line": "A new script opens a desktop as the service does: an admin approves the group first, or the send never completes on a fresh stack.",
+   "from": "E0115"
+  },
+  {
+   "line": "A rule the owner has not decided stays at its default-off setting; checks must not depend on it.",
+   "from": "E0116"
+  }
+ ],
+ "read": [
+  "E0117",
+  "E0115"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Screen inventory: 88 of 94 screens are mockup data on E0117",
+   "statement": "On E0117's live staging stack, 94 enumerated screens against the 55 features give 5 that show server data after an action, 1 input path (command bar to /say) and 88 stand-ins (15 with an existing route they never use); the page calls no API on load, so after a reload 0 screens show a waiting decision. Drift: 61 s and 133 s after Ask (two runs, mock-realm server) the page says job J1 is done while the server still holds it queued with D1 open. The base fails the check with 149 problems (no inventory); with it, 0 problems and 7 of 7 planted breaks caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/w5a30/INVENTORY.md",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/w5a30 && python3 check.py --breaks measured.json (seconds, saved live run); python3 drift.py (under 4 min, no Docker); full live re-measure: sh run_live.sh (about 8 min, stack down -v included) then python3 check.py measured.json"
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Fix next in bridge.js: pull on load and on a timer, stop mockup timers on server jobs, show /say's reply (dropped now); page also asks fonts.googleapis.com (L1, L4); SLICE.ask posts /ask, which staging does not serve."
+}

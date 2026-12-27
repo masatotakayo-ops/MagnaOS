@@ -1,0 +1,320 @@
+diff -ruN -x fonts base/aurora_slice/bridge.js master/aurora_slice/bridge.js
+--- base/aurora_slice/bridge.js	2026-12-27 02:02:25.447696437 +0000
++++ master/aurora_slice/bridge.js	2026-12-27 02:02:25.561854777 +0000
+@@ -6,7 +6,7 @@
+  const NAIVE=MODE==='naive', AUTO=MODE==='autodecide';          // events only, and open Decide on hold
+  const HELD={}, WARN={}; let NOYES=[]; let seen=-1, job=null, text='', busy=Promise.resolve();
+  const post=(path,body)=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+-  .then(async r=>{ if(!r.ok) toast('AURORA refused',(await r.json()).error,{quiet:true}); return pull(); });
++  .then(async r=>{ if(r.status===401) return location.assign('/signin'); if(!r.ok) toast('AURORA refused',(await r.json()).error,{quiet:true}); return pull(); });
+  const card=()=>WORK.find(o=>o.id===job);
+  function paint(s){ const o=card(); if(!o) return; if(s) o.s=s; if(st.wins.work) upd('work'); }
+  /* the 'Now' view drops a finished job, so show all work */
+@@ -30,7 +30,7 @@
+   if(e.type==='verify.fail'){ const o=card(); if(o) o.now='Replan: the checker could not confirm the result.'; paint('waiting');
+    toast('Replan', 'The checker could not confirm '+job+'. Fix the evidence, then say run it again.',{quiet:true}); } }
+  /* one pull at a time, so two answers can never replay an event twice */
+- function pull(){ return busy=busy.then(async()=>{ const s=await (await fetch('/state?after='+seen)).json(); text=s.text; NOYES=s.refuse_only||[];
++ function pull(){ return busy=busy.then(async()=>{ const r=await fetch('/state?after='+seen); if(r.status===401) return location.assign('/signin'); const s=await r.json(); text=s.text; NOYES=s.refuse_only||[];
+    for(const e of s.events){ if(e.seq<=seen) continue; seen=e.seq; apply(e); } }).catch(e=>console.error(e)); }
+  /* Decide: our cards go on top of the mockup's own. Not st.pending: its watcher and approve() emit events of their own. */
+  const _body=APPS.decide.body;
+@@ -41,5 +41,5 @@
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-slice-no]'); if(b){ b.disabled=true; post('/decide',{id:b.dataset.sliceNo,decision:'deny'}); } });
+  /* Ask: text typed in the mockup's command bar that matches no command reaches answer() */
+  if(!NAIVE) answer=function(q){ q=String(q||'').trim(); if(q) post('/say',{text:q}); };
+- window.SLICE={ask:t=>{ return post('/ask',{text:t}); },approve:id=>post('/decide',{id,decision:'approve'}),pull};
++ window.SLICE={apps:()=>Object.keys(APPS),show:id=>open(id),ask:t=>{ return post('/ask',{text:t}); },approve:id=>post('/decide',{id,decision:'approve'}),pull};
+ })();
+diff -ruN -x fonts base/aurora_slice/server.py master/aurora_slice/server.py
+--- base/aurora_slice/server.py	2026-12-27 02:02:25.446611667 +0000
++++ master/aurora_slice/server.py	2026-12-27 02:09:03.005831628 +0000
+@@ -7,6 +7,7 @@
+ 
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
++from . import web
+ from .core import Slice, load_story
+ from .mocks import MockRealm
+ 
+@@ -26,7 +27,7 @@
+     head, mark, tail = html.rpartition(b"\n}\n\n</script>")
+     if not mark:
+         raise RuntimeError("the mockup's closing block was not found")
+-    return head + b"\n" + open(os.path.join(HERE, "bridge.js"), "rb").read() + mark + tail
++    return web.local_fonts(head + b"\n" + open(os.path.join(HERE, "bridge.js"), "rb").read() + mark + tail)
+ 
+ def make(port=0, story=None, folder=None):
+     story = story or load_story()
+@@ -69,6 +70,9 @@
+ 
+         def do_GET(self):
+             u = urlparse(self.path)
++            found = web.asset(u.path)
++            if found:
++                return self._send(200, *found)
+             p = self._who()
+             if p is None:
+                 return
+diff -ruN -x fonts base/aurora_slice/web.py master/aurora_slice/web.py
+--- base/aurora_slice/web.py	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/web.py	2026-12-27 02:09:03.005127931 +0000
+@@ -0,0 +1,69 @@
++"""What a browser needs from AURORA itself: local fonts, the content policy, and the sign-in page.
++Nothing here reads data; the fonts and the sign-in page are the only things served before sign-in."""
++import base64, os, re
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++FONTS = os.path.join(HERE, "fonts")
++LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
++EXT = "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
++FACES = [(family, stem, weight, sub, span)
++         for family, stem, weights in (("Inter", "inter", (500, 600)), ("DM Mono", "dm-mono", (400, 500)))
++         for weight in weights for sub, span in (("latin", LATIN), ("latin-ext", EXT))]
++FILES = {"%s-%s-%d-normal.woff2" % (stem, sub, weight) for _, stem, weight, sub, _ in FACES}
++CSS = "".join("@font-face{font-family:'%s';font-weight:%d;font-display:swap;src:url(/fonts/%s-%s-%d-normal.woff2) "
++              "format('woff2');unicode-range:%s}" % (family, weight, stem, sub, weight, span)
++              for family, stem, weight, sub, span in FACES)
++OUTSIDE_FONT_LINKS = re.compile(rb'<link[^>]*https://fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*')
++# The browser itself refuses an outside host, and says so in the console.
++POLICY = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
++          "img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' data:; "
++          "frame-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'")
++
++
++OUTSIDE_SCRIPTED_FONT = re.compile(rb"l\.href='https://fonts\.googleapis\.com[^']*'; document\.head\.appendChild\(l\);")
++# STAND-INS: the mockup names four pictures that are not in the repository (two logos, two backdrop layers).
++MARK = (b"<svg xmlns='http://www.w3.org/2000/svg' width='72' height='24'><rect x='0' y='4' width='20' height='16' rx='4' fill='#E5372F'/>"
++        b"<rect x='26' y='4' width='20' height='16' rx='4' fill='#1FA463'/><rect x='52' y='4' width='20' height='16' rx='4' fill='#2F6BE5'/></svg>")
++BLANK = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
++PICTURES = {"/logo.png": (MARK, "image/svg+xml"), "/logo_dark.png": (MARK, "image/svg+xml"),
++            "/humain_layers.jpg": (BLANK, "image/png"), "/humain_voice.jpg": (BLANK, "image/png")}
++
++
++def asset(path):
++    """(bytes, type) for a font or a picture the page asks for, or None."""
++    face = font(path)
++    return (face, "font/woff2") if face is not None else PICTURES.get(path)
++
++
++def local_fonts(html):
++    """The page with its outside font links replaced by the fonts this server holds."""
++    html, n = OUTSIDE_FONT_LINKS.subn(b"", html)
++    if not n:
++        raise RuntimeError("the outside font links were not found")
++    html, n = OUTSIDE_SCRIPTED_FONT.subn(b"", html)
++    if n != 1:
++        raise RuntimeError("the font loaded by script was not found")
++    return html.replace(b"<style>", b"<style>" + CSS.encode() + b"</style>\n<style>", 1)
++
++
++def font(path):
++    """The bytes for /fonts/<name>, or None. Only the listed names exist."""
++    name = path[len("/fonts/"):]
++    if not path.startswith("/fonts/") or name not in FILES:
++        return None
++    with open(os.path.join(FONTS, name), "rb") as f:
++        return f.read()
++
++
++def signin(problem=""):
++    note = "<p role=alert>%s</p>" % problem if problem else ""
++    return ("<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
++            "<link rel=icon href='data:,'><title>Sign in to AURORA</title><style>" + CSS +
++            "body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0E1A2B;color:#fff;"
++            "font:500 14px/1.5 Inter,system-ui,sans-serif}form{display:grid;gap:12px;width:280px}h1{font-weight:600;font-size:22px}"
++            "label{display:grid;gap:4px}input,button{font:500 14px Inter,system-ui,sans-serif;padding:10px;border-radius:9px;border:0}"
++            "button{font-weight:600;cursor:pointer}small{font:400 12px 'DM Mono',monospace;opacity:.7}</style>"
++            "<form method=post action=/signin><h1>Sign in to AURORA</h1>" + note +
++            "<label>Name<input name=username autocomplete=username required></label>"
++            "<label>Password<input name=password type=password autocomplete=current-password required></label>"
++            "<button>Sign in</button><small>Your company server</small></form>").encode()
+diff -ruN -x fonts base/deploy/STANDINS.md master/deploy/STANDINS.md
+--- base/deploy/STANDINS.md	2026-12-27 02:02:25.449652731 +0000
++++ master/deploy/STANDINS.md	2026-12-27 02:09:03.360997743 +0000
+@@ -24,3 +24,7 @@
+ - Tauri: aurora_contracts/adapters/tauri.py:Tauri
+ - Store apps (978): no adapter
+ - Private Discuss: no adapter
++
++Browser pictures (L1): the mockup names logo.png, logo_dark.png, humain_layers.jpg, and humain_voice.jpg, which are not in the repository. The served interface answers with stand-ins (aurora_slice/web.py): a three-bar mark and two blank layers. The real files are needed before release.
++
++Browser sign-in (L1): /signin passes the name and password to Keycloak and keeps the access token in an HttpOnly cookie. There is no refresh: when the token runs out the page returns to sign-in. Staging is plain HTTP on this machine only, so the cookie has no Secure flag.
+diff -ruN -x fonts base/deploy/compose.yaml master/deploy/compose.yaml
+--- base/deploy/compose.yaml	2026-12-27 02:02:25.449555707 +0000
++++ master/deploy/compose.yaml	2026-12-27 02:02:25.562029594 +0000
+@@ -117,6 +117,8 @@
+   slice:
+     <<: *python
+     command: ["python", "deploy/staging/slice_service.py"]
++    # The browser's way in: this machine only, on a port Docker picks. Find it: docker compose -p <project> port slice 8765
++    ports: ["127.0.0.1::8765"]
+     volumes: ["..:/app:ro", "ledger:/data"]
+     environment:
+       <<: *pyenv
+diff -ruN -x fonts base/deploy/staging/slice_service.py master/deploy/staging/slice_service.py
+--- base/deploy/staging/slice_service.py	2026-12-27 02:02:25.449999344 +0000
++++ master/deploy/staging/slice_service.py	2026-12-27 02:09:03.006690215 +0000
+@@ -4,11 +4,11 @@
+ Still stand-ins: worker, draft text, mail, tool hands, network policy, jail (deploy/STANDINS.md)."""
+ import json, os, sys, threading, time, urllib.error, urllib.request
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+-from urllib.parse import parse_qs, urlparse
++from urllib.parse import parse_qs, urlencode, urlparse
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import core, desktops, meeting, mocks, model, server, verify, workspace
++from aurora_slice import core, desktops, meeting, mocks, model, server, verify, web, workspace
+ import keycloak
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+@@ -84,13 +84,76 @@
+         def _json(self, code, value):
+             self._send(code, json.dumps(value).encode())
+ 
++        def _token(self):
++            """The bearer header; without one, the cookie the sign-in page set."""
++            head = self.headers.get("Authorization", "")
++            if head:
++                scheme, _, tok = head.partition(" ")
++                return tok if scheme == "Bearer" else ""
++            for part in self.headers.get("Cookie", "").split(";"):
++                name, _, value = part.strip().partition("=")
++                if name == "aurora_token":
++                    return value
++            return ""
++
++        def _html(self, code, body):
++            self.send_response(code)
++            self.send_header("Content-Type", "text/html; charset=utf-8")
++            self.send_header("Content-Security-Policy", web.POLICY)
++            self.send_header("Cache-Control", "no-store")
++            self.send_header("Content-Length", str(len(body)))
++            self.end_headers()
++            self.wfile.write(body)
++
++        def _go(self, where, cookie=None):
++            self.send_response(303)
++            self.send_header("Location", where)
++            if cookie:
++                self.send_header("Set-Cookie", cookie)
++            self.send_header("Content-Length", "0")
++            self.end_headers()
++
++        def _ours(self):
++            return self.headers.get("Host", "").split(":")[0] in HOSTS
++
++        def _signed_in(self):
++            try:
++                identity.authenticate(self._token(), keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time())
++                return True
++            except perm.Refused:
++                return False
++
++        def _sign_in(self):
++            """The browser's door: the name and password go to Keycloak; its token comes back as a cookie
++            that scripts cannot read and other sites cannot send."""
++            origin = self.headers.get("Origin")
++            if not self._ours() or (origin and origin != "null" and urlparse(origin).netloc != self.headers.get("Host")):
++                return self._json(403, {"error": "not this host"})
++            size = int(self.headers.get("Content-Length") or 0)
++            if not 0 < size <= 4096:
++                return self._html(400, web.signin("Enter your name and password."))
++            form = parse_qs(self.rfile.read(size).decode("utf-8", "replace"))
++            ask = urlencode({"grant_type": "password", "client_id": keycloak.AUDIENCE,
++                             "username": form.get("username", [""])[0], "password": form.get("password", [""])[0]})
++            try:
++                with urllib.request.urlopen(keycloak.ISSUER + "/protocol/openid-connect/token",
++                                            ask.encode(), timeout=10) as r:
++                    got = json.load(r)
++            except urllib.error.HTTPError as e:
++                if e.code < 500:
++                    return self._html(401, web.signin("The name or password is not right."))
++                return self._html(503, web.signin("Sign-in is not available right now. Try again in a moment."))
++            except (OSError, ValueError):
++                return self._html(503, web.signin("Sign-in is not available right now. Try again in a moment."))
++            self._go("/", "aurora_token=%s; HttpOnly; SameSite=Strict; Path=/; Max-Age=%d"
++                     % (got["access_token"], int(got["expires_in"])))
++
+         def _who(self, asked=None):
+             """(Principal, desktop), or None after answering 401 or 403."""
+             if self.headers.get("Host", "").split(":")[0] not in HOSTS:
+                 return self._json(403, {"error": "not this host"})
+-            scheme, _, tok = self.headers.get("Authorization", "").partition(" ")
+             try:
+-                p = identity.authenticate(tok if scheme == "Bearer" else "", keys,
++                p = identity.authenticate(self._token(), keys,
+                                           keycloak.ISSUER, keycloak.AUDIENCE, time.time())
+             except perm.Refused as e:
+                 return self._json(401, {"error": str(e)})
+@@ -109,9 +172,8 @@
+                                            ("reject", "deny")) if t.startswith(k)), None)
+             if desktop not in boards.apps or act not in ("approve", "deny"):
+                 return
+-            scheme, _, tok = self.headers.get("Authorization", "").partition(" ")
+             try:
+-                p = identity.authenticate(tok if scheme == "Bearer" else "", keys,
++                p = identity.authenticate(self._token(), keys,
+                                           keycloak.ISSUER, keycloak.AUDIENCE, time.time())
+             except perm.Refused:
+                 return                                  # no name to sign for
+@@ -126,6 +188,16 @@
+         def do_GET(self):
+             u = urlparse(self.path)
+             q = parse_qs(u.query)
++            found = web.asset(u.path)
++            if found and self._ours():
++                return self._send(200, *found)
++            if u.path == "/favicon.ico":
++                return self._send(204, b"", "image/x-icon")
++            if u.path == "/signin" and self._ours():
++                return self._html(200, web.signin())
++            if (u.path == "/" and self._ours() and "text/html" in self.headers.get("Accept", "")
++                    and not self._signed_in()):
++                return self._go("/signin")
+             if u.path == "/workspace":
+                 who = self._who(None)
+                 if who is None:
+@@ -141,7 +213,7 @@
+                 own = desktops.personal_key(who[0])
+                 return self._json(200, {"desktops": desktops.group_desktops(who[0]) + ([desktops.MINE] if own else [])})
+             if u.path == "/":
+-                return self._send(200, server.page(os.path.join(server.HERE, "mockup.html")), "text/html")
++                return self._html(200, server.page(os.path.join(server.HERE, "mockup.html")))
+             if u.path != "/state":
+                 return self._json(404, {"error": "no such path"})
+             try:
+@@ -191,6 +263,8 @@
+         def do_POST(self):
+             if self.path == "/meeting/hook":
+                 return self._meeting_hook()
++            if self.path == "/signin":
++                return self._sign_in()
+             if self.headers.get("Content-Type") != "application/json":
+                 return self._json(403, {"error": "JSON only"})
+             try:
+diff -ruN -x fonts base/specs/events/design.md master/specs/events/design.md
+--- base/specs/events/design.md	2026-12-27 02:02:25.440865690 +0000
++++ master/specs/events/design.md	2026-12-27 02:11:25.165062383 +0000
+@@ -54,7 +54,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/events.py` 96 lines, `aurora_slice/server.py` 115 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/events.py` 96 lines, `aurora_slice/server.py` 119 lines.
+ - To build: about 150 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x fonts base/specs/interface/design.md master/specs/interface/design.md
+--- base/specs/interface/design.md	2026-12-27 02:02:25.445874492 +0000
++++ master/specs/interface/design.md	2026-12-27 02:11:25.169816425 +0000
+@@ -54,7 +54,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_slice/server.py` 115 lines, `aurora_contracts/adapters/tauri.py` 23 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_slice/server.py` 119 lines, `aurora_contracts/adapters/tauri.py` 23 lines.
+ - To build: about 6000 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan

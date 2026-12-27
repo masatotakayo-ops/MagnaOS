@@ -1,0 +1,11 @@
+ok   none (control)                       0 FAIL 
+ok   browser gets 401, no sign-in page    1 FAIL FAIL  web: the door for a browser: AssertionError 401
+ok   sign-in page for any host            1 FAIL FAIL  web: the door for a browser: AssertionError another host name is served
+ok   sign-in takes any host               1 FAIL FAIL  web: a wrong password: AssertionError another host name signs in
+ok   sign-in takes a plain form           1 FAIL FAIL  web: a wrong password: AssertionError a sign-in form from another site is taken
+ok   refusal without the rule             1 FAIL FAIL  web: a wrong password: AssertionError (401, b'{"error": "sign-in refused: no"}')
+ok   no renewal script                    1 FAIL FAIL  web: the sign-in cookie: AssertionError 200
+ok   no CSP header                        1 FAIL FAIL  web: the door for a browser: AssertionError 200
+ok   sign-out keeps the cookie            1 FAIL FAIL  web: the sign-in cookie: TypeError 'NoneType' object is not iterable
+8 plants and a control, 0 wrong
+left: 0 containers

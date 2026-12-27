@@ -1,30 +1,22 @@
 [
  {
-  "line": "State a refusal rule as a count invariant (one answer per attempt) and test it over every caller, route, and junk input.",
-  "from": "E0104"
- },
- {
-  "line": "A refusal can happen at the door or in the engine: cover both, and break each layer on its own.",
+  "line": "Put a door rule in the served bytes plus a browser check; runtime-only CSS misses elements shown mid-animation.",
   "from": "E0054"
  },
  {
-  "line": "A planted break must fail an assertion, not an import or syntax error: read the failure line before counting it.",
-  "from": "E0054"
- },
- {
-  "line": "Gating or recording an effect changes old assertions: run the whole suite and name each assertion you changed.",
-  "from": "E0092"
- },
- {
-  "line": "Before carrying another round's patch, list its files and check each one reached the output; a patch script can miss some.",
-  "from": "E0098"
- },
- {
-  "line": "After adding files or rows, run the old suite's directory walkers and regenerate the documents.",
-  "from": "E0030"
- },
- {
-  "line": "A held yes is spent once; a second try is a refusal and belongs on record.",
+  "line": "Computed style can lie (font named, glyph missing): check what the component really draws, not what it declares.",
   "from": "E0042"
+ },
+ {
+  "line": "Open a route without sign-in only by closed name list; junk test: one answer per attempt, every other a refusal.",
+  "from": "E0048"
+ },
+ {
+  "line": "Plant each break and read the failure line; a missed plant means the assertion is too weak, fix it.",
+  "from": "E0084"
+ },
+ {
+  "line": "After adding code, run the whole old suite and regenerate design documents before submitting.",
+  "from": "E0030"
  }
 ]

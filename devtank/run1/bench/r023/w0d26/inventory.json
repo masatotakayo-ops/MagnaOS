@@ -1,0 +1,1534 @@
+{
+ "mockup_sha256": "a7fd22ae695edbbae7442b2f1f31e0c3a5c40c7b5cb53692acc8ee750a2d4fc1",
+ "screen_count": 128,
+ "rows": [
+  {
+   "screen": "shell:world",
+   "features": [
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "drawn in the browser; needs no service"
+  },
+  {
+   "screen": "shell:veil",
+   "features": [
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "drawn in the browser; needs no service"
+  },
+  {
+   "screen": "shell:fade",
+   "features": [
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "drawn in the browser; needs no service"
+  },
+  {
+   "screen": "shell:motto",
+   "features": [
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "drawn in the browser; needs no service"
+  },
+  {
+   "screen": "shell:hmotto",
+   "features": [
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "drawn in the browser; needs no service"
+  },
+  {
+   "screen": "shell:sigstat",
+   "features": [
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "drawn in the browser; needs no service"
+  },
+  {
+   "screen": "shell:bar",
+   "features": [
+    "workspace",
+    "desktops"
+   ],
+   "backing": "mixed",
+   "api": [
+    "GET /state"
+   ],
+   "reason": "bell entries from Ledger events; the rest of the bar is the mockup's",
+   "unused": []
+  },
+  {
+   "screen": "shell:hello",
+   "features": [
+    "ask",
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /model/ask",
+    "POST /say"
+   ],
+   "reason": "Ask window and command bar answer from the script in route(); /model/ask is never called by the page; drawn in the browser; needs no service"
+  },
+  {
+   "screen": "shell:simple",
+   "features": [
+    "ask",
+    "activity",
+    "decide"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /state",
+    "GET /workspace",
+    "POST /decide",
+    "POST /model/ask",
+    "POST /say"
+   ],
+   "reason": "Ask window and command bar answer from the script in route(); /model/ask is never called by the page; server jobs are added to the mockup's own WORK list; cards from the server sit on top of the mockup's own cards"
+  },
+  {
+   "screen": "shell:widgets",
+   "features": [
+    "widgets"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "widgets are kept in the page only"
+  },
+  {
+   "screen": "shell:wins",
+   "features": [
+    "desktops"
+   ],
+   "backing": "mixed",
+   "api": [
+    "GET /state"
+   ],
+   "reason": "holds the Work and Decide windows",
+   "unused": []
+  },
+  {
+   "screen": "shell:dock",
+   "features": [
+    "workspace"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /workspace"
+   ],
+   "reason": "no route names the company; the name is the mockup's"
+  },
+  {
+   "screen": "shell:cbar",
+   "features": [
+    "ask",
+    "operability",
+    "search"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /model/ask",
+    "POST /say"
+   ],
+   "reason": "Ask window and command bar answer from the script in route(); /model/ask is never called by the page; one of three typed entry points reaches /say; no search route"
+  },
+  {
+   "screen": "shell:toasts",
+   "features": [
+    "events"
+   ],
+   "backing": "mixed",
+   "api": [
+    "GET /state"
+   ],
+   "reason": "toasts from decision and budget events",
+   "unused": []
+  },
+  {
+   "screen": "shell:cmd",
+   "features": [
+    "search"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no search route"
+  },
+  {
+   "screen": "shell:gate",
+   "features": [
+    "gate"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /decide",
+    "POST /say"
+   ],
+   "reason": "the gate acts inside these calls; no route lists capabilities or grants"
+  },
+  {
+   "screen": "shell:xwDefs",
+   "features": [
+    "workers"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /state",
+    "GET /workspace"
+   ],
+   "reason": "worker is a mock (deploy/STANDINS.md); no screen view or steps route"
+  },
+  {
+   "screen": "shell:tkGlow",
+   "features": [
+    "teach"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall adapter only; no recording route"
+  },
+  {
+   "screen": "shell:tkChips",
+   "features": [
+    "teach"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall adapter only; no recording route"
+  },
+  {
+   "screen": "shell:tkPill",
+   "features": [
+    "teach"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall adapter only; no recording route"
+  },
+  {
+   "screen": "shell:en-srch",
+   "features": [
+    "compliance",
+    "search"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /workspace"
+   ],
+   "reason": "no retention, hold, or search route; no search route"
+  },
+  {
+   "screen": "shell:sd-off",
+   "features": [
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall and Skyfall run on the person's computer; adapters only"
+  },
+  {
+   "screen": "shell:sd-ss",
+   "features": [
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall and Skyfall run on the person's computer; adapters only"
+  },
+  {
+   "screen": "shell:sd-pick",
+   "features": [
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall and Skyfall run on the person's computer; adapters only"
+  },
+  {
+   "screen": "shell:sd-hl",
+   "features": [
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall and Skyfall run on the person's computer; adapters only"
+  },
+  {
+   "screen": "shell:sd-cur",
+   "features": [
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall and Skyfall run on the person's computer; adapters only"
+  },
+  {
+   "screen": "shell:sd-hint",
+   "features": [
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall and Skyfall run on the person's computer; adapters only"
+  },
+  {
+   "screen": "shell:sd-safe",
+   "features": [
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall and Skyfall run on the person's computer; adapters only"
+  },
+  {
+   "screen": "app:ask",
+   "features": [
+    "ask"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /model/ask",
+    "POST /say"
+   ],
+   "reason": "Ask window and command bar answer from the script in route(); /model/ask is never called by the page"
+  },
+  {
+   "screen": "app:store",
+   "features": [
+    "store"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse store not on the staging stack"
+  },
+  {
+   "screen": "app:settings",
+   "features": [
+    "settings",
+    "personal",
+    "scapes",
+    "events",
+    "fidelity",
+    "languages"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; personal desktop exists on the server; the page does not show it; drawn in the browser; needs no service; the mockup itself is served; no Svelte or Tauri build on the stack; page strings only; needs no service"
+  },
+  {
+   "screen": "app:work",
+   "features": [
+    "activity",
+    "desktops"
+   ],
+   "backing": "mixed",
+   "api": [
+    "GET /state"
+   ],
+   "reason": "the server's job card, among 7 cards of the mockup's own",
+   "unused": []
+  },
+  {
+   "screen": "app:decide",
+   "features": [
+    "decide"
+   ],
+   "backing": "mixed",
+   "api": [
+    "GET /state"
+   ],
+   "reason": "the server's Decide cards, on top of the mockup's cards",
+   "unused": []
+  },
+  {
+   "screen": "app:agents",
+   "features": [
+    "agents"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "no route lists agents or their engines"
+  },
+  {
+   "screen": "app:evolve",
+   "features": [
+    "evolve"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no Evolve service on the staging slice"
+  },
+  {
+   "screen": "app:widgets",
+   "features": [
+    "widgets"
+   ],
+   "backing": "mixed",
+   "api": [
+    "GET /state"
+   ],
+   "reason": "widget gallery previews read the mockup's WORK list, which holds the server's job",
+   "unused": []
+  },
+  {
+   "screen": "app:stage",
+   "features": [
+    "workers"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /state",
+    "GET /workspace"
+   ],
+   "reason": "worker is a mock (deploy/STANDINS.md); no screen view or steps route"
+  },
+  {
+   "screen": "app:wall",
+   "features": [
+    "wall"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /workspace"
+   ],
+   "reason": "worker is a mock; no route lists workers"
+  },
+  {
+   "screen": "app:flows",
+   "features": [
+    "teach",
+    "flows"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "Freefall adapter only; no recording route; no route lists routines"
+  },
+  {
+   "screen": "app:aurora",
+   "features": [
+    "ask",
+    "operability",
+    "search"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /model/ask",
+    "POST /say"
+   ],
+   "reason": "Ask window and command bar answer from the script in route(); /model/ask is never called by the page; one of three typed entry points reaches /say; no search route"
+  },
+  {
+   "screen": "app:opcap",
+   "features": [
+    "opcap"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no route lists what an app can do"
+  },
+  {
+   "screen": "app:learn",
+   "features": [
+    "autonomy",
+    "opcap"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no autonomy route; no route lists what an app can do"
+  },
+  {
+   "screen": "app:projects",
+   "features": [
+    "projects"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse adapter only; Incus projects are a stand-in on staging"
+  },
+  {
+   "screen": "app:files",
+   "features": [
+    "files"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse file adapter only; no route"
+  },
+  {
+   "screen": "app:sovconn",
+   "features": [
+    "models"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /model/ask"
+   ],
+   "reason": "one model setting on the server; the screen does not read or set it"
+  },
+  {
+   "screen": "app:engines",
+   "features": [
+    "engines"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse agentd not on the staging stack"
+  },
+  {
+   "screen": "app:passwords",
+   "features": [
+    "passwords"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no vault or key route"
+  },
+  {
+   "screen": "app:updates",
+   "features": [
+    "updates"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no update service"
+  },
+  {
+   "screen": "app:backups",
+   "features": [
+    "backups"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no backup service"
+  },
+  {
+   "screen": "app:channels",
+   "features": [
+    "channels"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no notification channel route"
+  },
+  {
+   "screen": "app:devices",
+   "features": [
+    "devices"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no device route"
+  },
+  {
+   "screen": "app:people",
+   "features": [
+    "people"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "no route lists people; sign-in names are in Keycloak only"
+  },
+  {
+   "screen": "app:groups",
+   "features": [
+    "groups"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "slice posts to one real Buzz group; no route lists groups or messages"
+  },
+  {
+   "screen": "app:huddles",
+   "features": [
+    "meetings",
+    "voice"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /meeting/hook",
+    "POST /meeting/token"
+   ],
+   "reason": "real LiveKit server and agent join exist; no screen requests a token; no speech service on staging"
+  },
+  {
+   "screen": "app:artifacts",
+   "features": [
+    "artifacts"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no artifact store or editor route"
+  },
+  {
+   "screen": "app:identity",
+   "features": [
+    "identity"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "real Keycloak checks every token, but no sign-in page or directory route"
+  },
+  {
+   "screen": "app:integrations",
+   "features": [
+    "integrations"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no connector route"
+  },
+  {
+   "screen": "app:orgchart",
+   "features": [
+    "orgchart"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no directory route"
+  },
+  {
+   "screen": "app:admin",
+   "features": [
+    "admincenter"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "no admin route; people, roles, and policies are the mockup's data"
+  },
+  {
+   "screen": "app:compliance",
+   "features": [
+    "compliance"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /workspace"
+   ],
+   "reason": "no retention, hold, or search route"
+  },
+  {
+   "screen": "app:inbox",
+   "features": [
+    "inbox"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no mail, Teams, Zoom, or Webex connector and no route"
+  },
+  {
+   "screen": "app:meetings",
+   "features": [
+    "meetings"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /meeting/hook",
+    "POST /meeting/token"
+   ],
+   "reason": "real LiveKit server and agent join exist; no screen requests a token"
+  },
+  {
+   "screen": "app:calendar",
+   "features": [
+    "calendar"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no calendar connector and no route"
+  },
+  {
+   "screen": "app:voice",
+   "features": [
+    "voice"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /meeting/token"
+   ],
+   "reason": "no speech service on staging"
+  },
+  {
+   "screen": "app:deskagent",
+   "features": [
+    "safety",
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "Hover check is a module behind the gate; no settings or log route; Freefall and Skyfall run on the person's computer; adapters only"
+  },
+  {
+   "screen": "app:setup",
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no setup route; the wizard only changes the page"
+  },
+  {
+   "screen": "app:vscode",
+   "features": [
+    "vscode"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse store app not on the staging stack"
+  },
+  {
+   "screen": "app:terminal",
+   "features": [
+    "terminal"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse agentd not on the staging stack"
+  },
+  {
+   "screen": "app:mcp",
+   "features": [
+    "mcp"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no route lists MCP servers"
+  },
+  {
+   "screen": "app:convos",
+   "features": [
+    "search",
+    "agents"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "no search route; no route lists agents or their engines"
+  },
+  {
+   "screen": "app:ledger",
+   "features": [
+    "ledger",
+    "budgets"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /state",
+    "GET /workspace",
+    "POST /budget"
+   ],
+   "reason": "signed events are served, but this screen draws the mockup's spend table; budget and warnings are served; the screen does not read or set them"
+  },
+  {
+   "screen": "app:airgap",
+   "features": [
+    "network",
+    "airgap"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /workspace",
+    "POST /say"
+   ],
+   "reason": "no Tailscale or Headscale on the staging stack; airgapped flag is served; the screen does not read it"
+  },
+  {
+   "screen": "app:admincenter",
+   "features": [
+    "admincenter",
+    "workspace"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /workspace"
+   ],
+   "reason": "no admin route; people, roles, and policies are the mockup's data; no route names the company; the name is the mockup's"
+  },
+  {
+   "screen": "app:sxapp",
+   "features": [
+    "store"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse store not on the staging stack"
+  },
+  {
+   "screen": "app:sxgate",
+   "features": [
+    "gate"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /decide",
+    "POST /say"
+   ],
+   "reason": "the gate acts inside these calls; no route lists capabilities or grants"
+  },
+  {
+   "screen": "view:ask",
+   "features": [
+    "ask"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /model/ask",
+    "POST /say"
+   ],
+   "reason": "Ask window and command bar answer from the script in route(); /model/ask is never called by the page"
+  },
+  {
+   "screen": "view:inbox",
+   "features": [
+    "inbox"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no mail, Teams, Zoom, or Webex connector and no route"
+  },
+  {
+   "screen": "view:decide",
+   "features": [
+    "decide"
+   ],
+   "backing": "mixed",
+   "api": [
+    "GET /state"
+   ],
+   "reason": "the server's Decide cards, on top of the mockup's cards",
+   "unused": []
+  },
+  {
+   "screen": "view:artifacts",
+   "features": [
+    "artifacts"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no artifact store or editor route"
+  },
+  {
+   "screen": "view:people",
+   "features": [
+    "people"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "no route lists people; sign-in names are in Keycloak only"
+  },
+  {
+   "screen": "view:team",
+   "features": [
+    "agents"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "no route lists agents or their engines"
+  },
+  {
+   "screen": "view:groups",
+   "features": [
+    "groups"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "slice posts to one real Buzz group; no route lists groups or messages"
+  },
+  {
+   "screen": "view:meetings",
+   "features": [
+    "meetings"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /meeting/hook",
+    "POST /meeting/token"
+   ],
+   "reason": "real LiveKit server and agent join exist; no screen requests a token"
+  },
+  {
+   "screen": "view:calendar",
+   "features": [
+    "calendar"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no calendar connector and no route"
+  },
+  {
+   "screen": "view:now",
+   "features": [
+    "activity"
+   ],
+   "backing": "mixed",
+   "api": [
+    "GET /state"
+   ],
+   "reason": "the server's job card, among 7 cards of the mockup's own",
+   "unused": []
+  },
+  {
+   "screen": "view:live",
+   "features": [
+    "workers"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /state",
+    "GET /workspace"
+   ],
+   "reason": "worker is a mock (deploy/STANDINS.md); no screen view or steps route"
+  },
+  {
+   "screen": "view:scheduled",
+   "features": [
+    "flows"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no route lists routines"
+  },
+  {
+   "screen": "view:done",
+   "features": [
+    "activity"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /state",
+    "GET /workspace"
+   ],
+   "reason": "server jobs are added to the mockup's own WORK list"
+  },
+  {
+   "screen": "view:improved",
+   "features": [
+    "evolve"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no Evolve service on the staging slice"
+  },
+  {
+   "screen": "view:projects",
+   "features": [
+    "projects"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse adapter only; Incus projects are a stand-in on staging"
+  },
+  {
+   "screen": "view:files",
+   "features": [
+    "files"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "AgentVerse file adapter only; no route"
+  },
+  {
+   "screen": "admin:overview",
+   "features": [
+    "admincenter",
+    "workspace"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /workspace"
+   ],
+   "reason": "no admin route; people, roles, and policies are the mockup's data; no route names the company; the name is the mockup's"
+  },
+  {
+   "screen": "admin:people",
+   "features": [
+    "people",
+    "admincenter"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "no route lists people; sign-in names are in Keycloak only; no admin route; people, roles, and policies are the mockup's data"
+  },
+  {
+   "screen": "admin:roles",
+   "features": [
+    "admincenter",
+    "identity"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "no admin route; people, roles, and policies are the mockup's data; real Keycloak checks every token, but no sign-in page or directory route"
+  },
+  {
+   "screen": "admin:permissions",
+   "features": [
+    "admincenter",
+    "gate"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "POST /decide",
+    "POST /say"
+   ],
+   "reason": "no admin route; people, roles, and policies are the mockup's data; the gate acts inside these calls; no route lists capabilities or grants"
+  },
+  {
+   "screen": "admin:desktops",
+   "features": [
+    "desktops",
+    "admincenter"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /workspace"
+   ],
+   "reason": "the page keeps the mockup's desktops, not the signed-in person's; no admin route; people, roles, and policies are the mockup's data"
+  },
+  {
+   "screen": "admin:agents",
+   "features": [
+    "agents",
+    "autonomy"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "no route lists agents or their engines; no autonomy route"
+  },
+  {
+   "screen": "admin:devices",
+   "features": [
+    "devices"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no device route"
+  },
+  {
+   "screen": "admin:policies",
+   "features": [
+    "admincenter",
+    "safety"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "POST /say"
+   ],
+   "reason": "no admin route; people, roles, and policies are the mockup's data; Hover check is a module behind the gate; no settings or log route"
+  },
+  {
+   "screen": "admin:signin",
+   "features": [
+    "identity"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "real Keycloak checks every token, but no sign-in page or directory route"
+  },
+  {
+   "screen": "admin:compliance",
+   "features": [
+    "compliance"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /workspace"
+   ],
+   "reason": "no retention, hold, or search route"
+  },
+  {
+   "screen": "admin:licences",
+   "features": [
+    "admincenter",
+    "budgets"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /state",
+    "POST /budget"
+   ],
+   "reason": "no admin route; people, roles, and policies are the mockup's data; budget and warnings are served; the screen does not read or set them"
+  },
+  {
+   "screen": "admin:audit",
+   "features": [
+    "compliance",
+    "ledger"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /state",
+    "GET /workspace"
+   ],
+   "reason": "no retention, hold, or search route; signed events are served, but this screen draws the mockup's spend table"
+  },
+  {
+   "screen": "admin:orgchart",
+   "features": [
+    "orgchart"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no directory route"
+  },
+  {
+   "screen": "settings:me",
+   "features": [
+    "settings",
+    "languages",
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; page strings only; needs no service; drawn in the browser; needs no service"
+  },
+  {
+   "screen": "settings:aurora",
+   "features": [
+    "settings",
+    "autonomy",
+    "voice"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /meeting/token",
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; no autonomy route; no speech service on staging"
+  },
+  {
+   "screen": "settings:desktops",
+   "features": [
+    "settings",
+    "desktops"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /workspace",
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; the page keeps the mockup's desktops, not the signed-in person's"
+  },
+  {
+   "screen": "settings:comm",
+   "features": [
+    "settings",
+    "meetings",
+    "integrations"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /meeting/hook",
+    "POST /meeting/token",
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; real LiveKit server and agent join exist; no screen requests a token; no connector route"
+  },
+  {
+   "screen": "settings:apps",
+   "features": [
+    "settings",
+    "store"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; AgentVerse store not on the staging stack"
+  },
+  {
+   "screen": "settings:privacy",
+   "features": [
+    "settings",
+    "safety",
+    "models"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /model/ask",
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; Hover check is a module behind the gate; no settings or log route; one model setting on the server; the screen does not read or set it"
+  },
+  {
+   "screen": "settings:system",
+   "features": [
+    "settings",
+    "updates",
+    "backups"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; no update service; no backup service"
+  },
+  {
+   "screen": "settings:setup",
+   "features": [
+    "settings",
+    "setup"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; no setup route; the wizard only changes the page"
+  },
+  {
+   "screen": "settings:workspace",
+   "features": [
+    "settings",
+    "workspace",
+    "personal"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /workspace",
+    "POST /say"
+   ],
+   "reason": "settings change by phrase through /say; no route lists them, so the screen holds its own values; no route names the company; the name is the mockup's; personal desktop exists on the server; the page does not show it"
+  },
+  {
+   "screen": "setup:Welcome",
+   "features": [
+    "setup",
+    "languages"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no setup route; the wizard only changes the page; page strings only; needs no service"
+  },
+  {
+   "screen": "setup:Who it is for",
+   "features": [
+    "setup",
+    "personal"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "no setup route; the wizard only changes the page; personal desktop exists on the server; the page does not show it"
+  },
+  {
+   "screen": "setup:Your workspace",
+   "features": [
+    "setup",
+    "workspace"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /workspace"
+   ],
+   "reason": "no setup route; the wizard only changes the page; no route names the company; the name is the mockup's"
+  },
+  {
+   "screen": "setup:Owner account",
+   "features": [
+    "setup",
+    "identity"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "no setup route; the wizard only changes the page; real Keycloak checks every token, but no sign-in page or directory route"
+  },
+  {
+   "screen": "setup:The server",
+   "features": [
+    "setup",
+    "network"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no setup route; the wizard only changes the page; no Tailscale or Headscale on the staging stack"
+  },
+  {
+   "screen": "setup:Sign-in and people",
+   "features": [
+    "setup",
+    "identity"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops"
+   ],
+   "reason": "no setup route; the wizard only changes the page; real Keycloak checks every token, but no sign-in page or directory route"
+  },
+  {
+   "screen": "setup:Desktops",
+   "features": [
+    "setup",
+    "desktops"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "GET /desktops",
+    "GET /workspace"
+   ],
+   "reason": "no setup route; the wizard only changes the page; the page keeps the mockup's desktops, not the signed-in person's"
+  },
+  {
+   "screen": "setup:Models",
+   "features": [
+    "setup",
+    "models",
+    "engines"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /model/ask"
+   ],
+   "reason": "no setup route; the wizard only changes the page; one model setting on the server; the screen does not read or set it; AgentVerse agentd not on the staging stack"
+  },
+  {
+   "screen": "setup:AI team",
+   "features": [
+    "setup",
+    "agents"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "no setup route; the wizard only changes the page; no route lists agents or their engines"
+  },
+  {
+   "screen": "setup:Connections",
+   "features": [
+    "setup",
+    "integrations",
+    "channels"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no setup route; the wizard only changes the page; no connector route; no notification channel route"
+  },
+  {
+   "screen": "setup:Starter apps",
+   "features": [
+    "setup",
+    "store"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no setup route; the wizard only changes the page; AgentVerse store not on the staging stack"
+  },
+  {
+   "screen": "setup:Safety",
+   "features": [
+    "setup",
+    "safety"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [
+    "POST /say"
+   ],
+   "reason": "no setup route; the wizard only changes the page; Hover check is a module behind the gate; no settings or log route"
+  },
+  {
+   "screen": "setup:Backups and updates",
+   "features": [
+    "setup",
+    "backups",
+    "updates"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no setup route; the wizard only changes the page; no backup service; no update service"
+  },
+  {
+   "screen": "setup:Devices",
+   "features": [
+    "setup",
+    "devices"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no setup route; the wizard only changes the page; no device route"
+  },
+  {
+   "screen": "setup:Review and finish",
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "api": [],
+   "unused": [],
+   "reason": "no setup route; the wizard only changes the page"
+  }
+ ]
+}

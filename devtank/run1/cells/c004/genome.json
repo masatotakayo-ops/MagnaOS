@@ -1,22 +1,18 @@
 [
  {
-  "line": "Cross two proven sweeps: kill the process at a step AND stop the outside service for its restart; each passed alone.",
-  "from": "E0109"
+  "line": "Name the expected status codes first (401, 303, 503, then 303) and assert them, including the outage.",
+  "from": "E0034"
  },
  {
-  "line": "After stopping a container, assert it is still stopped after the check: compose start revived Buzz as a dependency and voided my first run; use docker start.",
-  "from": "E0070"
- },
- {
-  "line": "A stand-in that still answers reads while down hides the outage path: make the mock fail reads too.",
-  "from": "E0096"
- },
- {
-  "line": "Run each live check twice on one stack and count at the outside component as a difference.",
+  "line": "Run the browser check twice on one stack; count requests at the browser, not from the code.",
   "from": "E0064"
  },
  {
-  "line": "Name the expected status codes first (503, 503, then done, then 200) and assert them.",
-  "from": "E0034"
+  "line": "Stop the outside service with docker stop, assert it is still exited after the checks, then docker start.",
+  "from": "E0070"
+ },
+ {
+  "line": "A script-made request hides in a grep of the markup: drive every app in a real browser and log each request.",
+  "from": "E0064"
  }
 ]

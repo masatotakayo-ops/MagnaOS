@@ -1,30 +1,22 @@
 [
  {
-  "line": "Green counts only with red beside it: run each new check on the unchanged base and say what already passes.",
+  "line": "Run each new check on the unchanged base first and report what already passes, so green sits beside red.",
   "from": "E0086"
  },
  {
-  "line": "A fix proven on one tree must rerun its own test on the merged one: a later catch can swallow the error it raises.",
-  "from": "E0112"
+  "line": "A screen is backed only if it shows server data that two data-blocked controls do not; a route existing proves nothing.",
+  "from": "E0117"
  },
  {
-  "line": "A rule the owner has not decided sits behind one default-off setting; checks read it and run both ways.",
-  "from": "E0112"
- },
- {
-  "line": "Any new door or one-off script opens a desktop the same way the service does, with the shared settings holder.",
-  "from": "E0115"
- },
- {
-  "line": "Merged rows cite moved functions: regenerate the designs and let the design test name each row without a signal.",
-  "from": "E0100"
- },
- {
-  "line": "An effect proves no approval: require the Ledger's decision, then read the component's own list.",
+  "line": "Compare what a page claims with the server's own job state after waiting; the mockup's demo timers keep running over real data.",
   "from": "E0074"
  },
  {
-  "line": "A signed record a refused caller can trigger is also a load: measure a flood against the health check.",
-  "from": "E0106"
+  "line": "A new script opens a desktop as the service does: an admin approves the group first, or the send never completes on a fresh stack.",
+  "from": "E0115"
+ },
+ {
+  "line": "A rule the owner has not decided stays at its default-off setting; checks must not depend on it.",
+  "from": "E0116"
  }
 ]

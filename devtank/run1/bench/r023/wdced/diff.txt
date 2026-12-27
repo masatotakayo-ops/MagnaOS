@@ -1,0 +1,18 @@
+Only in master/aurora_slice: answer.py
+Files ../../r022/we0c1/master/aurora_slice/bridge.js and master/aurora_slice/bridge.js differ
+Files ../../r022/we0c1/master/aurora_slice/core.py and master/aurora_slice/core.py differ
+Files ../../r022/we0c1/master/aurora_slice/model.py and master/aurora_slice/model.py differ
+Only in master/deploy: ask_browser.js
+Only in master/deploy: ask_browser.py
+Files ../../r022/we0c1/master/deploy/smoke.sh and master/deploy/smoke.sh differ
+Only in master/deploy/staging: ask_check.py
+Files ../../r022/we0c1/master/deploy/staging/model.py and master/deploy/staging/model.py differ
+Files ../../r022/we0c1/master/deploy/staging/slice_service.py and master/deploy/staging/slice_service.py differ
+Files ../../r022/we0c1/master/specs/ask/design.md and master/specs/ask/design.md differ
+Files ../../r022/we0c1/master/specs/budgets/design.md and master/specs/budgets/design.md differ
+Files ../../r022/we0c1/master/specs/buzz/design.md and master/specs/buzz/design.md differ
+Files ../../r022/we0c1/master/specs/decide/design.md and master/specs/decide/design.md differ
+Files ../../r022/we0c1/master/specs/model-gate/design.md and master/specs/model-gate/design.md differ
+Only in master/tests: test_ask_answer.py
+Files ../../r022/we0c1/master/tools/detections.py and master/tools/detections.py differ
+Files ../../r022/we0c1/master/tools/make_designs.py and master/tools/make_designs.py differ

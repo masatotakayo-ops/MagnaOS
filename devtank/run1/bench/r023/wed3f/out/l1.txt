@@ -1,0 +1,103 @@
+ Network r23c4_default Creating 
+ Volume r23c4_ledger Creating 
+ Volume r23c4_kc Creating 
+ Volume r23c4_pg Creating 
+ Volume r23c4_kc Created 
+ Volume r23c4_ledger Created 
+ Volume r23c4_pg Created 
+ Network r23c4_default Created 
+ Container r23c4-keycloak-1 Creating 
+ Container r23c4-redis-1 Creating 
+ Container r23c4-livekit-1 Creating 
+ Container r23c4-postgres-1 Creating 
+ Container r23c4-model-1 Creating 
+ Container r23c4-keycloak-1 Created 
+ Container r23c4-contracts-1 Creating 
+ Container r23c4-livekit-1 Created 
+ Container r23c4-model-1 Created 
+ Container r23c4-redis-1 Created 
+ Container r23c4-postgres-1 Created 
+ Container r23c4-buzz-1 Creating 
+ Container r23c4-contracts-1 Created 
+ Container r23c4-buzz-1 Created 
+ Container r23c4-slice-1 Creating 
+ Container r23c4-slice-1 Created 
+ Container r23c4-keycloak-1 Starting 
+ Container r23c4-livekit-1 Starting 
+ Container r23c4-model-1 Starting 
+ Container r23c4-postgres-1 Starting 
+ Container r23c4-redis-1 Starting 
+ Container r23c4-keycloak-1 Started 
+ Container r23c4-keycloak-1 Waiting 
+ Container r23c4-livekit-1 Started 
+ Container r23c4-livekit-1 Waiting 
+ Container r23c4-model-1 Started 
+ Container r23c4-model-1 Waiting 
+ Container r23c4-postgres-1 Started 
+ Container r23c4-postgres-1 Waiting 
+ Container r23c4-redis-1 Started 
+ Container r23c4-redis-1 Waiting 
+ Container r23c4-livekit-1 Healthy 
+ Container r23c4-postgres-1 Healthy 
+ Container r23c4-redis-1 Healthy 
+ Container r23c4-buzz-1 Starting 
+ Container r23c4-buzz-1 Started 
+ Container r23c4-buzz-1 Waiting 
+ Container r23c4-model-1 Healthy 
+ Container r23c4-buzz-1 Healthy 
+ Container r23c4-keycloak-1 Healthy 
+ Container r23c4-contracts-1 Starting 
+ Container r23c4-contracts-1 Started 
+ Container r23c4-contracts-1 Waiting 
+ Container r23c4-contracts-1 Healthy 
+ Container r23c4-slice-1 Starting 
+ Container r23c4-slice-1 Started 
+ Container r23c4-redis-1 Waiting 
+ Container r23c4-buzz-1 Waiting 
+ Container r23c4-keycloak-1 Waiting 
+ Container r23c4-livekit-1 Waiting 
+ Container r23c4-model-1 Waiting 
+ Container r23c4-contracts-1 Waiting 
+ Container r23c4-slice-1 Waiting 
+ Container r23c4-postgres-1 Waiting 
+ Container r23c4-keycloak-1 Healthy 
+ Container r23c4-postgres-1 Healthy 
+ Container r23c4-livekit-1 Healthy 
+ Container r23c4-model-1 Healthy 
+ Container r23c4-redis-1 Healthy 
+ Container r23c4-buzz-1 Healthy 
+ Container r23c4-contracts-1 Healthy 
+ Container r23c4-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+base http://127.0.0.1:32771
+PASS up api GET / no token want 401 got 401
+PASS up api GET /state no token want 401 got 401
+PASS up browser GET / no token want 303 got 303
+PASS up GET /signin want 200 got 200
+PASS up font want 200 got 200
+PASS up font name not listed want 401 got 401
+PASS up stand-in logo want 200 got 200
+PASS up wrong password want 401 got 401
+PASS up cross-site sign-in want 403 got 403
+PASS up foreign Host want 403 got 403
+PASS up right password want 303 got 303
+PASS up cookie HttpOnly and Strict want True got True
+PASS up GET / with cookie want 200 got 200
+PASS up POST /ask as form with cookie want 403 got 403
+PASS up tampered cookie want 401 got 401
+PASS up bad bearer beats good cookie want 401 got 401
+{"label":"first","requests":17,"outside":[],"console":[],"pageerrors":[],"failed":[],"bad":[],"landed":"/signin","signedIn":"/","apps":47,"opened":40,"notOpened":["work","aurora","huddles","orgchart","admin","compliance","admincenter"],"fonts":[true,true,true,true],"cookieVisibleToScript":false}
+{"label":"second","requests":17,"outside":[],"console":[],"pageerrors":[],"failed":[],"bad":[],"landed":"/signin","signedIn":"/","apps":47,"opened":40,"notOpened":["work","aurora","huddles","orgchart","admin","compliance","admincenter"],"fonts":[true,true,true,true],"cookieVisibleToScript":false}
+PASS down sign-in while Keycloak is down want 503 got 503
+PASS down sign-in again while down want 503 got 503
+PASS down old cookie still reads want 200 got 200
+keycloak after the checks: exited (want exited)
+PASS back sign-in after Keycloak is back want 303 got 303
+codes exit 0 0 0

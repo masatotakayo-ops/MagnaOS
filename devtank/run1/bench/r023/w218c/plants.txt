@@ -1,0 +1,9 @@
+CAUGHT page not branded | E       assert not <re.Match object; span=(1142, 1251), match=b'fonts.googleapis.com/css2?family=Inter:wght@500;>
+CAUGHT font lookup open to any name | E           AssertionError: [('/fonts/', 401), ('/fonts', 401), ('/fonts/x.woff2', 200), ('/fonts/../server.py', 200), ('/fonts/..%2fserver.py', 200),
+CAUGHT a missing fix is skipped | E       Failed: DID NOT RAISE RuntimeError
+CAUGHT Inter 400 face allowed | E       AssertionError: ['Inter 400 unloaded', 'Inter 400 unloaded', 'Inter 400 unloaded', 'Inter 400 unloaded', 'Inter 500 loaded', 'Inter 500 loaded
+CAUGHT weight rewrite dropped | E       AssertionError: [b'400', b'500', b'600', b'700']
+CAUGHT cyrillic faces removed | E           AssertionError: ('glyph', {'Рийксу': 'app:settings button.', 'Уакнрсьї': 'app:settings button.', 'Пабзикоптуш': 'app:admincenter span.', '
+CAUGHT em dash in served copy | E           AssertionError: ('emdash', {'App — skills, and harness': 'app:evolve span.'})
+CAUGHT slash in served copy | E           AssertionError: ('slash', {'Ambience and wind/world sounds': 'app:settings span.'})
+CAUGHT comma fix removed | E       AssertionError: ('a list without its last comma, or a clause to add to oxford_ok.json', ['Skill, GEPA and loop'])

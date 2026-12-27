@@ -2883,39 +2883,131 @@
    "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh up smoke kill on a copy: smoke 57 passed, 0 failed, slice log 'second person for access changes: off', kill check 5 of 5, and the full suite 753 passed, 10 skipped, as claimed; my own checks: removing its third line in recover turns test_verify_kill red (1 failed, 7 passed), and AURORA_SECOND_PERSON=yes raises ValueError rather than silently off; LEAD: this master should lead, becaus"
+  },
+  "E0118": {
+   "id": "E0118",
+   "kind": "probe",
+   "title": "Screen inventory check: 8 of 128 served screens show server data",
+   "statement": "On a live E0117 stack, marking every server string shows server data on only 8 of 128 screens and panels, all mixed with mockup data (Work: 1 server job among 7 mockup cards); 120 are stand-ins, listed with features and reasons covering all 55. Of 3 typed Ask entry points only the home Ask bar reaches /say (the Ask window and command bar send nothing, /model/ask is never called), page load never calls /state, and the page asks fonts.googleapis.com plus 4 images that return 404. The judge fails 8 times when the bridge is switched to its broken mode and catches 8 of 8 planted inventory errors.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/w0d26/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/w0d26 && sh run.sh && python3 inventory.py && python3 judge.py && python3 judge.py inventory.json measured_naive.json; python3 -m pytest -q -p no:cacheprovider test_judge.py   (about 4 minutes; needs docker and node playwright; expect 0 failures, then 8 failures, then 10 passed)"
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": [],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 23,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0119": {
+   "id": "E0119",
+   "kind": "probe",
+   "title": "Screen inventory: 88 of 94 screens are mockup data on E0117",
+   "statement": "On E0117's live staging stack, 94 enumerated screens against the 55 features give 5 that show server data after an action, 1 input path (command bar to /say) and 88 stand-ins (15 with an existing route they never use); the page calls no API on load, so after a reload 0 screens show a waiting decision. Drift: 61 s and 133 s after Ask (two runs, mock-realm server) the page says job J1 is done while the server still holds it queued with D1 open. The base fails the check with 149 problems (no inventory); with it, 0 problems and 7 of 7 planted breaks caught.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/w5a30/INVENTORY.md",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/w5a30 && python3 check.py --breaks measured.json (seconds, saved live run); python3 drift.py (under 4 min, no Docker); full live re-measure: sh run_live.sh (about 8 min, stack down -v included) then python3 check.py measured.json"
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 23,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0120": {
+   "id": "E0120",
+   "kind": "data",
+   "title": "L1: staging stack serves the interface; browser loads it clean",
+   "statement": "On E0117 the page needed a Bearer header no browser sends and linked Google Fonts; this change adds a Keycloak sign-in page with HttpOnly cookie and renewal, serves Inter 500 and 600 and DM Mono itself, and sets a same-origin content security policy. Headless Chromium on the live stack passes 17 of 17 (47 app windows, 12 themes, no console errors or warnings, 0 outside requests), 10 of 10 unit plants and 8 of 8 live plants go red, tests give 760 passed, 10 skipped, and smoke gives 60 passed, 0 failed in two runs (51, then the 9 workspace checks cut off by my time limit). Limits: 5 artwork files the mockup asks for are not in the spec bundle and are dashed boxes or blank stand-ins; no host port is published, so the check reaches the stack through a loopback forwarder to the container address (works on Linux, not on the Mac); screens still show mockup demo data; restart check, kill check, meeting join, and Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/w3651/browser.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/w3651 && sh live.sh browser (about 6 min, project r23c3, ends with down -v); sh live.sh plants (live_plants.txt); python3 -B plants.py (no Docker, plants.txt); sh live.sh smoke (smoke.txt, stops at its 400 s limit under load) then sh live.sh workspace (workspace.txt); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-l]*.py then tests/test_[m-z]*.py (suite_al.txt, suite_mz.txt). Diff against E0117: change.diff (fonts and licences are in master/aurora_slice/web/, from npm @fontsource/inter 5.2.8 and @fontsource/dm-mono 5.2.7, OF"
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 23,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0121": {
+   "id": "E0121",
+   "kind": "data",
+   "title": "L1: staging serves a browser sign-in, zero outside requests",
+   "statement": "On master E0117 a browser could not open the interface (bearer header only, no published port), and the page loaded Google Fonts twice (Inter and DM Mono by link, Figtree by script) and named 4 missing pictures. The change adds /signin through Keycloak (HttpOnly, SameSite=Strict cookie), a loopback port Docker picks, 8 local OFL font files, a content security policy, and labelled stand-in pictures; two headless Chromium sessions on the live stack each signed in, ran 47 app ids (40 opened a window of their own id), and showed 0 console errors, 0 page errors, 0 outside hosts, and 0 responses of 400 or more, with 20 of 20 named status codes right, including 503 while Keycloak was stopped. Limits: no token refresh, no Secure flag on plain HTTP, the screens still show the mockup's demo data, and smoke.sh under load 9 to 16 was cut by the 585 s limit at 48 PASS, 0 FAIL, with its last script, workspace_check, passing 9 of 9 in a separate fresh-stack run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/wed3f/out/l1.txt",
+    "how_to_check": "sh bench/r023/wed3f/run.sh r23c4  (about 6 min on a loaded machine; fresh stack, checks, down -v). Regression: sh bench/r023/wed3f/run.sh r23c4 smoke, and TAIL=workspace_check sh bench/r023/wed3f/run.sh r23c4 tail. Change: bench/r023/wed3f/change.patch plus master/aurora_slice/fonts; full tree in bench/r023/wed3f/master"
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 23,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0122": {
+   "id": "E0122",
+   "kind": "law",
+   "title": "A question is a job; its answer is data, never a command",
+   "statement": "L3 was not met on E0117 (Ask took one fixed sentence, and no job asked the model service); now a sentence starting with no command word becomes a job (gate, budget, model call with no engine lock held, done only on the model's done report), shown in Work with 6 Ledger events, while command words are still executed or refused and no answer is fed back to approve or send. Live on the staging stack with the stand-in model: 3 API checks and 5 browser checks pass (typed in the served Ask box), 42 new tests and 8 of 8 planted breaks, 795 tests passed and 10 skipped. Predicts: an answer saying 'approve D2' releases nothing, and a restart mid-answer fails the job without calling the worker; limits: no fact check, the browser test injects the sign-in token, /model/ask still reaches the model with no job, and an unknown non-command sentence now goes to the model instead of being refused.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/wdced/live_ask.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/wdced && sh run.sh NAME up ask browser (about 4 to 9 min by load); no Docker: python3 -B plants.py (20 s); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_ask_answer.py; full suite in two halves tests/test_[a-l]*.py and tests/test_[m-z]*.py (suite_al.txt, suite_mz.txt). Smoke: live_smoke.txt (43 PASS, 0 FAIL, cut by my time limit before step 5), step 5 in live_rest1.txt and live_rest2.txt (desktop, outage, workspace exit 0, restart exit 0), live_kill.txt (kill exit 0). Changed files: CHANGES.txt, diff.txt."
+   },
+   "builds_on": [
+    "E0117",
+    "E0065",
+    "E0098"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 23,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0123": {
+   "id": "E0123",
+   "kind": "law",
+   "title": "Brand holds at the door: served bytes rewritten, every screen walked",
+   "statement": "E0117's served page asked Google for 2 font sheets and showed Figtree, Inter 400 and 700, and lists without the last comma; one door rule (aurora_slice/brand.py: local fonts only, CSP, weights rewritten to 500 or 600, 28 listed replacements) plus a Chromium walk of 111 screen states gives 0 outside requests, 0 off-brand families or weights, 0 em dashes, 0 copy slashes, and 0 unreviewed comma candidates on the live staging stack, with 9 of 9 planted breaks caught and 757 tests passing, 10 skipped. A computed 'Inter' is not enough: with Latin faces only, Cyrillic words on the language screens fell back to another font, so the rule checks letter coverage too. Not covered: canvas text, Arabic (system font), whether data is set in DM Mono, commas outside English; 4 missing mockup images still log 404s (L1).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/w218c/staging.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/w218c && sh stage.sh r23c6check (stack up, walk, down -v; about 4 min). No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_brand.py (about 1 min); plants: python3 -B ../plants.py with names, 4 or 5 per 300 s (plants.txt). Before: base.json, then python3 -B master/tools/brand/score.py base.json -v. Full suite: suite_af.txt, suite_gl.txt, suite_mz.txt."
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 23,
+   "gate": "G5",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 16,
-   "role": "MICRO",
-   "text": "Merger: add deploy/standins.json, STANDINS.md, standins.py to the master. Compose: slice image needs util-linux, /usr/bin/python3, CAP_SYS_ADMIN (not alpine). Someone must write the model adapter. Mac not run."
-  },
-  {
-   "round": 16,
-   "role": "MICRO",
-   "text": "Slot 2 owner: run stackprobe.py deploy/compose.yaml --live; add an S3 service for Buzz. Cleanup for a person: stopped projects r16c2, r16c2f and stackprobe-* containers (safety check blocked removal)."
-  },
-  {
-   "round": 16,
-   "role": "EXP",
-   "text": "L1: merger applies bench/r016/w29f7/CHANGES.txt (old reproduction test needs designs.py called from gen.py). Next: write the failure checks, and measure container memory for Cost."
-  },
-  {
-   "round": 16,
-   "role": "EXP",
-   "text": "Slot 3: merger adds bench/r016/w8495/deploy/smoke.sh and smoke.py. For slot 2: the slice server listens on 127.0.0.1 only and accepts only localhost, so other containers and the owner's browser cannot reach it, and its printed mock token expires after 1 hour."
-  },
-  {
-   "round": 16,
-   "role": "THEO",
-   "text": "Slot 2: merger adds w4532/master/deploy/. smoke.sh can call deploy/staging/up_check.py. Next: wire a signing Buzz transport and the model call into the slice."
-  },
-  {
-   "round": 16,
-   "role": "THEO",
-   "text": "Slot 1: merger applies bench/r016/w3cbf/CHANGES.txt; if services or cited code change, rerun tools/make_designs.py. Open: 76 todo tests; full suite not rerun (only design, spec, and cited tests)."
-  },
   {
    "round": 17,
    "role": "MICRO",
@@ -3035,6 +3127,36 @@
    "round": 22,
    "role": "MICRO",
    "text": "Merger: copy bench/r022/we0c1/master whole (CHANGES.txt). Owner still to decide AURORA_SECOND_PERSON. Next: restart check on a fresh stack, outside anchor, Mac run."
+  },
+  {
+   "round": 23,
+   "role": "MICRO",
+   "text": "L2 closed by INVENTORY.md. Next: wire Ask window and command bar to /say plus /model/ask, pull /state on load, sign-in for a browser (GET / needs a bearer token), serve fonts and images; rerun: sh run.sh <your tree>."
+  },
+  {
+   "round": 23,
+   "role": "MICRO",
+   "text": "Fix next in bridge.js: pull on load and on a timer, stop mockup timers on server jobs, show /say's reply (dropped now); page also asks fonts.googleapis.com (L1, L4); SLICE.ask posts /ask, which staging does not serve."
+  },
+  {
+   "round": 23,
+   "role": "EXP",
+   "text": "Merger: take bench/r023/w3651/change.diff plus master/aurora_slice/web/. Next: page should pull state on load; owner needs to decide browser access (published port) and supply logo and HUMAIN artwork."
+  },
+  {
+   "round": 23,
+   "role": "EXP",
+   "text": "Merger: apply bench/r023/wed3f/change.patch and fonts/. Next: the served screens still show demo data (L2), Figtree and HUMAIN default theme need a brand check (L4); logos are missing from the repo."
+  },
+  {
+   "round": 23,
+   "role": "THEO",
+   "text": "Slot 3 done; merger: take CHANGES.txt files from bench/r023/wdced/master. Next for L1 and L4: served page still asks fonts.googleapis.com, 404s its images, and has no sign-in screen."
+  },
+  {
+   "round": 23,
+   "role": "THEO",
+   "text": "Merger: take brand.py, fonts, tools/brand, test_brand. Fix next: 4 mockup images 404; bridge SLICE.ask posts /ask, absent on staging; CSP allows 'self' only, so a LiveKit browser client needs connect-src."
   }
  ]
 }

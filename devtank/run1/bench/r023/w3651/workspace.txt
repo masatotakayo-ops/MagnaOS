@@ -1,0 +1,10 @@
+PASS  one holder for a workspace setting (set once on plant, in force on plant, finance, and a personal desktop, then off)
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+PASS  cross-desktop query keeps desktops apart (lena 2, pete 1, ada 2 desktops; no personal desktop shown to another; Ask gives the same)
+PASS  one history anchors each desktop (2 desktops match their anchor; top chain 11 entries, no request text)
+PASS  a setting and a desktop move before the fault (kept a finance copy of 24 entries; finance then grew to 36)
+PASS  the setting survives the restart (after a restart every desktop reads refuse-only)
+PASS  an older copy of finance is refused (health says 'FAILED: desktop finance has 24 entries, the workspace saw 36'; finance 503, plant served)
+PASS  a deleted finance ledger is refused (health says 'FAILED: desktop finance has 0 entries, the workspace saw 36'; finance 503, plant served)
+PASS  repair (the right copy is back: health passes and finance is served)
+left: 0 containers

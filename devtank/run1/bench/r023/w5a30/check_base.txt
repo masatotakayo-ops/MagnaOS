@@ -1,0 +1,155 @@
+FAIL screen without a row: admin/agents
+FAIL screen without a row: admin/audit
+FAIL screen without a row: admin/compliance
+FAIL screen without a row: admin/desktops
+FAIL screen without a row: admin/devices
+FAIL screen without a row: admin/licences
+FAIL screen without a row: admin/orgchart
+FAIL screen without a row: admin/overview
+FAIL screen without a row: admin/people
+FAIL screen without a row: admin/permissions
+FAIL screen without a row: admin/policies
+FAIL screen without a row: admin/roles
+FAIL screen without a row: admin/signin
+FAIL screen without a row: app/airgap
+FAIL screen without a row: app/backups
+FAIL screen without a row: app/channels
+FAIL screen without a row: app/convos
+FAIL screen without a row: app/deskagent
+FAIL screen without a row: app/devices
+FAIL screen without a row: app/engines
+FAIL screen without a row: app/huddles
+FAIL screen without a row: app/integrations
+FAIL screen without a row: app/learn
+FAIL screen without a row: app/ledger
+FAIL screen without a row: app/mcp
+FAIL screen without a row: app/opcap
+FAIL screen without a row: app/passwords
+FAIL screen without a row: app/sovconn
+FAIL screen without a row: app/stage
+FAIL screen without a row: app/sxapp
+FAIL screen without a row: app/sxgate
+FAIL screen without a row: app/terminal
+FAIL screen without a row: app/updates
+FAIL screen without a row: app/voice
+FAIL screen without a row: app/vscode
+FAIL screen without a row: app/widgets
+FAIL screen without a row: au/artifacts
+FAIL screen without a row: au/ask
+FAIL screen without a row: au/calendar
+FAIL screen without a row: au/decide
+FAIL screen without a row: au/done
+FAIL screen without a row: au/files
+FAIL screen without a row: au/groups
+FAIL screen without a row: au/improved
+FAIL screen without a row: au/inbox
+FAIL screen without a row: au/live
+FAIL screen without a row: au/meetings
+FAIL screen without a row: au/now
+FAIL screen without a row: au/people
+FAIL screen without a row: au/projects
+FAIL screen without a row: au/scheduled
+FAIL screen without a row: au/team
+FAIL screen without a row: panel/chat-bar
+FAIL screen without a row: panel/command-bar
+FAIL screen without a row: panel/desktop-widgets
+FAIL screen without a row: panel/dock
+FAIL screen without a row: panel/home-hello
+FAIL screen without a row: panel/login-gate
+FAIL screen without a row: panel/notifications
+FAIL screen without a row: panel/simple-mode
+FAIL screen without a row: panel/time-of-day
+FAIL screen without a row: panel/toasts
+FAIL screen without a row: panel/top-bar
+FAIL screen without a row: settings/apps
+FAIL screen without a row: settings/aurora
+FAIL screen without a row: settings/comm
+FAIL screen without a row: settings/desktops
+FAIL screen without a row: settings/me
+FAIL screen without a row: settings/privacy
+FAIL screen without a row: settings/setup
+FAIL screen without a row: settings/system
+FAIL screen without a row: settings/workspace
+FAIL screen without a row: setup/0
+FAIL screen without a row: setup/1
+FAIL screen without a row: setup/10
+FAIL screen without a row: setup/11
+FAIL screen without a row: setup/12
+FAIL screen without a row: setup/13
+FAIL screen without a row: setup/14
+FAIL screen without a row: setup/2
+FAIL screen without a row: setup/3
+FAIL screen without a row: setup/4
+FAIL screen without a row: setup/5
+FAIL screen without a row: setup/6
+FAIL screen without a row: setup/7
+FAIL screen without a row: setup/8
+FAIL screen without a row: setup/9
+FAIL screen without a row: store/all
+FAIL screen without a row: store/business
+FAIL screen without a row: store/cat
+FAIL screen without a row: store/cert
+FAIL screen without a row: store/discover
+FAIL screen without a row: store/installed
+FAIL screen without a row: store/updates
+FAIL feature on no screen and not excused: activity
+FAIL feature on no screen and not excused: admincenter
+FAIL feature on no screen and not excused: agents
+FAIL feature on no screen and not excused: airgap
+FAIL feature on no screen and not excused: artifacts
+FAIL feature on no screen and not excused: ask
+FAIL feature on no screen and not excused: autonomy
+FAIL feature on no screen and not excused: backups
+FAIL feature on no screen and not excused: budgets
+FAIL feature on no screen and not excused: calendar
+FAIL feature on no screen and not excused: channels
+FAIL feature on no screen and not excused: compliance
+FAIL feature on no screen and not excused: decide
+FAIL feature on no screen and not excused: deskagent
+FAIL feature on no screen and not excused: desktops
+FAIL feature on no screen and not excused: devices
+FAIL feature on no screen and not excused: engines
+FAIL feature on no screen and not excused: events
+FAIL feature on no screen and not excused: evolve
+FAIL feature on no screen and not excused: fidelity
+FAIL feature on no screen and not excused: files
+FAIL feature on no screen and not excused: flows
+FAIL feature on no screen and not excused: gate
+FAIL feature on no screen and not excused: groups
+FAIL feature on no screen and not excused: identity
+FAIL feature on no screen and not excused: inbox
+FAIL feature on no screen and not excused: integrations
+FAIL feature on no screen and not excused: languages
+FAIL feature on no screen and not excused: ledger
+FAIL feature on no screen and not excused: mcp
+FAIL feature on no screen and not excused: meetings
+FAIL feature on no screen and not excused: models
+FAIL feature on no screen and not excused: network
+FAIL feature on no screen and not excused: opcap
+FAIL feature on no screen and not excused: operability
+FAIL feature on no screen and not excused: orgchart
+FAIL feature on no screen and not excused: passwords
+FAIL feature on no screen and not excused: people
+FAIL feature on no screen and not excused: personal
+FAIL feature on no screen and not excused: projects
+FAIL feature on no screen and not excused: safety
+FAIL feature on no screen and not excused: scapes
+FAIL feature on no screen and not excused: search
+FAIL feature on no screen and not excused: settings
+FAIL feature on no screen and not excused: setup
+FAIL feature on no screen and not excused: store
+FAIL feature on no screen and not excused: teach
+FAIL feature on no screen and not excused: terminal
+FAIL feature on no screen and not excused: updates
+FAIL feature on no screen and not excused: voice
+FAIL feature on no screen and not excused: vscode
+FAIL feature on no screen and not excused: wall
+FAIL feature on no screen and not excused: widgets
+FAIL feature on no screen and not excused: workers
+FAIL feature on no screen and not excused: workspace
+screens found 94, rows 0: live 0, live-input 0, stand-in 0 (of them 0 have a route the screen does not use)
+features 55: on a screen with any live wiring 0: 
+run file 1: API calls on page load []; screens with server data after reload: decision open 0, job done 0; outside hosts asked ['fonts.googleapis.com']; page errors 0
+run file 2: API calls on page load []; screens with server data after reload: decision open 0, job done 0; outside hosts asked ['fonts.googleapis.com']; page errors 0
+run file 3: API calls on page load []; screens with server data after reload: decision open 0, job done 0; outside hosts asked ['fonts.googleapis.com']; page errors 0
+problems: 149

@@ -1,30 +1,14 @@
 [
  {
-  "line": "Fire the check on the unchanged tree and on the half-merged tree; a fix is shown only when it is red there and green on mine.",
-  "from": "E0113"
+  "line": "Measure what backs a screen by marking the server's strings and looking for the mark; never trust the label.",
+  "from": "E0117"
  },
  {
-  "line": "A fix proven on one base is not proven on another: rerun its live kill check after folding it in, not just a clean merge.",
+  "line": "Pin the screen count and mockup digest; an enumeration that shrinks silently must fail.",
   "from": "E0112"
  },
  {
-  "line": "Plant each break in a copy and count it only when pytest ends with a failure.",
+  "line": "Plant each break in a copy and count it only when the judge fails.",
   "from": "E0049"
- },
- {
-  "line": "A verifying chain cannot show it is old or gone; test against a count and digest held elsewhere.",
-  "from": "E0112"
- },
- {
-  "line": "A fault test stops the real service and starts it again.",
-  "from": "E0100"
- },
- {
-  "line": "A new holder of state must say what becomes of the old copies.",
-  "from": "E0106"
- },
- {
-  "line": "Hash the tree, run the live checks on that tree, and compare the hash afterwards.",
-  "from": "E0101"
  }
 ]

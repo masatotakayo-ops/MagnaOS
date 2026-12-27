@@ -1,0 +1,20 @@
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+staging screens 111 strings 25752
+faces ['Inter 500 loaded', 'Inter 500 loaded', 'Inter 500 loaded', 'Inter 500 unloaded', 'Inter 600 loaded', 'Inter 600 loaded', 'Inter 600 loaded', 'Inter 600 unloaded', 'DM Mono 400 loaded']
+fonts fetched [('DMMono-Regular.ttf', 200), ('inter-cyrillic.woff2', 200), ('inter-latin-ext.woff2', 200), ('inter-latin.woff2', 200)]
+outside 0 []
+console 5 ['404 http://127.0.0.1:33149/logo_dark.png', '404 http://127.0.0.1:33149/logo.png', '404 http://127.0.0.1:33149/humain_layers.jpg', '404 http://127.0.0.1:33149/humain_voice.jpg']
+family 0 []
+weight 0 []
+emdash 0 []
+slash 0 []
+oxford 0 []
+glyph 0 []
+down: 0 containers left

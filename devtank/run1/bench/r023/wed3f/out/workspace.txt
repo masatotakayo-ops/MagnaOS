@@ -1,0 +1,88 @@
+ Network r23c4_default Creating 
+ Volume r23c4_kc Creating 
+ Volume r23c4_pg Creating 
+ Volume r23c4_ledger Creating 
+ Volume r23c4_pg Created 
+ Volume r23c4_ledger Created 
+ Volume r23c4_kc Created 
+ Network r23c4_default Created 
+ Container r23c4-keycloak-1 Creating 
+ Container r23c4-redis-1 Creating 
+ Container r23c4-model-1 Creating 
+ Container r23c4-livekit-1 Creating 
+ Container r23c4-postgres-1 Creating 
+ Container r23c4-keycloak-1 Created 
+ Container r23c4-contracts-1 Creating 
+ Container r23c4-livekit-1 Created 
+ Container r23c4-model-1 Created 
+ Container r23c4-postgres-1 Created 
+ Container r23c4-redis-1 Created 
+ Container r23c4-buzz-1 Creating 
+ Container r23c4-contracts-1 Created 
+ Container r23c4-buzz-1 Created 
+ Container r23c4-slice-1 Creating 
+ Container r23c4-slice-1 Created 
+ Container r23c4-keycloak-1 Starting 
+ Container r23c4-livekit-1 Starting 
+ Container r23c4-postgres-1 Starting 
+ Container r23c4-redis-1 Starting 
+ Container r23c4-model-1 Starting 
+ Container r23c4-keycloak-1 Started 
+ Container r23c4-keycloak-1 Waiting 
+ Container r23c4-livekit-1 Started 
+ Container r23c4-livekit-1 Waiting 
+ Container r23c4-postgres-1 Started 
+ Container r23c4-postgres-1 Waiting 
+ Container r23c4-model-1 Started 
+ Container r23c4-model-1 Waiting 
+ Container r23c4-redis-1 Started 
+ Container r23c4-redis-1 Waiting 
+ Container r23c4-livekit-1 Healthy 
+ Container r23c4-postgres-1 Healthy 
+ Container r23c4-redis-1 Healthy 
+ Container r23c4-buzz-1 Starting 
+ Container r23c4-model-1 Healthy 
+ Container r23c4-buzz-1 Started 
+ Container r23c4-buzz-1 Waiting 
+ Container r23c4-buzz-1 Healthy 
+ Container r23c4-keycloak-1 Healthy 
+ Container r23c4-contracts-1 Starting 
+ Container r23c4-contracts-1 Started 
+ Container r23c4-contracts-1 Waiting 
+ Container r23c4-contracts-1 Healthy 
+ Container r23c4-slice-1 Starting 
+ Container r23c4-slice-1 Started 
+ Container r23c4-contracts-1 Waiting 
+ Container r23c4-slice-1 Waiting 
+ Container r23c4-postgres-1 Waiting 
+ Container r23c4-redis-1 Waiting 
+ Container r23c4-buzz-1 Waiting 
+ Container r23c4-keycloak-1 Waiting 
+ Container r23c4-livekit-1 Waiting 
+ Container r23c4-model-1 Waiting 
+ Container r23c4-redis-1 Healthy 
+ Container r23c4-contracts-1 Healthy 
+ Container r23c4-livekit-1 Healthy 
+ Container r23c4-model-1 Healthy 
+ Container r23c4-buzz-1 Healthy 
+ Container r23c4-keycloak-1 Healthy 
+ Container r23c4-postgres-1 Healthy 
+ Container r23c4-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+PASS  one holder for a workspace setting (set once on plant, in force on plant, finance, and a personal desktop, then off)
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+PASS  cross-desktop query keeps desktops apart (lena 2, pete 1, ada 2 desktops; no personal desktop shown to another; Ask gives the same)
+PASS  one history anchors each desktop (2 desktops match their anchor; top chain 11 entries, no request text)
+PASS  a setting and a desktop move before the fault (kept a finance copy of 24 entries; finance then grew to 36)
+PASS  the setting survives the restart (after a restart every desktop reads refuse-only)
+PASS  an older copy of finance is refused (health says 'FAILED: desktop finance has 24 entries, the workspace saw 36'; finance 503, plant served)
+PASS  a deleted finance ledger is refused (health says 'FAILED: desktop finance has 0 entries, the workspace saw 36'; finance 503, plant served)
+PASS  repair (the right copy is back: health passes and finance is served)
+workspace_check exit 0

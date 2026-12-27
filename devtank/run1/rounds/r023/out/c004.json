@@ -1,0 +1,43 @@
+{
+ "cell": "c004",
+ "round": 23,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Name the expected status codes first (401, 303, 503, then 303) and assert them, including the outage.",
+   "from": "E0034"
+  },
+  {
+   "line": "Run the browser check twice on one stack; count requests at the browser, not from the code.",
+   "from": "E0064"
+  },
+  {
+   "line": "Stop the outside service with docker stop, assert it is still exited after the checks, then docker start.",
+   "from": "E0070"
+  },
+  {
+   "line": "A script-made request hides in a grep of the markup: drive every app in a real browser and log each request.",
+   "from": "E0064"
+  }
+ ],
+ "read": [
+  "E0117"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "L1: staging serves a browser sign-in, zero outside requests",
+   "statement": "On master E0117 a browser could not open the interface (bearer header only, no published port), and the page loaded Google Fonts twice (Inter and DM Mono by link, Figtree by script) and named 4 missing pictures. The change adds /signin through Keycloak (HttpOnly, SameSite=Strict cookie), a loopback port Docker picks, 8 local OFL font files, a content security policy, and labelled stand-in pictures; two headless Chromium sessions on the live stack each signed in, ran 47 app ids (40 opened a window of their own id), and showed 0 console errors, 0 page errors, 0 outside hosts, and 0 responses of 400 or more, with 20 of 20 named status codes right, including 503 while Keycloak was stopped. Limits: no token refresh, no Secure flag on plain HTTP, the screens still show the mockup's demo data, and smoke.sh under load 9 to 16 was cut by the 585 s limit at 48 PASS, 0 FAIL, with its last script, workspace_check, passing 9 of 9 in a separate fresh-stack run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/wed3f/out/l1.txt",
+    "how_to_check": "sh bench/r023/wed3f/run.sh r23c4  (about 6 min on a loaded machine; fresh stack, checks, down -v). Regression: sh bench/r023/wed3f/run.sh r23c4 smoke, and TAIL=workspace_check sh bench/r023/wed3f/run.sh r23c4 tail. Change: bench/r023/wed3f/change.patch plus master/aurora_slice/fonts; full tree in bench/r023/wed3f/master"
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r023/wed3f/change.patch and fonts/. Next: the served screens still show demo data (L2), Figtree and HUMAIN default theme need a brand check (L4); logos are missing from the repo."
+}

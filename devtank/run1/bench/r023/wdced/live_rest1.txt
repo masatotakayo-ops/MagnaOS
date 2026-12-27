@@ -1,0 +1,33 @@
+===== up (02:39:26, load 10.19, 12.92, 14.63)
+ Container r23c005-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+exit up: 0
+===== gate (02:40:31, load 9.03, 12.21, 14.27)
+PASS  Buzz group set-up is held; setting off, the asker's own yes is taken (plant: 0 members before, 5 after one yes; finance: 0 members before, 5 after one yes)
+PASS  a budget change is held; setting off, the asker's own yes is taken (held D2; 3 members and viewers cannot ask or decide; applied once after the asker's own yes)
+PASS  80 percent warning, and same-desktop people without the right cannot decide (J2: desktop budget 2.50, spent 2, warn used=0.80 in the signed Ledger, Decide says 'Budget warning: 80 percent used')
+COUNT refused=22 accepted=10
+COUNT second_person=off own_yes_refused=0 second_admin_accepted=0 own_yes_accepted=6
+PROBE-END
+exit gate: 0
+===== ask (02:41:08, load 9.15, 11.83, 14.06)
+PASS  Ask: a question becomes a done job, answered by the model service, in the Ledger (J3 done, 6 Ledger events)
+PASS  Ask: a Viewer, another desktop's member, and a command word make no job (vic 409, pete 403, lena 409)
+PASS  Ask: an answer job runs beside a held send and releases nothing (J5 answered while J4 waited in Decide)
+PROBE-END
+exit ask: 0
+===== desktop (02:41:32, load 8.43, 11.46, 13.87)
+PASS  three desktops from realm groups and the token, three jobs at once (3 jobs open at once on plant, finance, personal, all done, one new relay message each)
+PASS  each desktop, the personal one too, is closed to everyone else (17 calls refused with 403)
+PASS  a desktop added in Keycloak while the stack runs works with no code change (4 jobs open at once on quality, plant, finance, personal, all done, one new relay message each)
+PASS  the new desktop is closed to the others (lena, pete, and ada get 403)
+PASS  the slice service was not restarted for the fourth desktop
+exit desktop: 0
+down: 0 containers left

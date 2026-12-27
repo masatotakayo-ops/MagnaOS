@@ -1,0 +1,78 @@
+screens 111 strings 24643
+outside 2
+     https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=DM+Mono:wght@400;500&di  @ network
+     https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&display=swap  @ network
+console 2
+     Failed to load resource: net::ERR_FAILED  @ console
+     Failed to load resource: the server responded with a status of 404 (Not Found)  @ console
+family 2
+     ('Figtree', 'Human Ambition')  @ gate div.
+     ('Figtree', 'AI Amplified')  @ gate span.
+weight 4
+     ('700', 'Order Desk')  @ app:stage b.xwbpn
+     ('400', 'Last at')  @ app:groups span.lbl
+     ('700', 'Gate')  @ app:sxgate b.
+     ('700', 'Start the worker: Chase the delayed shipment in line3_shipme')  @ live:decide b.
+emdash 0
+slash 0
+oxford 185
+     Your intelligence, at home and at work. A complete AI operating system where your apps, agents, and data live together, run on your own grou  @ gate p.
+     A voice assistant in the browser: Pipecat, local Whisper and Piper, any OpenAI compatible model.  @ app:store p.sx-d
+     AFFiNE is a workspace with fully merged docs, whiteboards and databases.  @ app:store p.sx-d
+     Linkding, Messaging and social, from Coolify  @ app:store div.sx-card
+     Cal.com, Messaging and social, from Runtipi  @ app:store div.sx-card
+     54 apps with every function mapped and tested. Ask for anything they do, by text or voice.  @ app:store#2 p.
+     Autonomous AI agent by Nous Research with memory, skills and scheduling; the...  @ app:store#2 p.sx-d
+     Invoices, Expenses and Tasks built with Laravel, Flutter and React.  @ app:store#2 p.sx-d
+     Self-hosted, secure and highly customizable open-source communication...  @ app:store#2 p.sx-d
+     Listmonk, Messaging and social, from Coolify  @ app:store#2 div.sx-card
+     Mattermost, Messaging and social, from Umbrel  @ app:store#2 div.sx-card
+     Plane, Files and storage, from Umbrel  @ app:store#2 div.sx-card
+     Rocketchat, Messaging and social, from Coolify  @ app:store#2 div.sx-card
+     Twenty, Files and storage, from Umbrel  @ app:store#2 div.sx-card
+     Affine is an open-source, all-in-one workspace and OS for knowledge...  @ app:store#3 p.sx-d
+     An open-source Identity Provider, focused on flexibility and versatility.  @ app:store#3 p.sx-d
+     Next-Gen ERD: Design, Explore, Document and Analyze your database.  @ app:store#3 p.sx-d
+     AdventureLog, Files and storage, from Umbrel  @ app:store#3 div.sx-card
+     Affine, Files and storage, from Umbrel  @ app:store#3 div.sx-card
+     AirTrail, Files and storage, from Umbrel  @ app:store#3 div.sx-card
+     ArchiveBox, Files and storage, from Umbrel  @ app:store#3 div.sx-card
+     Back That Mac Up, Files and storage, from Umbrel  @ app:store#3 div.sx-card
+     Bark Wallet, Bitcoin and crypto, from Umbrel  @ app:store#3 div.sx-card
+     BentoPDF, Files and storage, from Umbrel  @ app:store#3 div.sx-card
+     Bisq 2 Node, Bitcoin and crypto, from Umbrel  @ app:store#3 div.sx-card
+     Bitaxe Sentry, Bitcoin and crypto, from Umbrel  @ app:store#3 div.sx-card
+     Durable workflow engine for background jobs, queues and scheduled tasks.  @ app:store#5 p.sx-d
+     Databasus is a free, open source and self-hosted tool to backup PostgreSQL...  @ app:store#6 p.sx-d
+     A simple app, for your checklists and notes  @ app:store#7 p.sx-d
+     Blinko, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     BookLore, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     BookStack, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Calibre-Web Automated, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Calibre Web, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Chibisafe, Files and storage, from Coolify  @ app:store#7 div.sx-card
+     Cloudreve, Files and storage, from Coolify  @ app:store#7 div.sx-card
+     ConvertX, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     copyparty, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Docmost, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     DocuSeal, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Donetick, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Dropgate Server, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     DumbPad, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Duplicati, Files and storage, from Coolify  @ app:store#7 div.sx-card
+     Duplicati, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Enclosed, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Etherpad, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Excalidraw, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     File Browser, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     File Drop, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Filebrowser, Files and storage, from Coolify  @ app:store#7 div.sx-card
+     flatnotes, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Foldergram, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Garage, Files and storage, from Coolify  @ app:store#7 div.sx-card
+     Ghost, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Grocy, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Habitica, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Heimdall, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     HermitStash, Files and storage, from Umbrel  @ app:store#7 div.sx-card
+     Homarr, Files and storage, from Umbrel  @ app:store#7 div.sx-card

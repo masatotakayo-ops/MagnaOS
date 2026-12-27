@@ -1,0 +1,10 @@
+PASS  command word reaches the model: 6 failed, 36 passed in 1.77s
+PASS  answered without the done report: 2 failed, 40 passed in 1.80s
+PASS  lock held over the model call: 1 failed, 41 passed in 3.79s
+PASS  restart sends it to the worker: 1 failed, 41 passed in 1.68s
+PASS  no budget check: 1 failed, 41 passed in 1.74s
+PASS  a viewer makes a job: 1 failed, 41 passed in 1.79s
+PASS  answer job blocks the story: 1 failed, 41 passed in 1.95s
+PASS  cancelled job keeps the answer: 1 failed, 41 passed in 1.91s
+PASS  no break: 42 passed in 1.84s
+plants: 0 wrong of 9

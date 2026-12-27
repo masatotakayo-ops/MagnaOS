@@ -1,0 +1,961 @@
+{
+ "rows": {
+  "au/ask": {
+   "features": [
+    "ask",
+    "engines",
+    "models"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "POST /model/ask",
+    "POST /say"
+   ],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; the typed request goes to POST /say but the reply is dropped, and no model answer is shown"
+  },
+  "au/inbox": {
+   "features": [
+    "inbox"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/buzz.py",
+   "reason": "mockup data on screen; no mail or chat connector is served; aurora_slice/mail.py is a mock"
+  },
+  "au/decide": {
+   "features": [
+    "decide",
+    "safety"
+   ],
+   "backing": "live",
+   "routes": [
+    "GET /state",
+    "POST /say",
+    "POST /decide"
+   ],
+   "adapter": "",
+   "reason": "held items come from /state after an action in this page; the mockup's own cards stay below them; a reload shows none"
+  },
+  "au/artifacts": {
+   "features": [
+    "artifacts"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no artifact service"
+  },
+  "au/people": {
+   "features": [
+    "people"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/buzz.py",
+   "reason": "mockup data on screen; the Buzz relay runs on the stack but no route lists people"
+  },
+  "au/team": {
+   "features": [
+    "agents"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/buzz.py",
+   "reason": "mockup data on screen; no route lists agents"
+  },
+  "au/groups": {
+   "features": [
+    "groups"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/buzz.py",
+   "reason": "mockup data on screen; Buzz groups are created and posted to, but no route reads them"
+  },
+  "au/meetings": {
+   "features": [
+    "meetings",
+    "events"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "POST /meeting/token"
+   ],
+   "adapter": "aurora_contracts/adapters/livekit.py",
+   "reason": "mockup data on screen; token route and join webhook exist; the screen calls neither"
+  },
+  "au/calendar": {
+   "features": [
+    "calendar"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no calendar connector"
+  },
+  "au/now": {
+   "features": [
+    "activity"
+   ],
+   "backing": "live",
+   "routes": [
+    "GET /state",
+    "POST /say"
+   ],
+   "adapter": "",
+   "reason": "the job card is a copy of a mockup card with the server's id and text; other cards are mockup data"
+  },
+  "au/live": {
+   "features": [
+    "wall",
+    "workers"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/noca.py",
+   "reason": "mockup data on screen; the worker is a stand-in"
+  },
+  "au/scheduled": {
+   "features": [
+    "flows"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no routine service"
+  },
+  "au/done": {
+   "features": [
+    "activity"
+   ],
+   "backing": "live",
+   "routes": [
+    "GET /state",
+    "POST /say"
+   ],
+   "adapter": "",
+   "reason": "shows the server job id after an action; also shows it as Done while the server still holds it queued (drift.txt)"
+  },
+  "au/improved": {
+   "features": [
+    "evolve"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; Evolve is not built"
+  },
+  "au/projects": {
+   "features": [
+    "projects"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; AgentVerse projects are not connected"
+  },
+  "au/files": {
+   "features": [
+    "files"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; file adapter not served"
+  },
+  "admin/overview": {
+   "features": [
+    "admincenter",
+    "workspace"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "GET /workspace"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; workspace totals are served but not shown"
+  },
+  "admin/people": {
+   "features": [
+    "admincenter",
+    "identity"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/keycloak.py",
+   "reason": "mockup data on screen; no directory route; people live in Keycloak"
+  },
+  "admin/roles": {
+   "features": [
+    "admincenter",
+    "identity"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/keycloak.py",
+   "reason": "mockup data on screen; no directory route"
+  },
+  "admin/permissions": {
+   "features": [
+    "admincenter",
+    "identity",
+    "safety"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; permission rules are enforced in code but not listed by any route"
+  },
+  "admin/desktops": {
+   "features": [
+    "admincenter",
+    "desktops"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "GET /desktops"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; the route lists the caller's desktops; the screen does not call it"
+  },
+  "admin/agents": {
+   "features": [
+    "admincenter",
+    "agents",
+    "autonomy"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; earned autonomy is not served"
+  },
+  "admin/devices": {
+   "features": [
+    "admincenter",
+    "devices"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no device registry"
+  },
+  "admin/policies": {
+   "features": [
+    "admincenter",
+    "autonomy",
+    "network",
+    "safety"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "POST /say"
+   ],
+   "adapter": "aurora_contracts/adapters/nemo.py",
+   "reason": "mockup data on screen; settings change by sentence on /say; the screen neither reads nor sends them"
+  },
+  "admin/signin": {
+   "features": [
+    "identity",
+    "admincenter"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/keycloak.py",
+   "reason": "mockup data on screen; sign-in is real Keycloak, the page is not read from it"
+  },
+  "admin/compliance": {
+   "features": [
+    "compliance",
+    "admincenter"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no retention or hold service"
+  },
+  "admin/licences": {
+   "features": [
+    "admincenter",
+    "compliance"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no licence route"
+  },
+  "admin/audit": {
+   "features": [
+    "admincenter",
+    "ledger"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "GET /state"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; the signed Ledger is in /state and /workspace but this audit list is not filled from it"
+  },
+  "admin/orgchart": {
+   "features": [
+    "orgchart"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/keycloak.py",
+   "reason": "mockup data on screen; no directory route"
+  },
+  "setup/0": {
+   "features": [
+    "setup",
+    "languages",
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/1": {
+   "features": [
+    "setup",
+    "personal"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/2": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/3": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/4": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/5": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/6": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/7": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/8": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/9": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/10": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/11": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/12": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/13": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "setup/14": {
+   "features": [
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; the wizard writes nothing to the server"
+  },
+  "settings/me": {
+   "features": [
+    "settings",
+    "personal"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no settings read route"
+  },
+  "settings/aurora": {
+   "features": [
+    "settings",
+    "autonomy",
+    "voice"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "POST /say"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; some settings change by sentence; the page does not show server values"
+  },
+  "settings/desktops": {
+   "features": [
+    "settings",
+    "desktops"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "GET /desktops"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; route exists, not called"
+  },
+  "settings/comm": {
+   "features": [
+    "settings",
+    "channels"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no notification service"
+  },
+  "settings/apps": {
+   "features": [
+    "settings",
+    "store",
+    "opcap"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no app registry served"
+  },
+  "settings/privacy": {
+   "features": [
+    "settings",
+    "airgap",
+    "compliance"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "POST /say"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; air-gap changes by sentence; the toggle is not wired"
+  },
+  "settings/system": {
+   "features": [
+    "settings",
+    "updates",
+    "backups"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no system service"
+  },
+  "settings/setup": {
+   "features": [
+    "settings",
+    "setup"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; wizard state is not stored"
+  },
+  "settings/workspace": {
+   "features": [
+    "settings",
+    "workspace"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "GET /workspace"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; route exists, not called"
+  },
+  "store/discover": {
+   "features": [
+    "store"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no store adapter route"
+  },
+  "store/business": {
+   "features": [
+    "store"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no store adapter route"
+  },
+  "store/cert": {
+   "features": [
+    "store"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no store adapter route"
+  },
+  "store/all": {
+   "features": [
+    "store"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no store adapter route"
+  },
+  "store/cat": {
+   "features": [
+    "store"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no store adapter route"
+  },
+  "store/installed": {
+   "features": [
+    "store"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no store adapter route"
+  },
+  "store/updates": {
+   "features": [
+    "store",
+    "updates"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no store adapter route"
+  },
+  "app/widgets": {
+   "features": [
+    "widgets"
+   ],
+   "backing": "live",
+   "routes": [
+    "GET /state",
+    "POST /say"
+   ],
+   "adapter": "",
+   "reason": "the Work widget repeats the bridge's job card; other widgets are mockup data"
+  },
+  "app/stage": {
+   "features": [
+    "workers",
+    "wall",
+    "fidelity"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/noca.py",
+   "reason": "mockup data on screen; sealed worker screen needs NOCA; not run here"
+  },
+  "app/opcap": {
+   "features": [
+    "opcap",
+    "operability"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no capability registry served"
+  },
+  "app/learn": {
+   "features": [
+    "teach",
+    "opcap"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/openshell.py",
+   "reason": "mockup data on screen; learning sandbox not built"
+  },
+  "app/sovconn": {
+   "features": [
+    "models",
+    "engines"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "POST /model/ask"
+   ],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; the model address is one environment setting"
+  },
+  "app/engines": {
+   "features": [
+    "engines",
+    "models"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; engines not connected"
+  },
+  "app/passwords": {
+   "features": [
+    "passwords"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no vault"
+  },
+  "app/updates": {
+   "features": [
+    "updates"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no update service"
+  },
+  "app/backups": {
+   "features": [
+    "backups"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no backup service"
+  },
+  "app/channels": {
+   "features": [
+    "channels"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no notification service"
+  },
+  "app/devices": {
+   "features": [
+    "devices"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/tauri.py",
+   "reason": "mockup data on screen; no device registry"
+  },
+  "app/huddles": {
+   "features": [
+    "meetings",
+    "voice"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "POST /meeting/token"
+   ],
+   "adapter": "aurora_contracts/adapters/livekit_agents.py",
+   "reason": "mockup data on screen; opens the meetings view"
+  },
+  "app/integrations": {
+   "features": [
+    "integrations"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no Teams, Zoom, or Webex connector; not run here"
+  },
+  "app/voice": {
+   "features": [
+    "voice",
+    "languages"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/livekit_agents.py",
+   "reason": "mockup data on screen; no speech service on the stack"
+  },
+  "app/deskagent": {
+   "features": [
+    "deskagent"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/freefall.py",
+   "reason": "mockup data on screen; runs on the user's computer; Skyfall not run here"
+  },
+  "app/vscode": {
+   "features": [
+    "vscode"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no project containers"
+  },
+  "app/terminal": {
+   "features": [
+    "terminal"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no project containers"
+  },
+  "app/mcp": {
+   "features": [
+    "mcp"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no MCP route"
+  },
+  "app/convos": {
+   "features": [
+    "search",
+    "ask"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; no conversation store"
+  },
+  "app/ledger": {
+   "features": [
+    "ledger",
+    "budgets"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "GET /state",
+    "POST /budget"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; spend and limit are in /state and POST /budget works; the screen calls neither"
+  },
+  "app/airgap": {
+   "features": [
+    "airgap",
+    "network"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "POST /say"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; air-gap is enforced by the service; the screen does not read or set it"
+  },
+  "app/sxapp": {
+   "features": [
+    "store",
+    "gate"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/agentverse.py",
+   "reason": "mockup data on screen; no app registry served"
+  },
+  "app/sxgate": {
+   "features": [
+    "gate",
+    "safety"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/hover.py",
+   "reason": "mockup data on screen; the gate runs in the service; its capability list is not served"
+  },
+  "panel/login-gate": {
+   "features": [
+    "identity",
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "aurora_contracts/adapters/keycloak.py",
+   "reason": "mockup data on screen; the Enter button is not a sign-in; the token comes from outside the page"
+  },
+  "panel/top-bar": {
+   "features": [
+    "search",
+    "desktops"
+   ],
+   "backing": "stand-in",
+   "routes": [
+    "GET /desktops"
+   ],
+   "adapter": "",
+   "reason": "mockup data on screen; desktop name, badge, and clock are the mockup's own"
+  },
+  "panel/home-hello": {
+   "features": [
+    "scapes",
+    "fidelity"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "the browser's clock only"
+  },
+  "panel/simple-mode": {
+   "features": [
+    "ask",
+    "decide",
+    "personal"
+   ],
+   "backing": "live",
+   "routes": [
+    "GET /state",
+    "POST /say"
+   ],
+   "adapter": "",
+   "reason": "the finished or running server job appears in the lists after an action; counts and other cards are mockup data"
+  },
+  "panel/desktop-widgets": {
+   "features": [
+    "widgets"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen"
+  },
+  "panel/dock": {
+   "features": [
+    "workspace"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; navigation"
+  },
+  "panel/chat-bar": {
+   "features": [
+    "ask",
+    "voice"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; counts and messages are the mockup's own"
+  },
+  "panel/command-bar": {
+   "features": [
+    "ask",
+    "search",
+    "operability"
+   ],
+   "backing": "live-input",
+   "routes": [
+    "POST /say"
+   ],
+   "adapter": "",
+   "reason": "text that matches no mockup command is sent to POST /say"
+  },
+  "panel/toasts": {
+   "features": [
+    "events"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen; bridge toasts for refusals and holds are not captured by this walk"
+  },
+  "panel/notifications": {
+   "features": [
+    "events",
+    "channels"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "mockup data on screen"
+  },
+  "panel/time-of-day": {
+   "features": [
+    "scapes"
+   ],
+   "backing": "stand-in",
+   "routes": [],
+   "adapter": "",
+   "reason": "browser only, no data"
+  }
+ },
+ "no_screen": {}
+}

@@ -1,0 +1,29 @@
+{
+ "cell": "c003",
+ "round": 23,
+ "role": "EXP",
+ "genome": [
+  {"line": "Plant a break in each new rule, unit and live; restart one service per plant on a single stack, so nine live plants cost one start-up.", "from": "E0081"},
+  {"line": "Check the refusal message names the rule, not only the status code.", "from": "E0087"},
+  {"line": "Run long suites and smoke in pieces under 600 s; on a loaded machine smoke alone passes 400 s. Confirm the stack is gone.", "from": "E0097"},
+  {"line": "Serving a page is not loading it: open every window and theme in a real browser; missing files and outside links show only then.", "from": "E0081"},
+  {"line": "When a step moves in start-up order, rerun every live check that assumed it existed.", "from": "E0096"},
+  {"line": "Test with accounts created at run time: their token subject is a UUID, not the seeded user name.", "from": "E0102"}
+ ],
+ "read": ["E0117", "E0081"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "L1: staging stack serves the interface; browser loads it clean",
+   "statement": "On E0117 the page needed a Bearer header no browser sends and linked Google Fonts; this change adds a Keycloak sign-in page with HttpOnly cookie and renewal, serves Inter 500 and 600 and DM Mono itself, and sets a same-origin content security policy. Headless Chromium on the live stack passes 17 of 17 (47 app windows, 12 themes, no console errors or warnings, 0 outside requests), 10 of 10 unit plants and 8 of 8 live plants go red, tests give 760 passed, 10 skipped, and smoke gives 60 passed, 0 failed in two runs (51, then the 9 workspace checks cut off by my time limit). Limits: 5 artwork files the mockup asks for are not in the spec bundle and are dashed boxes or blank stand-ins; no host port is published, so the check reaches the stack through a loopback forwarder to the container address (works on Linux, not on the Mac); screens still show mockup demo data; restart check, kill check, meeting join, and Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r023/w3651/browser.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r023/w3651 && sh live.sh browser (about 6 min, project r23c3, ends with down -v); sh live.sh plants (live_plants.txt); python3 -B plants.py (no Docker, plants.txt); sh live.sh smoke (smoke.txt, stops at its 400 s limit under load) then sh live.sh workspace (workspace.txt); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-l]*.py then tests/test_[m-z]*.py (suite_al.txt, suite_mz.txt). Diff against E0117: change.diff (fonts and licences are in master/aurora_slice/web/, from npm @fontsource/inter 5.2.8 and @fontsource/dm-mono 5.2.7, OFL 1.1)."
+   },
+   "builds_on": ["E0117"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: take bench/r023/w3651/change.diff plus master/aurora_slice/web/. Next: page should pull state on load; owner needs to decide browser access (published port) and supply logo and HUMAIN artwork."
+}

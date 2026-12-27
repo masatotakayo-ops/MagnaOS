@@ -8,7 +8,7 @@
  "gate": 4,
  "round": 23,
  "gate_round": 1,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -373,7 +373,7 @@
  "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [],
  "gate_fails": 0,
- "next_id": 118,
+ "next_id": 124,
  "lab": {
   "G1": [
    {
@@ -578,27 +578,13 @@
    ]
   }
  ],
- "late": [
-  {
-   "round": 22,
-   "cell": "c003"
-  },
-  {
-   "round": 22,
-   "cell": "c004"
-  },
-  {
-   "round": 22,
-   "cell": "c005"
-  },
-  {
-   "round": 22,
-   "cell": "c006"
-  }
- ],
+ "late": [],
  "deferred_at": 21,
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0117"
+ "lead_master": "E0117",
+ "_round_problems": [
+  "4 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }
