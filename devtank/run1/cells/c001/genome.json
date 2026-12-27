@@ -1,22 +1,22 @@
 [
  {
-  "line": "Draw a live screen only from server reads; keep browser plants that block sample lists and late timers, and rerun them after every merge.",
+  "line": "Fold parallel features, then run each feature's live check on the wizard-built stack, not its seeded realm: that is where merges break.",
+  "from": "E0131"
+ },
+ {
+  "line": "Draw a live screen only from server reads; keep browser plants that block sample lists, and rerun them after every merge.",
   "from": "E0124"
  },
  {
-  "line": "Merge by copying the leading tree, git merge-file each shared file, then give each choice (model, page rewrite) one place and a planted break.",
-  "from": "E0117"
+  "line": "Merge by copying the leading tree, git merge-file each shared file, then give each choice one place and a planted break.",
+  "from": "E0130"
  },
  {
-  "line": "A newly merged page must not load live reads before sign-in: serve the wizard without the bridge, then require zero console errors.",
-  "from": "E0125"
+  "line": "Split the one-stack proof into stages that keep the stack up, each call under the time limit, the last ending with down -v.",
+  "from": "E0130"
  },
  {
-  "line": "Under load a full smoke overruns one call: split by check script on fresh stacks, in smoke's order, and say which run was cut.",
-  "from": "E0124"
- },
- {
-  "line": "Wait for the condition, not a fixed time: at load 20 a correct stack looks wrong.",
+  "line": "Wait for the condition, not a fixed time, and check load before a live run: Keycloak times out near load 20.",
   "from": "E0119"
  }
 ]

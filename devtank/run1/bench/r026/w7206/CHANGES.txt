@@ -1,0 +1,7 @@
+Base: master E0130 (bench/r025/wd3dd/master). One change: Inbox, Calendar, and Files live. NOT a master.
+added aurora_slice/places.py: three windows' service
+added aurora_slice/places_screen.js: three live windows
+changed deploy/staging/slice_service.py: routes and page
+changed aurora_slice/web.py: renew catches outage
+changed deploy/INVENTORY.md: three rows updated
+added tests/test_places.py: eleven door tests

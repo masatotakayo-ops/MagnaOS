@@ -1,0 +1,20 @@
+## empty stack up at 381 s
+FAIL  setup makes 4 people and 2 desktops  ({"error":"Keycloak answered 400 creating bo"})
+FAIL  the run finished  (Error: sign-in lena 401 {"error":"sign-in refused: the user name or password is wrong"})
+PASS  no page errors or console errors
+PASS  no outside requests
+main: checks failed: 2
+## admin checks at 385 s
+## slice restarted at 401 s
+FAIL  the run finished  (Error: ENOENT: no such file or directory, open '/tmp/adm-r26c006/old_token')
+PASS  no page errors or console errors
+PASS  no outside requests
+again: checks failed: 1
+## slice restarted with the door check removed at 419 s
+PASS  plant went red:
+  [plant] FAIL  the run finished  (Error: sign-in bo 401 {"error":"sign-in refused: the user name or password is wrong"})
+  [plant] PASS  no page errors or console errors
+  [plant] PASS  no outside requests
+  [plant] plant: checks failed: 1
+admin_check: exit 1
+containers left: 0, volumes left: 0

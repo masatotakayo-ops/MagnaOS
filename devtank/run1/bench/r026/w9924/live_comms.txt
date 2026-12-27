@@ -1,0 +1,49 @@
+## stack up at 54 s
+PASS  Calendar opens empty, named stand-in, no sample meetings  (Calendar Stand-in calendar. No invitations are sent. Title Starts Ends Add event No events yet)
+PASS  an event added on screen is on screen and in the API
+PASS  an event that ends before it starts: 409  (an event ends after it starts)
+PASS  brand: Calendar  (11 texts)
+PASS  Remove waits: the event is still there before the answer
+PASS  Reject on the served Decide window: Remove the event  (D1)
+PASS  after Reject the event stays on screen  (1)
+PASS  Remove waits: the event is still there before the answer
+PASS  Approve on the served Decide window: Remove the event  (D2)
+PASS  after Approve the event is gone on screen  (0)
+PASS  Files opens empty, named stand-in  (Files Stand-in file service (AgentVerse is not running here) Top folder of this desktop New folder name Make folder Upload a file This folder is empty)
+PASS  Make folder on screen
+PASS  Upload a file
+PASS  open shows the bytes as text, markup not run
+PASS  brand: Files  (14 texts)
+PASS  write through a dangling link: 409  (path leaves the project through a link)
+PASS  write through a parent path: 409  (path must be relative and inside the project)
+PASS  write through a dot name: 409  (path must be relative and inside the project)
+PASS  nothing was written outside the folder
+PASS  Reject on the served Decide window: Delete the file  (D3)
+PASS  after Reject the file stays  (1)
+PASS  Approve on the served Decide window: Delete the file  (D4)
+PASS  after Approve the file is gone  (0)
+PASS  Inbox has no mail, named stand-in, no sample messages  (Inbox Stand-in mail and chat connector Waiting on you 0 Nothing waits on you Mail and chat 0 No messages have arrived Plant leads on Buzz 0 No group messages)
+PASS  delivered mail shows without a reload
+PASS  typed reply survives the refresh
+PASS  reply waits: nothing is sent before the answer
+PASS  Approve on the served Decide window: Send this reply  (D5)
+PASS  after Approve the reply shows as sent  (1)
+PASS  typed reply survives the refresh
+PASS  reply waits: nothing is sent before the answer
+PASS  Reject on the served Decide window: Send this reply  (D6)
+PASS  after Reject nothing is sent  (0)
+PASS  an admin's yes sets up the Buzz group: 200  (Set up the group Plant leads in Buzz with 4 members)
+PASS  the job waits to post in the group  ([200,{"said":"J1 is queued | waiting: D8: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 1"}])
+PASS  the message read back from Buzz shows in Inbox  (1 chat, )
+PASS  brand: Inbox  (24 texts)
+PASS  a Viewer reads the calendar: 200
+PASS  a Viewer may not event: 409  (role Viewer may not write)
+PASS  a Viewer may not write: 409  (role Viewer may not write)
+PASS  a Viewer may not reply: 409  (role Viewer may not write)
+PASS  a person of another desktop: 403  (no such desktop)
+PASS  no sign-in: 401  (401)
+PASS  no page errors or console errors
+PASS  no outside requests
+comms browser: 45 checks, 0 failed
+## done at 155 s, exit 0
+containers left: 0, volumes left: 0

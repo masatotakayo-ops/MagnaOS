@@ -1,0 +1,29 @@
+11,12c11,12
+< from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, verify, web, workspace
+< import keycloak, keycloak_setup
+---
+> from aurora_slice import admin, answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, verify, web, workspace
+> import keycloak, keycloak_admin, keycloak_setup
+34a35
+>     office = admin.Admin(top, keycloak_admin.KeycloakAdmin(os.environ.get("AURORA_SETUP_SECRET", "")), boards)
+101c102
+<             return identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time())
+---
+>             return office.door(identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time()), tok)
+237c238
+<                 html = settings_api.page(html)                      # after every other rewrite of the page
+---
+>                 html = admin.page(settings_api.page(html))          # after every other rewrite of the page
+240a242,248
+>             if u.path == "/admin":
+>                 try:
+>                     return self._json(200, office.view(who[0]))
+>                 except perm.Refused as e:
+>                     return self._json(403, {"error": str(e)})
+>                 except OSError as e:
+>                     return self._json(503, {"error": str(e)})
+318a327,330
+>                 if self.path == "/admin/role":
+>                     return self._json(200, {"held": office.ask(p, a["user"], a["role"])})
+>                 if self.path == "/admin/decide":
+>                     return self._json(200, office.decide(p, a["id"], a["decision"]))

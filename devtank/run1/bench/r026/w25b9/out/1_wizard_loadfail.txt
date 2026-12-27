@@ -1,0 +1,44 @@
+containers left: 0, volumes left: 0
+## empty stack up at 264 s
+PASS  empty server: an unsigned browser lands on setup  (http://127.0.0.1:19009/setup)
+PASS  wrong code: the wizard shows the rule  (setup refused: the setup code is wrong)
+PASS  brand: wizard review step  (131 texts)
+FAIL  the run finished  (TimeoutError: page.waitForURL: Timeout 60000ms exceeded. =========================== logs =========================== waiting for navigation to "http://127.0.0.1:19009/" until "load")
+FAIL  no page errors or console errors  (Failed to load resource: the server responded with a status of 503 (Service Unavailable))
+PASS  no outside requests
+browser checks failed: 2
+## wizard done at 348 s
+FAIL  omar: the served sign-in page  (http://127.0.0.1:19308/setup)
+FAIL  pete: the served sign-in page  (http://127.0.0.1:19308/setup)
+FAIL  the run finished  (TypeError: Cannot read properties of undefined (reading 'plant'))
+PASS  no page errors or console errors
+PASS  no outside requests
+browser checks failed: 3
+## settings changed at 353 s
+stack down, volumes kept: 0 containers
+## stack up again at 426 s
+FAIL  omar: the served sign-in page  (http://127.0.0.1:18941/setup)
+FAIL  the run finished  (TimeoutError: page.waitForSelector: Timeout 20000ms exceeded. Call log: [2m  - waiting for locator('[data-aset-row]') to be visible[22m)
+PASS  no page errors or console errors
+PASS  no outside requests
+browser checks failed: 2
+FAIL  lena: the served sign-in page  (http://127.0.0.1:19038/setup)
+FAIL  lena sees only their desktops in the switcher  (["Plant","Finance","Personal","New desktop"])
+FAIL  lena: /desktops gives the same
+FAIL  lena is refused on finance, by name of the rule  ([401,"not signed in"])
+FAIL  the page carries the workspace name  (["Fabline",false])
+FAIL  lena asks the model  ([401,{"error":"not signed in"}])
+PASS  wrong code after setup: named rule  ([409,{"error":"setup refused: the setup code is wrong"}])
+FAIL  setup cannot run twice  ([200,{"workspace":"Second Try","desktops":["lab","yard"],"people":1}])
+FAIL  the run finished  (TimeoutError: page.waitForNavigation: Timeout 20000ms exceeded. =========================== logs =========================== waiting for navigation until "load")
+PASS  no page errors or console errors
+PASS  no outside requests
+browser checks failed: 8
+## read back at 485 s
+FAIL  workspace chain holds the wizard's model and the 3 changes once each, 0 desktop chains hold none (['sys.model'], 0 verify problems)
+FAIL  the run finished  (TimeoutError: page.waitForNavigation: Timeout 20000ms exceeded. =========================== logs =========================== waiting for navigation until "load")
+PASS  no page errors or console errors
+PASS  no outside requests
+browser checks failed: 1
+## settings set back at 507 s
+g5_all wizard: exit 1

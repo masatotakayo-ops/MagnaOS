@@ -1,0 +1,9 @@
+Base: master E0130 (bench/r025/wd3dd/master). tree/ is that tree plus the lines below. Not a MASTER.
+added aurora_slice/screens.py: screen read law
+added aurora_slice/screens_ui.js: three served windows
+changed deploy/staging/slice_service.py: GET /screen/<name>, page inject
+added deploy/screens3_check.js: live browser checks
+added deploy/screens3.sh: one-command live proof
+changed deploy/screens_check.py: CHECK_JS picks script
+changed deploy/INVENTORY.md: inbox, calendar, files
+added tests/test_screens.py: law, six tests

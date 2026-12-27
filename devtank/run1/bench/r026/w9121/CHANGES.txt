@@ -1,0 +1,9 @@
+Base: master E0130 (bench/r025/wd3dd/master). Apply these to it.
+added aurora_slice/admin.py: Admin door, law
+added aurora_slice/admin_screen.js: Admin center window
+added deploy/staging/keycloak_admin.py: Keycloak users, roles
+changed deploy/staging/slice_service.py: door, routes, page
+added deploy/admin_check.sh: one-command live proof
+added deploy/admin_check.js: browser and codes
+added tests/test_admin.py: twelve door tests
+changed deploy/INVENTORY.md: three admin rows

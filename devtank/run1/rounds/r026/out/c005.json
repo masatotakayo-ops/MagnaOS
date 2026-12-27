@@ -1,0 +1,28 @@
+{
+ "cell": "c005",
+ "round": 26,
+ "role": "THEO",
+ "genome": [
+  {"line": "Two merged changes that ask for one value keep one store; a derived screen keeps none: decide the item and see it leave both.", "from": "E0123"},
+  {"line": "A screen shows the server's value after a read; change the source with the window open and check the served page.", "from": "E0128"},
+  {"line": "Plant one break per guard on a copy or in the browser, then run the unbroken tree.", "from": "E0092"},
+  {"line": "A refusal counts only with its reason, read per desktop and per person; others may hold their own items, so assert what must be absent.", "from": "E0098"},
+  {"line": "Under load, wait for the named thing, not a count the old state also satisfies, and give each live check its own timeout.", "from": "E0098"}
+ ],
+ "read": ["E0130", "E0119", "E0128", "E0135"],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "A screen is one read: named sources, no copy, no writes",
+   "statement": "On a copy of E0130, Inbox, Calendar, and Files are each drawn from one GET /screen/<name>: every row names a declared source, a source that is not connected says why and has no row, and the read stores and writes nothing. A live stack passes 23 of 23 browser checks (holds move with Decide, real LiveKit joins, files appear with no reload, refusals 401, 403, 404, and 409, no overflow at 390 wide, 2 browser plants), 6 of 6 unit plants go red, and tests give 843 passed, 10 skipped. Limits: stand-in model; Files is a stand-in folder (no AgentVerse) and lists only; Calendar shows agent joins only; Inbox has no mail or chat connector, no sorting agent, and only AURORA's own Buzz posts; English only; not a MASTER.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/w83b9/live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/w83b9; python3 -B plants.py (plants.txt, seconds); T=$(mktemp -d); cp -r tree $T/a; timeout 590 sh $T/a/deploy/screens3.sh r26ref005 (about 6 min at load 18, ends with down -v); suite: cd a copy of tree; python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-c]*.py, then tests/test_[d-l]*.py, then tests/test_[m-z]*.py (suite_ac.txt, suite_dl.txt, suite_mz.txt)"
+   },
+   "builds_on": ["E0130", "E0119", "E0128"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 4 (Arabic) not done: orchestrator note redirected me to Inbox, Calendar, Files. Merger: apply bench/r026/w83b9/CHANGES.txt; Arabic must also cover screens_ui.js strings."
+}

@@ -1,0 +1,18 @@
+Specification Analysis Report (Spec Kit analyze, run as code)
+
+| ID | Severity | Rule | Features | Summary |
+|----|----------|------|----------|---------|
+| D1 | CRITICAL | D-III-contract | 0: none | III: plan does not name the gate and front contracts that the gate requirement needs |
+| D2 | CRITICAL | D-III-task | 0: none | III: no test task for refusing an unauthenticated call |
+| D3 | CRITICAL | D-I-voice | 0: none | I: requirement says text and voice, no task covers voice |
+| D4 | CRITICAL | D-II-adapted | 0: none | II: plan claims an adopted part is pinned where the matrix names none |
+| D5 | CRITICAL | D-II-reuse | 0: none | II: new code is planned before the cached reuse-first search is judged |
+| D6 | CRITICAL | D-V-leaves | 0: none | V: plan says data stays or never leaves, but the feature uses an outside service |
+| D7 | HIGH | D-VI-setup | 0: none | VI: setup has no task to download NOCA's GPL archives and pin Redis |
+| E8 | HIGH | E-gap-test | 0: none | IV: a gap is closed without its own failing test first |
+| E9 | MEDIUM | E-interface | 0: none | a requirement (deliver through the matrix interface) has no task |
+| F10 | HIGH | F-store | 0: none | plan stores data in an adopted part that the matrix does not name |
+| F11 | HIGH | F-device | 0: none | plan targets only the server, but the feature runs on a user's device |
+| A12 | LOW | A-repeat | 0: none | a requirement or task repeats its own name |
+
+findings: 0; critical: 0; features with a finding: 0 of 55

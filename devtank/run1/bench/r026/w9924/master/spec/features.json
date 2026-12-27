@@ -1,0 +1,332 @@
+[
+ {
+  "id": "ask",
+  "feature": "Ask AURORA: one conversation that answers with evidence and acts",
+  "mockup": "aurora",
+  "expected": "AURORA + engines"
+ },
+ {
+  "id": "inbox",
+  "feature": "Unified inbox sorted by an agent (Outlook, Gmail, Teams, Zoom, Webex, Buzz)",
+  "mockup": "inbox",
+  "expected": "connectors + Buzz"
+ },
+ {
+  "id": "decide",
+  "feature": "Decide: one approval queue with evidence and undo",
+  "mockup": "decide",
+  "expected": "AURORA kernel"
+ },
+ {
+  "id": "artifacts",
+  "feature": "Artifacts: documents, sheets, decks, apps, code, media with versions",
+  "mockup": "artifacts",
+  "expected": "AURORA + editors"
+ },
+ {
+  "id": "people",
+  "feature": "People: direct messages, profiles, presence",
+  "mockup": "people",
+  "expected": "Buzz"
+ },
+ {
+  "id": "agents",
+  "feature": "Agents as members: chat, mention, categories",
+  "mockup": "agents",
+  "expected": "Buzz + engines"
+ },
+ {
+  "id": "groups",
+  "feature": "Groups: chat, threads, forums, canvases",
+  "mockup": "groups",
+  "expected": "Buzz"
+ },
+ {
+  "id": "meetings",
+  "feature": "Meetings: start now, schedule, agents join, captions, notes",
+  "mockup": "meetings",
+  "expected": "LiveKit"
+ },
+ {
+  "id": "calendar",
+  "feature": "Calendar sync and find a time across people and agents",
+  "mockup": "calendar",
+  "expected": "connectors"
+ },
+ {
+  "id": "activity",
+  "feature": "Activity: now, live, scheduled, done, improved",
+  "mockup": "work",
+  "expected": "AURORA kernel"
+ },
+ {
+  "id": "projects",
+  "feature": "Projects as sealed containers with project tools",
+  "mockup": "projects",
+  "expected": "AgentVerse"
+ },
+ {
+  "id": "files",
+  "feature": "Files across projects",
+  "mockup": "files",
+  "expected": "AgentVerse"
+ },
+ {
+  "id": "terminal",
+  "feature": "Terminal in project tools",
+  "mockup": "terminal",
+  "expected": "AgentVerse agentd"
+ },
+ {
+  "id": "vscode",
+  "feature": "VS Code in project tools",
+  "mockup": "vscode",
+  "expected": "AgentVerse store app"
+ },
+ {
+  "id": "engines",
+  "feature": "Six engines plus the company's own model",
+  "mockup": "engines",
+  "expected": "AgentVerse agentd"
+ },
+ {
+  "id": "mcp",
+  "feature": "MCP servers and skills",
+  "mockup": "mcp",
+  "expected": "AgentVerse + AURORA"
+ },
+ {
+  "id": "store",
+  "feature": "App Store of 978 apps with install, links, snapshots, repair",
+  "mockup": "store",
+  "expected": "AgentVerse"
+ },
+ {
+  "id": "gate",
+  "feature": "The gate: capabilities instead of addresses",
+  "mockup": "sxgate",
+  "expected": "AgentVerse cloudd"
+ },
+ {
+  "id": "opcap",
+  "feature": "Operability layer: capability cards, coverage score, fully operable badge",
+  "mockup": "opcap",
+  "expected": "AURORA kernel"
+ },
+ {
+  "id": "workers",
+  "feature": "Screen workers in sealed sandboxes with Watch",
+  "mockup": "stage",
+  "expected": "NOCA + OpenShell"
+ },
+ {
+  "id": "wall",
+  "feature": "Workforce wall of all workers",
+  "mockup": "wall",
+  "expected": "NOCA"
+ },
+ {
+  "id": "teach",
+  "feature": "Teach by showing: record, turn into routine, replay check",
+  "mockup": "flows",
+  "expected": "Freefall + NOCA"
+ },
+ {
+  "id": "flows",
+  "feature": "Workflows and routines by schedule, webhook, or event",
+  "mockup": "flows",
+  "expected": "AgentVerse routines"
+ },
+ {
+  "id": "evolve",
+  "feature": "Evolve: notice repeats, improve under locked tests, admin approval",
+  "mockup": "evolve",
+  "expected": "AURORA kernel"
+ },
+ {
+  "id": "ledger",
+  "feature": "Work Ledger and spend ledger",
+  "mockup": "ledger",
+  "expected": "AURORA kernel + AgentVerse"
+ },
+ {
+  "id": "budgets",
+  "feature": "Budgets per job, agent, and desktop with warnings",
+  "mockup": "ledger",
+  "expected": "AURORA kernel"
+ },
+ {
+  "id": "autonomy",
+  "feature": "Earned autonomy: Propose, Act with review, Act and report",
+  "mockup": "learn",
+  "expected": "AURORA kernel"
+ },
+ {
+  "id": "safety",
+  "feature": "Five-question safety gate on every effect",
+  "mockup": "deskagent",
+  "expected": "AURORA kernel + Hover"
+ },
+ {
+  "id": "deskagent",
+  "feature": "Desktop agent: Freefall connected, Skyfall offline",
+  "mockup": "deskagent",
+  "expected": "Freefall + Skyfall"
+ },
+ {
+  "id": "voice",
+  "feature": "Voice: hold to talk, read aloud, on the server",
+  "mockup": "voice",
+  "expected": "AURORA + local speech"
+ },
+ {
+  "id": "settings",
+  "feature": "One Settings app: scopes, locks, search, history and undo, by asking",
+  "mockup": "settings",
+  "expected": "AURORA settings service"
+ },
+ {
+  "id": "setup",
+  "feature": "First-run wizard, company and just me paths",
+  "mockup": "setup",
+  "expected": "AgentVerse wizard + AURORA"
+ },
+ {
+  "id": "admincenter",
+  "feature": "Admin center: people, roles, permissions, desktops, agents, devices, policies",
+  "mockup": "admincenter",
+  "expected": "Keycloak + Buzz + AURORA"
+ },
+ {
+  "id": "identity",
+  "feature": "Sign-in: email with passkeys, Entra ID, Active Directory, Google; directory sync",
+  "mockup": "identity",
+  "expected": "Keycloak"
+ },
+ {
+  "id": "compliance",
+  "feature": "Compliance: retention, legal holds, eDiscovery, consent, audit export",
+  "mockup": "compliance",
+  "expected": "AURORA + Buzz audit"
+ },
+ {
+  "id": "orgchart",
+  "feature": "Org chart from the directory",
+  "mockup": "orgchart",
+  "expected": "Keycloak"
+ },
+ {
+  "id": "integrations",
+  "feature": "Teams, Zoom, and Webex connectors",
+  "mockup": "integrations",
+  "expected": "official APIs"
+ },
+ {
+  "id": "passwords",
+  "feature": "Passwords and access: keys agents never see",
+  "mockup": "passwords",
+  "expected": "AgentVerse + gate"
+ },
+ {
+  "id": "updates",
+  "feature": "Updates with rollback",
+  "mockup": "updates",
+  "expected": "AgentVerse"
+ },
+ {
+  "id": "backups",
+  "feature": "Backups: ZFS snapshots and restic",
+  "mockup": "backups",
+  "expected": "AgentVerse"
+ },
+ {
+  "id": "channels",
+  "feature": "Notification channels",
+  "mockup": "channels",
+  "expected": "AgentVerse"
+ },
+ {
+  "id": "devices",
+  "feature": "Devices and the phone app",
+  "mockup": "devices",
+  "expected": "AgentVerse PWA + Tauri"
+ },
+ {
+  "id": "network",
+  "feature": "Private network: Tailscale, Headscale when air-gapped",
+  "mockup": "airgap",
+  "expected": "Tailscale + Headscale"
+ },
+ {
+  "id": "airgap",
+  "feature": "Air-gapped mode with signed offline bundles",
+  "mockup": "airgap",
+  "expected": "AURORA + AgentVerse"
+ },
+ {
+  "id": "workspace",
+  "feature": "Workspace named after the company, renamable live",
+  "mockup": "admincenter",
+  "expected": "AURORA"
+ },
+ {
+  "id": "desktops",
+  "feature": "Desktops (Plant, Finance, Personal) with their own apps, agents, groups, windows",
+  "mockup": "work",
+  "expected": "AURORA + AgentVerse projects"
+ },
+ {
+  "id": "personal",
+  "feature": "Personal mode: the person is the Owner",
+  "mockup": "settings",
+  "expected": "AURORA"
+ },
+ {
+  "id": "widgets",
+  "feature": "Desktop widgets",
+  "mockup": "widgets",
+  "expected": "AgentVerse desktop"
+ },
+ {
+  "id": "scapes",
+  "feature": "11 Scapes and HUMAIN Signature theme, Pro mode",
+  "mockup": "settings",
+  "expected": "AURORA interface"
+ },
+ {
+  "id": "events",
+  "feature": "Event contract: sounds and visuals for every engine event",
+  "mockup": "settings",
+  "expected": "AURORA interface"
+ },
+ {
+  "id": "fidelity",
+  "feature": "Interface matches Design Master v1 screen by screen",
+  "mockup": "settings",
+  "expected": "Svelte on Tauri"
+ },
+ {
+  "id": "languages",
+  "feature": "Languages: English, Arabic right to left, Russian, Ukrainian, Spanish",
+  "mockup": "settings",
+  "expected": "AURORA interface"
+ },
+ {
+  "id": "operability",
+  "feature": "Every app fully operable by asking AURORA and by voice",
+  "mockup": "aurora",
+  "expected": "AURORA kernel"
+ },
+ {
+  "id": "search",
+  "feature": "One search over messages, meetings, files, artifacts, people, and jobs",
+  "mockup": "aurora",
+  "expected": "Buzz search + AURORA"
+ },
+ {
+  "id": "models",
+  "feature": "Local models by default; cloud only for unclassified work, labelled, per desktop",
+  "mockup": "sovconn",
+  "expected": "model gate + NIM"
+ }
+]

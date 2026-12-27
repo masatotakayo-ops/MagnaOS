@@ -1,0 +1,31 @@
+## stack up after 38 s
+## changed tree (master/)
+PASS  inbox: the window asks /inbox  (3 requests)
+PASS  inbox: no mockup sample on screen
+PASS  inbox: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  inbox: it comes back when the GET works again
+PASS  calendar: the window asks /calendar  (3 requests)
+PASS  calendar: no mockup sample on screen
+PASS  calendar: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  calendar: it comes back when the GET works again
+PASS  files: the window asks /files  (3 requests)
+PASS  files: no mockup sample on screen
+PASS  files: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  files: it comes back when the GET works again
+0 failed
+## unchanged E0130 (base/)
+FAIL  inbox: the window asks /inbox  (0 requests)
+FAIL  inbox: no mockup sample on screen  (Sorted by Inbox agent)
+FAIL  inbox: with its GET blocked it says unavailable and keeps no row  (Ask AURORA Inbox MAIN Ask Inbox Decide Artifacts People Agents Groups Meetings Calendar ACTIVITY Now Live Scheduled 8 Do)
+FAIL  inbox: it comes back when the GET works again
+FAIL  calendar: the window asks /calendar  (0 requests)
+FAIL  calendar: no mockup sample on screen  (Dec 21 to 25)
+FAIL  calendar: with its GET blocked it says unavailable and keeps no row  (Ask AURORA Calendar MAIN Ask Inbox Decide Artifacts People Agents Groups Meetings Calendar ACTIVITY Now Live Scheduled 8)
+FAIL  calendar: it comes back when the GET works again
+FAIL  files: the window asks /files  (0 requests)
+FAIL  files: no mockup sample on screen  (.agents)
+FAIL  files: with its GET blocked it says unavailable and keeps no row  (Ask AURORA Files MAIN Ask Inbox Decide Artifacts People Agents Groups Meetings Calendar ACTIVITY Now Live Scheduled 8 Do)
+FAIL  files: it comes back when the GET works again
+12 failed
+## done after 143 s, exit 0
+containers left: 0, volumes left: 0

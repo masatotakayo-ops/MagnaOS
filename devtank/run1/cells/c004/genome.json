@@ -1,10 +1,10 @@
 [
  {
-  "line": "Name the expected codes first (401, 409, 200, 503) and assert each, the outage too.",
-  "from": "E0034"
+  "line": "Name the expected codes first (401, 403, 409) and assert each, the outage too.",
+  "from": "E0133"
  },
  {
-  "line": "Stop the outside service with docker stop, assert still exited after the checks, then start it.",
+  "line": "Stop the outside service with docker stop, check, assert still exited, then start it. A stopped server can hang a fetch, not refuse it: give every screen read a timeout.",
   "from": "E0070"
  },
  {
@@ -20,11 +20,11 @@
   "from": "E0097"
  },
  {
-  "line": "Merge by three-way (git merge-file) from each entry's own base; test after each one.",
-  "from": "E0126"
+  "line": "Test a yes and a no on the served Decide window and read the downstream state after each.",
+  "from": "E0133"
  },
  {
-  "line": "When two entries add the same setting, keep one holder that readers ask at use.",
-  "from": "E0127"
+  "line": "Copy trees into new mktemp directories and keep output files under new names; never delete or rename to make room.",
+  "from": "E0132"
  }
 ]

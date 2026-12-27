@@ -1,0 +1,73 @@
+## stack up in 59 s
+PASS  seeded: two jobs, one open hold, one decided, a signed record  (2 1 2 29 11 s)
+PASS  healthy work: the same check sees server data (it is not blind)  ([2,2,"badge 1Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested."])
+PASS  healthy decide: the same check sees server data (it is not blind)  ([3,1,"badge 1"])
+PASS  healthy ledger: the same check sees server data (it is not blind)  ([32,5,"badge 1"])
+PASS  plant in place: E0130 bridge (the leading build as it is)
+PASS  plant in place: keeps the old data
+PASS  plant in place: mockup lists not emptied
+PASS  plant in place: status line left on
+PASS  plant in place: no read timeout
+PASS  plant in place: sends into a silent service
+## 503 (answer injected in the browser, not the service) at 81 s
+PASS  503 work: notice after the first lost read  (1.7 s after the stop command returned, failed reads at notice: 1)
+PASS  503 decide: notice after the first lost read  (1.3 s after the stop command returned, failed reads at notice: 1)
+PASS  503 ledger: notice after the first lost read  (0.8 s after the stop command returned, failed reads at notice: 1)
+PASS  503 work: labelled, no card, no old or sample text, lists empty  ( Work is unavailable. The service did not answer. Nothing is shown until it answers again. [["work"],0,[],"","","AURORA is unavailable",1])
+PASS  503 decide: labelled, no card, no old or sample text, lists empty  ( Decide is unavailable. The service did not answer. Nothing is shown until it answers again. [["decide"],0,[],"","","AURORA is unavailable",1])
+PASS  503 ledger: labelled, no card, no old or sample text, lists empty  ( Work is unavailable. The service did not answer. Nothing is shown until it answers again. | Ledger is unavailable. The service did not answer. Nothing is shown until it answers again. [["work","ledger"],0,[],"","","AURORA is unavailable",1])
+PASS  503 plant "E0130 bridge (the leading build as it is)" goes red on stale card  (red: no notice,stale card,mockup list,claims nothing waits [33,"badge 1"])
+PASS  503 plant "keeps the old data" goes red on stale card  (red: no notice,stale card,mockup list,claims nothing waits [33,"Nothing waits on you"])
+PASS  503 plant "mockup lists not emptied" goes red on mockup list  (red: mockup list [0,"badge 1"])
+PASS  503 plant "status line left on" goes red on claims nothing waits  (red: claims nothing waits [0,""])
+PASS  503 plant "no read timeout" stays green (control)  (red: none [0,""])
+PASS  503 work: recovers with no reload to what the server holds  (1.9 s after the start command began)
+PASS  503 decide: recovers with no reload to what the server holds  (1.9 s after the start command began)
+PASS  503 ledger: recovers with no reload to what the server holds  (1.9 s after the start command began)
+PASS  503 work: shows a change made after recovery
+PASS  503 decide: shows a change made after recovery
+PASS  503 ledger: shows a change made after recovery
+## kill at 99 s
+PASS  kill work: notice after the first lost read  (9.1 s after the stop command returned, failed reads at notice: 1)
+PASS  kill decide: notice after the first lost read  (8.6 s after the stop command returned, failed reads at notice: 1)
+PASS  kill ledger: notice after the first lost read  (8.3 s after the stop command returned, failed reads at notice: 1)
+PASS  kill work: labelled, no card, no old or sample text, lists empty  ( Work is unavailable. The service did not answer. Nothing is shown until it answers again. [["work"],0,[],"","","AURORA is unavailable",1])
+PASS  kill decide: labelled, no card, no old or sample text, lists empty  ( Decide is unavailable. The service did not answer. Nothing is shown until it answers again. [["decide"],0,[],"","","AURORA is unavailable",1])
+PASS  kill ledger: labelled, no card, no old or sample text, lists empty  ( Work is unavailable. The service did not answer. Nothing is shown until it answers again. | Ledger is unavailable. The service did not answer. Nothing is shown until it answers again. [["work","ledger"],0,[],"","","AURORA is unavailable",1])
+PASS  kill plant "E0130 bridge (the leading build as it is)" goes red on stale card  (red: no notice,stale card,mockup list,claims nothing waits [39,"badge 1"])
+PASS  kill plant "keeps the old data" goes red on stale card  (red: no notice,stale card,mockup list,claims nothing waits [39,"Nothing waits on you"])
+PASS  kill plant "mockup lists not emptied" goes red on mockup list  (red: mockup list [0,"badge 1"])
+PASS  kill plant "status line left on" goes red on claims nothing waits  (red: claims nothing waits [0,""])
+PASS  kill plant "no read timeout" goes red on no notice  (red: no notice,stale card,mockup list,claims nothing waits [39,"badge 1"])
+PASS  kill: a question typed now is answered with a notice, not silence
+PASS  kill work: recovers with no reload to what the server holds  (3.5 s after the start command began)
+PASS  kill decide: recovers with no reload to what the server holds  (4.5 s after the start command began)
+PASS  kill ledger: recovers with no reload to what the server holds  (4.5 s after the start command began)
+PASS  kill work: shows a change made after recovery
+PASS  kill decide: shows a change made after recovery
+PASS  kill ledger: shows a change made after recovery
+## pause at 136 s
+PASS  pause work: notice after the first lost read  (10.0 s after the stop command returned, failed reads at notice: 1)
+PASS  pause decide: notice after the first lost read  (9.6 s after the stop command returned, failed reads at notice: 1)
+PASS  pause ledger: notice after the first lost read  (9.2 s after the stop command returned, failed reads at notice: 1)
+PASS  pause work: labelled, no card, no old or sample text, lists empty  ( Work is unavailable. The service did not answer. Nothing is shown until it answers again. [["work"],0,[],"","","AURORA is unavailable",1])
+PASS  pause decide: labelled, no card, no old or sample text, lists empty  ( Decide is unavailable. The service did not answer. Nothing is shown until it answers again. [["decide"],0,[],"","","AURORA is unavailable",1])
+PASS  pause ledger: labelled, no card, no old or sample text, lists empty  ( Work is unavailable. The service did not answer. Nothing is shown until it answers again. | Ledger is unavailable. The service did not answer. Nothing is shown until it answers again. [["work","ledger"],0,[],"","","AURORA is unavailable",1])
+PASS  pause plant "E0130 bridge (the leading build as it is)" goes red on stale card  (red: no notice,stale card,mockup list,claims nothing waits [46,"badge 1"])
+PASS  pause plant "keeps the old data" goes red on stale card  (red: no notice,stale card,mockup list,claims nothing waits [46,"Nothing waits on you"])
+PASS  pause plant "mockup lists not emptied" goes red on mockup list  (red: mockup list [0,"badge 1"])
+PASS  pause plant "status line left on" goes red on claims nothing waits  (red: claims nothing waits [0,""])
+PASS  pause plant "no read timeout" goes red on no notice  (red: no notice,stale card,mockup list,claims nothing waits [46,"badge 1"])
+PASS  pause: a question typed now is answered with a notice, not silence
+PASS  pause plant "sends into a silent service" goes red on silent ask
+PASS  pause work: recovers with no reload to what the server holds  (1.5 s after the start command began)
+PASS  pause decide: recovers with no reload to what the server holds  (1.5 s after the start command began)
+PASS  pause ledger: recovers with no reload to what the server holds  (1.5 s after the start command began)
+PASS  pause work: shows a change made after recovery
+PASS  pause decide: shows a change made after recovery
+PASS  pause ledger: shows a change made after recovery
+PASS  no question typed while unavailable became a job on the clean tab
+PASS  no page errors on the clean tabs
+outage_browser: 0 failed, 178 s
+outage_live: exit 0
+containers left: 0, volumes left: 0

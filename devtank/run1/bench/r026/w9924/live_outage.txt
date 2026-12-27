@@ -1,0 +1,90 @@
+## stack up at 129 s
+PASS  an admin's yes sets up the Buzz group: 200  (Set up the group Plant leads in Buzz with 4 members)
+PASS  the job waits to post in the group  ([200,{"said":"J1 is queued | waiting: D2: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | group messages: 0 | mails out: 0"}])
+PASS  the message read back from Buzz shows in Inbox  (1 chat, )
+PASS  brand: Inbox  (12 texts)
+PASS  seed: one reply approved  (D4)
+ Container r26c004o-buzz-1 Stopping 
+ Container r26c004o-buzz-1 Stopped 
+PASS  Buzz stopped: Inbox says the group chat cannot be read and drops the old message  (Inbox Stand-in mail and chat connector Waiting on you 0 Nothing waits on you Mail and chat 2 Stand-in mail, from Ola, 2026-12-27 07:28 Order 18 Where is the order? Reply Stand-in mail, from Kit, 2026-)
+PASS  Buzz stopped: mail still shows
+PASS  Buzz was still stopped after those checks  (exited)
+ Container r26c004o-postgres-1 Waiting 
+ Container r26c004o-redis-1 Waiting 
+ Container r26c004o-redis-1 Healthy 
+ Container r26c004o-postgres-1 Healthy 
+ Container r26c004o-buzz-1 Starting 
+ Container r26c004o-buzz-1 Started 
+PASS  Buzz back: the message returns
+ Container r26c004o-slice-1 Stopping 
+ Container r26c004o-slice-1 Stopped 
+FAIL  server stopped: inbox says so and shows no old rows  (Inbox Stand-in mail and chat connector Waiting on you 0 Nothing waits on you Mail and chat 2 Stand-in mail, from Ola, 2026-12-27 07:28 Order 18 Where is the order? Reply Stand-in mail, from Kit, 2026-)
+PASS  server still stopped after that check  (exited)
+ Container r26c004o-keycloak-1 Waiting 
+ Container r26c004o-livekit-1 Waiting 
+ Container r26c004o-postgres-1 Waiting 
+ Container r26c004o-model-1 Waiting 
+ Container r26c004o-redis-1 Waiting 
+ Container r26c004o-livekit-1 Healthy 
+ Container r26c004o-keycloak-1 Healthy 
+ Container r26c004o-contracts-1 Waiting 
+ Container r26c004o-redis-1 Healthy 
+ Container r26c004o-postgres-1 Healthy 
+ Container r26c004o-buzz-1 Waiting 
+ Container r26c004o-model-1 Healthy 
+ Container r26c004o-buzz-1 Healthy 
+ Container r26c004o-contracts-1 Healthy 
+ Container r26c004o-slice-1 Starting 
+ Container r26c004o-slice-1 Started 
+PASS  server back: inbox shows its saved row again
+ Container r26c004o-slice-1 Stopping 
+ Container r26c004o-slice-1 Stopped 
+FAIL  server stopped: calendar says so and shows no old rows  (Calendar Stand-in calendar. No invitations are sent. Title Starts Ends Add event 2026-12-29 09:00 to 2026-12-29 10:00 Kept event Remove)
+PASS  server still stopped after that check  (exited)
+ Container r26c004o-keycloak-1 Waiting 
+ Container r26c004o-postgres-1 Waiting 
+ Container r26c004o-redis-1 Waiting 
+ Container r26c004o-livekit-1 Waiting 
+ Container r26c004o-model-1 Waiting 
+ Container r26c004o-livekit-1 Healthy 
+ Container r26c004o-postgres-1 Healthy 
+ Container r26c004o-model-1 Healthy 
+ Container r26c004o-redis-1 Healthy 
+ Container r26c004o-buzz-1 Waiting 
+ Container r26c004o-buzz-1 Healthy 
+ Container r26c004o-keycloak-1 Healthy 
+ Container r26c004o-contracts-1 Waiting 
+ Container r26c004o-contracts-1 Healthy 
+ Container r26c004o-slice-1 Starting 
+ Container r26c004o-slice-1 Started 
+PASS  server back: calendar shows its saved row again
+ Container r26c004o-slice-1 Stopping 
+ Container r26c004o-slice-1 Stopped 
+FAIL  server stopped: files says so and shows no old rows  (Files Stand-in file service (AgentVerse is not running here) Top folder of this desktop New folder name Make folder Upload a file kept.txt 4 bytes 2026-12-27 07:29 Delete)
+PASS  server still stopped after that check  (exited)
+ Container r26c004o-keycloak-1 Waiting 
+ Container r26c004o-postgres-1 Waiting 
+ Container r26c004o-redis-1 Waiting 
+ Container r26c004o-livekit-1 Waiting 
+ Container r26c004o-model-1 Waiting 
+ Container r26c004o-redis-1 Healthy 
+ Container r26c004o-livekit-1 Healthy 
+ Container r26c004o-model-1 Healthy 
+ Container r26c004o-keycloak-1 Healthy 
+ Container r26c004o-contracts-1 Waiting 
+ Container r26c004o-postgres-1 Healthy 
+ Container r26c004o-buzz-1 Waiting 
+ Container r26c004o-contracts-1 Healthy 
+ Container r26c004o-buzz-1 Healthy 
+ Container r26c004o-slice-1 Starting 
+ Container r26c004o-slice-1 Started 
+PASS  server back: files shows its saved row again
+FAIL  the run finished  (Error: page.evaluate: TypeError: Failed to fetch     at eval (eval at evaluate (:311:30), <anonymous>:1:31)     at UtilityScript.evaluate (<anonymous>:313:16)     at UtilityScript.<anonymous> (<anonym)
+FAIL  no page errors or console errors  (TypeError: Failed to fetch | TypeError: Failed to fetch)
+PASS  no outside requests
+comms browser: 21 checks, 5 failed
+slice-1  | second person for access changes: off
+slice-1  | second person for access changes: off
+slice-1  | second person for access changes: off
+## done at 325 s, exit 1
+containers left: 0, volumes left: 0

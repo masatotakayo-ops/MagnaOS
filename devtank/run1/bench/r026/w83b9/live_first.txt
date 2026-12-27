@@ -1,0 +1,30 @@
+## stack up at 49 s
+join_live: 9 passed, 0 failed
+## real LiveKit joins made at 135 s
+PASS  a hold made by Ask shows in Inbox under the id Decide has  (D2 ["decide:D2"])
+PASS  approved in Decide, it leaves Inbox and the send takes its place, with no reload  (["decide:D3"])
+PASS  the approved post shows as a Buzz row and no hold is left  (["buzz:32ad0543066393944d735b69dfc83ed3e8a4800c51066fe7a3da6f42221b5a91"])
+PASS  an answered question shows in Inbox, rows equal the read  (["ask:J2","buzz:32ad0543066393944d735b69dfc83ed3e8a4800c51066fe7a3da6f42221b5a91"])
+PASS  Calendar rows are the Ledger joins of this desktop (real LiveKit joins)  (plant-standup-1798355722 plant-standup-1798355722)
+PASS  Files lists the folders on the server  (["folder:line3"])
+PASS  a folder opens; the hidden file and the dangling link are not listed  (["folder:line3/a.csv"])
+PASS  a file written after the window opened appears with no reload  (["folder:line3/a.csv","folder:line3/later.csv"])
+PASS  no mockup sample on the three screens
+PASS  Inter 500 and 600 and DM Mono only  (Inter 600, Inter 500, DM Mono 400)
+PASS  no em dash and no slash in the screens
+FAIL  no sideways overflow at 390 by 844  (calendar 175 in 172, files 181 in 172)
+PASS  no console errors and no outside request
+PASS  service gone: the window says so and keeps no row  (Inbox The service cannot be reached.)
+PASS  service back: the rows return
+PASS  lena: a path out of the folder is refused with its reason  (409 path must be relative and inside the project)
+PASS  lena: the finance desktop is refused with its reason  (403 no such desktop)
+PASS  an unknown screen is 404  (404)
+PASS  no sign-in: 401  (401 {"error": "not signed in"})
+FAIL  pete on finance sees one join of his own and no plant row  (Set up the group Finance leads in Buzz with 4 members | finance-standup-1798355722)
+PASS  the jobs made here are the only jobs: screen reads start none
+PASS  PLANT windows left on the mockup: samples show, so the sample check would be red  (oven 2)
+PASS  PLANT window drawn once: a new file does not show, so the reread check would be red  (["folder:line3"])
+screens3: 2 failed
+## screens checked at 301 s
+screens3: exit 1
+containers left: 0

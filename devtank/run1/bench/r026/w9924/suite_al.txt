@@ -1,0 +1,15 @@
+E           AssertionError: decide
+E           assert '# Implementa...s stand-in.\n' == '# Implementa...s stand-in.\n'
+E             
+E             Skipping 3275 identical leading characters in diff, use -v to show
+E             Skipping 783 identical trailing characters in diff, use -v to show
+E             - core.py` 879 lines, `
+E             ?           ^^
+E             + core.py` 883 lines, `
+E             ?           ^^
+
+tests/test_designs.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_designs.py::test_every_named_part_has_a_checked_design - As...
+FAILED tests/test_designs.py::test_the_generator_reproduces_the_designs - Ass...
+2 failed, 399 passed, 10 skipped in 368.81s (0:06:08)

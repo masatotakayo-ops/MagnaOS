@@ -155,3 +155,4 @@
 - 2026-12-27 07:06  leading master set to E0130 by the orchestrator
 - 2026-12-27 07:11  round 25 settled: +5 accepted, 1 rejected, 1 retired, score 56.2
 - 2026-12-27 07:11  round 26 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-27 09:16  round 26 collected: 6 candidates pending, 0 cells silent

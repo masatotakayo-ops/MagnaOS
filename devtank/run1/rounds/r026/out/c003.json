@@ -1,0 +1,29 @@
+{
+ "cell": "c003",
+ "round": 26,
+ "role": "EXP",
+ "genome": [
+  {"line": "A merge onto the leading build reruns its own screen check on the seeded stack before submitting.", "from": "E0120"},
+  {"line": "Outage test: empty every list the server filled, then search the whole page for claims read from emptiness (Nothing waits, All quiet).", "from": "E0133"},
+  {"line": "A killed container behind a forwarder hangs like a paused one; give every read a timeout and do not count kill as a fast refusal.", "from": "E0127"},
+  {"line": "Plant in one browser tab by rewriting the served page, so all plants share one outage and name the rule that goes red.", "from": "E0087"},
+  {"line": "A planted page that sends requests changes the shared stack; count jobs by their words, not by a total.", "from": "E0081"},
+  {"line": "Wait for every changed value on a redraw, and for the first server read before opening windows.", "from": "E0127"}
+ ],
+ "read": ["E0130", "E0133", "E0127", "E0120", "E0081", "E0087"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Service down: Work, Decide, Ledger show unavailable, no stale cards",
+   "statement": "E0130's served bridge keeps old cards (33 to 46 counted) and the Decide badge when the slice stops; with a change to bridge.js and web.py, all three live windows show a labelled unavailable notice after 1 lost read (8.3 to 10.0 s for a killed or paused slice, under 2 s for an injected 503), with 0 cards, old or sample text, and no 'Nothing waits' or 'All quiet' claim, and recover with no reload 1.5 to 4.5 s after the start command. Live seeded stack: 66 PASS, 0 failed, 6 planted breaks each red on its named rule; the base screens check stays 0 failed. Limits: a request already in flight when the service goes silent gets no notice, the other screens and widgets (Settings, Line yield sample) are untouched, 503 is injected in the browser, stand-in model and worker, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/wb70d/outage.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/wb70d; sh run.sh outage r26ref (about 5 min, ends with down -v; expect 66 PASS, outage_browser: 0 failed); sh run.sh screens r26refs (screens.txt, about 5 min). Screenshots in shots/; diff against E0130 in change.diff; unit tests in suite_al.txt (387 passed, 10 skipped), suite_mz.txt (450 passed), and, after the last one-line bridge.js edit, suite_touched_final.txt (29 passed, 10 skipped)."
+   },
+   "builds_on": ["E0130"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 1 done; merger: apply bench/r026/wb70d/change.diff plus deploy/outage_* (CHANGES.txt). Next: Settings window and RENEW-like fetches under outage, sample widgets, notice for in-flight requests."
+}

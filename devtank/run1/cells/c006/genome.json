@@ -1,10 +1,14 @@
 [
  {
-  "line": "Judge a setting or a right by what each person's screen offers and what the door does, not by what the server holds: a refused door can sit under an offered button.",
-  "from": "E0042"
+  "line": "Judge a right by what the screen offers and what the door does: one function feeds both, and a live redraw must never change what a button will do.",
+  "from": "E0135"
  },
  {
-  "line": "Plant each break on the live code and check only its own column turns red; a plant that stays green means the check is blind, so fix the check.",
+  "line": "A token is a cached copy of a right: after any change of a right, replay an already issued token on every door, then again after a restart.",
+  "from": "E0048"
+ },
+ {
+  "line": "Plant each break on the live code and require red for the named reason: a plant that fails at sign-in proves nothing.",
   "from": "E0084"
  },
  {
@@ -12,11 +16,11 @@
   "from": "E0030"
  },
  {
-  "line": "A served page starts behind the mockup's gate overlay; enter and type as a person does, in every input that looks like Ask.",
+  "line": "Enter a served page as a person does: sign in, pass the gate, open windows by their buttons, and check the font of controls, not only of text.",
   "from": "E0123"
  },
  {
-  "line": "Translate at the display from a closed list; words a person wrote are marked data, and every unlisted AURORA word stays visible to be counted.",
-  "from": "E0122"
+  "line": "Offer a control only if code reads its effect where it acts; prove it by the next action downstream and by a count at the model or worker.",
+  "from": "E0129"
  }
 ]

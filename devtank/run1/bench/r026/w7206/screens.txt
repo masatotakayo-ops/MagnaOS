@@ -1,0 +1,23 @@
+## stack up after 43 s
+PASS  an admin sees the group set-up in Decide  (["Set up the group Plant leads in Buzz with 4 members"])
+PASS  the admin yes empties Decide, no errors on that page
+PASS  empty stack: the three screens hold no sample data
+PASS  Ask by command bar makes a queued job with one hold  (["queued",1])
+PASS  after 45 s a queued job is shown waiting, not Done  (waiting 1 job on this desktop Ledger Waiting on you 1 J1 Waiting on you Chase the delayed shipment in line3_shipment.json with SolderCo and t
+PASS  after 45 s the Decide count is the server count, no sample decision added  (1)
+PASS  plant caught: sample spend screen left in place
+PASS  plant caught: Decide not loaded from the server
+PASS  plant caught: a queued job painted Done
+PASS  plant caught: the mockup sample decision let in
+PASS  after a reload Decide shows the hold the server holds  (D2)
+PASS  approving the start brings the send to Decide  (["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested."])
+PASS  approving the send ends the job: server done, screen Done  (done done)
+PASS  a question is a job in Work with the marked words and the model answer  (STAND-IN: no model ran. Prompt 8bfc1ea8389e received. Asked for stand-in.)
+PASS  Ledger shows the server entries, head, spend, and the marked job  (34 34 19418219ef71c084 34)
+PASS  the three screens hold no sample data after use
+PASS  no em dash or copy slash on the three screens
+PASS  no page errors or console errors
+PASS  no request to an outside host
+screens_check: 0 failed
+## done after 212 s, exit 0
+containers left: 0, volumes left: 0

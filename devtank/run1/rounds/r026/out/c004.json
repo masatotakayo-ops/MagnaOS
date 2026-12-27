@@ -1,0 +1,30 @@
+{
+ "cell": "c004",
+ "round": 26,
+ "role": "EXP",
+ "genome": [
+  {"line": "Name the expected codes first (401, 403, 409) and assert each, the outage too.", "from": "E0133"},
+  {"line": "Stop the outside service with docker stop, check, assert still exited, then start it. A stopped server can hang a fetch, not refuse it: give every screen read a timeout.", "from": "E0070"},
+  {"line": "Test a restart by reading each kind of saved state back through its own lookup.", "from": "E0114"},
+  {"line": "No published port: put a loopback forwarder in the browser script to the container address.", "from": "E0120"},
+  {"line": "On a loaded machine split live runs into fresh-stack phases, each ending in down -v.", "from": "E0097"},
+  {"line": "Test a yes and a no on the served Decide window and read the downstream state after each.", "from": "E0133"},
+  {"line": "Copy trees into new mktemp directories and keep output files under new names; never delete or rename to make room.", "from": "E0132"}
+ ],
+ "read": ["E0130", "E0131", "E0135"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Inbox, Calendar, Files served live; yes and no change effects",
+   "statement": "On a copy of E0130, the three mockup-data windows now read only /comms (holds and Buzz group messages real; mail connector, calendar, and AgentVerse file service are named stand-ins that start empty), and a reply, an event removal, and a file delete each wait in Decide, where Reject changes nothing and Approve does the effect: live Chromium 45 of 45 checks, 14 new unit tests, suite 851 passed and 10 skipped (two halves, after regenerating 5 design docs). Failure found: with the server container stopped, all 3 windows kept old rows for 30 s with no notice; a request timeout was added after the 45-check run and was NOT re-run live, so the outage repair is unproven.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/w9924/live_comms.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/w9924; T=$(mktemp -d); cp -r master $T/a; sh $T/a/deploy/comms_live.sh r26ref use (about 3 to 7 min, ends with down -v of its own project). No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_comms.py (suite_al.txt shows the 2 design-doc failures, suite_designs.txt their pass, suite_mz.txt 450 passed). Outage failure before the timeout: live_outage.txt (16 PASS; the same script with 'outage' as second argument). Change: change.diff."
+   },
+   "builds_on": ["E0130"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r026/w9924/change.diff, then run 'comms_live.sh <p> outage' (timeout fix unrun; planted breaks in plants.py unrun, both blocked by auto mode). bridge.js reads have no timeout either (untested)."
+}

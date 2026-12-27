@@ -1,0 +1,8 @@
+RED   sample row from a source that is off: 2 failed, 4 passed in 0.42s
+RED   off source without a reason: 3 failed, 3 passed in 0.39s
+RED   Inbox keeps its own copy of holds: 1 failed, 5 passed in 0.52s
+RED   a read writes to the Ledger: 1 failed, 5 passed in 0.59s
+RED   Files skips the path rule: 1 failed, 5 passed in 0.56s
+RED   Files takes any asked path: 1 failed, 5 passed in 0.54s
+unbroken: exit 0, 6 passed in 0.51s
+6 of 6 plants caught

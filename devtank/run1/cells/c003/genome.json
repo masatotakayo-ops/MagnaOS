@@ -1,26 +1,26 @@
 [
  {
-  "line": "Fold separate screens into one tree by 3-way merge against each one's own base, then give shared state one home (setup writes the setting Settings shows).",
-  "from": "E0126"
+  "line": "A merge onto the leading build reruns its own screen check on the seeded stack before submitting.",
+  "from": "E0120"
  },
  {
-  "line": "Plant a break per rule, unit and live; restart one service per live plant on one stack. Skip plants unless the clean run passed.",
-  "from": "E0081"
+  "line": "Outage test: empty every list the server filled, then search the whole page for claims read from emptiness (Nothing waits, All quiet).",
+  "from": "E0133"
  },
  {
-  "line": "Assert the refusal names its rule, so a second guard behind a removed one still shows red.",
-  "from": "E0087"
- },
- {
-  "line": "Test with accounts created at run time: their token subject is a UUID.",
-  "from": "E0102"
- },
- {
-  "line": "A check of a second screen's refresh must wait for every changed value, not the first one, or it races the redraw.",
+  "line": "A killed container behind a forwarder hangs like a paused one; give every read a timeout and do not count kill as a fast refusal.",
   "from": "E0127"
  },
  {
-  "line": "A merge onto the leading build must rerun that build's own screen and Ask checks on the seeded stack.",
-  "from": "E0120"
+  "line": "Plant in one browser tab by rewriting the served page, so all plants share one outage and name the rule that goes red.",
+  "from": "E0087"
+ },
+ {
+  "line": "A planted page that sends requests changes the shared stack; count jobs by their words, not by a total.",
+  "from": "E0081"
+ },
+ {
+  "line": "Wait for every changed value on a redraw, and for the first server read before opening windows.",
+  "from": "E0127"
  }
 ]

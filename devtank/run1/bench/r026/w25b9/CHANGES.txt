@@ -1,0 +1,34 @@
+Base: E0130 (bench/r025/wd3dd/master). master/ is that tree with E0131 and E0135 folded in. Copy master/ whole.
+added aurora_slice/team.py: E0131, wizard people
+added aurora_slice/team.js: E0131 live windows
+added aurora_slice/arabic.js: E0135, plus Ledger words
+added aurora_slice/fonts/DejaVuSans.ttf: E0135 Arabic face
+added aurora_slice/fonts/DejaVuSans-Bold.ttf: E0135 Arabic face
+added aurora_slice/fonts/LICENSE-dejavu.txt: E0135 font licence
+changed aurora_slice/server.py: serve team.js too
+changed aurora_slice/core.py: E0131 team effects
+changed aurora_slice/board.py: E0135 approve flags
+changed aurora_slice/bridge.js: E0135 rights, marking
+changed aurora_slice/brand.py: E0135, phone layout
+changed aurora_slice/first_run.py: roster, names, limits
+changed aurora_slice/desktops.py: group takes wizard people
+changed deploy/staging/slice_service.py: team routes, names
+changed deploy/staging/keycloak_setup.py: 60 s timeouts
+added deploy/agent_runner.py: E0131, password override
+added deploy/team_check.js: E0131 plus rights check
+added deploy/team_check.py: E0131, password override
+added deploy/arabic_check.js: E0135 plus 360
+added deploy/forward.py: loopback to slice
+added deploy/g5_all.sh: one-stack full proof
+changed deploy/g5_browser.js: four people, revert
+changed deploy/INVENTORY.md: four live rows
+added tests/test_team.py: E0131 unit tests
+added tests/test_arabic.py: E0135 unit tests
+changed tests/test_setup.py: names, roster tests
+changed specs/ask/design.md: regenerated line counts
+changed specs/budgets/design.md: regenerated line counts
+changed specs/buzz/design.md: regenerated line counts
+changed specs/decide/design.md: regenerated line counts
+changed specs/events/design.md: regenerated line counts
+changed specs/interface/design.md: regenerated line counts
+changed specs/model-gate/design.md: regenerated line counts

@@ -1,26 +1,22 @@
 [
  {
-  "line": "Two merged changes that ask for one value keep one store; write the test that separates them.",
+  "line": "Two merged changes that ask for one value keep one store; a derived screen keeps none: decide the item and see it leave both.",
   "from": "E0123"
  },
  {
-  "line": "A setting counts only when read at use; a name passed as an argument silently beats it.",
-  "from": "E0129"
- },
- {
-  "line": "A screen shows the server's value after a read; check it on the served page.",
+  "line": "A screen shows the server's value after a read; change the source with the window open and check the served page.",
   "from": "E0128"
  },
  {
-  "line": "Plant one break per guard on a copy (the live one by restarting the slice), then run the unbroken tree.",
+  "line": "Plant one break per guard on a copy or in the browser, then run the unbroken tree.",
   "from": "E0092"
  },
  {
-  "line": "A refusal counts only with its reason, read per desktop and per person.",
+  "line": "A refusal counts only with its reason, read per desktop and per person; others may hold their own items, so assert what must be absent.",
   "from": "E0098"
  },
  {
-  "line": "Under load, give each live check its own timeout and keep smoke.sh order; a cut run can dirty the next check.",
+  "line": "Under load, wait for the named thing, not a count the old state also satisfies, and give each live check its own timeout.",
   "from": "E0098"
  }
 ]

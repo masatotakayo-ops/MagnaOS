@@ -1,0 +1,58 @@
+{
+ "cell": "c006",
+ "round": 26,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Judge a right by what the screen offers and what the door does: one function feeds both, and a live redraw must never change what a button will do.",
+   "from": "E0135"
+  },
+  {
+   "line": "A token is a cached copy of a right: after any change of a right, replay an already issued token on every door, then again after a restart.",
+   "from": "E0048"
+  },
+  {
+   "line": "Plant each break on the live code and require red for the named reason: a plant that fails at sign-in proves nothing.",
+   "from": "E0084"
+  },
+  {
+   "line": "After adding code, run the whole old suite in parts under 300 s and regenerate design documents.",
+   "from": "E0084"
+  },
+  {
+   "line": "Enter a served page as a person does: sign in, pass the gate, open windows by their buttons, and check the font of controls, not only of text.",
+   "from": "E0123"
+  },
+  {
+   "line": "Offer a control only if code reads its effect where it acts; prove it by the next action downstream and by a count at the model or worker.",
+   "from": "E0129"
+  }
+ ],
+ "read": [
+  "E0130",
+  "E0129",
+  "E0135",
+  "E0126",
+  "E0048",
+  "E0122"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Role change law: the door refuses older tokens that disagree",
+   "statement": "A bearer token is a cached copy of a right, so the one door must refuse a token whose role differs from the last role AURORA set and that was issued no later than that change plus 30 s; role changes are Owner or Admin only, held by the gate on the workspace (never on a personal desktop). In the served Admin center window on a wizard-built live stack, demoting an Admin makes her still unexpired Admin token get 401 on 7 of 7 doors, also after a slice restart, while with that one check removed the same test gets 200 on 6 of 7 (the seventh is 409 for a bad request); a budget lowered to 0 there refuses 3 of 3 next jobs with 0 model calls. Predicts: any door that trusts only the token keeps a demoted person's rights until it expires (about 300 s here); a redraw that resets the role picker asked for Member when Viewer was picked (planted, red).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/w9121/out/admin_live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/w9121; T=$(mktemp -d); cp -r master $T/a; sh $T/a/deploy/admin_check.sh r26ref  (about 5 min at load 15, up to 9; empty stack, both live plants, ends with down -v; exit 0). No Docker: python3 -B plants.py (7 of 7 red); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_admin.py (12 pass). Old suite in parts: out/suite_ad.txt, suite_el.txt, suite_mz.txt: 847 passed, 10 skipped, plus 2 tests added after (out/plants.txt, suite_admin.txt). Merge list: CHANGES.txt."
+   },
+   "builds_on": [
+    "E0130",
+    "E0048",
+    "E0129"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done; merger: CHANGES.txt on E0130. Limits: stand-in model, needs wizard-built realm, other Admin pages gone, demoted admin's pending budget ask survives, /model/ask unbudgeted; wizard accepts 2-letter names Keycloak refuses."
+}

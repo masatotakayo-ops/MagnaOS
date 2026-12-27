@@ -1,0 +1,1850 @@
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/arabic.js master/aurora_slice/arabic.js
+--- ../../r025/wd3dd/master/aurora_slice/arabic.js	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/arabic.js	2026-12-27 08:21:53.402545061 +0000
+@@ -0,0 +1,104 @@
++/* English and Arabic, one translator, at the display. The server and the Ledger keep English.
++   The law: the page shows (a) text a person or an agent wrote, marked data-user and never translated, or
++   (b) AURORA's own words, looked up in the closed lists below. A word of AURORA's that is in neither list
++   stays in English on screen, where the check counts it. Switching back restores the exact English text.
++   One switch: the button in the top bar and on the sign-in page; the choice is kept in this browser. */
++(function(){
++ const D={
++  /* sign-in */
++  'Sign in to AURORA':'تسجيل الدخول إلى AURORA','User name':'اسم المستخدم','Password':'كلمة المرور','Sign in':'دخول',
++  'sign-in refused: the user name or password is wrong':'رُفض الدخول: اسم المستخدم أو كلمة المرور غير صحيحة',
++  'sign-in refused: the sign-in has ended, sign in again':'رُفض الدخول: انتهت الجلسة، سجّل الدخول من جديد',
++  /* the welcome gate */
++  'Human Ambition':'طموح الإنسان','AI Amplified':'يضاعفه الذكاء الاصطناعي','Your intelligence, at home and at work. A complete AI operating system where your apps, agents, and data live together, run on your own ground, and wake each day under the skies you call home.':'ذكاؤك في البيت والعمل. نظام تشغيل ذكي متكامل تعيش فيه تطبيقاتك ووكلاؤك وبياناتك معاً، وتعمل على أرضك، وتستيقظ كل يوم تحت سماء بلدك.',
++  'Enter AURORA OS':'ادخل إلى AURORA OS','or sign in with your organization':'أو سجّل الدخول بحساب مؤسستك','Continue with Microsoft':'المتابعة عبر Microsoft','Continue with Google':'المتابعة عبر Google','Sign in with email':'الدخول بالبريد','Use a passkey':'استخدم مفتاح مرور',
++  'Single sign-on is managed by your organization,':'الدخول الموحد تديره مؤسستك،','Sign in to a different organization':'الدخول إلى مؤسسة أخرى',
++  /* top bar and dock */
++  'Search or ask':'ابحث أو اسأل','Desktop: Plant. Switch':'سطح المكتب: Plant. تبديل','Switch desktop':'تبديل سطح المكتب','Search and commands':'البحث والأوامر',
++  'Pro mode, switch to Simple':'الوضع الاحترافي، انتقل إلى البسيط','Simple mode, switch to Pro':'الوضع البسيط، انتقل إلى الاحترافي','Time of day':'وقت اليوم','Time of day: Follow the clock':'وقت اليوم: اتبع الساعة',
++  'Follow the clock':'اتبع الساعة','Dawn':'الفجر','Day':'النهار','Dusk':'الغسق','Night':'الليل','Add a widget':'إضافة أداة','Widgets':'الأدوات','Notifications':'الإشعارات','Clear all':'مسح الكل',
++  'Sound on':'الصوت يعمل','Sound off':'الصوت متوقف','Log off':'تسجيل الخروج','Command bar':'شريط الأوامر','Ask AURORA':'اسأل AURORA','App Store':'متجر التطبيقات','Settings':'الإعدادات','Dock':'شريط التطبيقات',
++  /* Ask panel */
++  'AURORA Assistant':'مساعد AURORA','Ask AURORA anything':'اسأل AURORA عن أي شيء','All quiet':'كل شيء هادئ','Live':'مباشر','On my screen':'على شاشتي','Teach':'علّم','Chat':'المحادثة','Chat settings':'إعدادات المحادثة',
++  'Minimise chat':'تصغير المحادثة','Open Live':'فتح المباشر','Open Decide':'فتح القرارات','Add a file':'إضافة ملف','Teach AURORA a task':'علّم AURORA مهمة','Teach AURORA a task by doing it':'علّم AURORA مهمة بتنفيذها أمامه','Dictate':'إملاء','Send':'إرسال',
++  'Pick how AURORA works on your screen':'اختر كيف يعمل AURORA على شاشتك',
++  /* window frame and side list */
++  'AURORA':'AURORA','Now':'الآن','List':'قائمة','Board':'لوحة','Show as':'طريقة العرض','Minimise':'تصغير','Maximise':'تكبير','Close':'إغلاق',
++  'Main':'الرئيسية','Ask':'اسأل','Inbox':'الوارد','Decide':'القرارات','Artifacts':'المخرجات','People':'الأشخاص','Agents':'الوكلاء','Groups':'المجموعات','Meetings':'الاجتماعات','Calendar':'التقويم','Activity':'النشاط',
++  'Scheduled':'المجدولة','Done':'المنجزة','Improved':'التحسينات','Desktop':'سطح المكتب','Projects':'المشاريع','Files':'الملفات','Teach a task':'علّم مهمة',
++  /* Work */
++  'Work':'العمل','Every job on this desktop':'كل المهام على سطح المكتب هذا','job on this desktop':'مهمة على سطح المكتب هذا','jobs on this desktop':'مهام على سطح المكتب هذا','Ledger':'السجل','Nothing here':'لا شيء هنا',
++  'Queued':'في الانتظار','Waiting':'بانتظار قرار','Waiting on you':'بانتظارك','Running':'قيد التنفيذ','Held':'موقوفة','Replan':'إعادة تخطيط','Failed':'فشلت','Cancelled':'أُلغيت',
++  'Waits for a decision.':'بانتظار قرار.','Asked by':'بطلب من','of':'من','Asking the model.':'جارٍ سؤال النموذج.','Replan: the checker could not confirm the result.':'إعادة تخطيط: لم يتمكن المدقق من تأكيد النتيجة.','source facts present: True':'حقائق المصدر موجودة: نعم',
++  /* Decide */
++  'Everything waiting on you':'كل ما ينتظرك','Approve':'موافقة','Reject':'رفض','Refuse only.':'الرفض فقط.','Decided':'تم البت فيها','Nothing waits on you':'لا شيء ينتظرك','Nothing decided yet':'لم يُبت في شيء بعد',
++  'Waiting on others':'بانتظار غيرك','Only the asker or an admin can decide this.':'لا يبت في هذا إلا صاحب الطلب أو مسؤول.',', job':'، المهمة',', owner':'، صاحب الطلب','by':'بواسطة',
++  'approved':'تمت الموافقة','denied':'رُفض','Start the worker:':'بدء العامل:','Worker asks:':'العامل يطلب:','The worker wants to use:':'العامل يريد استخدام:',
++  /* Ledger */
++  'Spend and the signed record':'الإنفاق والسجل الموقّع','spent':'أُنفقت','No desktop budget is set.':'لا توجد ميزانية محددة لسطح المكتب.','Every signature verifies.':'كل التواقيع سليمة.','The signed record does not verify.':'السجل الموقّع غير سليم.',
++  'No desktop budget is set. Every signature verifies.':'لا توجد ميزانية محددة لسطح المكتب. كل التواقيع سليمة.','Desktop budget':'ميزانية سطح المكتب','. Every signature verifies.':'. كل التواقيع سليمة.',
++  'Spend by job':'الإنفاق حسب المهمة','No jobs yet':'لا مهام بعد','Signed entries, newest first':'القيود الموقّعة، الأحدث أولاً','Head':'رأس السلسلة','stands in':'بديل مؤقت','run':'تشغيل','post':'نشر',
++  'approve.refused':'رفض الموافقة','Reading from the service.':'جارٍ القراءة من الخدمة.','The service cannot be reached.':'تعذر الوصول إلى الخدمة.','The service cannot be reached. Showing the last answer.':'تعذر الوصول إلى الخدمة. تُعرض آخر إجابة.',
++  'needs you':'بحاجة إليك','AURORA refused':'رفض AURORA','Budget set':'حُددت الميزانية',
++  /* the Ask window */
++  'Ask anything about the plant. Your team works in the Fabline workspace and answers here, with the evidence it used.':'اسأل عن أي شيء يخص المصنع. يعمل فريقك في مساحة عمل Fabline ويجيب هنا مع الأدلة التي استخدمها.',
++  'Why did Line 3 yield drop?':'لماذا انخفض إنتاج الخط 3؟','Write the weekly plant report':'اكتب تقرير المصنع الأسبوعي','Find a second solder paste supplier':'ابحث عن مورّد ثانٍ لمعجون اللحام','What changed on Line 2 this week?':'ما الذي تغير في الخط 2 هذا الأسبوع؟',
++  'Ask your team for anything':'اطلب من فريقك أي شيء','Ask your team':'اطلب من فريقك','Model':'النموذج','Project':'المشروع','No project':'بلا مشروع','Engine':'المحرك','Simple chat':'محادثة بسيطة','MCP and skills':'بروتوكول الأدوات والمهارات','Conversations':'المحادثات'
++ };
++ /* Ledger entry types: a closed list (aurora_contracts/data/events.json). */
++ Object.assign(D,{'admin.action':'إجراء إداري','airgap.off':'إيقاف العزل','airgap.on':'تشغيل العزل','artifact.created':'إنشاء مخرج','budget.warn':'تنبيه ميزانية','calendar.book':'حجز موعد','company.renamed':'تغيير اسم المؤسسة',
++  'decision.done':'تم القرار','decision.needed':'مطلوب قرار','engine.connected':'ربط محرك','group.created':'إنشاء مجموعة','huddle.end':'انتهاء لقاء','huddle.start':'بدء لقاء','inbox.reply':'رد في الوارد',
++  'job.cancelled':'إلغاء مهمة','job.created':'إنشاء مهمة','job.failed':'فشل مهمة','meeting.end':'انتهاء اجتماع','meeting.join':'دخول اجتماع','meeting.notetaker':'مدوّن الاجتماع','message.post':'نشر رسالة','policy.block':'منع بالسياسة',
++  'reaction.add':'إضافة تفاعل','record.blocked':'منع التسجيل','record.discard':'حذف التسجيل','record.mic':'ميكروفون التسجيل','record.start':'بدء التسجيل','record.step':'خطوة مسجلة','record.stop':'إيقاف التسجيل',
++  'setting.changed':'تغيير إعداد','setup.done':'اكتمل الإعداد','store.installed':'تثبيت من المتجر','verify.fail':'فشل التحقق','verify.pass':'نجح التحقق','window.resize':'تغيير حجم نافذة','work.started':'بدء العمل',
++  'worker.click':'نقرة العامل','worker.done':'أنهى العامل','worker.handback':'أعاد العامل المهمة','worker.held':'أُوقف العامل','worker.released':'أُطلق العامل','worker.started':'بدأ العامل','worker.step':'خطوة العامل','worker.takeover':'تولى شخص المهمة',
++  'workflow.created':'إنشاء سير عمل','workflow.run':'تشغيل سير عمل','workflow.scheduled':'جدولة سير عمل','workspace.mode':'وضع مساحة العمل','workspace.switch':'تبديل مساحة العمل'});
++ /* Ledger words for the group and meeting acts */
++ Object.assign(D,{'agent invited':'دُعي الوكيل','started':'بدأ','answered':'أجاب','asked':'سُئل','add_member':'إضافة عضو','create_group':'إنشاء المجموعة','setup_group':'إعداد المجموعة','restored':'استُعيد','finished':'اكتمل'});
++ const MON={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};
++ const DAY={Sun:'الأحد',Mon:'الاثنين',Tue:'الثلاثاء',Wed:'الأربعاء',Thu:'الخميس',Fri:'الجمعة',Sat:'السبت'};
++ const P=[ /* sentences with a number, an id, or a name inside; the inside part is kept as it is */
++  [/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(\s+)(\d\d:\d\d)$/,m=>DAY[m[1]]+' '+m[2]+' '+MON[m[3]]+m[4]+m[5]],
++  [/^(.+) asks to post in (.+)$/,m=>'يطلب '+m[1]+' النشر في '+m[2]],
++  [/^Make the private group (.+) in Buzz with (\d+) members$/,m=>'إنشاء المجموعة الخاصة '+m[1]+' في Buzz بعدد أعضاء '+m[2]],
++  [/^Set up the group (.+) in Buzz with (\d+) members$/,m=>'إعداد المجموعة '+m[1]+' في Buzz بعدد أعضاء '+m[2]],
++  [/^Send to (.+):$/,m=>'إرسال إلى '+m[1]+':'],
++  [/^(\d+) new message\(s\) in (.+)$/,m=>'رسائل جديدة: '+m[1]+' في '+m[2]],
++  [/^approved digest (\w+), matching message\(s\) (\d+)$/,m=>'البصمة المعتمدة '+m[1]+'، الرسائل المطابقة '+m[2]],
++  [/^(\S+) is close to its budget\.$/,m=>m[1]+' تقترب من حد ميزانيتها.'],
++  [/^Budget at (\d+) percent$/,m=>'بلغت الميزانية '+m[1]+' بالمئة'],
++  [/^\$([\d.,]+) of \$([\d.,]+) today$/,m=>'$'+m[1]+' من $'+m[2]+' اليوم'],
++  [/^(approve|deny) refused: ([\s\S]+)$/,m=>(m[1]==='approve'?'رُفضت الموافقة: ':'رُفض الرفض: ')+(m[2]==='this person may not approve it'?'لا يحق لهذا الشخص أن يوافق':m[2]==='this person may not decide it'?'لا يحق لهذا الشخص أن يبت':m[2])],
++  [/^(\d+) needs? you$/,m=>'بانتظارك: '+m[1]],
++  [/^AURORA answered (\S+)$/,m=>'أجاب AURORA على '+m[1]]
++ ];
++ const KEY='aurora.lang', ATTRS=['placeholder','aria-label','title','data-tip'];
++ const SKIP='[data-user],script,style,textarea,[contenteditable="true"],[data-langswitch]';
++ let lang='en'; try{ lang=localStorage.getItem(KEY)==='ar'?'ar':'en'; }catch(e){}
++ const look=s=>{ const t=s.replace(/\s+/g,' ').trim(); if(!t) return null;
++  let r=Object.prototype.hasOwnProperty.call(D,t)?D[t]:null;
++  if(r==null) for(const [re,fn] of P){ const m=s.trim().match(re); if(m){ r=fn(m); break; } }
++  return r==null?null:s.replace(s.trim(),()=>r); };
++ function text(n){ const e=n.parentElement; if(!e||e.closest(SKIP)) return;
++  if(lang==='ar'){ if(n.nodeValue===n.__ar) return; const r=look(n.nodeValue); if(r!=null&&r!==n.nodeValue){ n.__en=n.nodeValue; n.__ar=r; n.nodeValue=r; } }
++  else if(n.__ar!==undefined&&n.nodeValue===n.__ar) n.nodeValue=n.__en; }
++ function attrs(e){ if(e.closest(SKIP)) return; for(const a of ATTRS){ const v=e.getAttribute(a); if(v==null) continue; const k=(e.__a||(e.__a={}))[a];
++   if(lang==='ar'){ if(k&&k[1]===v) continue; const r=look(v); if(r!=null&&r!==v){ e.__a[a]=[v,r]; e.setAttribute(a,r); } }
++   else if(k&&k[1]===v) e.setAttribute(a,k[0]); } }
++ function walk(root){ if(root.nodeType===3) return text(root); if(root.nodeType!==1) return;
++  attrs(root); const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT); let n; while((n=w.nextNode())) n.nodeType===3?text(n):attrs(n); }
++ const watch=new MutationObserver(list=>{ for(const m of list){ if(m.type==='childList') m.addedNodes.forEach(walk); else if(m.type==='characterData') text(m.target); else attrs(m.target); } });
++ function apply(){ const h=document.documentElement; h.setAttribute('lang',lang); h.setAttribute('dir',lang==='ar'?'rtl':'ltr');
++  watch.disconnect(); walk(h);
++  if(lang==='ar') watch.observe(h,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
++  const b=document.querySelector('[data-langswitch]'); if(b){ b.textContent=lang==='ar'?'EN':'ع'; b.lang=lang==='ar'?'en':'ar';
++   b.setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية'); b.title=b.getAttribute('aria-label'); } }
++ function set(l){ lang=l==='ar'?'ar':'en'; try{ localStorage.setItem(KEY,lang); }catch(e){} apply(); }
++ /* The mockup's own language rows in Settings use the same switch, so two translators never run. */
++ window.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-sd="lang"],[data-en="lang"]'); if(!t) return;
++  const l=t.dataset.v; if(l==='ar'||l==='en'){ e.stopPropagation(); e.preventDefault(); set(l); } else set('en'); },true);
++ document.addEventListener('DOMContentLoaded',()=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('data-langswitch','');
++  const bar=document.querySelector('#bar .r'); b.className=bar?'ib':'langfix'; (bar||document.body).appendChild(b);
++  b.addEventListener('click',()=>set(lang==='ar'?'en':'ar')); apply(); });
++ window.AURORA_LANG={set,get:()=>lang};
++})();
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/board.py master/aurora_slice/board.py
+--- ../../r025/wd3dd/master/aurora_slice/board.py	2026-12-27 05:31:14.390105405 +0000
++++ master/aurora_slice/board.py	2026-12-27 07:12:18.908311953 +0000
+@@ -2,6 +2,7 @@
+ 
+ Every value here comes from the engine: the jobs, the open holds, and the signed Ledger entries.
+ The caller holds the engine's lock and has already signed in the person for this desktop."""
++from aurora_contracts import permissions as perm
+ from aurora_contracts.events import _body
+ from .ledger import STATE
+ 
+@@ -21,7 +22,7 @@
+     CHECKED[ledger.folder] = (len(ledger.events), last, ok)
+     return ok
+ 
+-def board(app, desktop=None, after=-1):
++def board(app, desktop=None, after=-1, person=None):
+     """desktop: the one the caller asked for; None for the single test server."""
+     jobs = []
+     for jid, job in app.jobs.items():
+@@ -32,7 +33,10 @@
+                      "spent": job.spent_money, "cap": job.budget_money, "evidence": list(job.evidence),
+                      "open": [i for i, d in app.board.decide.items() if d["job"] == jid]})
+     holds = [{"id": i, "job": d["job"], "title": d["title"], "body": d["body"], "owner": d["owner"],
+-              "effect": d["effect"], "approvable": app.approvable(i), "warning": d.get("warning", "")}
++              "effect": d["effect"], "approvable": app.approvable(i), "warning": d.get("warning", ""),
++              # what THIS person may do with it, by the same two rules the door applies; nobody named: nothing
++              "may_approve": bool(app.approvable(i) and perm.may_approve(person, d["owner"], d["effect"], d["desktop"])),
++              "may_refuse": bool(perm.may_refuse(person, d["owner"], d["effect"], d["desktop"]))}
+              for i, d in app.board.decide.items()]
+     mine = [e for e in app.ledger.events
+             if e["type"] != STATE and (desktop is None or e["desktop"] in (desktop, "workspace"))]
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/brand.py master/aurora_slice/brand.py
+--- ../../r025/wd3dd/master/aurora_slice/brand.py	2026-12-27 05:31:14.390115195 +0000
++++ master/aurora_slice/brand.py	2026-12-27 08:49:33.745344683 +0000
+@@ -11,7 +11,7 @@
+ FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+ TYPES = {"inter-latin.woff2": "font/woff2", "inter-latin-ext.woff2": "font/woff2",
+          "inter-cyrillic.woff2": "font/woff2", "inter-cyrillic-ext.woff2": "font/woff2",
+-         "DMMono-Regular.ttf": "font/ttf"}
++         "DMMono-Regular.ttf": "font/ttf", "DejaVuSans.ttf": "font/ttf", "DejaVuSans-Bold.ttf": "font/ttf"}
+ CSP = ("default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; "
+        "style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; form-action 'self'; "
+        "frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
+@@ -21,20 +21,48 @@
+ CYR = "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+ CYREXT = "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+ RANGES = (LATIN, EXT, CYR, CYREXT)
++# Inter and DM Mono have no Arabic letters. DejaVu Sans (free to sell, fonts/LICENSE-dejavu.txt) draws them, under the
++# same family names, so every style that asks for Inter or DM Mono gets a face this stack serves.
++ARABIC = "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF"
+ 
+ def _face(family, weight, name, span):
+     return ("@font-face{font-family:'%s';font-style:normal;font-weight:%s;font-display:swap;"
+             "src:url('/fonts/%s')%s}" % (family, weight, name, ";unicode-range:" + span if span else ""))
+ 
++def _script(name):
++    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), "rb") as f:
++        return f.read()
++
+ def style():
+     faces = [_face("Inter", w, n, s) for w in (500, 600)
+              for n, s in (("inter-latin.woff2", LATIN), ("inter-latin-ext.woff2", EXT),
+                           ("inter-cyrillic.woff2", CYR), ("inter-cyrillic-ext.woff2", CYREXT))]
+     faces.append(_face("DM Mono", 400, "DMMono-Regular.ttf", ""))
++    # listed after the Latin faces: the later face wins for the letters both ranges name
++    for family, weight, name in (("Inter", 500, "DejaVuSans.ttf"), ("Inter", 600, "DejaVuSans-Bold.ttf"), ("DM Mono", 400, "DejaVuSans.ttf")):
++        faces.append(_face(family, weight, name, ARABIC))
+     return ("<style id=\"aurora-brand\">" + "".join(faces) +
+             "body,input,button,select,textarea{font-weight:500}"
+-            "b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:600!important}</style>"
+-            "<link rel=\"icon\" href=\"data:,\">").encode()
++            "b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:600!important}"
++            "[data-langswitch]{font:600 13px Inter,sans-serif}.langfix{position:fixed;top:12px;inset-inline-end:12px;"
++            "min-width:40px;min-height:36px;border-radius:8px;border:1px solid #333a48;background:#141821;color:#eef0f4;cursor:pointer}"
++            "html[dir=rtl] [data-user]{unicode-bidi:isolate}"
++            "html[dir=rtl] .mono{direction:ltr;unicode-bidi:isolate}"
++            "html[dir=rtl] .wb .tt .fvr{margin-left:0;margin-right:auto}"
++            "@media (max-width:760px){html[dir=rtl] .win .wb .tt{gap:6px}#bar #clock{min-width:max-content}[data-live=ledger] .row>span:last-child{flex:none}html[dir=rtl] .pj-ck{min-width:max-content;flex:none}html[dir=rtl] .mono[data-type]{direction:rtl}.uc-ct[dir=rtl]{font-family:Inter,sans-serif!important}}"
++            # 360 px: the Ask title bar, its List and Board switch, and the chip row under the Ask box
++            "@media (max-width:400px){.win .wb .tt .fvr{gap:4px;margin-inline:0}.win .wb .tt .fvs{padding:2px}.win .wb .tt .fvs button{padding:6px}.win .pj-ar{flex-wrap:wrap}.win .pj-arh{white-space:normal}}"
++            # phones: both side lists become icon rails (names stay for screen readers), so the content gets the width
++            "@media (max-width:480px){.au-side{width:46px;padding:8px 4px}.au-side .au-h{display:none}"
++            ".au-side .au-it,.au-side .au-it.sub{grid-template-columns:1fr;padding:0;justify-items:center;position:relative}"
++            ".au-side .au-l,.st-side .st-si>span:not(.st-bdg){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
++            ".au-side .au-n{position:absolute;top:0;inset-inline-end:0;padding:2px 4px}.au-side .au-n:not(.hot){display:none}"
++            ".au-side .au-teach{font-size:0;gap:0}.win .wb .tt .au-crumb{display:none}"
++            ".win .st-wrap{grid-template-columns:44px minmax(0,1fr);background:none}.st-side{padding:8px 3px}.st-side .st-si{justify-content:center;padding:8px 0}.st-side .st-bdg{display:none}"
++            ".st-main{padding:0 8px 20px}.st-top{margin:0 -8px;padding-inline:8px}.st-top *{flex-wrap:wrap}"
++            ".win .st-row{display:flex;flex-direction:column;align-items:stretch}.win .st-ctl{max-width:100%;flex-wrap:wrap}.win .st-ctl *{max-width:100%;flex-wrap:wrap}"
++            ".win .st-ov{display:block}.win .st-leg,.win .st-meta{flex-wrap:wrap}.win [data-live] .row{flex-wrap:wrap}.win .themes{grid-template-columns:minmax(0,1fr)}.win .themes .th{min-width:0;width:100%}.win [data-aset-row]{flex-wrap:wrap}.win [data-aset-row] select{max-width:100%}#gate b.mono{overflow-wrap:anywhere}.win [data-live] p bdi{white-space:break-spaces}.win .st-wsc{flex-wrap:wrap}.win .st-wsc .st-wst{flex:1 1 100%;min-width:0}.win bdi,.toast,.toast *{overflow-wrap:anywhere}}</style>"
++            "<link rel=\"icon\" href=\"data:,\">").encode() + b"<script>" + _script("arabic.js") + b"</script>"
+ 
+ # (old, new): every occurrence, so a string used as a translation key stays equal to its lookups.
+ FIXES = (
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/bridge.js master/aurora_slice/bridge.js
+--- ../../r025/wd3dd/master/aurora_slice/bridge.js	2026-12-27 05:31:14.391072483 +0000
++++ master/aurora_slice/bridge.js	2026-12-27 07:12:18.917938456 +0000
+@@ -21,6 +21,12 @@
+  const PILL={waiting:'b',running:'b',held:'r',replan:'b',done:'g',failed:'r'};
+  const pill=k=>`<span class="pill ${PILL[k]||''}">${esc(label(k))}</span>`;
+  const money=n=>'<span class="mono">$'+esc(+(+n).toFixed(2))+'</span>';
++ const u=t=>`<bdi data-user>${esc(t)}</bdi>`;   // words a person or an agent wrote: never translated
++ /* a decision's title: AURORA's opening words are translated, what follows is what was written */
++ const HEAD=/^(Start the worker:|Send to [^:]+:|Worker asks:|The worker wants to use:) ([\s\S]*)$/;
++ const title=t=>{ const m=String(t).match(HEAD); return m?`<span>${esc(m[1])}</span> ${u(m[2])}`:`<span>${esc(t)}</span>`; };
++ const note=t=>HEAD.test(t)?title(t):`<span>${esc(t)}</span>`;
++ const now=j=>j.kind==='answer'&&j.answer?u(j.answer):j.state==='done'&&!j.open.length&&j.kind!=='answer'?j.evidence.map(x=>`<span>${esc(x)}</span>`).join(', '):esc(line(j));
+  const line=j=>j.kind==='answer'?(j.answer||(j.state==='running'?'Asking the model.':label(columnOf(j))))
+   :j.state==='replan'?'Replan: the checker could not confirm the result.':j.open.length?'Waits for a decision.':j.state==='done'?j.evidence.join(', '):label(columnOf(j));
+  const openBtn=(app,text)=>`<button class="btn o" type="button" data-live-open="${app}">${text}</button>`;
+@@ -28,32 +34,37 @@
+  const head=()=>LIVE?(DOWN?`<p class="lbl" role="status">The service cannot be reached. Showing the last answer.</p>`:''):`<p class="lbl" role="status">${DOWN?'The service cannot be reached.':'Reading from the service.'}</p>`;
+  const jobs=()=>LIVE?LIVE.jobs.slice().reverse():[];
+ 
++ const holds=()=>LIVE?LIVE.decide:[];
++ const can=d=>d.may_approve||d.may_refuse;       // the server says what this person may do
++ const mine=j=>holds().some(d=>d.job===j.id&&can(d));
+  function workBody(){ const L=jobs(), cols=COLS.filter(([k])=>['waiting','running','done'].includes(k)||L.some(j=>columnOf(j)===k));
+-  const card=j=>{ const k=columnOf(j); return `<div class="kd" tabindex="0" data-wo="${esc(j.id)}" data-fwd="1" style="cursor:default;height:auto"><span class="r1"><span class="mono">${esc(j.id)}</span>${pill(k)}</span><span class="t">${esc(j.text)}</span>
+-   <span class="lbl" data-now style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(line(j))}</span><span class="r3"><span class="lbl">Asked by ${esc(j.asker)}</span><span class="lbl">${money(j.spent)} of ${money(j.cap)}</span></span>${j.open.length?openBtn('decide','Decide'):''}</div>`; };
++  const card=j=>{ const k=columnOf(j); return `<div class="kd" tabindex="0" data-wo="${esc(j.id)}" data-fwd="1" style="cursor:default;height:auto"><span class="r1"><span class="mono">${esc(j.id)}</span>${k==='waiting'&&!mine(j)?'<span class="pill b">Waiting</span>':pill(k)}</span><span class="t">${u(j.text)}</span>
++   <span class="lbl" data-now style="white-space:pre-wrap;overflow-wrap:anywhere">${now(j)}</span><span class="r3"><span class="lbl">Asked by ${u(j.asker)}</span><span class="lbl">${money(j.spent)} of ${money(j.cap)}</span></span>${j.open.length?openBtn('decide',mine(j)?'Decide':'Open Decide'):''}</div>`; };
+   return `<div class="ws kbw nonav" data-live="work"><div class="kb">${head()}<div class="kbt"><span class="lbl"><span class="mono">${L.length}</span> job${L.length===1?'':'s'} on this desktop</span><span style="margin-left:auto">${openBtn('ledger','Ledger')}</span></div>
+-   <div class="kbb" data-keep="b">${cols.map(([k,l])=>{ const C=L.filter(j=>columnOf(j)===k); return `<section class="kc" data-col="${k}" aria-label="${l}"><div class="kch"><span>${l}</span><span class="n mono">${C.length}</span></div><div class="kcl">${C.map(card).join('')||empty('Nothing here')}</div></section>`; }).join('')}</div></div></div>`; }
++   <div class="kbb" data-keep="b">${cols.map(([k,l])=>{ const C=L.filter(j=>columnOf(j)===k), n=k==='waiting'&&C.some(j=>!mine(j))?'Waiting':l; return `<section class="kc" data-col="${k}" aria-label="${n}"><div class="kch"><span>${n}</span><span class="n mono">${C.length}</span></div><div class="kcl">${C.map(card).join('')||empty('Nothing here')}</div></section>`; }).join('')}</div></div></div>`; }
+ 
+  function decideBody(){ const D=LIVE?LIVE.decide:[];
++  const M=D.filter(can), O=D.filter(d=>!can(d));   // mine to decide, and the others
+   const warns=Object.entries(WARN).map(([j,w])=>`<div class="card" data-slice-warn="${esc(j)}"><b>${esc(w)}</b><p>${esc(j)} is close to its budget.</p></div>`).join('');
+-  const card=d=>`<div class="card need" data-slice="${esc(d.id)}" style="margin-bottom:12px"><span class="lbl"><span class="mono">${esc(d.id)}</span>${d.job?', job <span class="mono">'+esc(d.job)+'</span>':''}, owner ${esc(d.owner)}</span><br><b>${esc(d.title)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(d.body)}</p>${d.warning?'<p>'+esc(d.warning)+'</p>':''}${d.approvable?`<button class="btn" type="button" data-slice-ok="${esc(d.id)}">Approve</button>`:'<p>Refuse only.</p>'} <button class="btn o" type="button" data-slice-no="${esc(d.id)}">Reject</button></div>`;
+-  const done=(LIVE?LIVE.decided:[]).map(x=>`<div class="row"><span><span class="mono">${esc(x.id)}</span> ${esc(x.outcome)}</span><span class="lbl">by ${esc(x.by)}</span></div>`).join('');
+-  return `<div data-live="decide" style="padding:16px;overflow:auto;height:100%;box-sizing:border-box">${head()}<div class="nh">Waiting on you <span class="mono">${D.length}</span></div>${warns}${D.map(card).join('')||empty(LIVE?'Nothing waits on you':'')}<div class="nh" style="margin-top:14px">Decided</div>${done||empty(LIVE?'Nothing decided yet':'')}</div>`; }
++  const card=d=>`<div class="card${can(d)?' need':''}" data-slice="${esc(d.id)}" style="margin-bottom:12px"><span class="lbl"><span class="mono">${esc(d.id)}</span>${d.job?', job <span class="mono">'+esc(d.job)+'</span>':''}, owner ${u(d.owner)}</span><br><b style="overflow-wrap:anywhere">${title(d.title)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${/^(Stopped by budget|Budget set to)/.test(d.body)?esc(d.body):u(d.body)}</p>${d.warning?'<p>'+esc(d.warning)+'</p>':''}${d.may_approve?`<button class="btn" type="button" data-slice-ok="${esc(d.id)}">Approve</button> `:''}${d.may_refuse?(d.may_approve?'':'<p>Refuse only.</p>')+`<button class="btn o" type="button" data-slice-no="${esc(d.id)}">Reject</button>`:'<p>Only the asker or an admin can decide this.</p>'}</div>`;
++  const done=(LIVE?LIVE.decided:[]).map(x=>`<div class="row"><span><span class="mono">${esc(x.id)}</span> <span>${esc(x.outcome)}</span></span><span class="lbl"><span>by</span> ${u(x.by)}</span></div>`).join('');
++  return `<div data-live="decide" style="padding:16px;overflow:auto;height:100%;box-sizing:border-box">${head()}<div class="nh">Waiting on you <span class="mono">${M.length}</span></div>${warns}${M.map(card).join('')||empty(LIVE?'Nothing waits on you':'')}${O.length?`<div class="nh" style="margin-top:14px">Waiting on others</div>${O.map(card).join('')}`:''}<div class="nh" style="margin-top:14px">Decided</div>${done||empty(LIVE?'Nothing decided yet':'')}</div>`; }
+ 
+  function ledgerBody(){ const B=LIVE;
+   if(!B) return `<div data-live="ledger">${head()}</div>`;
+-  const spend=jobs().map(j=>`<div class="row"><span><span class="mono">${esc(j.id)}</span> ${esc(j.text)}</span><span>${money(j.spent)}</span></div>`).join('');
+-  const rows=B.entries.map(e=>`<div class="row" data-entry="${e.seq}"><span><span class="mono">${e.seq}</span> <span class="mono">${esc(e.type)}</span> ${esc(e.note)}</span><span class="lbl">${esc(e.actor)}${e.job?', <span class="mono">'+esc(e.job)+'</span>':''}</span></div>`).join('');
++  const spend=jobs().map(j=>`<div class="row"><span><span class="mono">${esc(j.id)}</span> ${u(j.text)}</span><span>${money(j.spent)}</span></div>`).join('');
++  const rows=B.entries.map(e=>`<div class="row" data-entry="${e.seq}"><span><span class="mono">${e.seq}</span> <span class="mono" data-type="${esc(e.type)}">${esc(e.type)}</span> ${note(e.note)}</span><span class="lbl">${u(e.actor)}${e.job?', <span class="mono">'+esc(e.job)+'</span>':''}</span></div>`).join('');
+   return `<div data-live="ledger" style="padding:4px 2px">${head()}<h2 class="h1">${money(B.budget.spent)} spent</h2><p class="sub">${B.budget.limit==null?'No desktop budget is set.':'Desktop budget '+money(B.budget.limit)+'.'} ${B.chain_ok?'Every signature verifies.':'The signed record does not verify.'}</p>
+    <div class="nh">Spend by job</div>${spend||empty('No jobs yet')}<div class="nh" style="margin-top:14px">Signed entries, newest first <span class="mono">${B.total}</span></div><p class="lbl">Head <span class="mono" data-head>${esc(B.head.slice(0,16))}</span></p>${rows}</div>`; }
+ 
+  /* Put the server's picture into the mockup's own lists, so its widgets, dock badge, and simple mode agree. */
+  function fill(){ if(!LIVE) return;
+   WORK.splice(0,WORK.length,...jobs().map(j=>({id:j.id,t:j.text,own:j.asker,s:columnOf(j),now:line(j),due:'No date',upd:'',g:STEP[columnOf(j)]||0,b:[+j.spent.toFixed(2),j.cap],dec:(j.open[0]||null)})));
+-  st.pending.splice(0,st.pending.length,...LIVE.decide.map(d=>({id:d.id,t:d.title,d:d.body,a:'Approve',risk:'Waits for a person'})));
++  st.pending.splice(0,st.pending.length,...LIVE.decide.filter(d=>d.may_approve).map(d=>({id:d.id,t:d.title,d:d.body,a:'Approve',risk:'Waits for a person'})));
+   for(const d of LIVE.decide) DX[d.id]={wo:d.job||'',due:'now',ap:d.owner,ev:'In the Ledger',fail:'',to:{}};
+   st.decided.splice(0,st.decided.length,...LIVE.decided.map(x=>[x.id+' '+x.outcome,'by '+x.by])); }
+- function draw(){ for(const id of ['work','decide','ledger']) if(st.wins[id]) upd(id); renderDock();
++ function draw(){ for(const id of ['work','decide','ledger']) if(st.wins[id]) upd(id); renderDock(); renderSimple();   // the home column and simple mode offer only what the server lets this person approve
++  
+   if(AUTO&&LIVE&&LIVE.decide.length&&!st.wins.decide) open('decide'); }   // Work and Decide share one window: never open it unasked
+ 
+  function apply(e){
+@@ -97,6 +108,6 @@
+    post('/decide',{id,decision:yes?'approve':'deny'}); },true);
+   renderDock(); draw(); setInterval(pull,2000); pull();
+  },600);
+- window.SLICE={ask:t=>post('/ask',{text:t}),approve:id=>post('/decide',{id,decision:'approve'}),pull,card:id=>WORK.find(o=>o.id===id)};
++ window.AURORA_OPEN=open; window.AURORA_APPS=()=>Object.keys(APPS); window.SLICE={ask:t=>post('/ask',{text:t}),approve:id=>post('/decide',{id,decision:'approve'}),pull,card:id=>WORK.find(o=>o.id===id)};
+  if(NAIVE) setInterval(pull,2000);
+ })();
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/core.py master/aurora_slice/core.py
+--- ../../r025/wd3dd/master/aurora_slice/core.py	2026-12-27 05:31:14.391088575 +0000
++++ master/aurora_slice/core.py	2026-12-27 07:12:18.677724147 +0000
+@@ -450,6 +450,9 @@
+             self._run_send(job, x, key)
+         elif do in ("budget", "group"):
+             self._run_admin(x, key)
++        elif do.startswith("team_"):
++            from . import team
++            team.run(self, x, key)
+         elif resumed:       # an effect we cannot read back is never repeated on a guess
+             self.ledger.emit("admin.action", "aurora", job.desktop, job=job.id,
+                              data={"cat": "slice", "act": "outcome unknown, not repeated", "obj": x["spec"]["tool"]})
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/desktops.py master/aurora_slice/desktops.py
+--- ../../r025/wd3dd/master/aurora_slice/desktops.py	2026-12-27 05:31:14.390312710 +0000
++++ master/aurora_slice/desktops.py	2026-12-27 08:07:44.524056018 +0000
+@@ -82,6 +82,10 @@
+                 self.apps[desktop] = app
+             return self.apps[desktop], self.locks[desktop]
+ 
++def on_desktop(app, desktop, roles=("Owner", "Admin", "Member")):
++    """The wizard's people of this desktop. Empty on a workspace no wizard built."""
++    return sorted(u for u, r in getattr(app, "roster", dict)().items() if desktop in r["desktops"] and r["role"] in roles)
++
+ def set_up_group(app, admin):
+     """Hold the desktop's Buzz group in Decide, in the name of an admin of this desktop: a private
+     stream, that admin, the story's person if there is one, the agent as bot, and the checker.
+@@ -92,8 +96,9 @@
+     perm.check(admin, "access", desktop)
+     person = app.story.get("person")
+     members = [(admin, admin.id)]
+-    if person and person["id"] != admin.id:
+-        members.append((perm.Principal(person["id"], "Member", desktops=frozenset({desktop})), person["id"]))
++    # a wizard-built workspace has its own people; the story's sample person is nobody there
++    others = on_desktop(app, desktop) if getattr(app, "roster", dict)() else [person["id"]] if person else []
++    members += [(perm.Principal(u, "Member", desktops=frozenset({desktop})), u) for u in others if u != admin.id]
+     agent = app.agent_for(admin)
+     members.append((agent, agent.id))
+     cid = app.buzz_mock.channel(app.channel) if hasattr(app.buzz_mock, "channel") else "0" * 8 + "-0000" * 3 + "-" + "0" * 12
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/first_run.py master/aurora_slice/first_run.py
+--- ../../r025/wd3dd/master/aurora_slice/first_run.py	2026-12-27 05:31:35.925267298 +0000
++++ master/aurora_slice/first_run.py	2026-12-27 08:07:44.522870058 +0000
+@@ -4,13 +4,15 @@
+ 
+ kc is the Keycloak port: has_users(), add_group(name), add_user(person) -> id, delete_user(id).
+ models() is what the model service offers right now."""
+-import hmac, json, re, threading
++import dataclasses, hmac, json, re, threading
+ from aurora_contracts import permissions as perm
+ from . import desktops
+ from .ledger import replay
+ from .restore import table
+ 
+ ROLES = ("Admin", "Member", "Viewer")          # one Owner: the person who sets up. A Guest needs an end date.
++# names AURORA itself signs and records under: a person with one would share that key and that history
++TAKEN = ("aurora", "aurora-ask", "aurora-service", "checker", "yield-analyst")
+ USER = re.compile(r"[a-z0-9][a-z0-9._-]{1,39}")
+ MAIL = re.compile(r"[^@\s]{1,60}@[^@\s]{1,60}\.[^@\s]{2,24}")
+ MIN_PASSWORD = 12
+@@ -56,8 +58,10 @@
+     for i, r in enumerate(rows):
+         user = str(r.get("username", "")).strip().lower()
+         mail = str(r.get("email", "")).strip().lower()
+-        if not USER.fullmatch(user) or user.startswith("service-account"):
+-            raise no("user name %r: 2 to 40 of a to z, digits, dot, dash, underscore" % user)
++        if len(user) < 3 or not USER.fullmatch(user) or user.startswith("service-account"):
++            raise no("user name %r: 3 to 40 of a to z, digits, dot, dash, underscore" % user)
++        if user in TAKEN:
++            raise no("user name %r is used by AURORA itself" % user)
+         if not MAIL.fullmatch(mail):
+             raise no("%s needs an email address" % user)
+         if user in users or mail in mails:
+@@ -90,6 +94,19 @@
+     def done(self):
+         return bool(self.record.get("done"))
+ 
++    def roster(self):
++        """The people the wizard made: user name -> role and desktops."""
++        return self.record.get("roster") or {}
++
++    def person(self, p):
++        """A signed-in person under the name they chose. Keycloak makes its own subject for a new user, so
++        without this the screens, the Buzz keys, and the Ledger know them as a number. Only the subject
++        recorded at setup is renamed: a later account with the same user name keeps its own subject."""
++        for name, r in self.roster().items():
++            if p.kind == "person" and r["sub"] == p.id:
++                return dataclasses.replace(p, id=name)
++        return p
++
+     def closed(self):
+         """Why setup cannot run, or None."""
+         if self.done:
+@@ -124,7 +141,9 @@
+                 self.top.settings.set("sys.airgap", owner, True, src="settings")
+             self.top.settings.set("sys.model", owner, plan["model"], src="settings")
+             self._note(done=True, workspace=plan["workspace"], model=plan["model"], owner=made[0],
+-                       desktops=plan["desktops"], people=len(made))
++                       desktops=plan["desktops"], people=len(made),
++                       roster={x["username"]: {"sub": uid, "role": x["role"], "desktops": x["desktops"]}
++                               for x, uid in zip(plan["people"], made)})
+             with self.top.ledger.lock:
+                 self.top.ledger.emit("admin.action", owner.id, "workspace",
+                                      data={"cat": "setup", "act": "finished", "obj": plan["workspace"]})
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/fonts/LICENSE-dejavu.txt master/aurora_slice/fonts/LICENSE-dejavu.txt
+--- ../../r025/wd3dd/master/aurora_slice/fonts/LICENSE-dejavu.txt	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/fonts/LICENSE-dejavu.txt	2026-12-27 07:12:18.938360524 +0000
+@@ -0,0 +1,78 @@
++Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
++Upstream-Name: DejaVu fonts
++Upstream-Author: Stepan Roh <src@users.sourceforge.net> (original author),
++                  see /usr/share/doc/fonts-dejavu-core/AUTHORS for full list
++Source: https://dejavu-fonts.github.io/
++
++Files: *
++Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. 
++ Bitstream Vera is a trademark of Bitstream, Inc.
++ DejaVu changes are in public domain.
++License: bitstream-vera
++ Permission is hereby granted, free of charge, to any person obtaining a copy
++ of the fonts accompanying this license ("Fonts") and associated
++ documentation files (the "Font Software"), to reproduce and distribute the
++ Font Software, including without limitation the rights to use, copy, merge,
++ publish, distribute, and/or sell copies of the Font Software, and to permit
++ persons to whom the Font Software is furnished to do so, subject to the
++ following conditions:
++ .
++ The above copyright and trademark notices and this permission notice shall
++ be included in all copies of one or more of the Font Software typefaces.
++ .
++ The Font Software may be modified, altered, or added to, and in particular
++ the designs of glyphs or characters in the Fonts may be modified and
++ additional glyphs or characters may be added to the Fonts, only if the fonts
++ are renamed to names not containing either the words "Bitstream" or the word
++ "Vera".
++ .
++ This License becomes null and void to the extent applicable to Fonts or Font
++ Software that has been modified and is distributed under the "Bitstream
++ Vera" names.
++ .
++ The Font Software may be sold as part of a larger software package but no
++ copy of one or more of the Font Software typefaces may be sold by itself.
++ .
++ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
++ OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
++ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
++ TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
++ FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING
++ ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
++ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
++ THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE
++ FONT SOFTWARE.
++ .
++ Except as contained in this notice, the names of Gnome, the Gnome
++ Foundation, and Bitstream Inc., shall not be used in advertising or
++ otherwise to promote the sale, use or other dealings in this Font Software
++ without prior written authorization from the Gnome Foundation or Bitstream
++ Inc., respectively. For further information, contact: fonts at gnome dot
++ org.
++
++Files: debian/*
++Copyright: (C) 2005-2006 Peter Cernak <pce@users.sourceforge.net> 
++           (C) 2006-2011 Davide Viti <zinosat@tiscali.it>
++           (C) 2011-2013 Christian Perrier <bubulle@debian.org>
++           (C) 2013 Fabian Greffrath <fabian+debian@greffrath.com>
++License: GPL-2+
++ This program is free software; you can redistribute it
++ and/or modify it under the terms of the GNU General Public
++ License as published by the Free Software Foundation; either
++ version 2 of the License, or (at your option) any later
++ version.
++ .
++ This program is distributed in the hope that it will be
++ useful, but WITHOUT ANY WARRANTY; without even the implied
++ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
++ PURPOSE.  See the GNU General Public License for more
++ details.
++ .
++ You should have received a copy of the GNU General Public
++ License along with this package; if not, write to the Free
++ Software Foundation, Inc., 51 Franklin St, Fifth Floor,
++ Boston, MA  02110-1301 USA
++ .
++ On Debian systems, the full text of the GNU General Public
++ License version 2 can be found in the file
++ /usr/share/common-licenses/GPL-2'.
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/server.py master/aurora_slice/server.py
+--- ../../r025/wd3dd/master/aurora_slice/server.py	2026-12-27 05:31:35.925196071 +0000
++++ master/aurora_slice/server.py	2026-12-27 07:12:31.984790576 +0000
+@@ -27,7 +27,8 @@
+     head, mark, tail = html.rpartition(b"\n}\n\n</script>")
+     if not mark:
+         raise RuntimeError("the mockup's closing block was not found")
+-    live = open(os.path.join(HERE, "bridge.js"), "rb").read() if bridge else b""
++    live = (open(os.path.join(HERE, "bridge.js"), "rb").read() + b"\n"
++            + open(os.path.join(HERE, "team.js"), "rb").read()) if bridge else b""
+     return brand.brand(head + b"\n" + live + mark + tail)
+ 
+ def make(port=0, story=None, folder=None):
+@@ -83,7 +84,7 @@
+                 return self._send(200, page(os.path.join(HERE, "mockup.html")), "text/html")
+             if u.path == "/board":
+                 after = int(parse_qs(u.query).get("after", ["-1"])[0])
+-                return self._send(200, json.dumps(board.board(app, after=after)).encode())
++                return self._send(200, json.dumps(board.board(app, after=after, person=p)).encode())
+             if u.path == "/state":
+                 after = int(parse_qs(u.query).get("after", ["-1"])[0])
+                 return self._send(200, json.dumps(self.state(after)).encode())
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/team.js master/aurora_slice/team.js
+--- ../../r025/wd3dd/master/aurora_slice/team.js	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/team.js	2026-12-27 07:12:18.703569231 +0000
+@@ -0,0 +1,76 @@
++/* People, Groups, Agents, and Meetings, drawn only from GET /team and GET /meetings. The mockup's sample
++   people, messages, and meetings are not shown: these windows get new bodies with their own controls
++   (data-t), so no handler of the mockup can write into them. */
++(function(){
++ const MODE=new URLSearchParams(location.search).get('bridge'); if(MODE==='naive') return;
++ const DESK=new URLSearchParams(location.search).get('desktop');
++ const q=(path,extra)=>{ const u=new URLSearchParams(extra||{}); if(DESK) u.set('desktop',DESK); const s=u.toString(); return s?path+'?'+s:path; };
++ const S={team:null,meet:null,down:{},group:null,draft:'',name:'',gname:'',pick:{},busy:0};
++ const WIN=['people','groups','agents','meetings','huddles'];
++ const openWins=()=>WIN.filter(id=>st.wins[id]);
++ const mono=v=>'<span class="mono">'+esc(v)+'</span>';
++ const when=t=>new Date(t*1000).toISOString().slice(11,16)+' UTC';
++ const state=(k,d)=>d?`<p class="lbl" role="status">The service cannot be reached.</p>`:`<p class="lbl" role="status">Reading from the service.</p>`;
++ const page=(k,title,inner)=>`<div data-live="${k}" style="padding:16px;overflow:auto;height:100%;box-sizing:border-box" data-keep="${k}"><h2 class="h1">${title}</h2>${inner}</div>`;
++ const row=(a,b)=>`<div class="row"><span>${a}</span><span class="lbl">${b}</span></div>`;
++ const btn=(t,text,v,o)=>`<button type="button" class="btn${o?' o':''}" data-t="${t}" data-v="${esc(v||'')}">${text}</button>`;
++
++ function peopleBody(){ const T=S.team; if(!T) return page('people','People',state('team',S.down.team));
++  return page('people','People',`<p class="sub">Members of the Buzz groups you can see on this desktop.</p>${T.people.map(p=>`<div data-person="${esc(p.id)}">${row('<b>'+esc(p.name)+'</b>'+(p.id===T.me?' (you)':''),esc(p.groups.join(', ')||'In no group yet'))}</div>`).join('')}`); }
++ function agentsBody(){ const T=S.team; if(!T) return page('agents','Agents',state('team',S.down.team));
++  return page('agents','Agents',`<p class="sub">Agents and the Buzz groups they are members of.</p>${T.agents.map(a=>`<div data-agent="${esc(a.id)}">${row('<b>'+esc(a.name)+'</b>',esc(a.groups.join(', ')||'In no group you can see'))}</div>`).join('')}`); }
++ function groupsBody(){ const T=S.team; if(!T) return page('groups','Groups',state('team',S.down.team));
++  const g=T.groups.find(x=>x.slug===T.group);
++  const list=T.groups.map(x=>btn('group',esc(x.name),x.slug,!g||x.slug!==g.slug)).join(' ')||'<p>No groups yet.</p>';
++  const msgs=T.messages.map(m=>`<div class="card" data-msg="${esc(m.id)}" data-from="${esc(m.from||'')}" style="margin-bottom:8px"><b>${esc(m.name)}</b> <span class="pill">${m.kind==='agent'?'Agent':m.kind==='person'?'Person':'Unknown'}</span> <span class="lbl">${mono(when(m.at))}</span><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.text)}</p><span class="pill ${m.verified?'g':'r'}" data-verified="${m.verified}">${m.verified?'Signature verified':'Signature does not verify'}</span> <span class="lbl">Key ${mono(m.pubkey.slice(0,16))}</span></div>`).join('');
++  const absent=g?T.agents.filter(a=>!g.members.some(m=>m.id===a.id)):[];
++  const main=g?`<h3>${esc(g.name)}</h3><p class="sub" data-kind>${g.private?'Private':'Open'} ${esc(g.type)} in Buzz</p>
++   <div data-members>${g.members.map(m=>row(esc(m.name),m.kind==='agent'?'Agent':'Person')).join('')}</div>
++   <p>${absent.map(a=>btn('member','Add '+esc(a.name),a.id,1)).join(' ')}</p>
++   <div data-msgs>${msgs||'<p>No messages yet.</p>'}</div>
++   <form data-t-form="post" style="display:flex;gap:8px"><input class="fi" style="flex:1" data-t-in="draft" value="${esc(S.draft)}" placeholder="Message ${esc(g.name)}, or @Yield Analyst to ask" aria-label="Message" autocomplete="off"><button class="btn"${S.busy?' disabled':''}>Send</button></form>`:'';
++  return page('groups','Groups',`${S.down.team?state('team',true):''}<p data-list>${list}</p>${main}
++   <form data-t-form="group" style="margin-top:16px"><h3>New group</h3><p class="sub">A private stream in Buzz. An owner or admin approves it in Decide.</p>
++    <input class="fi" data-t-in="gname" value="${esc(S.gname)}" placeholder="Group name" aria-label="Group name" autocomplete="off">
++    <p>${T.choose.map(p=>`<label class="lbl" style="margin-right:12px"><input type="checkbox" data-t-pick="${esc(p.id)}"${S.pick[p.id]?' checked':''}> ${esc(p.name)}</label>`).join('')}</p>
++    <p class="lbl">Yield Analyst joins as an agent.</p><button class="btn">Create group</button></form>`); }
++ function meetBody(){ const M=S.meet; if(!M) return page('meetings','Meetings',state('meet',S.down.meet));
++  const card=r=>`<div class="card" data-room="${esc(r.room)}" style="margin-bottom:10px"><b>${mono(r.room)}</b> <span class="pill ${r.live?'g':''}">${r.live?'Running':'Ended'}</span>
++   <p data-here>In the room now: ${r.here.length?esc(r.here.map(x=>x.name).join(', ')):'nobody'}</p>
++   <div data-joins>${r.joins.map(j=>row(esc(j.name)+' joined',mono(when(j.at))+', Ledger entry '+mono(j.seq))).join('')}</div>
++   ${r.pending.length?'<p class="lbl" data-waiting>Asked to join, waiting for the agent</p>':''}${r.live&&!r.pending.length&&!r.here.length?btn('invite','Invite Yield Analyst',r.room):''}</div>`;
++  return page('meetings','Meetings',`${S.down.meet?state('meet',true):''}<form data-t-form="meet" style="display:flex;gap:8px;margin-bottom:12px"><input class="fi" data-t-in="name" value="${esc(S.name)}" placeholder="Meeting name" aria-label="Meeting name" autocomplete="off"><button class="btn">Start meeting</button></form>
++   <p class="lbl">Sound and video for people are not connected yet. Agents join through LiveKit.</p>${M.rooms.map(card).join('')||'<p>No meetings yet.</p>'}`); }
++
++ function redraw(){ for(const id of openWins()){ const el=st.wins[id], a=document.activeElement, k=a&&el.contains(a)&&a.dataset.tIn, pos=k&&a.selectionStart;
++   upd(id); if(k){ const n=el.querySelector('[data-t-in="'+k+'"]'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } } } }
++ let last={}, busy=Promise.resolve();
++ async function read(key,path){ try{ const r=await fetch(path); if(!r.ok) throw new Error(r.status); const d=await r.json(); S[key]=d; S.down[key]=false; }
++   catch(e){ S.down[key]=true; S[key]=null; } }          // nothing old is shown as if it were current
++ function pull(){ return busy=busy.then(async()=>{ const w=openWins(); if(!w.length) return;
++   if(w.some(i=>i==='people'||i==='groups'||i==='agents')) await read('team',q('/team',S.group?{group:S.group}:null));
++   if(w.includes('meetings')||w.includes('huddles')) await read('meet',q('/meetings'));
++   const now=JSON.stringify([S.team,S.meet,S.down,w]); if(now!==last.v){ last.v=now; redraw(); } }); }
++ async function send(path,body){ S.busy++;
++  try{ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(DESK?Object.assign({desktop:DESK},body):body)});
++   const out=await r.json(); if(!r.ok) toast('AURORA refused',out.error,{quiet:true}); else toast('AURORA',out.said||(out.held?'Waits in Decide as '+out.held:'Done'),{quiet:true}); return r.ok;
++  }catch(e){ toast('AURORA','The service cannot be reached.',{quiet:true}); return false; }
++  finally{ S.busy--; last={}; await pull(); if(window.SLICE) SLICE.pull(); } }
++
++ document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-t]'); if(!t) return; e.stopPropagation(); e.preventDefault();
++  const {t:what,v}=t.dataset;
++  if(what==='group'){ S.group=v; S.draft=''; last={}; pull(); }
++  else if(what==='member') send('/team/member',{group:S.team.group,agent:v});
++  else if(what==='invite') send('/meeting/invite',{room:v}); },true);
++ document.addEventListener('input',e=>{ const d=e.target.dataset||{}; if(d.tIn){ e.stopPropagation(); S[d.tIn]=e.target.value; } if(d.tPick) S.pick[d.tPick]=e.target.checked; },true);
++ document.addEventListener('keydown',e=>{ if(e.target.dataset&&e.target.dataset.tIn) e.stopPropagation(); },true);
++ document.addEventListener('submit',async e=>{ const f=e.target.dataset&&e.target.dataset.tForm; if(!f) return; e.stopPropagation(); e.preventDefault();
++  if(f==='post'&&S.draft.trim()){ const text=S.draft; S.draft=''; if(!await send('/team/post',{group:S.team.group,text})){ S.draft=text; redraw(); } }
++  if(f==='group'&&S.gname.trim()){ if(await send('/team/group',{name:S.gname,people:Object.keys(S.pick).filter(k=>S.pick[k])})){ S.gname=''; S.pick={}; redraw(); } }
++  if(f==='meet'&&S.name.trim()){ if(await send('/meeting/start',{name:S.name})){ S.name=''; redraw(); } } },true);
++
++ setTimeout(()=>{
++  for(const [id,body] of [['people',peopleBody],['groups',groupsBody],['agents',agentsBody],['meetings',meetBody],['huddles',meetBody]]) if(APPS[id]) Object.assign(APPS[id],{body,mount:null});
++  redraw(); setInterval(pull,1500); pull();
++ },650);
++})();
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/aurora_slice/team.py master/aurora_slice/team.py
+--- ../../r025/wd3dd/master/aurora_slice/team.py	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/team.py	2026-12-27 08:07:44.524621495 +0000
+@@ -0,0 +1,360 @@
++"""People, Groups, and Agents on Buzz, and Meetings on LiveKit, for one desktop's engine.
++
++1. Groups, members, roles, and messages are read from the Buzz relay, signed in as the person, so Buzz's
++   own membership decides what they see. Nothing here is kept as a second copy.
++2. A message is shown as verified only when its id matches its bytes AND its BIP-340 signature checks.
++   Who wrote it comes from the key AURORA derives for that id, never from what a message claims.
++3. Every effect meets the gate. A group, a new member, and an agent's post wait in Decide. A person's own
++   typed message is their own yes for exactly those bytes.
++4. A meeting is a LiveKit room. An agent is in it only when LiveKit says so (meeting.py writes the Ledger).
++   Inviting records the request; the agent's media client is a separate runner (deploy/agent_runner.py)."""
++import functools, hashlib, json, os, re, time, urllib.request
++from aurora_contracts import gate as gates, permissions as perm
++from aurora_contracts.adapters.buzz import SERVICE, plan_group
++from . import answer, desktops, meeting, model, restore
++from .core import channel_of, operation
++from .ledger import encode
++
++AGENTS = ("yield-analyst", "checker", "aurora-ask")
++NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _-]{0,49}")
++
++# ---- BIP-340 verification (public inputs only, so timing does not matter)
++def _lift(x):
++    from .buzz_live import P
++    if x >= P:
++        return None
++    y2 = (pow(x, 3, P) + 7) % P
++    y = pow(y2, (P + 1) // 4, P)
++    if y * y % P != y2:
++        return None
++    return x, y if y % 2 == 0 else P - y
++
++def schnorr_ok(pubkey, msg, sig):
++    from .buzz_live import G, N, P, _add, _mul, _tagged
++    if len(pubkey) != 32 or len(sig) != 64:
++        return False
++    pt, r, s = _lift(int.from_bytes(pubkey, "big")), int.from_bytes(sig[:32], "big"), int.from_bytes(sig[32:], "big")
++    if pt is None or r >= P or s >= N:
++        return False
++    e = int.from_bytes(_tagged("BIP0340/challenge", sig[:32] + pubkey + msg), "big") % N
++    out = _add(_mul(G, s), _mul(pt, N - e))
++    return out is not None and out[1] % 2 == 0 and out[0] == r
++
++@functools.lru_cache(maxsize=4000)
++def _sig_ok(pub, eid, sig):
++    return schnorr_ok(bytes.fromhex(pub), bytes.fromhex(eid), bytes.fromhex(sig))
++
++def verified(e):
++    try:
++        body = json.dumps([0, e["pubkey"], e["created_at"], e["kind"], e["tags"], e["content"]],
++                          separators=(",", ":"), ensure_ascii=False).encode()
++        return hashlib.sha256(body).hexdigest() == e["id"] and _sig_ok(e["pubkey"], e["id"], e["sig"])
++    except (KeyError, TypeError, ValueError):
++        return False
++
++# ---- reading Buzz
++def _query(app, who, filters):
++    if not hasattr(app.buzz_mock, "post"):
++        raise ConnectionError("this server has no Buzz relay")
++    code, out = app.buzz_mock.post("/query", filters, who)
++    if code != 200:
++        raise ConnectionError("Buzz query refused: %s %s" % (code, out))
++    return out
++
++def _tags(e, name):
++    return [t for t in e["tags"] if t and t[0] == name]
++
++def label(who):
++    return " ".join(w.capitalize() for w in who.replace("_", "-").split("-"))
++
++def keys(app, p):
++    """pubkey -> (id, kind), for every id AURORA has on record for this desktop."""
++    ids = {p.id} | {e["actor"] for e in app.ledger.events} | set(AGENTS) | set(getattr(app, "roster", dict)())
++    if app.story.get("person") and not getattr(app, "roster", dict)():
++        ids.add(app.story["person"]["id"])
++    out = {}
++    for who in sorted(ids - {"aurora"}):
++        out[app.buzz_mock.pubkey(who)] = (who, "agent" if who in AGENTS else "person")
++    out[app.buzz_mock.pubkey(SERVICE)] = (SERVICE, "service")
++    return out
++
++def groups(app, p):
++    """The groups Buzz lets this person see: name, privacy, type, and members with their roles."""
++    known = keys(app, p)
++    events = _query(app, p.id, [{"kinds": [39000]}, {"kinds": [39002]}])
++    meta, rosters = {}, {}
++    for e in sorted(events, key=lambda e: e["created_at"]):
++        d = (_tags(e, "d") or [[None, None]])[0][1]
++        (meta if e["kind"] == 39000 else rosters)[d] = e
++    out = []
++    for d, m in meta.items():
++        name = (_tags(m, "name") or [["", ""]])[0][1]
++        slug = channel_of(name)
++        if app.buzz_mock.channel(slug) != d:        # a group of another desktop
++            continue
++        members = []
++        for t in _tags(rosters.get(d, {"tags": []}), "p"):
++            who, kind = known.get(t[1], (None, "agent" if t[-1] == "bot" else "person"))
++            if kind != "service":
++                members.append({"id": who, "name": label(who) if who else "Unknown key " + t[1][:8],
++                                "kind": kind, "role": t[-1], "pubkey": t[1]})
++        out.append({"slug": slug, "name": name, "channel": d, "private": bool(_tags(m, "private")),
++                    "type": (_tags(m, "t") or [["", "stream"]])[0][1],
++                    "members": sorted(members, key=lambda x: (x["kind"], x["name"]))})
++    return sorted(out, key=lambda g: g["name"]), known
++
++def messages(app, p, group, known):
++    events = _query(app, p.id, [{"#h": [group["channel"]], "kinds": [9], "limit": 100}])
++    out = []
++    for e in sorted(events, key=lambda e: (e["created_at"], e["id"])):
++        who, kind = known.get(e["pubkey"], (None, "unknown"))
++        out.append({"id": e["id"], "from": who, "name": label(who) if who else "Unknown key " + e["pubkey"][:8],
++                    "kind": kind, "pubkey": e["pubkey"], "text": e["content"], "at": e["created_at"],
++                    "verified": verified(e)})
++    return out
++
++def on_record(app, p, found):
++    """People who may be put into a group: members of this desktop's groups and its named person. Not every
++    name in the Ledger: a refused outsider is in there too."""
++    ids = {m["id"] for g in found for m in g["members"] if m["id"] and m["kind"] == "person"}
++    if getattr(app, "roster", dict)():
++        ids.update(desktops.on_desktop(app, app.story["desktop"]))
++    elif app.story.get("person"):
++        ids.add(app.story["person"]["id"])
++    return ids - {p.id}
++
++def view(app, p, desktop, slug=None):
++    perm.check(p, "read", desktop, data_class="internal")
++    found, known = groups(app, p)
++    chosen = next((g for g in found if g["slug"] == slug), found[0] if found else None)
++    people = {p.id: {"id": p.id, "name": label(p.id), "groups": []}}
++    agents = {a: {"id": a, "name": label(a), "groups": []} for a in AGENTS}
++    for g in found:
++        for m in g["members"]:
++            if m["id"]:
++                row = (agents if m["kind"] == "agent" else people).setdefault(
++                    m["id"], {"id": m["id"], "name": m["name"], "groups": []})
++                row["groups"].append(g["name"])
++    choose = sorted(on_record(app, p, found))
++    return {"desktop": desktop, "me": p.id, "groups": found, "group": chosen and chosen["slug"],
++            "messages": messages(app, p, chosen, known) if chosen else [],
++            "people": list(people.values()), "agents": list(agents.values()),
++            "choose": [{"id": w, "name": label(w)} for w in choose]}
++
++def _member(app, p, desktop, slug):
++    """The group as Buzz shows it to this person; it becomes the place the gate judges."""
++    found, known = groups(app, p)
++    g = next((g for g in found if g["slug"] == slug), None)
++    if g is None or not any(m["id"] == p.id for m in g["members"]):
++        raise perm.Refused("you are not in that group")
++    app.places[slug] = perm.Place(desktop, "internal", True, frozenset(m["id"] for m in g["members"] if m["id"]))
++    return g
++
++# ---- a person's own message
++@operation
++def say_in(app, p, desktop, slug, text):
++    perm.signed_in(p)
++    if p.kind != "person":
++        raise perm.Refused("only a person types here")
++    if not isinstance(text, str) or not 0 < len(text.strip()) <= 4000:
++        raise perm.Refused("a message has 1 to 4000 characters")
++    g = _member(app, p, desktop, slug)
++    adapter, args = app.buzz(p), {"channel": slug, "text": text.strip()}
++    try:
++        adapter.call(p, "post", desktop, args, data_class="internal")
++    except gates.Held as h:                       # their typing it is their yes, for these bytes only
++        token = app.gate.approve(h.item["id"], p)
++        adapter.call(p, "post", desktop, args, approval=token, data_class="internal")
++    app.ledger.emit("message.post", p.id, desktop, data={"group": g["name"]})
++    return g
++
++# ---- an agent's post: a job drafts it, a person says yes, AURORA signs it with the agent's key
++@operation
++def propose_post(app, p, desktop, slug, text, at=None):
++    g = _member(app, p, desktop, slug)
++    agent = app.agent_for(p)
++    args = {"channel": slug, "text": text}
++    try:
++        app.buzz(agent).call(agent, "post", desktop, args, data_class="internal")
++    except gates.Held as h:
++        app._show(h.item, None, "%s asks to post in %s" % (label(agent.id), g["name"]), "send",
++                  {"do": "team_post", "slug": slug, "name": g["name"], "text": text, "by": encode(p),
++                   "at": at or int(time.time())}, body=text)
++        return h.item["id"]
++    raise perm.Refused("the gate did not hold a send")
++
++def ask_agent(app, lock, anchor, p, desktop, slug, question):
++    """The answer is a job (budget, Ledger, Work); its text is only a draft for the group."""
++    job, said = answer.ask(app, lock, anchor, question, p, desktop, model.Model())
++    with lock:
++        return job.id, propose_post(app, p, desktop, slug, said[:4000])
++
++# ---- groups and members: access changes, held for an admin
++@operation
++def new_group(app, p, desktop, name, people, agents):
++    if not isinstance(name, str) or not NAME.fullmatch(name.strip()):
++        raise perm.Refused("a group name is 1 to 50 letters, digits, spaces, hyphens, or underscores")
++    name = name.strip()
++    slug = channel_of(name)
++    found, _known = groups(app, p)
++    if any(g["slug"] == slug for g in found):
++        raise perm.Refused("a group with that name exists")
++    if not set(people) - {p.id} <= on_record(app, p, found) or not set(agents) <= set(AGENTS):
++        raise perm.Refused("that person or agent is not on record here")
++    members = [(p, p.id)]
++    members += [(perm.Principal(w, "Member", desktops=frozenset({desktop})), w) for w in sorted(set(people) - {p.id})]
++    members += [(perm.Principal(a, "Member", kind="agent", owner=p.id, desktops=frozenset({desktop})), a)
++                for a in sorted(set(agents))]
++    plan = plan_group(members, desktop, name=name, channel=app.buzz_mock.channel(slug))
++    for _who, key in members:
++        app.buzz_mock.pubkey(key)
++    return app._hold_admin(p, "buzz.team_group", desktop,
++                           {"slug": slug, "plan": json.loads(json.dumps(plan))},
++                           "Make the private group %s in Buzz with %d members" % (name, len(members)),
++                           {"do": "team_group", "name": name})
++
++@operation
++def new_member(app, p, desktop, slug, agent):
++    g = _member(app, p, desktop, slug)
++    if agent not in AGENTS or any(m["id"] == agent for m in g["members"]):
++        raise perm.Refused("that agent cannot be added")
++    return app._hold_admin(p, "buzz.team_member", desktop, {"slug": slug, "agent": agent},
++                           "Add %s to the group %s" % (label(agent), g["name"]),
++                           {"do": "team_member", "name": g["name"]})
++
++def run(app, x, key):
++    """core._run for a held team effect: spend the one yes on exactly these bytes, then do it."""
++    spec, desktop = x["spec"], x["desktop"]
++    p = restore.who(spec["by"])
++    if spec["do"] == "team_post":
++        agent, slug = app.agent_for(p), spec["slug"]
++        args = {"channel": slug, "text": spec["text"]}
++        try:
++            g = _member(app, p, desktop, slug)
++            if not any(m["id"] == agent.id for m in g["members"]):
++                raise perm.Refused("%s is not in the group %s" % (label(agent.id), g["name"]))
++            key_of = app.buzz_mock.pubkey(agent.id)
++            there = any(e["pubkey"] == key_of and e["content"] == spec["text"] and e["created_at"] >= spec["at"]
++                        for e in _query(app, p.id, [{"#h": [g["channel"]], "kinds": [9], "limit": 100}]))
++            if not there:                          # a send that landed before a restart is not sent twice
++                app._regrant(x)
++                app.buzz(agent).call(agent, "post", desktop, args, approval=x["token"], data_class="internal")
++        except OSError:
++            app.gate._approved.pop(x["token"], None)
++            del app.doing[key]
++            propose_post(app, p, desktop, slug, spec["text"], spec["at"])   # held again: the yes is spent
++            raise
++        app.ledger.emit("message.post", agent.id, desktop, data={"group": spec["name"]})
++        return
++    args = spec["args"]
++    app._regrant(x)
++    app.gate.pass_through(p, spec["op"], args, "access", desktop, approval=x["token"])
++    adapter, slug = app.buzz(p), args["slug"]
++    if spec["do"] == "team_group":
++        steps = args["plan"]
++    else:
++        steps = [("add_member", {"channel": slug, "pubkey": SERVICE, "member_kind": "service"}),
++                 ("add_member", {"channel": slug, "pubkey": args["agent"], "member_kind": "agent"})]
++        app.buzz_mock.pubkey(args["agent"])
++    send = app.buzz_mock.as_signer(p.id)
++    for i, (op, a) in enumerate(steps):
++        a = dict(a, channel=slug)
++        adapter.validate(adapter.by_name[op], a)
++        try:
++            send(adapter.build(adapter.by_name[op], a))
++        except OSError:
++            if spec["do"] == "team_member" and i == 0:    # the group may already have its service
++                continue
++            app.ledger.emit("admin.action", p.id, desktop, data={"cat": "buzz", "act": op + " failed", "obj": slug})
++            del app.doing[key]                            # a half made group is never finished on a guess
++            raise
++        app.ledger.emit("admin.action", p.id, desktop, data={"cat": "buzz", "act": op, "obj": slug})
++    if spec["do"] == "team_group":
++        app.ledger.emit("group.created", x["by"]["id"], desktop, data={"name": spec["name"]})
++
++# ---- meetings on LiveKit
++def _livekit(method, grant, body):
++    key, _, secret = os.environ["LIVEKIT_KEYS"].partition(":")
++    now = int(time.time())
++    tok = meeting.token(key.strip(), secret.strip(), {"nbf": now - 5, "exp": now + 60, "video": grant})
++    req = urllib.request.Request(os.environ.get("AURORA_LIVEKIT_URL", "http://livekit:7880") +
++                                 "/twirp/livekit.RoomService/" + method, json.dumps(body).encode(),
++                                 {"Content-Type": "application/json", "Authorization": "Bearer " + tok})
++    with urllib.request.urlopen(req, timeout=10) as r:
++        return json.load(r)
++
++def meetings(app, p, desktop):
++    """Rooms and who is in them from LiveKit; who joined and who was asked from the Ledger."""
++    perm.check(p, "read", desktop, data_class="internal")
++    open_rooms = [r["name"] for r in _livekit("ListRooms", {"roomList": True}, {}).get("rooms", [])
++                  if r["name"].startswith(desktop + "-")]
++    log = [e for e in app.ledger.events if e["type"] in ("meeting.join", "admin.action") and e["desktop"] == desktop
++           and (e["type"] == "meeting.join" or e["data"].get("cat") == "meeting")]
++    rooms = {}
++    for e in log:
++        rid = e["data"]["id"] if e["type"] == "meeting.join" else e["data"]["obj"]
++        room = rooms.setdefault(rid, {"room": rid, "joins": [], "invited": [], "pending": [], "here": [], "live": False})
++        if e["type"] == "meeting.join":
++            room["joins"].append({"id": e["actor"], "name": label(e["actor"]), "at": e["ts"], "seq": e["seq"]})
++            room["pending"] = [a for a in room["pending"] if a != e["actor"]]
++        elif e["data"]["act"] == "agent invited":
++            agent = app.agent_for(p).id
++            room["invited"].append({"id": agent, "by": e["actor"], "seq": e["seq"]})
++            room["pending"] = [agent]
++    for rid in open_rooms:
++        room = rooms.setdefault(rid, {"room": rid, "joins": [], "invited": [], "pending": [], "here": [], "live": True})
++        room["live"] = True
++        for who in _livekit("ListParticipants", {"roomAdmin": True, "room": rid}, {"room": rid}).get("participants", []):
++            part = who["identity"].split(":", 2)
++            room["here"].append({"identity": who["identity"], "name": label(part[-1])})
++    return {"desktop": desktop, "rooms": sorted(rooms.values(), key=lambda r: (not r["live"], r["room"]))}
++
++@operation
++def start_meeting(app, p, desktop, name):
++    if not isinstance(name, str) or not NAME.fullmatch(name.strip()):
++        raise perm.Refused("a meeting name is 1 to 50 letters, digits, spaces, hyphens, or underscores")
++    room = "%s-%s" % (desktop, channel_of(name.strip()))
++    app.gate.pass_through(p, "livekit.create_room", {"room": room}, "write", desktop, data_class="internal")
++    _livekit("CreateRoom", {"roomCreate": True}, {"name": room, "empty_timeout": 1800})
++    app.ledger.emit("admin.action", p.id, desktop, data={"cat": "meeting", "act": "started", "obj": room})
++    return room
++
++@operation
++def invite(app, p, desktop, room):
++    if not isinstance(room, str) or not room.startswith(desktop + "-"):
++        raise perm.Refused("that room is on another desktop")
++    if not any(r["name"] == room for r in _livekit("ListRooms", {"roomList": True}, {}).get("rooms", [])):
++        raise perm.Refused("that meeting is not running")
++    app.gate.pass_through(p, "livekit.invite_agent", {"room": room}, "write", desktop, data_class="internal")
++    app.ledger.emit("admin.action", p.id, desktop, data={"cat": "meeting", "act": "agent invited", "obj": room})
++
++# ---- the doors
++def get(app, lock, p, desktop, path, query):
++    if path == "/team":
++        return view(app, p, desktop, query.get("group", [None])[0])
++    with lock:
++        return meetings(app, p, desktop)
++
++def post(app, lock, anchor, p, desktop, path, a):
++    if path == "/team/post":
++        with lock:
++            g = say_in(app, p, desktop, a["group"], a["text"])
++        asked = next((m for m in g["members"] if m["id"] == app.agent_for(p).id
++                      and re.search("@" + re.escape(m["name"]) + r"\b", a["text"], re.I)), None)
++        if not asked:
++            return {"said": "Sent to " + g["name"]}
++        job, item = ask_agent(app, lock, anchor, p, desktop, a["group"], a["text"].strip())
++        return {"said": "%s drafted an answer in job %s. It waits in Decide as %s." % (asked["name"], job, item),
++                "job": job, "held": item}
++    with lock:
++        if path == "/team/group":
++            return {"held": new_group(app, p, desktop, a["name"], a.get("people", []),
++                                      a.get("agents", ["yield-analyst"]))}
++        if path == "/team/member":
++            return {"held": new_member(app, p, desktop, a["group"], a["agent"])}
++        if path == "/meeting/start":
++            return {"room": start_meeting(app, p, desktop, a["name"])}
++        if path == "/meeting/invite":
++            invite(app, p, desktop, a["room"])
++            return {"said": "Asked the agent to join"}
++    raise perm.Refused("no such path")
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/INVENTORY.md master/deploy/INVENTORY.md
+--- ../../r025/wd3dd/master/deploy/INVENTORY.md	2026-12-27 06:34:55.057836026 +0000
++++ master/deploy/INVENTORY.md	2026-12-27 09:15:19.467129615 +0000
+@@ -11,10 +11,10 @@
+ | au/inbox | inbox | stand-in |  | aurora_contracts/adapters/buzz.py | mockup data on screen; no mail or chat connector is served; aurora_slice/mail.py is a mock |
+ | au/decide | decide, safety | live | GET /board, POST /decide |  | holds and decided items come from /board on load and every 2 s; no mockup cards (screens_check.js) |
+ | au/artifacts | artifacts | stand-in |  | aurora_contracts/adapters/agentverse.py | mockup data on screen; no artifact service |
+-| au/people | people | stand-in |  | aurora_contracts/adapters/buzz.py | mockup data on screen; the Buzz relay runs on the stack but no route lists people |
+-| au/team | agents | stand-in |  | aurora_contracts/adapters/buzz.py | mockup data on screen; no route lists agents |
+-| au/groups | groups | stand-in |  | aurora_contracts/adapters/buzz.py | mockup data on screen; Buzz groups are created and posted to, but no route reads them |
+-| au/meetings | meetings, events | stand-in | POST /meeting/token | aurora_contracts/adapters/livekit.py | mockup data on screen; token route and join webhook exist; the screen calls neither |
++| au/people | people | live | GET /team | aurora_contracts/adapters/buzz.py | members of the Buzz groups this person can see; no mockup people (team_check.js) |
++| au/team | agents | live | GET /team | aurora_contracts/adapters/buzz.py | agents and their Buzz groups (team_check.js) |
++| au/groups | groups | live | GET /team, POST /team/group, /team/member, /team/post | aurora_contracts/adapters/buzz.py | private streams only; threads, reactions, direct messages, and forums are not served (team_check.js) |
++| au/meetings | meetings, events | live | GET /meetings, POST /meeting/start, /meeting/invite, /meeting/token | aurora_contracts/adapters/livekit.py | rooms and joins are live; no human sound or video; the agent media client is a stand-in (team_check.js) |
+ | au/calendar | calendar | stand-in |  |  | mockup data on screen; no calendar connector |
+ | au/now | activity | live | GET /board, POST /say |  | the Work board: every job of this desktop from /board; no mockup cards (screens_check.js) |
+ | au/live | wall, workers | stand-in |  | aurora_contracts/adapters/noca.py | mockup data on screen; the worker is a stand-in |
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/agent_runner.py master/deploy/agent_runner.py
+--- ../../r025/wd3dd/master/deploy/agent_runner.py	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/agent_runner.py	2026-12-27 07:29:04.467672278 +0000
+@@ -0,0 +1,35 @@
++"""STAND-IN for the agent's media client (LiveKit Agents is not installed): for every meeting of a desktop
++that asked for the agent, ask AURORA for the agent's token and join with headless Chromium (join.js).
++  python3 deploy/agent_runner.py <project> <person> <desktop> [ms to stay]      (host side, Linux)"""
++import json, os, subprocess, sys, urllib.parse, urllib.request
++HERE = os.path.dirname(os.path.abspath(__file__))
++P, USER, DESK = sys.argv[1:4]
++STAY = sys.argv[4] if len(sys.argv) > 4 else "3000"
++ENV = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, ".env")))
++COMPOSE = ["docker", "compose", "-p", P, "-f", os.path.join(HERE, "compose.yaml"), "--env-file", os.path.join(HERE, ".env")]
++
++def out(*a):
++    return subprocess.run(a, capture_output=True, text=True, timeout=60).stdout.strip()
++
++def ip(service):
++    return out("docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
++               out(*COMPOSE, "ps", "-q", service))
++
++def http(url, data, headers):
++    with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=60) as r:
++        return json.load(r)
++
++form = urllib.parse.urlencode({"grant_type": "password", "client_id": "aurora", "username": USER,
++                               "password": os.environ.get("STAGING_PASSWORD") or ENV["STAGING_PASSWORD"]}).encode()
++tok = http("http://%s:8080/realms/aurora/protocol/openid-connect/token" % ip("keycloak"), form,
++           {"Host": "keycloak:8080"})["access_token"]
++base, head = "http://%s:8765" % ip("slice"), {"Host": "slice", "Authorization": "Bearer " + tok,
++                                             "Content-Type": "application/json"}
++for room in http(base + "/meetings?desktop=" + DESK, None, head)["rooms"]:
++    if not (room["live"] and room["pending"]):
++        continue
++    t = http(base + "/meeting/token", json.dumps({"room": room["room"], "desktop": DESK}).encode(), head)["token"]
++    url = "ws://%s:7880/rtc?access_token=%s&protocol=9&auto_subscribe=1" % (ip("livekit"), t)
++    r = subprocess.run(["node", os.path.join(HERE, "join.js"), url, STAY], capture_output=True, text=True, timeout=90,
++                       env=dict(os.environ, NODE_PATH=out("npm", "root", "-g")))
++    print(room["room"], r.stdout.strip() or r.stderr[-300:])
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/arabic_check.js master/deploy/arabic_check.js
+--- ../../r025/wd3dd/master/deploy/arabic_check.js	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/arabic_check.js	2026-12-27 08:21:53.402158231 +0000
+@@ -0,0 +1,116 @@
++/* Chromium against the single test server (local.py) or the staging stack (live.sh).
++   argv: [shots-folder]. env: BASE, TOKS (local) or PW (live: signs in through the served page). */
++const {chromium}=require('playwright');
++const B=process.env.BASE, T=process.env.TOKS&&JSON.parse(process.env.TOKS), PW=process.env.PW, SHOTS=process.argv[2]||'';
++const REQ='Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads';
++const VIEWS=Object.fromEntries((process.env.VIEWS||'wide:1280x800,narrow:360x740').split(',').map(s=>{ const [n,d]=s.split(':'), [w,h]=d.split('x').map(Number); return [n,{width:w,height:h}]; }));
++let fails=0; const ok=(n,c,x='')=>{ if(!c) fails++; console.log((c?'PASS':'FAIL')+'  '+n+(x?'  ('+String(x).slice(0,1500)+')':'')); };
++/* what may stay in Latin letters: the product and vendor names, ids, the key hint, the desktop's own name, the switch */
++const NAMES=/acmerobotics\.example|Acme Robotics|plant-leads|Plant leads|Line two|Yield Analyst|Buzz|AURORA( OS)?|Microsoft|Google|fabline\.example|Plant|\b[JD]\d+\b|⌘K|\bEN\b|\bG\b|\bAU\b|\bFabline\b|\b[0-9a-f]{12,}\b/g;
++const scan=(p,sel)=>p.evaluate(([sel,names])=>{ const re=new RegExp(names,'g'), left=[], over=[]; let seen=0;
++  const shown=e=>e.checkVisibility({opacityProperty:true,visibilityProperty:true})&&e.getClientRects().length;
++  const latin=t=>/[A-Za-z]/.test(t.replace(re,''));
++  const scroller=(e,root)=>{ for(let a=e.parentElement;a&&a!==root.parentElement;a=a.parentElement) if(/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) return a; return null; };
++  const roots=[...document.querySelectorAll(sel)].filter(shown);
++  for(const root of roots){
++   for(const e of [root,...root.querySelectorAll('*')]){ if(e.closest('script,style,svg')||!shown(e)) continue;
++    for(const n of e.childNodes) if(n.nodeType===3&&n.nodeValue.trim()){ seen++; if(!e.closest('[data-user]')&&latin(n.nodeValue)) left.push(n.nodeValue.trim()); }
++    if(!e.closest('[data-user],[data-langswitch]')) for(const a of ['placeholder','aria-label','title','data-tip']) if(e.hasAttribute(a)&&latin(e.getAttribute(a))) left.push('@'+e.getAttribute(a));
++    const r=e.getBoundingClientRect(); if(r.width<2||r.height<2) continue;
++    const who=e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/)[0]:'')+' "'+(e.textContent||'').trim().slice(0,24)+'"';
++    const s=scroller(e,root), box=s&&s.getBoundingClientRect();
++    /* off the screen, and no scrolling or clipping box inside this screen explains it */
++    if(!s&&(r.left<-1.5||r.right>innerWidth+1.5)) over.push('off screen '+who+' '+Math.round(r.left)+'..'+Math.round(r.right));
++    /* past a scrolling or clipping box that is not a carousel: cut off */
++    else if(s&&(r.left<box.left-1.5||r.right>box.right+1.5)&&getComputedStyle(s).overflowX!=='auto'&&getComputedStyle(s).overflowX!=='scroll'&&getComputedStyle(e).textOverflow!=='ellipsis'&&getComputedStyle(e).position!=='absolute') over.push('clipped '+who);
++    /* its own words do not fit in it */
++    if([...e.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim())&&e.clientWidth>0&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).textOverflow!=='ellipsis') over.push('words wider than box '+who); } }
++  /* every drawn line of words stays inside the box that holds it (inline words are not seen by the rules above) */
++  for(const root of roots){ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const e=n.parentElement; if(!n.nodeValue.trim()||e.closest('script,style,svg')||!shown(e)) continue;
++    let h=e; while(h!==root&&getComputedStyle(h).display.startsWith('inline')) h=h.parentElement;
++    let cut=false; for(let a=e;a;a=a===h?null:a.parentElement){ const cs=getComputedStyle(a); if(cs.textOverflow==='ellipsis'||/auto|scroll/.test(cs.overflowX)) cut=true; }
++    if(cut) continue; const g=document.createRange(); g.selectNodeContents(n); const box=h.getBoundingClientRect();
++    for(const r of g.getClientRects()) if(r.width>1&&box.width>1&&(r.left<box.left-2||r.right>box.right+2)){ over.push('line sticks out "'+n.nodeValue.trim().slice(0,30)+'" by '+Math.round(Math.max(box.left-r.left,r.right-box.right))); break; } } }
++  if(document.documentElement.scrollWidth>innerWidth+1) over.push('page scrolls sideways '+document.documentElement.scrollWidth);
++  return {roots:roots.length,seen,left:[...new Set(left)],over:[...new Set(over)]}; },[sel,NAMES.source]);
++
++async function person(b,view,name,lang){
++ const c=await b.newContext({viewport:VIEWS[view],extraHTTPHeaders:T?{Authorization:'Bearer '+T[name]}:{}});
++ const p=await c.newPage(); p.errs=[]; p.outside=[]; p.fonts=[];
++ p.on('pageerror',e=>p.errs.push(String(e).slice(0,160))); p.on('console',m=>{ if(m.type()==='error') p.errs.push(m.text().slice(0,160)); });
++ p.on('request',r=>{ const u=r.url(); if(!u.startsWith('data:')&&!u.startsWith('blob:')&&new URL(u).host!==new URL(B).host) p.outside.push(u); });
++ p.on('response',r=>{ if(r.url().includes('DejaVu')) p.fonts.push(r.status()+' '+r.url().split('/').pop()); });
++ await p.goto(B+'/');
++ if(!T){ await p.fill('[name=username]',name); await p.fill('[name=password]',PW); await Promise.all([p.waitForNavigation(),p.click('button[type=submit]')]); }
++ await p.waitForTimeout(1200);
++ if(lang==='ar'){ await p.locator('[data-langswitch]').first().evaluate(e=>{ if(window.AURORA_LANG.get()!=='ar') e.click(); }); }
++ return p; }
++const gateIn=async p=>{ if(await p.locator('#gate').isVisible()){ await p.locator('#gate .btn').first().click(); await p.waitForTimeout(2200); } };
++/* a person's way to a screen: the dock or the side list is not there on a phone, so the page's own open() */
++const show=async(p,id)=>{ await p.evaluate(()=>document.querySelectorAll('.win [aria-label="Close"],.win [aria-label="إغلاق"]').forEach(x=>x.click())); await p.waitForTimeout(350);
++ await p.evaluate(id=>AURORA_OPEN(id),id); await p.waitForTimeout(900); };
++
++async function screen(p,view,name,sel){ await p.waitForTimeout(400); const r=await scan(p,sel);
++ ok(view+' '+name+': on screen with words', r.roots>0&&r.seen>0, r.roots+' boxes, '+r.seen+' text runs');
++ ok(view+' '+name+': no untranslated string', !r.left.length, r.left.join(' | '));
++ ok(view+' '+name+': nothing overflows', !r.over.length, r.over.join(' | '));
++ ok(view+' '+name+': right to left', await p.evaluate(()=>document.documentElement.dir==='rtl'&&document.documentElement.lang==='ar'));
++ if(SHOTS) await p.screenshot({path:SHOTS+'/'+view+'_'+name+'.png'}); }
++
++(async()=>{
++ const b=await chromium.launch({args:['--no-proxy-server']});
++ for(const view of Object.keys(VIEWS)){
++  if(!T){ const c=await b.newContext({viewport:VIEWS[view]}), s=await c.newPage(); await s.goto(B+'/'); await s.click('[data-langswitch]'); await screen(s,view,'signin','body');
++    await s.fill('[name=username]','lena'); await s.fill('[name=password]','wrong'); await s.click('button[type=submit]'); await s.waitForTimeout(1500); await screen(s,view,'signin refused','body'); await c.close(); }
++  const p=await person(b,view,'lena','ar');
++  await screen(p,view,'gate','#gate'); await gateIn(p);
++  await screen(p,view,'bar, dock, and chat strip','#bar,#dock,#cbar .cb-status');
++  /* Ask: a person types in the Ask window (in English on the wide view, which makes the job) */
++  await show(p,'ask'); if(view==='wide'){ await p.fill('#askIn',REQ); await p.press('#askIn','Enter'); await p.waitForTimeout(3500); await show(p,'ask'); }
++  await screen(p,view,'ask','.win[data-id="ask"]');
++  for(const id of ['work','decide','ledger']){ await show(p,id); await screen(p,view,id,'.win[data-id="'+id+'"]'); }
++  await screen(p,view,'chat strip with a hold waiting','#cbar .cb-status');
++  /* the positive control: the asker is offered the approve button */
++  await show(p,'decide'); ok(view+' decide: the asker sees one approve control', await p.locator('.win [data-slice-ok]').count()===1);
++  /* data marked as a person's words is only words the service sent */
++  const bad=await p.evaluate(async()=>{ const s=await (await fetch('/board')).text(); return [...document.querySelectorAll('[data-user]')].map(e=>e.textContent).filter(t=>t&&!s.includes(JSON.stringify(t).slice(1,-1))); });
++  ok(view+' marked user words all come from the service', !bad.length, bad.join(' | '));
++  ok(view+' no page errors, no outside request', !p.errs.length&&!p.outside.length, p.errs.concat(p.outside).join(' | '));
++  if(view==='wide'){ ok('Arabic face is fetched from the stack', p.fonts.some(f=>f.startsWith('200')), p.fonts.join(' '));
++    const face=await p.evaluate(async()=>{ const l=await document.fonts.load('500 14px Inter','ابحث'), h=await document.fonts.load('600 14px Inter','ابحث'); return [l.map(f=>f.unicodeRange+' '+f.status),h.map(f=>f.unicodeRange+' '+f.status)]; });
++    ok('Inter 500 and 600 draw Arabic from a served face', face.every(x=>x.some(s=>/U\+600/i.test(s)&&s.endsWith('loaded'))), JSON.stringify(face).slice(0,200));
++    if(!process.env.QUICK){ await show(p,'work'); await p.evaluate(()=>document.querySelector('#dock [data-dock="aurora"]').click()); await p.waitForTimeout(900);
++    console.log('COUNT  chat bar English strings (mockup sample chat): '+(await scan(p,'#cbar')).left.length);
++    /* every app window: the switch reaches it (direction), and how much is still English is counted, not claimed */
++    const all=await p.evaluate(()=>AURORA_APPS()); let rtl=0, clean=0, words=0;
++    for(const id of all){ await show(p,id); const r=await scan(p,'.win[data-id="'+id+'"] .wc'); if(await p.evaluate(()=>document.documentElement.dir==='rtl')) rtl++; if(r.roots&&!r.left.length) clean++; words+=r.left.length; }
++    console.log('COUNT  apps '+all.length+', right to left '+rtl+', fully Arabic '+clean+', English strings left '+words);
++    ok('the switch reaches every app window', rtl===all.length, rtl+' of '+all.length); }
++    /* back to English restores the exact words */
++    await show(p,'decide'); await p.click('[data-langswitch]'); await p.waitForTimeout(600);
++    const t=await p.evaluate(()=>[document.documentElement.dir,document.querySelector('.win[data-id="decide"]')?.textContent||'']);
++    ok('switching back gives English, left to right', t[0]==='ltr'&&t[1].includes('Approve')&&t[1].includes('Waiting on you')&&!/[\u0600-\u06FF]/.test(t[1]), t[1].slice(0,120));
++    await p.click('[data-langswitch]'); await p.reload(); await p.waitForTimeout(1500); ok('the choice is kept after a reload', await p.evaluate(()=>document.documentElement.dir)==='rtl'); }
++  await p.context().close();
++  for(const who of [process.env.MO||'mo','vic']){ const m=await person(b,view,who,'ar'); await gateIn(m); await show(m,'decide'); await m.waitForTimeout(3000);
++   const got=await m.evaluate(async()=>{ const b=await (await fetch('/board')).json();
++     return {holds:b.decide.length, flags:b.decide.map(d=>d.may_approve), buttons:[...document.querySelectorAll('[data-slice-ok],[data-approve]')].filter(e=>e.checkVisibility()).length, inDom:document.querySelectorAll('[data-slice-ok],[data-approve]').length,
++      words:[...document.querySelectorAll('button')].filter(e=>e.checkVisibility()&&/^(Approve|موافقة)$/.test(e.textContent.trim())).map(e=>e.closest('[id],.win')?.id||e.className)}; });
++   ok(view+' '+who+': the hold is listed and Decide shows no approve control', got.holds===1&&!got.buttons&&!got.inDom&&!got.words.length, JSON.stringify(got));
++   await screen(m,view,'decide as '+who,'.win[data-id="decide"]');
++   const r=await m.evaluate(async()=>{ const b=await (await fetch('/board')).json(); const r=await fetch('/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.decide[0].id,decision:'approve'})}); return r.status; });
++   ok(view+' '+who+': the door refuses the approve as well', r===409||r===403, r);
++   await m.context().close(); }
++ }
++ /* the windows the other two changes added: nothing may overflow in either language; English strings are counted */
++ for(const view of Object.keys(VIEWS)) for(const lang of ['ar','en']){
++  const p=await person(b,view,T?'ada':'omar',lang); await gateIn(p); let left=0;
++  for(const id of ['ask','work','decide','ledger','settings','people','groups','agents','meetings']){ await show(p,id); await p.waitForTimeout(1500);
++   const r=await scan(p,'.win[data-id="'+id+'"]'); left+=lang==='ar'?r.left.length:0;
++   ok(view+' '+lang+' omar '+id+': shown, nothing overflows', r.roots>0&&r.seen>0&&!r.over.length, r.over.join(' | '));
++   if(SHOTS) await p.screenshot({path:SHOTS+'/'+view+'_'+lang+'_omar_'+id+'.png'}); }
++  if(lang==='ar') console.log('COUNT  '+view+' omar, 9 windows: strings still in Latin letters (names, data, and untranslated words) '+left);
++  ok(view+' '+lang+' omar: no page errors, no outside request', !p.errs.length&&!p.outside.length, p.errs.concat(p.outside).slice(0,3).join(' | '));
++  await p.context().close(); }
++ await b.close(); console.log(fails+' failed'); process.exit(fails?1:0);
++})().catch(e=>{ console.log('FAIL  check stopped: '+e); process.exit(1); });
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/forward.py master/deploy/forward.py
+--- ../../r025/wd3dd/master/deploy/forward.py	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/forward.py	2026-12-27 07:29:04.439218034 +0000
+@@ -0,0 +1,19 @@
++"""forward.py <ip> <command>: 127.0.0.1 -> the slice (the stack publishes no host port), then the command with BASE."""
++import os, socket, subprocess, sys, threading
++s = socket.create_server(("127.0.0.1", 0))
++def pipe(a, b):
++    try:
++        while data := a.recv(65536):
++            b.sendall(data)
++    except OSError:
++        pass
++    finally:
++        b.close()
++def serve():
++    while True:
++        a = s.accept()[0]
++        b = socket.create_connection((sys.argv[1], 8765))
++        threading.Thread(target=pipe, args=(a, b), daemon=True).start()
++        threading.Thread(target=pipe, args=(b, a), daemon=True).start()
++threading.Thread(target=serve, daemon=True).start()
++sys.exit(subprocess.run(sys.argv[2:], env=dict(os.environ, BASE="http://127.0.0.1:%d" % s.getsockname()[1])).returncode)
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/g5_all.sh master/deploy/g5_all.sh
+--- ../../r025/wd3dd/master/deploy/g5_all.sh	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/g5_all.sh	2026-12-27 07:55:11.306403726 +0000
+@@ -0,0 +1,60 @@
++#!/bin/sh
++# sh deploy/g5_all.sh <project> [wizard|restart|work|arabic|down|all] : ONE stack, started empty, checked in order, down -v.
++# "all" runs the three stages in one command (about 20 min). The stages exist for callers with a time limit:
++# the stack and its data stay up between them, and "arabic" (or any failed "wizard") ends with down -v.
++D=$(cd "$(dirname "$0")" && pwd); P=$1; K=${2:-all}
++C="docker compose -p $P -f $D/compose.yaml --env-file $D/.env"
++export MO=moe NODE_PATH=${NODE_PATH:-$(npm root -g)} SHOTS=${SHOTS:-$D/../../shots-$P}; mkdir -p "$SHOTS"
++S=$(date +%s); R=0
++at() { echo "## $1 at $(($(date +%s)-S)) s"; }
++down() { $C down -v --remove-orphans >/dev/null 2>&1; rm -f "$D/.env"; echo "containers left: $(docker ps -aq --filter label=com.docker.compose.project=$P | wc -l), volumes left: $(docker volume ls -q --filter label=com.docker.compose.project=$P | wc -l)"; }
++env_of() { sed -n "s/^$1=//p" "$D/.env"; }
++ip() { docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $($C ps -q slice); }
++pw() { export CODE=$(env_of AURORA_SETUP_CODE) PW="pw-$(env_of STAGING_PASSWORD | cut -c1-20)"; }
++run() { timeout 250 node "$D/g5_browser.js" $(ip) "$1" || R=1; }
++wizard() {
++  [ -f "$D/.env" ] && { echo "deploy/.env exists: use a fresh copy of the tree"; exit 2; }
++  down
++  AURORA_REALM=./staging/realm_empty.json timeout 450 sh "$D/up.sh" "$P" > "$SHOTS/up.log" 2>&1 || { tail -20 "$SHOTS/up.log"; $C logs --tail 15 keycloak slice; down; exit 1; }
++  at "empty stack up"; pw
++  run setup; at "wizard done"
++  run change; at "settings changed"
++}
++restart() {
++  pw
++  $C down >/dev/null 2>&1; echo "stack down, volumes kept: $(docker ps -aq --filter label=com.docker.compose.project=$P | wc -l) containers"
++  timeout 450 sh "$D/up.sh" "$P" > "$SHOTS/up2.log" 2>&1 || { tail -20 "$SHOTS/up2.log"; down; exit 1; }
++  at "stack up again"
++  run read; run verify; at "read back"
++  $C exec -T -e PYTHONDONTWRITEBYTECODE=1 slice python - <<'PY' || R=1
++import glob, os, sys; sys.path[:0] = ['/app']
++from aurora_slice.ledger import check_folder
++bad = 0; got = {}
++for f in sorted(glob.glob('/data/*/ledger.jsonl')):
++    d = os.path.dirname(f); problems, es = check_folder(d); bad += len(problems)
++    got[os.path.basename(d)] = sorted(e['data']['key'] for e in es if e['type'] == 'setting.changed')
++top = got.pop('_workspace', [])
++ok = not bad and top == ['aur.worker_answer', 'sys.airgap', 'sys.model', 'sys.model'] and not any(got.values()) and len(got) >= 3
++print("%s  workspace chain holds the wizard's model and the 3 changes once each, %d desktop chains hold none (%s, %d verify problems)" % ("PASS" if ok else "FAIL", len(got), top, bad))
++sys.exit(not ok)
++PY
++  run revert; at "settings set back"
++}
++work() {
++  pw
++  echo "--- Ask, Work, Decide, Ledger"; ADMIN=omar STAGING_PASSWORD="$PW" timeout 300 python3 -B "$D/screens_check.py" "$P" "$SHOTS" || R=1; at "screens checked"
++  echo "--- People, Groups, Agents, Meetings"; ADMIN=omar STAGING_PASSWORD="$PW" timeout 300 python3 -B "$D/team_check.py" "$P" "$SHOTS" || R=1; at "team checked"
++}
++arabic() {
++  pw
++  echo "--- English and Arabic at 1280 by 800 and 360 px"; QUICK=1 VIEWS=wide:1280x800,narrow:360x740 timeout 400 python3 -B "$D/forward.py" $(ip) node "$D/arabic_check.js" "$SHOTS" || R=1; at "languages checked"
++}
++case $K in
++  wizard) wizard;;
++  restart) restart;;
++  work) work;;
++  arabic) arabic; down;;
++  down) down;;
++  all) trap down EXIT; wizard; restart; work; arabic;;
++esac
++echo "g5_all $K: exit $R"; exit $R
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/g5_browser.js master/deploy/g5_browser.js
+--- ../../r025/wd3dd/master/deploy/g5_browser.js	2026-12-27 05:42:57.128549163 +0000
++++ master/deploy/g5_browser.js	2026-12-27 07:55:11.304965526 +0000
+@@ -5,7 +5,7 @@
+ const fwd=net.createServer(c=>{ const u=net.connect(8765,ip); c.pipe(u).pipe(c); c.on('error',()=>u.destroy()); u.on('error',()=>c.destroy()); });
+ let fails=0; const ok=(n,c,x='')=>{ if(!c) fails++; console.log((c?'PASS':'FAIL')+'  '+n+(x?'  ('+x+')':'')); };
+ const errs=[], outside=[];
+-async function page(b){ const pg=await (await b.newContext({viewport:{width:1280,height:800}})).newPage(); pg.setDefaultTimeout(20000);
++async function page(b){ const pg=await (await b.newContext({viewport:{width:1280,height:800}})).newPage(); pg.setDefaultTimeout(60000);
+  pg.on('pageerror',e=>errs.push(String(e).slice(0,160)));
+  pg.on('console',m=>{ if(m.type()==='error'&&!/status of (401|403|409)/.test(m.text())) errs.push(m.text().slice(0,160)); });
+  pg.on('request',r=>{ const u=r.url(); if(!u.startsWith('data:')&&!u.startsWith('blob:')&&new URL(u).host!=='127.0.0.1:'+PORT) outside.push(u); });
+@@ -31,12 +31,13 @@
+  await to('review');
+  await pg.fill('[data-srv="code"]','wrong'); await pg.fill('[data-srv="user"]','omar'); await pg.fill('[data-srv="pass"]',PW);
+  const person=async(i,n,d)=>{ await pg.fill(`[data-srv="${i}.name"]`,n+' Test'); await pg.fill(`[data-srv="${i}.username"]`,n.toLowerCase()); await pg.fill(`[data-srv="${i}.email"]`,n.toLowerCase()+'@acme.test'); await pg.fill(`[data-srv="${i}.password"]`,PW); await pg.selectOption(`[data-srv="${i}.desktop"]`,d); };
+- await person(0,'Lena','Plant'); await pg.click('[data-srvadd]'); await person(1,'Pete','Finance');
++ await person(0,'Lena','Plant'); await pg.click('[data-srvadd]'); await person(1,'Pete','Finance'); await pg.click('[data-srvadd]'); await person(2,'Moe','Plant'); await pg.click('[data-srvadd]'); await person(3,'Vic','Plant'); await pg.selectOption('[data-srv="3.role"]','Viewer');
+  await go('[data-wz2="finish"]');
+  await pg.waitForFunction(()=>/refused/.test((document.querySelector('[data-srvwhy]')||{}).textContent||''));
+  ok('wrong code: the wizard shows the rule', (await pg.textContent('[data-srvwhy]'))==='setup refused: the setup code is wrong', await pg.textContent('[data-srvwhy]'));
+  await pg.fill('[data-srv="code"]',CODE); await branded(pg,'.wz2','wizard review step'); await shot(pg,'2-review');
+- await Promise.all([pg.waitForURL(BASE+'/',{timeout:60000}), go('[data-wz2="finish"]')]);
++ pg.on('response',async r=>{ if(r.url().endsWith('/setup')&&r.request().method()==='POST'&&r.status()>=500) console.log('## POST /setup answered '+r.status()+' '+await r.text().catch(()=>'')); });
++ await Promise.all([pg.waitForURL(BASE+'/',{timeout:200000}), go('[data-wz2="finish"]')]);
+  await pg.waitForSelector('form#f');
+  ok('Finish creates the workspace and shows the sign-in page', true);
+ }
+@@ -109,6 +110,13 @@
+   await omar.waitForSelector(`.win [data-live="${app}"]`); await omar.waitForTimeout(900);
+   await branded(omar,`.win [data-live="${app}"]`,app); await shot(omar,'5-'+app); }
+ }
++/* back to a connected, answering workspace, on the same Settings window, before Buzz and the jobs */
++async function revert(b){
++ const omar=await signIn(b,'omar'); await openSettings(omar);
++ for(const [k,v] of [['sys.airgap','false'],['aur.worker_answer','in-scope']]){
++  const done=omar.waitForResponse(r=>r.url().endsWith('/settings')&&r.request().method()==='POST');
++  await omar.selectOption(`[data-aset-key="${k}"]`,v); const res=await done; ok('Owner sets '+k+' back to '+v, res.status()===200, res.status()); }
++}
+ async function verify(b){
+  const want={lena:['Plant','Personal'],pete:['Finance','Personal'],omar:['Finance','Plant','Quality','Personal']};
+  for(const u of Object.keys(want)){
+@@ -135,7 +143,7 @@
+ }
+ (async()=>{ await new Promise(r=>fwd.listen(PORT,'127.0.0.1',r));
+  const b=await chromium.launch({args:['--no-proxy-server']});
+- try{ if(mode==='setup'){ await setup(b); await verify(b); } else if(mode==='verify') await verify(b); else if(mode==='change') await change(b); else await read(b); }
++ try{ if(mode==='setup'){ await setup(b); await verify(b); } else if(mode==='verify') await verify(b); else if(mode==='change') await change(b); else if(mode==='revert') await revert(b); else await read(b); }
+  catch(e){ ok('the run finished', false, String(e).split('\n').slice(0,3).join(' ')); }
+  ok('no page errors or console errors', !errs.length, errs.slice(0,3).join(' | ')); ok('no outside requests', !outside.length, outside.slice(0,3).join(' '));
+  console.log('browser checks failed: '+fails); await b.close(); fwd.close(); process.exit(fails?1:0); })();
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/staging/keycloak_setup.py master/deploy/staging/keycloak_setup.py
+--- ../../r025/wd3dd/master/deploy/staging/keycloak_setup.py	2026-12-27 05:31:14.403631497 +0000
++++ master/deploy/staging/keycloak_setup.py	2026-12-27 07:38:12.255150763 +0000
+@@ -13,12 +13,12 @@
+         form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": "aurora-setup",
+                                        "client_secret": self.secret}).encode()
+         try:
+-            with urllib.request.urlopen(keycloak.ISSUER + "/protocol/openid-connect/token", form, timeout=15) as r:
++            with urllib.request.urlopen(keycloak.ISSUER + "/protocol/openid-connect/token", form, timeout=60) as r:
+                 token = json.load(r)["access_token"]
+             req = urllib.request.Request(ADMIN + path, None if body is None else json.dumps(body).encode(),
+                                          {"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+                                          method=method)
+-            with urllib.request.urlopen(req, timeout=20) as r:
++            with urllib.request.urlopen(req, timeout=60) as r:
+                 raw = r.read()
+                 return r.status, (json.loads(raw) if raw else None), r.headers
+         except urllib.error.HTTPError as e:
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/staging/slice_service.py master/deploy/staging/slice_service.py
+--- ../../r025/wd3dd/master/deploy/staging/slice_service.py	2026-12-27 05:31:35.924754476 +0000
++++ master/deploy/staging/slice_service.py	2026-12-27 08:07:44.523539828 +0000
+@@ -8,7 +8,7 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, verify, web, workspace
++from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, team, verify, web, workspace
+ import keycloak, keycloak_setup
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+@@ -23,7 +23,9 @@
+     if LIVE:
+         from aurora_slice import buzz_live
+         mocks.MockBuzz = lambda: buzz_live.LiveBuzz(namespace=desktop)
+-    return core.Slice(story, folder, holder=top.settings)
++    app = core.Slice(story, folder, holder=top.settings)
++    app.roster = lambda: top.roster()          # who the wizard made, read when asked
++    return app
+ 
+ def main():
+     print("second person for access changes:", "on" if perm.second_person() else "off", flush=True)
+@@ -78,6 +80,7 @@
+ 
+     setup = first_run.FirstRun(top, keycloak_setup.KeycloakSetup(os.environ.get("AURORA_SETUP_SECRET", "")),
+                                os.environ.get("AURORA_SETUP_CODE", ""), offered)
++    top.roster = setup.roster
+ 
+     class H(BaseHTTPRequestHandler):
+         def log_message(self, *a):
+@@ -98,7 +101,7 @@
+             self._send(code, json.dumps(value).encode())
+ 
+         def _signed_in(self, tok):
+-            return identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time())
++            return setup.person(identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time()))
+ 
+         def _setup(self):
+             """The only door without a sign-in that writes: the setup code, and only while empty."""
+@@ -240,6 +243,15 @@
+                 return self._send(200, html, "text/html")
+             if u.path == "/settings":
+                 return self._json(200, settings_api.view(top.settings, who[0]))
++            if u.path in ("/team", "/meetings"):
++                try:
++                    app, lock = boards.get(who[1])
++                    offer_group(app, lock, *who)
++                    return self._json(200, team.get(app, lock, who[0], who[1], u.path, q))
++                except perm.Refused as e:
++                    return self._json(403, {"error": str(e)})
++                except (OSError, ConnectionError) as e:
++                    return self._json(503, {"error": str(e)})
+             if u.path not in ("/state", "/board"):
+                 return self._json(404, {"error": "no such path"})
+             try:
+@@ -249,7 +261,7 @@
+                 return self._json(503, {"error": str(e)})
+             with lock:
+                 if u.path == "/board":
+-                    return self._json(200, board.board(app, who[1], int(q.get("after", ["-1"])[0])))
++                    return self._json(200, board.board(app, who[1], int(q.get("after", ["-1"])[0]), who[0]))
+                 job = next(reversed(app.jobs.values()), None)
+                 after = int(q.get("after", ["-1"])[0])
+                 self._json(200, {
+@@ -322,6 +334,8 @@
+                     key, _, secret = os.environ["LIVEKIT_KEYS"].partition(":")
+                     reply = {"token": meeting.agent_token(key.strip(), secret.strip(), app.agent_for(p),
+                                                           desktop, a["room"])}
++                elif self.path.startswith("/team/") or self.path in ("/meeting/start", "/meeting/invite"):
++                    reply = team.post(app, lock, lambda: top.anchor(desktop, app.ledger), p, desktop, self.path, a)
+                 elif self.path == "/say" and answer.question(a.get("text")):
+                     job, said = answer.ask(app, lock, lambda: top.anchor(desktop, app.ledger), a["text"], p,
+                                            desktop, model.Model())
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/team_check.js master/deploy/team_check.js
+--- ../../r025/wd3dd/master/deploy/team_check.js	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/team_check.js	2026-12-27 08:07:44.524763754 +0000
+@@ -0,0 +1,114 @@
++// node team_check.js <url> <password> <compose project> [shots]: People, Groups, Agents on Buzz and Meetings on
++// LiveKit, driven in a real browser. What the screen says is compared with the relay, read separately.
++const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
++const {execFileSync,spawnSync}=require('child_process');
++const [url,PW,PROJECT,SHOTS]=process.argv.slice(2);
++const MO=process.env.MO||'mo', ADMIN=process.env.ADMIN||'ada', HERE=__dirname, ASK='@Yield Analyst what is late on Line 2 zq7?', HELLO='Morning, Line two zq7';
++const SAMPLE=/Oven 2 alarmed|Fabline|Line 3 yield|Sofia|Kenji|Codex|Supplier review|Morning Mei/i;
++let fails=0; const ok=(n,c,x='')=>{ if(!c) fails++; console.log((c?'PASS':'FAIL')+'  '+n+(x?'  ('+String(x).slice(0,260)+')':'')); };
++const compose=a=>execFileSync('docker',['compose','-p',PROJECT,'-f',HERE+'/compose.yaml','--env-file',HERE+'/.env',...a],{encoding:'utf8'});
++/* The relay read without team.py or the browser: a member's signed query from inside the slice container. */
++const relay=()=>JSON.parse(compose(['exec','-T','slice','python','-c',`
++import json; from aurora_slice import buzz_live
++b=buzz_live.LiveBuzz(namespace="plant"); c=b.channel("line-two")
++ev=b.post("/query",[{"kinds":[39000]},{"kinds":[39002]},{"#h":[c],"kinds":[9]}],"${ADMIN}")[1]
++m=[e for e in ev if e["kind"]==39000 and ["d",c] in e["tags"]]
++print(json.dumps({"meta":m and m[-1]["tags"],"agent":b.pubkey("yield-analyst"),"msgs":[[e["pubkey"],e["content"],e["id"]] for e in ev if e["kind"]==9]}))`]));
++
++async function person(b,user,desk='plant'){
++ const c=await b.newContext({viewport:{width:1440,height:900}}); const p=await c.newPage(); const errors=[], outside=[];
++ p.on('pageerror',e=>errors.push(String(e))); p.on('console',m=>{ if(m.type()==='error') errors.push(m.text()+' '+(m.location().url||'')); });
++ p.on('request',r=>{ const u=r.url(); if(!u.startsWith(url)&&!/^(data|blob):/.test(u)) outside.push(u); });
++ await p.goto(url+'/?noboot'); await p.fill('[name=username]',user); await p.fill('[name=password]',PW);
++ await Promise.all([p.waitForNavigation(),p.click('button')]); errors.length=0;
++ await p.goto(url+'/?noboot&desktop='+desk); await p.waitForFunction(()=>window.SLICE); await p.click('#enter'); await p.waitForTimeout(1800);
++ return {c,p,errors,outside};
++}
++const show=async(p,app)=>{ await p.evaluate(()=>document.querySelectorAll('.win [data-close]').forEach(b=>b.click())); await p.waitForTimeout(500);
++ await p.evaluate(a=>{ const b=document.createElement('button'); b.dataset.liveOpen=a; document.body.appendChild(b); b.click(); b.remove(); },app); await p.waitForTimeout(900); };
++const text=(p,app)=>p.evaluate(a=>{ const e=document.querySelector(`.win [data-live="${a}"]`); return e?e.innerText.replace(/\s+/g,' '):''; },app);
++const until=async(fn,secs=40)=>{ const t=Date.now(); for(;;){ let v=false; try{ v=await fn(); }catch(e){} if(v||Date.now()-t>secs*1000) return v; await new Promise(r=>setTimeout(r,700)); } };
++const approve=async(p,re)=>{ await show(p,'decide'); const card=p.locator('.win [data-slice]').filter({hasText:re}).first();
++ await card.waitFor({timeout:30000}); await card.locator('[data-slice-ok]').click(); await p.waitForTimeout(2500); };
++const api=(p,path,body)=>p.evaluate(async([path,body])=>{ const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined); return [r.status,await r.json()]; },[path,body]);
++
++(async()=>{
++ const b=await chromium.launch({args:['--no-proxy-server']});
++ const ada=await person(b,ADMIN); const A=ada.p;
++ await show(A,'groups'); await until(async()=>(await text(A,'groups')).includes('New group'));
++ ok('Groups is the live screen, with no mockup people or messages', (await text(A,'groups')).includes('New group')&&!SAMPLE.test(await A.locator('.win').last().innerText()), (await text(A,'groups')).slice(0,120));
++ await A.fill('[data-t-in="gname"]','Line two'); await A.check('[data-t-pick="lena"]').catch(()=>{}); 
++ const picked=await A.locator('[data-t-pick="lena"]').count();
++ await A.click('[data-t-form="group"] button.btn'); await A.waitForTimeout(2500);
++ ok('a group made in the interface waits: nothing in Buzz yet', !relay().meta.length, JSON.stringify(relay().meta));
++ await approve(A,/Make the private group Line two/);
++ let r=relay(); const flat=JSON.stringify(r.meta||[]);
++ ok('after the yes, the relay holds it as a private stream', flat.includes('["private"]')&&flat.includes('["t","stream"]')&&flat.includes('["name","Line two"]'), flat);
++ await show(A,'groups'); await until(async()=>(await A.locator('.win [data-t="group"]').count())>0);
++ await A.locator('.win [data-t="group"]').filter({hasText:'Line two'}).click(); 
++ ok('the screen shows the group from Buzz with its agent', await until(async()=>/Private stream in Buzz/.test(await text(A,'groups'))&&/Yield Analyst/.test(await text(A,'groups'))), (await text(A,'groups')).slice(0,200));
++ await A.fill('[data-t-in="draft"]',HELLO); await A.press('[data-t-in="draft"]','Enter');
++ ok('a typed message is in Buzz and shows verified', await until(async()=>relay().msgs.some(m=>m[1]===HELLO)&&(await A.locator('.win [data-msg][data-from="'+ADMIN+'"] [data-verified="true"]').count())===1));
++ await A.fill('[data-t-in="draft"]',ASK); await A.press('[data-t-in="draft"]','Enter');
++ const held=await until(async()=>(await api(A,'/board?desktop=plant'))[1].decide.find(d=>/asks to post in Line two/.test(d.title)),60);
++ r=relay(); ok('the agent post waits in Decide, nothing signed by the agent in Buzz', !!held&&!r.msgs.some(m=>m[0]===r.agent), held&&held.title);
++ const draft=held?held.body:'';
++ /* the approve control is offered only to who may: a plant member who did not ask sees the hold and no button */
++ const other=await person(b,MO); await show(other.p,'decide'); await other.p.waitForTimeout(3000);
++ const seen=await other.p.locator('.win [data-live="decide"]').innerText(), btns=await other.p.locator('.win [data-slice-ok]').count();
++ const tried=held?await api(other.p,'/decide',{desktop:'plant',id:held.id,decision:'approve'}):[0];
++ ok('a Member who did not ask: the post is listed, no approve control, the API refuses', /Line two/.test(seen)&&btns===0&&tried[0]===409&&!relay().msgs.some(m=>m[0]===r.agent), btns+' '+JSON.stringify(tried)); await other.c.close();
++ await approve(A,/asks to post in Line two/);
++ r=relay(); const sent=r.msgs.filter(m=>m[0]===r.agent);
++ ok('after the yes, exactly the approved bytes are in Buzz, signed by the agent key', sent.length===1&&sent[0][1]===draft, JSON.stringify(sent).slice(0,200));
++ await show(A,'groups'); await A.locator('.win [data-t="group"]').filter({hasText:'Line two'}).click();
++ const card=A.locator('.win [data-msg][data-from="yield-analyst"]');
++ ok('the agent post shows in the group screen with a verified signature', await until(async()=>(await card.count())===1&&(await card.innerText()).includes('Signature verified')&&(await card.innerText()).includes('Agent')&&(await card.innerText()).includes(r.agent.slice(0,16))), (await card.count())?await card.innerText():'no card');
++ let led=(await api(A,'/board?desktop=plant'))[1];
++ ok('the desktop Ledger has the post, and every signature verifies', led.chain_ok&&led.entries.some(e=>e.type==='message.post'&&e.actor==='yield-analyst'), led.entries.slice(0,4).map(e=>e.type+':'+e.actor).join(' '));
++ if(SHOTS) await A.screenshot({path:SHOTS+'/groups.png'});
++ await show(A,'people'); ok('People lists the members Buzz has', await until(async()=>/lena/i.test(await text(A,'people'))&&/Line two/.test(await text(A,'people'))), (await text(A,'people')).slice(0,200));
++ await show(A,'agents'); ok('Agents lists the agent with its Buzz groups', await until(async()=>/Yield Analyst [^A]*Line two/.test(await text(A,'agents'))), (await text(A,'agents')).slice(0,200));
++ /* a second person, not an admin */
++ const lena=await person(b,'lena'); const L=lena.p;
++ await show(L,'groups'); ok('a member of the group sees it and its messages', await until(async()=>(await L.locator('.win [data-t="group"]').filter({hasText:'Line two'}).count())===1));
++ const no=await api(L,'/team/group',{desktop:'plant',name:'Lena only'}); ok('a Member cannot make a group: the server refuses', no[0]===409&&/may not access/.test(no[1].error), JSON.stringify(no));
++ lena.errors.length=0;
++ const mo=await person(b,MO); const mt=await api(mo.p,'/team?desktop=plant');
++ ok('a plant member outside the group sees neither it nor its messages', mt[0]===200&&!JSON.stringify(mt[1]).includes(HELLO)&&!mt[1].groups.some(g=>g.name==='Line two'), JSON.stringify(mt[1].groups.map(g=>g.name)));
++ const pete=await person(b,'pete','finance'); const pt=await api(pete.p,'/team?desktop=plant'); ok('a person on another desktop is refused', pt[0]===403, pt[0]);
++ /* meetings */
++ await show(A,'meetings'); await A.fill('[data-t-in="name"]','Standup zq7'); await A.press('[data-t-in="name"]','Enter');
++ const room='plant-standup-zq7', rc=A.locator(`.win [data-room="${room}"]`);
++ ok('a meeting started in the interface is a running LiveKit room', await until(async()=>(await rc.count())===1&&(await rc.innerText()).includes('Running')&&(await rc.innerText()).includes('nobody')), (await rc.count())?await rc.innerText():'');
++ await rc.locator('[data-t="invite"]').click();
++ ok('invited, not yet joined: the screen says waiting, not joined', await until(async()=>(await rc.locator('[data-waiting]').count())===1&&!(await rc.innerText()).includes('Yield Analyst joined')));
++ const {spawn}=require('child_process'); let out='';
++ const runner=spawn('python3',['-B',HERE+'/agent_runner.py',PROJECT,ADMIN,'plant','12000'],{stdio:['ignore','pipe','pipe']}); runner.stdout.on('data',d=>out+=d); runner.stderr.on('data',d=>out+=d);
++ const done=new Promise(res=>runner.on('close',res));
++ ok('the agent is shown in the room while it is connected', await until(async()=>/In the room now: Yield Analyst/.test(await rc.innerText())));
++ if(SHOTS) await A.screenshot({path:SHOTS+'/meeting.png'});
++ ok('the join shows in the meeting screen with its Ledger entry', await until(async()=>/Yield Analyst joined[^]*Ledger entry \d+/.test(await rc.innerText())), (await rc.innerText()).replace(/\s+/g,' '));
++ await done; ok('the runner made a real media join', /connected/.test(out), out.trim().slice(-200));
++ led=(await api(A,'/board?desktop=plant'))[1];
++ const shown=Number(((await rc.innerText()).match(/Ledger entry (\d+)/)||[])[1]);
++ ok('that entry number is a signed meeting.join in the desktop Ledger', led.entries.some(e=>e.seq===shown&&e.type==='meeting.join'&&e.actor==='yield-analyst'), shown);
++ await show(A,'ledger'); ok('and the Ledger screen shows it', await until(async()=>/meeting\.join/.test(await text(A,'ledger'))));
++ /* two controls: with the data blocked, the screen must not keep or invent anything */
++ await show(A,'groups'); await until(async()=>(await A.locator('.win [data-msg]').count())>0);
++ await A.route(/\/team(\?|$)/,x=>x.abort());
++ ok('GET /team blocked: unavailable, no group, no message', await until(async()=>/cannot be reached/.test(await text(A,'groups')))&&(await A.locator('.win [data-msg], .win [data-t="group"]').count())===0, (await text(A,'groups')).slice(0,120));
++ await A.unroute(/\/team(\?|$)/);
++ await show(A,'meetings'); await until(async()=>(await rc.count())===1); await A.route(/\/meetings(\?|$)/,x=>x.abort());
++ ok('GET /meetings blocked: unavailable, no room', await until(async()=>/cannot be reached/.test(await text(A,'meetings')))&&(await A.locator('.win [data-room]').count())===0);
++ await A.unroute(/\/meetings(\?|$)/);
++ compose(['stop','buzz']); await show(A,'groups');
++ ok('Buzz stopped: the group screen says unavailable and keeps nothing', await until(async()=>/cannot be reached/.test(await text(A,'groups')),40)&&(await A.locator('.win [data-msg]').count())===0, (await text(A,'groups')).slice(0,120));
++ compose(['start','buzz']);
++ ok('Buzz back: the messages return', await until(async()=>(await A.locator('.win [data-msg]').count())>=2||((await A.locator('.win [data-t="group"]').filter({hasText:'Line two'}).click({timeout:500}).catch(()=>{})),false),60));
++ const words=[]; for(const a of ['people','groups','agents','meetings']){ await show(A,a); await A.waitForTimeout(1200); const t=await text(A,a); if(!t||/\u2014|\s\/\s|[a-z]\/[a-z]/i.test(t)) words.push(a+': '+t.slice(0,80)); }
++ ok('no em dash or copy slash on the four screens', !words.length, words.join(' | '));
++ const bad=[ada,mo,pete].flatMap(x=>x.outside); ok('no request to an outside host', !bad.length, bad.slice(0,3).join(' '));
++ ok('no page errors', !ada.errors.filter(e=>!/Failed to load resource/.test(e)).length, ada.errors.slice(0,4).join(' | '));
++ console.log('team_check: '+fails+' failed'); await b.close(); process.exit(fails?1:0);
++})().catch(e=>{ console.log('FAIL  the walk stopped  ('+String(e).slice(0,300)+')'); process.exit(1); });
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/deploy/team_check.py master/deploy/team_check.py
+--- ../../r025/wd3dd/master/deploy/team_check.py	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/team_check.py	2026-12-27 07:29:04.467440602 +0000
+@@ -0,0 +1,38 @@
++"""Host side. team_check.py <project> [shot folder]: People, Groups, Agents, and Meetings in a real browser (Linux)."""
++import hashlib, json, os, socket, subprocess, sys, threading, urllib.parse, urllib.request
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++P = sys.argv[1]
++ENV = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, ".env")))
++
++def ip(service):
++    cid = subprocess.run(["docker", "compose", "-p", P, "-f", os.path.join(HERE, "compose.yaml"), "--env-file",
++                          os.path.join(HERE, ".env"), "ps", "-q", service], capture_output=True, text=True).stdout.strip()
++    return subprocess.run(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", cid],
++                          capture_output=True, text=True).stdout.strip()
++
++def forward(target):
++    """127.0.0.1 -> the slice, so the page's Host is one the service accepts."""
++    s = socket.create_server(("127.0.0.1", 0))
++    def pipe(a, b):
++        try:
++            while data := a.recv(65536):
++                b.sendall(data)
++        except OSError:
++            pass
++        finally:
++            b.close()
++    def serve():
++        while True:
++            a = s.accept()[0]
++            b = socket.create_connection(target)
++            threading.Thread(target=pipe, args=(a, b), daemon=True).start()
++            threading.Thread(target=pipe, args=(b, a), daemon=True).start()
++    threading.Thread(target=serve, daemon=True).start()
++    return s.getsockname()[1]
++
++base = "http://127.0.0.1:%d" % forward((ip("slice"), 8765))
++npm = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
++sys.exit(subprocess.run(["node", os.path.join(HERE, "team_check.js"), base, os.environ.get("STAGING_PASSWORD") or ENV["STAGING_PASSWORD"], P,
++                         sys.argv[2] if len(sys.argv) > 2 else ""], timeout=280,
++                        env=dict(os.environ, NODE_PATH=npm)).returncode)
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/specs/ask/design.md master/specs/ask/design.md
+--- ../../r025/wd3dd/master/specs/ask/design.md	2026-12-27 06:34:32.982590435 +0000
++++ master/specs/ask/design.md	2026-12-27 08:52:44.576864334 +0000
+@@ -62,7 +62,7 @@
+ ## Cost
+ 
+ - Running: ask_intent under 0.01 ms for the fixed sentences; model routing not measured.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/ask.py` 70 lines, `aurora_slice/core.py` 879 lines, `aurora_slice/answer.py` 105 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/ask.py` 70 lines, `aurora_slice/core.py` 882 lines, `aurora_slice/answer.py` 105 lines.
+ - To build: about 600 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/specs/budgets/design.md master/specs/budgets/design.md
+--- ../../r025/wd3dd/master/specs/budgets/design.md	2026-12-27 06:34:32.947260525 +0000
++++ master/specs/budgets/design.md	2026-12-27 08:52:44.548693042 +0000
+@@ -60,7 +60,7 @@
+ ## Cost
+ 
+ - Running: No money is measured here: the model is a stand-in. Price per run stays 'not measured' until a real model reports tokens.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/job.py` 169 lines, `aurora_slice/core.py` 879 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/job.py` 169 lines, `aurora_slice/core.py` 882 lines.
+ - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/specs/buzz/design.md master/specs/buzz/design.md
+--- ../../r025/wd3dd/master/specs/buzz/design.md	2026-12-27 06:34:33.086581583 +0000
++++ master/specs/buzz/design.md	2026-12-27 08:52:44.632312878 +0000
+@@ -64,7 +64,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/buzz.py` 112 lines, `aurora_contracts/adapters/base.py` 92 lines, `aurora_slice/buzz_live.py` 129 lines, `aurora_slice/core.py` 879 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/buzz.py` 112 lines, `aurora_contracts/adapters/base.py` 92 lines, `aurora_slice/buzz_live.py` 129 lines, `aurora_slice/core.py` 882 lines.
+ - To build: about 700 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/specs/decide/design.md master/specs/decide/design.md
+--- ../../r025/wd3dd/master/specs/decide/design.md	2026-12-27 06:34:32.912332933 +0000
++++ master/specs/decide/design.md	2026-12-27 08:52:44.530314286 +0000
+@@ -61,7 +61,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_slice/core.py` 879 lines, `aurora_contracts/gate.py` 64 lines, `aurora_contracts/permissions.py` 161 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_slice/core.py` 882 lines, `aurora_contracts/gate.py` 64 lines, `aurora_contracts/permissions.py` 161 lines.
+ - To build: about 350 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/specs/events/design.md master/specs/events/design.md
+--- ../../r025/wd3dd/master/specs/events/design.md	2026-12-27 06:34:33.006007565 +0000
++++ master/specs/events/design.md	2026-12-27 08:52:44.593127928 +0000
+@@ -54,7 +54,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/events.py` 96 lines, `aurora_slice/server.py` 125 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/events.py` 96 lines, `aurora_slice/server.py` 126 lines.
+ - To build: about 150 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/specs/interface/design.md master/specs/interface/design.md
+--- ../../r025/wd3dd/master/specs/interface/design.md	2026-12-27 06:34:33.008700509 +0000
++++ master/specs/interface/design.md	2026-12-27 08:52:44.594260540 +0000
+@@ -54,7 +54,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_slice/server.py` 125 lines, `aurora_contracts/adapters/tauri.py` 23 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_slice/server.py` 126 lines, `aurora_contracts/adapters/tauri.py` 23 lines.
+ - To build: about 6000 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/specs/model-gate/design.md master/specs/model-gate/design.md
+--- ../../r025/wd3dd/master/specs/model-gate/design.md	2026-12-27 06:34:32.992659880 +0000
++++ master/specs/model-gate/design.md	2026-12-27 08:52:44.585256976 +0000
+@@ -55,7 +55,7 @@
+ ## Cost
+ 
+ - Running: About 57 tokens per second for a 9B model on the owner's Mac (charter Mac results).
+-- Already written (shared files are counted in each design that uses them): `aurora_slice/model.py` 34 lines, `aurora_slice/core.py` 879 lines, `aurora_slice/egress.py` 54 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_slice/model.py` 34 lines, `aurora_slice/core.py` 882 lines, `aurora_slice/egress.py` 54 lines.
+ - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/tests/test_arabic.py master/tests/test_arabic.py
+--- ../../r025/wd3dd/master/tests/test_arabic.py	1970-01-01 00:00:00.000000000 +0000
++++ master/tests/test_arabic.py	2026-12-27 07:12:18.826828898 +0000
+@@ -0,0 +1,56 @@
++"""Arabic at the display, and who is offered an approve control. No browser here: deploy checks do that."""
++import json, os, re
++
++from aurora_contracts import permissions as perm
++from aurora_slice import board, brand
++from aurora_slice.core import Slice, load_story
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++SRC = os.path.join(HERE, "..", "aurora_slice")
++JS = open(os.path.join(SRC, "arabic.js"), encoding="utf-8").read()
++
++
++def person(name, role="Member"):
++    return perm.Principal(name, role, desktops=frozenset({"plant"}))
++
++
++def held(tmp_path):
++    story = load_story()
++    app = Slice(story, str(tmp_path))
++    app.say(story["request"], person("lena"))
++    return app
++
++
++def flags(app, p):
++    return [(d["may_approve"], d["may_refuse"]) for d in board.board(app, person=p)["decide"]]
++
++
++def test_board_offers_approve_only_to_who_may_approve(tmp_path):
++    app = held(tmp_path)
++    assert flags(app, person("lena")) == [(True, True)]          # her own start
++    assert flags(app, person("ada", "Admin")) == [(True, True)]
++    assert flags(app, person("mo")) == [(False, False)]          # another member
++    assert flags(app, person("vic", "Viewer")) == [(False, False)]
++    assert flags(app, None) == [(False, False)]                  # nobody named: nothing offered
++
++
++def test_every_event_type_has_an_arabic_name():
++    path = os.path.join(SRC, "..", "aurora_contracts", "data", "events.json")
++    with open(path) as f:
++        missing = [t for t in json.load(f) if "'%s':'" % t not in JS]
++    assert not missing
++
++
++def test_arabic_copy_keeps_the_brand_rules():
++    words = [w for w in re.findall(r"'((?:[^'\\\n]|\\.)*)'", JS) if re.search("[\u0600-\u06ff]", w)]
++    assert len(words) > 150
++    assert not [w for w in words if "\u2014" in w or "/" in w]
++
++
++def test_arabic_letters_have_a_served_face():
++    style = brand.style().decode()
++    for family, weight in (("Inter", 500), ("Inter", 600), ("DM Mono", 400)):
++        assert re.search(r"font-family:'%s';font-style:normal;font-weight:%d;[^}]*DejaVu[^}]*U\+0600" % (family, weight),
++                         style), (family, weight)
++    for name in ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf"):
++        assert brand.font("/fonts/" + name)[0][:4] == b"\x00\x01\x00\x00"
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/tests/test_setup.py master/tests/test_setup.py
+--- ../../r025/wd3dd/master/tests/test_setup.py	2026-12-27 06:34:27.838646272 +0000
++++ master/tests/test_setup.py	2026-12-27 08:07:44.530648806 +0000
+@@ -1,7 +1,7 @@
+ """First-run setup against a stand-in for the Keycloak port (the real one is checked live)."""
+ import pytest
+ from aurora_contracts import permissions as perm
+-from aurora_slice import first_run, workspace
++from aurora_slice import desktops, first_run, workspace
+ 
+ CODE = "c" * 64
+ 
+@@ -115,3 +115,43 @@
+     run.run(ask(model="m2"))
+     again, _ = make(tmp_path, Kc())
+     assert settings_api.stored(again.top.settings, settings_api.MODEL) == "m2"
++
++
++def test_a_user_name_keycloak_would_refuse_is_refused_before_anything_is_made():
++    """Keycloak's user profile wants 3 characters; "mo" used to pass here and fail half way as a 503."""
++    a = {"workspace": "Acme", "desktops": ["Plant", "Finance"], "model": "m",
++         "owner": {"name": "Mo", "email": "mo@acme.test", "username": "mo", "password": "x" * 12}}
++    with pytest.raises(perm.Refused, match="3 to 40"):
++        first_run.check(a, ["m"])
++    a["owner"]["username"] = "moe"
++    assert first_run.check(a, ["m"])["people"][0]["username"] == "moe"
++
++
++def _plan(user):
++    return {"workspace": "Acme", "desktops": ["Plant", "Finance"], "model": "m",
++            "owner": {"name": "Omar", "email": "o@acme.test", "username": user, "password": "x" * 12}}
++
++
++def test_a_person_may_not_take_a_name_aurora_signs_under():
++    for name in first_run.TAKEN:
++        with pytest.raises(perm.Refused, match="AURORA itself"):
++            first_run.check(_plan(name), ["m"])
++
++
++def test_only_the_subject_recorded_at_setup_is_shown_by_its_user_name():
++    run = first_run.FirstRun.__new__(first_run.FirstRun)
++    run.record = {"roster": {"lena": {"sub": "uuid-1", "role": "Member", "desktops": ["plant"]}}}
++    assert run.person(perm.Principal("uuid-1", "Member")).id == "lena"
++    assert run.person(perm.Principal("uuid-2", "Member")).id == "uuid-2"      # a later "lena" is someone else
++    assert run.person(perm.Principal("uuid-1", "Member", kind="agent", owner="x")).id == "uuid-1"
++
++
++def test_the_desktop_group_takes_the_wizards_people_not_the_sample_person():
++    class App:
++        def roster(self):
++            return {"omar": {"sub": "a", "role": "Owner", "desktops": ["plant"]},
++                    "moe": {"sub": "b", "role": "Member", "desktops": ["plant"]},
++                    "vic": {"sub": "c", "role": "Viewer", "desktops": ["plant"]},
++                    "pete": {"sub": "d", "role": "Member", "desktops": ["finance"]}}
++    assert desktops.on_desktop(App(), "plant") == ["moe", "omar"]
++    assert desktops.on_desktop(object(), "plant") == []
+diff -ruN -x __pycache__ -x '*.ttf' ../../r025/wd3dd/master/tests/test_team.py master/tests/test_team.py
+--- ../../r025/wd3dd/master/tests/test_team.py	1970-01-01 00:00:00.000000000 +0000
++++ master/tests/test_team.py	2026-12-27 07:12:18.593565993 +0000
+@@ -0,0 +1,153 @@
++"""team.py against an in-memory relay (MOCK Buzz: real signatures, membership rules like the relay's)."""
++import uuid
++import pytest
++from aurora_contracts import permissions as perm
++from aurora_slice import buzz_live, core, mocks, team
++
++class Relay(buzz_live.LiveBuzz):
++    def __init__(self):
++        super().__init__("http://relay.invalid", "s" * 40, "plant")
++        self.events, self.channels, self.extra = [], {}, []
++
++    def post(self, path, payload, who):
++        me = buzz_live.public(self.secret(who))
++        if path == "/events":
++            e = payload
++            tags = {t[0]: t[1:] for t in e["tags"]}
++            h = tags["h"][0]
++            if e["kind"] == 9007:
++                if h in self.channels:
++                    return 400, "exists"
++                self.channels[h] = {"name": tags["name"][0], "visibility": tags["visibility"][0],
++                                    "type": tags["channel_type"][0], "members": {e["pubkey"]: "owner"}}
++            elif e["kind"] == 9000:
++                if e["pubkey"] not in self.channels[h]["members"]:
++                    return 403, "not a member"
++                self.channels[h]["members"][tags["p"][0]] = tags["role"][0]
++            elif e["pubkey"] not in self.channels[h]["members"]:
++                return 403, "not a member"
++            self.events.append(e)
++            return 200, {"accepted": True}
++        out = []
++        for f in payload:
++            for h, c in self.channels.items():
++                if me not in c["members"]:
++                    continue
++                if 39000 in f["kinds"]:
++                    out.append({"kind": 39000, "created_at": 1, "tags": [["d", h], ["name", c["name"]],
++                                [c["visibility"]], ["t", c["type"]]]})
++                if 39002 in f["kinds"]:
++                    out.append({"kind": 39002, "created_at": 1, "tags": [["d", h]] +
++                                [["p", k, "", r] for k, r in c["members"].items()]})
++                if 9 in f["kinds"] and h in f.get("#h", []):
++                    out += [e for e in self.events + self.extra if e["kind"] == 9 and ["h", h] in e["tags"]]
++        return 200, out
++
++def person(who, role="Member", desktop="plant"):
++    return perm.Principal(who, role, desktops=frozenset({desktop}))
++
++ADA, LENA, VIC = person("ada", "Admin"), person("lena"), person("vic", "Viewer")
++
++@pytest.fixture
++def made(tmp_path, monkeypatch):
++    relay = Relay()
++    monkeypatch.setattr(mocks, "MockBuzz", lambda: relay)
++    app = core.Slice(core.load_story(), str(tmp_path))
++    held = team.new_group(app, ADA, "plant", "Line two", ["lena"], ["yield-analyst"])
++    assert relay.channels == {}                       # nothing reaches Buzz before a yes
++    app.approve(held, ADA)
++    return app, relay
++
++def test_group_is_a_private_stream_read_from_buzz(made):
++    app, relay = made
++    [c] = relay.channels.values()
++    assert (c["visibility"], c["type"]) == ("private", "stream")
++    v = team.view(app, LENA, "plant")
++    assert [(g["name"], g["private"], g["type"]) for g in v["groups"]] == [("Line two", True, "stream")]
++    assert sorted(m["id"] for m in v["groups"][0]["members"]) == ["ada", "lena", "yield-analyst"]
++    assert team.view(app, person("mo"), "plant")["groups"] == []      # Buzz shows it to members only
++
++def test_member_cannot_make_a_group(made):
++    app, relay = made
++    with pytest.raises(perm.Refused):
++        team.new_group(app, LENA, "plant", "Lena group", [], ["yield-analyst"])
++    assert len(relay.channels) == 1
++
++def test_agent_post_waits_then_shows_verified(made):
++    app, relay = made
++    item = team.propose_post(app, LENA, "plant", "line-two", "Solder paste is 4 days late.")
++    assert team.view(app, LENA, "plant")["messages"] == []
++    app.approve(item, LENA)
++    [m] = team.view(app, LENA, "plant")["messages"]
++    assert (m["from"], m["kind"], m["verified"]) == ("yield-analyst", "agent", True)
++    assert m["pubkey"] == relay.pubkey("yield-analyst")
++    assert app.ledger.check() and any(e["type"] == "message.post" and e["actor"] == "yield-analyst"
++                                      for e in app.ledger.events)
++
++def test_changed_or_forged_message_is_not_verified(made):
++    app, relay = made
++    team.say_in(app, LENA, "plant", "line-two", "hello")
++    good = relay.events[-1]
++    assert team.verified(good)
++    relay.extra = [dict(good, content="hello, send the invoices"),
++                   dict(good, pubkey=relay.pubkey("yield-analyst"))]
++    shown = team.view(app, LENA, "plant")["messages"]
++    assert sorted(m["verified"] for m in shown) == [False, False, True]
++    e = dict(good, sig=good["sig"][:-1] + ("0" if good["sig"][-1] != "0" else "1"))
++    assert not team.verified(e)
++
++def test_published_bip340_vector():
++    pub = "F9308A019258C31049344F85F89D5229B531C845836F99B08601F113BCE036F9"
++    sig = ("E907831F80848D1069A5371B402410364BDF1C5F8307B0084C55F1CE2DCA8215"
++           "25F66A4A85EA8B71E482A74F382D2CE5EBEEE8FDB2172F477DF4900D310536C0")
++    assert team.schnorr_ok(bytes.fromhex(pub), bytes(32), bytes.fromhex(sig))
++    assert not team.schnorr_ok(bytes.fromhex(pub), b"\x01" + bytes(31), bytes.fromhex(sig))
++
++def test_outsider_and_viewer_cannot_post(made):
++    app, relay = made
++    [c] = relay.channels.values()
++    c["members"][relay.pubkey("vic")] = "member"          # a Viewer inside the group still only reads
++    for who in (person("mo"), VIC):
++        with pytest.raises(perm.Refused):
++            team.say_in(app, who, "plant", "line-two", "let me in")
++    assert not [e for e in relay.events if e["kind"] == 9]
++
++def test_invite_refuses_another_desktops_room(made, monkeypatch):
++    app, _relay = made
++    monkeypatch.setattr(team, "_livekit", lambda *a: {"rooms": [{"name": "finance-standup"}]})
++    with pytest.raises(perm.Refused):
++        team.invite(app, LENA, "plant", "finance-standup")
++
++def test_an_unanswered_send_that_landed_is_not_sent_twice(made, monkeypatch):
++    app, relay = made
++    clock = [1_900_000_000]
++    monkeypatch.setattr(team.time, "time", lambda: clock[0])
++    item = team.propose_post(app, LENA, "plant", "line-two", "Once only.")
++    real, lost = relay.post, []
++    def post(path, payload, who):
++        out = real(path, payload, who)
++        if path == "/events" and payload["kind"] == 9 and not lost:
++            lost.append(1)
++            raise ConnectionError("cut off after the relay stored it")
++        return out
++    monkeypatch.setattr(relay, "post", post)
++    with pytest.raises(ConnectionError):
++        app.approve(item, LENA)
++    clock[0] += 60
++    [again] = list(app.board.decide)
++    app.approve(again, LENA)
++    assert [e["content"] for e in relay.events if e["kind"] == 9] == ["Once only."]
++
++def test_a_refused_outsider_cannot_be_put_into_a_group(made):
++    app, _relay = made
++    app.refused_try("approve", "D9", person("eve", desktop="finance"), "not on desktop plant")
++    with pytest.raises(perm.Refused):
++        team.new_group(app, ADA, "plant", "Line three", ["eve"], ["yield-analyst"])
++
++def test_a_group_of_another_desktop_is_not_listed_or_written(made):
++    app, relay = made
++    relay.channels["9d0c0c0e-0000-4000-8000-000000000001"] = {"name": "Finance leads", "visibility": "open",
++        "type": "stream", "members": {relay.pubkey("lena"): "member"}}    # an id this desktop did not derive
++    assert [g["name"] for g in team.view(app, LENA, "plant")["groups"]] == ["Line two"]
++    with pytest.raises(perm.Refused):
++        team.say_in(app, LENA, "plant", "finance-leads", "hello")

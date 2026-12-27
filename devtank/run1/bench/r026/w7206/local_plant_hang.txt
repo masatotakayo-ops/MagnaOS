@@ -1,0 +1,12 @@
+PASS  inbox  (Ask AURORA Inbox MAIN Ask Inbox Decide Artifacts People Agents Groups Meetin
+PASS  find  (1798455600,1798459200)
+PASS  book  (Ask AURORA Calendar MAIN Ask Inbox Decide Artifacts People Agents Groups Meet
+PASS  save  (Ask AURORA Files MAIN Ask Inbox Decide Artifacts People Agents Groups Meeting
+PASS  open  (Ask AURORA Files MAIN Ask Inbox Decide Artifacts People Agents Groups Meeting
+PASS  reopened window is filled again  (Ask AURORA Inbox MAIN Ask Inbox Decide Artifacts P
+FAIL  hung service: no old row stays  (Ask AURORA Calendar MAIN Ask Inbox Decide Artifacts
+PASS  inbox down  (Ask AURORA Inbox MAIN Ask Inbox Decide Artifacts People Agents Groups M
+PASS  calendar down  (Ask AURORA Calendar MAIN Ask Inbox Decide Artifacts People Agents Gr
+PASS  files down  (Ask AURORA Files MAIN Ask Inbox Decide Artifacts People Agents Groups M
+PASS  no page errors
+1 failed

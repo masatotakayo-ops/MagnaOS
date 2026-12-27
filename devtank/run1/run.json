@@ -8,7 +8,7 @@
  "gate": 4,
  "round": 26,
  "gate_round": 4,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -423,7 +423,7 @@
   "The language switch turns the page right to left, yet only 5 of 47 app windows are fully Arabic and about 3421 English strings remain. On the leading build, translate every served core screen (sign-in, wizard, Settings, Ask, Work, Decide, Ledger, People, Groups, Meetings), scan toasts too, and prove 0 untranslated strings and 0 overflow at 1280 by 800 and at phone width in Arabic and English."
  ],
  "gate_fails": 0,
- "next_id": 136,
+ "next_id": 142,
  "lab": {
   "G1": [
    {
@@ -633,5 +633,8 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0130"
+ "lead_master": "E0130",
+ "_round_problems": [
+  "1 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

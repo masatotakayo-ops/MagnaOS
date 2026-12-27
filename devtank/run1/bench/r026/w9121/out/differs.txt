@@ -1,0 +1,8 @@
+deploy/INVENTORY.md
+deploy/admin_check.sh
+deploy/admin_check.js
+deploy/staging/slice_service.py
+deploy/staging/keycloak_admin.py
+tests/test_admin.py
+aurora_slice/admin_screen.js
+aurora_slice/admin.py

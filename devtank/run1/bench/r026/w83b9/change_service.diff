@@ -1,0 +1,40 @@
+--- base/deploy/staging/slice_service.py	2026-12-27 07:13:14.862727625 +0000
++++ tree/deploy/staging/slice_service.py	2026-12-27 07:13:14.891344223 +0000
+@@ -8,7 +8,7 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, verify, web, workspace
++from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, screens, server, settings_api, verify, web, workspace
+ import keycloak, keycloak_setup
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+@@ -234,13 +234,14 @@
+                 html = server.page(os.path.join(server.HERE, "mockup.html"))
+                 own = desktops.personal_key(who[0])
+                 html = first_run.home(html, setup, desktops.group_desktops(who[0]) + ([desktops.MINE] if own else []))
+-                html = settings_api.page(html)                      # after every other rewrite of the page
++                html = screens.page(settings_api.page(html))        # after every other rewrite of the page
+                 if self.headers.get("Authorization") is None:       # signed in by cookie: keep it fresh
+                     html = html.replace(b"</body>", web.RENEW + b"</body>") if b"</body>" in html else html + web.RENEW
+                 return self._send(200, html, "text/html")
+             if u.path == "/settings":
+                 return self._json(200, settings_api.view(top.settings, who[0]))
+-            if u.path not in ("/state", "/board"):
++            screen = u.path[len("/screen/"):] if u.path.startswith("/screen/") else None
++            if u.path not in ("/state", "/board") and screen not in screens.SCREENS:
+                 return self._json(404, {"error": "no such path"})
+             try:
+                 app, lock = boards.get(who[1])
+@@ -248,6 +249,11 @@
+             except (OSError, ConnectionError) as e:
+                 return self._json(503, {"error": str(e)})
+             with lock:
++                if screen:
++                    try:
++                        return self._json(200, screens.read(screen, app, who[1], u.query))
++                    except perm.Refused as e:
++                        return self._json(409, {"error": str(e)})
+                 if u.path == "/board":
+                     return self._json(200, board.board(app, who[1], int(q.get("after", ["-1"])[0])))
+                 job = next(reversed(app.jobs.values()), None)

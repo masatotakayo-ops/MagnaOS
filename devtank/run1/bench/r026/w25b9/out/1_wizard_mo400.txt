@@ -1,0 +1,19 @@
+containers left: 0, volumes left: 0
+## empty stack up at 113 s
+PASS  empty server: an unsigned browser lands on setup  (http://127.0.0.1:19311/setup)
+PASS  wrong code: the wizard shows the rule  (setup refused: the setup code is wrong)
+PASS  brand: wizard review step  (131 texts)
+## POST /setup answered 503 {"error": "Keycloak answered 400 creating mo"}
+FAIL  the run finished  (TimeoutError: page.waitForURL: Timeout 200000ms exceeded. =========================== logs =========================== waiting for navigation to "http://127.0.0.1:19311/" until "load")
+FAIL  no page errors or console errors  (Failed to load resource: the server responded with a status of 503 (Service Unavailable))
+PASS  no outside requests
+browser checks failed: 2
+## wizard done at 331 s
+FAIL  omar: the served sign-in page  (http://127.0.0.1:19321/setup)
+FAIL  pete: the served sign-in page  (http://127.0.0.1:19321/setup)
+FAIL  the run finished  (TypeError: Cannot read properties of undefined (reading 'plant'))
+PASS  no page errors or console errors
+PASS  no outside requests
+browser checks failed: 3
+## settings changed at 335 s
+g5_all wizard: exit 1

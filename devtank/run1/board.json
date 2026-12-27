@@ -3322,39 +3322,138 @@
    "status": "active",
    "gain": 2,
    "reason": "Re-ran live.sh arabic on a copy (r25ref135): 106 PASS, 0 failed, 0 containers left; local.py check 91 PASS; plants.py rights gave 4 red (Member and Viewer, wide and phone). Varied check: phone width 360 by 740 instead of 390 by 844 gives 85 PASS and 5 FAIL, the Arabic title bar ('اسأل AURORA...') overflows on Ask, Work, Decide, and both Member views, so the no-overflow claim holds only at 390; the"
+  },
+  "E0136": {
+   "id": "E0136",
+   "kind": "data",
+   "title": "MASTER: wizard, Settings, Buzz, Meetings, Arabic on one stack",
+   "statement": "E0130 plus E0131 and E0135: one stack from down -v passes 259 live checks, 0 failed (wizard and Settings across restart 64; Ask, Work, Decide, Ledger, Buzz group with verified agent post, agent meeting join 49; English and Arabic at 1280x800 and 360 px 146); 855 tests pass, 10 skipped; smoke.sh 63 of 63 uncut on a seeded stack. The fold exposed faults now fixed: wizard-made people showed as Keycloak numbers and the desktop group got the sample person instead of them, so no real member could be added; a 2-letter user name failed half way with a 503; agent names could be taken; and 360 px overflowed (side lists are now icon rails). Limits: stand-in model, worker, and agent media; only core screens are Arabic (446 Latin-letter strings, names and data included, across 9 windows); Settings still shows mockup sample rows (Mei Tan) beside live ones; air-gap is switched off before Buzz; Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/w25b9/out/4_arabic.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/w25b9; T=$(mktemp -d); cp -r master $T/m; cd $T/m; export SHOTS=$T/shots; sh deploy/g5_all.sh r26ref wizard; sh deploy/g5_all.sh r26ref restart; sh deploy/g5_all.sh r26ref work; sh deploy/g5_all.sh r26ref arabic (about 12 min at low load, last stage ends with down -v; if you stop early run: sh deploy/g5_all.sh r26ref down). Saved: out/1_wizard.txt, 2_restart.txt, 3_work.txt, 4_arabic.txt, 5_smoke.txt, shots_final2/. The stages were run as 4 commands on one stack; the single 'all' mode was not run. No Docker: python3 -B plants.py (4 of 4 RED); sh ru"
+   },
+   "builds_on": [
+    "E0130",
+    "E0131",
+    "E0135"
+   ],
+   "challenges": [
+    "E0130"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 26,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0137": {
+   "id": "E0137",
+   "kind": "probe",
+   "title": "Backing probe: Inbox, Calendar, Files were mockup data; now served",
+   "statement": "A three-row probe (does the window ask its GET, show no mockup sample, empty when the GET is blocked, recover) gives 12 of 12 FAIL on unchanged E0130 and 12 of 12 PASS on this one change to it. On the live stack the windows then show Decide holds, a real Buzz message (same event id on the relay), bookings with a signed Ledger entry, and files through the real AgentVerse adapter (link to the Ledger key refused, 409), and keep no row when the slice is stopped: 31 checks 0 failed, 13 of 13 guard deletions red, 848 tests passed and 10 skipped, base screens check 0 failed. Limits: mail, chat, and work calendars are drop-file stand-ins, project homes are folders (no AgentVerse), sorting is a fixed rule, no reply or outward sync, sidebar counts and desktop widgets still show sample numbers, Mac not run; not a MASTER.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/w7206/backing.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/w7206; sh live.sh master r26refa both.js (probe on new then base tree, about 3 min at load 5, ends with down -v; base/ is a copy of bench/r025/wd3dd/master). NT=300 sh live.sh master r26refb live_places.js (live_places.txt). NT=420 sh live.sh master r26refc screens.js (screens.txt). No Docker: python3 -B plants.py; NODE_PATH=$(npm root -g) node local.js (hung-service check; local_plant_hang.txt shows it red without the fetch timeout); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-l]*.py then tests/test_[m-z]*.py. Merge list"
+   },
+   "builds_on": [
+    "E0130",
+    "E0119"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 26,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0138": {
+   "id": "E0138",
+   "kind": "data",
+   "title": "Service down: Work, Decide, Ledger show unavailable, no stale cards",
+   "statement": "E0130's served bridge keeps old cards (33 to 46 counted) and the Decide badge when the slice stops; with a change to bridge.js and web.py, all three live windows show a labelled unavailable notice after 1 lost read (8.3 to 10.0 s for a killed or paused slice, under 2 s for an injected 503), with 0 cards, old or sample text, and no 'Nothing waits' or 'All quiet' claim, and recover with no reload 1.5 to 4.5 s after the start command. Live seeded stack: 66 PASS, 0 failed, 6 planted breaks each red on its named rule; the base screens check stays 0 failed. Limits: a request already in flight when the service goes silent gets no notice, the other screens and widgets (Settings, Line yield sample) are untouched, 503 is injected in the browser, stand-in model and worker, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/wb70d/outage.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/wb70d; sh run.sh outage r26ref (about 5 min, ends with down -v; expect 66 PASS, outage_browser: 0 failed); sh run.sh screens r26refs (screens.txt, about 5 min). Screenshots in shots/; diff against E0130 in change.diff; unit tests in suite_al.txt (387 passed, 10 skipped), suite_mz.txt (450 passed), and, after the last one-line bridge.js edit, suite_touched_final.txt (29 passed, 10 skipped)."
+   },
+   "builds_on": [
+    "E0130"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 26,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0139": {
+   "id": "E0139",
+   "kind": "data",
+   "title": "Inbox, Calendar, Files served live; yes and no change effects",
+   "statement": "On a copy of E0130, the three mockup-data windows now read only /comms (holds and Buzz group messages real; mail connector, calendar, and AgentVerse file service are named stand-ins that start empty), and a reply, an event removal, and a file delete each wait in Decide, where Reject changes nothing and Approve does the effect: live Chromium 45 of 45 checks, 14 new unit tests, suite 851 passed and 10 skipped (two halves, after regenerating 5 design docs). Failure found: with the server container stopped, all 3 windows kept old rows for 30 s with no notice; a request timeout was added after the 45-check run and was NOT re-run live, so the outage repair is unproven.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/w9924/live_comms.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/w9924; T=$(mktemp -d); cp -r master $T/a; sh $T/a/deploy/comms_live.sh r26ref use (about 3 to 7 min, ends with down -v of its own project). No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_comms.py (suite_al.txt shows the 2 design-doc failures, suite_designs.txt their pass, suite_mz.txt 450 passed). Outage failure before the timeout: live_outage.txt (16 PASS; the same script with 'outage' as second argument). Change: change.diff."
+   },
+   "builds_on": [
+    "E0130"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 26,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0140": {
+   "id": "E0140",
+   "kind": "law",
+   "title": "A screen is one read: named sources, no copy, no writes",
+   "statement": "On a copy of E0130, Inbox, Calendar, and Files are each drawn from one GET /screen/<name>: every row names a declared source, a source that is not connected says why and has no row, and the read stores and writes nothing. A live stack passes 23 of 23 browser checks (holds move with Decide, real LiveKit joins, files appear with no reload, refusals 401, 403, 404, and 409, no overflow at 390 wide, 2 browser plants), 6 of 6 unit plants go red, and tests give 843 passed, 10 skipped. Limits: stand-in model; Files is a stand-in folder (no AgentVerse) and lists only; Calendar shows agent joins only; Inbox has no mail or chat connector, no sorting agent, and only AURORA's own Buzz posts; English only; not a MASTER.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/w83b9/live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/w83b9; python3 -B plants.py (plants.txt, seconds); T=$(mktemp -d); cp -r tree $T/a; timeout 590 sh $T/a/deploy/screens3.sh r26ref005 (about 6 min at load 18, ends with down -v); suite: cd a copy of tree; python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-c]*.py, then tests/test_[d-l]*.py, then tests/test_[m-z]*.py (suite_ac.txt, suite_dl.txt, suite_mz.txt)"
+   },
+   "builds_on": [
+    "E0130",
+    "E0119",
+    "E0128"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 26,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0141": {
+   "id": "E0141",
+   "kind": "law",
+   "title": "Role change law: the door refuses older tokens that disagree",
+   "statement": "A bearer token is a cached copy of a right, so the one door must refuse a token whose role differs from the last role AURORA set and that was issued no later than that change plus 30 s; role changes are Owner or Admin only, held by the gate on the workspace (never on a personal desktop). In the served Admin center window on a wizard-built live stack, demoting an Admin makes her still unexpired Admin token get 401 on 7 of 7 doors, also after a slice restart, while with that one check removed the same test gets 200 on 6 of 7 (the seventh is 409 for a bad request); a budget lowered to 0 there refuses 3 of 3 next jobs with 0 model calls. Predicts: any door that trusts only the token keeps a demoted person's rights until it expires (about 300 s here); a redraw that resets the role picker asked for Member when Viewer was picked (planted, red).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r026/w9121/out/admin_live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r026/w9121; T=$(mktemp -d); cp -r master $T/a; sh $T/a/deploy/admin_check.sh r26ref  (about 5 min at load 15, up to 9; empty stack, both live plants, ends with down -v; exit 0). No Docker: python3 -B plants.py (7 of 7 red); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_admin.py (12 pass). Old suite in parts: out/suite_ad.txt, suite_el.txt, suite_mz.txt: 847 passed, 10 skipped, plus 2 tests added after (out/plants.txt, suite_admin.txt). Merge list: CHANGES.txt."
+   },
+   "builds_on": [
+    "E0130",
+    "E0048",
+    "E0129"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 26,
+   "gate": "G5",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 19,
-   "role": "MICRO",
-   "text": "Merger: take bench/r019/w609e/master (CHANGES.txt). Open: Mac run, replan window after a Buzz drop, rate limit on refusal entries, pushing health states to a person."
-  },
-  {
-   "round": 19,
-   "role": "MICRO",
-   "text": "Slot 2 closed inside a MASTER. Merger: add refusal entries (tests/test_budget.py asserts an unchanged feed, so update it) and meeting.join; also found: hyphenated desktop names would let plant open plant-night rooms."
-  },
-  {
-   "round": 19,
-   "role": "EXP",
-   "text": "Slot 2 closed: merger applies bench/r019/w810b/CHANGES.txt (3 files new, slice_service.py changed). Open: add later group members to Buzz; add desk_check.py to smoke."
-  },
-  {
-   "round": 19,
-   "role": "EXP",
-   "text": "Slot 4 closed: merger applies bench/r019/wbc9b/CHANGES.txt (code.diff plus 3 files). Next: the same outage check for a hung relay and for Keycloak or PostgreSQL stopping."
-  },
-  {
-   "round": 19,
-   "role": "THEO",
-   "text": "Slot 3 closed: merger applies bench/r019/wd1c5/CHANGES.txt. Open: meeting.end on participant_left or room_finished, people's joins, joins lost while the slice is down."
-  },
-  {
-   "round": 19,
-   "role": "THEO",
-   "text": "Slot 1 closed: merger runs w5d58/build.sh or copies the CHANGES.txt files. Next: rate-limit refusal entries and push health and refusal signals to a person."
-  },
   {
    "round": 20,
    "role": "MICRO",
@@ -3474,6 +3573,36 @@
    "round": 25,
    "role": "THEO",
    "text": "Merger: apply CHANGES.txt from bench/r025/w5684/master (base E0124). Next: wire the floating chat bar to /say (it sends nothing today); phone side list takes half the width."
+  },
+  {
+   "round": 26,
+   "role": "MICRO",
+   "text": "Merger: copy bench/r026/w25b9/master whole. Next: replace Settings sample rows (Mei Tan) and the Ask window sample spend, translate Settings and team windows, fix air-gap host list, Mac run."
+  },
+  {
+   "round": 26,
+   "role": "MICRO",
+   "text": "Orchestrator job done (Inbox, Calendar, Files; not slot 3): merger applies bench/r026/w7206/CHANGES.txt on E0130; next: add rows to backing.js ROWS for every other screen, sidebar and widget sample numbers, mail reply through Decide."
+  },
+  {
+   "round": 26,
+   "role": "EXP",
+   "text": "Slot 1 done; merger: apply bench/r026/wb70d/change.diff plus deploy/outage_* (CHANGES.txt). Next: Settings window and RENEW-like fetches under outage, sample widgets, notice for in-flight requests."
+  },
+  {
+   "round": 26,
+   "role": "EXP",
+   "text": "Merger: apply bench/r026/w9924/change.diff, then run 'comms_live.sh <p> outage' (timeout fix unrun; planted breaks in plants.py unrun, both blocked by auto mode). bridge.js reads have no timeout either (untested)."
+  },
+  {
+   "round": 26,
+   "role": "THEO",
+   "text": "Slot 4 (Arabic) not done: orchestrator note redirected me to Inbox, Calendar, Files. Merger: apply bench/r026/w83b9/CHANGES.txt; Arabic must also cover screens_ui.js strings."
+  },
+  {
+   "round": 26,
+   "role": "THEO",
+   "text": "Slot 2 done; merger: CHANGES.txt on E0130. Limits: stand-in model, needs wizard-built realm, other Admin pages gone, demoted admin's pending budget ask survives, /model/ask unbudgeted; wizard accepts 2-letter names Keycloak refuses."
   }
  ]
 }

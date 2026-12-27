@@ -1,0 +1,4 @@
+uuid_name RED 1 failed, 24 passed in 0.40s
+sample_person RED 1 failed, 24 passed in 0.55s
+agent_name RED 1 failed, 24 passed in 0.38s
+short_name RED 1 failed, 24 passed in 0.36s

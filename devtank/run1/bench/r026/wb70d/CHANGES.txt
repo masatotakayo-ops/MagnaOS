@@ -1,0 +1,5 @@
+Base: master E0130 (bench/r025/wd3dd/master). change.diff holds the two edits to existing files; edit*.py are history only.
+changed aurora_slice/bridge.js: unavailable screens, timeout
+changed aurora_slice/web.py: renewal rejection caught
+added deploy/outage_browser.js: live outage checks
+added deploy/outage_live.sh: one-command stack run
