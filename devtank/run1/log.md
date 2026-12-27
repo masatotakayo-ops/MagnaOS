@@ -159,3 +159,5 @@
 - 2026-12-27 09:49  round 26 verdicts applied: +4 accepted, 2 rejected, 3 retired
 - 2026-12-27 09:49  leading master set to E0136 by the orchestrator
 - 2026-12-27 09:59  round 26 settled: +4 accepted, 2 rejected, 3 retired, score 75.0 - GATE DUE
+- 2026-12-27 10:26  gate G5 review 1: FAILED (3/8)
+- 2026-12-27 10:26  round 27 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

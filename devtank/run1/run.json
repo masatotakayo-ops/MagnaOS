@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 4,
- "round": 26,
- "gate_round": 4,
- "phase": "gate",
+ "round": 27,
+ "gate_round": 1,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -432,12 +432,12 @@
  "explore_left": 0,
  "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [
-  "The leading build turns Groups and Meetings to an unavailable notice when their service stops, but its Work, Decide, and Ledger windows have no such state (a separate change did this on an older tree), and Settings still shows mockup sample people beside live rows, as do sidebar counts and desktop widgets. On the leading build, make every window that claims live data either show only server data or say plainly it is a stand-in, prove stop and recover on each on a live stack, and save the counts.",
-  "The leading build proves an approve in Decide changes what happens next, but no saved check shows a deny doing so. On a wizard-built live stack, deny a held send, a held group set-up, and a held agent post, and prove each never reaches its target (Buzz, the worker, the Ledger shows a refusal), that the job ends in a clear state, and that a Viewer calling the approve and deny routes directly is refused. Add a planted break that lets a denied effect through.",
-  "A served Admin center that demotes a person (old tokens refused at once) and lowers a budget (next jobs refused) exists only on an older tree, not in the leading build with the wizard, Settings, Buzz, and Meetings. Fold it into the leading build, list users and roles from Keycloak plus desktops and budgets from the services on a wizard-built stack, and prove a role change and a budget change are enforced by the API at once, with codes saved.",
-  "Arabic covers only 9 core windows on the leading build, with 446 Latin-letter strings left elsewhere, toasts not scanned, and a rerun of the language stage gave 145 of 146 with a 409 console error, so it depends on run order. Extend Arabic and right-to-left to every served window (Admin, Inbox, Calendar, Files, People, Agents, Meetings, and Settings rows included), scan toasts, and show the language check passes twice in a row and from a fresh stack at 1280 by 800 and phone width."
+  "Arabic and phone width must hold on every window, not only the core ones: every served window translated, no word wider than its box and no overlapping text at 360 px and at 1280 by 800, toasts translated and never raw JSON. Prove it with a walk of all windows in both sizes.",
+  "The Admin center must be live in the leading build: list users, roles, desktops, and budgets from Keycloak and the services; a role removed there must cut off that person's existing sign-in at once (fold in E0141); a lowered budget must stop the next job; each change must be in the Ledger. Prove it in Chromium on the live stack.",
+  "Air-gapped mode must block every request that leaves the stack, including the model client and every adapter, read at the moment of use, with each refusal written to the Ledger. Prove it on the live stack by pointing the model setting at a listener outside the compose network and showing it receives nothing while air-gapped.",
+  "Nothing on a live screen may be invented: the desktop home widgets and the Settings window still show mockup people and numbers beside live data. Every screen the inventory marks live must show only server data for the signed-in person, and any part with no service behind it must say so plainly. Prove it by changing data in the services and walking every live screen."
  ],
- "gate_fails": 0,
+ "gate_fails": 1,
  "next_id": 142,
  "lab": {
   "G1": [
