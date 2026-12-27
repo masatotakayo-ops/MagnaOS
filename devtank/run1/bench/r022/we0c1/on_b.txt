@@ -1,0 +1,36 @@
+AURORA_SECOND_PERSON=on tree=2eedca902127e794
+===== up (00:59:57, load 1.80, 3.18, 3.48)
+ Container r22c002b-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+slice-1  | second person for access changes: on
+exit up: 0
+===== join (01:00:30, load 2.29, 3.20, 3.48)
+PASS  a token alone records nothing: {'plant': 0, 'finance': 0}
+PASS  a signal socket with no media records nothing, also after LiveKit gives up on it: {'plant': 0, 'finance': 0}
+PASS  a real join writes one meeting.join on its desktop only: ({'plant': 1, 'finance': 0}, {'seq': 12, 'type': 'meeting.join', 'actor': 'yield-analyst', 'desktop': 'plant', 'data': {'id': 'plant-standup-1798333230', 'name': 'plant-standup-1798333230', 'plat': 'livekit'}})
+PASS  the entry is signed, on disk, and both Ledgers verify: sig 128 hex, 1 line(s) in the plant file
+PASS  a finance join goes to the finance Ledger: {'plant': 1, 'finance': 1}
+PASS  a report signed with another secret is refused: (401, {'plant': 1, 'finance': 1})
+PASS  the same join delivered twice is one entry: ((200, {'recorded': False}), {'plant': 1, 'finance': 1})
+PASS  a rejoin is a second entry: {'plant': 2, 'finance': 1}
+PASS  after a slice restart the entries stay, verify, and a late redelivery adds nothing: ((200, {'recorded': False}), {'plant': 2, 'finance': 1})
+join_live: 9 passed, 0 failed
+exit join: 0
+===== kill (01:01:38, load 1.10, 2.67, 3.27)
+PASS  a job is held at its send (J1 is held at its send)
+DIES job verifying, relay 1
+buzz stopped
+PASS  died before the read-back, Buzz stopped: the desktop waits (the desktop answered 503, 503)
+PASS  Buzz stayed stopped through that check
+buzz healthy again
+PASS  Buzz back: the job finishes with exactly one message (J1 done; the relay went from 0 to 1)
+PASS  the desktop is free for the next job (a new job was accepted, 200)
+exit kill: 0
+down: 0 containers left

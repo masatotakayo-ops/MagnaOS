@@ -8,7 +8,7 @@
  "gate": 3,
  "round": 22,
  "gate_round": 4,
- "phase": "dispatch",
+ "phase": "gate",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -352,18 +352,33 @@
    "retired": 0,
    "score": 100.0,
    "explore": false
+  },
+  {
+   "round": 22,
+   "gate": "G4",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 2,
+   "rejected": 0,
+   "retired": 3,
+   "score": 100.0,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "d421d7a99baf9b22",
  "open_questions": [
-  "The desktop Ledgers are anchored by a workspace top chain, but entries written after the last anchor, and a rollback of the top chain and a desktop chain together, are not detected because nothing outside the server holds a copy. Design and prove an outside anchor (for example a digest pushed to a second store or to the Owner on a schedule): show on the live stack that a joint rollback and a truncated tail are each caught, give the gap in entries or seconds that can still be lost, and list the failure modes of the anchor itself.",
-  "A send whose relay connection drops at the read-back, with no crash, still ends the job in 'replan', and a relay that hangs rather than stops has never been tested. Make both cases end held with a Decide item and send exactly once after recovery: on the live stack, freeze the Buzz container (docker pause) during a send and separately cut the read-back reply, and report for each the job state, the Decide items, the relay message count before and after, and how long until the person is told.",
-  "On real Buzz an outsider's query of a private stream still returns 200 with an empty list, relay membership is not required, and a person who joins a desktop after its group was set up is never added. Fix these from outside Buzz, through its public settings and AURORA's adapter, so an outsider gets a refusal and a late joiner appears in the group only after a gated approval, and prove each on the live relay with a before and after member and message count.",
-  "Meetings record only an agent's media join: people's joins, leaving, and meeting end write nothing to the Ledger, and a join that arrives while the slice is down past LiveKit's webhook retries is lost. Design and prove meeting attendance end to end: record person joins, leaves, and meeting.end from LiveKit's signed webhooks, reconcile missed events against LiveKit's room and participant list after a slice restart, and show live counts with one join made while the slice is stopped."
+  "On real Buzz an outsider who queries an AURORA private stream still gets 200 with an empty list rather than a refusal, relay membership is not required, and a person added to a desktop after its group was set up never joins the group. Close these from outside Buzz, through its public settings and AURORA's adapter: an outsider must get a refusal and a late joiner must appear only after a gated approval. Prove each on the live relay with member and message counts before and after, and add the rows to the Buzz failure table.",
+  "The second-person rule for access changes is one environment setting read only at slice start: it cannot be changed by asking AURORA, the change is not written to the signed Ledger, and it does not pass the safety gate. Make it a workspace setting with one holder that an Owner changes by asking, held for approval, recorded as a signed Ledger entry, and in force on every desktop without a restart. Show it live: off, then on through a request, own yes refused, second admin accepted, and the entry read back after a stack restart.",
+  "The restart check passes only when it runs after the smoke run and fails on a fresh stack, so the proof that jobs, Decide items, and the Ledger survive a full stop depends on state another script left behind. Make the restart proof self-contained: it creates its own held jobs and Decide items on at least two desktops, stops and starts the whole stack, and checks counts against an anchor it kept itself. Run it on a fresh stack twice and report entry, job, and item counts before, after, and after approval.",
+  "Desktop Ledgers are anchored by a workspace top chain, but entries after the last anchor, and a rollback of the top chain and a desktop chain together, go undetected because nothing off the server holds a copy. Design and prove an outside anchor (for example a digest sent on a schedule to a second store or to the Owner): show live that a joint rollback and a cut tail are each caught, state how many entries or seconds can still be lost, and list the anchor's own failure modes with detection and handling."
  ],
  "gate_fails": 1,
- "next_id": 116,
+ "next_id": 118,
  "lab": {
   "G1": [
    {
@@ -530,23 +545,19 @@
  ],
  "late": [
   {
-   "round": 21,
-   "cell": "c002"
-  },
-  {
-   "round": 21,
+   "round": 22,
    "cell": "c003"
   },
   {
-   "round": 21,
+   "round": 22,
    "cell": "c004"
   },
   {
-   "round": 21,
+   "round": 22,
    "cell": "c005"
   },
   {
-   "round": 21,
+   "round": 22,
    "cell": "c006"
   }
  ],
@@ -554,5 +565,5 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0112"
+ "lead_master": "E0117"
 }

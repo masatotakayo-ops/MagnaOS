@@ -1,0 +1,5 @@
+
+tests/test_verify_kill.py:32: Failed
+=========================== short test summary info ============================
+FAILED tests/test_verify_kill.py::test_kill_before_read_back_then_relay_away
+1 failed in 0.56s

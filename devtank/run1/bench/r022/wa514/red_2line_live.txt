@@ -1,0 +1,25 @@
+===== up second_person=off (00:23:12, load 3.10, 3.53, 2.55)
+ Container r22c001r-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+AURORA_SECOND_PERSON=off
+exit up: 0
+===== kill second_person=off (00:23:50, load 3.46, 3.61, 2.62)
+PASS  a job is held at its send (J1 is held at its send)
+DIES job verifying, relay 1
+buzz stopped
+FAIL  died before the read-back, Buzz stopped: the desktop waits: AssertionError ['200 job verifying, 0 open', '200 job verifying, 0 open']
+PASS  Buzz stayed stopped through that check
+buzz healthy again
+FAIL  Buzz back: the job finishes with exactly one message: AssertionError ('job', 'J1', 'verifying', 'open', [])
+FAIL  the desktop is free for the next job: AssertionError (409, {'error': 'one job at a time in this slice'})
+exit kill: 1
+===== down second_person=off (00:24:20, load 3.23, 3.53, 2.63)
+left: 0 containers
+exit down: 0

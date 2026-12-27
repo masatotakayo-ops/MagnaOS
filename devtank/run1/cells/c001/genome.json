@@ -1,26 +1,26 @@
 [
  {
-  "line": "Fire the check on the unchanged tree too: a fix is shown only when the same script is red there and green on mine.",
+  "line": "Fire the check on the unchanged tree and on the half-merged tree; a fix is shown only when it is red there and green on mine.",
   "from": "E0113"
  },
  {
-  "line": "Plant each break in a copy and count it only when pytest ends with a failure; a MISSED plant may be an equivalent mutant, so read it.",
-  "from": "E0049"
- },
- {
-  "line": "A workspace value kept in each desktop engine looks right from one door; set it at one door and read it at another.",
-  "from": "E0101"
- },
- {
-  "line": "A verifying chain cannot show it is old or gone; test rollback and deletion against a count and digest held elsewhere.",
+  "line": "A fix proven on one base is not proven on another: rerun its live kill check after folding it in, not just a clean merge.",
   "from": "E0112"
  },
  {
-  "line": "A fault test stops the real service, swaps the real file on its volume, and starts it again.",
+  "line": "Plant each break in a copy and count it only when pytest ends with a failure.",
+  "from": "E0049"
+ },
+ {
+  "line": "A verifying chain cannot show it is old or gone; test against a count and digest held elsewhere.",
+  "from": "E0112"
+ },
+ {
+  "line": "A fault test stops the real service and starts it again.",
   "from": "E0100"
  },
  {
-  "line": "A new holder of state must say what becomes of the old copies, or an upgrade silently drops them.",
+  "line": "A new holder of state must say what becomes of the old copies.",
   "from": "E0106"
  },
  {

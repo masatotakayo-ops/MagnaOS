@@ -1,0 +1,9 @@
+CAUGHT  rule always on: 1 failed, 103 passed in 15.63s
+CAUGHT  rule never on: 3 failed, 101 passed in 15.49s
+CAUGHT  contract default on: 1 failed, 103 passed in 15.51s
+CAUGHT  gate ignores the setting: 2 failed, 102 passed in 15.47s
+CAUGHT  slice does not hand it to the gate: 1 failed, 103 passed in 15.43s
+CAUGHT  slice default on: 1 failed, 103 passed in 15.60s
+CAUGHT  E0114 two lines removed: 1 failed, 103 passed in 15.04s
+CAUGHT  restore swallows the unread send: 1 failed, 103 passed in 14.86s
+8 of 8 caught

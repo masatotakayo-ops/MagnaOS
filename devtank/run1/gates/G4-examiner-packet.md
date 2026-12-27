@@ -6,7 +6,7 @@ Goal of the gate: Turn the proven slice into a complete design per service: inte
 
 Read `charter.md`, the canon of earlier gates (`gates/G1-canon.md`, `gates/G2-canon.md`, `gates/G3-canon.md`) and `gates/G4-active.md` (every entry under review now). The full text and evidence of each entry is in `board/entries/<id>.md`, and the scripts they cite are under `bench/`. Re-run scripts on a copy in /tmp, never in place, one at a time; the machine has 4 processor core(s).
 
-This gate ends in one design document. The artifact under review is the newest accepted MASTER entry: E0105, files under `bench/r018/wec74/master/DESIGN.md`. Judge that single artifact against every check; the other entries are supporting evidence only, and something that exists only in another entry does not count as being in it.
+This gate ends in one design document. The artifact under review is the newest accepted MASTER entry: E0117, files under `bench/r022/we0c1/off1_a.txt`. Judge that single artifact against every check; the other entries are supporting evidence only, and something that exists only in another entry does not count as being in it.
 
 ## Sealed checks
 

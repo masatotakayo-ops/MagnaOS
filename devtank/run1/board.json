@@ -2155,9 +2155,10 @@
    "role": "MICRO",
    "round": 16,
    "gate": "G4",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran standins.py, breaks.py, and jail.sh on a copy: 12 rows, 0 failures, 3 gaps, 9 of 9 breaks caught, and the jail refuses in stock alpine (even privileged) but runs with write and net blocked once SYS_ADMIN is added, as claimed; my own check pointed standins.py at the round 16 staging master (w4532) and got the same 3 gaps, so the staging stack still has no model adapter, and the jail result i"
+   "reason": "pruned: nothing has built on it for 6 rounds",
+   "retired_round": 22
   },
   "E0089": {
    "id": "E0089",
@@ -2748,9 +2749,10 @@
    "role": "MICRO",
    "round": 20,
    "gate": "G4",
-   "status": "active",
+   "status": "retired",
    "gain": 3,
-   "reason": "Re-ran run.sh up smoke restart down on a copy: smoke 48 passed, 0 failed, COUNT own_yes_refused=12 second_admin_accepted=6, refused=22 accepted=10, restart passes, and plants.py gives 9 of 9 caught; my own input change (an Admin with a realm group named p_fin) is refused as a reserved desktop, so the personal exemption cannot be borrowed, while the asker's own access yes on plant is False and a se"
+   "reason": "refuted or replaced by E0116",
+   "retired_round": 22
   },
   "E0113": {
    "id": "E0113",
@@ -2776,9 +2778,10 @@
    "role": "MICRO",
    "round": 20,
    "gate": "G4",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran run.sh up smoke restart join down on a copy: smoke 49 passed, 0 failed, restart passes, join_live 9 passed, 0 failed, plants.py 8 of 8, and the saved flood figures recompute to 400 entries per step at 410 bytes with health rising 5.42 s to 12.53 s; as a changed input I ran E0114's kill-after-send test against it and it passes (its hold-again returns when the job is past running), but it lac"
+   "reason": "refuted or replaced by E0116",
+   "retired_round": 22
   },
   "E0114": {
    "id": "E0114",
@@ -2827,24 +2830,62 @@
    "status": "active",
    "gain": 2,
    "reason": "Re-ran run.sh master up check time down on a copy: 9 of 9 PASS, health exit 0 in 1.32 s at 101 entries across 4 ledgers, and 7 of 7 plants CAUGHT, suite parts sum to 748 passed, 10 skipped, as claimed; my own check cut the last 1, 4, and 12 entries from finance (anchored at 37) and health failed all three times, then passed again once the full copy was back, so the top chain closes the open slot f"
+  },
+  "E0116": {
+   "id": "E0116",
+   "kind": "data",
+   "title": "MASTER: E0112, E0115, E0114 repaired, second-person rule off",
+   "statement": "On E0112 plus E0115, E0114's 2-line fix alone still strands the desktop (live: 200 with the job 'verifying', 0 Decide items, next job 409), because E0109's restore swallows the error; one more condition there fixes it (503, 503 while Buzz is stopped, then exactly 1 message). The asker's-own-yes rule is now one setting, AURORA_SECOND_PERSON, off by default and said so in DESIGN.md. On three fresh stacks (off, off, on) smoke gives 57 passed, 0 failed, and kill after send, restart, and media join (9 of 9) pass; tests give 750 passed, 10 skipped, and 8 of 8 planted breaks fail a test. Limits: Mac and test.sh not run, the setting cannot be changed by asking, E0115's anchor limits stay.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r022/wa514/on_smoke.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r022/wa514 && sh run.sh NAME off up smoke (about 5 min); sh run.sh NAME off kill restart join down (about 6 min; join needs Node Playwright); use 'on' for the setting. Red: TREE=red_2line sh run.sh NAME off up kill down (about 2 min; red_2line_live.txt). Saved off1_*, off2_*, on_*; unit_red_green.txt; suite_a to suite_d.txt; python3 -B plants.py (plants.txt). tree.sha is the tree the live runs used; after them only tools/design_head.md and DESIGN.md changed (tree_final.sha). Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0112",
+    "E0115",
+    "E0114"
+   ],
+   "challenges": [
+    "E0112",
+    "E0114"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 22,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh off up smoke kill down on a copy: smoke 57 passed, 0 failed, kill check 5 of 5 (503, 503, relay 8 to 9, next job 200), and the full suite 750 passed, 10 skipped, as claimed; my own check, removing its extra send condition in restore, turns test_verify_kill red (1 failed, 4 passed), so the third condition is load-bearing; carries E0112 refusals and joins, E0115 workspace chain (6 work"
+  },
+  "E0117": {
+   "id": "E0117",
+   "kind": "data",
+   "title": "MASTER: E0112 plus E0114, E0115, second-person rule off by default",
+   "statement": "This master adds E0115's workspace chain and E0114's fix to E0112; E0114's 2 lines alone still leave its test red here, because E0112's start-up swallows the error and leaves the job 'verifying', so a third line in recover re-raises it. The asker's-own-yes refusal is now behind one setting, AURORA_SECOND_PERSON, OFF by default (off: 6 of 6 own yeses accepted; on: 12 refused, 6 second-admin yeses accepted). On two live runs off and one on: smoke 57 passed, 0 failed (includes Buzz outage and workspace check), restart passes, meeting join 9 of 9, kill-then-Buzz-down check passes; tests 753 passed, 10 skipped, 22 of 22 planted breaks caught; limits: Mac and test.sh not run, restart check must follow smoke (fails on a fresh stack), the setting changes only at slice start and is not recorded in the Ledger.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r022/we0c1/off1_a.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r022/we0c1 && sh run.sh NAME up smoke restart (about 7 min) ; sh run.sh NAME up join kill (about 3 min; join needs Node Playwright). Prefix AURORA_SECOND_PERSON=on for the on run. Saved off1_a/off1_b, off2_a/off2_b, on_a/on_b .txt. No Docker: python3 -B plants.py; plants_e0115.py; plants_e0112.py; cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-l]*.py then tests/test_[m-z]*.py (suite_al.txt, suite_mz.txt). Red: red_on_base.txt. Live runs used the tree before a last text-only edit of DESIGN.md and tools/design_head.md (design tests"
+   },
+   "builds_on": [
+    "E0112",
+    "E0114",
+    "E0115"
+   ],
+   "challenges": [
+    "E0112"
+   ],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 22,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh up smoke kill on a copy: smoke 57 passed, 0 failed, slice log 'second person for access changes: off', kill check 5 of 5, and the full suite 753 passed, 10 skipped, as claimed; my own checks: removing its third line in recover turns test_verify_kill red (1 failed, 7 passed), and AURORA_SECOND_PERSON=yes raises ValueError rather than silently off; LEAD: this master should lead, becaus"
   }
  },
  "notes": [
-  {
-   "round": 15,
-   "role": "MICRO",
-   "text": "Closed: budget at 80 (Ledger only, interface drawing unchecked), second-worker restart sweeps. Partly: core.py still calls keep, code, outbound on the stand-in. Open: ledger rollback or stolen key."
-  },
-  {
-   "round": 15,
-   "role": "MICRO",
-   "text": "Closed all 4 trunk slots in bench/r015/we262/master. Open: real NOCA, OpenShell, Buzz; make test_worker_answer worker-neutral; put the witness on a second account; owner confirms warn at 80."
-  },
-  {
-   "round": 15,
-   "role": "EXP",
-   "text": "Slot 2 closed: merger applies bench/r015/weaa2/CHANGES.txt to E0079. Open: injection-story kill sweep and jailed program with the second worker; real NOCA."
-  },
   {
    "round": 16,
    "role": "MICRO",
@@ -2984,6 +3025,16 @@
    "round": 21,
    "role": "MICRO",
    "text": "Merger: take bench/r021/wa255/master (CHANGES.txt). Next: keep an anchor of the top chain head off the server, checkpoint Ledger verification (11.9 s at 1175 entries), Mac run."
+  },
+  {
+   "round": 22,
+   "role": "MICRO",
+   "text": "Merger: copy bench/r022/wa514/master whole. Owner still to decide who may approve access changes (rule is off). Next: outside anchor, hung relay, Mac run."
+  },
+  {
+   "round": 22,
+   "role": "MICRO",
+   "text": "Merger: copy bench/r022/we0c1/master whole (CHANGES.txt). Owner still to decide AURORA_SECOND_PERSON. Next: restart check on a fresh stack, outside anchor, Mac run."
   }
  ]
 }

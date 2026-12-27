@@ -1,0 +1,31 @@
+{
+ "cell": "c001",
+ "round": 22,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Fire the check on the unchanged tree and on the half-merged tree; a fix is shown only when it is red there and green on mine.", "from": "E0113"},
+  {"line": "A fix proven on one base is not proven on another: rerun its live kill check after folding it in, not just a clean merge.", "from": "E0112"},
+  {"line": "Plant each break in a copy and count it only when pytest ends with a failure.", "from": "E0049"},
+  {"line": "A workspace value looks right from one door; set it at one door and read it at another.", "from": "E0101"},
+  {"line": "A verifying chain cannot show it is old or gone; test against a count and digest held elsewhere.", "from": "E0112"},
+  {"line": "A fault test stops the real service and starts it again.", "from": "E0100"},
+  {"line": "A new holder of state must say what becomes of the old copies.", "from": "E0106"},
+  {"line": "Hash the tree, run the live checks on that tree, and compare the hash afterwards.", "from": "E0101"}
+ ],
+ "read": ["E0112", "E0113", "E0114", "E0115"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: E0112, E0115, E0114 repaired, second-person rule off",
+   "statement": "On E0112 plus E0115, E0114's 2-line fix alone still strands the desktop (live: 200 with the job 'verifying', 0 Decide items, next job 409), because E0109's restore swallows the error; one more condition there fixes it (503, 503 while Buzz is stopped, then exactly 1 message). The asker's-own-yes rule is now one setting, AURORA_SECOND_PERSON, off by default and said so in DESIGN.md. On three fresh stacks (off, off, on) smoke gives 57 passed, 0 failed, and kill after send, restart, and media join (9 of 9) pass; tests give 750 passed, 10 skipped, and 8 of 8 planted breaks fail a test. Limits: Mac and test.sh not run, the setting cannot be changed by asking, E0115's anchor limits stay.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r022/wa514/on_smoke.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r022/wa514 && sh run.sh NAME off up smoke (about 5 min); sh run.sh NAME off kill restart join down (about 6 min; join needs Node Playwright); use 'on' for the setting. Red: TREE=red_2line sh run.sh NAME off up kill down (about 2 min; red_2line_live.txt). Saved off1_*, off2_*, on_*; unit_red_green.txt; suite_a to suite_d.txt; python3 -B plants.py (plants.txt). tree.sha is the tree the live runs used; after them only tools/design_head.md and DESIGN.md changed (tree_final.sha). Merge list: CHANGES.txt"
+   },
+   "builds_on": ["E0112", "E0115", "E0114"],
+   "challenges": ["E0112", "E0114"]
+  }
+ ],
+ "note": "Merger: copy bench/r022/wa514/master whole. Owner still to decide who may approve access changes (rule is off). Next: outside anchor, hung relay, Mac run."
+}

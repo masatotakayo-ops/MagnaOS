@@ -1,0 +1,12 @@
+== red_e0112
+FAILED tests/test_verify_kill.py::test_kill_before_read_back_then_relay_away
+FAILED tests/test_second_person.py::test_off_by_default_the_asking_admin_approves
+FAILED tests/test_second_person.py::test_the_asker_cannot_approve_an_access_change
+FAILED tests/test_second_person.py::test_the_asker_may_take_the_request_back
+FAILED tests/test_second_person.py::test_the_rule_for_each_role - TypeError: ...
+5 failed in 0.56s
+== red_2line
+FAILED tests/test_verify_kill.py::test_kill_before_read_back_then_relay_away
+1 failed, 4 passed in 0.70s
+== master
+5 passed in 1.44s

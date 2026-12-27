@@ -1,0 +1,8 @@
+tests/test_second_person.py:22: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_verify_kill.py::test_kill_before_read_back_then_relay_away
+FAILED tests/test_second_person.py::test_off_by_default_the_askers_own_yes_counts[None]
+FAILED tests/test_second_person.py::test_off_by_default_the_askers_own_yes_counts[]
+FAILED tests/test_second_person.py::test_off_by_default_the_askers_own_yes_counts[off]
+FAILED tests/test_second_person.py::test_a_word_that_is_not_on_or_off_is_an_error
+5 failed, 3 passed in 0.88s

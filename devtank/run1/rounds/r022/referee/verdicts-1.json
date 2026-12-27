@@ -1,0 +1,20 @@
+{
+ "verdicts": [
+  {
+   "id": "E0116",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0112", "E0113"],
+   "reason": "Re-ran run.sh off up smoke kill down on a copy: smoke 57 passed, 0 failed, kill check 5 of 5 (503, 503, relay 8 to 9, next job 200), and the full suite 750 passed, 10 skipped, as claimed; my own check, removing its extra send condition in restore, turns test_verify_kill red (1 failed, 4 passed), so the third condition is load-bearing; carries E0112 refusals and joins, E0115 workspace chain (6 workspace smoke rows pass), and E0114's fix with no new contradiction; still missing: Mac, the on setting not rerun by me, the setting not changeable by asking, E0115's outside anchor gap, relay freeze at read-back."
+  },
+  {
+   "id": "E0117",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0112", "E0113"],
+   "reason": "Re-ran run.sh up smoke kill on a copy: smoke 57 passed, 0 failed, slice log 'second person for access changes: off', kill check 5 of 5, and the full suite 753 passed, 10 skipped, as claimed; my own checks: removing its third line in recover turns test_verify_kill red (1 failed, 7 passed), and AURORA_SECOND_PERSON=yes raises ValueError rather than silently off; LEAD: this master should lead, because it carries the same live results as E0116 plus more tests (753 against 750) and 22 planted breaks against 8, with the setting failing closed in the contracts; still missing: Mac, restart check depends on smoke running first, the setting is not recorded in the Ledger or changeable by asking, E0115's outside anchor gap, relay freeze at read-back."
+  }
+ ]
+}

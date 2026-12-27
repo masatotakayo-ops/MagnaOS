@@ -1,0 +1,63 @@
+{
+ "cell": "c002",
+ "round": 22,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Green counts only with red beside it: run each new check on the unchanged base and say what already passes.",
+   "from": "E0086"
+  },
+  {
+   "line": "A fix proven on one tree must rerun its own test on the merged one: a later catch can swallow the error it raises.",
+   "from": "E0112"
+  },
+  {
+   "line": "A rule the owner has not decided sits behind one default-off setting; checks read it and run both ways.",
+   "from": "E0112"
+  },
+  {
+   "line": "Any new door or one-off script opens a desktop the same way the service does, with the shared settings holder.",
+   "from": "E0115"
+  },
+  {
+   "line": "Merged rows cite moved functions: regenerate the designs and let the design test name each row without a signal.",
+   "from": "E0100"
+  },
+  {
+   "line": "An effect proves no approval: require the Ledger's decision, then read the component's own list.",
+   "from": "E0074"
+  },
+  {
+   "line": "A signed record a refused caller can trigger is also a load: measure a flood against the health check.",
+   "from": "E0106"
+  }
+ ],
+ "read": [
+  "E0112",
+  "E0114",
+  "E0115",
+  "E0106",
+  "E0100"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: E0112 plus E0114, E0115, second-person rule off by default",
+   "statement": "This master adds E0115's workspace chain and E0114's fix to E0112; E0114's 2 lines alone still leave its test red here, because E0112's start-up swallows the error and leaves the job 'verifying', so a third line in recover re-raises it. The asker's-own-yes refusal is now behind one setting, AURORA_SECOND_PERSON, OFF by default (off: 6 of 6 own yeses accepted; on: 12 refused, 6 second-admin yeses accepted). On two live runs off and one on: smoke 57 passed, 0 failed (includes Buzz outage and workspace check), restart passes, meeting join 9 of 9, kill-then-Buzz-down check passes; tests 753 passed, 10 skipped, 22 of 22 planted breaks caught; limits: Mac and test.sh not run, restart check must follow smoke (fails on a fresh stack), the setting changes only at slice start and is not recorded in the Ledger.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r022/we0c1/off1_a.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r022/we0c1 && sh run.sh NAME up smoke restart (about 7 min) ; sh run.sh NAME up join kill (about 3 min; join needs Node Playwright). Prefix AURORA_SECOND_PERSON=on for the on run. Saved off1_a/off1_b, off2_a/off2_b, on_a/on_b .txt. No Docker: python3 -B plants.py; plants_e0115.py; plants_e0112.py; cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-l]*.py then tests/test_[m-z]*.py (suite_al.txt, suite_mz.txt). Red: red_on_base.txt. Live runs used the tree before a last text-only edit of DESIGN.md and tools/design_head.md (design tests rerun: designs_after_text.txt). Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0112",
+    "E0114",
+    "E0115"
+   ],
+   "challenges": [
+    "E0112"
+   ]
+  }
+ ],
+ "note": "Merger: copy bench/r022/we0c1/master whole (CHANGES.txt). Owner still to decide AURORA_SECOND_PERSON. Next: restart check on a fresh stack, outside anchor, Mac run."
+}

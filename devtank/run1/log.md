@@ -131,3 +131,7 @@
 - 2026-12-27 00:06  round 21 settled: +1 accepted, 0 rejected, 0 retired, score 100.0 - GATE DUE
 - 2026-12-27 00:06  gate review deferred by the orchestrator: merge E0114 and E0115 into E0112; self-approval behind a setting, off by default
 - 2026-12-27 00:06  round 22 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-27 01:04  round 22 collected: 2 candidates pending, 4 cells silent
+- 2026-12-27 01:29  round 22 verdicts applied: +2 accepted, 0 rejected, 3 retired
+- 2026-12-27 01:29  leading master set to E0117 by the orchestrator
+- 2026-12-27 01:36  round 22 settled: +2 accepted, 0 rejected, 3 retired, score 100.0 - GATE DUE

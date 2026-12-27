@@ -1,0 +1,7 @@
+E0114 two lines removed        CAUGHT  1 failed in 0.40s
+start-up swallows the error    CAUGHT  1 failed in 0.39s
+setting on by default          CAUGHT  2 failed, 5 passed in 0.48s
+setting ignored, always on     CAUGHT  3 failed, 4 passed in 0.52s
+setting ignored, always off    CAUGHT  2 failed, 5 passed in 0.46s
+a wrong word is a silent off   CAUGHT  1 failed, 6 passed in 0.46s
+6 of 6 caught

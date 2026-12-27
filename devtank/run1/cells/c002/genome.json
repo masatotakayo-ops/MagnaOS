@@ -1,15 +1,19 @@
 [
  {
-  "line": "Green counts only with red beside it: run each new check on the unchanged base, and say which ones it already passes.",
+  "line": "Green counts only with red beside it: run each new check on the unchanged base and say what already passes.",
   "from": "E0086"
  },
  {
-  "line": "A signed record a refused caller can trigger is also a load: measure what a flood of refusals costs the health check before calling it done.",
-  "from": "E0106"
+  "line": "A fix proven on one tree must rerun its own test on the merged one: a later catch can swallow the error it raises.",
+  "from": "E0112"
  },
  {
-  "line": "When merging onto lazily opened desktops, every new door (webhook, outsider record) must open the engine through the same list, never a fixed map.",
-  "from": "E0107"
+  "line": "A rule the owner has not decided sits behind one default-off setting; checks read it and run both ways.",
+  "from": "E0112"
+ },
+ {
+  "line": "Any new door or one-off script opens a desktop the same way the service does, with the shared settings holder.",
+  "from": "E0115"
  },
  {
   "line": "Merged rows cite moved functions: regenerate the designs and let the design test name each row without a signal.",
@@ -20,7 +24,7 @@
   "from": "E0074"
  },
  {
-  "line": "A new principal made at runtime has a UUID subject: test it, not only imported users.",
-  "from": "E0101"
+  "line": "A signed record a refused caller can trigger is also a load: measure a flood against the health check.",
+  "from": "E0106"
  }
 ]
