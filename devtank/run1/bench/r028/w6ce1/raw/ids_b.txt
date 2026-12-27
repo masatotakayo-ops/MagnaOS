@@ -1,0 +1,1 @@
+agents,airgap,artifacts,ask,aurora,backups,channels,compliance,deskagent,devices,engines,evolve,flows,huddles,identity,inbox,integrations,learn,mcp,opcap,passwords,projects,sovconn,stage,store,sxapp,sxgate,terminal,updates,voice,wall,widgets

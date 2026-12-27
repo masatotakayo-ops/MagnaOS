@@ -1,0 +1,13 @@
+PASS  all 47 apps opened: each window is drawn by AURORA or says it is not connected  (10 drawn, 36 say not connected; )
+PASS  the live screens are drawn from the service
+FAIL  no mockup sample word or number is painted anywhere  (237 hits: window store: On the Fabline workspace | window store: Two agents that run in the Fabline workspace. AURO | window settings: Mei Tan | window settings: Read aloud off, in the Fabline workspace | window settings)
+## distinct painted strings: 2331; surfaces with hits: 29
+PASS  a new job in the service moves the home widgets  ([200,{"decide":"0","jobs":"0","done":"0","spent":"$0","entries":"8"},{"decide":"0","jobs":"1","done":"1","spent":"$1","entries":"14"}])
+PASS  and shows on Work
+PASS  a setting changed in the service shows in the open Settings window  (["80","65",200,{"changed":true,"value":65}])
+PASS  a question typed in the Ask window comes back from the service there  (Ask AURORA Now List Board Main Ask Inbox Decide Artifacts People Agents Groups Meetings Calendar Activity Now Live Scheduled Done Improved Desktop Projects File)
+PASS  a question typed in Simple mode becomes a job
+PASS  reads blocked: the home widgets say so and show no number  ({"down":"The service cannot be reached."})
+PASS  reads blocked: Settings shows no row  (Me AURORA Desktops Communication Apps Privacy and data System First-run setup Your workspace History 2 Admin center Sear)
+PASS  no page errors
+1 failed

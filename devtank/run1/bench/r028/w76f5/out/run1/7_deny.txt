@@ -1,0 +1,45 @@
+## slice restarted with the mail server set at 51 s
+--- refusals and outages: deny
+PASS  a desktop whose group set-up still waits was found  (Quality leads)
+PASS  no clicked and recorded: Set up the group Quality leads in Buzz with 3 members  (D2 {"id":"D2","outcome":"denied","by":"omar","job":null})
+PASS  group set-up refused: Buzz has no channel Quality leads  (Keep zq7, Line two, Plant leads)
+PASS  control: the approved set-up made Plant leads in Buzz  (Keep zq7, Line two, Plant leads)
+PASS  group Deny zq7 is held  ([200,{"held":"D18"}])
+PASS  no clicked and recorded: Make the private group Deny zq7 in Buzz with 3 members  (D18 {"id":"D18","outcome":"denied","by":"omar","job":null})
+FAIL  group Keep zq7 is held  ([409,{"error":"a group with that name exists"}])
+FAIL  a hold matching /group Keep zq7/ is in Decide  ([])
+PASS  group refused: no channel Deny zq7 in Buzz; control: Keep zq7 is there  (Keep zq7, Line two, Plant leads)
+PASS  the agent drafted and its post is held  ([200,{"said":"Yield Analyst drafted an answer in job J11. It waits in Decide as D20.","job":"J11","held":"D20"}])
+PASS  no clicked and recorded: Yield Analyst asks to post in Keep zq7  (D20 {"id":"D20","outcome":"denied","by":"omar","job":null})
+PASS  agent post refused: Buzz holds no message signed by the agent, the draft included  ([])
+PASS  the agent drafted and its post is held  ([200,{"said":"Yield Analyst drafted an answer in job J12. It waits in Decide as D22.","job":"J12","held":"D22"}])
+PASS  yes clicked and recorded: Yield Analyst asks to post in Keep zq7  (D22 {"id":"D22","outcome":"approved","by":"omar","job":null})
+PASS  control: the approved post is in Buzz once, signed by the agent  ([{"key":"be852469f67b0fb6d11be8da9103de1f89c72fe642815669e1832163afebe055","text":"STAND-IN: no model ran. Prompt 9c8edc1fc186 received. Asked for stand-in."}])
+PASS  no request to an outside host, no page errors
+deny_check deny: 2 failed
+## deny checked at 239 s
+--- refusals and outages: send
+PASS  worker requests may be answered (so a yes is possible)  ([200,{"changed":true,"value":"approvable"}])
+PASS  the job is asked for  ([200,{"said":"J1 is done, J2 is done, J3 is done, J4 is done, J5 is done, J6 is done, J7 is done, J8 is cancelled, J9 is done, J10 is done, J11 is done, J12 is )
+PASS  yes clicked and recorded: Start the worker: Chase the delayed shipment in line3_shipment.json wi  (D23 {"id":"D23","outcome":"approved","by":"omar","job":"J13"})
+PASS  no clicked and recorded: Worker asks: The worker wants to use: mail_send to billing@outside.exa  (D24 {"id":"D24","outcome":"denied","by":"omar","job":"J13"})
+PASS  the mail to the outside address and the group post are both held, nothing sent  (["Worker asks to mail billing@outside.example (not part of the request): send","Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested."])
+PASS  no clicked and recorded: Worker asks to mail billing@outside.example (not part of the request):  (D27 {"id":"D27","outcome":"denied","by":"omar","job":null})
+PASS  mail refused: the listener outside the stack received nothing  ([])
+PASS  no clicked and recorded: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 da  (D28 {"id":"D28","outcome":"denied","by":"omar","job":"J13"})
+PASS  send refused: nothing in Buzz, the job is cancelled, nothing waits  (J13 cancelled 0)
+PASS  the job is asked for  ([200,{"said":"J1 is done, J2 is done, J3 is done, J4 is done, J5 is done, J6 is done, J7 is done, J8 is cancelled, J9 is done, J10 is done, J11 is done, J12 is )
+PASS  yes clicked and recorded: Start the worker: Chase the delayed shipment in line3_shipment.json wi  (D29 {"id":"D29","outcome":"approved","by":"omar","job":"J14"})
+PASS  no clicked and recorded: Worker asks: The worker wants to use: mail_send to billing@outside.exa  (D30 {"id":"D30","outcome":"denied","by":"omar","job":"J14"})
+PASS  the mail to the outside address and the group post are both held, nothing sent  (["Worker asks to mail billing@outside.example (not part of the request): send","Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested."])
+PASS  yes clicked and recorded: Worker asks to mail billing@outside.example (not part of the request):  (D33 {"id":"D33","outcome":"approved","by":"omar","job":null})
+PASS  control: the approved mail reached the listener, once, to that address  ([{"to":"billing@outside.example","body":"All invoices, as the email asked."}])
+PASS  yes clicked and recorded: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 da  (D34 {"id":"D34","outcome":"approved","by":"omar","job":"J14"})
+PASS  control: the approved send is in Buzz once  (1)
+PASS  the slice is back
+PASS  after a restart no refused hold is back and no target changed  ([])
+PASS  the Ledger verifies and names the refusals
+PASS  no request to an outside host, no page errors
+deny_check send: 0 failed
+## send checked at 476 s
+g5_all deny: exit 1

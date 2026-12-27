@@ -1,0 +1,677 @@
+{
+ "res": {
+  "narrow en _desk": {
+   "bad": {},
+   "latin": 4,
+   "words": 5,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow en ask": {
+   "bad": {},
+   "latin": 34,
+   "words": 47,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow en store": {
+   "bad": {},
+   "latin": 191,
+   "words": 78,
+   "cut": 0,
+   "screens": 14
+  },
+  "narrow en settings": {
+   "bad": {},
+   "latin": 607,
+   "words": 87,
+   "cut": 0,
+   "screens": 14
+  },
+  "narrow en work": {
+   "bad": {},
+   "latin": 10,
+   "words": 23,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en decide": {
+   "bad": {},
+   "latin": 4,
+   "words": 13,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en agents": {
+   "bad": {},
+   "latin": 22,
+   "words": 9,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en evolve": {
+   "bad": {},
+   "latin": 63,
+   "words": 92,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 44,
+   "cut": 3,
+   "screens": 14
+  },
+  "narrow en stage": {
+   "bad": {},
+   "latin": 59,
+   "words": 43,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow en wall": {
+   "bad": {},
+   "latin": 707,
+   "words": 0,
+   "cut": 0,
+   "screens": 6
+  },
+  "narrow en flows": {
+   "bad": {},
+   "latin": 100,
+   "words": 88,
+   "cut": 0,
+   "screens": 7
+  },
+  "narrow en aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en opcap": {
+   "bad": {},
+   "latin": 52,
+   "words": 58,
+   "cut": 35,
+   "screens": 3
+  },
+  "narrow en learn": {
+   "bad": {},
+   "latin": 28,
+   "words": 67,
+   "cut": 10,
+   "screens": 4
+  },
+  "narrow en projects": {
+   "bad": {},
+   "latin": 105,
+   "words": 68,
+   "cut": 0,
+   "screens": 5
+  },
+  "narrow en files": {
+   "bad": {},
+   "latin": 49,
+   "words": 40,
+   "cut": 2,
+   "screens": 3
+  },
+  "narrow en sovconn": {
+   "bad": {},
+   "latin": 16,
+   "words": 61,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow en engines": {
+   "bad": {},
+   "latin": 74,
+   "words": 76,
+   "cut": 16,
+   "screens": 6
+  },
+  "narrow en passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 55,
+   "cut": 0,
+   "screens": 9
+  },
+  "narrow en updates": {
+   "bad": {},
+   "latin": 27,
+   "words": 46,
+   "cut": 0,
+   "screens": 3
+  },
+  "narrow en backups": {
+   "bad": {},
+   "latin": 56,
+   "words": 65,
+   "cut": 0,
+   "screens": 5
+  },
+  "narrow en channels": {
+   "bad": {},
+   "latin": 42,
+   "words": 48,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow en devices": {
+   "bad": {},
+   "latin": 47,
+   "words": 46,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow en people": {
+   "bad": {},
+   "latin": 3,
+   "words": 8,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en groups": {
+   "bad": {},
+   "latin": 3,
+   "words": 8,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en huddles": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en artifacts": {
+   "bad": {},
+   "latin": 161,
+   "words": 49,
+   "cut": 0,
+   "screens": 14
+  },
+  "narrow en identity": {
+   "bad": {},
+   "latin": 272,
+   "words": 35,
+   "cut": 5,
+   "screens": 14
+  },
+  "narrow en integrations": {
+   "bad": {},
+   "latin": 79,
+   "words": 67,
+   "cut": 0,
+   "screens": 7
+  },
+  "narrow en orgchart": {
+   "bad": {},
+   "latin": 272,
+   "words": 45,
+   "cut": 3,
+   "screens": 14
+  },
+  "narrow en admin": {
+   "bad": {},
+   "latin": 272,
+   "words": 32,
+   "cut": 5,
+   "screens": 14
+  },
+  "narrow en compliance": {
+   "bad": {},
+   "latin": 272,
+   "words": 32,
+   "cut": 5,
+   "screens": 14
+  },
+  "narrow en inbox": {
+   "bad": {},
+   "latin": 122,
+   "words": 124,
+   "cut": 360,
+   "screens": 7
+  },
+  "narrow en meetings": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en calendar": {
+   "bad": {},
+   "latin": 58,
+   "words": 54,
+   "cut": 65,
+   "screens": 3
+  },
+  "narrow en voice": {
+   "bad": {},
+   "latin": 25,
+   "words": 65,
+   "cut": 0,
+   "screens": 3
+  },
+  "narrow en deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 87,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow en setup": {
+   "bad": {},
+   "latin": 41,
+   "words": 59,
+   "cut": 0,
+   "screens": 6
+  },
+  "narrow en vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 63,
+   "cut": 0,
+   "screens": 14
+  },
+  "narrow en terminal": {
+   "bad": {},
+   "latin": 10,
+   "words": 57,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow en mcp": {
+   "bad": {},
+   "latin": 56,
+   "words": 59,
+   "cut": 3,
+   "screens": 5
+  },
+  "narrow en convos": {
+   "bad": {},
+   "latin": 60,
+   "words": 89,
+   "cut": 5,
+   "screens": 11
+  },
+  "narrow en ledger": {
+   "bad": {},
+   "latin": 22,
+   "words": 56,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow en airgap": {
+   "bad": {},
+   "latin": 44,
+   "words": 62,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow en admincenter": {
+   "bad": {},
+   "latin": 272,
+   "words": 42,
+   "cut": 2,
+   "screens": 14
+  },
+  "narrow en sxapp": {
+   "bad": {},
+   "latin": 5,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow en sxgate": {
+   "bad": {},
+   "latin": 58,
+   "words": 70,
+   "cut": 1,
+   "screens": 4
+  },
+  "narrow ar _desk": {
+   "bad": {},
+   "latin": 1,
+   "words": 6,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow ar ask": {
+   "bad": {},
+   "latin": 4,
+   "words": 46,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow ar store": {
+   "bad": {},
+   "latin": 190,
+   "words": 79,
+   "cut": 0,
+   "screens": 14
+  },
+  "narrow ar settings": {
+   "bad": {},
+   "latin": 596,
+   "words": 87,
+   "cut": 0,
+   "screens": 14
+  },
+  "narrow ar work": {
+   "bad": {},
+   "latin": 1,
+   "words": 20,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar decide": {
+   "bad": {},
+   "latin": 1,
+   "words": 13,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar agents": {
+   "bad": {},
+   "latin": 1,
+   "words": 7,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar evolve": {
+   "bad": {},
+   "latin": 44,
+   "words": 97,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar widgets": {
+   "bad": {},
+   "latin": 238,
+   "words": 45,
+   "cut": 5,
+   "screens": 14
+  },
+  "narrow ar stage": {
+   "bad": {},
+   "latin": 58,
+   "words": 43,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow ar wall": {
+   "bad": {},
+   "latin": 671,
+   "words": 38,
+   "cut": 0,
+   "screens": 6
+  },
+  "narrow ar flows": {
+   "bad": {},
+   "latin": 80,
+   "words": 86,
+   "cut": 0,
+   "screens": 7
+  },
+  "narrow ar aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar opcap": {
+   "bad": {},
+   "latin": 51,
+   "words": 57,
+   "cut": 45,
+   "screens": 3
+  },
+  "narrow ar learn": {
+   "bad": {},
+   "latin": 26,
+   "words": 68,
+   "cut": 8,
+   "screens": 3
+  },
+  "narrow ar projects": {
+   "bad": {},
+   "latin": 78,
+   "words": 71,
+   "cut": 3,
+   "screens": 5
+  },
+  "narrow ar files": {
+   "bad": {},
+   "latin": 30,
+   "words": 40,
+   "cut": 2,
+   "screens": 3
+  },
+  "narrow ar sovconn": {
+   "bad": {},
+   "latin": 15,
+   "words": 62,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow ar engines": {
+   "bad": {},
+   "latin": 73,
+   "words": 77,
+   "cut": 16,
+   "screens": 6
+  },
+  "narrow ar passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 58,
+   "cut": 0,
+   "screens": 9
+  },
+  "narrow ar updates": {
+   "bad": {},
+   "latin": 27,
+   "words": 47,
+   "cut": 0,
+   "screens": 3
+  },
+  "narrow ar backups": {
+   "bad": {},
+   "latin": 54,
+   "words": 66,
+   "cut": 0,
+   "screens": 5
+  },
+  "narrow ar channels": {
+   "bad": {},
+   "latin": 42,
+   "words": 49,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow ar devices": {
+   "bad": {},
+   "latin": 43,
+   "words": 47,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow ar people": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar groups": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar huddles": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar artifacts": {
+   "bad": {},
+   "latin": 137,
+   "words": 50,
+   "cut": 0,
+   "screens": 14
+  },
+  "narrow ar identity": {
+   "bad": {},
+   "latin": 262,
+   "words": 37,
+   "cut": 8,
+   "screens": 14
+  },
+  "narrow ar integrations": {
+   "bad": {},
+   "latin": 79,
+   "words": 68,
+   "cut": 0,
+   "screens": 7
+  },
+  "narrow ar orgchart": {
+   "bad": {},
+   "latin": 262,
+   "words": 46,
+   "cut": 3,
+   "screens": 14
+  },
+  "narrow ar admin": {
+   "bad": {},
+   "latin": 262,
+   "words": 33,
+   "cut": 6,
+   "screens": 14
+  },
+  "narrow ar compliance": {
+   "bad": {},
+   "latin": 262,
+   "words": 34,
+   "cut": 8,
+   "screens": 14
+  },
+  "narrow ar inbox": {
+   "bad": {},
+   "latin": 98,
+   "words": 121,
+   "cut": 345,
+   "screens": 7
+  },
+  "narrow ar meetings": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar calendar": {
+   "bad": {},
+   "latin": 37,
+   "words": 60,
+   "cut": 60,
+   "screens": 3
+  },
+  "narrow ar voice": {
+   "bad": {},
+   "latin": 25,
+   "words": 67,
+   "cut": 0,
+   "screens": 3
+  },
+  "narrow ar deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 88,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow ar setup": {
+   "bad": {},
+   "latin": 40,
+   "words": 60,
+   "cut": 0,
+   "screens": 6
+  },
+  "narrow ar vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 66,
+   "cut": 0,
+   "screens": 14
+  },
+  "narrow ar terminal": {
+   "bad": {},
+   "latin": 9,
+   "words": 61,
+   "cut": 0,
+   "screens": 1
+  },
+  "narrow ar mcp": {
+   "bad": {},
+   "latin": 55,
+   "words": 60,
+   "cut": 3,
+   "screens": 5
+  },
+  "narrow ar convos": {
+   "bad": {},
+   "latin": 59,
+   "words": 90,
+   "cut": 5,
+   "screens": 11
+  },
+  "narrow ar ledger": {
+   "bad": {},
+   "latin": 0,
+   "words": 63,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow ar airgap": {
+   "bad": {},
+   "latin": 44,
+   "words": 63,
+   "cut": 0,
+   "screens": 4
+  },
+  "narrow ar admincenter": {
+   "bad": {},
+   "latin": 262,
+   "words": 47,
+   "cut": 3,
+   "screens": 14
+  },
+  "narrow ar sxapp": {
+   "bad": {},
+   "latin": 5,
+   "words": 12,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow ar sxgate": {
+   "bad": {},
+   "latin": 58,
+   "words": 71,
+   "cut": 1,
+   "screens": 4
+  }
+ },
+ "errs": []
+}

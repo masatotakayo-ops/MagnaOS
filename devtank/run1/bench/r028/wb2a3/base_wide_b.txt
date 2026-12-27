@@ -1,0 +1,1 @@
+FAIL wide flows: 59 states, 16 Arabic strings, 255 untranslated, 5 layout faults, 12 identifiers kept, 0 Arabic left after switching back

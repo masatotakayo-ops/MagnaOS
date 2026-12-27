@@ -8,7 +8,7 @@
  "gate": 4,
  "round": 28,
  "gate_round": 2,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -453,7 +453,7 @@
   "The air-gap guard that covers every socket in the slice and the model service (E0146) is not in the master, and an approved Buzz send was refused while air-gapped because only loopback counted as this server. Fold it into the master tree, show on the live stack that air-gapped mode makes 0 outside connections while Buzz, LiveKit, and Keycloak still work, and that the setting still survives a full down and up."
  ],
  "gate_fails": 1,
- "next_id": 148,
+ "next_id": 154,
  "lab": {
   "G1": [
    {
@@ -663,5 +663,8 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0142"
+ "lead_master": "E0142",
+ "_round_problems": [
+  "1 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

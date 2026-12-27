@@ -1,0 +1,24 @@
+R|^Add (.+) size ([SML])$|إضافة $1 بحجم $2
+R|^Reveal (.+) password$|إظهار كلمة مرور $1
+R|^Copy (.+) password$|نسخ كلمة مرور $1
+R|^Reveal (.+)$|إظهار $1
+R|^Copy (.+)$|نسخ $1
+R|^Get (.+)$|تثبيت $1
+R|^Open (.+)$|فتح $1
+R|^(.+), ([^,]+), from (.+)$|$1، $2، من $3
+R|^([\d,]+) apps?$|$1 تطبيقاً
+R|^(\d+) of (\d+)$|$1 من $2
+R|^Show (\d+) more$|إظهار $1 أخرى
+R|^See all (\d+)$|عرض الكل ($1)
+R|^(\d+) tools$|$1 أداة
+R|^Runs on (.+), in the Fabline workspace\. Nothing leaves the building\.$|يعمل على $1 في مساحة عمل Fabline. لا يغادر شيء المبنى.
+R|^Agents, (.+)$|الوكلاء، $1
+R|^Role for (.+)$|دور $1
+R|^(.+): (Working|Waiting|Held|Idle)$|$1: $2
+R|^(.+) to (Push|Telegram|Slack|Discord|Webhook)$|$1 إلى $2
+R|^(\d+) accounts$|$1 حسابات
+R|^Turn (on|off) (.+)$|تبديل تشغيل $2
+R|^Remove (.+)$|إزالة $1
+R|^Close (.+)$|إغلاق $1
+R|^Latest: (.+)$|الأحدث: $1
+R|^(.+) widget$|أداة $1

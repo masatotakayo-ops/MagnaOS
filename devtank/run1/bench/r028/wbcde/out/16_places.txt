@@ -1,0 +1,39 @@
+--- Inbox, Calendar, Files: backed by their GET, no sample, empty when blocked
+PASS  inbox: the window asks /inbox  (2 requests)
+PASS  inbox: no mockup sample on screen
+PASS  inbox: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  inbox: it comes back when the GET works again
+PASS  calendar: the window asks /calendar  (3 requests)
+PASS  calendar: no mockup sample on screen
+PASS  calendar: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  calendar: it comes back when the GET works again
+PASS  files: the window asks /files  (4 requests)
+PASS  files: no mockup sample on screen
+PASS  files: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  files: it comes back when the GET works again
+0 failed
+## backing probed at 33 s
+--- the same three windows against the services
+FAIL  empty stack: mail and chat connectors say not connected
+FAIL  Inbox shows what waits for a decision  (0)
+PASS  after the yes, the Buzz message is in the Inbox  (Plant leads yield-analyst, Buzz 27 Dec, 15:30 For your information Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.)
+PASS  second path: the relay holds the same event ids  (2 ids, relay [200, [{"content": "Chasing SolderCo: solder paste for Line )
+PASS  a connector file shows as a stand-in item, its markup as text  (zq7 lena mail buyer@acme.test, outlook (stand-in) 28 Dec, 08:00 Question Ship on Monday? <img src=x onerror=alert(1)>)
+PASS  another person's mail is not there
+PASS  another person shows only as busy
+  .. POST /calendar/find 200 {"slots": [{"start": 1798459200, "end": 1798462800}, {"start": 1798461000, "end": 1798464600}, {"start": 1798462800, "end": 1798466400}, {"start": 1798464600, "end": 1798468200}, {"start": 1798466400,
+FAIL  find a time starts after the busy span  (1798459200,1798462800)
+PASS  the booking is on the calendar  (Rerun review 28 Dec, 11:00 to 28 Dec, 12:00 aurora Ada Staging, You)
+  .. POST /calendar 200 {"booked": "26b582afc62d"}
+FAIL  second path: one signed Ledger entry for the booking  (seq 156 by lena)
+PASS  a booking over a busy time is refused  (409 someone is busy then; nothing was booked)
+  .. POST /calendar 409 {"error": "someone is busy then; nothing was booked"}
+PASS  a saved file is listed  (handover.txt 13 B 27 Dec, 15:09)
+PASS  second path: the bytes are in the project home
+FAIL  crashed Command failed: docker compose -p r28c4 -f /tmp/tmp.VuxyChqzne/m/deploy/compose.yaml --env-file /tmp/tmp.VuxyChqzne/m/deploy/.env exec -T slice python -
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileExistsError: [Errno 17] File exists: '/data/plant/ledger.key' -> '/data/_places/plant/projects/home/key.txt'
+
+## places checked at 147 s
+g5_all places: exit 1

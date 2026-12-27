@@ -1,0 +1,241 @@
+S|Autonomous AI agent by Nous Research with memory, skills, and scheduling; the...|وكيل ذكي مستقل من Nous Research بذاكرة ومهارات وجدولة، و...
+S|A voice assistant in the browser: Pipecat with local STT (Whisper) and TTS...|مساعد صوتي في المتصفح: Pipecat مع تحويل محلي للكلام بـ Whisper ونطق...
+S|An OpenAI-compatible LLM endpoint outside this server (LiteLLM, Ollama...|منفذ نماذج لغوية متوافق مع OpenAI خارج هذا الخادم (LiteLLM وOllama...
+S|Message, for example Add a drift test|رسالة، مثلاً أضف اختبار انحراف
+S|Commit message|رسالة الإيداع
+S|Hermes Agent, admin|Hermes Agent، المسؤول
+S|LiteLLM, admin|LiteLLM، المسؤول
+S|Paperless-ngx, admin|Paperless-ngx، المسؤول
+S|Yield Analyst, MES login|Yield Analyst، دخول MES
+S|SECS GEM Bridge, equipment key|SECS GEM Bridge، مفتاح المعدات
+S|Supplier Risk, portal login|Supplier Risk، دخول البوابة
+S|Shift Handover, workspace login|Shift Handover، دخول مساحة العمل
+S|Anthropic API key|مفتاح API لـ Anthropic
+S|OpenAI API key|مفتاح API لـ OpenAI
+S|Google Gemini key|مفتاح Google Gemini
+S|Private model endpoint key|مفتاح منفذ النموذج الخاص
+S|Slack bot token|رمز روبوت Slack
+S|Apps, Magna AI|التطبيقات، Magna AI
+S|Apps, Northbeam Analytics|التطبيقات، Northbeam Analytics
+S|Apps, Fabline Systems|التطبيقات، Fabline Systems
+S|English|الإنجليزية
+S|Your company workspace|مساحة عمل مؤسستك
+S|The workspace is the whole AURORA for your company. It takes the company name, and every screen and address uses it.|مساحة العمل هي AURORA كاملاً لمؤسستك. تحمل اسم المؤسسة، وتستخدمه كل الشاشات والعناوين.
+S|Domain|النطاق
+S|Preview|معاينة
+S|The Fabline workspace|مساحة عمل Fabline
+S|Addresses use|تستخدم العناوين
+S|The owner can do everything, including people, keys, and updates. Sign-in runs on Keycloak on your server.|يستطيع المالك فعل كل شيء، ومنه الأشخاص والمفاتيح والتحديثات. يعمل تسجيل الدخول على Keycloak في خادمك.
+S|Owner name|اسم المالك
+S|Email|البريد
+S|Owner email|بريد المالك
+S|Passkey|مفتاح المرور
+S|Sign in with your fingerprint or face instead of a password.|ادخل ببصمتك أو وجهك بدلاً من كلمة المرور.
+S|Create a passkey|إنشاء مفتاح مرور
+S|Two-factor|التحقق الثنائي
+S|A second check when you sign in from a new device.|تحقق ثان عند الدخول من جهاز جديد.
+S|Two-factor method|طريقة التحقق الثنائي
+S|Authenticator app|تطبيق المصادقة
+S|Security key|مفتاح أمان
+S|AURORA checks the hardware it runs on, then how it connects.|يفحص AURORA العتاد الذي يعمل عليه ثم طريقة اتصاله.
+S|GPU|معالج الرسوميات
+S|2 NVIDIA L40S, 96 GB of video memory|معالجا NVIDIA L40S، و96 GB ذاكرة فيديو
+S|Checking|جارٍ الفحص
+S|Memory|الذاكرة
+S|How it connects|كيف يتصل
+S|A private network between the server and your devices. Nothing is open to the internet.|شبكة خاصة بين الخادم وأجهزتك. لا شيء مفتوح للإنترنت.
+S|No internet at all. For sovereign and classified sites.|دون إنترنت إطلاقاً. للمواقع السيادية والمصنفة.
+S|Join your private network|انضم إلى شبكتك الخاصة
+S|It takes a few seconds after you approve.|يستغرق ثوان بعد موافقتك.
+S|Waiting for the server to join|بانتظار انضمام الخادم
+S|I approved it, check again|وافقت، افحص مجدداً
+S|The next steps carry on in the AURORA app. Your answers come with you.|تستمر الخطوات التالية في تطبيق AURORA. إجاباتك تأتي معك.
+S|Choose where people sign in. AURORA reads people and groups from it, and your directory stays the source of truth.|اختر أين يسجل الناس دخولهم. يقرأ AURORA الأشخاص والمجموعات منه، ويبقى دليلك مصدر الحقيقة.
+S|Your Microsoft 365 accounts and groups|حسابات ومجموعات Microsoft 365
+S|Active Directory|الدليل النشط
+S|Your own domain controllers, works with no internet|متحكمات نطاقك، وتعمل دون إنترنت
+S|Your Google accounts and groups|حسابات ومجموعات Google
+S|Email and passkeys|البريد ومفاتيح المرور
+S|Invite people by email. Each person adds a passkey.|ادع الناس بالبريد. يضيف كل منهم مفتاح مرور.
+S|Not connected yet|غير متصل بعد
+S|People and groups|الأشخاص والمجموعات
+S|Import people and groups|استيراد الأشخاص والمجموعات
+S|Connect first, then import. Roles start as Member. You set Admins and delegated admins in the Admin center.|اتصل أولاً ثم استورد. تبدأ الأدوار بدور عضو. تحدد المسؤولين في مركز الإدارة.
+S|Each desktop has its own apps, agents, groups, and windows. Pick a template, then rename, add, or remove.|لكل سطح مكتب تطبيقاته ووكلاؤه ومجموعاته ونوافذه. اختر قالباً ثم أعد التسمية أو أضف أو أزل.
+S|Template|القالب
+S|Manufacturing|التصنيع
+S|Office|المكتب
+S|Desktop 1 name|اسم سطح المكتب 1
+S|Desktop 2 name|اسم سطح المكتب 2
+S|Desktop 3 name|اسم سطح المكتب 3
+S|Add a desktop|إضافة سطح مكتب
+S|Groups to desktops|المجموعات إلى أسطح المكتب
+S|Sample groups until you import|مجموعات نموذجية حتى تستورد
+S|Plant-Leads|قادة المصنع
+S|Desktop for Plant-Leads|سطح المكتب لقادة المصنع
+S|Line-Operators|مشغلو الخط
+S|Desktop for Line-Operators|سطح المكتب لمشغلي الخط
+S|Desktop for Quality|سطح المكتب للجودة
+S|Desktop for Maintenance|سطح المكتب للصيانة
+S|Finance-Team|فريق المالية
+S|Desktop for Finance-Team|سطح المكتب لفريق المالية
+S|Procurement|المشتريات
+S|Desktop for Procurement|سطح المكتب للمشتريات
+S|Leadership|القيادة
+S|Desktop for Leadership|سطح المكتب للقيادة
+S|All-Staff|كل الموظفين
+S|Desktop for All-Staff|سطح المكتب لكل الموظفين
+S|The local models run on the server, so no work leaves it. Each download is checked against its fingerprint before it is used.|تعمل النماذج المحلية على الخادم فلا يغادره عمل. يفحص كل تنزيل ببصمته قبل استخدامه.
+S|Local models|النماذج المحلية
+S|Download and verify|تنزيل وتحقق
+S|Reasoning and planning,|التفكير والتخطيط،
+S|Code and analysis,|البرمجة والتحليل،
+S|Writing and reports,|الكتابة والتقارير،
+S|Voice and meeting notes,|الصوت وملاحظات الاجتماعات،
+S|Local models only|النماذج المحلية فقط
+S|Cloud models on Plant|النماذج السحابية على المصنع
+S|Cloud models on Finance|النماذج السحابية على المالية
+S|Cloud models allowed for unclassified work|النماذج السحابية مسموحة للأعمال غير المصنفة
+S|Cloud models on Personal|النماذج السحابية على الشخصي
+S|Pick the agents to start with and the engines they may use. Each agent starts at Propose and earns more autonomy from its record.|اختر وكلاء البداية والمحركات المتاحة لهم. يبدأ كل وكيل بمستوى الاقتراح ويكسب استقلاله من سجله.
+S|7 picked|اختير 7
+S|Analysis|التحليل
+S|Planner|المخطط
+S|Rota|جدول المناوبات
+S|Writing and reports|الكتابة والتقارير
+S|Docs|المستندات
+S|Research|البحث
+S|Reviewer|المراجع
+S|Vision|الرؤية
+S|Invoice Matcher|مطابق الفواتير
+S|Engineering and code|الهندسة والبرمجة
+S|Tutor|المعلم
+S|Six sign in with your own subscriptions and keys|ستة تدخل باشتراكاتك ومفاتيحك
+S|Built in, runs on the server|مدمج ويعمل على الخادم
+S|Your Claude subscription or key|اشتراك أو مفتاح Claude
+S|Your ChatGPT subscription or key|اشتراك أو مفتاح ChatGPT
+S|Your Google AI subscription or key|اشتراك أو مفتاح Google AI
+S|Any model through your own key|أي نموذج بمفتاحك
+S|Your Google account|حساب Google الخاص بك
+S|Your own keys|مفاتيحك الخاصة
+S|Bring meetings, mail, and calendars into AURORA through their official interfaces. Connect what you use and skip the rest.|اجلب الاجتماعات والبريد والتقويمات إلى AURORA عبر واجهاتها الرسمية. اربط ما تستخدمه وتخط الباقي.
+S|Meetings and chats|الاجتماعات والمحادثات
+S|Meetings and recordings|الاجتماعات والتسجيلات
+S|Exchange or Gmail, matched to sign-in|Exchange أو Gmail مطابق لتسجيل الدخول
+S|Free and busy, and invitations|أوقات الفراغ والانشغال والدعوات
+S|Meetings in AURORA itself run on LiveKit on your server and need no connection.|تعمل اجتماعات AURORA نفسها على LiveKit في خادمك ولا تحتاج اتصالاً.
+S|A few apps from the Store to begin with. The Store has|بضعة تطبيقات من المتجر للبداية. في المتجر
+S|apps, and each installs in its own sealed space.|تطبيقاً، ويُثبت كل منها في مساحة معزولة خاصة.
+S|Files and sharing|الملفات والمشاركة
+S|Scanned documents|المستندات الممسوحة
+S|Shared passwords|كلمات المرور المشتركة
+S|Service checks|فحوص الخدمات
+S|Automations|الأتمتة
+S|Dashboards|لوحات المعلومات
+S|Photos and videos|الصور والفيديو
+S|Chat with local models|محادثة النماذج المحلية
+S|First project|المشروع الأول
+S|Create a first project|إنشاء أول مشروع
+S|Project name|اسم المشروع
+S|Processor|المعالج
+S|cpu|معالج
+S|cores|أنوية
+S|mem|ذاكرة
+S|disk|قرص
+S|How much agents may do on their own, what they may spend, and when they stay quiet. The five-question safety gate is always on.|ما يفعله الوكلاء وحدهم، وما ينفقونه، ومتى يلتزمون الصمت. بوابة الأمان بأسئلتها الخمسة تعمل دائماً.
+S|Trust level for new agents|مستوى الثقة للوكلاء الجدد
+S|Trust level|مستوى الثقة
+S|Propose|اقتراح
+S|Act with review|تنفيذ مع مراجعة
+S|Act and report|تنفيذ مع إبلاغ
+S|Agents suggest, and you approve every change in Decide.|يقترح الوكلاء وتوافق أنت على كل تغيير في القرارات.
+S|Monthly budget for each desktop|ميزانية شهرية لكل سطح مكتب
+S|Budget|الميزانية
+S|Agents pause and ask when they reach|يتوقف الوكلاء ويسألون عند بلوغ
+S|Quiet hours|ساعات الهدوء
+S|No calls or alerts from|لا مكالمات ولا تنبيهات من
+S|, except urgent ones|، إلا العاجلة
+S|Quiet from|الهدوء من
+S|Keep data and history for|احتفظ بالبيانات والسجل لمدة
+S|Data retention|مدة الاحتفاظ بالبيانات
+S|90 days|90 يوماً
+S|1 year|سنة
+S|2 years|سنتان
+S|Forever|دائماً
+S|The Work Ledger keeps its signed record for the same time.|يحفظ سجل العمل قيده الموقع المدة نفسها.
+S|Encrypted copies of the whole server, and updates that wait for a quiet window.|نسخ مشفرة للخادم كله، وتحديثات تنتظر نافذة هادئة.
+S|Every 6 hours, keeping|كل 6 ساعات، مع حفظ
+S|copies, encrypted|نسخة مشفرة
+S|Where|المكان
+S|Backup destination|وجهة النسخ
+S|Second disk|قرص ثان
+S|NAS on the network|NAS على الشبكة
+S|Offline drive|قرص خارجي
+S|How often|التكرار
+S|Backup schedule|جدول النسخ
+S|Hourly|كل ساعة
+S|Every 6 hours|كل 6 ساعات
+S|Daily|يومياً
+S|Signed, and checked before they install|موقعة ومفحوصة قبل التثبيت
+S|Security updates on their own|تحديثات الأمان تلقائياً
+S|Ask me first|اسألني أولاً
+S|Only when I say|عندما أطلب فقط
+S|Installs in the window|تثبت في النافذة
+S|, after a fresh backup.|، بعد نسخة جديدة.
+S|Sunday 03:00|الأحد 03:00
+S|Pair your laptop for the desktop agent, and your phone for Ask, voice, and approvals on the go.|اقرن حاسوبك لوكيل سطح المكتب، وهاتفك للسؤال والصوت والموافقات أثناء التنقل.
+S|Desktop agent on the laptop|وكيل سطح المكتب على المحمول
+S|Desktop agent|وكيل سطح المكتب
+S|Freefall works with the brain on your server, over your private network.|يعمل Freefall بالعقل على خادمك عبر شبكتك الخاصة.
+S|Not paired yet|لم يقرن بعد
+S|Pair the laptop|اقرن المحمول
+S|Pair the phone|اقرن الهاتف
+S|steps done and|خطوات اكتملت و
+S|skipped. Skipped steps stay in Settings, ready when you are.|تم تخطيها. تبقى في الإعدادات جاهزة متى شئت.
+S|English, Saudi Arabia, HUMAIN Signature|الإنجليزية، السعودية، توقيع HUMAIN
+S|Not done|لم يتم
+S|Edit|تعديل
+S|Edit Welcome|تعديل الترحيب
+S|Not chosen, a company for now|لم يُختر، مؤسسة حالياً
+S|Edit Who it is for|تعديل لمن هو
+S|Edit Your workspace|تعديل مساحة عملك
+S|Mei Tan, no passkey yet, two-factor off|Mei Tan، دون مفتاح مرور، والتحقق الثنائي متوقف
+S|Edit Owner account|تعديل حساب المالك
+S|Checks not finished, Tailscale not joined|لم تكتمل الفحوص، ولم ينضم Tailscale
+S|Edit The server|تعديل الخادم
+S|Edit Sign-in and people|تعديل تسجيل الدخول والأشخاص
+S|Manufacturing: Plant, Finance, and Personal|التصنيع: المصنع، والمالية، والشخصي
+S|Edit Desktops|تعديل أسطح المكتب
+S|0 of 4 verified, cloud on for Personal|0 من 4 محققة، والسحابة تعمل للشخصي
+S|Edit Models|تعديل النماذج
+S|7 agents, engines AURORA, Claude Code, and Codex|7 وكلاء، بمحركات AURORA وClaude Code وCodex
+S|Edit AI team|تعديل الفريق الذكي
+S|None yet|لا شيء بعد
+S|Edit Connections|تعديل الاتصالات
+S|4 apps, first project Line 4 analytics|4 تطبيقات، والمشروع الأول Line 4 analytics
+S|Edit Starter apps|تعديل تطبيقات البداية
+S|Propose, $250 a month, quiet 22:00 to 07:00, keep 2 years|اقتراح، و$250 شهرياً، وهدوء 22:00 إلى 07:00، وحفظ سنتين
+S|Edit Safety|تعديل الأمان
+S|Backups every 6 hours, updates security on their own|نسخ كل 6 ساعات، وتحديثات الأمان تلقائية
+S|Edit Backups and updates|تعديل النسخ والتحديثات
+S|Freefall, laptop not paired, phone not paired|Freefall، المحمول والهاتف غير مقرونين
+S|Edit Devices|تعديل الأجهزة
+S|Finish|إنهاء
+S|Model this workspace asks|النموذج الذي تسأله مساحة العمل
+S|Model on this server|النموذج على هذا الخادم
+S|Create on your server|إنشاء على خادمك
+S|Sign-in accounts for the owner and your people|حسابات الدخول للمالك وأشخاصك
+S|Setup code from the server|رمز الإعداد من الخادم
+S|Owner user name|اسم مستخدم المالك
+S|Owner password, 12 characters or more|كلمة مرور المالك، 12 حرفاً أو أكثر
+S|Person name|اسم الشخص
+S|Person user name|اسم مستخدم الشخص
+S|Person email|بريد الشخص
+S|Person password|كلمة مرور الشخص
+S|Role|الدور
+S|Desktop|سطح المكتب
+S|Add a person|إضافة شخص
+S|Creating the workspace|جارٍ إنشاء مساحة العمل
+S|Member|عضو
+S|Admin|مسؤول
+S|Viewer|مشاهد

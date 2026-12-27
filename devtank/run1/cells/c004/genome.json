@@ -1,30 +1,22 @@
 [
  {
-  "line": "Name the expected codes first (401, 403, 409, 503) and assert each on every door, the newest doors included.",
-  "from": "E0133"
- },
- {
-  "line": "Folding a change onto a newer base: check the identity each side keys on, and plant the as-written merge to watch it go red.",
-  "from": "E0126"
- },
- {
-  "line": "docker stop the outside service, assert still exited, then start it; poll its health instead of compose wait, under a long outer timeout.",
-  "from": "E0070"
- },
- {
-  "line": "Run restart checks before slow outage checks: short-lived tokens expire and turn a refusal into the wrong refusal.",
+  "line": "Before blaming your change for a red live check, read the server's state beside the screen's: air-gap left on or a job left open refuses things first.",
   "from": "E0114"
  },
  {
-  "line": "On a loaded machine split live runs into fresh-stack phases (real checks, planted breaks), each ending in down -v.",
-  "from": "E0097"
- },
- {
-  "line": "A live screen on an outage says so and shows no rows; test it by stopping the service, not by injecting a status.",
+  "line": "A live screen shows only what a server read returned; where no service backs it, say so in words instead of translating sample rows.",
   "from": "E0138"
  },
  {
-  "line": "Copy trees into new mktemp directories and keep output files under new names; never delete or rename to make room.",
-  "from": "E0132"
+  "line": "Plant each break on a copy and name the red line expected; a language plant needs the state that shows that sentence.",
+  "from": "E0133"
+ },
+ {
+  "line": "On a loaded machine run live stages as separate commands under 600 s on one stack, and end with down -v.",
+  "from": "E0097"
+ },
+ {
+  "line": "Folding onto a newer base: render each sentence as AURORA's words plus marked data, so the translator and the checker agree on who wrote what.",
+  "from": "E0145"
  }
 ]

@@ -1,0 +1,5 @@
+Base: E0142 (bench/r027/w8b74/master). Apply from tree/ (paths are inside the master):
+added ./aurora_slice/arabic_windows.js  Arabic words, patterns
+added ./tests/test_arabic_windows.py  three data guards
+changed ./aurora_slice/arabic.js  merges added words (and company name lookup); hunks in change.diff
+changed ./aurora_slice/brand.py  serves words first (one line)

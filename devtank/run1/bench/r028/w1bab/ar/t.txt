@@ -1,0 +1,394 @@
+S|Schedule set|ضُبط الجدول
+S|Schedule removed|أزيل الجدول
+R|^(.+) will run on weekdays at 08:00$|سيعمل $1 أيام العمل عند 08:00
+R|^(.+) runs only when you start it$|لا يعمل $1 إلا عندما تشغله
+S|Issue reported|أُبلغ عن المشكلة
+S|Your note and the last 60 seconds of this run went to the workforce team|أرسلت ملاحظتك وآخر 60 ثانية من التشغيل إلى فريق العمال
+S|Workers live in Pro mode|العمال في الوضع الاحترافي
+S|Switch to Pro to watch your workers at work|انتقل إلى الاحترافي لمشاهدة عمالك أثناء العمل
+R|^Running (.+)$|جارٍ تشغيل $1
+R|^AURORA is working through (\d+) steps in a sealed sandbox\. You can watch each step in Work\.$|ينفذ AURORA $1 خطوات في صندوق معزول. يمكنك متابعة كل خطوة في العمل.
+S|Scheduled|مجدول
+R|^Switched to (.+)$|انتقلت إلى $1
+S|AURORA found a faster way|وجد AURORA طريقة أسرع
+S|The supplier price check can run 38% faster with the same score. Switch?|يمكن لفحص أسعار الموردين أن يعمل أسرع بنسبة 38% بالتقييم نفسه. تبديل؟
+S|Review|مراجعة
+R|^(.+) is fully learned$|تعلّم AURORA تطبيق $1 بالكامل
+S|Every function is mapped and tested. Ask for anything it does.|كل وظيفة موثقة ومختبرة. اطلب أي شيء يفعله.
+R|^(\d+)% by its API and screens\. The rest is done on screen\.$|$1% عبر واجهته وشاشاته، والباقي على الشاشة.
+R|^(.+) is connected$|اتصل $1
+R|^It appears in Ask under Your own model, and it stays on your network\. AURORA now asks it\.$|يظهر في السؤال تحت نموذجك الخاص، ويبقى على شبكتك. يسأله AURORA الآن.
+R|^It appears in Ask under Your own model\. AURORA now asks it\.$|يظهر في السؤال تحت نموذجك الخاص. يسأله AURORA الآن.
+R|^(.+) stopped$|توقف $1
+S|Its container is stopped. Files, git, and settings stay as they are.|أوقفت حاويته. تبقى الملفات وgit والإعدادات كما هي.
+R|^(.+) is running$|$1 يعمل
+S|VS Code, the terminal, and its agents are ready.|VS Code والطرفية ووكلاؤه جاهزون.
+R|^Creating (.+)$|جارٍ إنشاء $1
+S|A sealed container with its own network, 2 cores, 4 GB of memory, and 20 GB of disk.|حاوية معزولة بشبكتها، ونواتين، و4 GB ذاكرة، و20 GB قرص.
+R|^Asking (.+)$|جارٍ سؤال $1
+S|Your own model answers in Ask. Nothing leaves your network.|يجيب نموذجك الخاص في السؤال. لا يغادر شيء شبكتك.
+R|^It uses (.+)\. Today (.+)\.$|يستخدم $1. اليوم $2.
+S|Opening VS Code|جارٍ فتح VS Code
+R|^(.+) opens in VS Code in the browser, inside its sealed container\.$|يفتح $1 في VS Code بالمتصفح داخل حاويته المعزولة.
+S|Terminal ready|الطرفية جاهزة
+R|^A shell in (.+), with Docker and git inside the container\.$|صدفة في $1 مع Docker وgit داخل الحاوية.
+R|^(.+) connected$|اتصل $1
+R|^The core connected it to (.+) through the project’s gate\.$|ربطه النظام بـ $1 عبر بوابة المشروع.
+S|Upload|رفع
+R|^Drop files here, or pick them\. They go to (.+), inside the sealed project\.$|أفلت الملفات هنا أو اخترها. تذهب إلى $1 داخل المشروع المعزول.
+S|Folder created|أُنشئ المجلد
+R|^(.+) is ready\. Agents use it without seeing it\.$|$1 جاهز. يستخدمه الوكلاء دون رؤيته.
+R|^(.+) is ready\.$|$1 جاهز.
+R|^Add an account to (.+)$|إضافة حساب إلى $1
+S|Sign in with another subscription or key. It joins the pool and takes over when one reaches its limit.|ادخل باشتراك أو مفتاح آخر. ينضم للمجموعة ويتولى العمل عند بلوغ أحدها حده.
+S|Limits updated|حُدثت الحدود
+R|^(\S+) now has (\d+) cores, (\d+) GB of memory, and (\d+) GB of disk\.$|لدى $1 الآن $2 أنوية، و$3 GB ذاكرة، و$4 GB قرص.
+R|^(\S+) uses (.+)$|يستخدم $1 $2
+S|Your own model works in this project and stays on your network.|يعمل نموذجك الخاص في هذا المشروع ويبقى على شبكتك.
+R|^It signs in with (.+)\.$|يدخل بحساب $1.
+S|Updated, rollback ready for 7 days.|حُدث، والتراجع متاح 7 أيام.
+R|^(.+) is back on (.+)$|عاد $1 إلى $2
+S|Rolled back from the snapshot taken before the update.|أعيد من اللقطة المأخوذة قبل التحديث.
+R|^(.+) is rolled back$|أعيد $1
+R|^Back to (.+)\. Its newer data is held for 7 days\.$|عاد إلى $1. تُحفظ بياناته الأحدث 7 أيام.
+R|^Test delivered to (.+)$|وصلت التجربة إلى $1
+S|Check this device for the notification.|تحقق من الإشعار على هذا الجهاز.
+R|^Sent to (.+)\.$|أرسلت إلى $1.
+S|Approved on the phone|تمت الموافقة من الهاتف
+R|^Copied (.+)$|نُسخ $1
+S|It leaves the clipboard in 30 seconds. The copy is written to the Ledger.|يُمسح من الحافظة بعد 30 ثانية. يكتب النسخ في السجل.
+S|Add a name and a value|أضف اسماً وقيمة
+S|Both are needed to save a login or key.|كلاهما مطلوب لحفظ دخول أو مفتاح.
+S|Saved in the Fabline workspace|حُفظ في مساحة عمل Fabline
+R|^Invite sent to (.+)$|أرسلت الدعوة إلى $1
+R|^As (.+)\. The link works only inside your private network\.$|بدور $1. يعمل الرابط داخل شبكتك الخاصة فقط.
+R|^(.+) removed from the tailnet$|أزيل $1 من الشبكة الخاصة
+S|It can no longer reach the Fabline workspace.|لم يعد يصل إلى مساحة عمل Fabline.
+S|Add a device|إضافة جهاز
+S|Sign in to Tailscale on the new device with your tailnet. It shows up here within a minute.|سجل دخول Tailscale على الجهاز الجديد بشبكتك. يظهر هنا خلال دقيقة.
+R|^Update channel: (.+)$|قناة التحديث: $1
+S|Beta gets new versions a week before Stable.|تصل الإصدارات للتجريبية قبل المستقرة بأسبوع.
+S|Stable gets versions after a week on Beta.|تصل الإصدارات للمستقرة بعد أسبوع على التجريبية.
+S|Backups are on|النسخ الاحتياطي يعمل
+R|^First snapshot taken now\. (.+) from here on\.$|أُخذت اللقطة الأولى الآن. $1 من الآن.
+S|Snapshot taken|أُخذت لقطة
+R|^All (\d+) apps, (\d\d:\d\d)\. It took under a second\.$|كل التطبيقات ($1)، $2. استغرق أقل من ثانية.
+S|restic repository checked|فُحص مستودع restic
+S|No errors. 6.4 GB in 41 snapshots.|لا أخطاء. 6.4 GB في 41 لقطة.
+S|One more thing|أمر أخير
+R|^(.+) is needed to connect (.+)\.$|يلزم $1 لربط $2.
+S|Pick which events go there below, then send a test.|اختر الأحداث المرسلة إليه بالأسفل، ثم أرسل تجربة.
+S|Report sent with 2 files|أرسل التقرير مع ملفين
+R|^Morning yield brief went to push on this device\.$|أرسل ملخص الصباح كإشعار على هذا الجهاز.
+R|^Morning yield brief went to (.+)\.$|أرسل ملخص الصباح إلى $1.
+S|Back online|عاد الاتصال
+R|^(\d+) messages written offline just left the phone\.$|غادرت الهاتف للتو $1 رسائل كُتبت دون اتصال.
+S|1 message written offline just left the phone.|غادرت الهاتف للتو رسالة كُتبت دون اتصال.
+S|Teach on the phone|علّم من الهاتف
+S|Show AURORA the steps once. It writes them as a routine you can approve.|أر AURORA الخطوات مرة. يكتبها كعمل دوري توافق عليه.
+S|This window is being added. It lists models, coding agents, and your own endpoint.|هذه النافذة قيد الإضافة. تعرض النماذج ووكلاء البرمجة ومنفذك الخاص.
+R|^(.+) is now (Owner|Admin|Member|Viewer)$|$1 الآن $2
+S|Meeting started|بدأ الاجتماع
+R|^With (.+)\. Add people or more agents at any time\.$|مع $1. أضف أشخاصاً أو وكلاء متى شئت.
+R|^(.+)\. (\d+) people are in\. Add people or agents at any time\.$|$1. عدد الحاضرين $2. أضف أشخاصاً أو وكلاء متى شئت.
+S|Up to 9 people|حتى 9 أشخاص
+S|A group message holds up to 9 people.|تتسع الرسالة الجماعية لـ 9 أشخاص.
+R|^(.+) joined the meeting$|انضم $1 إلى الاجتماع
+R|^They were called and joined from (.+)\.$|تم الاتصال بهم فانضموا من $1.
+S|It listens, takes notes, and answers when you ask it. Its notes are signed like any message.|يستمع ويدون ويجيب عند سؤاله. ملاحظاته موقعة كأي رسالة.
+S|You left the meeting|غادرت الاجتماع
+R|^(.+)\. The notes are saved in the group\.$|$1. حُفظت الملاحظات في المجموعة.
+R|^Opening (.+)$|جارٍ فتح $1
+S|A shared canvas. Edits from people and agents are signed and kept in its history.|لوحة مشتركة. تعديلات الأشخاص والوكلاء موقعة ومحفوظة في سجلها.
+S|Plays with 3 comments pinned to exact frames. Click a marker to jump to it.|يعمل مع 3 تعليقات مثبتة على لقطات محددة. انقر على العلامة للانتقال.
+S|No agent can join|لا يمكن لأي وكيل الانضمام
+R|^Only agents cleared for (.+) can join\.$|ينضم فقط الوكلاء المصرح لهم بـ $1.
+S|Every agent is already here.|كل الوكلاء موجودون بالفعل.
+R|^(.+) joined (.+)$|انضم $1 إلى $2
+S|Added like any member. Anyone here can now mention it with @.|أضيف كأي عضو. يمكن للجميع الإشارة إليه بعلامة @.
+S|It proposes and waits for you in Decide.|يقترح وينتظرك في القرارات.
+S|It acts, and a reviewer checks before anything is final.|ينفذ، ويتحقق مراجع قبل الاعتماد.
+S|It acts on its own and reports each step.|ينفذ وحده ويبلغ عن كل خطوة.
+S|Approved by reaction|تمت الموافقة بتفاعل
+R|^(.+)\. Your thumbs up is a signed approval in the audit log\.$|$1. إعجابك موافقة موقعة في سجل التدقيق.
+R|^A (Forum|Stream) group in (.+)\. Add people and agents the same way\.$|مجموعة $1 في $2. أضف الأشخاص والوكلاء بالطريقة نفسها.
+R|^Version v(\d+) is ready$|الإصدار v$1 جاهز
+R|^(.+) made it and it is signed in the Work Ledger\.$|$1، موقع في سجل العمل.
+S|Sent for review|أرسل للمراجعة
+R|^(.+) will see it in Decide\. (.+) is now In review\.$|سيراه $1 في القرارات. $2 الآن قيد المراجعة.
+R|^Exported as (.+)$|صُدر بصيغة $1
+R|^(.+)\. The file keeps (.*)a link to its Ledger entry\.$|$1. يحتفظ الملف برابط إلى قيده في السجل.
+S|Blocked by the information boundary|منعه حد المعلومات
+R|^(.+) is (.+)\. (.+) is (.+), so it can only go to groups with the same classification\.$|$1 $2. $3 $4، فلا يذهب إلا لمجموعات بالتصنيف نفسه.
+R|^A Draft in (.+), version v1\. Edit it here or ask AURORA to fill it in\.$|مسودة في $1، الإصدار v1. حررها هنا أو اطلب من AURORA تعبئتها.
+R|^Restored v(\d+) as v(\d+)$|استعيد v$1 باسم v$2
+S|Nothing was deleted. The newer versions are still in the list.|لم يُحذف شيء. الإصدارات الأحدث ما زالت في القائمة.
+S|Signature verified|التوقيع سليم
+R|^Ledger entry for v(\d+) matches\. Signed with Ed25519 and ML-DSA-65\.$|قيد السجل لـ v$1 مطابق. موقع بـ Ed25519 وML-DSA-65.
+R|^Shared with (.+)$|شورك مع $1
+S|They can view and comment. It is logged in Activity.|يمكنهم العرض والتعليق. سُجل في النشاط.
+S|Members can view and comment. It is logged in Activity.|يمكن للأعضاء العرض والتعليق. سُجل في النشاط.
+S|Classified artifacts never leave the workspace|المخرجات المصنفة لا تغادر مساحة العمل
+S|Your policy does not allow external links|سياستك لا تسمح بالروابط الخارجية
+S|An owner can allow it for this artifact.|يمكن للمالك السماح به لهذا المخرج.
+S|External link ready|الرابط الخارجي جاهز
+S|It expires in 7 days. Every open is logged in Activity.|ينتهي خلال 7 أيام. يسجل كل فتح في النشاط.
+S|Link copied|نُسخ الرابط
+R|^Anyone with the link can view it until (.+)\.$|يمكن لمن لديه الرابط العرض حتى $1.
+S|Pinned to your desktop|ثُبت على سطح مكتبك
+R|^(.+) opens from the desktop in one click\.$|يفتح $1 من سطح المكتب بنقرة.
+S|Added to Scheduled: runs every Monday at 08:00|أضيف للمجدولة: كل إثنين 08:00
+R|^(.+) refreshes (.+) and saves a new version each week\.$|يحدّث $1 $2 ويحفظ إصداراً كل أسبوع.
+R|^(.+) is published$|نُشر $1
+R|^It is now an app in the App Store for (.+)\. People open it like any other app\.$|صار تطبيقاً في متجر $1. يفتحه الناس كأي تطبيق.
+R|^Opens in the (.+)$|يفتح في $1
+R|^The editor opens in its own window\. Every save is a new version in (.+)\.$|يفتح المحرر في نافذته. كل حفظ إصدار جديد في $1.
+R|^Results saved as a sheet in (.+)\.$|حُفظت النتائج كجدول في $1.
+S|Done.|تم.
+R|^A Draft in (.+), version v1\.$|مسودة في $1، الإصدار v1.
+R|^Job (\S+) created$|أُنشئت المهمة $1
+R|^(.+)\. Planner 1 will plan the steps, and you can watch it in Now\.$|$1. سيخطط Planner 1 للخطوات، وتتابعها في الآن.
+S|Sent to Decide|أرسل إلى القرارات
+R|^(.+) is waiting for you in Decide\.$|$1 بانتظارك في القرارات.
+S|Snoozed|أُجل
+R|^(.+) comes back tomorrow at 08:00\.$|يعود $1 غداً 08:00.
+S|Marked done|عُلّم كمنجز
+R|^(.+) moved to Done\.$|انتقل $1 إلى المنجزة.
+S|Saved to Artifacts|حُفظ في المخرجات
+R|^Notes, decisions, and (\d+) action items from (.+) are saved to Artifacts\.$|حُفظت الملاحظات والقرارات و$1 مهام من $2 في المخرجات.
+R|^Opening in (.+)$|جارٍ الفتح في $1
+R|^(.+)\. Docs 1 joined as note taker and will bring the notes back to AURORA\.$|$1. انضم Docs 1 مدوناً وسيعيد الملاحظات إلى AURORA.
+S|Note taker booked|حُجز مدون الملاحظات
+R|^Docs 1 will join (.+) at (\d\d:\d\d) in (.+) and bring the notes back to AURORA\.$|سينضم Docs 1 إلى $1 عند $2 في $3 ويعيد الملاحظات إلى AURORA.
+R|^From the brief by Docs 1\. It opens in Artifacts\.$|من ملخص Docs 1. يفتح في المخرجات.
+S|You are still in the meeting|ما زلت في الاجتماع
+S|Open it from Live now to go back in.|افتحه من المباشر للعودة.
+S|Recording started|بدأ التسجيل
+S|Everyone sees the notice: recording and AI notes are on.|يرى الجميع الإشعار: التسجيل وتدوين الذكاء يعملان.
+R|^1 job created$|أنشئت مهمة واحدة
+R|^(\d+) jobs created$|أنشئت $1 مهام
+R|^(.+), from (.+)\. Each has its owner and due date, and you can watch them in Now\.$|$1، من $2. لكل منها صاحب وموعد، وتتابعها في الآن.
+R|^The decisions from (.+) are waiting for approval in Decide\.$|قرارات $1 تنتظر الموافقة في القرارات.
+S|Booked|تم الحجز
+R|^(.+)\. Invites went to (.+)\.$|$1. أرسلت الدعوات إلى $2.
+S|Reply sent|أرسل الرد
+R|^To (.+) from (.+)\. The Inbox agent moved it to Waiting on others\.$|إلى $1 من $2. نقله وكيل الوارد إلى بانتظار غيرك.
+S|Meeting booked|حُجز الاجتماع
+R|^(.+)\. (?:Docs 1 joins as note taker\. )?Invites are sent\.$|$1. أرسلت الدعوات.
+R|^(.+) synced$|تزامن $1
+R|^(\d+) new (?:people|person), titles and managers updated\. Nothing removed\.$|أشخاص جدد: $1، وحدثت المناصب والمدراء. لم يُحذف شيء.
+S|Opened from search|فُتح من البحث
+S|Preview of the main labels. Other text stays in English for now.|معاينة للتسميات الرئيسية.
+S|Labels and layout are back to left to right.|عادت التسميات والتخطيط من اليسار لليمين.
+R|^(.+) is mapped$|رُبطت $1
+R|^To (.+)\. (\d+) people update on the next sync\.$|إلى $1. يتحدث $2 أشخاص في المزامنة القادمة.
+S|Two-factor is now optional|التحقق الثنائي اختياري الآن
+S|Passkeys still count as two factors. Turn it back on for stronger sign-in.|تبقى مفاتيح المرور عاملين. أعد تشغيله لدخول أقوى.
+R|^Approved once for everyone at (.+)\. Pick what AURORA may do below\.$|وُوفق مرة للجميع في $1. اختر بالأسفل ما يسمح لـ AURORA.
+R|^(.+) disconnected$|قُطع اتصال $1
+S|AURORA left its chats and meetings. Notes it already took stay in the Fabline workspace.|غادر AURORA محادثاتها واجتماعاتها. تبقى الملاحظات في مساحة عمل Fabline.
+S|Evaluation requested|طُلب التقييم
+S|Private Discuss gets the four open questions. It stays off until each one is answered.|ترسل الأسئلة الأربعة المفتوحة. يبقى متوقفاً حتى يجاب عن كل منها.
+R|^Message to (.+)$|رسالة إلى $1
+S|Opened in People. It is signed with your key.|فُتحت في الأشخاص. موقعة بمفتاحك.
+R|^Meeting with (.+)$|اجتماع مع $1
+R|^Starting on AURORA meetings\. (.+) gets a ring on every device\.$|يبدأ على اجتماعات AURORA. يرن لدى $1 على كل جهاز.
+R|^(.+) is suspended$|أوقف $1
+S|Signed out everywhere. Their signing key is paused, not deleted.|سُجل خروجه من كل مكان. مفتاح توقيعه موقوف لا محذوف.
+S|Add the guest email|أضف بريد الضيف
+S|For example a.lee@partner.example.|مثلاً a.lee@partner.example.
+R|^They see only (.+), until (.+)\.$|يرى $1 فقط حتى $2.
+S|Legal hold created|أنشئ الحجز القانوني
+R|^(.+)\. Nothing from (.+) can be deleted until it is released\.$|$1. لا يحذف شيء من $2 حتى يُحرر.
+S|Hold released|حُرر الحجز
+R|^(.+)\. Normal retention applies again\.$|$1. يعود الاحتفاظ المعتاد.
+S|Export ready|التصدير جاهز
+S|Sealed, signed, and written to the Ledger.|مختوم وموقع ومكتوب في السجل.
+S|Download started|بدأ التنزيل
+S|The file stays encrypted until it is opened with your key.|يبقى الملف مشفراً حتى يُفتح بمفتاحك.
+R|^(.+) grants (.+)$|$1 يمنح $2
+R|^(.+) maps to (.+)$|$1 يقابل $2
+R|^(\d+) (?:people|person) update on the next sync\.$|يتحدث $1 أشخاص في المزامنة القادمة.
+R|^(.+) kept for (.+)$|يحتفظ بـ $1 مدة $2
+S|Applies to every desktop. Items on legal hold are always kept.|ينطبق على كل سطح مكتب. عناصر الحجز تحفظ دائماً.
+R|^Region set to (.+)$|ضبطت المنطقة على $1
+S|Moving data takes a planned window. AURORA keeps a signed record of the move.|نقل البيانات يحتاج نافذة مخططة. يحفظ AURORA سجلاً موقعاً.
+R|^(.+) is installed$|ثُبت $1
+R|^Running shared in the Fabline workspace\. No sign in needed\.$|يعمل مشتركاً في مساحة عمل Fabline. لا يلزم دخول.
+R|^Running (.+)\. The sign in is in its card and in Passwords and Access\.$|يعمل في $1. بيانات الدخول في بطاقته وفي كلمات المرور والوصول.
+R|^Running (.+)\. No sign in needed\.$|يعمل في $1. لا يلزم دخول.
+S|Updated. A snapshot was taken first, so you can roll back.|حُدث. أخذت لقطة أولاً فيمكنك التراجع.
+R|^(.+) at (\d\d:\d\d)\. Roll back from Snapshots at any time\.$|$1 عند $2. تراجع من اللقطات متى شئت.
+R|^(.+) rolled back$|أعيد $1
+R|^Back at (.+)\. Today's state is kept as a safety snapshot\.$|عاد إلى $1. حالة اليوم محفوظة كلقطة أمان.
+S|Permissions fixed|أصلحت الصلاحيات
+R|^(\d+) files on (.+) set right\. It is healthy\.$|أصلح $1 ملفاً في $2. حالته سليمة.
+R|^(.+) is linked to (.+)$|ارتبط $1 بـ $2
+R|^(.+) are set\. (.+) restarted with them\.$|ضبطت $1. أعيد تشغيل $2 بها.
+R|^(.+) now comes from (.+)$|صار $1 يأتي من $2
+S|Same gate address and the same variable names. The project does not change.|عنوان البوابة وأسماء المتغيرات نفسها. لا يتغير المشروع.
+S|Copied|تم النسخ
+R|^(.+) password\. It clears from the clipboard in 30 seconds\.$|كلمة مرور $1. تمسح من الحافظة بعد 30 ثانية.
+R|^User name for (.+)$|اسم مستخدم $1
+S|Logs copied|نُسخت السجلات
+R|^(\d+) lines from (.+)$|$1 سطراً من $2
+R|^Committed (.+)$|تم الإيداع $1
+R|^(\d+) files? on (.+)\. Push when you are ready\.$|ملفات: $1 على $2. ادفع عندما تجهز.
+S|Pushed to origin|دُفع إلى origin
+R|^(\d+) commits? on (.+), sent to the project’s git remote through its gate\.$|إيداعات: $1 على $2، أرسلت إلى مستودع المشروع عبر بوابته.
+S|pi limit raised to $20|رفع حد pi إلى $20
+S|New turns can start again today. The limit goes back to $10 at 00:00.|يمكن بدء طلبات جديدة اليوم. يعود الحد إلى $10 عند 00:00.
+R|^(.+) asks to run git push$|يطلب $1 تنفيذ git push
+R|^(.+), branch (.+)\. Answer here without opening the chat\.$|$1، الفرع $2. أجب هنا دون فتح المحادثة.
+R|^Always allowed in (.+)$|مسموح دائماً في $1
+S|git push runs without asking in this project. Change it in MCP servers and skills.|يعمل git push دون سؤال في هذا المشروع. غيره من خوادم MCP والمهارات.
+S|Simple chat is on|المحادثة البسيطة تعمل
+S|Simple chat is off|المحادثة البسيطة متوقفة
+R|^Ask answers straight from (.+), with no project and no container\.$|يجيب السؤال من $1 مباشرة دون مشروع ولا حاوية.
+S|Ask works in your projects again.|عاد السؤال للعمل في مشاريعك.
+R|^Model (.+)$|النموذج $1
+R|^Served by the model gate of (.+)\. It stays on your network\.$|تقدمه بوابة نماذج $1. يبقى على شبكتك.
+R|^(.+) uses it from your next message\.$|يستخدمه $1 من رسالتك القادمة.
+R|^VS Code, the terminal, and the agents in (.+) now work on (.+)\.$|يعمل VS Code والطرفية والوكلاء في $1 على $2 الآن.
+S|Write a commit message first|اكتب رسالة الإيداع أولاً
+S|Say what changed, for example Add a drift test for zone 5.|صف ما تغير، مثلاً أضف اختبار انحراف للمنطقة 5.
+S|VS Code settings|إعدادات VS Code
+S|Settings sync to the project home, so every device opens the same editor.|تتزامن الإعدادات مع مجلد المشروع فيفتح كل جهاز المحرر نفسه.
+S|Name and command needed|يلزم اسم وأمر
+S|Give the server a name, and a command or an https address.|أعط الخادم اسماً، وأمراً أو عنوان https.
+R|^(\d+) tools now reach every engine in (.+)\.$|تصل $1 أداة الآن إلى كل محرك في $2.
+R|^(.+) is off$|$1 متوقف
+R|^Its (\d+) tools are hidden from every engine in (.+)\.$|أدواته ($1) مخفية عن كل محرك في $2.
+R|^(.+) asks again$|$1 يستأذن من جديد
+R|^Agents in (.+) ask you before they run it\.$|يستأذنك وكلاء $1 قبل تشغيله.
+S|Exported as Markdown|صُدر بصيغة Markdown
+S|Exported as PDF|صُدر بصيغة PDF
+R|^(.+) is in Files, in (.+), with all (\d+) messages\.$|$1 في الملفات، في $2، مع كل الرسائل ($3).
+R|^Continuing (.+)$|متابعة $1
+R|^The conversation lives on the server, so it picks up here where (.+) left off\.$|المحادثة على الخادم، فتستأنف من حيث توقفت.
+S|Runs on a schedule|يعمل وفق جدول
+S|Runs on a webhook|يعمل بخطاف ويب
+S|Runs on an event|يعمل عند حدث
+R|^(.+) runs at the time on its card\.$|يعمل $1 في الوقت المكتوب على بطاقته.
+S|Copy the address into the system that should start it.|انسخ العنوان إلى النظام الذي يشغله.
+S|Webhook address copied|نُسخ عنوان الخطاف
+S|Paste it into the git host or any system that sends a POST.|الصقه في مستضيف git أو أي نظام يرسل POST.
+R|^(.+) is not connected yet$|$1 غير متصل بعد
+S|Connect it once in Notification channels, then routines can report there.|اربطه مرة في قنوات الإشعارات، ثم ترسل الأعمال الدورية تقاريرها هناك.
+S|Trigger changed|تغير المشغل
+R|^(.+) now starts (.+)\.$|صار $1 يبدأ $2.
+R|^Weather for (.+)$|طقس $1
+S|It follows the city of your theme. Change the theme in Settings to see another city.|يتبع مدينة السمة. غير السمة من الإعدادات لرؤية مدينة أخرى.
+S|Headlines come from the feeds you pick. Summaries are neutral and say where they came from.|العناوين من المصادر التي تختارها. الملخصات محايدة وتذكر مصدرها.
+S|Guiding you on your screen|يرشدك على شاشتك
+S|Dry run on your screen|تشغيل تجريبي على شاشتك
+S|Working in the background|يعمل في الخلفية
+S|Driving on your screen|يقود على شاشتك
+R|^(.+) with a short note\. It is in your conversation with Kenji\.$|$1 مع ملاحظة قصيرة. هو في محادثتك مع Kenji.
+S|Nothing was sent|لم يُرسل شيء
+S|Cancelled|أُلغيت
+S|The message to Kenji is still a draft. Send it yourself or ask again.|رسالة Kenji ما زالت مسودة. أرسلها بنفسك أو اطلب مجدداً.
+S|Stopped|توقف
+S|You pressed Esc twice. Nothing else was clicked or sent.|ضغطت Esc مرتين. لم ينقر أو يرسل شيء آخر.
+S|Skyfall is the desktop agent|Skyfall هو وكيل سطح المكتب
+S|Freefall is the desktop agent|Freefall هو وكيل سطح المكتب
+S|It works offline on this Mac. Its model and voice never leave it.|يعمل دون اتصال على هذا الجهاز. لا يغادره النموذج ولا الصوت.
+S|It works with the brain on your server, over your tailnet.|يعمل بالعقل على خادمك عبر شبكتك الخاصة.
+S|Two messages you wrote while offline have left.|غادرت رسالتان كتبتهما دون اتصال.
+S|Opened in a new tab|فُتح في تبويب جديد
+S|Approve the server in Tailscale, then come back here.|وافق على الخادم في Tailscale ثم عد إلى هنا.
+S|Setup is complete|اكتمل الإعداد
+S|Run it again from Settings, This desktop, at any time.|أعد تشغيله من الإعدادات، هذا المكتب، متى شئت.
+S|Replies are read aloud|تقرأ الردود بصوت
+S|Replies are no longer read aloud|لم تعد الردود تقرأ بصوت
+S|Change it in Settings, Voice.|غيره من الإعدادات، الصوت.
+R|^On my screen, (.+)$|على شاشتي، $1
+S|Company renamed|تغير اسم المؤسسة
+R|^Every screen now says (.+)\. This is the .+ workspace, and addresses use (.+)\.$|كل الشاشات تعرض الآن $1. العناوين تستخدم $2.
+S|Name needed|الاسم مطلوب
+S|Type the company name, then press Rename.|اكتب اسم المؤسسة ثم اضغط إعادة تسمية.
+S|Air-gapped mode is on|وضع العزل يعمل
+S|Air-gapped mode is off|وضع العزل متوقف
+S|Cloud models and outside connectors are off. Updates now come as offline bundles, and Macs use Skyfall.|النماذج السحابية والموصلات الخارجية متوقفة. تأتي التحديثات كحزم دون اتصال، وتستخدم أجهزة Mac برنامج Skyfall.
+S|The workspace can reach the internet again through the model gate and the connectors you allow.|عادت مساحة العمل تصل الإنترنت عبر بوابة النماذج والموصلات المسموحة.
+S|Bundle verified|تم التحقق من الحزمة
+S|The signature and every fingerprint match. It is ready to install from Updates.|التوقيع وكل البصمات مطابقة. جاهزة للتثبيت من التحديثات.
+S|Set by your admin|ضبطه المسؤول
+S|That setting is locked now, so it cannot be undone here.|هذا الإعداد مقفل الآن، فلا يمكن التراجع هنا.
+S|Undone|تم التراجع
+R|^(.+) is back to (.+)\.$|عاد $1 إلى $2.
+S|Nothing to undo|لا شيء للتراجع عنه
+S|There is no settings change to undo.|لا يوجد تغيير إعدادات للتراجع عنه.
+S|Setup is saved|حُفظ الإعداد
+R|^You are on step (\d+), (.+)\. Say .+resume setup.+, or open it again from Settings, to carry on\.$|أنت في الخطوة $1، $2. قل «استأنف الإعداد» أو افتحه من الإعدادات للمتابعة.
+S|Change any answer in Settings, or run setup again at any time.|غير أي إجابة من الإعدادات، أو أعد الإعداد متى شئت.
+R|^(.+) shipped$|صدر $1
+R|^Sent sealed to (\d+) subscribed workspaces\. Each re-checks it with its own graders\.(.*)$|أرسل مختوماً إلى $1 مساحات مشتركة. تعيد كل منها فحصه.
+S|Supplier Risk 1.9 released|صدر Supplier Risk 1.9
+R|^Northbeam improved it with Evolve\. Your own version is now (\d+) improvements behind\.$|حسنته Northbeam بالتطوير. إصدارك متأخر الآن بـ $1 تحسينات.
+S|Agents are on it. It will be ready before you ask.|الوكلاء يعملون عليه. سيجهز قبل أن تطلب.
+S|Ready before you asked. Keep it as is, or edit it and Evolve learns from the change.|جاهز قبل أن تطلب. أبقه أو عدله ليتعلم التطوير من التغيير.
+R|^(.+) added to your desktop$|أضيف $1 إلى سطح مكتبك
+S|Drag it anywhere. Hover it to change its size or remove it.|اسحبه حيث تشاء. مرر فوقه لتغيير حجمه أو إزالته.
+S|Change staged on Line 3|جُهز التغيير على الخط 3
+S|Email sent|أُرسل البريد
+S|Source released read-only|أتيح المصدر للقراءة فقط
+S|Undo for 4:00|التراجع خلال 4:00
+S|A copy is in the Ledger|نسخة في السجل
+S|Nothing was changed|لم يتغير شيء
+S|Moved to later|أُجل لوقت لاحق
+S|You will be asked again at 10:00|ستسأل مجدداً عند 10:00
+S|Not now|ليس الآن
+S|Evolve will offer it again next week|سيعرضه التطوير الأسبوع القادم
+S|Understood|مفهوم
+S|Evolve will not suggest this again|لن يقترح التطوير هذا مجدداً
+R|^(.+) subscribed$|اشتركت في $1
+R|^(.+) added$|أضيف $1
+R|^Maintained by (.+)\. Updates arrive sealed\.$|يصونه $1. تصل التحديثات مختومة.
+R|^(.+), billed to the Plant budget\. Updates arrive sealed and your graders re-check them\.$|$1، على ميزانية المصنع. تصل التحديثات مختومة ويعاد فحصها.
+R|^Your version of (.+)$|إصدارك من $1
+S|A copy you own. It will not update itself; you can pull improvements when you choose.|نسخة تملكها. لا تحدث نفسها؛ اسحب التحسينات متى شئت.
+R|^(.+) improvements pulled into your version$|سُحبت $1 تحسينات إلى إصدارك
+S|Merged, re-checked by your graders, and written to the Ledger|دُمجت وأعيد فحصها وكتبت في السجل
+S|Opened in the Fabline workspace|فُتح في مساحة عمل Fabline
+R|^(\S+) paused$|أوقف $1 مؤقتاً
+S|Agents stop at the next safe point|يتوقف الوكلاء عند أقرب نقطة آمنة
+S|Opened from the Ledger, with every source it used|فُتح من السجل مع كل مصادره
+R|^(.+) in the Ledger$|$1 في السجل
+S|Every step, source, and approval is recorded and chained|كل خطوة ومصدر وموافقة مسجلة ومتسلسلة
+R|^(.+) promoted$|رُقّي $1
+S|Sealed with Ed25519 and ML-DSA-65, written to the Ledger|مختوم بـ Ed25519 وML-DSA-65 ومكتوب في السجل
+S|Opened in a new window in the Fabline workspace|فُتح في نافذة جديدة في مساحة عمل Fabline
+S|Agents move work between stages|ينقل الوكلاء العمل بين المراحل
+S|You can start, pause, or resume work here. The journey itself follows the evidence.|يمكنك البدء والإيقاف والاستئناف هنا. المسار يتبع الأدلة.
+R|^(\S+) resumed$|استؤنف $1
+R|^(\S+) started$|بدأ $1
+S|Agents pick it up now|يتولاه الوكلاء الآن
+R|^(.+) published$|نُشر $1
+R|^Sealed and listed in the App Store\.$|مختوم ومدرج في المتجر.
+R|^Sealed and listed in the App Store\. Evolve started a campaign for it\.$|مختوم ومدرج في المتجر. بدأ التطوير حملة له.
+R|^(\S+) created$|أُنشئ $1
+S|Planning starts now. Watch it move through the journey.|يبدأ التخطيط الآن. تابع مساره.
+S|Decision due 08:40|قرار مستحق 08:40
+S|Approve the oven zone 5 change on Line 3?|هل توافق على تغيير المنطقة 5 في فرن الخط 3؟
+S|Evolve noticed something|لاحظ التطوير شيئاً
+S|You write the morning yield brief every weekday, 18 times so far. Want me to take it over?|تكتب ملخص الصباح كل يوم عمل، 18 مرة حتى الآن. هل أتولاه؟
+S|AURORA is unavailable|AURORA غير متاح
+S|Your request may not have reached the service. Look in Work when it answers again.|ربما لم يصل طلبك للخدمة. انظر في العمل عند عودتها.
+S|Nothing was sent. Try again when it answers.|لم يرسل شيء. أعد المحاولة عند عودتها.
+R|^(\S+) is close to its budget\. Agents keep working, and you can raise the cap\.$|$1 تقترب من ميزانيتها. يستمر الوكلاء، ويمكنك رفع الحد.
+S|Replan|إعادة تخطيط
+R|^The checker could not confirm (\S+)\. Fix the evidence, then say run it again\.$|لم يتمكن المدقق من تأكيد $1. أصلح الأدلة ثم قل أعد التشغيل.
+R|^Waits in Decide as (\S+)$|بانتظارك في القرارات برقم $1
+S|Done|تم
+R|^(.+) runs (.+)\. Next run (.+)\.$|يعمل $1 $2. التشغيل القادم $3.
+R|^(.+)\. Your (.+) windows stay as you left them\.$|$1. تبقى نوافذ $2 كما تركتها.
+R|^Sent to (.+)$|أرسل إلى $1
+S|Dismiss notification|إغلاق الإشعار
+S|Dismiss|إغلاق
+R|^Desktop: (.+)\. Switch$|سطح المكتب: $1. تبديل
+S|waiting on you, first due now|بانتظارك، وأولها مستحق الآن
+S|, due now|، مستحق الآن
+S|Details|التفاصيل
+R|^1 decision wait for you, the first due at (\d\d:\d\d)\.$|قرار واحد بانتظارك، مستحق عند $1.
+R|^(\d+) decisions wait for you, the first due at (\d\d:\d\d)\.$|$1 قرارات بانتظارك، أولها عند $2.

@@ -1,0 +1,23 @@
+Base: E0142 (bench/r027/w8b74/master). Apply these six files from tree/.
+changed ./aurora_slice/arabic.js  (window words, patterns)
+changed ./aurora_slice/team.js  (mark written words)
+changed ./aurora_slice/places_screen.js  (mark data, unbacked)
+added ./deploy/arabic_windows.js  (Arabic walk check)
+changed ./deploy/g5_all.sh  (run the walk)
+changed ./tests/test_arabic.py  (unbacked window words)
+
+Behaviour that changes in BOTH languages: Projects lists the server's project homes; Live, Scheduled, Improved, and Search
+say "not connected" and show none of the mockup's sample rows; the Calendar field "Day" is now "Date".
+A merger that already folded E0147's paint rule: keep its empty state, keep these dictionary entries and data-user marks.
+Merge note: places_screen.js now overrides APPS.projects, wall, flows, evolve, and #en-srch.
+
+Evidence
+  out/15_windows.txt   live wizard-built stack, used (work, Arabic, places stages): 72 PASS, 0 FAIL
+  out/10_work.txt      live screens and team checks with these team.js edits: 49 PASS, 0 FAIL
+  out/13_arabic_old.txt  older arabic_check.js, live: 143 PASS, 3 FAIL (Ledger words write_file and book; a 409 with a job left open)
+  out/18_places_fresh.txt  older places_check.js, fresh live stack: 28 PASS, 1 FAIL (Inbox held row not seen in 40 s);
+                       out/20, 21 (probes): the window showed the server's held row each time; base not run for comparison
+  out/22_plants.txt    3 of 3 planted breaks red (no Docker)
+  out/23, 24           full suite in two runs: 405 passed 10 skipped, and 475 passed
+Not covered: toasts, desktop widgets, chat strip, the command bar (Ctrl or Command K), other windows, Ledger rows,
+server error text not in the dictionary, review of the Arabic by a native speaker, the Mac.

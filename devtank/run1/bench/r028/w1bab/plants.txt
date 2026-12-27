@@ -1,0 +1,5 @@
+an em dash in one Arabic value       1 failed, 2 passed in 0.16s
+words served after the translator    1 failed, 2 passed in 0.18s
+one toast title lost                 1 failed, 2 passed in 0.12s
+translator ignores the words         1 failed, 2 passed in 0.17s
+unbroken                             3 passed in 0.13s

@@ -1,0 +1,5 @@
+{"shown":"Weekdays at 6:30","refused":false,"label":"Weekdays at 06:30"}
+{"shown":"Every Monday at 9","refused":false,"label":"Every Monday at 09:00"}
+{"shown":"Every day at 18:00","refused":false,"label":"Every day at 18:00"}
+{"shown":"Every 2 hours","refused":false,"label":"Every 2 hours"}
+FAIL Arabic schedule suggestions that set a schedule: 0 of 4

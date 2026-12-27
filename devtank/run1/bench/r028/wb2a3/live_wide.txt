@@ -1,0 +1,3 @@
+stack up in 277 s
+PASS wide wall: 10 states, 190 Arabic strings, 0 untranslated, 0 layout faults, 3 identifiers kept, 0 Arabic left after switching back
+containers left: 0, volumes left: 0

@@ -1,0 +1,50 @@
+{
+ "cell": "c004",
+ "round": 28,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Before blaming your change for a red live check, read the server's state beside the screen's: air-gap left on or a job left open refuses things first.",
+   "from": "E0114"
+  },
+  {
+   "line": "A live screen shows only what a server read returned; where no service backs it, say so in words instead of translating sample rows.",
+   "from": "E0138"
+  },
+  {
+   "line": "Plant each break on a copy and name the red line expected; a language plant needs the state that shows that sentence.",
+   "from": "E0133"
+  },
+  {
+   "line": "On a loaded machine run live stages as separate commands under 600 s on one stack, and end with down -v.",
+   "from": "E0097"
+  },
+  {
+   "line": "Folding onto a newer base: render each sentence as AURORA's words plus marked data, so the translator and the checker agree on who wrote what.",
+   "from": "E0145"
+  }
+ ],
+ "read": [
+  "E0142",
+  "E0135",
+  "E0138"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "People to Search in Arabic: 0 Latin UI strings, live",
+   "statement": "On a wizard-built live stack, at 360 px and 1280 by 800, a Chromium walk of People, Groups, Agents, Meetings, Inbox, Calendar, Files, Projects, Live, Scheduled, Improved (the Activity views), and Search gives 72 PASS, 0 FAIL: 0 untranslated Latin UI strings (product names, the agent's name, and marked server data excepted), no overflow or overlap, right to left. Projects, the three Activity views, and Search held only mockup samples, so these are not translated: in both languages Projects now lists real project homes and the other four say they are not connected. 880 tests pass with 10 skipped and 3 of 3 planted breaks go red; an older places check had 1 FAIL of 29 on a fresh stack (Inbox held row, not reproduced by probes, base not compared), and toasts, widgets, the command bar, and native-speaker review are not covered.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/wbcde/out/15_windows.txt",
+    "how_to_check": "No Docker, about 3 min: cd /home/user/MagnaOS/devtank/run1/bench/r028/wbcde && python3 -B harness.py tree tree/deploy/arabic_windows.js ; breaks: python3 -B plants.py . Live, one command per stage: W=$PWD; T=$(mktemp -d); cp -r tree $T/m; for s in wizard restart work; do sh $T/m/deploy/g5_all.sh r28ref $s; done; echo $T/m > out/stack_dir; P=r28ref sh windows.sh; sh $T/m/deploy/g5_all.sh r28ref down"
+   },
+   "builds_on": [
+    "E0142",
+    "E0135"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r028/wbcde/CHANGES.txt on E0142. E0142's wizard stage leaves air-gap on (Buzz, LiveKit refused until restart stage); old places_check depends on leftover state."
+}

@@ -1,0 +1,6 @@
+aurora_slice/arabic_admin.js  added  Settings, Admin Arabic
+aurora_slice/arabic.js  changed (one line)  reads extra lists
+aurora_slice/brand.py  changed (one line)  serves the list
+aurora_slice/admin_screen.js  changed  English values, data marks
+aurora_slice/settings_screen.js  changed (one line)  model names marked
+tests/test_arabic_admin.py  added  refusals stay translated

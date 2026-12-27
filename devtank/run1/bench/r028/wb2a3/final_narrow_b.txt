@@ -1,0 +1,1 @@
+PASS narrow flows: 59 states, 291 Arabic strings, 0 untranslated, 0 layout faults, 13 identifiers kept, 0 Arabic left after switching back

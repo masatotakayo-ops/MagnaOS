@@ -1,0 +1,145 @@
+{
+ "res": {
+  "narrow en admincenter": {
+   "bad": {},
+   "latin": 272,
+   "words": 42,
+   "cut": 2,
+   "screens": 14
+  },
+  "narrow en orgchart": {
+   "bad": {},
+   "latin": 272,
+   "words": 45,
+   "cut": 3,
+   "screens": 14
+  },
+  "narrow en admin": {
+   "bad": {},
+   "latin": 272,
+   "words": 32,
+   "cut": 5,
+   "screens": 14
+  },
+  "narrow en compliance": {
+   "bad": {},
+   "latin": 272,
+   "words": 32,
+   "cut": 5,
+   "screens": 14
+  },
+  "narrow en identity": {
+   "bad": {},
+   "latin": 272,
+   "words": 35,
+   "cut": 5,
+   "screens": 14
+  },
+  "narrow ar admincenter": {
+   "bad": {},
+   "latin": 262,
+   "words": 47,
+   "cut": 3,
+   "screens": 14
+  },
+  "narrow ar orgchart": {
+   "bad": {},
+   "latin": 262,
+   "words": 46,
+   "cut": 3,
+   "screens": 14
+  },
+  "narrow ar admin": {
+   "bad": {},
+   "latin": 262,
+   "words": 33,
+   "cut": 6,
+   "screens": 14
+  },
+  "narrow ar compliance": {
+   "bad": {},
+   "latin": 262,
+   "words": 34,
+   "cut": 8,
+   "screens": 14
+  },
+  "narrow ar identity": {
+   "bad": {},
+   "latin": 262,
+   "words": 37,
+   "cut": 8,
+   "screens": 14
+  },
+  "tiny en admincenter": {
+   "bad": {},
+   "latin": 272,
+   "words": 33,
+   "cut": 3,
+   "screens": 14
+  },
+  "tiny en orgchart": {
+   "bad": {},
+   "latin": 272,
+   "words": 32,
+   "cut": 2,
+   "screens": 14
+  },
+  "tiny en admin": {
+   "bad": {},
+   "latin": 272,
+   "words": 16,
+   "cut": 12,
+   "screens": 14
+  },
+  "tiny en compliance": {
+   "bad": {},
+   "latin": 272,
+   "words": 18,
+   "cut": 12,
+   "screens": 14
+  },
+  "tiny en identity": {
+   "bad": {},
+   "latin": 272,
+   "words": 21,
+   "cut": 12,
+   "screens": 14
+  },
+  "tiny ar admincenter": {
+   "bad": {},
+   "latin": 262,
+   "words": 34,
+   "cut": 2,
+   "screens": 14
+  },
+  "tiny ar orgchart": {
+   "bad": {},
+   "latin": 262,
+   "words": 33,
+   "cut": 2,
+   "screens": 14
+  },
+  "tiny ar admin": {
+   "bad": {},
+   "latin": 262,
+   "words": 17,
+   "cut": 11,
+   "screens": 14
+  },
+  "tiny ar compliance": {
+   "bad": {},
+   "latin": 262,
+   "words": 19,
+   "cut": 11,
+   "screens": 14
+  },
+  "tiny ar identity": {
+   "bad": {},
+   "latin": 262,
+   "words": 20,
+   "cut": 14,
+   "screens": 14
+  }
+ },
+ "errs": []
+}

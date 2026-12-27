@@ -1,0 +1,33 @@
+{
+ "res": {
+  "tiny en _desk": {
+   "bad": {},
+   "latin": 4,
+   "words": 5,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar _desk": {
+   "bad": {},
+   "latin": 1,
+   "words": 6,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow en _desk": {
+   "bad": {},
+   "latin": 4,
+   "words": 5,
+   "cut": 0,
+   "screens": 2
+  },
+  "narrow ar _desk": {
+   "bad": {},
+   "latin": 1,
+   "words": 6,
+   "cut": 0,
+   "screens": 2
+  }
+ },
+ "errs": []
+}

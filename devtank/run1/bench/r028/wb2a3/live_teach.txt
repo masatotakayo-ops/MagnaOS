@@ -1,0 +1,4 @@
+stack up in 389 s
+PASS wide teach: 5 states, 81 Arabic strings, 0 untranslated, 0 layout faults, 2 identifiers kept, 0 Arabic left after switching back
+PASS narrow teach: 3 states, 74 Arabic strings, 0 untranslated, 0 layout faults, 2 identifiers kept, 0 Arabic left after switching back
+containers left: 0, volumes left: 0

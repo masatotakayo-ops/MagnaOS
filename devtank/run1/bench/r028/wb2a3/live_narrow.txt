@@ -1,0 +1,5 @@
+stack up in 192 s
+PASS narrow stage: 7 states, 195 Arabic strings, 0 untranslated, 0 layout faults, 3 identifiers kept, 0 Arabic left after switching back
+PASS narrow evolve: 13 states, 180 Arabic strings, 0 untranslated, 0 layout faults, 4 identifiers kept, 0 Arabic left after switching back
+FAIL narrow aurora: 8 states, 384 Arabic strings, 12 untranslated, 0 layout faults, 35 identifiers kept, 0 Arabic left after switching back
+containers left: 0, volumes left: 0

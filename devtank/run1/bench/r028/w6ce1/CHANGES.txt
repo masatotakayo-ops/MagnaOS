@@ -1,0 +1,11 @@
+Base: E0142 (bench/r027/w8b74/master). One file differs: aurora_slice/brand.py (change.diff; or copy tree/aurora_slice/brand.py).
+It carries E0144's phone rules (same file on the same base: brand.py was unchanged from E0136 to E0142) plus the 320 px rules.
+No other E0144 file (arabic.js titles, bridge.js toasts) is included.
+CHECK (about 4 min each on an idle machine):
+  LT=298 python3 -B local.py tree $PWD/walk.js $PWD/w.json all tiny en,ar      # 320x640: 48 of 48 windows clean, both
+  LT=298 python3 -B local.py tree $PWD/walk.js $PWD/w.json all narrow en,ar    # 360x740: 48 of 48, both
+  python3 -B plants.py                                                         # 4 of 4 RED
+  sh live.sh <project> tiny   (IDS=..., UT=, WT= to split the walk)            # live seeded stack, down -v at the end
+walk.js checks: word outside its box, word broken, words on each other, word covered, last line under the floating bar,
+controls on each other, typing box under 90 px (number boxes excluded). It scrolls every up-and-down scroller.
+Not judged: ellipsis truncation (counted as "cut") and sideways scrollers.

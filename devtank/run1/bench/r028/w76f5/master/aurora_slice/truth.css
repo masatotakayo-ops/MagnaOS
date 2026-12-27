@@ -1,0 +1,15 @@
+/* Paint law: on the signed-in page a content surface paints only what AURORA built from a server read
+   (data-live with a name on this list). Everything else is not painted, with or without script. */
+.win .wc > :not(.aw,[data-live="work"],[data-live="decide"],[data-live="ledger"],[data-live="people"],[data-live="groups"],[data-live="agents"],[data-live="meetings"],[data-live="huddles"],[data-live="settings"],[data-live="inbox"],[data-live="calendar"],[data-live="files"],[data-live="admincenter"]),
+#simple > :not(.sw), #simple .sw > :not(#askForm), #askForm .slip, .win .wc > .aw > :not(form.chatf, [data-live="ask"]), #bellP > *, #cbar > :not([data-live="status"]), #en-srch > *, #tkChips, #sd-pick > *, #widgets, #bellN, .au-end, .wb small { display:none !important; }
+.win .wc:not(:has(> [data-live], > .aw)) { font-size:0 !important; }
+.win .wc:not(:has(> [data-live], > .aw))::after, #simple .sw::after, #bellP::after, #cbar::after, #en-srch::after, #sd-pick::after {
+  content:"Not connected yet. No service stands behind this part, so it shows nothing."; display:block; padding:16px;
+  font:500 13px/1.5 Inter,sans-serif; color:var(--ink); }
+html[dir="rtl"] .win .wc:not(:has(> [data-live], > .aw))::after, html[dir="rtl"] #simple .sw::after, html[dir="rtl"] #bellP::after,
+html[dir="rtl"] #cbar::after, html[dir="rtl"] #en-srch::after, html[dir="rtl"] #sd-pick::after {
+  content:"غير متصل بعد. لا توجد خدمة خلف هذا الجزء، لذلك لا يعرض شيئاً."; font-family:"DejaVu Sans",sans-serif; }
+#en-srch::after { background:var(--panel2); border-radius:14px; height:max-content; }
+#aur-home { position:fixed; left:40px; top:200px; z-index:7; width:200px; display:flex; flex-direction:column; gap:10px; pointer-events:none; }
+#aur-home .card { padding:12px 14px; margin:0; } #aur-home b { font:500 26px "DM Mono",monospace; display:block; }
+body.smode #aur-home { display:none; } @media (max-width:760px) { #aur-home { display:none; } }

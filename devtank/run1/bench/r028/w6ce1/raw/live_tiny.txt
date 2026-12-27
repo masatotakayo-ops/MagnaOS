@@ -1,0 +1,6 @@
+stack up at 120 s
+{"tiny en":{"windows":17,"clean":16,"missing":1,"broken":0,"outside":0,"overlap":0,"covered":0,"behind":0,"controls":0,"offscreen":0,"latin":1418,"screens":95,"cut":154},"tiny ar":{"windows":17,"clean":16,"missing":1,"broken":0,"outside":0,"overlap":0,"covered":0,"behind":0,"controls":0,"offscreen":0,"latin":1287,"screens":95,"cut":144}}
+page errors 0 []
+missing ['tiny en mail', 'tiny ar mail']
+walk done at 194 s
+containers left: 0, volumes left: 0

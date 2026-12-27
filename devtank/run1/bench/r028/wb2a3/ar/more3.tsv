@@ -1,0 +1,43 @@
+Supplier delay replies	الرد على تأخر المورّدين
+Answer suppliers who report a late shipment, using the open purchase orders.	الرد على المورّدين الذين يبلغون عن شحنة متأخرة، اعتماداً على أوامر الشراء المفتوحة.
+Read supplier emails	قراءة رسائل المورّدين
+Find the open purchase order	إيجاد أمر الشراء المفتوح
+Check the new delivery date	التحقق من تاريخ التسليم الجديد
+Draft a reply	صياغة رد
+Match invoices to orders	مطابقة الفواتير بالطلبات
+Match every new invoice to its sales order and flag any difference in value.	مطابقة كل فاتورة جديدة بطلب المبيعات وتنبيه أي فرق في القيمة.
+Open the invoice inbox	فتح وارد الفواتير
+Read the invoice	قراءة الفاتورة
+Find the sales order	إيجاد طلب المبيعات
+Log the match in Sheets	تسجيل المطابقة في الجداول
+Shift handover summary	ملخص تسليم الوردية
+Collect the open orders of the shift and write the handover sheet.	جمع الطلبات المفتوحة للوردية وكتابة ورقة التسليم.
+Open Orders	فتح الطلبات
+Filter by today	تصفية حسب اليوم
+Copy the totals	نسخ الإجماليات
+Process return requests	معالجة طلبات الإرجاع
+Check each return request against the original order and draft the return label email.	التحقق من كل طلب إرجاع مقابل الطلب الأصلي وصياغة بريد ملصق الإرجاع.
+Read the return request	قراءة طلب الإرجاع
+Find the original order	إيجاد الطلب الأصلي
+Check the return window	التحقق من مهلة الإرجاع
+Draft the reply	صياغة الرد
+Weekly price list check	فحص قوائم الأسعار الأسبوعي
+Compare the supplier price lists with the prices in Orders every Friday.	مقارنة قوائم أسعار المورّدين بأسعار نظام الطلبات كل جمعة.
+Fridays at 07:00	الجمعة 07:00
+Compare with Orders	المقارنة بالطلبات
+Log the differences	تسجيل الفروق
+Late delivery alerts	تنبيهات التسليم المتأخر
+Find orders that will miss their delivery date and warn the customer early.	إيجاد الطلبات التي ستفوت موعد تسليمها وإبلاغ العميل مبكراً.
+Filter orders due this week	تصفية الطلبات المستحقة هذا الأسبوع
+Draft a warning email	صياغة بريد تنبيه
+Log the alert	تسجيل التنبيه
+Log quality holds	تسجيل إيقافات الجودة
+Read quality hold notices and record them in the quality sheet.	قراءة إشعارات إيقاف الجودة وتسجيلها في جدول الجودة.
+Read the hold notices	قراءة إشعارات الإيقاف
+Log each hold	تسجيل كل إيقاف
+Close the notice	إغلاق الإشعار
+Answer order questions	الرد على أسئلة الطلبات
+Answer customer questions about order status, with the facts from Orders.	الرد على أسئلة العملاء عن حالة الطلب، بحقائق من نظام الطلبات.
+Read the question	قراءة السؤال
+Look up the order	البحث عن الطلب
+Draft the answer	صياغة الإجابة

@@ -1,0 +1,347 @@
+{
+ "res": {
+  "tiny en _desk": {
+   "bad": {
+    "controls": [
+     "button.wk-b[Plant] x button.srch[Search or ask⌘K] 18x26",
+     "button.ib[Time of day] x button.ib[Add a widget] 10x28",
+     "button.ib[3] x button.ib[Sound on] 10x28"
+    ]
+   },
+   "latin": 4,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en ask": {
+   "bad": {},
+   "latin": 34,
+   "words": 32,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny en store": {
+   "bad": {},
+   "latin": 191,
+   "words": 55,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en settings": {
+   "bad": {},
+   "latin": 607,
+   "words": 59,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en work": {
+   "bad": {},
+   "latin": 28,
+   "words": 18,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en decide": {
+   "bad": {},
+   "latin": 22,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en agents": {
+   "bad": {},
+   "latin": 22,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en evolve": {
+   "bad": {},
+   "latin": 63,
+   "words": 56,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 36,
+   "cut": 13,
+   "screens": 14
+  },
+  "tiny en stage": {
+   "bad": {},
+   "latin": 59,
+   "words": 17,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny en wall": {
+   "bad": {},
+   "latin": 707,
+   "words": 29,
+   "cut": 0,
+   "screens": 11
+  },
+  "tiny en flows": {
+   "bad": {},
+   "latin": 100,
+   "words": 57,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny en aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en opcap": {
+   "bad": {},
+   "latin": 52,
+   "words": 33,
+   "cut": 55,
+   "screens": 5
+  },
+  "tiny en learn": {
+   "bad": {},
+   "latin": 28,
+   "words": 39,
+   "cut": 7,
+   "screens": 3
+  },
+  "tiny en projects": {
+   "bad": {},
+   "latin": 105,
+   "words": 58,
+   "cut": 0,
+   "screens": 6
+  },
+  "tiny en files": {
+   "bad": {},
+   "latin": 49,
+   "words": 31,
+   "cut": 6,
+   "screens": 4
+  },
+  "tiny en sovconn": {
+   "bad": {},
+   "latin": 16,
+   "words": 41,
+   "cut": 0,
+   "screens": 3
+  },
+  "tiny en engines": {
+   "bad": {},
+   "latin": 74,
+   "words": 57,
+   "cut": 23,
+   "screens": 8
+  },
+  "tiny en passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 50,
+   "cut": 0,
+   "screens": 12
+  },
+  "tiny en updates": {
+   "bad": {},
+   "latin": 27,
+   "words": 43,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en backups": {
+   "bad": {},
+   "latin": 56,
+   "words": 43,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny en channels": {
+   "bad": {},
+   "latin": 42,
+   "words": 38,
+   "cut": 0,
+   "screens": 6
+  },
+  "tiny en devices": {
+   "bad": {},
+   "latin": 47,
+   "words": 36,
+   "cut": 0,
+   "screens": 6
+  },
+  "tiny en people": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en groups": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en huddles": {
+   "bad": {},
+   "latin": 3,
+   "words": 7,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en artifacts": {
+   "bad": {},
+   "latin": 161,
+   "words": 33,
+   "cut": 2,
+   "screens": 14
+  },
+  "tiny en identity": {
+   "bad": {},
+   "latin": 272,
+   "words": 21,
+   "cut": 38,
+   "screens": 14
+  },
+  "tiny en integrations": {
+   "bad": {},
+   "latin": 79,
+   "words": 57,
+   "cut": 0,
+   "screens": 10
+  },
+  "tiny en orgchart": {
+   "bad": {},
+   "latin": 272,
+   "words": 32,
+   "cut": 32,
+   "screens": 14
+  },
+  "tiny en admin": {
+   "bad": {},
+   "latin": 272,
+   "words": 16,
+   "cut": 38,
+   "screens": 14
+  },
+  "tiny en compliance": {
+   "bad": {},
+   "latin": 272,
+   "words": 18,
+   "cut": 38,
+   "screens": 14
+  },
+  "tiny en inbox": {
+   "bad": {},
+   "latin": 122,
+   "words": 89,
+   "cut": 343,
+   "screens": 10
+  },
+  "tiny en meetings": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en calendar": {
+   "bad": {},
+   "latin": 58,
+   "words": 42,
+   "cut": 58,
+   "screens": 5
+  },
+  "tiny en voice": {
+   "bad": {},
+   "latin": 25,
+   "words": 51,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 60,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny en setup": {
+   "bad": {},
+   "latin": 41,
+   "words": 35,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny en vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 49,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en terminal": {
+   "bad": {},
+   "latin": 10,
+   "words": 57,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en mcp": {
+   "bad": {},
+   "latin": 56,
+   "words": 51,
+   "cut": 4,
+   "screens": 7
+  },
+  "tiny en convos": {
+   "bad": {},
+   "latin": 60,
+   "words": 54,
+   "cut": 14,
+   "screens": 13
+  },
+  "tiny en ledger": {
+   "bad": {},
+   "latin": 23,
+   "words": 41,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en airgap": {
+   "bad": {},
+   "latin": 44,
+   "words": 44,
+   "cut": 0,
+   "screens": 6
+  },
+  "tiny en admincenter": {
+   "bad": {},
+   "latin": 272,
+   "words": 33,
+   "cut": 38,
+   "screens": 14
+  },
+  "tiny en sxapp": {
+   "bad": {},
+   "latin": 5,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en sxgate": {
+   "bad": {},
+   "latin": 58,
+   "words": 51,
+   "cut": 3,
+   "screens": 6
+  }
+ },
+ "errs": []
+}

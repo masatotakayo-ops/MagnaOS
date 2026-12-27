@@ -1,0 +1,603 @@
+{
+ "res": {
+  "tiny en _desk": {
+   "bad": {},
+   "latin": 4,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en ask": {
+   "bad": {},
+   "latin": 15,
+   "words": 43,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en store": {
+   "bad": {},
+   "latin": 191,
+   "words": 71,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en settings": {
+   "bad": {
+    "overlap": [
+     "workspace x workspace in span>span.st-scope.sc-workspace and div.st-legend>span"
+    ]
+   },
+   "latin": 607,
+   "words": 79,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en work": {
+   "bad": {},
+   "latin": 28,
+   "words": 18,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en decide": {
+   "bad": {},
+   "latin": 22,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en agents": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en evolve": {
+   "bad": {
+    "behind": [
+     "Would by button.cs-seg.cs-live in div.meta>span",
+     "Would by svg in div.meta>span",
+     "run: by span in div.meta>span",
+     "Weekdays by span in div.meta>span",
+     "at by span in div.meta>span",
+     "06:30 by span in div.meta>span"
+    ]
+   },
+   "latin": 44,
+   "words": 90,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 44,
+   "cut": 11,
+   "screens": 14
+  },
+  "tiny en stage": {
+   "bad": {
+    "behind": [
+     "Sealed by button.cb-ic.cb-mic in div.xwfoot>span.lbl",
+     "run by button.cb-go in div.xwfoot>span.lbl"
+    ]
+   },
+   "latin": 59,
+   "words": 39,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en wall": {
+   "bad": {
+    "outside": [
+     "Supplier +20 in span.xwtn>b",
+     "Invoice +14 in span.xwtn>b",
+     "Match +9 in span.xwtn>b",
+     "Report +11 in span.xwtn>b",
+     "Returns +17 in span.xwtn>b",
+     "Delivery +20 in span.xwtn>b",
+     "Watch +9 in span.xwtn>b",
+     "Quality +13 in span.xwtn>b",
+     "Customer +28 in span.xwtn>b"
+    ]
+   },
+   "latin": 707,
+   "words": 36,
+   "cut": 35,
+   "screens": 4
+  },
+  "tiny en flows": {
+   "bad": {
+    "overlap": [
+     "schedule x Today in div.fl-stats>span and div.fl-stats>span",
+     "Runs x Tomorrow in div.fl-f>button.wt-rh and div.fl-f>span.mono.fl-next",
+     "Tomorrow x Runs in div.fl-f>span.mono.fl-next and div.fl-f>button.wt-rh"
+    ],
+    "covered": [
+     "Tomorrow by button.wt-rh in div.fl-f>span.mono.fl-next"
+    ],
+    "behind": [
+     "the by button.cs-go in div.fl-f>span.mono.fl-next"
+    ]
+   },
+   "latin": 100,
+   "words": 75,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny en aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en opcap": {
+   "bad": {
+    "outside": [
+     "undo +9 in div.op-tr>span"
+    ],
+    "behind": [
+     "AURORA by button.cs-seg.cs-live in div.op-foot>span.lbl",
+     "once by button.cs-seg.cs-live in div.op-foot>span.lbl",
+     "Teach by button.cs-go in div.op-foot>button.btn.o"
+    ]
+   },
+   "latin": 52,
+   "words": 45,
+   "cut": 53,
+   "screens": 4
+  },
+  "tiny en learn": {
+   "bad": {
+    "behind": [
+     "“Chart by button.cs-seg.cs-live in div.op-tst>span.op-q",
+     "API by button.cs-go in div.op-tst>span.op-via.api",
+     "“What by button.sd-osc in div.op-tst>span.op-q",
+     "caused by button.sd-osc in div.op-tst>span.op-q",
+     "AOI by button.cb-ic.cb-rec in div.op-tst>span.op-q",
+     "Its by button.cb-ic.cb-mic in div.op-tst>span.op-via.api"
+    ]
+   },
+   "latin": 28,
+   "words": 51,
+   "cut": 15,
+   "screens": 3
+  },
+  "tiny en projects": {
+   "bad": {},
+   "latin": 86,
+   "words": 66,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny en files": {
+   "bad": {
+    "behind": [
+     "Pick by button.sd-osc in div.pj-pe>span",
+     "a by button.sd-osc in div.pj-pe>span",
+     "file by button.sd-osc in div.pj-pe>span",
+     "to by button.sd-osc in div.pj-pe>span",
+     "see by button.cb-ic.cb-rec in div.pj-pe>span",
+     "it by button.cb-ic.cb-rec in div.pj-pe>span",
+     "here. by button.cb-ic.cb-rec in div.pj-pe>span",
+     "to by button.cb-ic.cb-rec in div.pj-pe>span",
+     "here. by button.cb-ic.cb-mic in div.pj-pe>span"
+    ]
+   },
+   "latin": 49,
+   "words": 41,
+   "cut": 9,
+   "screens": 7
+  },
+  "tiny en sovconn": {
+   "bad": {},
+   "latin": 16,
+   "words": 50,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en engines": {
+   "bad": {
+    "outside": [
+     "14:00 +33 in span.pill.a>span.mono"
+    ],
+    "behind": [
+     "an by button.cs-seg.cs-live in section.pj-ec.pj-sovc>p.pj-ecn",
+     "NVIDIA by span in section.pj-ec.pj-sovc>p.pj-ecn",
+     "in by button.cs-go in section.pj-ec.pj-sovc>p.pj-ecn"
+    ]
+   },
+   "latin": 74,
+   "words": 72,
+   "cut": 25,
+   "screens": 6
+  },
+  "tiny en passwords": {
+   "bad": {
+    "behind": [
+     "Reveal by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "shows by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "Every by button.cs-go in div.wc>p.sy-fine",
+     "to by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "the by button.cb-ic.cb-rec in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 89,
+   "words": 55,
+   "cut": 0,
+   "screens": 10
+  },
+  "tiny en updates": {
+   "bad": {
+    "behind": [
+     "version by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "that by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "back by button.cs-go in div.wc>p.sy-fine",
+     "its by input.cb-in in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 27,
+   "words": 46,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en backups": {
+   "bad": {
+    "behind": [
+     "Remote by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "copy by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "are by button.cs-go in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 56,
+   "words": 60,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny en channels": {
+   "bad": {
+    "outside": [
+     "Telegram +12 in div.sy-grid>span.sy-gh",
+     "Discord +7 in div.sy-grid>span.sy-gh",
+     "Webhook +11 in div.sy-grid>span.sy-gh",
+     "Decisions +5 in div.sy-grid>span.sy-ge",
+     "need +3 in div.sy-grid>span.sy-ge"
+    ],
+    "overlap": [
+     "Push x Telegram in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Telegram x Slack in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Slack x Discord in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Discord x Webhook in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh"
+    ],
+    "behind": [
+     "Send by span in div.sy-rep>button.btn.o.sm",
+     "a by button.cs-seg.cs-live in div.sy-rep>button.btn.o.sm"
+    ]
+   },
+   "latin": 42,
+   "words": 45,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en devices": {
+   "bad": {
+    "behind": [
+     "The by button.cs-seg.cs-live in div.sy-devr>p.sy-cap",
+     "same by span in div.sy-devr>p.sy-cap",
+     "device. by button.cs-go in div.sy-devr>p.sy-cap",
+     "network by button.sd-osc in div.sy-devr>p.sy-cap",
+     "is by button.cb-ic.cb-rec in div.sy-devr>p.sy-cap",
+     "back. by button.cb-ic.cb-rec in div.sy-devr>p.sy-cap"
+    ]
+   },
+   "latin": 47,
+   "words": 43,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en people": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en groups": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en huddles": {
+   "bad": {},
+   "latin": 22,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en artifacts": {
+   "bad": {},
+   "latin": 161,
+   "words": 40,
+   "cut": 4,
+   "screens": 14
+  },
+  "tiny en identity": {
+   "bad": {
+    "outside": [
+     "console +13 in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ],
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 36,
+   "cut": 75,
+   "screens": 14
+  },
+  "tiny en integrations": {
+   "bad": {
+    "behind": [
+     "Healthy by button.cs-seg.cs-live in div.en-cf>span.sy-ok",
+     "evaluation by button.cs-go in div.en-cf>button.btn.o.sm"
+    ],
+    "overlap": [
+     "Rooms x Encryption in span>span.lbl and span>span.lbl",
+     "Encryption x Recordings in span>span.lbl and span>span.lbl"
+    ]
+   },
+   "latin": 79,
+   "words": 65,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny en orgchart": {
+   "bad": {
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 37,
+   "cut": 82,
+   "screens": 14
+  },
+  "tiny en admin": {
+   "bad": {
+    "outside": [
+     "fabline.example +6 in span.tt>small",
+     "console +13 in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ],
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 31,
+   "cut": 75,
+   "screens": 14
+  },
+  "tiny en compliance": {
+   "bad": {
+    "outside": [
+     "console +13 in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ],
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 33,
+   "cut": 75,
+   "screens": 14
+  },
+  "tiny en inbox": {
+   "bad": {},
+   "latin": 122,
+   "words": 110,
+   "cut": 303,
+   "screens": 7
+  },
+  "tiny en meetings": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en calendar": {
+   "bad": {},
+   "latin": 58,
+   "words": 51,
+   "cut": 43,
+   "screens": 3
+  },
+  "tiny en voice": {
+   "bad": {
+    "behind": [
+     "Local by button.cs-seg.cs-live in div.sd-vsec>p.sy-fine"
+    ]
+   },
+   "latin": 25,
+   "words": 64,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en deskagent": {
+   "bad": {
+    "behind": [
+     "Uses by button.cs-go in div.sd-try>span.lbl",
+     "Drive by button.cs-go in div.sd-try>span.lbl"
+    ]
+   },
+   "latin": 40,
+   "words": 80,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en setup": {
+   "bad": {
+    "outside": [
+     "Step +6 in div.wz2-top>span.lbl",
+     "Resume +30 in div.wz2-ft>button.wz2-later",
+     "later +8 in div.wz2-ft>button.wz2-later",
+     "Start +18 in div.wz2-ft>button.btn.wz2-go"
+    ]
+   },
+   "latin": 41,
+   "words": 56,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en vscode": {
+   "bad": {
+    "outside": [
+     "Problems +23 in div.wt-bpt>button",
+     "Output +8 in div.wt-bpt>button",
+     "Terminal +19 in div.wt-bpt>button",
+     "1 +9 in div.wt-bpt>button"
+    ],
+    "behind": [
+     "fix/zone5-profile by button.cs-seg.cs-live in button>span.mono",
+     "0 by button.cs-go in span>span.mono",
+     "Container by button.sd-osc in footer.wt-stat>span.wt-cont",
+     "line3-analytics by span in span.wt-cont>span.mono"
+    ]
+   },
+   "latin": 69,
+   "words": 55,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en terminal": {
+   "bad": {},
+   "latin": 10,
+   "words": 57,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en mcp": {
+   "bad": {
+    "behind": [
+     "git by span in div.wt-rules>span.wt-rule.mono",
+     "diff by button.cs-seg.cs-live in div.wt-rules>span.wt-rule.mono"
+    ]
+   },
+   "latin": 56,
+   "words": 57,
+   "cut": 4,
+   "screens": 6
+  },
+  "tiny en convos": {
+   "bad": {
+    "behind": [
+     "Continue by button.cs-seg.cs-live in div.wt-cvx>button.btn.wt-sm",
+     "Restored by button.sd-osc in section.wt-cvd>div.pill.g.wt-rpill",
+     "after by button.sd-osc in section.wt-cvd>div.pill.g.wt-rpill",
+     "restart by button.sd-osc in section.wt-cvd>div.pill.g.wt-rpill"
+    ]
+   },
+   "latin": 60,
+   "words": 72,
+   "cut": 16,
+   "screens": 8
+  },
+  "tiny en ledger": {
+   "bad": {
+    "behind": [
+     "admin.action by button.cs-seg.cs-live in div.row>span",
+     "aurora by button.cs-go in div.row>span.lbl"
+    ]
+   },
+   "latin": 23,
+   "words": 51,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en airgap": {
+   "bad": {
+    "outside": [
+     "unclassified +5 in div.ag-tr>span.ag-c",
+     "Downloaded, +12 in div.ag-tr>span.ag-c",
+     "Update +13 in div.ag-tr.ag-b>span.sy-chip",
+     "Verified +28 in div.ag-tr.ag-b>span",
+     "Models +14 in div.ag-tr.ag-b>span.sy-chip",
+     "Store +3 in div.ag-tr.ag-b>span.sy-chip",
+     "14.6 +4 in div.ag-tr.ag-b>span.mono.sy-dim"
+    ],
+    "behind": [
+     "one by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "is by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "signed, by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "before by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "it by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "is by button.cb-ic.cb-rec in div.wc>p.sy-fine"
+    ],
+    "overlap": [
+     "12 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span",
+     "2 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span"
+    ]
+   },
+   "latin": 44,
+   "words": 63,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en admincenter": {
+   "bad": {
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 38,
+   "cut": 82,
+   "screens": 14
+  },
+  "tiny en sxapp": {
+   "bad": {},
+   "latin": 5,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en sxgate": {
+   "bad": {
+    "behind": [
+     "Values by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "are by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "agents by button.cs-go in div.sx-g>p.sx-fine",
+     "the by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "project by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "live by button.cs-go in div.sx-g>p.sx-fine",
+     "Passwords by button.sd-osc in div.sx-g>p.sx-fine",
+     "and by button.sd-osc in div.sx-g>p.sx-fine",
+     "Access. by button.sd-osc in div.sx-g>p.sx-fine"
+    ]
+   },
+   "latin": 58,
+   "words": 60,
+   "cut": 3,
+   "screens": 5
+  }
+ },
+ "errs": []
+}

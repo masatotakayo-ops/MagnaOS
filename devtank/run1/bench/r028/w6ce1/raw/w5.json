@@ -1,0 +1,19 @@
+{
+ "res": {
+  "tiny en files": {
+   "bad": {},
+   "latin": 49,
+   "words": 31,
+   "cut": 6,
+   "screens": 4
+  },
+  "tiny en vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 49,
+   "cut": 0,
+   "screens": 14
+  }
+ },
+ "errs": []
+}

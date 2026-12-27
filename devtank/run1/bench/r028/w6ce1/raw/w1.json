@@ -1,0 +1,677 @@
+{
+ "res": {
+  "tiny en ask": {
+   "bad": {},
+   "latin": 15,
+   "words": 43,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en store": {
+   "bad": {},
+   "latin": 191,
+   "words": 71,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en settings": {
+   "bad": {
+    "covered": [
+     "This by path in span>span.st-scope.sc-device",
+     "device by input in span>span.st-scope.sc-device",
+     "On by input in div.st-legend>span",
+     "this by input in div.st-legend>span",
+     "device by input in div.st-legend>span",
+     "only by input in div.st-legend>span",
+     "Only by div.st-top in span>span.st-scope.sc-me",
+     "me by div.st-top in span>span.st-scope.sc-me",
+     "Only by div.st-top in div.st-legend>span",
+     "for by div.st-top in div.st-legend>span",
+     "you, by div.st-top in div.st-legend>span",
+     "on by div.st-top in div.st-legend>span",
+     "every by div.st-top in div.st-legend>span",
+     "device by div.st-top in div.st-legend>span",
+     "This by button in span>span.st-scope.sc-desktop",
+     "desktop by button in span>span.st-scope.sc-desktop",
+     "For by button in div.st-legend>span",
+     "everyone by button in div.st-legend>span",
+     "on by button in div.st-legend>span",
+     "that by button in div.st-legend>span",
+     "desktop by button in div.st-legend>span",
+     "For by div.st-top in div.st-legend>span",
+     "everyone by div.st-top in div.st-legend>span",
+     "in by div.st-top in div.st-legend>span",
+     "the by div.st-top in div.st-legend>span",
+     "How by div.st-top in div.st-rt>span.st-d",
+     "people by div.st-top in div.st-rt>span.st-d",
+     "and by div.st-top in div.st-rt>span.st-d",
+     "agents by div.st-top in div.st-rt>span.st-d",
+     "see by div.st-top in div.st-rt>span.st-d",
+     "you by div.st-top in div.st-rt>span.st-d",
+     "in by div.st-top in div.st-rt>span.st-d",
+     "chats, by label.sy-search.st-search in div.st-rt>span.st-d",
+     "meetings, by input in div.st-rt>span.st-d",
+     "and by input in div.st-rt>span.st-d",
+     "the by input in div.st-rt>span.st-d",
+     "Work by input in div.st-rt>span.st-d",
+     "Ledger. by label.sy-search.st-search in div.st-rt>span.st-d",
+     "Only by button in span.st-meta>span.st-scope.sc-me",
+     "me by button in span.st-meta>span.st-scope.sc-me",
+     "Keycloak by button in span.st-meta>span.st-src",
+     "password. by input in div.st-rt>span.st-d",
+     "Only by label.sy-search.st-search in span.st-meta>span.st-scope.sc-me",
+     "me by label.sy-search.st-search in span.st-meta>span.st-scope.sc-me",
+     "Keycloak by label.sy-search.st-search in span.st-meta>span.st-src",
+     "Appearance by div.st-top in div.st-grp>div.st-gh",
+     "and by div.st-top in div.st-grp>div.st-gh",
+     "Scapes by div.st-top in div.st-grp>div.st-gh",
+     "KSA by button in button.th>b",
+     "Scape by button in button.th>b",
+     "Masjid by div.st-top in button.th>span.lbl",
+     "al-Haram by div.st-top in button.th>span.lbl",
+     "at by div.st-top in button.th>span.lbl",
+     "the by div.st-top in button.th>span.lbl",
+     "centre, by div.st-top in button.th>span.lbl",
+     "Japan by button in button.th>b",
+     "Qatar by button in button.th>b",
+     "Museum by button in button.th>span.lbl",
+     "of by button in button.th>span.lbl",
+     "Islamic by button in button.th>span.lbl",
+     "Art, by button in button.th>span.lbl",
+     "Doha by button in button.th>span.lbl",
+     "Tower, by button in button.th>span.lbl",
+     "Katara by div.st-top in button.th>span.lbl",
+     "Towers, by div.st-top in button.th>span.lbl",
+     "Lusail by div.st-top in button.th>span.lbl",
+     "Stadium, by div.st-top in button.th>span.lbl",
+     "Souq by div.st-top in button.th>span.lbl",
+     "Germany by button in button.th>b",
+     "Cologne by button in button.th>span.lbl",
+     "Cathedral, by button in button.th>span.lbl",
+     "Berlin, by button in button.th>span.lbl",
+     "Munich, by button in button.th>span.lbl",
+     "Hamburg, by div.st-top in button.th>span.lbl",
+     "and by div.st-top in button.th>span.lbl",
+     "Neuschwanstein by div.st-top in button.th>span.lbl",
+     "Singapore by label.sy-search.st-search in button.th>b",
+     "Scape by label.sy-search.st-search in button.th>b",
+     "Marina by button in button.th>span.lbl",
+     "Bay by button in button.th>span.lbl",
+     "Sands, by button in button.th>span.lbl",
+     "Gardens by button in button.th>span.lbl",
+     "by by button in button.th>span.lbl",
+     "the by button in button.th>span.lbl",
+     "Bay, by div.sy-seg.st-scopes in button.th>span.lbl",
+     "Merlion, by button in button.th>span.lbl",
+     "Singapore by button in button.th>span.lbl",
+     "Flyer, by button in button.th>span.lbl",
+     "Esplanade, by button in button.th>span.lbl",
+     "and by button in button.th>span.lbl",
+     "Raffles by button in button.th>span.lbl",
+     "Hotel by button in button.th>span.lbl",
+     "Magna by button in button.th>b",
+     "Signature by button in button.th>b",
+     "The by button in button.th>span.lbl",
+     "Magna by button in button.th>span.lbl",
+     "mark by button in button.th>span.lbl",
+     "in by button in button.th>span.lbl",
+     "glass by button in button.th>span.lbl",
+     "light, by button in button.th>span.lbl",
+     "lit by button in button.th>span.lbl",
+     "by by div.sy-seg.st-scopes in button.th>span.lbl",
+     "what by div.sy-seg.st-scopes in button.th>span.lbl",
+     "your by div.sy-seg.st-scopes in button.th>span.lbl",
+     "team by div.sy-seg.st-scopes in button.th>span.lbl",
+     "is by div.sy-seg.st-scopes in button.th>span.lbl",
+     "doing: by div.sy-seg.st-scopes in button.th>span.lbl",
+     "light by div.sy-seg.st-scopes in button.th>span.lbl",
+     "Sound by label.sy-search.st-search in div.row>span",
+     "effects by label.sy-search.st-search in div.row>span",
+     "Ambience, by div.sy-seg.st-scopes in div.row>span",
+     "wind, by button in div.row>span",
+     "and by button in div.row>span",
+     "world by button in div.row>span",
+     "sounds by button in div.row>span",
+     "Language by div.st-top in div.st-grp>div.st-gh",
+     "stays by label.sy-search.st-search in div>span",
+     "in by svg in div>span",
+     "English by div.st-top in div>span",
+     "for by button in div>span",
+     "now. by button in div>span",
+     "Only by button in div>span",
+     "English by div.st-top in div.sy-seg.sd-langseg>button",
+     "Русский by div.st-top in div.sy-seg.sd-langseg>button",
+     "Voice by button in div.st-grp>div.st-gh",
+     "Hold by button in div.st-rt>b",
+     "to by button in div.st-rt>b",
+     "talk by button in div.st-rt>b",
+     "Hold by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "the by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "microphone by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "in by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "Ask by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "bar by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "Voice by label.sy-search.st-search in div.st-rt>b",
+     "stays by input in div.st-rt>b",
+     "on by input in div.st-rt>b",
+     "the by input in div.st-rt>b",
+     "server by input in div.st-rt>b",
+     "Speech by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "recognition by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "runs by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "on by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "your by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "own by button in div.st-rt>span.st-d",
+     "server. by button in div.st-rt>span.st-d",
+     "Recordings by button in div.st-rt>span.st-d",
+     "never by button in div.st-rt>span.st-d",
+     "leave by div.sy-seg.st-scopes in div.st-rt>span.st-d",
+     "it. by button in div.st-rt>span.st-d",
+     "Whole by div.st-top in span.st-meta>span.st-scope.sc-workspace",
+     "workspace by div.st-top in span.st-meta>span.st-scope.sc-workspace",
+     "LiveKit by div.st-top in span.st-meta>span.st-src"
+    ],
+    "overlap": [
+     "device x For in div.sy-seg.st-scopes>button and div.st-legend>span",
+     "device x everyone in div.sy-seg.st-scopes>button and div.st-legend>span",
+     "Only x everyone in div.sy-seg.st-scopes>button and div.st-legend>span",
+     "me x on in div.sy-seg.st-scopes>button and div.st-legend>span",
+     "desktop x Whole in div.st-legend>span and div.sy-seg.st-scopes>button",
+     "workspace x workspace in span>span.st-scope.sc-workspace and div.st-legend>span",
+     "Only x All in span.st-meta>span.st-scope.sc-me and div.sy-seg.st-scopes>button",
+     "me x This in span.st-meta>span.st-scope.sc-me and div.sy-seg.st-scopes>button",
+     "Keycloak x device in span.st-meta>span.st-src and div.sy-seg.st-scopes>button",
+     "KSA x This in button.th>b and div.sy-seg.st-scopes>button",
+     "Scape x desktop in button.th>b and div.sy-seg.st-scopes>button",
+     "This x Japan in div.sy-seg.st-scopes>button and button.th>b",
+     "desktop x Japan in div.sy-seg.st-scopes>button and button.th>b",
+     "desktop x Scape in div.sy-seg.st-scopes>button and button.th>b",
+     "All x Germany in div.sy-seg.st-scopes>button and button.th>b",
+     "This x Germany in div.sy-seg.st-scopes>button and button.th>b",
+     "device x Scape in div.sy-seg.st-scopes>button and button.th>b",
+     "This x Cologne in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "desktop x Cologne in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "desktop x Cathedral, in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "Whole x Cathedral, in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "Whole x Berlin, in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "workspace x Berlin, in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "workspace x Munich, in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "All x Marina in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "This x Bay in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "device x Sands, in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "Only x Gardens in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "me x by in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "This x Esplanade, in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "desktop x Esplanade, in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "desktop x and in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "Whole x Raffles in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "Whole x Hotel in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "workspace x Hotel in div.sy-seg.st-scopes>button and button.th>span.lbl",
+     "All x Magna in div.sy-seg.st-scopes>button and button.th>b",
+     "This x Magna in div.sy-seg.st-scopes>button and button.th>b",
+     "This x Signature in div.sy-seg.st-scopes>button and button.th>b",
+     "device x Signature in div.sy-seg.st-scopes>button and button.th>b",
+     "The x This in button.th>span.lbl and div.sy-seg.st-scopes>button",
+     "Magna x desktop in button.th>span.lbl and div.sy-seg.st-scopes>button",
+     "mark x desktop in button.th>span.lbl and div.sy-seg.st-scopes>button",
+     "in x Whole in button.th>span.lbl and div.sy-seg.st-scopes>button",
+     "glass x Whole in button.th>span.lbl and div.sy-seg.st-scopes>button",
+     "and x workspace in button.th>span.lbl and div.sy-seg.st-scopes>button",
+     "light, x workspace in button.th>span.lbl and div.sy-seg.st-scopes>button",
+     "lit x workspace in button.th>span.lbl and div.sy-seg.st-scopes>button",
+     "All x sounds in div.sy-seg.st-scopes>button and div.row>span",
+     "All x for in div.sy-seg.st-scopes>button and div>span",
+     "now. x This in div>span and div.sy-seg.st-scopes>button",
+     "now. x desktop in div>span and div.sy-seg.st-scopes>button",
+     "Hold x This in div.st-rt>b and div.sy-seg.st-scopes>button",
+     "Hold x desktop in div.st-rt>b and div.sy-seg.st-scopes>button",
+     "to x desktop in div.st-rt>b and div.sy-seg.st-scopes>button",
+     "talk x desktop in div.st-rt>b and div.sy-seg.st-scopes>button",
+     "All x own in div.sy-seg.st-scopes>button and div.st-rt>span.st-d",
+     "This x server. in div.sy-seg.st-scopes>button and div.st-rt>span.st-d",
+     "device x server. in div.sy-seg.st-scopes>button and div.st-rt>span.st-d",
+     "device x Recordings in div.sy-seg.st-scopes>button and div.st-rt>span.st-d",
+     "Only x Recordings in div.sy-seg.st-scopes>button and div.st-rt>span.st-d",
+     "Only x never in div.sy-seg.st-scopes>button and div.st-rt>span.st-d",
+     "me x never in div.sy-seg.st-scopes>button and div.st-rt>span.st-d",
+     "it. x This in div.st-rt>span.st-d and div.sy-seg.st-scopes>button"
+    ]
+   },
+   "latin": 607,
+   "words": 79,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en work": {
+   "bad": {},
+   "latin": 28,
+   "words": 18,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en decide": {
+   "bad": {},
+   "latin": 22,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en agents": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en evolve": {
+   "bad": {},
+   "latin": 44,
+   "words": 90,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 44,
+   "cut": 11,
+   "screens": 14
+  },
+  "tiny en stage": {
+   "bad": {},
+   "latin": 59,
+   "words": 39,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en wall": {
+   "bad": {
+    "outside": [
+     "Supplier +20 in span.xwtn>b",
+     "Invoice +14 in span.xwtn>b",
+     "Match +9 in span.xwtn>b",
+     "Report +11 in span.xwtn>b",
+     "Returns +17 in span.xwtn>b",
+     "Delivery +20 in span.xwtn>b",
+     "Watch +9 in span.xwtn>b",
+     "Quality +13 in span.xwtn>b",
+     "Customer +28 in span.xwtn>b"
+    ]
+   },
+   "latin": 707,
+   "words": 36,
+   "cut": 35,
+   "screens": 4
+  },
+  "tiny en flows": {
+   "bad": {
+    "overlap": [
+     "schedule x Today in div.fl-stats>span and div.fl-stats>span",
+     "Runs x Tomorrow in div.fl-f>button.wt-rh and div.fl-f>span.mono.fl-next",
+     "Tomorrow x Runs in div.fl-f>span.mono.fl-next and div.fl-f>button.wt-rh"
+    ],
+    "covered": [
+     "Tomorrow by button.wt-rh in div.fl-f>span.mono.fl-next"
+    ]
+   },
+   "latin": 100,
+   "words": 75,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny en aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en opcap": {
+   "bad": {
+    "outside": [
+     "undo +9 in div.op-tr>span"
+    ]
+   },
+   "latin": 52,
+   "words": 45,
+   "cut": 53,
+   "screens": 4
+  },
+  "tiny en learn": {
+   "bad": {},
+   "latin": 28,
+   "words": 51,
+   "cut": 24,
+   "screens": 4
+  },
+  "tiny en projects": {
+   "bad": {},
+   "latin": 105,
+   "words": 63,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny en files": {
+   "bad": {},
+   "latin": 49,
+   "words": 46,
+   "cut": 21,
+   "screens": 7
+  },
+  "tiny en sovconn": {
+   "bad": {},
+   "latin": 16,
+   "words": 50,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en engines": {
+   "bad": {
+    "outside": [
+     "14:00 +33 in span.pill.a>span.mono"
+    ]
+   },
+   "latin": 74,
+   "words": 72,
+   "cut": 25,
+   "screens": 6
+  },
+  "tiny en passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 55,
+   "cut": 0,
+   "screens": 10
+  },
+  "tiny en updates": {
+   "bad": {},
+   "latin": 27,
+   "words": 46,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en backups": {
+   "bad": {},
+   "latin": 56,
+   "words": 60,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny en channels": {
+   "bad": {
+    "outside": [
+     "Telegram +12 in div.sy-grid>span.sy-gh",
+     "Discord +7 in div.sy-grid>span.sy-gh",
+     "Webhook +11 in div.sy-grid>span.sy-gh",
+     "Decisions +5 in div.sy-grid>span.sy-ge",
+     "need +3 in div.sy-grid>span.sy-ge"
+    ],
+    "overlap": [
+     "Push x Telegram in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Telegram x Slack in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Slack x Discord in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Discord x Webhook in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh"
+    ]
+   },
+   "latin": 42,
+   "words": 45,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en devices": {
+   "bad": {},
+   "latin": 47,
+   "words": 43,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en people": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en groups": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en huddles": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en artifacts": {
+   "bad": {},
+   "latin": 161,
+   "words": 41,
+   "cut": 4,
+   "screens": 14
+  },
+  "tiny en identity": {
+   "bad": {
+    "outside": [
+     "console +13 in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ],
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 36,
+   "cut": 75,
+   "screens": 14
+  },
+  "tiny en integrations": {
+   "bad": {
+    "overlap": [
+     "Rooms x Encryption in span>span.lbl and span>span.lbl",
+     "Encryption x Recordings in span>span.lbl and span>span.lbl"
+    ]
+   },
+   "latin": 79,
+   "words": 65,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny en orgchart": {
+   "bad": {
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 37,
+   "cut": 82,
+   "screens": 14
+  },
+  "tiny en admin": {
+   "bad": {
+    "outside": [
+     "fabline.example +6 in span.tt>small",
+     "console +13 in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ],
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 31,
+   "cut": 75,
+   "screens": 14
+  },
+  "tiny en compliance": {
+   "bad": {
+    "outside": [
+     "console +13 in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ],
+    "covered": [
+     "fabline.example by input.fi in div.co-l>span.co-d",
+     ". by input.fi in div.co-l>span.co-d"
+    ]
+   },
+   "latin": 272,
+   "words": 33,
+   "cut": 75,
+   "screens": 14
+  },
+  "tiny en inbox": {
+   "bad": {},
+   "latin": 122,
+   "words": 102,
+   "cut": 296,
+   "screens": 7
+  },
+  "tiny en meetings": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en calendar": {
+   "bad": {
+    "covered": [
+     "14:00 by b.uc-nowl.mono in div.uc-gut>span.mono"
+    ],
+    "overlap": [
+     "13:58 x 14:00 in div.uc-gut>b.uc-nowl.mono and div.uc-gut>span.mono",
+     "Wed x Focus in span>b and button.uc-ev.s-aurora.focus>span.uc-evt"
+    ]
+   },
+   "latin": 39,
+   "words": 51,
+   "cut": 57,
+   "screens": 3
+  },
+  "tiny en voice": {
+   "bad": {},
+   "latin": 25,
+   "words": 64,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 80,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en setup": {
+   "bad": {
+    "outside": [
+     "Step +6 in div.wz2-top>span.lbl",
+     "Resume +30 in div.wz2-ft>button.wz2-later",
+     "later +8 in div.wz2-ft>button.wz2-later",
+     "Start +18 in div.wz2-ft>button.btn.wz2-go"
+    ]
+   },
+   "latin": 41,
+   "words": 56,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en vscode": {
+   "bad": {
+    "outside": [
+     "Problems +23 in div.wt-bpt>button",
+     "Output +8 in div.wt-bpt>button",
+     "Terminal +19 in div.wt-bpt>button",
+     "1 +9 in div.wt-bpt>button"
+    ]
+   },
+   "latin": 69,
+   "words": 55,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en terminal": {
+   "bad": {},
+   "latin": 10,
+   "words": 57,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en mcp": {
+   "bad": {},
+   "latin": 56,
+   "words": 57,
+   "cut": 4,
+   "screens": 6
+  },
+  "tiny en convos": {
+   "bad": {},
+   "latin": 60,
+   "words": 72,
+   "cut": 16,
+   "screens": 8
+  },
+  "tiny en ledger": {
+   "bad": {},
+   "latin": 23,
+   "words": 51,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en airgap": {
+   "bad": {
+    "outside": [
+     "unclassified +5 in div.ag-tr>span.ag-c",
+     "Downloaded, +12 in div.ag-tr>span.ag-c",
+     "Update +13 in div.ag-tr.ag-b>span.sy-chip",
+     "Verified +28 in div.ag-tr.ag-b>span",
+     "Models +14 in div.ag-tr.ag-b>span.sy-chip",
+     "Store +3 in div.ag-tr.ag-b>span.sy-chip",
+     "14.6 +4 in div.ag-tr.ag-b>span.mono.sy-dim"
+    ],
+    "overlap": [
+     "mode x updates in div.wb>span.tt and div.ag-tr>b",
+     "12 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span",
+     "2 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span"
+    ]
+   },
+   "latin": 44,
+   "words": 63,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en admincenter": {
+   "missing": 1,
+   "bad": [],
+   "latin": 0
+  },
+  "tiny en sxapp": {
+   "bad": {},
+   "latin": 5,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en sxgate": {
+   "bad": {},
+   "latin": 58,
+   "words": 60,
+   "cut": 3,
+   "screens": 5
+  }
+ },
+ "errs": []
+}

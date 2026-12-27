@@ -1,0 +1,28 @@
+{
+ "cell": "c006",
+ "round": 28,
+ "role": "THEO",
+ "genome": [
+  {"line": "Fix layout with one rule at the served door for the whole width class, never a per-screen patch list a new screen escapes.", "from": "E0147"},
+  {"line": "Plant each break by removing the whole rule that does the work; a plant another rule covers stays green and proves nothing.", "from": "E0084"},
+  {"line": "Walk as a person: scroll every scroller, and count the floating bar and top bar that sit over a window, not only the window's own words.", "from": "E0123"},
+  {"line": "Before calling a width fit, measure every box a person types into; a layout with no overlap can still leave the Ask box 5 px wide.", "from": "E0135"},
+  {"line": "Run the layout walk on real service data too: live content shows controls and lengths the test server does not.", "from": "E0129"}
+ ],
+ "read": ["E0142", "E0144", "E0135", "E0136"],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Phone fit law: all 48 windows fit at 320 px, both languages",
+   "statement": "One phone-width block in brand.py (the only file changed on E0142; it carries E0144's rules) makes 47 app windows plus the home screen clean at 320x640 and 360x740 in English and Arabic on the test server, 48 of 48 each, while the unchanged base gives 15 and 16 of 48 at 320; the walk also scrolls every window and finds covered lines, stacked icons, and typing boxes (the Ask box in the floating bar was 5 px wide at 320 before the fix). On the live seeded stack at 320, 16 live-backed windows of the final code are clean in both languages (the raw log says 15 because it also counted a 70 px number box, now excluded), and the other 32 were 32 of 32 on the build before the last search box and chat bar rules; 4 of 4 planted breaks go red and 14 brand, web, and Arabic tests pass. Predicts a new window built from the same parts fits with no new rule; breaks on a new fixed grid; ellipsis cuts (about 570 counted per language) and sideways scrolling are not judged, two bar buttons become icons only, the top bar clock (and at 320 the logo) is hidden, and Arabic content is still mostly English.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/w6ce1/raw/f_tiny.log",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/w6ce1; LT=298 python3 -B local.py tree $PWD/walk.js $PWD/w.json all tiny en,ar (48 of 48 clean, both); same with 'narrow'; same with 'base' instead of 'tree' fails; python3 -B plants.py (4 RED); live: UT=300 WT=260 IDS=_desk,admin,admincenter,work,decide,ledger,settings,convos,calendar,files,groups,meetings,people,setup,vscode,orgchart sh live.sh <project> tiny (log raw/live_tiny_a.txt; the earlier 32-window run is kept only as raw/live_b.json)"
+   },
+   "builds_on": ["E0142", "E0144", "E0135"],
+   "challenges": ["E0144"]
+  }
+ ],
+ "note": "Merger: copy bench/r028/w6ce1/tree/aurora_slice/brand.py onto E0142 (CHANGES.txt). Not run: live walk of 32 windows on the final edit (load 20 to 35, stack not up in time), Mac."
+}

@@ -1,0 +1,6 @@
+PASS  object as reason  ["رفض AURORA الطلبلم تذكر الخدمة سبباً مقروءاً."]
+PASS  no reason  ["رفض AURORA الطلبلم تذكر الخدمة سبباً مقروءاً."]
+PASS  JSON text as reason  ["رفض AURORA الطلبلم تذكر الخدمة سبباً مقروءاً."]
+PASS  HTML, not JSON  ["AURORA غير متاحربما لم يصل طلبك إلى الخدمة. راجع العمل عندما تستجيب من جديد."]
+PASS  array as reason  ["رفض AURORA الطلبلم تذكر الخدمة سبباً مقروءاً."]
+0 failed

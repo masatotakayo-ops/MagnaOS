@@ -1,0 +1,17 @@
+--- nothing invented: every window, panel, and mode
+PASS  all 47 apps opened: each window is drawn by AURORA or says it is not connected  (14 drawn, 33 say not connected; )
+PASS  the live screens are drawn from the service
+PASS  no mockup sample word or number is painted anywhere  (0 hits: )
+## distinct painted strings: 384; surfaces with hits: 0
+PASS  a new job in the service moves the home widgets  ([200,{"decide":"0","jobs":"0","done":"0","spent":"$0","entries":"8"},{"decide":"0","jobs":"1","done":"1","spent":"$1","entries":"14"}])
+PASS  and shows on Work
+PASS  a setting changed in the service shows in the open Settings window  (["80","65",200,{"changed":true,"value":65}])
+PASS  a question typed in the Ask window comes back from the service there  (Ask AURORA Now List Board Main Ask Inbox Decide Artifacts People Agents Groups Meetings Calendar Activity Now Live Scheduled Done Improved Desktop Projects File)
+PASS  a question typed in Simple mode becomes a job
+PASS  a person on another desktop sees their own numbers and not this job  ([{"jobs":"1","entries":"14","desk":"finance"},{"decide":"0","jobs":"1","done":"1","spent":"$1","entries":"14"}])
+PASS  reads blocked: the home widgets say so and show no number  ({"down":"The service cannot be reached."})
+PASS  reads blocked: Settings shows no row  (The service cannot be reached.)
+PASS  no page errors
+0 failed
+## walk done at 223 s
+g5_all truth: exit 0

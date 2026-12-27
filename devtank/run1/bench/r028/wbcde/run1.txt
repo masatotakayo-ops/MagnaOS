@@ -1,0 +1,66 @@
+PASS  wide people: shown, no Latin-letter UI string  (32 text runs)
+PASS  wide people: no overflow, no overlap
+FAIL  wide groups: shown, no Latin-letter UI string  (1 left: 4a46f3b5b9193c56)
+PASS  wide groups: no overflow, no overlap
+FAIL  wide groups chosen: shown, no Latin-letter UI string  (1 left: 4a46f3b5b9193c56)
+PASS  wide groups chosen: no overflow, no overlap
+PASS  wide agents: shown, no Latin-letter UI string  (33 text runs)
+PASS  wide agents: no overflow, no overlap
+PASS  wide meetings: shown, no Latin-letter UI string  (32 text runs)
+PASS  wide meetings: no overflow, no overlap
+FAIL  wide inbox: shown, no Latin-letter UI string  (1 left: Mail)
+PASS  wide inbox: no overflow, no overlap
+PASS  wide calendar: shown, no Latin-letter UI string  (36 text runs)
+PASS  wide calendar: no overflow, no overlap
+PASS  wide calendar times found: shown, no Latin-letter UI string  (44 text runs)
+PASS  wide calendar times found: no overflow, no overlap
+PASS  wide calendar booking refused: shown, no Latin-letter UI string  (45 text runs)
+PASS  wide calendar booking refused: no overflow, no overlap
+PASS  wide files: shown, no Latin-letter UI string  (33 text runs)
+PASS  wide files: no overflow, no overlap
+PASS  wide projects: shown, no Latin-letter UI string  (31 text runs)
+PASS  wide projects: no overflow, no overlap
+PASS  wide wall: shown, no Latin-letter UI string  (27 text runs)
+PASS  wide wall: no overflow, no overlap
+PASS  wide flows: shown, no Latin-letter UI string  (27 text runs)
+PASS  wide flows: no overflow, no overlap
+PASS  wide evolve: shown, no Latin-letter UI string  (27 text runs)
+PASS  wide evolve: no overflow, no overlap
+PASS  wide search: shown, no Latin-letter UI string  (1 text runs)
+PASS  wide search: no overflow, no overlap
+PASS  wide no page error, no outside request
+PASS  wide right to left
+PASS  narrow people: shown, no Latin-letter UI string  (27 text runs)
+FAIL  narrow people: no overflow, no overlap  (overlap button.au-it "الأشخاص" with bdi "Ada")
+FAIL  narrow groups: shown, no Latin-letter UI string  (1 left: 4a46f3b5b9193c56)
+FAIL  narrow groups: no overflow, no overlap  (overlap button.au-it "القرارات" with button.btn "Line two" | overlap button.au-it "المخرجات" with bdi "Line two" | overlap button.au-it "الأشخاص" with p.sub "قناة خاصة في Buzz")
+FAIL  narrow groups chosen: shown, no Latin-letter UI string  (1 left: 4a46f3b5b9193c56)
+FAIL  narrow groups chosen: no overflow, no overlap  (overlap button.au-it "القرارات" with button.btn "Line two" | overlap button.au-it "المخرجات" with bdi "Line two" | overlap button.au-it "الأشخاص" with p.sub "قناة خاصة في Buzz")
+PASS  narrow agents: shown, no Latin-letter UI string  (28 text runs)
+FAIL  narrow agents: no overflow, no overlap  (overlap button.au-it "القرارات" with bdi "Yield Analyst" | overlap button.au-it "المخرجات" with bdi "Checker")
+PASS  narrow meetings: shown, no Latin-letter UI string  (27 text runs)
+FAIL  narrow meetings: no overflow, no overlap  (overlap button.au-it "القرارات" with p.lbl "الصوت والصورة للأشخاص غي" | overlap button.au-it "المخرجات" with p.lbl "الصوت والصورة للأشخاص غي")
+FAIL  narrow inbox: shown, no Latin-letter UI string  (1 left: Mail)
+PASS  narrow inbox: no overflow, no overlap
+PASS  narrow calendar: shown, no Latin-letter UI string  (31 text runs)
+FAIL  narrow calendar: no overflow, no overlap  (overlap button.au-it "المجدولة8" with p "لا مواعيد.")
+PASS  narrow calendar times found: shown, no Latin-letter UI string  (39 text runs)
+PASS  narrow calendar times found: no overflow, no overlap
+PASS  narrow calendar booking refused: shown, no Latin-letter UI string  (40 text runs)
+PASS  narrow calendar booking refused: no overflow, no overlap
+PASS  narrow files: shown, no Latin-letter UI string  (28 text runs)
+FAIL  narrow files: no overflow, no overlap  (overlap button.au-it "المخرجات" with button.btn "home" | overlap button.au-it "الأشخاص" with button.btn "home" | overlap button.au-it "المجموعات" with p "هذا المجلد فارغ.")
+PASS  narrow projects: shown, no Latin-letter UI string  (26 text runs)
+PASS  narrow projects: no overflow, no overlap
+PASS  narrow wall: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow wall: no overflow, no overlap
+PASS  narrow flows: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow flows: no overflow, no overlap
+PASS  narrow evolve: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow evolve: no overflow, no overlap
+PASS  narrow search: shown, no Latin-letter UI string  (1 text runs)
+PASS  narrow search: no overflow, no overlap
+PASS  narrow no page error, no outside request
+PASS  narrow right to left
+COUNT  Latin-letter UI strings over every screen checked: 6
+13 failed

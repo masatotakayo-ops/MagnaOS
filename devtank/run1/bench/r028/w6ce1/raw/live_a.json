@@ -1,0 +1,237 @@
+{
+ "res": {
+  "tiny en _desk": {
+   "bad": {},
+   "latin": 4,
+   "words": 5,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en admin": {
+   "bad": {},
+   "latin": 272,
+   "words": 16,
+   "cut": 12,
+   "screens": 14
+  },
+  "tiny en admincenter": {
+   "bad": {},
+   "latin": 3,
+   "words": 16,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en work": {
+   "bad": {},
+   "latin": 10,
+   "words": 22,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en decide": {
+   "bad": {},
+   "latin": 22,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en ledger": {
+   "bad": {},
+   "latin": 19,
+   "words": 41,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en settings": {
+   "bad": {},
+   "latin": 575,
+   "words": 59,
+   "cut": 126,
+   "screens": 14
+  },
+  "tiny en convos": {
+   "bad": {},
+   "latin": 60,
+   "words": 54,
+   "cut": 14,
+   "screens": 13
+  },
+  "tiny en calendar": {
+   "bad": {
+    "squeezed": [
+     " 70px in input"
+    ]
+   },
+   "latin": 31,
+   "words": 32,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en files": {
+   "bad": {},
+   "latin": 27,
+   "words": 21,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en groups": {
+   "bad": {},
+   "latin": 22,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en meetings": {
+   "bad": {},
+   "latin": 24,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en people": {
+   "bad": {},
+   "latin": 25,
+   "words": 22,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en setup": {
+   "bad": {},
+   "latin": 41,
+   "words": 35,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny en vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 49,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en orgchart": {
+   "bad": {},
+   "latin": 272,
+   "words": 32,
+   "cut": 2,
+   "screens": 14
+  },
+  "tiny ar _desk": {
+   "bad": {},
+   "latin": 1,
+   "words": 6,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar admin": {
+   "bad": {},
+   "latin": 262,
+   "words": 17,
+   "cut": 11,
+   "screens": 14
+  },
+  "tiny ar admincenter": {
+   "bad": {},
+   "latin": 3,
+   "words": 16,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar work": {
+   "bad": {},
+   "latin": 1,
+   "words": 24,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar decide": {
+   "bad": {},
+   "latin": 1,
+   "words": 13,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar ledger": {
+   "bad": {},
+   "latin": 1,
+   "words": 45,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar settings": {
+   "bad": {},
+   "latin": 568,
+   "words": 59,
+   "cut": 120,
+   "screens": 14
+  },
+  "tiny ar convos": {
+   "bad": {},
+   "latin": 59,
+   "words": 54,
+   "cut": 11,
+   "screens": 12
+  },
+  "tiny ar calendar": {
+   "bad": {
+    "squeezed": [
+     " 70px in input"
+    ]
+   },
+   "latin": 10,
+   "words": 34,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar files": {
+   "bad": {},
+   "latin": 7,
+   "words": 23,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar groups": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar meetings": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar people": {
+   "bad": {},
+   "latin": 5,
+   "words": 23,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar setup": {
+   "bad": {},
+   "latin": 40,
+   "words": 25,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny ar vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 48,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny ar orgchart": {
+   "bad": {},
+   "latin": 262,
+   "words": 33,
+   "cut": 2,
+   "screens": 14
+  }
+ },
+ "errs": []
+}

@@ -1,0 +1,10 @@
+say [ 409, '{"error": "one job at a time in this slice"}', 184 ]
+inbox [
+  200,
+  '{"items": [{"source": "decide", "from": "AURORA", "subject": "Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.", "body": "Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.", "at": null, "id": "D9", "standin": false, "why": "Needs your decision"}, {"source": "outlook", "from": "buyer@acme.test", "subject": "zq7 lena mail", "body": "Ship on Monday? <img src=x onerror=alert(1)>", "at": 1798444800.0, "standin": true, "why"',
+  1623
+]
+files 200
+decide: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. AURORA, Decide Needs 
+outlook: zq7 lena mail buyer@acme.test, outlook (stand-in) 28 Dec, 08:00 Question Ship on Monday? <img src=x onerror=alert(1)>
+buzz: Plant leads f64f86cfd0b4f33939609e373130ec158477c59cef8bf37ea1535482c7b1d448, Buzz 27 Dec, 15:01 For your information Ch []

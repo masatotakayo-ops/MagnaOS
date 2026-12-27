@@ -1,0 +1,18 @@
+airgap off [200,{"changed":true,"value":false}]
+approve D2 200
+0 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell"]
+1 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+2 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+3 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+4 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+5 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+6 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+7 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+8 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+9 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+10 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+11 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+12 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+13 200 server holds ["Send to plant-leads: Chasing SolderCo: s"] window 1 rows ["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date re"]
+page errors []
+0 failed

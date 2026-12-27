@@ -1,0 +1,52 @@
+Base: E0142 (bench/r027/w8b74/master). master/ is that tree with E0146, E0147, E0143, and E0144 folded in, plus repairs. Copy master/ whole.
+changed aurora_slice/admin_screen.js
+changed aurora_slice/arabic.js
+changed aurora_slice/brand.py
+changed aurora_slice/bridge.js
+changed aurora_slice/core.py
+changed aurora_slice/egress.py
+changed aurora_slice/mail.py
+changed aurora_slice/model.py
+added aurora_slice/outage.py
+changed aurora_slice/places_screen.js
+changed aurora_slice/settings_api.py
+changed aurora_slice/settings_screen.js
+changed aurora_slice/team.js
+added aurora_slice/truth.css
+added aurora_slice/truth.js
+added aurora_slice/truth.py
+changed breaks_slice.py
+changed deploy/INVENTORY.md
+added deploy/airgap_check.py
+added deploy/airgap_listener.py
+changed deploy/compose.yaml
+added deploy/deny_check.js
+added deploy/deny_check.py
+added deploy/deny_live.sh
+changed deploy/g5_all.sh
+changed deploy/outage_browser.js
+changed deploy/places_lib.js
+changed deploy/screens_check.js
+changed deploy/staging/model.py
+changed deploy/staging/slice_service.py
+added deploy/truth_walk.js
+changed deploy/up.sh
+changed specs/airgap/design.md
+changed specs/ask/design.md
+changed specs/budgets/design.md
+changed specs/buzz/design.md
+changed specs/decide/design.md
+changed specs/inbox/design.md
+changed specs/model-gate/design.md
+added tests/test_airgap_guard.py
+added tests/test_outage_notice.py
+added tests/test_truth.py
+
+Repairs the fold needed (each fails without it):
+1. Paint law hid Inbox, Calendar, Files, Admin center, and the "Open Admin center" button: data-live marks and allow list.
+2. Air-gap guard and outage probes: an air-gapped probe of an outside address now makes no call (no Ledger spam).
+3. Approval cards and toasts showed raw JSON: core.plain writes lines; a decision toast never shows JSON.
+4. 320 px top bar: controls overlapped and "EN" was cut; clock, sound, and add-widget hidden at 340 px and under.
+5. New lost-reply toasts had no Arabic and the paint law dropped unmarked toasts: marked server, translated.
+6. Checks on a used, wizard-built stack: deny_check and airgap_check ported, screens_check reads its own job,
+   outage_browser counts only window reads, longer waits, check password no longer overrides compose.

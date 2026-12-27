@@ -1,0 +1,3 @@
+aurora_slice/arabic_work.js (added): Arabic strings, patterns
+aurora_slice/arabic.js (changed): load, typing, values, restore
+aurora_slice/brand.py (changed): include file, chips, layout

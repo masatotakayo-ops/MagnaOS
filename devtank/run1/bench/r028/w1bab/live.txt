@@ -1,0 +1,21 @@
+ Container r28c5-redis-1 Starting 
+ Container r28c5-livekit-1 Started 
+ Container r28c5-livekit-1 Waiting 
+ Container r28c5-postgres-1 Started 
+ Container r28c5-postgres-1 Waiting 
+ Container r28c5-model-1 Started 
+ Container r28c5-model-1 Waiting 
+ Container r28c5-redis-1 Started 
+ Container r28c5-redis-1 Waiting 
+ Container r28c5-keycloak-1 Started 
+ Container r28c5-keycloak-1 Waiting 
+ Container r28c5-livekit-1 Healthy 
+ Container r28c5-postgres-1 Healthy 
+ Container r28c5-redis-1 Healthy 
+ Container r28c5-buzz-1 Starting 
+ Container r28c5-model-1 Healthy 
+ Container r28c5-buzz-1 Started 
+ Container r28c5-buzz-1 Waiting 
+ Container r28c5-buzz-1 Healthy 
+
+containers left: 0, volumes left: 0

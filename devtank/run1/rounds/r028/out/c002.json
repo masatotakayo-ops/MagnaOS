@@ -1,0 +1,30 @@
+{
+ "cell": "c002",
+ "round": 28,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Open the served window before counting its work: a note saying 'translate Settings' hid a whole mockup console of 478 Latin strings and 92 settings.", "from": "E0119"},
+  {"line": "A display translator rewrites option text: give every option an English value, then drive one real write from the translated window.", "from": "E0142"},
+  {"line": "Exempt user data from a language scan only by its mark, then plant a person named like a dictionary phrase and want it unchanged.", "from": "E0131"},
+  {"line": "Overflow checks miss crushed words and floating bars: flag narrow tall text, and hit-test each control after scrolling it to the middle.", "from": "E0137"},
+  {"line": "Delete each guard in a copy and want red; a plant that stays green means the scanner is masking it.", "from": "E0119"},
+  {"line": "Debug a live walk in short stages on one stack with a no-Docker twin of the page, then repeat from down -v.", "from": "E0142"},
+  {"line": "Test a live POST with ?desktop= set: exact-path routes 404 on a query string a harness without desktops never sends.", "from": "E0125"}
+ ],
+ "read": ["E0142", "E0135", "E0138"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Arabic probe: Settings and Admin, 478 Latin strings to 0",
+   "statement": "A table-driven walk of every Settings state and the Admin center in Arabic at 360 and 1280 px on the live stack gives on unchanged E0142 478 distinct Latin-letter UI strings and 95 layout faults, and on this one change 0 and 0 (231 PASS, 0 failed), outside a listed set of proper names (products, vendors, models, sample people and desktops) and the typed search words. It also found that translating E0142's Admin window as is would break role change, because the option has no value: the Arabic word is sent and refused 409. 4 of 4 planted breaks go red and 881 tests pass, 10 skipped; limits: stand-in model, wording not reviewed by a native speaker, Arabic search still matches only English labels (from source), most Settings rows remain mockup sample data, passing toasts are removed before the layout check, two 503 states are injected in the browser.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/wd397/walk_tree.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/wd397 && sh run.sh r28ref up; sh run.sh r28ref walk (expect 0 failed, 0 and 0); sh run.sh r28ref base (E0142: 478 and 95, base_run.txt); N=12 sh run.sh r28ref plants; N=34 sh run.sh r28ref plants; sh run.sh r28ref down. Each step under 600 s on a loaded 4-core bench ('sh run.sh r28ref' does all in one). Saved: walk_tree.txt, base_run.txt, plants_a.txt, plants_b.txt, suite_ak.txt, suite_lz.txt; diff in change.diff; shots/."
+   },
+   "builds_on": ["E0142", "E0135"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r028/wd397/CHANGES.txt (arabic_admin.js is separate to avoid clashes). Next: remove Settings sample rows, Arabic search, translate other windows the same way; no MASTER."
+}

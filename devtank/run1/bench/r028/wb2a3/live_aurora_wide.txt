@@ -1,0 +1,4 @@
+stack up in 183 s
+FAIL wide aurora: 8 states, 394 Arabic strings, 1 untranslated, 0 layout faults, 37 identifiers kept, 0 Arabic left after switching back
+PASS wide flows: 33 states, 251 Arabic strings, 0 untranslated, 0 layout faults, 10 identifiers kept, walk capped, 0 Arabic left after switching back
+containers left: 0, volumes left: 0

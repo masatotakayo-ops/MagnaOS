@@ -1,22 +1,26 @@
 [
  {
-  "line": "Fold parallel features, then run each live check on the wizard-built, already used stack; seeded-realm assumptions break there.",
+  "line": "Merge entries 3-way against their shared base, then run every check on one wizard-built, already used stack: seeded names, empty Buzz, and jobs[0] break there.",
   "from": "E0136"
  },
  {
-  "line": "Keep browser plants that block a window's GET and sample text, and rerun every plant after each merge.",
+  "line": "A display rule with an allow list hides windows other entries add; diff the list against every renderer after each fold.",
+  "from": "E0142"
+ },
+ {
+  "line": "Keep browser plants and rerun them after each merge: a second guard or a second poller makes a plant or a read count lie.",
   "from": "E0137"
  },
  {
-  "line": "Name the desktop in every check's read: an Owner's default desktop is not the one under test.",
-  "from": "E0136"
+  "line": "Never export a secret under a compose variable name from a check: a later 'up' silently recreates that service.",
+  "from": "E0142"
  },
  {
-  "line": "Split the one-stack proof into stages that keep the stack up, each under the time limit, the last ending with down -v.",
+  "line": "Split the one-stack proof into stages under the time limit, last one down -v; debug on a used stack, then rerun clean from empty.",
   "from": "E0130"
  },
  {
-  "line": "Wait on the condition and check load before a live stage: the empty stack took 43 s at load 6 and 330 s at load 25.",
+  "line": "Name the desktop in every read, and clear holds earlier stages left before clicking your own.",
   "from": "E0136"
  }
 ]

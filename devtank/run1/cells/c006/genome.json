@@ -1,26 +1,22 @@
 [
  {
-  "line": "Make honesty one fail-closed rule: paint only nodes an AURORA renderer marked from a server read, never a list of screens to clean.",
-  "from": "E0128"
+  "line": "Fix layout with one rule at the served door for the whole width class, never a per-screen patch list a new screen escapes.",
+  "from": "E0147"
  },
  {
-  "line": "Judge a right by what the screen offers and what the door does; before hiding anything, find every input a person types into and keep it working.",
-  "from": "E0135"
- },
- {
-  "line": "Offer a control only if code reads its effect; prove a screen is live by changing service data and by blocking the read.",
-  "from": "E0129"
- },
- {
-  "line": "Plant each break on the live code and require red for the named reason; keep rule names in the plant script equal to the check names.",
+  "line": "Plant each break by removing the whole rule that does the work; a plant another rule covers stays green and proves nothing.",
   "from": "E0084"
  },
  {
-  "line": "Enter a served page as a person does, in every mode (Simple too), and read only what is painted.",
+  "line": "Walk as a person: scroll every scroller, and count the floating bar and top bar that sit over a window, not only the window's own words.",
   "from": "E0123"
  },
  {
-  "line": "A token is a cached copy of a right: after any change of a right, replay an issued token on every door, then after a restart.",
-  "from": "E0048"
+  "line": "Before calling a width fit, measure every box a person types into; a layout with no overlap can still leave the Ask box 5 px wide.",
+  "from": "E0135"
+ },
+ {
+  "line": "Run the layout walk on real service data too: live content shows controls and lengths the test server does not.",
+  "from": "E0129"
  }
 ]

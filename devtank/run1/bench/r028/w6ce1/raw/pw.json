@@ -1,0 +1,61 @@
+{
+ "res": {
+  "tiny en passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 47,
+   "cut": 0,
+   "screens": 12
+  },
+  "tiny en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 36,
+   "cut": 13,
+   "screens": 14
+  },
+  "tiny ar passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 48,
+   "cut": 0,
+   "screens": 12
+  },
+  "tiny ar widgets": {
+   "bad": {},
+   "latin": 238,
+   "words": 37,
+   "cut": 14,
+   "screens": 14
+  },
+  "narrow en passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 55,
+   "cut": 0,
+   "screens": 9
+  },
+  "narrow en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 44,
+   "cut": 3,
+   "screens": 14
+  },
+  "narrow ar passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 58,
+   "cut": 0,
+   "screens": 9
+  },
+  "narrow ar widgets": {
+   "bad": {},
+   "latin": 238,
+   "words": 45,
+   "cut": 5,
+   "screens": 14
+  }
+ },
+ "errs": []
+}

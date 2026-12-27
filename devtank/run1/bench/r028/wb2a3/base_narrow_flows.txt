@@ -1,0 +1,1 @@
+FAIL narrow flows: 59 states, 40 Arabic strings, 250 untranslated, 2 layout faults, 13 identifiers kept, 0 Arabic left after switching back

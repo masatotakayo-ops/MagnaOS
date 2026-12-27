@@ -1,0 +1,5 @@
+{"shown":"أيام العمل 6:30","refused":false,"label":"أيام العمل 06:30"}
+{"shown":"كل اثنين 9","refused":false,"label":"كل اثنين 09:00"}
+{"shown":"كل يوم 18:00","refused":false,"label":"كل يوم 18:00"}
+{"shown":"كل ساعتين","refused":false,"label":"كل ساعتين"}
+PASS Arabic schedule suggestions that set a schedule: 4 of 4

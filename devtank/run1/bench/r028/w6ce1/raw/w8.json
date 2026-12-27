@@ -1,0 +1,63 @@
+{
+ "res": {
+  "tiny ar _desk": {
+   "bad": {
+    "outside": [
+     "EN +2 in div.r>button.ib"
+    ],
+    "controls": [
+     "button.wk-b[Plant] x button.srch[ابحث أو اسأل⌘K] 18x26",
+     "button.ib[وقت اليوم] x button.ib[إضافة أداة] 10x28",
+     "button.ib[3] x button.ib[الصوت يعمل] 10x28"
+    ]
+   },
+   "latin": 1,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar admin": {
+   "bad": {},
+   "latin": 262,
+   "words": 17,
+   "cut": 31,
+   "screens": 14
+  },
+  "tiny ar admincenter": {
+   "bad": {},
+   "latin": 262,
+   "words": 34,
+   "cut": 24,
+   "screens": 14
+  },
+  "tiny ar compliance": {
+   "bad": {},
+   "latin": 262,
+   "words": 19,
+   "cut": 31,
+   "screens": 14
+  },
+  "tiny ar identity": {
+   "bad": {},
+   "latin": 262,
+   "words": 20,
+   "cut": 45,
+   "screens": 14
+  },
+  "tiny ar orgchart": {
+   "bad": {},
+   "latin": 262,
+   "words": 33,
+   "cut": 32,
+   "screens": 14
+  },
+  "tiny ar integrations": {
+   "bad": {},
+   "latin": 79,
+   "words": 58,
+   "cut": 0,
+   "screens": 10
+  }
+ },
+ "errs": []
+}

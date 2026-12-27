@@ -1,0 +1,121 @@
+{
+ "res": {
+  "narrow en admincenter": {
+   "bad": {
+    "broken": [
+     "Server in span.sy-nm>span.lbl",
+     "Directory in span.sy-nm>span.lbl",
+     "Backups in span.sy-nm>span.lbl",
+     "Network in span.sy-nm>span.lbl"
+    ]
+   },
+   "latin": 272,
+   "words": 42,
+   "cut": 25,
+   "screens": 14
+  },
+  "narrow en orgchart": {
+   "bad": {
+    "broken": [
+     "Server in span.sy-nm>span.lbl",
+     "Directory in span.sy-nm>span.lbl",
+     "Backups in span.sy-nm>span.lbl",
+     "Network in span.sy-nm>span.lbl"
+    ]
+   },
+   "latin": 272,
+   "words": 45,
+   "cut": 26,
+   "screens": 14
+  },
+  "narrow ar admincenter": {
+   "bad": {
+    "broken": [
+     "Server in span.sy-nm>span.lbl",
+     "Directory in span.sy-nm>span.lbl",
+     "Backups in span.sy-nm>span.lbl",
+     "Network in span.sy-nm>span.lbl"
+    ]
+   },
+   "latin": 262,
+   "words": 47,
+   "cut": 26,
+   "screens": 14
+  },
+  "narrow ar orgchart": {
+   "bad": {
+    "broken": [
+     "Server in span.sy-nm>span.lbl",
+     "Directory in span.sy-nm>span.lbl",
+     "Backups in span.sy-nm>span.lbl",
+     "Network in span.sy-nm>span.lbl"
+    ]
+   },
+   "latin": 262,
+   "words": 46,
+   "cut": 26,
+   "screens": 14
+  },
+  "tiny en admincenter": {
+   "bad": {
+    "broken": [
+     "Server in span.sy-nm>span.lbl",
+     "Directory in span.sy-nm>span.lbl",
+     "sync in span.sy-nm>span.lbl",
+     "Backups in span.sy-nm>span.lbl",
+     "Network in span.sy-nm>span.lbl"
+    ]
+   },
+   "latin": 272,
+   "words": 33,
+   "cut": 34,
+   "screens": 14
+  },
+  "tiny en orgchart": {
+   "bad": {
+    "broken": [
+     "Server in span.sy-nm>span.lbl",
+     "Directory in span.sy-nm>span.lbl",
+     "sync in span.sy-nm>span.lbl",
+     "Backups in span.sy-nm>span.lbl",
+     "Network in span.sy-nm>span.lbl"
+    ]
+   },
+   "latin": 272,
+   "words": 32,
+   "cut": 36,
+   "screens": 14
+  },
+  "tiny ar admincenter": {
+   "bad": {
+    "broken": [
+     "Server in span.sy-nm>span.lbl",
+     "Directory in span.sy-nm>span.lbl",
+     "sync in span.sy-nm>span.lbl",
+     "Backups in span.sy-nm>span.lbl",
+     "Network in span.sy-nm>span.lbl"
+    ]
+   },
+   "latin": 262,
+   "words": 34,
+   "cut": 45,
+   "screens": 14
+  },
+  "tiny ar orgchart": {
+   "bad": {
+    "broken": [
+     "Server in span.sy-nm>span.lbl",
+     "Directory in span.sy-nm>span.lbl",
+     "sync in span.sy-nm>span.lbl",
+     "Backups in span.sy-nm>span.lbl",
+     "Network in span.sy-nm>span.lbl"
+    ]
+   },
+   "latin": 262,
+   "words": 33,
+   "cut": 35,
+   "screens": 14
+  }
+ },
+ "errs": []
+}

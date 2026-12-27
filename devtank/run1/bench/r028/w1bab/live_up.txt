@@ -1,0 +1,65 @@
+## up at 291 s
+--- /setup on the empty stack, Arabic and English
+PASS  wide ar setup_step1: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step2: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step3: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step4: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step5: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step6: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step7: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step8: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step9: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step10: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step11: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step12: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step13: right to left, no untranslated words  (0: )
+PASS  wide ar setup_step14: right to left, no untranslated words  (0: )
+COUNT  wide ar: 14 screens, untranslated strings 0, screens with an overflow 0
+COUNT  wide ar per screen (untranslated/overflow): setup_step1 0/0, setup_step2 0/0, setup_step3 0/0, setup_step4 0/0, setup_step5 0/0, setup_step6 0/0, setup_step7 0/0, setup_step8 0/0, setup_step9 0/0, setup_step10 0/0, setup_step11 0/0, setup_step12 0/0, setup_step13 0/0, setup_step14 0/0
+PASS  wide ar: no page errors
+COUNT  wide en: 14 screens, untranslated strings 660, screens with an overflow 0
+PASS  wide en: no page errors
+PASS  phone ar setup_step1: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step2: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step3: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step4: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step5: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step6: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step7: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step8: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step9: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step10: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step11: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step12: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step13: right to left, no untranslated words  (0: )
+PASS  phone ar setup_step14: right to left, no untranslated words  (0: )
+COUNT  phone ar: 14 screens, untranslated strings 0, screens with an overflow 14
+COUNT  phone ar per screen (untranslated/overflow): setup_step1 0/2, setup_step2 0/1, setup_step3 0/1, setup_step4 0/3, setup_step5 0/1, setup_step6 0/3, setup_step7 0/1, setup_step8 0/2, setup_step9 0/1, setup_step10 0/1, setup_step11 0/1, setup_step12 0/3, setup_step13 0/1, setup_step14 0/1
+PASS  phone ar: no page errors
+COUNT  phone en: 14 screens, untranslated strings 618, screens with an overflow 14
+PASS  phone en: no page errors
+PASS  wide: no screen overflows in Arabic that is clean in English
+COUNT  wide: overflowing screens Arabic 0, English 0; Arabic overflows: 
+PASS  phone: no screen overflows in Arabic that is clean in English
+COUNT  phone: overflowing screens Arabic 14, English 14; Arabic overflows: setup_step1 [words wider than box b,words wider than box span.pill] | setup_step2 [words wider than box button.wz2-later] | setup_step3 [words wider than box button.wz2-later] | setup_step4 [words wider than box b,words wider than box span] | setup_step5 [words wider than box button.wz2-later] | setup_step6 [words wider than box b,words wider than box button.btn] | setup_step7 [words wider than box button.wz2-later] | setup_step8 [words wider than box span.sy-dim,words wider than box button.wz2-later] | setup_step9 [words wider than box button.wz2-later] | setup_step10 [words wider than box button.wz2-later] | setup_step11 [words wider than box button.wz2-later] | setup_step12 [words wider than box b,words wider than box span] | setup_step13 [words wider than box button.wz2-later] | setup_step14 [words wider than box button.wz2-later]
+0 failed
+setup check exit 0
+PASS  empty server: an unsigned browser lands on setup  (http://127.0.0.1:19304/setup)
+PASS  wrong code: the wizard shows the rule  (setup refused: the setup code is wrong)
+PASS  brand: wizard review step  (131 texts)
+PASS  Finish creates the workspace and shows the sign-in page
+PASS  lena sees only their desktops in the switcher  (["Plant","Personal"])
+PASS  lena: /desktops gives the same  (["plant","personal"])
+PASS  lena is refused on finance, by name of the rule  ([403,"no such desktop"])
+PASS  the page carries the workspace name  (["Acme Robotics",false])
+PASS  lena asks the model  ([200,{"said":"STAND-IN: no model ran. Prompt 2cf24dba5fb0 received. Asked for stand-in-large.","model":"stand-in-large"}])
+PASS  wrong code after setup: named rule  ([409,{"error":"setup refused: the setup code is wrong"}])
+PASS  setup cannot run twice  ([409,{"error":"setup refused: this workspace is already set up"}])
+PASS  pete sees only their desktops in the switcher  (["Finance","Personal"])
+PASS  pete: /desktops gives the same  (["finance","personal"])
+PASS  omar sees only their desktops in the switcher  (["Finance","Plant","Quality","Personal"])
+PASS  omar: /desktops gives the same  (["finance","plant","quality","personal"])
+PASS  no page errors or console errors
+PASS  no outside requests
+browser checks failed: 0
+## wizard done at 427 s

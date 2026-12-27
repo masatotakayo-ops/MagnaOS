@@ -1,0 +1,130 @@
+"""The brand law, applied at the door: what the stack serves is branded here, the mockup file is not edited.
+
+1. Fonts come from this stack only. Only these faces exist: Inter 500, Inter 600, and DM Mono. A style that
+   asks for Inter 400 or 700 therefore draws with 500 or 600, and written weights are rewritten to match.
+2. The page's content security policy names no outside host, so the browser refuses one even if code asks.
+3. The font names below are the only files served without sign-in (a font request carries no token).
+4. Copy fixes are listed one by one. A fix whose text is gone stops the server: fix the list, do not skip it.
+"""
+import os, re
+
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+TYPES = {"inter-latin.woff2": "font/woff2", "inter-latin-ext.woff2": "font/woff2",
+         "inter-cyrillic.woff2": "font/woff2", "inter-cyrillic-ext.woff2": "font/woff2",
+         "DMMono-Regular.ttf": "font/ttf", "DejaVuSans.ttf": "font/ttf", "DejaVuSans-Bold.ttf": "font/ttf"}
+CSP = ("default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; "
+       "style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; form-action 'self'; "
+       "frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
+
+LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+EXT = "U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+CYR = "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+CYREXT = "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+RANGES = (LATIN, EXT, CYR, CYREXT)
+# Inter and DM Mono have no Arabic letters. DejaVu Sans (free to sell, fonts/LICENSE-dejavu.txt) draws them, under the
+# same family names, so every style that asks for Inter or DM Mono gets a face this stack serves.
+ARABIC = "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF"
+
+def _face(family, weight, name, span):
+    return ("@font-face{font-family:'%s';font-style:normal;font-weight:%s;font-display:swap;"
+            "src:url('/fonts/%s')%s}" % (family, weight, name, ";unicode-range:" + span if span else ""))
+
+def _script(name):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), "rb") as f:
+        return f.read()
+
+def style():
+    faces = [_face("Inter", w, n, s) for w in (500, 600)
+             for n, s in (("inter-latin.woff2", LATIN), ("inter-latin-ext.woff2", EXT),
+                          ("inter-cyrillic.woff2", CYR), ("inter-cyrillic-ext.woff2", CYREXT))]
+    faces.append(_face("DM Mono", 400, "DMMono-Regular.ttf", ""))
+    # listed after the Latin faces: the later face wins for the letters both ranges name
+    for family, weight, name in (("Inter", 500, "DejaVuSans.ttf"), ("Inter", 600, "DejaVuSans-Bold.ttf"), ("DM Mono", 400, "DejaVuSans.ttf")):
+        faces.append(_face(family, weight, name, ARABIC))
+    return ("<style id=\"aurora-brand\">" + "".join(faces) +
+            "body,input,button,select,textarea{font-weight:500}"
+            "b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:600!important}"
+            "[data-langswitch]{font:600 13px Inter,sans-serif}.langfix{position:fixed;top:12px;inset-inline-end:12px;"
+            "min-width:40px;min-height:36px;border-radius:8px;border:1px solid #333a48;background:#141821;color:#eef0f4;cursor:pointer}"
+            "html[dir=rtl] [data-user]{unicode-bidi:isolate}"
+            "html[dir=rtl] .mono{direction:ltr;unicode-bidi:isolate}"
+            "html[dir=rtl] .wb .tt .fvr{margin-left:0;margin-right:auto}"
+            "@media (max-width:760px){html[dir=rtl] .win .wb .tt{gap:6px}#bar #clock{min-width:max-content}[data-live=ledger] .row>span:last-child{flex:none}html[dir=rtl] .pj-ck{min-width:max-content;flex:none}html[dir=rtl] .mono[data-type]{direction:rtl}.uc-ct[dir=rtl]{font-family:Inter,sans-serif!important}}"
+            # 360 px: the Ask title bar, its List and Board switch, and the chip row under the Ask box
+            "@media (max-width:400px){.win .wb .tt .fvr{gap:4px;margin-inline:0}.win .wb .tt .fvs{padding:2px}.win .wb .tt .fvs button{padding:6px}.win .pj-ar{flex-wrap:wrap}.win .pj-arh{white-space:normal}}"
+            # phones: both side lists become icon rails (names stay for screen readers), so the content gets the width
+            "@media (max-width:480px){.au-side{width:46px;padding:8px 4px}.au-side .au-h{display:none}"
+            ".au-side .au-it,.au-side .au-it.sub{grid-template-columns:1fr;padding:0;justify-items:center;position:relative}"
+            ".au-side .au-l,.st-side .st-si>span:not(.st-bdg){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+            ".au-side .au-n{position:absolute;top:0;inset-inline-end:0;padding:2px 4px}.au-side .au-n:not(.hot){display:none}"
+            ".au-side .au-teach{font-size:0;gap:0}.win .wb .tt .au-crumb{display:none}"
+            ".win .st-wrap{grid-template-columns:44px minmax(0,1fr);background:none}.st-side{padding:8px 3px}.st-side .st-si{justify-content:center;padding:8px 0}.st-side .st-bdg{display:none}"
+            ".st-main{padding:0 8px 20px}.st-top{margin:0 -8px;padding-inline:8px}.st-top *{flex-wrap:wrap}"
+            ".win .st-row{display:flex;flex-direction:column;align-items:stretch}.win .st-ctl{max-width:100%;flex-wrap:wrap}.win .st-ctl *{max-width:100%;flex-wrap:wrap}"
+            ".win .st-ov{display:block}.win .st-leg,.win .st-meta{flex-wrap:wrap}.win [data-live] .row{flex-wrap:wrap}.win .themes{grid-template-columns:minmax(0,1fr)}.win .themes .th{min-width:0;width:100%}.win [data-aset-row]{flex-wrap:wrap}.win [data-aset-row] select{max-width:100%}#gate b.mono{overflow-wrap:anywhere}.win [data-live] p bdi{white-space:break-spaces}.win .st-wsc{flex-wrap:wrap}.win .st-wsc .st-wst{flex:1 1 100%;min-width:0}.win bdi,.toast,.toast *{overflow-wrap:anywhere}}</style>"
+            "<link rel=\"icon\" href=\"data:,\">").encode() + b"<script>" + _script("arabic_windows.js") + b"</script><script>" + _script("arabic.js") + b"</script>"
+
+# (old, new): every occurrence, so a string used as a translation key stays equal to its lookups.
+FIXES = (
+    ("if(!document.getElementById('hm-figtree'))", "if(false)"),
+    ("Figtree,Inter,sans-serif", "Inter,sans-serif"),
+    ("'Figtree, Inter, sans-serif':'Inter, Figtree, sans-serif'", "'Inter, sans-serif':'Inter, sans-serif'"),
+    ("Ambience, wind and world", "Ambience, wind, and world"),
+    ("Skill, GEPA and loop", "Skill, GEPA, and loop"),
+    ("App, GEPA and loop", "App, GEPA, and loop"),
+    ("App, skills and harness", "App, skills, and harness"),
+    # the store catalogue's upstream descriptions
+    ("Self-hosted, secure and highly", "Self-hosted, secure, and highly"),
+    ('local Whisper and Piper', 'local Whisper, and Piper'),
+    ('whiteboards and databases', 'whiteboards, and databases'),
+    ('skills and scheduling', 'skills, and scheduling'),
+    ('Expenses and Tasks', 'Expenses, and Tasks'),
+    ('Flutter and React', 'Flutter, and React'),
+    ('Document and Analyze', 'Document, and Analyze'),
+    ('queues and scheduled tasks', 'queues, and scheduled tasks'),
+    ('open source and self-hosted', 'open source, and self-hosted'),
+    ('mangas, BDs, magazines and eBooks', 'mangas, BDs, magazines, and eBooks'),
+    ('support and sales', 'support, and sales'),
+    ('fast and ready', 'fast, and ready'),
+    ('notes and images', 'notes, and images'),
+    ('quick and anonymous', 'quick, and anonymous'),
+    ('STUN and the', 'STUN, and the'),
+    ('weather and astronomy', 'weather, and astronomy'),
+    ('easy and free', 'easy, and free'),
+    ('accounting and tax', 'accounting, and tax'),
+    ('fast and reliable chat', 'fast, and reliable chat'),
+    ('easy to use and deploy', 'easy to use, and deploy'),
+    ('Collections and Playlists', 'Collections, and Playlists'),
+)
+OUTSIDE = re.compile(rb"<link\b[^>]*https://fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*")
+
+# Every place a weight is written: CSS, the font shorthand, an SVG attribute, a canvas font string.
+WEIGHT = re.compile(rb"""(font-weight\s*(?::|=["'])\s*|\bfont\s*:\s*(?:italic\s+)?|\.font\s*=\s*[`'"](?:italic\s+)?)"""
+                    rb"""([1-9]00|normal|bolder|bold|lighter)\b(?!\.)""")
+
+def _clamp(m):
+    """A style rule rewritten in the served bytes holds for elements that appear only mid-animation too."""
+    old = m[2]
+    return m[1] + (b"600" if old in (b"600", b"700", b"800", b"900", b"bold", b"bolder") else b"500")
+
+def brand(html):
+    html, n = OUTSIDE.subn(b"", html)
+    if not n:
+        raise RuntimeError("brand: the outside font links were not found")
+    for old, new in FIXES:
+        if old.encode() not in html:
+            raise RuntimeError("brand: text to fix was not found: " + old)
+        html = html.replace(old.encode(), new.encode())
+    html = WEIGHT.sub(_clamp, html)
+    head, mark, tail = html.partition(b"</head>")
+    if not mark:
+        raise RuntimeError("brand: no </head>")
+    return head + style() + mark + tail
+
+def font(path):
+    """(bytes, content type) for /fonts/<name>, or None. The name is looked up, never joined from the request."""
+    name = path[len("/fonts/"):] if path.startswith("/fonts/") else ""
+    if name not in TYPES:
+        return None
+    with open(os.path.join(FONTS, name), "rb") as f:
+        return f.read(), TYPES[name]

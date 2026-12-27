@@ -1,0 +1,181 @@
+{
+ "res": {
+  "narrow en admincenter": {
+   "bad": {
+    "overlap": [
+     "sync x Backups in span.sy-nm>span.lbl and span.sy-nm>span.lbl",
+     "is x Synced in span.sy-nm>b and span.sy-nm>b",
+     "up x Synced in span.sy-nm>b and span.sy-nm>b",
+     "09:42 x Last in span.sy-nm>b and span.sy-nm>b",
+     "09:42 x at in span.sy-nm>b and span.sy-nm>b",
+     "02:00 x Private in span.sy-nm>b and span.sy-nm>b",
+     "memory x 4 in span.sy-nm>small and span.sy-nm>small",
+     "memory x providers in span.sy-nm>small and span.sy-nm>small",
+     "on x Every in span.sy-nm>small and span.sy-nm>small",
+     "minutes x Restic, in span.sy-nm>small and span.sy-nm>small",
+     "checked x Tailscale in span.sy-nm>small and span.sy-nm>small"
+    ]
+   },
+   "latin": 272,
+   "words": 42,
+   "cut": 2,
+   "screens": 14
+  },
+  "narrow en orgchart": {
+   "bad": {
+    "overlap": [
+     "sync x Backups in span.sy-nm>span.lbl and span.sy-nm>span.lbl",
+     "is x Synced in span.sy-nm>b and span.sy-nm>b",
+     "up x Synced in span.sy-nm>b and span.sy-nm>b",
+     "09:42 x Last in span.sy-nm>b and span.sy-nm>b",
+     "09:42 x at in span.sy-nm>b and span.sy-nm>b",
+     "02:00 x Private in span.sy-nm>b and span.sy-nm>b",
+     "memory x 4 in span.sy-nm>small and span.sy-nm>small",
+     "memory x providers in span.sy-nm>small and span.sy-nm>small",
+     "on x Every in span.sy-nm>small and span.sy-nm>small",
+     "minutes x Restic, in span.sy-nm>small and span.sy-nm>small",
+     "checked x Tailscale in span.sy-nm>small and span.sy-nm>small"
+    ]
+   },
+   "latin": 272,
+   "words": 45,
+   "cut": 2,
+   "screens": 14
+  },
+  "narrow ar admincenter": {
+   "bad": {
+    "overlap": [
+     "Keycloak x 09:42 in span.sy-nm>b and span.sy-nm>b",
+     "Synced x 02:00 in span.sy-nm>b and span.sy-nm>b",
+     "Last x network in span.sy-nm>b and span.sy-nm>b",
+     "38% x providers in span.sy-nm>small and span.sy-nm>small",
+     "38% x on in span.sy-nm>small and span.sy-nm>small",
+     "4 x minutes in span.sy-nm>small and span.sy-nm>small",
+     "providers x minutes in span.sy-nm>small and span.sy-nm>small",
+     "Every x checked in span.sy-nm>small and span.sy-nm>small",
+     "15 x checked in span.sy-nm>small and span.sy-nm>small"
+    ]
+   },
+   "latin": 262,
+   "words": 47,
+   "cut": 4,
+   "screens": 14
+  },
+  "narrow ar orgchart": {
+   "bad": {
+    "overlap": [
+     "Keycloak x 09:42 in span.sy-nm>b and span.sy-nm>b",
+     "Synced x 02:00 in span.sy-nm>b and span.sy-nm>b",
+     "Last x network in span.sy-nm>b and span.sy-nm>b",
+     "38% x providers in span.sy-nm>small and span.sy-nm>small",
+     "38% x on in span.sy-nm>small and span.sy-nm>small",
+     "4 x minutes in span.sy-nm>small and span.sy-nm>small",
+     "providers x minutes in span.sy-nm>small and span.sy-nm>small",
+     "Every x checked in span.sy-nm>small and span.sy-nm>small",
+     "15 x checked in span.sy-nm>small and span.sy-nm>small"
+    ]
+   },
+   "latin": 262,
+   "words": 46,
+   "cut": 4,
+   "screens": 14
+  },
+  "tiny en admincenter": {
+   "bad": {
+    "overlap": [
+     "sync x Backups in span.sy-nm>span.lbl and span.sy-nm>span.lbl",
+     "Keycloak x Synced in span.sy-nm>b and span.sy-nm>b",
+     "is x Synced in span.sy-nm>b and span.sy-nm>b",
+     "up x Synced in span.sy-nm>b and span.sy-nm>b",
+     "at x Last in span.sy-nm>b and span.sy-nm>b",
+     "09:42 x Last in span.sy-nm>b and span.sy-nm>b",
+     "09:42 x at in span.sy-nm>b and span.sy-nm>b",
+     "02:00 x Private in span.sy-nm>b and span.sy-nm>b",
+     "memory x 4 in span.sy-nm>small and span.sy-nm>small",
+     "memory x providers in span.sy-nm>small and span.sy-nm>small",
+     "61% x Every in span.sy-nm>small and span.sy-nm>small",
+     "providers x Every in span.sy-nm>small and span.sy-nm>small",
+     "on x Every in span.sy-nm>small and span.sy-nm>small",
+     "minutes x Restic, in span.sy-nm>small and span.sy-nm>small",
+     "checked x Tailscale in span.sy-nm>small and span.sy-nm>small"
+    ]
+   },
+   "latin": 272,
+   "words": 33,
+   "cut": 1,
+   "screens": 14
+  },
+  "tiny en orgchart": {
+   "bad": {
+    "overlap": [
+     "sync x Backups in span.sy-nm>span.lbl and span.sy-nm>span.lbl",
+     "Keycloak x Synced in span.sy-nm>b and span.sy-nm>b",
+     "is x Synced in span.sy-nm>b and span.sy-nm>b",
+     "up x Synced in span.sy-nm>b and span.sy-nm>b",
+     "at x Last in span.sy-nm>b and span.sy-nm>b",
+     "09:42 x Last in span.sy-nm>b and span.sy-nm>b",
+     "09:42 x at in span.sy-nm>b and span.sy-nm>b",
+     "02:00 x Private in span.sy-nm>b and span.sy-nm>b",
+     "memory x 4 in span.sy-nm>small and span.sy-nm>small",
+     "memory x providers in span.sy-nm>small and span.sy-nm>small",
+     "61% x Every in span.sy-nm>small and span.sy-nm>small",
+     "providers x Every in span.sy-nm>small and span.sy-nm>small",
+     "on x Every in span.sy-nm>small and span.sy-nm>small",
+     "minutes x Restic, in span.sy-nm>small and span.sy-nm>small",
+     "checked x Tailscale in span.sy-nm>small and span.sy-nm>small"
+    ]
+   },
+   "latin": 272,
+   "words": 32,
+   "cut": 3,
+   "screens": 14
+  },
+  "tiny ar admincenter": {
+   "bad": {
+    "overlap": [
+     "Sign-in x sync in span.sy-nm>span.lbl and span.sy-nm>span.lbl",
+     "Keycloak x 09:42 in span.sy-nm>b and span.sy-nm>b",
+     "Synced x 02:00 in span.sy-nm>b and span.sy-nm>b",
+     "Last x network in span.sy-nm>b and span.sy-nm>b",
+     "CPU x minutes in span.sy-nm>small and span.sy-nm>small",
+     "38% x providers in span.sy-nm>small and span.sy-nm>small",
+     "38% x on in span.sy-nm>small and span.sy-nm>small",
+     ", x on in span.sy-nm>small and span.sy-nm>small",
+     "memory x on in span.sy-nm>small and span.sy-nm>small",
+     "4 x minutes in span.sy-nm>small and span.sy-nm>small",
+     "providers x minutes in span.sy-nm>small and span.sy-nm>small",
+     "Every x checked in span.sy-nm>small and span.sy-nm>small",
+     "15 x checked in span.sy-nm>small and span.sy-nm>small"
+    ]
+   },
+   "latin": 262,
+   "words": 34,
+   "cut": 2,
+   "screens": 14
+  },
+  "tiny ar orgchart": {
+   "bad": {
+    "overlap": [
+     "Sign-in x sync in span.sy-nm>span.lbl and span.sy-nm>span.lbl",
+     "Keycloak x 09:42 in span.sy-nm>b and span.sy-nm>b",
+     "Synced x 02:00 in span.sy-nm>b and span.sy-nm>b",
+     "Last x network in span.sy-nm>b and span.sy-nm>b",
+     "CPU x minutes in span.sy-nm>small and span.sy-nm>small",
+     "38% x providers in span.sy-nm>small and span.sy-nm>small",
+     "38% x on in span.sy-nm>small and span.sy-nm>small",
+     ", x on in span.sy-nm>small and span.sy-nm>small",
+     "memory x on in span.sy-nm>small and span.sy-nm>small",
+     "4 x minutes in span.sy-nm>small and span.sy-nm>small",
+     "providers x minutes in span.sy-nm>small and span.sy-nm>small",
+     "Every x checked in span.sy-nm>small and span.sy-nm>small",
+     "15 x checked in span.sy-nm>small and span.sy-nm>small"
+    ]
+   },
+   "latin": 262,
+   "words": 33,
+   "cut": 7,
+   "screens": 14
+  }
+ },
+ "errs": []
+}

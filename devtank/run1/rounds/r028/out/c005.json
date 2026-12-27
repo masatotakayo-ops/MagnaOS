@@ -1,0 +1,50 @@
+{
+ "cell": "c005",
+ "round": 28,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Translate only AURORA's words: mark publisher text and code as not ours, count it apart, and keep server and Ledger English.",
+   "from": "E0135"
+  },
+  {
+   "line": "Walk the served screens to harvest and to check; put the unchanged base through the same check as the control.",
+   "from": "E0092"
+  },
+  {
+   "line": "A setup-built stack renames things (company, desktop); a translator keyed on sample words must be run there, not only on the sample.",
+   "from": "E0141"
+  },
+  {
+   "line": "Plant one break per guard; a plant that stays green shows a looser rule covering for the lost one.",
+   "from": "E0092"
+  },
+  {
+   "line": "Assert what must be absent (zero untranslated strings per screen), and print every exclusion that makes it zero.",
+   "from": "E0098"
+  }
+ ],
+ "read": [
+  "E0142",
+  "E0135",
+  "E0147"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Arabic is data beside one translator: remaining windows, 0 untranslated",
+   "statement": "On E0142, one added data file (1,479 entries, 201 patterns) plus two small edits gives 0 untranslated strings in the first view of this cell's windows, home, sign-in, gate, wizard, and five sample toasts, right to left, on a wizard-built live stack at 1280 by 800 and 360 by 740 (36 screens each, /setup 14 each; unchanged base on the local server: 1,753 and 1,801 left); store publisher text, source code, names, product names, and identifiers stay Latin. No screen overflows in Arabic that is clean in English (live: 4 against 7 wide, 28 against 29 phone, so phone overflow remains), and a renamed company broke lookups until the translator looked sentences up under the sample name. Limits: tabs inside windows were harvested but not re-checked, 366 of 385 generated toast sentences match, other cells' windows not covered, Arabic not reviewed by a native speaker, stand-in model, Mac not run; not a MASTER.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/w1bab/live_walk.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/w1bab && sh live.sh r28ref up && sh live.sh r28ref walk (live_up.txt, live_walk.txt; ends down -v; 'all' on a quiet machine). No Docker: python3 -B local.py tree $PWD/check.js (local_tree.txt); python3 -B local.py base $PWD/check.js (local_base.txt, control); python3 -B plants.py (plants.txt, 4 of 4 red); python3 -B toastcov.py; python3 -B local.py tree|base $PWD/tree/deploy/arabic_check.js (regress_*.txt, 126 pass and the same 4 fails on both)."
+   },
+   "builds_on": [
+    "E0142",
+    "E0135"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r028/w1bab/CHANGES.txt (arabic_windows.js wins nothing over existing words). Next: phone overflow in both languages, tab views, native review."
+}

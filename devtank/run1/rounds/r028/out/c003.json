@@ -1,0 +1,28 @@
+{
+ "cell": "c003",
+ "round": 28,
+ "role": "EXP",
+ "genome": [
+  {"line": "Run the final check on the unchanged base too, with the same files; a check written only on the fixed tree proves nothing.", "from": "E0120"},
+  {"line": "Look at screenshots before trusting a pass: an overlay gate and unscanned title bars made my first layout check blind.", "from": "E0087"},
+  {"line": "Walk every state, then soak: typed text, run stages, and toasts appear only with time.", "from": "E0138"},
+  {"line": "A display translator edits the DOM the page reads back: test each control that copies its own label into a parser.", "from": "E0138"},
+  {"line": "At high load split suites into parts under 300 s and give stack start its own limit; a stack not up is reported as not run.", "from": "E0127"}
+ ],
+ "read": ["E0142", "E0135", "E0145", "E0127", "E0138"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Workforce, Workers, Teach, Workflows, Evolve, safety settings read Arabic",
+   "statement": "On a copy of E0142, a 3-file change (about 1,000 Arabic entries plus sentence patterns, sample text included) leaves 0 untranslated strings and 0 overflow, overlap, or sideways scroll at 1280 by 800 and 360 px across 7 walks (Workforce, Workers with a soak, Teach, Workflows, Evolve, Settings AURORA page), while the unchanged base leaves 71 to 405 strings per window; live staging stack checks of Workforce, Workers, Teach, Evolve, and Settings pass (not all at both widths), and tests give 879 passed, 10 skipped. It fixes a bug any Arabic build of E0142 has: schedule suggestions copy the Arabic label into the parser and set nothing (0 of 4 on the check, 4 of 4 after). Limits: 48 identifiers stay Latin (addresses, model, file, and product ids, one person's name), product names stand inside Arabic sentences, Autonomy, Budgets, and Safety are taken to be the Settings AURORA page groups (Admin console Policies not covered), the chat bar under the windows is not covered, the windows still show mockup sample data, Arabic not reviewed by a native speaker, no MASTER.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/wb2a3/final_wide_a.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/wb2a3; no Docker, one command each: sh run.sh tree wide a ; sh run.sh tree wide b ; sh run.sh tree wide s ; same three with narrow; base: sh run.sh base wide a. Live: UPT=470 SURFS='wall aurora' VIEWS='wide narrow' sh live.sh <project> (ends with down -v). Change: change.diff, CHANGES.txt. Saved: final_*.txt, base_*.txt, live*.txt, suite_*.txt, out_tree/*.png"
+   },
+   "builds_on": ["E0142", "E0135"],
+   "challenges": []
+  }
+ ],
+ "note": "Slot job (Arabic for 8 windows) done; merger: apply bench/r028/wb2a3/change.diff (CHANGES.txt). Any other chip that copies its textContent into an input will break in Arabic; chat bar and Admin console still unchecked."
+}

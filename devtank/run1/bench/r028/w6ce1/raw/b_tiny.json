@@ -1,0 +1,2479 @@
+{
+ "res": {
+  "tiny en _desk": {
+   "bad": {
+    "controls": [
+     "button.wk-b[Plant] x button.srch[Search or ask⌘K] 18x26",
+     "button.ib[Time of day] x button.ib[Add a widget] 10x28",
+     "button.ib[3] x button.ib[Sound on] 10x28"
+    ]
+   },
+   "latin": 4,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en ask": {
+   "bad": {},
+   "latin": 34,
+   "words": 43,
+   "cut": 0,
+   "screens": 3
+  },
+  "tiny en store": {
+   "bad": {},
+   "latin": 191,
+   "words": 71,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en settings": {
+   "bad": {
+    "overlap": [
+     "workspace x workspace in span>span.st-scope.sc-workspace and div.st-legend>span"
+    ]
+   },
+   "latin": 607,
+   "words": 79,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en work": {
+   "bad": {},
+   "latin": 28,
+   "words": 18,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en decide": {
+   "bad": {},
+   "latin": 22,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en agents": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en evolve": {
+   "bad": {
+    "behind": [
+     "yield, by span in div.nc>div.q",
+     "and by span in div.nc>div.q",
+     "write by circle in div.nc>div.q",
+     "a by span in div.nc>div.q",
+     "note by button.cb-ic.cb-mic in div.nc>div.q",
+     "to by button.cb-ic.cb-mic in div.nc>div.q"
+    ]
+   },
+   "latin": 63,
+   "words": 76,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 44,
+   "cut": 11,
+   "screens": 14
+  },
+  "tiny en stage": {
+   "bad": {
+    "behind": [
+     "Sealed by button.cb-ic.cb-mic in div.xwfoot>span.lbl",
+     "run by button.cb-go in div.xwfoot>span.lbl"
+    ]
+   },
+   "latin": 59,
+   "words": 39,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en wall": {
+   "bad": {
+    "outside": [
+     "Supplier +24 in span.xwtn>b",
+     "Invoice +17 in span.xwtn>b",
+     "Match +12 in span.xwtn>b",
+     "Report +14 in span.xwtn>b",
+     "Returns +21 in span.xwtn>b",
+     "Desk +4 in span.xwtn>b",
+     "Delivery +24 in span.xwtn>b",
+     "Watch +12 in span.xwtn>b",
+     "Quality +17 in span.xwtn>b",
+     "Customer +33 in span.xwtn>b"
+    ],
+    "overlap": [
+     "68% x Match in span.xwtb>span.mono.xwtp and span.xwtn>b",
+     "85% x Report in span.xwtb>span.mono.xwtp and span.xwtn>b",
+     "35% x Watch in span.xwtb>span.mono.xwtp and span.xwtn>b"
+    ]
+   },
+   "latin": 707,
+   "words": 36,
+   "cut": 35,
+   "screens": 4
+  },
+  "tiny en flows": {
+   "bad": {
+    "covered": [
+     "Scheduled by button.btn.o.fl-teach in div>h2.h1",
+     "Tomorrow by button.wt-rh in div.fl-f>span.mono.fl-next"
+    ],
+    "overlap": [
+     "Scheduled x Show in div>h2.h1 and div.fl-top>button.btn.o.fl-teach",
+     "Scheduled x AURORA in div>h2.h1 and div.fl-top>button.btn.o.fl-teach",
+     "schedule x Today in div.fl-stats>span and div.fl-stats>span",
+     "Runs x Tomorrow in div.fl-f>button.wt-rh and div.fl-f>span.mono.fl-next",
+     "Tomorrow x Runs in div.fl-f>span.mono.fl-next and div.fl-f>button.wt-rh"
+    ],
+    "behind": [
+     "the by button.cs-go in div.fl-f>span.mono.fl-next"
+    ]
+   },
+   "latin": 100,
+   "words": 29,
+   "cut": 0,
+   "screens": 8
+  },
+  "tiny en aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en opcap": {
+   "bad": {
+    "outside": [
+     "AURORA +42 in div.op-row>span.op-badge.full",
+     "Function +10 in div.op-tr.op-th>span",
+     "Explain +12 in div.op-tr>span.op-fn",
+     "yield +7 in div.op-tr>span.op-fn",
+     "change +13 in div.op-tr>span.op-fn",
+     "Reads +5 in div.op-tr>span",
+     "only +33 in div.op-tr>span",
+     "Compare +24 in div.op-tr>span.op-fn",
+     "and +22 in div.op-tr>span.op-fn",
+     "cause +4 in div.op-tr>span.op-fn",
+     "Propose +18 in div.op-tr>span.op-fn",
+     "Changes, +24 in div.op-tr>span",
+     "can +48 in div.op-tr>span",
+     "undo +80 in div.op-tr>span",
+     "Stage +3 in div.op-tr>span.op-fn",
+     "a +13 in div.op-tr>span.op-fn",
+     "setpoint +17 in div.op-tr>span.op-fn",
+     "Watch +6 in div.op-tr>span.op-fn",
+     "Export +7 in div.op-tr>span.op-fn",
+     "analysis +17 in div.op-tr>span.op-fn",
+     "screen +13 in div.op-tr>span",
+     "Share +3 in div.op-tr>span.op-fn",
+     "Sends, +9 in div.op-tr>span",
+     "asks +39 in div.op-tr>span",
+     "first +64 in div.op-tr>span"
+    ],
+    "covered": [
+     "only by svg in div.op-tr>span",
+     "can by button.op-say in div.op-tr>span",
+     "undo by button.op-say in div.op-tr>span",
+     "asks by svg in div.op-tr>span",
+     "first by button.op-say in div.op-tr>span"
+    ],
+    "overlap": [
+     "“Propose x can in div.op-tr>button.op-say and div.op-tr>span",
+     "“Propose x undo in div.op-tr>button.op-say and div.op-tr>span",
+     "“Lower x can in div.op-tr>button.op-say and div.op-tr>span",
+     "“Lower x undo in div.op-tr>button.op-say and div.op-tr>span",
+     "“Send x first in div.op-tr>button.op-say and div.op-tr>span"
+    ],
+    "behind": [
+     "AURORA by button.cs-seg.cs-live in div.op-foot>span.lbl",
+     "once by button.cs-seg.cs-live in div.op-foot>span.lbl",
+     "Teach by button.cs-go in div.op-foot>button.btn.o"
+    ]
+   },
+   "latin": 52,
+   "words": 50,
+   "cut": 95,
+   "screens": 4
+  },
+  "tiny en learn": {
+   "bad": {
+    "behind": [
+     "API by button.cs-go in div.op-tst>span.op-via.api",
+     "“What by button.sd-osc in div.op-tst>span.op-q",
+     "caused by button.sd-osc in div.op-tst>span.op-q",
+     "AOI by button.cb-ic.cb-rec in div.op-tst>span.op-q",
+     "Its by button.cb-ic.cb-mic in div.op-tst>span.op-via.api"
+    ]
+   },
+   "latin": 28,
+   "words": 52,
+   "cut": 17,
+   "screens": 3
+  },
+  "tiny en projects": {
+   "bad": {},
+   "latin": 105,
+   "words": 26,
+   "cut": 0,
+   "screens": 6
+  },
+  "tiny en files": {
+   "bad": {
+    "outside": [
+     "line3-analytics +32 in nav.pj-crumb>span.pj-cc",
+     "line3-analytics +53 in nav.pj-crumb>span.pj-cc",
+     "Upload +43 in span.pj-ftb>button.pj-b",
+     "New +116 in span.pj-ftb>button.pj-b",
+     "folder +154 in span.pj-ftb>button.pj-b",
+     "Pick +95 in div.pj-pe>span",
+     "a +105 in div.pj-pe>span",
+     "file +128 in div.pj-pe>span",
+     "to +143 in div.pj-pe>span",
+     "see +169 in div.pj-pe>span",
+     "it +180 in div.pj-pe>span",
+     "here. +214 in div.pj-pe>span"
+    ]
+   },
+   "latin": 49,
+   "words": 15,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en sovconn": {
+   "bad": {},
+   "latin": 16,
+   "words": 50,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en engines": {
+   "bad": {
+    "overlap": [
+     "$25.94 x workspace. in div.pj-sum>span and div>p.sub",
+     "pool x $4.10 in div>span.lbl and div.pj-ech>span.pj-ecs.mono",
+     "$6.80 x pool in div.pj-ech>span.pj-ecs.mono and div>span.lbl",
+     "$10 x One in div.pj-ech>span.pj-ecs.mono and div>span.lbl",
+     "$2.35 x pool in div.pj-ech>span.pj-ecs.mono and div>span.lbl",
+     "14:00 x 100% in span.pill.a>span.mono and div.pj-acr.rest>span.mono.pj-acu",
+     "CLI x $1.20 in div>b and div.pj-ech>span.pj-ecs.mono"
+    ],
+    "behind": [
+     "an by button.cs-seg.cs-live in section.pj-ec.pj-sovc>p.pj-ecn",
+     "NVIDIA by span in section.pj-ec.pj-sovc>p.pj-ecn",
+     "in by button.cs-go in section.pj-ec.pj-sovc>p.pj-ecn"
+    ]
+   },
+   "latin": 74,
+   "words": 26,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny en passwords": {
+   "bad": {
+    "outside": [
+     "admin@fabline.local +70 in span.sy-nm>b",
+     "Today +6 in div.sy-tr.sx-pwr>span.mono.sy-dim",
+     "08:12 +6 in div.sy-tr.sx-pwr>span.mono.sy-dim",
+     "Hermes +6 in span.sy-chips>span.sy-chip",
+     "Agent +41 in span.sy-chips>span.sy-chip",
+     "Immich +3 in span.sy-chips>span.sy-chip",
+     "LiteLLM +6 in span.sy-chips>span.sy-chip",
+     "Paperless-ngx, +11 in span.sy-nm>b",
+     "Paperless-ngx +42 in span.sy-chips>span.sy-chip",
+     "Kuma, +30 in span.sy-nm>b",
+     "Kuma +36 in span.sy-chips>span.sy-chip",
+     "Vaultwarden, +26 in span.sy-nm>b",
+     "Vaultwarden +31 in span.sy-chips>span.sy-chip",
+     "Analyst +34 in span.sy-chips>span.sy-chip",
+     "Today +6 in div.sy-tr>span.mono.sy-dim",
+     "09:42 +6 in div.sy-tr>span.mono.sy-dim",
+     "equipment +10 in span.sy-nm>b",
+     "GEM +22 in span.sy-chips>span.sy-chip",
+     "Bridge +60 in span.sy-chips>span.sy-chip",
+     "09:40 +6 in div.sy-tr>span.mono.sy-dim",
+     "Supplier +8 in span.sy-chips>span.sy-chip",
+     "Risk +34 in span.sy-chips>span.sy-chip",
+     "Yesterday +36 in div.sy-tr>span.mono.sy-dim",
+     "17:05 +6 in div.sy-tr>span.mono.sy-dim",
+     "Handover, +7 in span.sy-nm>b",
+     "workspace +12 in span.sy-nm>b",
+     "Handover +44 in span.sy-chips>span.sy-chip",
+     "06:00 +6 in div.sy-tr>span.mono.sy-dim",
+     "Anthropic +4 in span.sy-nm>b",
+     "engine +41 in span.sy-chips>span.sy-chip",
+     "agents +42 in span.sy-chips>span.sy-chip",
+     "09:41 +6 in div.sy-tr>span.mono.sy-dim",
+     "engine +26 in span.sy-chips>span.sy-chip",
+     "agent +32 in span.sy-chips>span.sy-chip",
+     "08:57 +6 in div.sy-tr>span.mono.sy-dim",
+     "21:30 +6 in div.sy-tr>span.mono.sy-dim",
+     "Sovereign +18 in span.sy-chips>span.sy-chip",
+     "coding +58 in span.sy-chips>span.sy-chip",
+     "agent +92 in span.sy-chips>span.sy-chip",
+     "08:12 +6 in div.sy-tr>span.mono.sy-dim",
+     "Notification +26 in span.sy-chips>span.sy-chip",
+     "channels +78 in span.sy-chips>span.sy-chip",
+     "07:00 +6 in div.sy-tr>span.mono.sy-dim"
+    ],
+    "overlap": [
+     "Today x Agent in div.sy-tr.sx-pwr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Paperless-ngx in div.sy-tr.sx-pwr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Kuma in div.sy-tr.sx-pwr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Vaultwarden in div.sy-tr.sx-pwr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Analyst in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x GEM in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Bridge in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Yesterday x Risk in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Handover in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "engine x Today in span.sy-chips>span.sy-chip and div.sy-tr>span.mono.sy-dim",
+     "09:41 x agents in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "08:57 x agent in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Yesterday x engine in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Sovereign in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x coding in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Notification in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x channels in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip"
+    ],
+    "covered": [
+     "agent by path in span.sy-chips>span.sy-chip"
+    ],
+    "behind": [
+     "Reveal by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "shows by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "Every by button.cs-go in div.wc>p.sy-fine",
+     "to by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "the by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "Ledger. by button.cb-ic.cb-mic in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 89,
+   "words": 58,
+   "cut": 0,
+   "screens": 8
+  },
+  "tiny en updates": {
+   "bad": {
+    "outside": [
+     "Supplier +34 in span.sy-nm>b",
+     "Risk +8 in span.sy-nm>b",
+     "Version +25 in span.sy-nm>small",
+     "3.2.0 +11 in span.sy-nm>small",
+     "come +14 in span.sy-nm>small",
+     "The +4 in span.sy-nm>small",
+     "health +17 in span.sy-nm>small",
+     "check +17 in span.sy-nm>small",
+     "failed +13 in span.sy-nm>small",
+     "seconds, +34 in span.sy-nm>small",
+     "AURORA +32 in span.sy-nm>small",
+     "3.1.4 +8 in span.sy-nm>small",
+     "back +10 in span.sy-nm>small",
+     "itself. +13 in span.sy-nm>small",
+     "Nothing +27 in span.sy-nm>small",
+     "was +5 in span.sy-nm>small",
+     "lost. +6 in span.sy-nm>small",
+     "3.1.4 +29 in div.sy-tr>span.sy-ver.mono",
+     "3.2.0 +92 in div.sy-tr>span.sy-ver.mono",
+     "25 +8 in div.sy-tr>span.mono.sy-dim",
+     "Dec +15 in div.sy-tr>span.mono.sy-dim",
+     "02:14 +30 in div.sy-tr>span.mono.sy-dim",
+     "1.4.0 +6 in div.sy-tr>span.sy-ver.mono",
+     "1.5.0 +68 in div.sy-tr>span.sy-ver.mono",
+     "02:10 +9 in div.sy-tr>span.mono.sy-dim",
+     "3.8.1 +6 in div.sy-tr>span.sy-ver.mono",
+     "3.8.2 +68 in div.sy-tr>span.sy-ver.mono",
+     "02:00 +9 in div.sy-tr>span.mono.sy-dim"
+    ],
+    "overlap": [
+     "3.1.4 x Dec in div.sy-tr>span.sy-ver.mono and div.sy-tr>span.mono.sy-dim",
+     "3.2.0 x Rolled in div.sy-tr>span.sy-ver.mono and div.sy-tr>span",
+     "3.2.0 x back in div.sy-tr>span.sy-ver.mono and div.sy-tr>span",
+     "1.5.0 x Dec in div.sy-tr>span.sy-ver.mono and div.sy-tr>span.mono.sy-dim",
+     "1.5.0 x Updated in div.sy-tr>span.sy-ver.mono and div.sy-tr>span",
+     "3.8.2 x Dec in div.sy-tr>span.sy-ver.mono and div.sy-tr>span.mono.sy-dim",
+     "3.8.2 x Updated in div.sy-tr>span.sy-ver.mono and div.sy-tr>span"
+    ],
+    "behind": [
+     "version by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "that by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "back by button.cs-go in div.wc>p.sy-fine",
+     "its by input.cb-in in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 27,
+   "words": 46,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en backups": {
+   "bad": {
+    "outside": [
+     "Scheduled +17 in div.sy-leg>span",
+     "Manual +11 in div.sy-leg>span",
+     "Size +3 in div.sy-tr.sy-th>span",
+     "restic +35 in div.sy-nm>b",
+     "repository +64 in div.sy-nm>b",
+     "Copies +40 in div.sy-nm>small",
+     "start +26 in div.sy-nm>small",
+     "with +24 in div.sy-nm>small",
+     "the +18 in div.sy-nm>small",
+     "first +22 in div.sy-nm>small",
+     "scheduled +59 in div.sy-nm>small",
+     "snapshot. +56 in div.sy-nm>small",
+     "Empty +13 in div.sy-restic>span.mono.sy-dim"
+    ],
+    "overlap": [
+     "Empty x with in div.sy-restic>span.mono.sy-dim and div.sy-nm>small"
+    ],
+    "behind": [
+     "Remote by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "copy by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "are by button.cs-go in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 56,
+   "words": 62,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny en channels": {
+   "bad": {
+    "outside": [
+     "Push +31 in span.sy-nm>b",
+     "Installed +48 in span.sy-nm>small",
+     "app +21 in span.sy-nm>small",
+     "on +14 in span.sy-nm>small",
+     "this +21 in span.sy-nm>small",
+     "laptop +35 in span.sy-nm>small",
+     "Connected +84 in div.sy-chm>span",
+     "Send +4 in span.sy-upr>button.btn.o.sm",
+     "test +30 in span.sy-upr>button.btn.o.sm",
+     "Telegram +58 in span.sy-nm>b",
+     "Bot +19 in span.sy-nm>small",
+     "in +10 in span.sy-nm>small",
+     "a +7 in span.sy-nm>small",
+     "chat +25 in span.sy-nm>small",
+     "Not +29 in div.sy-chm>span",
+     "connected +93 in div.sy-chm>span",
+     "Connect +31 in span.sy-upr>button.btn.sm",
+     "Slack +34 in span.sy-nm>b",
+     "#plant-ops +48 in span.sy-nm>small",
+     "Disconnect +30 in span.sy-upr>button.btn.o.sm",
+     "#plant-ops +21 in span.sy-nm>small",
+     "Discord +48 in span.sy-nm>b",
+     "A +8 in span.sy-nm>small",
+     "channel +45 in span.sy-nm>small",
+     "webhook +52 in span.sy-nm>small",
+     "Webhook +59 in span.sy-nm>b",
+     "Any +22 in span.sy-nm>small",
+     "system +41 in span.sy-nm>small",
+     "that +22 in span.sy-nm>small",
+     "takes +31 in span.sy-nm>small",
+     "POST +32 in span.sy-nm>small",
+     "Telegram +12 in div.sy-grid>span.sy-gh",
+     "Discord +7 in div.sy-grid>span.sy-gh",
+     "Webhook +11 in div.sy-grid>span.sy-gh",
+     "Decisions +5 in div.sy-grid>span.sy-ge",
+     "need +3 in div.sy-grid>span.sy-ge",
+     "Morning +33 in div.sy-nm>b",
+     "yield +10 in div.sy-nm>b",
+     "brief, +13 in div.sy-nm>b",
+     "with +7 in div.sy-nm>b",
+     "2 +18 in div.sy-nm>b",
+     "files +7 in div.sy-nm>b",
+     "yield_line3.pdf +84 in div.sy-nm>small",
+     "spc_export.csv +77 in div.sy-nm>small",
+     ", +81 in div.sy-nm>small",
+     "sent +5 in div.sy-nm>small",
+     "Yield +9 in div.sy-nm>small",
+     "Analyst +23 in div.sy-nm>small",
+     "agent +13 in div.sy-nm>small"
+    ],
+    "covered": [
+     "Connected by button.btn.o.sm in div.sy-chm>span",
+     "yield_line3.pdf by button.btn.o.sm in div.sy-nm>small"
+    ],
+    "overlap": [
+     "Send x Connected in span.sy-upr>button.btn.o.sm and div.sy-chm>span",
+     "Push x Telegram in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Telegram x Slack in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Slack x Discord in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Discord x Webhook in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh"
+    ]
+   },
+   "latin": 42,
+   "words": 51,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en devices": {
+   "bad": {
+    "covered": [
+     "Devices by div.ph-status in div.sy-ht>h2.h1",
+     "The by span.mono in div.sy-ht>p.sub",
+     "desktop by div.ph-hi in div.sy-ht>p.sub",
+     "installs by div.ph-hi in div.sy-ht>p.sub",
+     "as by div.ph-body in div.sy-ht>p.sub",
+     "an by b in div.sy-ht>p.sub",
+     "app by div.ph-card in div.sy-ht>p.sub",
+     "on by span.ph-risk in div.sy-ht>p.sub",
+     "laptop, by b in div.sy-ht>p.sub",
+     "tablet, by b in div.sy-ht>p.sub",
+     "and by span in div.sy-ht>p.sub",
+     "phone, by div.ph-card in div.sy-ht>p.sub",
+     "with by button.ph-b.pri in div.sy-ht>p.sub",
+     "push by div.ph-card in div.sy-ht>p.sub",
+     "and by div.ph-sh in div.sy-ht>p.sub",
+     "offline. by div.ph-now in div.sy-ht>p.sub",
+     "Laptop by div.ph-job in span.sy-nm>b",
+     "Plant by b in span.sy-nm>small",
+     "office by span in span.sy-nm>small",
+     "This by b in div.sy-dcm>span.pill.b",
+     "device by b in div.sy-dcm>span.pill.b",
+     "Last by div.ph-job in div.sy-dcr>span.lbl",
+     "seen by div.ph-job in div.sy-dcr>span.lbl",
+     "Now by b in div.sy-dcr>span.lbl",
+     "Push by div.ph-job in span.sy-push>span.lbl",
+     "Install by div.ph-job in div.sy-dcr>button.op-link",
+     "app by b in div.sy-dcr>button.op-link",
+     "Tablet by div.ph-body in span.sy-nm>b",
+     "Line by input in span.sy-nm>small",
+     "3 by input in span.sy-nm>small",
+     "station by div.ph-scr in span.sy-nm>small",
+     "Online by input in div.sy-dcm>span.pill.g",
+     "Push by button.tg in span.sy-push>span.lbl",
+     "Install by button.tg in div.sy-dcr>button.op-link",
+     "app by button.tg in div.sy-dcr>button.op-link",
+     "same by button.tg in div.sy-devr>p.sy-cap",
+     "message by button.tg in div>span"
+    ],
+    "overlap": [
+     "14:19 x The in div.ph-status>span.mono and div.sy-ht>p.sub",
+     "desktop x Good in div.sy-ht>p.sub and div>b",
+     "need x an in div.ph-dh>b and div.sy-ht>p.sub",
+     "Low x on in div.ph-card>span.ph-risk and div.sy-ht>p.sub",
+     "Lower x laptop, in div.ph-card>b and div.sy-ht>p.sub",
+     "°C x tablet, in div.ph-card>b and div.sy-ht>p.sub",
+     "Brings x and in div.ph-card>span and div.sy-ht>p.sub",
+     "and x minutes. in div.sy-ht>p.sub and div.ph-card>span",
+     "and x Now in div.sy-ht>p.sub and div.ph-now>div.ph-sh",
+     "This x Supplier in div.sy-dcm>span.pill.b and div>b",
+     "device x risk in div.sy-dcm>span.pill.b and div>b",
+     "device x check in div.sy-dcm>span.pill.b and div>b",
+     "Plant x Supplier in span.sy-nm>small and div>b",
+     "office x Supplier in span.sy-nm>small and div>span",
+     "app x anomaly in div.sy-dcr>button.op-link and div>b",
+     "SPC x Now in div>b and div.sy-dcr>span.lbl",
+     "Now x Quality in div.sy-dcr>span.lbl and div>span",
+     "The x seen in div.sy-devr>p.sy-cap and div.sy-dcr>span.lbl",
+     "same x seen in div.sy-devr>p.sy-cap and div.sy-dcr>span.lbl",
+     "Messages x 09:12 in div.sy-devr>p.sy-cap and div.sy-dcr>span.lbl",
+     "Phone x Online in span.sy-nm>b and div.sy-dcm>span.pill.g",
+     "seen x Push in div.sy-dcr>span.lbl and span.sy-push>span.lbl",
+     "Plant x Desktops in span.sy-chips>span.sy-chip and div.sy-wsrow>span.lbl",
+     "device x Personal in div.sy-wsrow>span.lbl and span.sy-chips>span.sy-chip"
+    ],
+    "controls": [
+     "button.tg[Push on Tablet] x button.op-link[Install app] 34x24",
+     "button.tg[Push on Phone] x button.op-link[Install app] 34x24"
+    ],
+    "behind": [
+     "is by button.cs-seg.cs-live in div>span"
+    ]
+   },
+   "latin": 47,
+   "words": 78,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en people": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en groups": {
+   "bad": {},
+   "latin": 22,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en huddles": {
+   "bad": {},
+   "latin": 3,
+   "words": 7,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en artifacts": {
+   "bad": {},
+   "latin": 161,
+   "words": 40,
+   "cut": 4,
+   "screens": 14
+  },
+  "tiny en identity": {
+   "bad": {
+    "outside": [
+     "Admin +31 in div.sy-nm.adc-ht>b",
+     "center +31 in div.sy-nm.adc-ht>b",
+     "Fabline +27 in div.sy-nm.adc-ht>small",
+     "workspace +49 in div.sy-nm.adc-ht>small",
+     "Company +37 in header.adc-hd>span.adc-mode.c",
+     "Web +19 in span.adc-web>span.lbl",
+     "console +65 in span.adc-web>span.lbl",
+     "Open +26 in header.adc-hd>button.btn.o.sm",
+     "browser +32 in header.adc-hd>button.btn.o.sm"
+    ],
+    "behind": [
+     "Org by span in button.adc-ni>span"
+    ],
+    "overlap": [
+     "admin x Show in div.sy-sech>b and div.sy-sech>button.adc-link",
+     "Usage, x a in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "last x bar in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "for x 14 in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "the x days in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "People x 18 in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b"
+    ]
+   },
+   "latin": 272,
+   "words": 33,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny en integrations": {
+   "bad": {
+    "covered": [
+     "Connected by button.btn.o.sm in div.sy-tr>span"
+    ],
+    "overlap": [
+     "through x and in span.sy-nm>small and div.sy-tr>span.sy-dim",
+     "and x Entra in div.sy-tr>span.sy-dim and span.sy-nm>small",
+     "Gmail x mail in span.sy-nm>b and div.sy-tr>span.sy-dim",
+     "Google x summaries, in span.sy-nm>small and div.sy-tr>span.sy-dim",
+     "summaries, x Connected in div.sy-tr>span.sy-dim and div.sy-tr>span",
+     "Disconnect x Connected in div.sy-tr>span and div.sy-tr>span",
+     "Workspace x and in span.sy-nm>small and div.sy-tr>span.sy-dim",
+     "and x APIs in div.sy-tr>span.sy-dim and span.sy-nm>small",
+     "Rooms x Encryption in span>span.lbl and span>span.lbl",
+     "Encryption x Recordings in span>span.lbl and span>span.lbl"
+    ],
+    "behind": [
+     "evaluation by button.cs-go in div.en-cf>button.btn.o.sm"
+    ]
+   },
+   "latin": 79,
+   "words": 65,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny en orgchart": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +21 in header.adc-hd>button.btn.o.sm",
+     "browser +27 in header.adc-hd>button.btn.o.sm"
+    ],
+    "covered": [
+     "Server by span.adc-dot.g in span.sy-nm>span.lbl",
+     "console by button.btn.o.sm in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "People x Guests in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "1,688 x 23 in div.en-tile>b.mono and div.en-tile>b.mono",
+     "Desktops x Licences in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "Approve x Decline in span.adc-acts>button.btn.sm and span.adc-acts>button.btn.o.sm",
+     "admin x Show in div.sy-sech>b and div.sy-sech>button.adc-link",
+     "Usage, x a in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "the x days in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "Open x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "admin.fabline.example x Web in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "People x 18 in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "Person x Role in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Person x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Role x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Owner x MT in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x AM in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x KW in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x PR in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x HK in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x CW in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x NA in div.sy-tr>span and span.sy-who>span.en-av",
+     "Viewer x RI in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x TH in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x SL in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x DC in div.sy-tr>span and span.sy-who>span.en-av"
+    ]
+   },
+   "latin": 272,
+   "words": 45,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny en admin": {
+   "bad": {
+    "outside": [
+     "fabline.example +6 in span.tt>small",
+     "Admin +31 in div.sy-nm.adc-ht>b",
+     "center +31 in div.sy-nm.adc-ht>b",
+     "Fabline +27 in div.sy-nm.adc-ht>small",
+     "workspace +49 in div.sy-nm.adc-ht>small",
+     "Company +37 in header.adc-hd>span.adc-mode.c",
+     "Web +19 in span.adc-web>span.lbl",
+     "console +65 in span.adc-web>span.lbl",
+     "Open +26 in header.adc-hd>button.btn.o.sm",
+     "browser +32 in header.adc-hd>button.btn.o.sm"
+    ],
+    "covered": [
+     "console by button.btn.o.sm in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "Open x Web in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "Open x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "in x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "admin.fabline.example x Web in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "admin x Show in div.sy-sech>b and div.sy-sech>button.adc-link",
+     "Usage, x a in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "last x bar in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "for x 14 in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "the x days in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "People x 18 in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b"
+    ],
+    "behind": [
+     "Org by span in button.adc-ni>span"
+    ]
+   },
+   "latin": 272,
+   "words": 28,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny en compliance": {
+   "bad": {
+    "outside": [
+     "Admin +31 in div.sy-nm.adc-ht>b",
+     "center +31 in div.sy-nm.adc-ht>b",
+     "Fabline +27 in div.sy-nm.adc-ht>small",
+     "workspace +49 in div.sy-nm.adc-ht>small",
+     "Company +37 in header.adc-hd>span.adc-mode.c",
+     "Web +19 in span.adc-web>span.lbl",
+     "console +65 in span.adc-web>span.lbl",
+     "Open +26 in header.adc-hd>button.btn.o.sm",
+     "browser +32 in header.adc-hd>button.btn.o.sm"
+    ],
+    "covered": [
+     "console by button.btn.o.sm in span.adc-web>span.lbl"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "Open x Web in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "Open x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "in x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "admin.fabline.example x Web in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "admin x Show in div.sy-sech>b and div.sy-sech>button.adc-link",
+     "Usage, x a in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "last x bar in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "for x 14 in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "the x days in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "People x 18 in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b"
+    ],
+    "behind": [
+     "Org by span in button.adc-ni>span"
+    ]
+   },
+   "latin": 272,
+   "words": 30,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny en inbox": {
+   "bad": {},
+   "latin": 122,
+   "words": 106,
+   "cut": 284,
+   "screens": 7
+  },
+  "tiny en meetings": {
+   "bad": {},
+   "latin": 3,
+   "words": 7,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en calendar": {
+   "bad": {
+    "outside": [
+     "Calendar +37 in div.uc-lt>h2",
+     "25, +30 in div.uc-lt>span.mono.lbl",
+     "2026 +66 in div.uc-lt>span.mono.lbl",
+     "meeting +5 in div.uc-ctb>button.uc-b"
+    ],
+    "covered": [
+     "25, by button.uc-b in div.uc-lt>span.mono.lbl",
+     "2026 by button.uc-b in div.uc-lt>span.mono.lbl"
+    ],
+    "overlap": [
+     "Calendar x Dec in div.uc-lt>h2 and div.uc-lt>span.mono.lbl",
+     "New x 25, in div.uc-ctb>button.uc-b and div.uc-lt>span.mono.lbl",
+     "New x 2026 in div.uc-ctb>button.uc-b and div.uc-lt>span.mono.lbl",
+     "meeting x 2026 in div.uc-ctb>button.uc-b and div.uc-lt>span.mono.lbl"
+    ],
+    "behind": [
+     "17:00 by span in div.uc-gut>span.mono"
+    ]
+   },
+   "latin": 39,
+   "words": 53,
+   "cut": 37,
+   "screens": 2
+  },
+  "tiny en voice": {
+   "bad": {
+    "behind": [
+     "Local by button.cs-seg.cs-live in div.sd-vsec>p.sy-fine"
+    ]
+   },
+   "latin": 25,
+   "words": 64,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en deskagent": {
+   "bad": {
+    "behind": [
+     "Uses by button.cs-go in div.sd-try>span.lbl",
+     "Drive by button.cs-go in div.sd-try>span.lbl"
+    ]
+   },
+   "latin": 40,
+   "words": 80,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en setup": {
+   "bad": {
+    "outside": [
+     "Step +6 in div.wz2-top>span.lbl",
+     "Resume +40 in div.wz2-ft>button.wz2-later",
+     "later +18 in div.wz2-ft>button.wz2-later",
+     "Skip +27 in div.wz2-ft>button.btn.o",
+     "Start +112 in div.wz2-ft>button.btn.wz2-go"
+    ]
+   },
+   "latin": 41,
+   "words": 53,
+   "cut": 0,
+   "screens": 8
+  },
+  "tiny en vscode": {
+   "bad": {
+    "behind": [
+     "same by span in aside.wt-side>p.wt-foot",
+     "fix/zone5-profile by span in button>span.mono",
+     "In by span in footer.wt-stat>span",
+     "sync by span in footer.wt-stat>span",
+     "0 by button.cb-ic.cb-rec in span>span.mono",
+     "Container by button.cb-ic.cb-mic in footer.wt-stat>span.wt-cont"
+    ],
+    "outside": [
+     "src +18 in div.wt-crumb.mono>span",
+     "profile_model.py +93 in div.wt-crumb.mono>span.wt-cl",
+     "Problems +53 in div.wt-bpt>button",
+     "Output +38 in div.wt-bpt>button",
+     "Terminal +59 in div.wt-bpt>button",
+     "Ports +59 in div.wt-bpt>button",
+     "1 +27 in div.wt-bpt>button",
+     "fix/zone5-profile +55 in button>span.mono",
+     "sync +14 in footer.wt-stat>span",
+     "0 +4 in span>span.mono",
+     "line3-analytics +73 in span.wt-cont>span.mono"
+    ],
+    "broken": [
+     "Connected in div.wt-tl>div.wt-o.o-dim",
+     "Incus in div.wt-tl>div.wt-o.o-dim",
+     "system in div.wt-tl>div.wt-o.o-dim",
+     "container in div.wt-tl>div.wt-o.o-dim",
+     "with in div.wt-tl>div.wt-o.o-dim",
+     "Docker in div.wt-tl>div.wt-o.o-dim",
+     "Ubuntu in div.wt-tl>div.wt-o.o-dim",
+     "LTS, in div.wt-tl>div.wt-o.o-dim",
+     "cores, in div.wt-tl>div.wt-o.o-dim",
+     "memory, in div.wt-tl>div.wt-o.o-dim",
+     "only in div.wt-tl>div.wt-o.o-dim",
+     "project in div.wt-tl>div.wt-o.o-dim",
+     "Type in div.wt-tl>div.wt-o.o-dim",
+     "help in div.wt-tl>div.wt-o.o-dim",
+     "commands in div.wt-tl>div.wt-o.o-dim",
+     "that in div.wt-tl>div.wt-o.o-dim",
+     "work in div.wt-tl>div.wt-o.o-dim"
+    ],
+    "overlap": [
+     "Problems x Output in div.wt-bpt>button and div.wt-bpt>button"
+    ]
+   },
+   "latin": 69,
+   "words": 65,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en terminal": {
+   "bad": {
+    "outside": [
+     "mei@line3-analytics +23 in span.wt-tab1>span.mono",
+     "mei@line3-analytics +16 in span.wt-tab1>span.mono",
+     "Running +20 in div.wt-tah>span.pill.g",
+     "cores, +4 in div.wt-tah>span.lbl.mono"
+    ]
+   },
+   "latin": 10,
+   "words": 58,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny en mcp": {
+   "bad": {
+    "overlap": [
+     "filesystem x stdio in span.wt-mn>b and div.wt-mr>span.pill",
+     "filesystem x 11 in span.wt-mn>b and div.wt-mr>span.mono.wt-mt",
+     "http x mes-read in div.wt-mr>span.pill and span.wt-mn>b",
+     "postgres x stdio in span.wt-mn>b and div.wt-mr.off>span.pill",
+     "postgres x 4 in span.wt-mn>b and div.wt-mr.off>span.mono.wt-mt",
+     "playwright x stdio in span.wt-mn>b and div.wt-mr.off>span.pill",
+     "playwright x 21 in span.wt-mn>b and div.wt-mr.off>span.mono.wt-mt"
+    ],
+    "behind": [
+     "git by span in div.wt-rules>span.wt-rule.mono",
+     "diff by button.cs-seg.cs-live in div.wt-rules>span.wt-rule.mono"
+    ]
+   },
+   "latin": 56,
+   "words": 61,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny en convos": {
+   "bad": {
+    "outside": [
+     "on +11 in aside.wt-cvl>p.wt-cvn.lbl",
+     "08:31 +11 in span.wt-cvw>span.mono",
+     "Yesterday +11 in span.wt-cvw>span.mono",
+     "19 +11 in span.wt-cvw>span.mono",
+     "07:02 +11 in span.wt-cvw>span.mono",
+     "18 +11 in span.wt-cvw>span.mono",
+     "CC +73 in div.wt-cvh>span.wt-eav",
+     "Why +81 in div.wt-cvht>b",
+     "did +70 in div.wt-cvht>b",
+     "Line +78 in div.wt-cvht>b",
+     "3 +57 in div.wt-cvht>b",
+     "yield +83 in div.wt-cvht>b",
+     "drop +81 in div.wt-cvht>b",
+     "overnight? +125 in div.wt-cvht>b",
+     "Claude +88 in div.wt-cvht>span.lbl",
+     "Code +78 in div.wt-cvht>span.lbl",
+     "in +58 in div.wt-cvht>span.lbl",
+     "line3-analytics +91 in div.wt-cvht>span.lbl",
+     "line3-analytics +113 in div.wt-cvht>span.lbl",
+     ", +116 in div.wt-cvht>span.lbl",
+     "Today +84 in div.wt-cvht>span.lbl",
+     "08:31 +84 in div.wt-cvht>span.lbl",
+     "Markdown +97 in div.wt-cvx>button.btn.o.wt-sm",
+     "PDF +109 in div.wt-cvx>button.btn.o.wt-sm",
+     "Continue +155 in div.wt-cvx>button.btn.wt-sm",
+     "Restored +124 in section.wt-cvd>div.pill.g.wt-rpill",
+     "after +152 in section.wt-cvd>div.pill.g.wt-rpill",
+     "restart +190 in section.wt-cvd>div.pill.g.wt-rpill",
+     "20 +11 in span.wt-cvw>span.mono",
+     "08:02 +11 in span.wt-cvw>span.mono",
+     "17 +11 in span.wt-cvw>span.mono"
+    ],
+    "behind": [
+     "AG by button.cs-seg.cs-live in button.wt-cvi>span.wt-eav",
+     "Forecast by span in span.wt-cvt>b",
+     "spend-forecast by button.cb-ic.cb-rec in span.wt-cvt>span"
+    ]
+   },
+   "latin": 60,
+   "words": 110,
+   "cut": 5,
+   "screens": 2
+  },
+  "tiny en ledger": {
+   "bad": {
+    "behind": [
+     "admin.action by button.cs-seg.cs-live in div.row>span",
+     "aurora by button.cs-go in div.row>span.lbl"
+    ]
+   },
+   "latin": 23,
+   "words": 51,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en airgap": {
+   "bad": {
+    "outside": [
+     "unclassified +5 in div.ag-tr>span.ag-c",
+     "Downloaded, +12 in div.ag-tr>span.ag-c",
+     "Update +13 in div.ag-tr.ag-b>span.sy-chip",
+     "Verified +28 in div.ag-tr.ag-b>span",
+     "Models +14 in div.ag-tr.ag-b>span.sy-chip",
+     "Store +3 in div.ag-tr.ag-b>span.sy-chip",
+     "apps +32 in div.ag-tr.ag-b>span.sy-chip",
+     "14.6 +4 in div.ag-tr.ag-b>span.mono.sy-dim"
+    ],
+    "overlap": [
+     "mode x updates in div.wb>span.tt and div.ag-tr>b",
+     "12 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span",
+     "2 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span",
+     "14.6 x apps in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span.sy-chip"
+    ],
+    "behind": [
+     "one by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "is by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "signed, by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "before by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "it by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "is by button.cb-ic.cb-rec in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 44,
+   "words": 63,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny en admincenter": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +21 in header.adc-hd>button.btn.o.sm",
+     "browser +27 in header.adc-hd>button.btn.o.sm"
+    ],
+    "covered": [
+     "console by button.btn.o.sm in span.adc-web>span.lbl",
+     "Server by span.adc-dot.g in span.sy-nm>span.lbl"
+    ],
+    "overlap": [
+     "Open x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "admin.fabline.example x Web in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "People x Guests in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "1,688 x 23 in div.en-tile>b.mono and div.en-tile>b.mono",
+     "Desktops x Licences in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "Approve x Decline in span.adc-acts>button.btn.sm and span.adc-acts>button.btn.o.sm",
+     "admin x Show in div.sy-sech>b and div.sy-sech>button.adc-link",
+     "Usage, x a in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "the x days in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "People x 18 in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "Person x Role in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Person x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Role x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Owner x MT in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x AM in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x KW in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x PR in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x HK in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x CW in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x NA in div.sy-tr>span and span.sy-who>span.en-av",
+     "Viewer x RI in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x TH in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x SL in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x DC in div.sy-tr>span and span.sy-who>span.en-av"
+    ]
+   },
+   "latin": 272,
+   "words": 46,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny en sxapp": {
+   "bad": {
+    "outside": [
+     "2fauth.cell.tail3f2a.ts.net +37 in div.sx-abar>span.mono",
+     "network +8 in div.sx-abar>span.pill.g"
+    ],
+    "overlap": [
+     "2fauth.cell.tail3f2a.ts.net x Private in div.sx-abar>span.mono and div.sx-abar>span.pill.g"
+    ]
+   },
+   "latin": 5,
+   "words": 11,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en sxgate": {
+   "bad": {
+    "behind": [
+     "Values by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "are by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "agents by button.cs-go in div.sx-g>p.sx-fine",
+     "the by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "project by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "live by button.cs-go in div.sx-g>p.sx-fine",
+     "Passwords by button.sd-osc in div.sx-g>p.sx-fine",
+     "and by button.sd-osc in div.sx-g>p.sx-fine",
+     "Access. by button.sd-osc in div.sx-g>p.sx-fine"
+    ]
+   },
+   "latin": 58,
+   "words": 67,
+   "cut": 3,
+   "screens": 5
+  },
+  "tiny ar _desk": {
+   "bad": {
+    "outside": [
+     "EN +2 in div.r>button.ib"
+    ],
+    "controls": [
+     "button.wk-b[Plant] x button.srch[ابحث أو اسأل⌘K] 18x26",
+     "button.ib[وقت اليوم] x button.ib[إضافة أداة] 10x28",
+     "button.ib[3] x button.ib[الصوت يعمل] 10x28"
+    ]
+   },
+   "latin": 1,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar ask": {
+   "bad": {},
+   "latin": 4,
+   "words": 44,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar store": {
+   "bad": {},
+   "latin": 190,
+   "words": 72,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny ar settings": {
+   "bad": {},
+   "latin": 596,
+   "words": 79,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny ar work": {
+   "bad": {},
+   "latin": 1,
+   "words": 18,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar decide": {
+   "bad": {},
+   "latin": 1,
+   "words": 12,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar agents": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar evolve": {
+   "bad": {
+    "behind": [
+     "open by button.cs-go in div.nc>div.q",
+     "SPC by button.cs-go in div.nc>div.q",
+     "for by span in div.nc>div.q",
+     "yield, by svg in div.nc>div.q",
+     "and by span in div.nc>div.q",
+     "write by button.cb-ic.cb-rec in div.nc>div.q",
+     "a by span in div.nc>div.q",
+     "note by span in div.nc>div.q",
+     "to by svg in div.nc>div.q"
+    ]
+   },
+   "latin": 44,
+   "words": 77,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar widgets": {
+   "bad": {},
+   "latin": 238,
+   "words": 45,
+   "cut": 10,
+   "screens": 14
+  },
+  "tiny ar stage": {
+   "bad": {
+    "behind": [
+     "issue by input.cb-in in div.xwfoot>button.xwchip",
+     "Sealed by button.cb-go in div.xwfoot>span.lbl",
+     "run by button.cb-ic.cb-mic in div.xwfoot>span.lbl"
+    ]
+   },
+   "latin": 58,
+   "words": 39,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar wall": {
+   "bad": {
+    "outside": [
+     "Supplier +24 in span.xwtn>b",
+     "Invoice +17 in span.xwtn>b",
+     "Match +12 in span.xwtn>b",
+     "Report +14 in span.xwtn>b",
+     "Returns +21 in span.xwtn>b",
+     "Desk +4 in span.xwtn>b",
+     "Delivery +24 in span.xwtn>b",
+     "Watch +12 in span.xwtn>b",
+     "Quality +17 in span.xwtn>b",
+     "Customer +33 in span.xwtn>b"
+    ],
+    "behind": [
+     "Customer by span in span.xwtn>b",
+     "88% by button.cs-go in span.xwtb>span.mono.xwtp"
+    ]
+   },
+   "latin": 671,
+   "words": 36,
+   "cut": 35,
+   "screens": 4
+  },
+  "tiny ar flows": {
+   "bad": {
+    "overlap": [
+     "Last x Tomorrow in div.fl-f>span.mono.fl-last and div.fl-f>span.mono.fl-next",
+     "المجدولة x a in div>h2.h1 and div.fl-top>button.btn.o.fl-teach",
+     "المجدولة x task in div>h2.h1 and div.fl-top>button.btn.o.fl-teach",
+     "Last x Today in div.fl-f>span.mono.fl-last and div.fl-f>span.mono.fl-next"
+    ],
+    "covered": [
+     "المجدولة by svg in div>h2.h1"
+    ],
+    "behind": [
+     "Today by button.cs-go in div.fl-f>span.mono.fl-last",
+     "04:02 by span in div.fl-f>span.mono.fl-last"
+    ]
+   },
+   "latin": 80,
+   "words": 41,
+   "cut": 0,
+   "screens": 8
+  },
+  "tiny ar aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar opcap": {
+   "bad": {
+    "outside": [
+     "Fully +42 in div.op-row>span.op-badge.full",
+     "operable +14 in div.op-row>span.op-badge.full",
+     "Function +10 in div.op-tr.op-th>span",
+     "Explain +13 in div.op-tr>span.op-fn",
+     "a +13 in div.op-tr>span.op-fn",
+     "yield +2 in div.op-tr>span.op-fn",
+     "change +13 in div.op-tr>span.op-fn",
+     "Reads +5 in div.op-tr>span",
+     "only +33 in div.op-tr>span",
+     "Compare +24 in div.op-tr>span.op-fn",
+     "lines +24 in div.op-tr>span.op-fn",
+     "shifts +24 in div.op-tr>span.op-fn",
+     "Find +4 in div.op-tr>span.op-fn",
+     "the +4 in div.op-tr>span.op-fn",
+     "root +4 in div.op-tr>span.op-fn",
+     "cause +4 in div.op-tr>span.op-fn",
+     "Propose +18 in div.op-tr>span.op-fn",
+     "a +18 in div.op-tr>span.op-fn",
+     "fix +7 in div.op-tr>span.op-fn",
+     "Changes, +24 in div.op-tr>span",
+     "can +48 in div.op-tr>span",
+     "undo +80 in div.op-tr>span",
+     "Stage +17 in div.op-tr>span.op-fn",
+     "setpoint +17 in div.op-tr>span.op-fn",
+     "change +17 in div.op-tr>span.op-fn",
+     "Watch +6 in div.op-tr>span.op-fn",
+     "a +6 in div.op-tr>span.op-fn",
+     "after +6 in div.op-tr>span.op-fn",
+     "Export +17 in div.op-tr>span.op-fn",
+     "the +17 in div.op-tr>span.op-fn",
+     "analysis +17 in div.op-tr>span.op-fn",
+     "screen +13 in div.op-tr>span",
+     "Share +3 in div.op-tr>span.op-fn",
+     "with +3 in div.op-tr>span.op-fn",
+     "the +3 in div.op-tr>span.op-fn",
+     "shift +3 in div.op-tr>span.op-fn",
+     "lead +3 in div.op-tr>span.op-fn",
+     "Sends, +9 in div.op-tr>span",
+     "asks +39 in div.op-tr>span",
+     "first +64 in div.op-tr>span"
+    ],
+    "overlap": [
+     "Its x only in div.op-tr>span and div.op-tr>span",
+     "only x API in div.op-tr>span and div.op-tr>span",
+     "Its x Changes, in div.op-tr>span and div.op-tr>span",
+     "Its x can in div.op-tr>span and div.op-tr>span",
+     "Changes, x API in div.op-tr>span and div.op-tr>span",
+     "can x API in div.op-tr>span and div.op-tr>span",
+     "Propose x can in div.op-tr>span.op-fn and div.op-tr>span",
+     "Propose x undo in div.op-tr>span.op-fn and div.op-tr>span",
+     "setpoint x can in div.op-tr>span.op-fn and div.op-tr>span",
+     "setpoint x undo in div.op-tr>span.op-fn and div.op-tr>span",
+     "On x only in div.op-tr>span and div.op-tr>span",
+     "the x screen in div.op-tr>span.op-fn and div.op-tr>span",
+     "only x screen in div.op-tr>span and div.op-tr>span",
+     "Its x asks in div.op-tr>span and div.op-tr>span",
+     "the x first in div.op-tr>span.op-fn and div.op-tr>span",
+     "asks x API in div.op-tr>span and div.op-tr>span"
+    ],
+    "behind": [
+     "once by button.cs-go in div.op-foot>span.lbl",
+     "and by button.cs-seg.cs-live in div.op-foot>span.lbl",
+     "it by button.cs-seg.cs-live in div.op-foot>span.lbl",
+     "becomes by button.cs-seg.cs-live in div.op-foot>span.lbl",
+     "a by button.cb-ic.cb-rec in div.op-foot>span.lbl"
+    ]
+   },
+   "latin": 51,
+   "words": 50,
+   "cut": 105,
+   "screens": 4
+  },
+  "tiny ar learn": {
+   "bad": {
+    "behind": [
+     "“Compare by button.cb-ic.cb-rec in div.op-tst>span.op-q",
+     "Line by button.sd-osc in div.op-tst>span.op-q",
+     "2 by button.sd-osc in div.op-tst>span.op-q",
+     "and by button.sd-osc in div.op-tst>span.op-q",
+     "API by button.cb-ic.cb-mic in div.op-tst>span.op-via.api"
+    ]
+   },
+   "latin": 26,
+   "words": 53,
+   "cut": 17,
+   "screens": 3
+  },
+  "tiny ar projects": {
+   "bad": {},
+   "latin": 78,
+   "words": 26,
+   "cut": 3,
+   "screens": 6
+  },
+  "tiny ar files": {
+   "bad": {
+    "outside": [
+     "line3-analytics +32 in nav.pj-crumb>span.pj-cc",
+     "line3-analytics +53 in nav.pj-crumb>span.pj-cc",
+     "Upload +43 in span.pj-ftb>button.pj-b",
+     "New +154 in span.pj-ftb>button.pj-b",
+     "folder +124 in span.pj-ftb>button.pj-b",
+     "Pick +213 in div.pj-pe>span",
+     "a +184 in div.pj-pe>span",
+     "file +173 in div.pj-pe>span",
+     "to +151 in div.pj-pe>span",
+     "see +136 in div.pj-pe>span",
+     "it +110 in div.pj-pe>span",
+     "here. +99 in div.pj-pe>span"
+    ]
+   },
+   "latin": 30,
+   "words": 15,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar sovconn": {
+   "bad": {},
+   "latin": 15,
+   "words": 51,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar engines": {
+   "bad": {
+    "outside": [
+     "Engines +82 in div>h2.h1",
+     "and +39 in div>h2.h1",
+     "accounts +95 in div>h2.h1",
+     "Seven +40 in div>p.sub",
+     "engines. +55 in div>p.sub",
+     "Six +19 in div>p.sub",
+     "sign +27 in div>p.sub",
+     "in +11 in div>p.sub",
+     "with +27 in div>p.sub",
+     "your +29 in div>p.sub",
+     "own +27 in div>p.sub",
+     "subscriptions +87 in div>p.sub",
+     "and +24 in div>p.sub",
+     "keys, +34 in div>p.sub",
+     "the +20 in div>p.sub",
+     "seventh +51 in div>p.sub",
+     "is +11 in div>p.sub",
+     "model. +43 in div>p.sub",
+     "AURORA +56 in div>p.sub",
+     "itself +31 in div>p.sub",
+     "runs +28 in div>p.sub",
+     "Fabline +46 in div>p.sub",
+     "workspace. +75 in div>p.sub",
+     "workspace. +71 in div>p.sub",
+     "Claude +47 in div>b",
+     "Code +47 in div>b",
+     "Codex +43 in div>b",
+     "A +8 in div>span.lbl",
+     "pool +25 in div>span.lbl",
+     "of +12 in div>span.lbl",
+     "3 +7 in div>span.lbl",
+     "accounts +52 in div>span.lbl",
+     "of +18 in div.pj-ech>span.pj-ecs.mono",
+     "$25 +46 in div.pj-ech>span.pj-ecs.mono",
+     "Active +26 in div.pj-acr.active>span.pill.g",
+     "Ready +26 in div.pj-acr.ready>span.pill.b",
+     "2 +7 in div>span.lbl",
+     "$20 +46 in div.pj-ech>span.pj-ecs.mono",
+     "Gemini +47 in div>b",
+     "CLI +47 in div>b",
+     "$15 +46 in div.pj-ech>span.pj-ecs.mono",
+     "At +69 in div.pj-acr.rest>span.pill.a",
+     "its +55 in div.pj-acr.rest>span.pill.a",
+     "limit +40 in div.pj-acr.rest>span.pill.a",
+     "until +15 in div.pj-acr.rest>span.pill.a",
+     "14:00 +33 in span.pill.a>span.mono",
+     "pi +12 in div>b",
+     "One +23 in div>span.lbl",
+     "account +46 in div>span.lbl",
+     "$10 +30 in div.pj-ech>span.pj-ecs.mono",
+     "Antigravity +74 in div>b",
+     "CLI +74 in div>b",
+     "$10 +46 in div.pj-ech>span.pj-ecs.mono",
+     "Oh +21 in div>b",
+     "My +21 in div>b",
+     "Pi +21 in div>b",
+     "Your +24 in div>b",
+     "own +24 in div>b",
+     "model +24 in div>b",
+     "Sovereign +53 in b>span.pj-sov",
+     "sovereign, +41 in div>span.lbl",
+     "private, +25 in div>span.lbl",
+     "personal +32 in div>span.lbl",
+     "model, +21 in div>span.lbl",
+     "reached +29 in div>span.lbl",
+     "through +27 in div>span.lbl",
+     "endpoint +32 in div>span.lbl",
+     "you +3 in div>span.lbl",
+     "connect +28 in div>span.lbl"
+    ],
+    "overlap": [
+     "$25.94 x workspace. in div.pj-sum>span and div>p.sub",
+     "pool x of in div>span.lbl and div.pj-ech>span.pj-ecs.mono",
+     "pool x $20 in div>span.lbl and div.pj-ech>span.pj-ecs.mono",
+     "CX x $20 in div.pj-ech>span.pj-eav and div.pj-ech>span.pj-ecs.mono",
+     "CC x $25 in div.pj-ech>span.pj-eav and div.pj-ech>span.pj-ecs.mono",
+     "of x pool in div.pj-ech>span.pj-ecs.mono and div>span.lbl",
+     "$25 x pool in div.pj-ech>span.pj-ecs.mono and div>span.lbl",
+     "pi x One in div.pj-ech>span.pj-eav and div>span.lbl",
+     "$10 x One in div.pj-ech>span.pj-ecs.mono and div>span.lbl",
+     "GC x $15 in div.pj-ech>span.pj-eav and div.pj-ech>span.pj-ecs.mono",
+     "$15 x pool in div.pj-ech>span.pj-ecs.mono and div>span.lbl",
+     "CLI x $1.20 in div>b and div.pj-ech>span.pj-ecs.mono",
+     "AG x $10 in div.pj-ech>span.pj-eav and div.pj-ech>span.pj-ecs.mono",
+     "A x of in div>span.lbl and div.pj-ech>span.pj-ecs.mono",
+     "OM x $10 in div.pj-ech>span.pj-eav and div.pj-ech>span.pj-ecs.mono"
+    ],
+    "behind": [
+     "endpoint. by button.cs-go in section.pj-ec.pj-sovc>p.pj-ecn",
+     "key by span in section.pj-ec.pj-sovc>p.pj-ecn",
+     "stays by span in section.pj-ec.pj-sovc>p.pj-ecn",
+     "in by span in section.pj-ec.pj-sovc>p.pj-ecn"
+    ]
+   },
+   "latin": 73,
+   "words": 26,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny ar passwords": {
+   "bad": {
+    "outside": [
+     "Gitea, +70 in span.sy-nm>b",
+     "admin@fabline.local +70 in span.sy-nm>b",
+     "Today +6 in div.sy-tr.sx-pwr>span.mono.sy-dim",
+     "08:12 +6 in div.sy-tr.sx-pwr>span.mono.sy-dim",
+     "Hermes +41 in span.sy-chips>span.sy-chip",
+     "Immich, +70 in span.sy-nm>b",
+     "Immich +3 in span.sy-chips>span.sy-chip",
+     "LiteLLM +6 in span.sy-chips>span.sy-chip",
+     "Paperless-ngx, +11 in span.sy-nm>b",
+     "admin +11 in span.sy-nm>b",
+     "Paperless-ngx +42 in span.sy-chips>span.sy-chip",
+     "Plane, +70 in span.sy-nm>b",
+     "Uptime +70 in span.sy-nm>b",
+     "Kuma, +23 in span.sy-nm>b",
+     "Uptime +36 in span.sy-chips>span.sy-chip",
+     "Vaultwarden, +70 in span.sy-nm>b",
+     "Vaultwarden +31 in span.sy-chips>span.sy-chip",
+     "Yield +34 in span.sy-chips>span.sy-chip",
+     "Analyst +4 in span.sy-chips>span.sy-chip",
+     "Today +6 in div.sy-tr>span.mono.sy-dim",
+     "09:42 +6 in div.sy-tr>span.mono.sy-dim",
+     "SECS +10 in span.sy-nm>b",
+     "GEM +10 in span.sy-nm>b",
+     "Bridge, +10 in span.sy-nm>b",
+     "equipment +10 in span.sy-nm>b",
+     "key +10 in span.sy-nm>b",
+     "SECS +60 in span.sy-chips>span.sy-chip",
+     "GEM +27 in span.sy-chips>span.sy-chip",
+     "09:40 +6 in div.sy-tr>span.mono.sy-dim",
+     "Supplier +34 in span.sy-chips>span.sy-chip",
+     "Yesterday +36 in div.sy-tr>span.mono.sy-dim",
+     "17:05 +6 in div.sy-tr>span.mono.sy-dim",
+     "Shift +12 in span.sy-nm>b",
+     "Handover, +12 in span.sy-nm>b",
+     "workspace +12 in span.sy-nm>b",
+     "Shift +44 in span.sy-chips>span.sy-chip",
+     "Handover +16 in span.sy-chips>span.sy-chip",
+     "06:00 +6 in div.sy-tr>span.mono.sy-dim",
+     "login +12 in span.sy-nm>b",
+     "Anthropic +4 in span.sy-nm>b",
+     "API +4 in span.sy-nm>b",
+     "Claude +41 in span.sy-chips>span.sy-chip",
+     "Coding +42 in span.sy-chips>span.sy-chip",
+     "09:41 +6 in div.sy-tr>span.mono.sy-dim",
+     "GPT +26 in span.sy-chips>span.sy-chip",
+     "Codex +32 in span.sy-chips>span.sy-chip",
+     "08:57 +6 in div.sy-tr>span.mono.sy-dim",
+     "Gemini +41 in span.sy-chips>span.sy-chip",
+     "21:30 +6 in div.sy-tr>span.mono.sy-dim",
+     "Sovereign +92 in span.sy-chips>span.sy-chip",
+     "coding +34 in span.sy-chips>span.sy-chip",
+     "08:12 +6 in div.sy-tr>span.mono.sy-dim",
+     "Notification +78 in span.sy-chips>span.sy-chip",
+     "channels +12 in span.sy-chips>span.sy-chip",
+     "07:00 +6 in div.sy-tr>span.mono.sy-dim"
+    ],
+    "overlap": [
+     "Today x Hermes in div.sy-tr.sx-pwr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "admin@fabline.local x Today in span.sy-nm>b and div.sy-tr.sx-pwr>span.mono.sy-dim",
+     "Today x Paperless-ngx in div.sy-tr.sx-pwr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Uptime in div.sy-tr.sx-pwr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Vaultwarden in div.sy-tr.sx-pwr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Yield in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x SECS in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x GEM in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Yesterday x Supplier in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Yesterday x Risk in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Shift in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Handover in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Claude x Today in span.sy-chips>span.sy-chip and div.sy-tr>span.mono.sy-dim",
+     "09:41 x Coding in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "GPT x Today in span.sy-chips>span.sy-chip and div.sy-tr>span.mono.sy-dim",
+     "08:57 x Codex in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Yesterday x Gemini in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Yesterday x engine in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Sovereign in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x coding in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x Notification in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip",
+     "Today x channels in div.sy-tr>span.mono.sy-dim and span.sy-chips>span.sy-chip"
+    ],
+    "covered": [
+     "Sovereign by button.sy-ib in span.sy-chips>span.sy-chip"
+    ],
+    "behind": [
+     "value by button.cs-go in div.wc>p.sy-fine",
+     "for by button.cs-go in div.wc>p.sy-fine",
+     "10 by button.cs-go in div.wc>p.sy-fine",
+     "seconds. by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "Every by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "reveal by button.cb-ic.cb-mic in div.wc>p.sy-fine",
+     "and by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "copy by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "Ledger. by button.cb-ic.cb-mic in div.wc>p.sy-fine",
+     "Ledger. by input.cb-in in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 89,
+   "words": 59,
+   "cut": 0,
+   "screens": 8
+  },
+  "tiny ar updates": {
+   "bad": {
+    "outside": [
+     "Supplier +34 in span.sy-nm>b",
+     "Risk +34 in span.sy-nm>b",
+     "Version +25 in span.sy-nm>small",
+     "3.2.0 +11 in span.sy-nm>small",
+     "come +14 in span.sy-nm>small",
+     "The +4 in span.sy-nm>small",
+     "health +17 in span.sy-nm>small",
+     "check +17 in span.sy-nm>small",
+     "failed +13 in span.sy-nm>small",
+     "seconds, +34 in span.sy-nm>small",
+     "AURORA +32 in span.sy-nm>small",
+     "3.1.4 +8 in span.sy-nm>small",
+     "back +10 in span.sy-nm>small",
+     "itself. +13 in span.sy-nm>small",
+     "Nothing +27 in span.sy-nm>small",
+     "was +5 in span.sy-nm>small",
+     "lost. +6 in span.sy-nm>small",
+     "3.1.4 +29 in div.sy-tr>span.sy-ver.mono",
+     "3.2.0 +92 in div.sy-tr>span.sy-ver.mono",
+     "25 +8 in div.sy-tr>span.mono.sy-dim",
+     "Dec +15 in div.sy-tr>span.mono.sy-dim",
+     "02:14 +30 in div.sy-tr>span.mono.sy-dim",
+     "1.4.0 +6 in div.sy-tr>span.sy-ver.mono",
+     "1.5.0 +68 in div.sy-tr>span.sy-ver.mono",
+     "02:10 +9 in div.sy-tr>span.mono.sy-dim",
+     "3.8.1 +6 in div.sy-tr>span.sy-ver.mono",
+     "3.8.2 +68 in div.sy-tr>span.sy-ver.mono",
+     "02:00 +9 in div.sy-tr>span.mono.sy-dim"
+    ],
+    "overlap": [
+     "3.1.4 x Dec in div.sy-tr>span.sy-ver.mono and div.sy-tr>span.mono.sy-dim",
+     "3.1.4 x for in div.sy-tr>span.sy-ver.mono and span.sy-nm>small",
+     "for x 3.1.4 in span.sy-nm>small and div.sy-tr>span.sy-ver.mono",
+     "1.5.0 x Writer in div.sy-tr>span.sy-ver.mono and span.sy-nm>b",
+     "3.8.2 x system in div.sy-tr>span.sy-ver.mono and span.sy-nm>b"
+    ],
+    "behind": [
+     "its by button.cs-go in div.wc>p.sy-fine",
+     "health by button.cs-go in div.wc>p.sy-fine",
+     "check by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "goes by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "back by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "on by input.cb-in in div.wc>p.sy-fine",
+     "its by input.cb-in in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 27,
+   "words": 47,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar backups": {
+   "bad": {
+    "outside": [
+     "المجدولة +10 in div.sy-leg>span",
+     "Manual +9 in div.sy-leg>span",
+     "Size +3 in div.sy-tr.sy-th>span",
+     "restic +64 in div.sy-nm>b",
+     "repository +64 in div.sy-nm>b",
+     "Copies +40 in div.sy-nm>small",
+     "start +26 in div.sy-nm>small",
+     "with +24 in div.sy-nm>small",
+     "the +18 in div.sy-nm>small",
+     "first +22 in div.sy-nm>small",
+     "scheduled +59 in div.sy-nm>small",
+     "snapshot. +56 in div.sy-nm>small",
+     "Empty +13 in div.sy-restic>span.mono.sy-dim"
+    ],
+    "behind": [
+     "whole by button.cs-go in div.wc>p.sy-fine",
+     "system by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "restore by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "are by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "coming. by input.cb-in in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 54,
+   "words": 63,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny ar channels": {
+   "bad": {
+    "outside": [
+     "Push +31 in span.sy-nm>b",
+     "Installed +48 in span.sy-nm>small",
+     "app +21 in span.sy-nm>small",
+     "on +14 in span.sy-nm>small",
+     "this +21 in span.sy-nm>small",
+     "laptop +35 in span.sy-nm>small",
+     "Connected +71 in div.sy-chm>span",
+     "Send +30 in span.sy-upr>button.btn.o.sm",
+     "Telegram +58 in span.sy-nm>b",
+     "Bot +19 in span.sy-nm>small",
+     "in +10 in span.sy-nm>small",
+     "a +7 in span.sy-nm>small",
+     "chat +25 in span.sy-nm>small",
+     "Not +29 in div.sy-chm>span",
+     "connected +93 in div.sy-chm>span",
+     "Connect +31 in span.sy-upr>button.btn.sm",
+     "Slack +34 in span.sy-nm>b",
+     "#plant-ops +48 in span.sy-nm>small",
+     "Disconnect +30 in span.sy-upr>button.btn.o.sm",
+     "#plant-ops +21 in span.sy-nm>small",
+     "Discord +48 in span.sy-nm>b",
+     "A +8 in span.sy-nm>small",
+     "channel +45 in span.sy-nm>small",
+     "webhook +52 in span.sy-nm>small",
+     "Webhook +59 in span.sy-nm>b",
+     "Any +22 in span.sy-nm>small",
+     "system +41 in span.sy-nm>small",
+     "that +22 in span.sy-nm>small",
+     "takes +31 in span.sy-nm>small",
+     "POST +32 in span.sy-nm>small",
+     "Telegram +12 in div.sy-grid>span.sy-gh",
+     "Discord +7 in div.sy-grid>span.sy-gh",
+     "Webhook +11 in div.sy-grid>span.sy-gh",
+     "Decisions +5 in div.sy-grid>span.sy-ge",
+     "that +5 in div.sy-grid>span.sy-ge",
+     "you +5 in div.sy-grid>span.sy-ge",
+     "Morning +33 in div.sy-nm>b",
+     "yield +33 in div.sy-nm>b",
+     "brief, +33 in div.sy-nm>b",
+     "with +33 in div.sy-nm>b",
+     "2 +3 in div.sy-nm>b",
+     "files +33 in div.sy-nm>b",
+     "yield_line3.pdf +84 in div.sy-nm>small",
+     "spc_export.csv +77 in div.sy-nm>small",
+     ", +81 in div.sy-nm>small",
+     "sent +5 in div.sy-nm>small",
+     "Yield +9 in div.sy-nm>small",
+     "Analyst +23 in div.sy-nm>small",
+     "agent +13 in div.sy-nm>small"
+    ],
+    "overlap": [
+     "app x Connected in span.sy-nm>small and div.sy-chm>span",
+     "T x connected in div.sy-chm>span.sy-cico and div.sy-chm>span",
+     "Not x in in div.sy-chm>span and span.sy-nm>small",
+     "S x Connected in div.sy-chm>span.sy-cico and div.sy-chm>span",
+     "Connected x #plant-ops in div.sy-chm>span and span.sy-nm>small",
+     "A x Not in span.sy-nm>small and div.sy-chm>span",
+     "D x connected in div.sy-chm>span.sy-cico and div.sy-chm>span",
+     "Not x that in div.sy-chm>span and span.sy-nm>small",
+     "Push x Telegram in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Telegram x Slack in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Slack x Discord in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh",
+     "Discord x Webhook in div.sy-grid>span.sy-gh and div.sy-grid>span.sy-gh"
+    ],
+    "behind": [
+     "Analyst by span in div.sy-nm>small"
+    ]
+   },
+   "latin": 42,
+   "words": 52,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar devices": {
+   "bad": {
+    "covered": [
+     "Devices by div.ph-status in div.sy-ht>h2.h1",
+     "The by span.mono in div.sy-ht>p.sub",
+     "desktop by div.ph-hi in div.sy-ht>p.sub",
+     "installs by span.ph-logo in div.sy-ht>p.sub",
+     "as by div.ph-body in div.sy-ht>p.sub",
+     "an by b in div.sy-ht>p.sub",
+     "app by div.ph-card in div.sy-ht>p.sub",
+     "on by span.ph-risk in div.sy-ht>p.sub",
+     "laptop, by b in div.sy-ht>p.sub",
+     "tablet, by b in div.sy-ht>p.sub",
+     "and by span in div.sy-ht>p.sub",
+     "phone, by div.ph-card in div.sy-ht>p.sub",
+     "with by button.ph-b.pri in div.sy-ht>p.sub",
+     "push by div.ph-card in div.sy-ht>p.sub",
+     "and by div.ph-sh in div.sy-ht>p.sub",
+     "offline. by div.ph-now in div.sy-ht>p.sub",
+     "Laptop by div.ph-job in span.sy-nm>b",
+     "Plant by div.ph-body in span.sy-nm>small",
+     "office by div.ph-body in span.sy-nm>small",
+     "This by b in div.sy-dcm>span.pill.b",
+     "device by b in div.sy-dcm>span.pill.b",
+     "Install by div.ph-job in div.sy-dcr>button.op-link",
+     "app by div.ph-job in div.sy-dcr>button.op-link",
+     "Tablet by div.ph-body in span.sy-nm>b",
+     "Line by div.ph-scr in span.sy-nm>small",
+     "3 by input in span.sy-nm>small",
+     "station by div.ph in span.sy-nm>small",
+     "Online by input in div.sy-dcm>span.pill.g",
+     "Install by button.tg in div.sy-dcr>button.op-link",
+     "app by button.tg in div.sy-dcr>button.op-link",
+     "device. by button.tg in div.sy-devr>p.sy-cap"
+    ],
+    "overlap": [
+     "14:20 x The in div.ph-status>span.mono and div.sy-ht>p.sub",
+     "you x an in div.ph-dh>b and div.sy-ht>p.sub",
+     "risk x on in div.ph-card>span.ph-risk and div.sy-ht>p.sub",
+     "238 x laptop, in div.ph-card>b and div.sy-ht>p.sub",
+     "4 x and in div.ph-card>span and div.sy-ht>p.sub",
+     "and x الآن in div.sy-ht>p.sub and div.ph-now>div.ph-sh",
+     "seen x Push in div.sy-dcr>span.lbl and span.sy-push>span.lbl",
+     "Phone x Online in span.sy-nm>b and div.sy-dcm>span.pill.g"
+    ],
+    "controls": [
+     "button.tg[Push on Tablet] x button.op-link[Install app] 34x24",
+     "button.tg[Push on Phone] x button.op-link[Install app] 34x24"
+    ],
+    "behind": [
+     "is by span.cs-still in div>span"
+    ]
+   },
+   "latin": 43,
+   "words": 79,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar people": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar groups": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar huddles": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar artifacts": {
+   "bad": {},
+   "latin": 137,
+   "words": 42,
+   "cut": 4,
+   "screens": 14
+  },
+  "tiny ar identity": {
+   "bad": {
+    "outside": [
+     "Admin +31 in div.sy-nm.adc-ht>b",
+     "center +31 in div.sy-nm.adc-ht>b",
+     "Fabline +27 in div.sy-nm.adc-ht>small",
+     "workspace +49 in div.sy-nm.adc-ht>small",
+     "Company +37 in header.adc-hd>span.adc-mode.c",
+     "Web +19 in span.adc-web>span.lbl",
+     "console +65 in span.adc-web>span.lbl",
+     "Open +32 in header.adc-hd>button.btn.o.sm",
+     "browser +26 in header.adc-hd>button.btn.o.sm"
+    ],
+    "behind": [
+     "chart by button.cs-go in button.adc-ni>span"
+    ],
+    "overlap": [
+     "الأشخاص x Guests in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "Desktops x Licences in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "used x TB in div.en-tile>span.lbl and div.en-tile>b.mono",
+     "last x bar in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "for x 14 in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "the x days in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "People x 18 in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "at x shown in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "Person x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Role x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span"
+    ]
+   },
+   "latin": 262,
+   "words": 33,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny ar integrations": {
+   "bad": {
+    "outside": [
+     "Outlook +49 in span.sy-nm>b",
+     "Microsoft +54 in span.sy-nm>small",
+     "Graph, +38 in span.sy-nm>small",
+     "through +44 in span.sy-nm>small",
+     "Calendar, +17 in div.sy-tr>span.sy-dim",
+     "summaries, +29 in div.sy-tr>span.sy-dim",
+     "Connected +49 in div.sy-tr>span",
+     "Entra +30 in span.sy-nm>small",
+     "ID +12 in span.sy-nm>small",
+     "Gmail +35 in span.sy-nm>b",
+     "Google +41 in span.sy-nm>small",
+     "Workspace +64 in span.sy-nm>small",
+     "APIs +26 in span.sy-nm>small",
+     "AURORA +59 in div.sy-nm>b",
+     "meetings +59 in div.sy-nm>b",
+     "on +59 in div.sy-nm>b",
+     "LiveKit +59 in div.sy-nm>b",
+     "Self-hosted +24 in div.sy-nm>small",
+     "Self-hosted +35 in div.sy-nm>small",
+     "Private +53 in div.sy-nm>b",
+     "Discuss +53 in div.sy-nm>b",
+     "Optional +47 in div.sy-nm>small",
+     "engine +39 in div.sy-nm>small",
+     "for +16 in div.sy-nm>small",
+     "secure +39 in div.sy-nm>small",
+     "rooms +36 in div.sy-nm>small",
+     "Optional +18 in div.en-ch>span.pill",
+     "in +6 in div.sy-nm>small",
+     "the +14 in div.sy-nm>small",
+     "Fabline +37 in div.sy-nm>small",
+     "workspace +59 in div.sy-nm>small",
+     "Rooms +12 in span>span.lbl",
+     "Encryption +35 in span>span.lbl",
+     "Recordings +37 in span>span.lbl",
+     "Kept +2 in span>b",
+     "Open +22 in li>span.sy-dim.en-cst",
+     "Open +32 in li>span.sy-dim.en-cst",
+     "Open +24 in li>span.sy-dim.en-cst",
+     "Fabline +18 in span>b",
+     "workspace +42 in span>b",
+     "livekit.fabline.local +62 in div.en-cf>span.sy-dim",
+     "Open +25 in li>span.sy-dim.en-cst",
+     "Request +10 in div.en-cf>button.btn.o.sm",
+     "evaluation +10 in div.en-cf>button.btn.o.sm"
+    ],
+    "overlap": [
+     "Gmail x mail in span.sy-nm>b and div.sy-tr>span.sy-dim",
+     "Google x M in span.sy-nm>small and span.en-mk.k-gmail>b",
+     "Google x summaries, in span.sy-nm>small and div.sy-tr>span.sy-dim",
+     "summaries, x Connected in div.sy-tr>span.sy-dim and div.sy-tr>span",
+     "Rooms x Encryption in span>span.lbl and span>span.lbl",
+     "Encryption x Recordings in span>span.lbl and span>span.lbl"
+    ]
+   },
+   "latin": 79,
+   "words": 66,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny ar orgchart": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +27 in header.adc-hd>button.btn.o.sm",
+     "browser +21 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "Sign-in x Directory in span.sy-nm>span.lbl and span.sy-nm>span.lbl",
+     "الأشخاص x Guests in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "Company x console in header.adc-hd>span.adc-mode.c and span.adc-web>span.lbl",
+     "Desktops x Licences in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "Licences x Storage in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "used x TB in div.en-tile>span.lbl and div.en-tile>b.mono",
+     "موافقة x Decline in span.adc-acts>button.btn.sm and span.adc-acts>button.btn.o.sm",
+     "at x shown in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "Last x Status in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Person x active in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Role x Status in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Desktops x Status in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Status x active in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Owner x MT in div.sy-tr>span and span.sy-who>span.en-av",
+     "Active x MT in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x AM in div.sy-tr>span and span.sy-who>span.en-av",
+     "Active x AM in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x KW in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:31 x KW in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x KW in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x PR in div.sy-tr>span and span.sy-who>span.en-av",
+     "08:55 x PR in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x PR in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x HK in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:40 x HK in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x HK in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x CW in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:12 x CW in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x CW in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x NA in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:38 x NA in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x NA in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:05 x RI in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x RI in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x TH in div.sy-tr>span and span.sy-who>span.en-av",
+     "06:02 x TH in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x TH in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x SL in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:44 x SL in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x SL in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x DC in div.sy-tr>span and span.sy-who>span.en-av",
+     "Never x DC in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Invited x DC in div.sy-tr>span and span.sy-who>span.en-av"
+    ]
+   },
+   "latin": 262,
+   "words": 47,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny ar admin": {
+   "bad": {
+    "outside": [
+     "fabline.example +6 in span.tt>small",
+     "Admin +31 in div.sy-nm.adc-ht>b",
+     "center +31 in div.sy-nm.adc-ht>b",
+     "Fabline +27 in div.sy-nm.adc-ht>small",
+     "workspace +49 in div.sy-nm.adc-ht>small",
+     "Company +37 in header.adc-hd>span.adc-mode.c",
+     "Web +19 in span.adc-web>span.lbl",
+     "console +65 in span.adc-web>span.lbl",
+     "Open +32 in header.adc-hd>button.btn.o.sm",
+     "browser +26 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "center x console in div.sy-nm.adc-ht>b and span.adc-web>span.lbl",
+     "Company x console in header.adc-hd>span.adc-mode.c and span.adc-web>span.lbl",
+     "الأشخاص x Guests in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "Desktops x Licences in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "used x TB in div.en-tile>span.lbl and div.en-tile>b.mono",
+     "last x bar in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "for x 14 in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "the x days in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "People x 18 in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "at x shown in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "Person x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Role x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span"
+    ],
+    "behind": [
+     "chart by button.cs-go in button.adc-ni>span"
+    ]
+   },
+   "latin": 262,
+   "words": 28,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny ar compliance": {
+   "bad": {
+    "outside": [
+     "Admin +31 in div.sy-nm.adc-ht>b",
+     "center +31 in div.sy-nm.adc-ht>b",
+     "Fabline +27 in div.sy-nm.adc-ht>small",
+     "workspace +49 in div.sy-nm.adc-ht>small",
+     "Company +37 in header.adc-hd>span.adc-mode.c",
+     "Web +19 in span.adc-web>span.lbl",
+     "console +65 in span.adc-web>span.lbl",
+     "Open +32 in header.adc-hd>button.btn.o.sm",
+     "browser +26 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "center x console in div.sy-nm.adc-ht>b and span.adc-web>span.lbl",
+     "Company x console in header.adc-hd>span.adc-mode.c and span.adc-web>span.lbl",
+     "الأشخاص x Guests in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "Desktops x Licences in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "used x TB in div.en-tile>span.lbl and div.en-tile>b.mono",
+     "last x bar in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "for x 14 in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "the x days in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "People x 18 in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "at x shown in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "Person x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Role x Desktops in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span"
+    ],
+    "behind": [
+     "chart by button.cs-go in button.adc-ni>span"
+    ]
+   },
+   "latin": 262,
+   "words": 30,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny ar inbox": {
+   "bad": {
+    "behind": [
+     "confirmed by button.cs-go in span.uc-rt>span.uc-r3"
+    ]
+   },
+   "latin": 98,
+   "words": 109,
+   "cut": 284,
+   "screens": 7
+  },
+  "tiny ar meetings": {
+   "bad": {},
+   "latin": 1,
+   "words": 7,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar calendar": {
+   "bad": {
+    "outside": [
+     "التقويم +31 in div.uc-lt>h2",
+     "25, +28 in div.uc-lt>span.mono.lbl",
+     "2026 +64 in div.uc-lt>span.mono.lbl",
+     "New +4 in div.uc-ctb>button.uc-b"
+    ],
+    "overlap": [
+     "التقويم x to in div.uc-lt>h2 and div.uc-lt>span.mono.lbl",
+     "التقويم x 25, in div.uc-lt>h2 and div.uc-lt>span.mono.lbl",
+     "التقويم x 2026 in div.uc-lt>h2 and div.uc-lt>span.mono.lbl",
+     "review x Z in button.uc-ev.s-outlook>span.uc-evt and span.uc-evb>span.uc-bd",
+     "Metals x T in button.uc-ev.s-outlook>span.uc-evt and span.uc-evb>span.uc-bd",
+     "review x T in button.uc-ev.s-outlook.past>span.uc-evt and span.uc-evb>span.uc-bd",
+     "walkthrough x W in button.uc-ev.s-outlook.sm>span.uc-evt and span.uc-evb>span.uc-bd"
+    ],
+    "behind": [
+     "17:00 by button.cs-seg.cs-live in div.uc-gut>span.mono"
+    ]
+   },
+   "latin": 37,
+   "words": 56,
+   "cut": 34,
+   "screens": 2
+  },
+  "tiny ar voice": {
+   "bad": {
+    "behind": [
+     "small by span in div.sd-vsec>p.sy-fine",
+     "in by span in div.sd-vsec>p.sy-fine",
+     "the by button.cs-seg.cs-live in div.sd-vsec>p.sy-fine"
+    ]
+   },
+   "latin": 25,
+   "words": 66,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 81,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny ar setup": {
+   "bad": {
+    "outside": [
+     "Step +6 in div.wz2-top>span.lbl",
+     "Resume +40 in div.wz2-ft>button.wz2-later",
+     "later +18 in div.wz2-ft>button.wz2-later",
+     "Skip +27 in div.wz2-ft>button.btn.o",
+     "Start +112 in div.wz2-ft>button.btn.wz2-go"
+    ],
+    "behind": [
+     "finish by input.cb-in in button.wz2-ri>span.wz2-rn"
+    ],
+    "overlap": [
+     "Glowing x Landmarks in span.wz2-ct>span and span.wz2-ct>span"
+    ]
+   },
+   "latin": 40,
+   "words": 53,
+   "cut": 0,
+   "screens": 8
+  },
+  "tiny ar vscode": {
+   "bad": {
+    "behind": [
+     "same by span in aside.wt-side>p.wt-foot",
+     "files. by button.cs-go in aside.wt-side>p.wt-foot",
+     "files. by span in aside.wt-side>p.wt-foot",
+     "In by span in footer.wt-stat>span",
+     "sync by span in footer.wt-stat>span",
+     "0 by button.sd-osc in span>span.mono",
+     "Container by svg in footer.wt-stat>span.wt-cont",
+     "line3-analytics by path in span.wt-cont>span.mono"
+    ],
+    "outside": [
+     "src +18 in div.wt-crumb.mono>span",
+     "profile_model.py +93 in div.wt-crumb.mono>span.wt-cl",
+     "Problems +53 in div.wt-bpt>button",
+     "Output +38 in div.wt-bpt>button",
+     "Terminal +59 in div.wt-bpt>button",
+     "Ports +59 in div.wt-bpt>button",
+     "1 +27 in div.wt-bpt>button",
+     "fix/zone5-profile +55 in button>span.mono",
+     "In +14 in footer.wt-stat>span",
+     "0 +4 in span>span.mono",
+     "line3-analytics +73 in span.wt-cont>span.mono"
+    ],
+    "broken": [
+     "Connected in div.wt-tl>div.wt-o.o-dim",
+     "Incus in div.wt-tl>div.wt-o.o-dim",
+     "system in div.wt-tl>div.wt-o.o-dim",
+     "container in div.wt-tl>div.wt-o.o-dim",
+     "with in div.wt-tl>div.wt-o.o-dim",
+     "Docker in div.wt-tl>div.wt-o.o-dim",
+     "Ubuntu in div.wt-tl>div.wt-o.o-dim",
+     "LTS, in div.wt-tl>div.wt-o.o-dim",
+     "cores, in div.wt-tl>div.wt-o.o-dim",
+     "memory, in div.wt-tl>div.wt-o.o-dim",
+     "only in div.wt-tl>div.wt-o.o-dim",
+     "project in div.wt-tl>div.wt-o.o-dim",
+     "Type in div.wt-tl>div.wt-o.o-dim",
+     "help in div.wt-tl>div.wt-o.o-dim",
+     "commands in div.wt-tl>div.wt-o.o-dim",
+     "that in div.wt-tl>div.wt-o.o-dim",
+     "work in div.wt-tl>div.wt-o.o-dim"
+    ],
+    "overlap": [
+     "src x profile_model.py in div.wt-crumb.mono>span and div.wt-crumb.mono>span.wt-cl",
+     "Problems x Output in div.wt-bpt>button and div.wt-bpt>button"
+    ]
+   },
+   "latin": 69,
+   "words": 62,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar terminal": {
+   "bad": {
+    "outside": [
+     "mei@line3-analytics +23 in span.wt-tab1>span.mono",
+     "mei@line3-analytics +16 in span.wt-tab1>span.mono",
+     "التنفيذ +22 in div.wt-tah>span.pill.g",
+     "cores, +4 in div.wt-tah>span.lbl.mono"
+    ]
+   },
+   "latin": 9,
+   "words": 62,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar mcp": {
+   "bad": {
+    "overlap": [
+     "stdio x tools in div.wt-mr>span.pill and div.wt-mr>span.mono.wt-mt",
+     "http x tools in div.wt-mr>span.pill and div.wt-mr>span.mono.wt-mt",
+     "stdio x tools in div.wt-mr.off>span.pill and div.wt-mr.off>span.mono.wt-mt"
+    ],
+    "behind": [
+     "diff by span in div.wt-rules>span.wt-rule.mono"
+    ]
+   },
+   "latin": 55,
+   "words": 62,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny ar convos": {
+   "bad": {
+    "outside": [
+     "conversations, +12 in aside.wt-cvl>p.wt-cvn.lbl",
+     "Today +12 in span.wt-cvw>span.mono",
+     "Yesterday +12 in span.wt-cvw>span.mono",
+     "Dec +12 in span.wt-cvw>span.mono",
+     "CC +73 in div.wt-cvh>span.wt-eav",
+     "Why +48 in div.wt-cvht>b",
+     "did +48 in div.wt-cvht>b",
+     "Line +48 in div.wt-cvht>b",
+     "3 +48 in div.wt-cvht>b",
+     "yield +48 in div.wt-cvht>b",
+     "drop +48 in div.wt-cvht>b",
+     "overnight? +77 in div.wt-cvht>b",
+     "Claude +48 in div.wt-cvht>span.lbl",
+     "Code +48 in div.wt-cvht>span.lbl",
+     "in +48 in div.wt-cvht>span.lbl",
+     "line3-analytics +48 in div.wt-cvht>span.lbl",
+     "line3-analytics +65 in div.wt-cvht>span.lbl",
+     ", +68 in div.wt-cvht>span.lbl",
+     "Today +48 in div.wt-cvht>span.lbl",
+     "08:31 +48 in div.wt-cvht>span.lbl",
+     "Markdown +97 in div.wt-cvx>button.btn.o.wt-sm",
+     "PDF +109 in div.wt-cvx>button.btn.o.wt-sm",
+     "Continue +155 in div.wt-cvx>button.btn.wt-sm",
+     "Restored +190 in section.wt-cvd>div.pill.g.wt-rpill",
+     "after +139 in section.wt-cvd>div.pill.g.wt-rpill",
+     "restart +111 in section.wt-cvd>div.pill.g.wt-rpill"
+    ],
+    "behind": [
+     "AG by button.cs-seg.cs-live in button.wt-cvi>span.wt-eav",
+     "spend by button.cs-go in span.wt-cvt>b",
+     "for by button.cs-go in span.wt-cvt>b",
+     "3 by span in span.wt-cvt>b",
+     "Antigravity by button.cb-ic.cb-mic in span.wt-cvt>span",
+     "CLI by button.cb-ic.cb-rec in span.wt-cvt>span"
+    ]
+   },
+   "latin": 59,
+   "words": 113,
+   "cut": 5,
+   "screens": 2
+  },
+  "tiny ar ledger": {
+   "bad": {
+    "behind": [
+     "إجراء by button.cs-seg.cs-live in div.row>span",
+     "إداري by button.cs-go in div.row>span",
+     "بديل by button.cs-seg.cs-live in div.row>span",
+     "مؤقت by button.cs-seg.cs-live in div.row>span"
+    ]
+   },
+   "latin": 1,
+   "words": 57,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar airgap": {
+   "bad": {
+    "outside": [
+     "unclassified +5 in div.ag-tr>span.ag-c",
+     "Downloaded, +12 in div.ag-tr>span.ag-c",
+     "Update +13 in div.ag-tr.ag-b>span.sy-chip",
+     "Verified +28 in div.ag-tr.ag-b>span",
+     "Models +14 in div.ag-tr.ag-b>span.sy-chip",
+     "Store +32 in div.ag-tr.ag-b>span.sy-chip",
+     "14.6 +4 in div.ag-tr.ag-b>span.mono.sy-dim"
+    ],
+    "overlap": [
+     "mode x updates in div.wb>span.tt and div.ag-tr>b",
+     "2.1 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span",
+     "188 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span",
+     "14.6 x Verified in div.ag-tr.ag-b>span.mono.sy-dim and div.ag-tr.ag-b>span",
+     "Verified x Store in div.ag-tr.ag-b>span and div.ag-tr.ag-b>span.sy-chip"
+    ],
+    "behind": [
+     "and by button.cs-go in div.wc>p.sy-fine",
+     "every by button.cs-go in div.wc>p.sy-fine",
+     "file by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "is by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "checked by button.cs-seg.cs-live in div.wc>p.sy-fine",
+     "its by button.cb-ic.cb-rec in div.wc>p.sy-fine",
+     "it by input.cb-in in div.wc>p.sy-fine",
+     "is by input.cb-in in div.wc>p.sy-fine",
+     "used. by button.cb-ic.cb-mic in div.wc>p.sy-fine"
+    ]
+   },
+   "latin": 44,
+   "words": 64,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar admincenter": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +27 in header.adc-hd>button.btn.o.sm",
+     "browser +21 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "Company x console in header.adc-hd>span.adc-mode.c and span.adc-web>span.lbl",
+     "Sign-in x Directory in span.sy-nm>span.lbl and span.sy-nm>span.lbl",
+     "الأشخاص x Guests in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "Desktops x Licences in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "Licences x Storage in div.en-tile>span.lbl and div.en-tile>span.lbl",
+     "used x TB in div.en-tile>span.lbl and div.en-tile>b.mono",
+     "موافقة x Decline in span.adc-acts>button.btn.sm and span.adc-acts>button.btn.o.sm",
+     "at x shown in div.sy-sech>b and div.sy-sech>span.sy-dim",
+     "1,688 x glance in div.sy-sech>span.sy-dim and div.sy-sech>b",
+     "Last x Status in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Person x active in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Role x Status in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Desktops x Status in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Status x active in div.sy-tr.sy-th>span and div.sy-tr.sy-th>span",
+     "Owner x MT in div.sy-tr>span and span.sy-who>span.en-av",
+     "Active x MT in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x AM in div.sy-tr>span and span.sy-who>span.en-av",
+     "Active x AM in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x KW in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:31 x KW in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x KW in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x PR in div.sy-tr>span and span.sy-who>span.en-av",
+     "08:55 x PR in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x PR in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x HK in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:40 x HK in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x HK in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x CW in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:12 x CW in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x CW in div.sy-tr>span and span.sy-who>span.en-av",
+     "Admin x NA in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:38 x NA in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x NA in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:05 x RI in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x RI in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x TH in div.sy-tr>span and span.sy-who>span.en-av",
+     "06:02 x TH in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x TH in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x SL in div.sy-tr>span and span.sy-who>span.en-av",
+     "09:44 x SL in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Active x SL in div.sy-tr>span and span.sy-who>span.en-av",
+     "Member x DC in div.sy-tr>span and span.sy-who>span.en-av",
+     "Never x DC in div.sy-tr>span.mono.sy-dim and span.sy-who>span.en-av",
+     "Invited x DC in div.sy-tr>span and span.sy-who>span.en-av"
+    ]
+   },
+   "latin": 262,
+   "words": 48,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny ar sxapp": {
+   "bad": {
+    "outside": [
+     "2fauth.cell.tail3f2a.ts.net +37 in div.sx-abar>span.mono",
+     "Private +8 in div.sx-abar>span.pill.g"
+    ]
+   },
+   "latin": 5,
+   "words": 12,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar sxgate": {
+   "bad": {
+    "behind": [
+     "AURORA by button.cs-go in div.sx-g>p.sx-fine",
+     "and by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "the by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "agents by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "the by button.cs-go in div.sx-g>p.sx-fine",
+     "names by button.cs-go in div.sx-g>p.sx-fine",
+     "only. by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "Keys by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "live by button.cs-seg.cs-live in div.sx-g>p.sx-fine",
+     "Passwords by button.sd-osc in div.sx-g>p.sx-fine"
+    ]
+   },
+   "latin": 58,
+   "words": 68,
+   "cut": 3,
+   "screens": 5
+  }
+ },
+ "errs": []
+}

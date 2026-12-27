@@ -1,0 +1,7 @@
+stack up at 112 s
+{"tiny en":{"windows":16,"clean":15,"missing":0,"broken":0,"outside":0,"overlap":0,"covered":0,"behind":0,"controls":0,"squeezed":1,"offscreen":0,"latin":1476,"screens":96,"cut":154},"tiny ar":{"windows":16,"clean":15,"missing":0,"broken":0,"outside":0,"overlap":0,"covered":0,"behind":0,"controls":0,"squeezed":1,"offscreen":0,"latin":1291,"screens":94,"cut":144}}
+page errors 0 []
+missing []
+tiny calendar squeezed input 2 en:  70px
+walk done at 183 s
+containers left: 0, volumes left: 0

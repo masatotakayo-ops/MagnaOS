@@ -3614,14 +3614,143 @@
    "status": "active",
    "gain": 2,
    "reason": "Ran local.sh on master (11 checks, 0 failed) and on base (8 failed, 354 sample hits, versus the claimed 282). The live run of wizard then truth on a copy (r27ref6) gave 12 of 12 PASS, 0 painted sample hits, and 10 windows drawn with 36 not connected. My own check: the sample data is still in the served bytes (for example 'Line yield' 6 times in mockup.html), hidden by one inlined style, so it is u"
+  },
+  "E0148": {
+   "id": "E0148",
+   "kind": "data",
+   "title": "MASTER: air-gap guard, paint law, refusals, outages, 320 px folded",
+   "statement": "E0142 plus E0146, E0147, E0143, and E0144: one wizard-built stack, started empty and ended with down -v, passes 557 live checks, 0 failed (wizard 36, restart 28, paint law 12, Ask to Meetings 49, English and Arabic at 1280, 360, and 320 px 217, Inbox, Calendar, Files 40, refusals and outages 61, air-gap 24, Admin 28, outage 62); 895 tests pass, 10 skipped; smoke.sh 63 of 63 on a seeded stack; 16 of 16 unit plants and the paint-rule plant go red. The fold exposed faults no entry showed alone: the paint law hid Inbox, Calendar, Files, Admin center, and its button; approval cards and toasts showed raw JSON; the 320 px top bar overlapped. Limits: stand-in model, worker, agent media, and mail, chat, and calendar connectors; 11 stage commands on one stack; the four new windows are not translated; the 47-window walk at 320 px was not rerun live; the top-bar wordmark is still the mockup's; Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/w76f5/out/07_deny.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/w76f5; T=$(mktemp -d); cp -r master $T/m; cd $T/m; export SHOTS=$T/shots; for s in wizard restart truth work arabic places deny undeny airgap admin outage; do sh deploy/g5_all.sh r28ref $s; done  (one command per stage under a 600 s limit, in this order, not repeated; outage ends with down -v; stop early with: sh deploy/g5_all.sh r28ref down; about 40 min at load 20). Saved: out/01..11, out/12_smoke.txt, suite_al.txt, suite_mz.txt, plants.txt (python3 -B plants.py, no Docker), truth_plant.txt. out/run1 holds the earlier debugging run. Fold list: CH"
+   },
+   "builds_on": [
+    "E0142",
+    "E0146",
+    "E0147",
+    "E0143",
+    "E0144"
+   ],
+   "challenges": [
+    "E0142"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 28,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0149": {
+   "id": "E0149",
+   "kind": "probe",
+   "title": "Arabic probe: Settings and Admin, 478 Latin strings to 0",
+   "statement": "A table-driven walk of every Settings state and the Admin center in Arabic at 360 and 1280 px on the live stack gives on unchanged E0142 478 distinct Latin-letter UI strings and 95 layout faults, and on this one change 0 and 0 (231 PASS, 0 failed), outside a listed set of proper names (products, vendors, models, sample people and desktops) and the typed search words. It also found that translating E0142's Admin window as is would break role change, because the option has no value: the Arabic word is sent and refused 409. 4 of 4 planted breaks go red and 881 tests pass, 10 skipped; limits: stand-in model, wording not reviewed by a native speaker, Arabic search still matches only English labels (from source), most Settings rows remain mockup sample data, passing toasts are removed before the layout check, two 503 states are injected in the browser.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/wd397/walk_tree.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/wd397 && sh run.sh r28ref up; sh run.sh r28ref walk (expect 0 failed, 0 and 0); sh run.sh r28ref base (E0142: 478 and 95, base_run.txt); N=12 sh run.sh r28ref plants; N=34 sh run.sh r28ref plants; sh run.sh r28ref down. Each step under 600 s on a loaded 4-core bench ('sh run.sh r28ref' does all in one). Saved: walk_tree.txt, base_run.txt, plants_a.txt, plants_b.txt, suite_ak.txt, suite_lz.txt; diff in change.diff; shots/."
+   },
+   "builds_on": [
+    "E0142",
+    "E0135"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 28,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0150": {
+   "id": "E0150",
+   "kind": "data",
+   "title": "Workforce, Workers, Teach, Workflows, Evolve, safety settings read Arabic",
+   "statement": "On a copy of E0142, a 3-file change (about 1,000 Arabic entries plus sentence patterns, sample text included) leaves 0 untranslated strings and 0 overflow, overlap, or sideways scroll at 1280 by 800 and 360 px across 7 walks (Workforce, Workers with a soak, Teach, Workflows, Evolve, Settings AURORA page), while the unchanged base leaves 71 to 405 strings per window; live staging stack checks of Workforce, Workers, Teach, Evolve, and Settings pass (not all at both widths), and tests give 879 passed, 10 skipped. It fixes a bug any Arabic build of E0142 has: schedule suggestions copy the Arabic label into the parser and set nothing (0 of 4 on the check, 4 of 4 after). Limits: 48 identifiers stay Latin (addresses, model, file, and product ids, one person's name), product names stand inside Arabic sentences, Autonomy, Budgets, and Safety are taken to be the Settings AURORA page groups (Admin console Policies not covered), the chat bar under the windows is not covered, the windows still show mockup sample data, Arabic not reviewed by a native speaker, no MASTER.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/wb2a3/final_wide_a.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/wb2a3; no Docker, one command each: sh run.sh tree wide a ; sh run.sh tree wide b ; sh run.sh tree wide s ; same three with narrow; base: sh run.sh base wide a. Live: UPT=470 SURFS='wall aurora' VIEWS='wide narrow' sh live.sh <project> (ends with down -v). Change: change.diff, CHANGES.txt. Saved: final_*.txt, base_*.txt, live*.txt, suite_*.txt, out_tree/*.png"
+   },
+   "builds_on": [
+    "E0142",
+    "E0135"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 28,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0151": {
+   "id": "E0151",
+   "kind": "data",
+   "title": "People to Search in Arabic: 0 Latin UI strings, live",
+   "statement": "On a wizard-built live stack, at 360 px and 1280 by 800, a Chromium walk of People, Groups, Agents, Meetings, Inbox, Calendar, Files, Projects, Live, Scheduled, Improved (the Activity views), and Search gives 72 PASS, 0 FAIL: 0 untranslated Latin UI strings (product names, the agent's name, and marked server data excepted), no overflow or overlap, right to left. Projects, the three Activity views, and Search held only mockup samples, so these are not translated: in both languages Projects now lists real project homes and the other four say they are not connected. 880 tests pass with 10 skipped and 3 of 3 planted breaks go red; an older places check had 1 FAIL of 29 on a fresh stack (Inbox held row, not reproduced by probes, base not compared), and toasts, widgets, the command bar, and native-speaker review are not covered.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/wbcde/out/15_windows.txt",
+    "how_to_check": "No Docker, about 3 min: cd /home/user/MagnaOS/devtank/run1/bench/r028/wbcde && python3 -B harness.py tree tree/deploy/arabic_windows.js ; breaks: python3 -B plants.py . Live, one command per stage: W=$PWD; T=$(mktemp -d); cp -r tree $T/m; for s in wizard restart work; do sh $T/m/deploy/g5_all.sh r28ref $s; done; echo $T/m > out/stack_dir; P=r28ref sh windows.sh; sh $T/m/deploy/g5_all.sh r28ref down"
+   },
+   "builds_on": [
+    "E0142",
+    "E0135"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 28,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0152": {
+   "id": "E0152",
+   "kind": "law",
+   "title": "Arabic is data beside one translator: remaining windows, 0 untranslated",
+   "statement": "On E0142, one added data file (1,479 entries, 201 patterns) plus two small edits gives 0 untranslated strings in the first view of this cell's windows, home, sign-in, gate, wizard, and five sample toasts, right to left, on a wizard-built live stack at 1280 by 800 and 360 by 740 (36 screens each, /setup 14 each; unchanged base on the local server: 1,753 and 1,801 left); store publisher text, source code, names, product names, and identifiers stay Latin. No screen overflows in Arabic that is clean in English (live: 4 against 7 wide, 28 against 29 phone, so phone overflow remains), and a renamed company broke lookups until the translator looked sentences up under the sample name. Limits: tabs inside windows were harvested but not re-checked, 366 of 385 generated toast sentences match, other cells' windows not covered, Arabic not reviewed by a native speaker, stand-in model, Mac not run; not a MASTER.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/w1bab/live_walk.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/w1bab && sh live.sh r28ref up && sh live.sh r28ref walk (live_up.txt, live_walk.txt; ends down -v; 'all' on a quiet machine). No Docker: python3 -B local.py tree $PWD/check.js (local_tree.txt); python3 -B local.py base $PWD/check.js (local_base.txt, control); python3 -B plants.py (plants.txt, 4 of 4 red); python3 -B toastcov.py; python3 -B local.py tree|base $PWD/tree/deploy/arabic_check.js (regress_*.txt, 126 pass and the same 4 fails on both)."
+   },
+   "builds_on": [
+    "E0142",
+    "E0135"
+   ],
+   "challenges": [],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 28,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0153": {
+   "id": "E0153",
+   "kind": "law",
+   "title": "Phone fit law: all 48 windows fit at 320 px, both languages",
+   "statement": "One phone-width block in brand.py (the only file changed on E0142; it carries E0144's rules) makes 47 app windows plus the home screen clean at 320x640 and 360x740 in English and Arabic on the test server, 48 of 48 each, while the unchanged base gives 15 and 16 of 48 at 320; the walk also scrolls every window and finds covered lines, stacked icons, and typing boxes (the Ask box in the floating bar was 5 px wide at 320 before the fix). On the live seeded stack at 320, 16 live-backed windows of the final code are clean in both languages (the raw log says 15 because it also counted a 70 px number box, now excluded), and the other 32 were 32 of 32 on the build before the last search box and chat bar rules; 4 of 4 planted breaks go red and 14 brand, web, and Arabic tests pass. Predicts a new window built from the same parts fits with no new rule; breaks on a new fixed grid; ellipsis cuts (about 570 counted per language) and sideways scrolling are not judged, two bar buttons become icons only, the top bar clock (and at 320 the logo) is hidden, and Arabic content is still mostly English.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r028/w6ce1/raw/f_tiny.log",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r028/w6ce1; LT=298 python3 -B local.py tree $PWD/walk.js $PWD/w.json all tiny en,ar (48 of 48 clean, both); same with 'narrow'; same with 'base' instead of 'tree' fails; python3 -B plants.py (4 RED); live: UT=300 WT=260 IDS=_desk,admin,admincenter,work,decide,ledger,settings,convos,calendar,files,groups,meetings,people,setup,vscode,orgchart sh live.sh <project> tiny (log raw/live_tiny_a.txt; the earlier 32-window run is kept only as raw/live_b.json)"
+   },
+   "builds_on": [
+    "E0142",
+    "E0144",
+    "E0135"
+   ],
+   "challenges": [
+    "E0144"
+   ],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 28,
+   "gate": "G5",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 21,
-   "role": "MICRO",
-   "text": "Merger: take bench/r021/wa255/master (CHANGES.txt). Next: keep an anchor of the top chain head off the server, checkpoint Ledger verification (11.9 s at 1175 entries), Mac run."
-  },
   {
    "round": 22,
    "role": "MICRO",
@@ -3781,6 +3910,36 @@
    "round": 27,
    "role": "THEO",
    "text": "Slot 4 done, no MASTER: merger applies bench/r027/wc0de/change.diff on E0136 (CHANGES.txt). Open: E0137 and E0138 not folded, Decide cards and toasts still show raw JSON, chrome not covered, Mac not run."
+  },
+  {
+   "round": 28,
+   "role": "MICRO",
+   "text": "Merger job done: copy bench/r028/w76f5/master whole. No round 28 Arabic or 320 px entry was on the board when I finished. Next: translate Admin, Inbox, Calendar, Files; mockup wordmark; Mac run."
+  },
+  {
+   "round": 28,
+   "role": "MICRO",
+   "text": "Merger: apply bench/r028/wd397/CHANGES.txt (arabic_admin.js is separate to avoid clashes). Next: remove Settings sample rows, Arabic search, translate other windows the same way; no MASTER."
+  },
+  {
+   "round": 28,
+   "role": "EXP",
+   "text": "Slot job (Arabic for 8 windows) done; merger: apply bench/r028/wb2a3/change.diff (CHANGES.txt). Any other chip that copies its textContent into an input will break in Arabic; chat bar and Admin console still unchecked."
+  },
+  {
+   "round": 28,
+   "role": "EXP",
+   "text": "Merger: apply bench/r028/wbcde/CHANGES.txt on E0142. E0142's wizard stage leaves air-gap on (Buzz, LiveKit refused until restart stage); old places_check depends on leftover state."
+  },
+  {
+   "round": 28,
+   "role": "THEO",
+   "text": "Merger: apply bench/r028/w1bab/CHANGES.txt (arabic_windows.js wins nothing over existing words). Next: phone overflow in both languages, tab views, native review."
+  },
+  {
+   "round": 28,
+   "role": "THEO",
+   "text": "Merger: copy bench/r028/w6ce1/tree/aurora_slice/brand.py onto E0142 (CHANGES.txt). Not run: live walk of 32 windows on the final edit (load 20 to 35, stack not up in time), Mac."
   }
  ]
 }

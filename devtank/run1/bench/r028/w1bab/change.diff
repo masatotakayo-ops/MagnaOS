@@ -1,0 +1,46 @@
+--- base/aurora_slice/arabic.js	2026-12-27 13:57:53.558528338 +0000
++++ tree/aurora_slice/arabic.js	2026-12-27 14:21:20.640740700 +0000
+@@ -72,10 +72,18 @@
+   [/^(\d+) needs? you$/,m=>'بانتظارك: '+m[1]],
+   [/^AURORA answered (\S+)$/,m=>'أجاب AURORA على '+m[1]]
+  ];
++ /* the other windows' words (arabic_windows.js): a word already above wins */
++ const MORE=window.AURORA_AR_MORE||{d:{},p:[]}, KEEP=window.AURORA_AR_KEEP||(()=>{});
++ for(const k in MORE.d) if(!Object.prototype.hasOwnProperty.call(D,k)) D[k]=MORE.d[k];
++ /* a captured part that is itself one of AURORA's words is translated too */
++ for(const [rx,ar] of MORE.p) P.push([new RegExp(rx),m=>ar.replace(/\$([1-9])/g,(_,i)=>{ const v=m[+i]||''; return Object.prototype.hasOwnProperty.call(D,v)?D[v]:v; })]);
+  const KEY='aurora.lang', ATTRS=['placeholder','aria-label','title','data-tip'];
+- const SKIP='[data-user],script,style,textarea,[contenteditable="true"],[data-langswitch]';
++ const SKIP='[data-user],script,style,textarea,[contenteditable="true"],[data-langswitch],[translate="no"]';
+  let lang='en'; try{ lang=localStorage.getItem(KEY)==='ar'?'ar':'en'; }catch(e){}
+- const look=s=>{ const t=s.replace(/\s+/g,' ').trim(); if(!t) return null;
++ /* the mockup writes the company's own name where its sample says Fabline: look the sentence up as Fabline, then put the name back */
++ const look=s=>{ const co=window.COMPANY&&window.COMPANY.n; if(!co||co==='Fabline'||s.indexOf(co)<0) return find(s);
++  const r=find(s.split(co).join('Fabline')); return r==null?null:r.split('Fabline').join(co); };
++ const find=s=>{ const t=s.replace(/\s+/g,' ').trim(); if(!t) return null;
+   let r=Object.prototype.hasOwnProperty.call(D,t)?D[t]:null;
+   if(r==null) for(const [re,fn] of P){ const m=s.trim().match(re); if(m){ r=fn(m); break; } }
+   return r==null?null:s.replace(s.trim(),()=>r); };
+@@ -87,9 +95,9 @@
+    else if(k&&k[1]===v) e.setAttribute(a,k[0]); } }
+  function walk(root){ if(root.nodeType===3) return text(root); if(root.nodeType!==1) return;
+   attrs(root); const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT); let n; while((n=w.nextNode())) n.nodeType===3?text(n):attrs(n); }
+- const watch=new MutationObserver(list=>{ for(const m of list){ if(m.type==='childList') m.addedNodes.forEach(walk); else if(m.type==='characterData') text(m.target); else attrs(m.target); } });
++ const watch=new MutationObserver(list=>{ for(const m of list){ if(m.type==='childList') m.addedNodes.forEach(n=>{ if(n.nodeType===1) KEEP(n); walk(n); }); else if(m.type==='characterData') text(m.target); else attrs(m.target); } });
+  function apply(){ const h=document.documentElement; h.setAttribute('lang',lang); h.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+-  watch.disconnect(); walk(h);
++  watch.disconnect(); KEEP(h); walk(h);
+   if(lang==='ar') watch.observe(h,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+   const b=document.querySelector('[data-langswitch]'); if(b){ b.textContent=lang==='ar'?'EN':'ع'; b.lang=lang==='ar'?'en':'ar';
+    b.setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية'); b.title=b.getAttribute('aria-label'); } }
+--- base/aurora_slice/brand.py	2026-12-27 13:57:53.558546258 +0000
++++ tree/aurora_slice/brand.py	2026-12-27 14:21:20.643235814 +0000
+@@ -62,7 +62,7 @@
+             ".st-main{padding:0 8px 20px}.st-top{margin:0 -8px;padding-inline:8px}.st-top *{flex-wrap:wrap}"
+             ".win .st-row{display:flex;flex-direction:column;align-items:stretch}.win .st-ctl{max-width:100%;flex-wrap:wrap}.win .st-ctl *{max-width:100%;flex-wrap:wrap}"
+             ".win .st-ov{display:block}.win .st-leg,.win .st-meta{flex-wrap:wrap}.win [data-live] .row{flex-wrap:wrap}.win .themes{grid-template-columns:minmax(0,1fr)}.win .themes .th{min-width:0;width:100%}.win [data-aset-row]{flex-wrap:wrap}.win [data-aset-row] select{max-width:100%}#gate b.mono{overflow-wrap:anywhere}.win [data-live] p bdi{white-space:break-spaces}.win .st-wsc{flex-wrap:wrap}.win .st-wsc .st-wst{flex:1 1 100%;min-width:0}.win bdi,.toast,.toast *{overflow-wrap:anywhere}}</style>"
+-            "<link rel=\"icon\" href=\"data:,\">").encode() + b"<script>" + _script("arabic.js") + b"</script>"
++            "<link rel=\"icon\" href=\"data:,\">").encode() + b"<script>" + _script("arabic_windows.js") + b"</script><script>" + _script("arabic.js") + b"</script>"
+ 
+ # (old, new): every occurrence, so a string used as a translation key stays equal to its lookups.
+ FIXES = (

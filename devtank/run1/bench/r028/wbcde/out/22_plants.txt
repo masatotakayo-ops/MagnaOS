@@ -1,0 +1,3 @@
+RED   plant word: FAIL  wide meetings: shown, no Latin-letter UI string  (1 left: No meetings yet.)
+RED   plant word-places: FAIL  wide files: shown, no Latin-letter UI string  (1 left: Save file)
+RED   plant sample: FAIL  wide flows: shown, no Latin-letter UI string  (76 left: Jobs that run on their own. Show AURORA a task once, then choose when it runs and how much it may do without asking. | Show AURORA a task 

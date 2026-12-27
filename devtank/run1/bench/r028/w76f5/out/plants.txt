@@ -1,0 +1,17 @@
+RED    only engine threads are guarded | 4 failed, 2 passed in 0.58s
+RED    setting read once at start | 3 failed, 3 passed in 0.57s
+RED    unreadable setting counts as off | 1 failed, 5 passed in 0.56s
+RED    only loopback is inside | 2 failed, 4 passed in 0.57s
+RED    every private address is inside | 5 failed, 1 passed in 0.57s
+RED    name lookups unguarded | 2 failed, 4 passed in 0.57s
+RED    model service trusts a missing statement | 1 failed, 5 passed in 0.56s
+RED    model service refusal not recorded | 4 failed, 2 passed in 0.66s
+RED    one miss is an outage | 1 failed, 6 passed in 0.59s
+RED    a hung probe is not seen | 1 failed, 6 passed in 0.59s
+RED    a good answer does not clear | 1 failed, 6 passed in 0.58s
+RED    a server error counts as there | 1 failed, 6 passed in 0.08s
+RED    mail kept before delivery | 1 failed, 6 passed in 0.58s
+RED    air-gapped probe still calls out | 1 failed, 6 passed in 0.58s
+RED    approval shown as JSON | 1 failed, 6 passed in 0.58s
+RED    places windows painted over | 1 failed, 2 passed in 0.03s
+16 of 16 planted breaks red

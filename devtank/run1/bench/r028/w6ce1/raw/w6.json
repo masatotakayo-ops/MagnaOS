@@ -1,0 +1,385 @@
+{
+ "res": {
+  "tiny ar _desk": {
+   "bad": {
+    "outside": [
+     "EN +2 in div.r>button.ib"
+    ]
+   },
+   "latin": 1,
+   "words": 10,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar ask": {
+   "bad": {},
+   "latin": 4,
+   "words": 30,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar store": {
+   "bad": {},
+   "latin": 190,
+   "words": 56,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny ar settings": {
+   "bad": {},
+   "latin": 596,
+   "words": 59,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny ar work": {
+   "bad": {},
+   "latin": 1,
+   "words": 24,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar decide": {
+   "bad": {},
+   "latin": 1,
+   "words": 13,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar agents": {
+   "bad": {},
+   "latin": 1,
+   "words": 7,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar evolve": {
+   "bad": {},
+   "latin": 44,
+   "words": 57,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar widgets": {
+   "bad": {},
+   "latin": 238,
+   "words": 37,
+   "cut": 14,
+   "screens": 14
+  },
+  "tiny ar stage": {
+   "bad": {},
+   "latin": 58,
+   "words": 17,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny ar wall": {
+   "bad": {},
+   "latin": 671,
+   "words": 29,
+   "cut": 0,
+   "screens": 11
+  },
+  "tiny ar flows": {
+   "bad": {},
+   "latin": 80,
+   "words": 57,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny ar aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar opcap": {
+   "bad": {},
+   "latin": 51,
+   "words": 33,
+   "cut": 64,
+   "screens": 5
+  },
+  "tiny ar learn": {
+   "bad": {},
+   "latin": 26,
+   "words": 40,
+   "cut": 9,
+   "screens": 3
+  },
+  "tiny ar projects": {
+   "bad": {},
+   "latin": 78,
+   "words": 56,
+   "cut": 3,
+   "screens": 6
+  },
+  "tiny ar files": {
+   "bad": {},
+   "latin": 30,
+   "words": 29,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar sovconn": {
+   "bad": {},
+   "latin": 15,
+   "words": 42,
+   "cut": 0,
+   "screens": 3
+  },
+  "tiny ar engines": {
+   "bad": {},
+   "latin": 73,
+   "words": 58,
+   "cut": 22,
+   "screens": 8
+  },
+  "tiny ar passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 51,
+   "cut": 0,
+   "screens": 12
+  },
+  "tiny ar updates": {
+   "bad": {},
+   "latin": 27,
+   "words": 44,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar backups": {
+   "bad": {},
+   "latin": 54,
+   "words": 44,
+   "cut": 0,
+   "screens": 7
+  },
+  "tiny ar channels": {
+   "bad": {},
+   "latin": 42,
+   "words": 43,
+   "cut": 0,
+   "screens": 6
+  },
+  "tiny ar devices": {
+   "bad": {},
+   "latin": 43,
+   "words": 37,
+   "cut": 0,
+   "screens": 5
+  },
+  "tiny ar people": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar groups": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar huddles": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar artifacts": {
+   "bad": {},
+   "latin": 137,
+   "words": 34,
+   "cut": 2,
+   "screens": 14
+  },
+  "tiny ar identity": {
+   "bad": {
+    "overlap": [
+     "of x 1,512 in div.en-tile>b.mono and div.en-tile>b.mono",
+     "8 x 1,512 in div.en-tile>b.mono and div.en-tile>b.mono",
+     "TB x 1,512 in div.en-tile>b.mono and div.en-tile>b.mono"
+    ]
+   },
+   "latin": 262,
+   "words": 20,
+   "cut": 51,
+   "screens": 14
+  },
+  "tiny ar integrations": {
+   "bad": {
+    "outside": [
+     "Open +22 in li>span.sy-dim.en-cst",
+     "Open +32 in li>span.sy-dim.en-cst",
+     "Open +24 in li>span.sy-dim.en-cst",
+     "livekit.fabline.local +62 in div.en-cf>span.sy-dim",
+     "Open +25 in li>span.sy-dim.en-cst",
+     "Request +10 in div.en-cf>button.btn.o.sm",
+     "evaluation +10 in div.en-cf>button.btn.o.sm"
+    ]
+   },
+   "latin": 79,
+   "words": 58,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny ar orgchart": {
+   "bad": {
+    "overlap": [
+     "2,000 x Plant, in div.en-tile>b.mono and div.en-tile>small",
+     "Plant, x 2,000 in div.en-tile>small and div.en-tile>b.mono"
+    ]
+   },
+   "latin": 262,
+   "words": 33,
+   "cut": 41,
+   "screens": 14
+  },
+  "tiny ar admin": {
+   "bad": {
+    "overlap": [
+     "of x Plant, in div.en-tile>b.mono and div.en-tile>small",
+     "2,000 x Plant, in div.en-tile>b.mono and div.en-tile>small",
+     "2,000 x Finance, in div.en-tile>b.mono and div.en-tile>small"
+    ]
+   },
+   "latin": 262,
+   "words": 17,
+   "cut": 44,
+   "screens": 14
+  },
+  "tiny ar compliance": {
+   "bad": {
+    "overlap": [
+     "of x Plant, in div.en-tile>b.mono and div.en-tile>small",
+     "2,000 x Plant, in div.en-tile>b.mono and div.en-tile>small",
+     "2,000 x Finance, in div.en-tile>b.mono and div.en-tile>small"
+    ]
+   },
+   "latin": 262,
+   "words": 19,
+   "cut": 44,
+   "screens": 14
+  },
+  "tiny ar inbox": {
+   "bad": {},
+   "latin": 98,
+   "words": 88,
+   "cut": 343,
+   "screens": 10
+  },
+  "tiny ar meetings": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar calendar": {
+   "bad": {},
+   "latin": 37,
+   "words": 42,
+   "cut": 58,
+   "screens": 5
+  },
+  "tiny ar voice": {
+   "bad": {},
+   "latin": 25,
+   "words": 53,
+   "cut": 0,
+   "screens": 4
+  },
+  "tiny ar deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 61,
+   "cut": 0,
+   "screens": 6
+  },
+  "tiny ar setup": {
+   "bad": {},
+   "latin": 40,
+   "words": 25,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny ar vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 48,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny ar terminal": {
+   "bad": {},
+   "latin": 9,
+   "words": 61,
+   "cut": 0,
+   "screens": 1
+  },
+  "tiny ar mcp": {
+   "bad": {},
+   "latin": 55,
+   "words": 52,
+   "cut": 4,
+   "screens": 7
+  },
+  "tiny ar convos": {
+   "bad": {},
+   "latin": 59,
+   "words": 54,
+   "cut": 11,
+   "screens": 12
+  },
+  "tiny ar ledger": {
+   "bad": {},
+   "latin": 1,
+   "words": 45,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar airgap": {
+   "bad": {},
+   "latin": 44,
+   "words": 45,
+   "cut": 0,
+   "screens": 6
+  },
+  "tiny ar admincenter": {
+   "bad": {
+    "overlap": [
+     "used x of in div.en-tile>span.lbl and div.en-tile>b.mono",
+     "used x 8 in div.en-tile>span.lbl and div.en-tile>b.mono",
+     "used x TB in div.en-tile>span.lbl and div.en-tile>b.mono",
+     "2,000 x Plant, in div.en-tile>b.mono and div.en-tile>small"
+    ]
+   },
+   "latin": 262,
+   "words": 34,
+   "cut": 40,
+   "screens": 14
+  },
+  "tiny ar sxapp": {
+   "bad": {},
+   "latin": 5,
+   "words": 12,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar sxgate": {
+   "bad": {},
+   "latin": 58,
+   "words": 52,
+   "cut": 3,
+   "screens": 6
+  }
+ },
+ "errs": []
+}

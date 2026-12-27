@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{ const b=await chromium.launch({args:['--no-proxy-server']}), c=await b.newContext(), p=await c.newPage(), errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,300)));
+ await p.goto(process.env.BASE+'/?noboot&desktop=plant'); await p.fill('[name=username]','lena'); await p.fill('[name=password]',process.env.PW); await Promise.all([p.waitForNavigation(),p.click('button[type=submit]')]); await p.goto(process.env.BASE+'/?noboot&desktop=plant'); await p.waitForTimeout(3000);
+ const call=(path,body)=>p.evaluate(async([u,a])=>{ const t=Date.now(); const r=await fetch(u,a?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)}:undefined); return [r.status,(await r.text()).slice(0,500),Date.now()-t]; },[path,body]);
+ console.log('say', await call('/say',{desktop:'plant',text:'Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads'}));
+ console.log('inbox', await call('/inbox?desktop=plant'));
+ console.log('files', (await call('/files?desktop=plant'))[0]);
+ await p.evaluate(()=>AURORA_OPEN('inbox')); await p.waitForTimeout(20000);
+ console.log((await p.evaluate(()=>[...document.querySelectorAll('[data-pl="inbox"] [data-pl-item]')].map(e=>e.dataset.plItem+': '+e.innerText.replace(/\s+/g,' ').slice(0,120)).join('\n')||document.querySelector('[data-pl="inbox"]')?.innerText.slice(0,300))), errs);
+ await b.close(); })().catch(e=>{ console.log(String(e)); process.exit(1); });

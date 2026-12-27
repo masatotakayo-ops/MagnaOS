@@ -1,0 +1,66 @@
+PASS  wide people: shown, no Latin-letter UI string  (32 text runs)
+PASS  wide people: no overflow, no overlap
+PASS  wide groups: shown, no Latin-letter UI string  (52 text runs)
+PASS  wide groups: no overflow, no overlap
+PASS  wide groups chosen: shown, no Latin-letter UI string  (52 text runs)
+PASS  wide groups chosen: no overflow, no overlap
+PASS  wide agents: shown, no Latin-letter UI string  (33 text runs)
+PASS  wide agents: no overflow, no overlap
+PASS  wide meetings: shown, no Latin-letter UI string  (32 text runs)
+PASS  wide meetings: no overflow, no overlap
+PASS  wide inbox: shown, no Latin-letter UI string  (39 text runs)
+PASS  wide inbox: no overflow, no overlap
+PASS  wide calendar: shown, no Latin-letter UI string  (36 text runs)
+PASS  wide calendar: no overflow, no overlap
+PASS  wide calendar times found: shown, no Latin-letter UI string  (44 text runs)
+PASS  wide calendar times found: no overflow, no overlap
+PASS  wide calendar booking refused: shown, no Latin-letter UI string  (45 text runs)
+PASS  wide calendar booking refused: no overflow, no overlap
+PASS  wide files: shown, no Latin-letter UI string  (33 text runs)
+PASS  wide files: no overflow, no overlap
+PASS  wide projects: shown, no Latin-letter UI string  (31 text runs)
+PASS  wide projects: no overflow, no overlap
+PASS  wide wall: shown, no Latin-letter UI string  (27 text runs)
+PASS  wide wall: no overflow, no overlap
+PASS  wide flows: shown, no Latin-letter UI string  (27 text runs)
+PASS  wide flows: no overflow, no overlap
+PASS  wide evolve: shown, no Latin-letter UI string  (27 text runs)
+PASS  wide evolve: no overflow, no overlap
+PASS  wide search: shown, no Latin-letter UI string  (1 text runs)
+PASS  wide search: no overflow, no overlap
+PASS  wide no page error, no outside request
+PASS  wide right to left
+PASS  narrow people: shown, no Latin-letter UI string  (27 text runs)
+PASS  narrow people: no overflow, no overlap
+PASS  narrow groups: shown, no Latin-letter UI string  (47 text runs)
+PASS  narrow groups: no overflow, no overlap
+PASS  narrow groups chosen: shown, no Latin-letter UI string  (47 text runs)
+PASS  narrow groups chosen: no overflow, no overlap
+PASS  narrow agents: shown, no Latin-letter UI string  (28 text runs)
+PASS  narrow agents: no overflow, no overlap
+PASS  narrow meetings: shown, no Latin-letter UI string  (27 text runs)
+PASS  narrow meetings: no overflow, no overlap
+PASS  narrow inbox: shown, no Latin-letter UI string  (34 text runs)
+PASS  narrow inbox: no overflow, no overlap
+PASS  narrow calendar: shown, no Latin-letter UI string  (31 text runs)
+PASS  narrow calendar: no overflow, no overlap
+PASS  narrow calendar times found: shown, no Latin-letter UI string  (39 text runs)
+PASS  narrow calendar times found: no overflow, no overlap
+PASS  narrow calendar booking refused: shown, no Latin-letter UI string  (40 text runs)
+PASS  narrow calendar booking refused: no overflow, no overlap
+PASS  narrow files: shown, no Latin-letter UI string  (28 text runs)
+PASS  narrow files: no overflow, no overlap
+PASS  narrow projects: shown, no Latin-letter UI string  (26 text runs)
+PASS  narrow projects: no overflow, no overlap
+PASS  narrow wall: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow wall: no overflow, no overlap
+PASS  narrow flows: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow flows: no overflow, no overlap
+PASS  narrow evolve: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow evolve: no overflow, no overlap
+PASS  narrow search: shown, no Latin-letter UI string  (1 text runs)
+PASS  narrow search: no overflow, no overlap
+PASS  narrow no page error, no outside request
+PASS  narrow right to left
+COUNT  Latin-letter UI strings over every screen checked: 0
+0 failed

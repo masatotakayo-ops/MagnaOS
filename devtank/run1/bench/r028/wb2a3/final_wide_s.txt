@@ -1,0 +1,1 @@
+PASS wide soak: 55 states, 279 Arabic strings, 0 untranslated, 0 layout faults, 3 identifiers kept, 0 Arabic left after switching back

@@ -1,0 +1,222 @@
+PASS  360 settings all: words on screen, right to left  (639 text runs)
+PASS  360 settings all: 0 Latin-letter UI strings
+PASS  360 settings all: no overflow or overlap
+PASS  360 settings all: only service data is marked as data
+PASS  360 settings scope device: words on screen, right to left  (95 text runs)
+PASS  360 settings scope device: 0 Latin-letter UI strings
+PASS  360 settings scope device: no overflow or overlap
+PASS  360 settings scope device: only service data is marked as data
+PASS  360 settings scope me: words on screen, right to left  (317 text runs)
+PASS  360 settings scope me: 0 Latin-letter UI strings
+PASS  360 settings scope me: no overflow or overlap
+PASS  360 settings scope me: only service data is marked as data
+PASS  360 settings scope desktop: words on screen, right to left  (136 text runs)
+PASS  360 settings scope desktop: 0 Latin-letter UI strings
+PASS  360 settings scope desktop: no overflow or overlap
+PASS  360 settings scope desktop: only service data is marked as data
+PASS  360 settings scope workspace: words on screen, right to left  (279 text runs)
+PASS  360 settings scope workspace: 0 Latin-letter UI strings
+PASS  360 settings scope workspace: no overflow or overlap
+PASS  360 settings scope workspace: only service data is marked as data
+PASS  360 settings history empty: words on screen, right to left  (22 text runs)
+PASS  360 settings history empty: 0 Latin-letter UI strings
+PASS  360 settings history empty: no overflow or overlap
+PASS  360 settings history empty: only service data is marked as data
+PASS  360 settings history with rows: words on screen, right to left  (41 text runs)
+PASS  360 settings history with rows: 0 Latin-letter UI strings
+PASS  360 settings history with rows: no overflow or overlap
+PASS  360 settings history with rows: only service data is marked as data
+PASS  360 settings history after undo: words on screen, right to left  (47 text runs)
+PASS  360 settings history after undo: 0 Latin-letter UI strings
+PASS  360 settings history after undo: no overflow or overlap
+PASS  360 settings history after undo: only service data is marked as data
+PASS  360 settings search results: words on screen, right to left  (34 text runs)
+PASS  360 settings search results: 0 Latin-letter UI strings
+PASS  360 settings search results: no overflow or overlap
+PASS  360 settings search results: only service data is marked as data
+PASS  360 settings search none: words on screen, right to left  (23 text runs)
+PASS  360 settings search none: 0 Latin-letter UI strings
+PASS  360 settings search none: no overflow or overlap
+PASS  360 settings search none: only service data is marked as data
+PASS  360 settings search quiet: words on screen, right to left  (158 text runs)
+PASS  360 settings search quiet: 0 Latin-letter UI strings
+PASS  360 settings search quiet: no overflow or overlap
+PASS  360 settings search quiet: only service data is marked as data
+PASS  360 settings search locked: words on screen, right to left  (42 text runs)
+PASS  360 settings search locked: 0 Latin-letter UI strings
+PASS  360 settings search locked: no overflow or overlap
+PASS  360 settings search locked: only service data is marked as data
+PASS  360 settings saved: words on screen, right to left  (640 text runs)
+PASS  360 settings saved: 0 Latin-letter UI strings
+PASS  360 settings saved: no overflow or overlap
+PASS  360 settings saved: only service data is marked as data
+PASS  360 settings model chosen: words on screen, right to left  (640 text runs)
+PASS  360 settings model chosen: 0 Latin-letter UI strings
+PASS  360 settings model chosen: no overflow or overlap
+PASS  360 settings model chosen: only service data is marked as data
+PASS  360 settings refused: out of range: words on screen, right to left  (640 text runs)
+PASS  360 settings refused: out of range: 0 Latin-letter UI strings
+PASS  360 settings refused: out of range: no overflow or overlap
+PASS  360 settings refused: out of range: only service data is marked as data
+PASS  360 admin: words on screen, right to left  (46 text runs)
+PASS  360 admin: 0 Latin-letter UI strings
+PASS  360 admin: no overflow or overlap
+PASS  360 admin: only service data is marked as data
+PASS  360 admin no number typed: words on screen, right to left  (47 text runs)
+PASS  360 admin no number typed: 0 Latin-letter UI strings
+PASS  360 admin no number typed: no overflow or overlap
+PASS  360 admin no number typed: only service data is marked as data
+PASS  360 admin budget held: words on screen, right to left  (47 text runs)
+FAIL  360 admin budget held: 0 Latin-letter UI strings  (Refused: not in this harness)
+PASS  360 admin budget held: no overflow or overlap
+PASS  360 admin budget held: only service data is marked as data
+FAIL  360 role change asked from the Arabic window is accepted  (503 sent {"user":"moe","role":"Admin"} {"error":"not in this harness"})
+PASS  360 admin role held: words on screen, right to left  (47 text runs)
+FAIL  360 admin role held: 0 Latin-letter UI strings  (Refused: not in this harness)
+PASS  360 admin role held: no overflow or overlap
+PASS  360 admin role held: only service data is marked as data
+PASS  360 admin refused: nothing to decide: words on screen, right to left  (47 text runs)
+FAIL  360 admin refused: nothing to decide: 0 Latin-letter UI strings  (Refused: not in this harness)
+PASS  360 admin refused: nothing to decide: no overflow or overlap
+PASS  360 admin refused: nothing to decide: only service data is marked as data
+PASS  360 admin 503 identity (injected): words on screen, right to left  (3 text runs)
+PASS  360 admin 503 identity (injected): 0 Latin-letter UI strings
+PASS  360 admin 503 identity (injected): no overflow or overlap
+PASS  360 admin 503 identity (injected): only service data is marked as data
+PASS  360 admin 503 network (injected): words on screen, right to left  (3 text runs)
+PASS  360 admin 503 network (injected): 0 Latin-letter UI strings
+PASS  360 admin 503 network (injected): no overflow or overlap
+PASS  360 admin 503 network (injected): only service data is marked as data
+PASS  360 settings 503 (injected): words on screen, right to left  (627 text runs)
+PASS  360 settings 503 (injected): 0 Latin-letter UI strings
+PASS  360 settings 503 (injected): no overflow or overlap
+PASS  360 settings 503 (injected): only service data is marked as data
+PASS  360 settings as lena: words on screen, right to left  (639 text runs)
+PASS  360 settings as lena: 0 Latin-letter UI strings
+PASS  360 settings as lena: no overflow or overlap
+PASS  360 settings as lena: only service data is marked as data
+PASS  360 admin refused as lena: words on screen, right to left  (46 text runs)
+PASS  360 admin refused as lena: 0 Latin-letter UI strings
+PASS  360 admin refused as lena: no overflow or overlap
+PASS  360 admin refused as lena: only service data is marked as data
+PASS  360 settings as vic: words on screen, right to left  (639 text runs)
+PASS  360 settings as vic: 0 Latin-letter UI strings
+PASS  360 settings as vic: no overflow or overlap
+PASS  360 settings as vic: only service data is marked as data
+PASS  360 admin refused as vic: words on screen, right to left  (46 text runs)
+PASS  360 admin refused as vic: 0 Latin-letter UI strings
+PASS  360 admin refused as vic: no overflow or overlap
+PASS  360 admin refused as vic: only service data is marked as data
+PASS  1280 settings all: words on screen, right to left  (639 text runs)
+PASS  1280 settings all: 0 Latin-letter UI strings
+PASS  1280 settings all: no overflow or overlap
+PASS  1280 settings all: only service data is marked as data
+PASS  1280 settings scope device: words on screen, right to left  (95 text runs)
+PASS  1280 settings scope device: 0 Latin-letter UI strings
+PASS  1280 settings scope device: no overflow or overlap
+PASS  1280 settings scope device: only service data is marked as data
+PASS  1280 settings scope me: words on screen, right to left  (317 text runs)
+PASS  1280 settings scope me: 0 Latin-letter UI strings
+PASS  1280 settings scope me: no overflow or overlap
+PASS  1280 settings scope me: only service data is marked as data
+PASS  1280 settings scope desktop: words on screen, right to left  (136 text runs)
+PASS  1280 settings scope desktop: 0 Latin-letter UI strings
+PASS  1280 settings scope desktop: no overflow or overlap
+PASS  1280 settings scope desktop: only service data is marked as data
+PASS  1280 settings scope workspace: words on screen, right to left  (279 text runs)
+PASS  1280 settings scope workspace: 0 Latin-letter UI strings
+PASS  1280 settings scope workspace: no overflow or overlap
+PASS  1280 settings scope workspace: only service data is marked as data
+PASS  1280 settings history empty: words on screen, right to left  (22 text runs)
+PASS  1280 settings history empty: 0 Latin-letter UI strings
+PASS  1280 settings history empty: no overflow or overlap
+PASS  1280 settings history empty: only service data is marked as data
+PASS  1280 settings history with rows: words on screen, right to left  (47 text runs)
+PASS  1280 settings history with rows: 0 Latin-letter UI strings
+PASS  1280 settings history with rows: no overflow or overlap
+PASS  1280 settings history with rows: only service data is marked as data
+PASS  1280 settings history after undo: words on screen, right to left  (53 text runs)
+PASS  1280 settings history after undo: 0 Latin-letter UI strings
+PASS  1280 settings history after undo: no overflow or overlap
+PASS  1280 settings history after undo: only service data is marked as data
+PASS  1280 settings search results: words on screen, right to left  (35 text runs)
+PASS  1280 settings search results: 0 Latin-letter UI strings
+PASS  1280 settings search results: no overflow or overlap
+PASS  1280 settings search results: only service data is marked as data
+PASS  1280 settings search none: words on screen, right to left  (24 text runs)
+PASS  1280 settings search none: 0 Latin-letter UI strings
+PASS  1280 settings search none: no overflow or overlap
+PASS  1280 settings search none: only service data is marked as data
+PASS  1280 settings search quiet: words on screen, right to left  (159 text runs)
+PASS  1280 settings search quiet: 0 Latin-letter UI strings
+PASS  1280 settings search quiet: no overflow or overlap
+PASS  1280 settings search quiet: only service data is marked as data
+PASS  1280 settings search locked: words on screen, right to left  (43 text runs)
+PASS  1280 settings search locked: 0 Latin-letter UI strings
+PASS  1280 settings search locked: no overflow or overlap
+PASS  1280 settings search locked: only service data is marked as data
+PASS  1280 settings saved: words on screen, right to left  (641 text runs)
+PASS  1280 settings saved: 0 Latin-letter UI strings
+PASS  1280 settings saved: no overflow or overlap
+PASS  1280 settings saved: only service data is marked as data
+PASS  1280 settings model chosen: words on screen, right to left  (641 text runs)
+PASS  1280 settings model chosen: 0 Latin-letter UI strings
+PASS  1280 settings model chosen: no overflow or overlap
+PASS  1280 settings model chosen: only service data is marked as data
+PASS  1280 settings refused: out of range: words on screen, right to left  (641 text runs)
+PASS  1280 settings refused: out of range: 0 Latin-letter UI strings
+PASS  1280 settings refused: out of range: no overflow or overlap
+PASS  1280 settings refused: out of range: only service data is marked as data
+PASS  1280 admin: words on screen, right to left  (46 text runs)
+PASS  1280 admin: 0 Latin-letter UI strings
+PASS  1280 admin: no overflow or overlap
+PASS  1280 admin: only service data is marked as data
+PASS  1280 admin no number typed: words on screen, right to left  (47 text runs)
+PASS  1280 admin no number typed: 0 Latin-letter UI strings
+PASS  1280 admin no number typed: no overflow or overlap
+PASS  1280 admin no number typed: only service data is marked as data
+PASS  1280 admin budget held: words on screen, right to left  (47 text runs)
+FAIL  1280 admin budget held: 0 Latin-letter UI strings  (Refused: not in this harness)
+PASS  1280 admin budget held: no overflow or overlap
+PASS  1280 admin budget held: only service data is marked as data
+FAIL  1280 role change asked from the Arabic window is accepted  (503 sent {"user":"moe","role":"Admin"} {"error":"not in this harness"})
+PASS  1280 admin role held: words on screen, right to left  (47 text runs)
+FAIL  1280 admin role held: 0 Latin-letter UI strings  (Refused: not in this harness)
+PASS  1280 admin role held: no overflow or overlap
+PASS  1280 admin role held: only service data is marked as data
+PASS  1280 admin refused: nothing to decide: words on screen, right to left  (47 text runs)
+FAIL  1280 admin refused: nothing to decide: 0 Latin-letter UI strings  (Refused: not in this harness)
+PASS  1280 admin refused: nothing to decide: no overflow or overlap
+PASS  1280 admin refused: nothing to decide: only service data is marked as data
+PASS  1280 admin 503 identity (injected): words on screen, right to left  (3 text runs)
+PASS  1280 admin 503 identity (injected): 0 Latin-letter UI strings
+PASS  1280 admin 503 identity (injected): no overflow or overlap
+PASS  1280 admin 503 identity (injected): only service data is marked as data
+PASS  1280 admin 503 network (injected): words on screen, right to left  (3 text runs)
+PASS  1280 admin 503 network (injected): 0 Latin-letter UI strings
+PASS  1280 admin 503 network (injected): no overflow or overlap
+PASS  1280 admin 503 network (injected): only service data is marked as data
+PASS  1280 settings 503 (injected): words on screen, right to left  (628 text runs)
+PASS  1280 settings 503 (injected): 0 Latin-letter UI strings
+PASS  1280 settings 503 (injected): no overflow or overlap
+PASS  1280 settings 503 (injected): only service data is marked as data
+PASS  1280 settings as lena: words on screen, right to left  (639 text runs)
+PASS  1280 settings as lena: 0 Latin-letter UI strings
+PASS  1280 settings as lena: no overflow or overlap
+PASS  1280 settings as lena: only service data is marked as data
+PASS  1280 admin refused as lena: words on screen, right to left  (46 text runs)
+PASS  1280 admin refused as lena: 0 Latin-letter UI strings
+PASS  1280 admin refused as lena: no overflow or overlap
+PASS  1280 admin refused as lena: only service data is marked as data
+PASS  1280 settings as vic: words on screen, right to left  (639 text runs)
+PASS  1280 settings as vic: 0 Latin-letter UI strings
+PASS  1280 settings as vic: no overflow or overlap
+PASS  1280 settings as vic: only service data is marked as data
+PASS  1280 admin refused as vic: words on screen, right to left  (46 text runs)
+PASS  1280 admin refused as vic: 0 Latin-letter UI strings
+PASS  1280 admin refused as vic: no overflow or overlap
+PASS  1280 admin refused as vic: only service data is marked as data
+PASS  no page errors, no outside request
+## distinct Latin-letter UI strings 1, distinct layout faults 0
+## latin: Refused: not in this harness
+8 failed

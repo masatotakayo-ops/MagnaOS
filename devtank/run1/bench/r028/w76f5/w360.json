@@ -1,0 +1,475 @@
+{
+ "res": {
+  "narrow en ask": {
+   "bad": {},
+   "latin": 34,
+   "words": 58
+  },
+  "narrow en store": {
+   "bad": {},
+   "latin": 191,
+   "words": 84
+  },
+  "narrow en settings": {
+   "bad": {},
+   "latin": 607,
+   "words": 95
+  },
+  "narrow en work": {
+   "bad": {},
+   "latin": 10,
+   "words": 23
+  },
+  "narrow en decide": {
+   "bad": {},
+   "latin": 22,
+   "words": 11
+  },
+  "narrow en agents": {
+   "bad": {},
+   "latin": 22,
+   "words": 10
+  },
+  "narrow en evolve": {
+   "bad": {},
+   "latin": 63,
+   "words": 97
+  },
+  "narrow en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 44
+  },
+  "narrow en stage": {
+   "bad": {},
+   "latin": 24,
+   "words": 58
+  },
+  "narrow en wall": {
+   "bad": {},
+   "latin": 707,
+   "words": 53
+  },
+  "narrow en flows": {
+   "bad": {},
+   "latin": 81,
+   "words": 96
+  },
+  "narrow en aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2
+  },
+  "narrow en opcap": {
+   "bad": {},
+   "latin": 52,
+   "words": 63
+  },
+  "narrow en learn": {
+   "bad": {},
+   "latin": 18,
+   "words": 84
+  },
+  "narrow en projects": {
+   "bad": {},
+   "latin": 105,
+   "words": 72
+  },
+  "narrow en files": {
+   "bad": {},
+   "latin": 49,
+   "words": 49
+  },
+  "narrow en sovconn": {
+   "bad": {},
+   "latin": 16,
+   "words": 73
+  },
+  "narrow en engines": {
+   "bad": {},
+   "latin": 74,
+   "words": 96
+  },
+  "narrow en passwords": {
+   "bad": {},
+   "latin": 89,
+   "words": 66
+  },
+  "narrow en updates": {
+   "bad": {},
+   "latin": 27,
+   "words": 61
+  },
+  "narrow en backups": {
+   "bad": {},
+   "latin": 56,
+   "words": 69
+  },
+  "narrow en channels": {
+   "bad": {},
+   "latin": 42,
+   "words": 52
+  },
+  "narrow en devices": {
+   "bad": {},
+   "latin": 47,
+   "words": 52
+  },
+  "narrow en people": {
+   "bad": {},
+   "latin": 22,
+   "words": 10
+  },
+  "narrow en groups": {
+   "bad": {},
+   "latin": 22,
+   "words": 10
+  },
+  "narrow en huddles": {
+   "bad": {},
+   "latin": 3,
+   "words": 7
+  },
+  "narrow en artifacts": {
+   "bad": {},
+   "latin": 142,
+   "words": 48
+  },
+  "narrow en identity": {
+   "bad": {},
+   "latin": 272,
+   "words": 45
+  },
+  "narrow en integrations": {
+   "bad": {},
+   "latin": 79,
+   "words": 82
+  },
+  "narrow en orgchart": {
+   "bad": {},
+   "latin": 272,
+   "words": 44
+  },
+  "narrow en admin": {
+   "bad": {},
+   "latin": 272,
+   "words": 40
+  },
+  "narrow en compliance": {
+   "bad": {},
+   "latin": 272,
+   "words": 42
+  },
+  "narrow en inbox": {
+   "bad": {},
+   "latin": 122,
+   "words": 128
+  },
+  "narrow en meetings": {
+   "bad": {},
+   "latin": 22,
+   "words": 10
+  },
+  "narrow en calendar": {
+   "bad": {},
+   "latin": 58,
+   "words": 60
+  },
+  "narrow en voice": {
+   "bad": {},
+   "latin": 25,
+   "words": 75
+  },
+  "narrow en deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 99
+  },
+  "narrow en setup": {
+   "bad": {},
+   "latin": 41,
+   "words": 78
+  },
+  "narrow en vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 71
+  },
+  "narrow en terminal": {
+   "bad": {},
+   "latin": 10,
+   "words": 57
+  },
+  "narrow en mcp": {
+   "bad": {},
+   "latin": 56,
+   "words": 67
+  },
+  "narrow en convos": {
+   "bad": {},
+   "latin": 60,
+   "words": 97
+  },
+  "narrow en ledger": {
+   "bad": {},
+   "latin": 23,
+   "words": 61
+  },
+  "narrow en airgap": {
+   "bad": {},
+   "latin": 44,
+   "words": 85
+  },
+  "narrow en admincenter": {
+   "missing": 1,
+   "bad": [],
+   "latin": 0
+  },
+  "narrow en sxapp": {
+   "bad": {},
+   "latin": 5,
+   "words": 11
+  },
+  "narrow en sxgate": {
+   "bad": {},
+   "latin": 58,
+   "words": 77
+  },
+  "narrow ar ask": {
+   "bad": {},
+   "latin": 4,
+   "words": 62
+  },
+  "narrow ar store": {
+   "bad": {},
+   "latin": 174,
+   "words": 85
+  },
+  "narrow ar settings": {
+   "bad": {},
+   "latin": 525,
+   "words": 98
+  },
+  "narrow ar work": {
+   "bad": {},
+   "latin": 1,
+   "words": 20
+  },
+  "narrow ar decide": {
+   "bad": {},
+   "latin": 1,
+   "words": 12
+  },
+  "narrow ar agents": {
+   "bad": {},
+   "latin": 1,
+   "words": 9
+  },
+  "narrow ar evolve": {
+   "bad": {},
+   "latin": 37,
+   "words": 98
+  },
+  "narrow ar widgets": {
+   "bad": {},
+   "latin": 229,
+   "words": 45
+  },
+  "narrow ar stage": {
+   "bad": {},
+   "latin": 18,
+   "words": 57
+  },
+  "narrow ar wall": {
+   "bad": {},
+   "latin": 596,
+   "words": 54
+  },
+  "narrow ar flows": {
+   "bad": {},
+   "latin": 72,
+   "words": 93
+  },
+  "narrow ar aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2
+  },
+  "narrow ar opcap": {
+   "bad": {},
+   "latin": 48,
+   "words": 64
+  },
+  "narrow ar learn": {
+   "bad": {},
+   "latin": 17,
+   "words": 79
+  },
+  "narrow ar projects": {
+   "bad": {},
+   "latin": 69,
+   "words": 70
+  },
+  "narrow ar files": {
+   "bad": {},
+   "latin": 28,
+   "words": 46
+  },
+  "narrow ar sovconn": {
+   "bad": {},
+   "latin": 11,
+   "words": 74
+  },
+  "narrow ar engines": {
+   "bad": {},
+   "latin": 62,
+   "words": 87
+  },
+  "narrow ar passwords": {
+   "bad": {},
+   "latin": 83,
+   "words": 62
+  },
+  "narrow ar updates": {
+   "bad": {},
+   "latin": 22,
+   "words": 54
+  },
+  "narrow ar backups": {
+   "bad": {},
+   "latin": 51,
+   "words": 72
+  },
+  "narrow ar channels": {
+   "bad": {},
+   "latin": 30,
+   "words": 54
+  },
+  "narrow ar devices": {
+   "bad": {},
+   "latin": 35,
+   "words": 51
+  },
+  "narrow ar people": {
+   "bad": {},
+   "latin": 1,
+   "words": 9
+  },
+  "narrow ar groups": {
+   "bad": {},
+   "latin": 1,
+   "words": 9
+  },
+  "narrow ar huddles": {
+   "bad": {},
+   "latin": 1,
+   "words": 9
+  },
+  "narrow ar artifacts": {
+   "bad": {},
+   "latin": 108,
+   "words": 46
+  },
+  "narrow ar identity": {
+   "bad": {},
+   "latin": 172,
+   "words": 45
+  },
+  "narrow ar integrations": {
+   "bad": {},
+   "latin": 63,
+   "words": 85
+  },
+  "narrow ar orgchart": {
+   "bad": {},
+   "latin": 171,
+   "words": 45
+  },
+  "narrow ar admin": {
+   "bad": {},
+   "latin": 172,
+   "words": 41
+  },
+  "narrow ar compliance": {
+   "bad": {},
+   "latin": 171,
+   "words": 43
+  },
+  "narrow ar inbox": {
+   "bad": {},
+   "latin": 87,
+   "words": 133
+  },
+  "narrow ar meetings": {
+   "bad": {},
+   "latin": 1,
+   "words": 9
+  },
+  "narrow ar calendar": {
+   "bad": {},
+   "latin": 37,
+   "words": 64
+  },
+  "narrow ar voice": {
+   "bad": {},
+   "latin": 22,
+   "words": 75
+  },
+  "narrow ar deskagent": {
+   "bad": {},
+   "latin": 38,
+   "words": 99
+  },
+  "narrow ar setup": {
+   "bad": {},
+   "latin": 29,
+   "words": 75
+  },
+  "narrow ar vscode": {
+   "bad": {},
+   "latin": 68,
+   "words": 69
+  },
+  "narrow ar terminal": {
+   "bad": {},
+   "latin": 8,
+   "words": 61
+  },
+  "narrow ar mcp": {
+   "bad": {},
+   "latin": 50,
+   "words": 65
+  },
+  "narrow ar convos": {
+   "bad": {},
+   "latin": 51,
+   "words": 97
+  },
+  "narrow ar ledger": {
+   "bad": {},
+   "latin": 1,
+   "words": 69
+  },
+  "narrow ar airgap": {
+   "bad": {},
+   "latin": 37,
+   "words": 91
+  },
+  "narrow ar admincenter": {
+   "missing": 1,
+   "bad": [],
+   "latin": 0
+  },
+  "narrow ar sxapp": {
+   "bad": {},
+   "latin": 4,
+   "words": 12
+  },
+  "narrow ar sxgate": {
+   "bad": {},
+   "latin": 54,
+   "words": 60
+  }
+ },
+ "errs": []
+}

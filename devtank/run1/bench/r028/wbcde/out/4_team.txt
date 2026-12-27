@@ -1,0 +1,6 @@
+PASS  Groups is the live screen, with no mockup people or messages  (Groups No groups yet. New group A private stream in Buzz. An owner or admin approves it in Decide. Lena Moe Yield Analys)
+PASS  a group made in the interface waits: nothing in Buzz yet  ([])
+FAIL  the walk stopped  (TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.win [data-slice]').filter({ hasText: /Make the private group Line two/ }).first() to be visible[22m
+)

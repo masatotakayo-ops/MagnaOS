@@ -1,0 +1,53 @@
+--- Inbox, Calendar, Files: backed by their GET, no sample, empty when blocked
+PASS  inbox: the window asks /inbox  (3 requests)
+PASS  inbox: no mockup sample on screen
+PASS  inbox: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  inbox: it comes back when the GET works again
+PASS  calendar: the window asks /calendar  (3 requests)
+PASS  calendar: no mockup sample on screen
+PASS  calendar: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  calendar: it comes back when the GET works again
+PASS  files: the window asks /files  (3 requests)
+PASS  files: no mockup sample on screen
+PASS  files: with its GET blocked it says unavailable and keeps no row  ({"rows":0,"down":true})
+PASS  files: it comes back when the GET works again
+0 failed
+## backing probed at 27 s
+--- the same three windows against the services
+PASS  empty stack: mail and chat connectors say not connected
+PASS  Inbox shows what waits for a decision  (Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. AURORA, decide Needs your decision Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested. Open Decide)
+PASS  after the yes, the Buzz message is in the Inbox  (Plant leads yield-analyst, buzz 27 Dec, 16:16 For your information Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.)
+PASS  second path: the relay holds the same event ids  (2 ids, relay [200, [{"content": "Chasing SolderCo: solder paste for Line )
+PASS  a connector file shows as a stand-in item, its markup as text  (zq7 lena mail buyer@acme.test, outlook (stand-in) 28 Dec, 08:00 Question Ship on Monday? <img src=x onerror=alert(1)>)
+PASS  another person's mail is not there
+PASS  another person shows only as busy
+  .. POST /calendar/find 200 {"slots": [{"start": 1798455600, "end": 1798459200}, {"start": 1798457400, "end": 1798461000}, {"start": 1798459200, "end": 1798462800}, {"start": 1798461000, "end": 1798464600}, {"start": 1798462800,
+PASS  find a time starts after the busy span  (1798455600,1798459200)
+  .. POST /calendar 200 {"booked": "95dba3d05266"}
+PASS  the booking is on the calendar  (Rerun review 28 Dec, 11:00 to 28 Dec, 12:00 aurora Ada Staging, You)
+PASS  second path: one signed Ledger entry for the booking  (seq 215 by lena)
+PASS  a booking over a busy time is refused  (409 someone is busy then; nothing was booked)
+  .. POST /calendar 409 {"error": "someone is busy then; nothing was booked"}
+  .. POST /files 200 {"saved": "handover.txt"}
+PASS  a saved file is listed  (handover.txt 13 B 27 Dec, 16:16)
+PASS  second path: the bytes are in the project home
+PASS  a link to the Ledger key cannot be read  (409 path leaves the project through a link)
+  .. GET /files?desktop=plant&project=home&path=key.txt 409 {"error": "path leaves the project through a link"}
+PASS  the listing hides it and says so
+PASS  the file opens
+PASS  a person of another desktop is refused  (403)
+  .. GET /files?desktop=plant 403 {"error": "no such desktop"}
+PASS  brand: inbox  (21 texts)
+PASS  inbox: service stopped, the window says so and keeps no row  (led Done Improved DESKTOP Projects Files Teach a task Inbox The service cannot be reached.)
+PASS  inbox: service back, rows back
+PASS  brand: calendar  (24 texts)
+PASS  calendar: service stopped, the window says so and keeps no row  ( Done Improved DESKTOP Projects Files Teach a task Calendar The service cannot be reached.)
+PASS  calendar: service back, rows back
+PASS  brand: files  (11 texts)
+PASS  files: service stopped, the window says so and keeps no row  (led Done Improved DESKTOP Projects Files Teach a task Files The service cannot be reached.)
+PASS  files: service back, rows back
+PASS  no console errors
+PASS  no request left the stack
+0 failed
+## places checked at 139 s
+g5_all places: exit 0

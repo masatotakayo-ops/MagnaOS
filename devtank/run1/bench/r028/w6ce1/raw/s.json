@@ -1,0 +1,61 @@
+{
+ "res": {
+  "tiny en _desk": {
+   "bad": {},
+   "latin": 4,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny en vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 49,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny en setup": {
+   "bad": {},
+   "latin": 41,
+   "words": 35,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny en admin": {
+   "bad": {},
+   "latin": 272,
+   "words": 16,
+   "cut": 12,
+   "screens": 14
+  },
+  "tiny ar _desk": {
+   "bad": {},
+   "latin": 1,
+   "words": 9,
+   "cut": 0,
+   "screens": 2
+  },
+  "tiny ar vscode": {
+   "bad": {},
+   "latin": 69,
+   "words": 48,
+   "cut": 0,
+   "screens": 14
+  },
+  "tiny ar setup": {
+   "bad": {},
+   "latin": 40,
+   "words": 25,
+   "cut": 0,
+   "screens": 9
+  },
+  "tiny ar admin": {
+   "bad": {},
+   "latin": 262,
+   "words": 17,
+   "cut": 11,
+   "screens": 14
+  }
+ },
+ "errs": []
+}
