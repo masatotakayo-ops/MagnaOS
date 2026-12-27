@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 4,
- "round": 27,
- "gate_round": 1,
- "phase": "referee",
+ "round": 28,
+ "gate_round": 2,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -427,15 +427,30 @@
    "retired": 3,
    "score": 75.0,
    "explore": false
+  },
+  {
+   "round": 27,
+   "gate": "G5",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 4,
+   "rejected": 2,
+   "retired": 1,
+   "score": 81.2,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [
-  "Arabic and phone width must hold on every window, not only the core ones: every served window translated, no word wider than its box and no overlapping text at 360 px and at 1280 by 800, toasts translated and never raw JSON. Prove it with a walk of all windows in both sizes.",
-  "The Admin center must be live in the leading build: list users, roles, desktops, and budgets from Keycloak and the services; a role removed there must cut off that person's existing sign-in at once (fold in E0141); a lowered budget must stop the next job; each change must be in the Ledger. Prove it in Chromium on the live stack.",
-  "Air-gapped mode must block every request that leaves the stack, including the model client and every adapter, read at the moment of use, with each refusal written to the Ledger. Prove it on the live stack by pointing the model setting at a listener outside the compose network and showing it receives nothing while air-gapped.",
-  "Nothing on a live screen may be invented: the desktop home widgets and the Settings window still show mockup people and numbers beside live data. Every screen the inventory marks live must show only server data for the signed-in person, and any part with no service behind it must say so plainly. Prove it by changing data in the services and walking every live screen."
+  "On the current master, a refusal in Decide is only used to clear holds before a test; nothing checks what a refusal does next. Show on the live stack, in the browser, that refusing a held effect (a group, an agent post, a send) stops it downstream: nothing reaches Buzz or the worker, the job card and Ledger say refused, and the person who asked sees it. Pair it with the matching approve, and save counts.",
+  "Only a handful of the 47 app windows are fully Arabic, and the windows added most recently (Admin center, Inbox, Calendar, Files, Groups, Meetings) are not translated at all. Extend the closed-list translator to every served window, count untranslated strings per window in Arabic, and check right to left layout and overflow at 1280 by 800 and at phone width on a wizard-built stack.",
+  "The outage notice covers Work, Decide, Ledger, and the three places windows, but Settings, the Admin center, Groups, Meetings, and the home widgets are not proven to go blank and labelled when their service stops, and many windows still show mockup samples. Fold the paint rule (only nodes drawn from a server read show) into the master and prove, window by window on the live stack, that each one follows a change made through its API and goes unavailable when its service stops.",
+  "The air-gap guard that covers every socket in the slice and the model service (E0146) is not in the master, and an approved Buzz send was refused while air-gapped because only loopback counted as this server. Fold it into the master tree, show on the live stack that air-gapped mode makes 0 outside connections while Buzz, LiveKit, and Keycloak still work, and that the setting still survives a full down and up."
  ],
  "gate_fails": 1,
  "next_id": 148,
@@ -648,8 +663,5 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0136",
- "_round_problems": [
-  "3 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ]
+ "lead_master": "E0142"
 }

@@ -1,0 +1,25 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 1,
+  "V3": 1,
+  "V4": 0.5,
+  "V5": 1,
+  "V6": 1,
+  "V7": 1,
+  "V8": 0.5
+ },
+ "reran": [
+  {"entry": "E0142", "what": "python3 -B plants.py (no Docker) on master, counting planted breaks that turn red", "got": "26"},
+  {"entry": "E0142", "what": "g5_all.sh stages wizard, restart, work on a copy (project r27sc), PASS lines counted", "got": "113"},
+  {"entry": "E0142", "what": "g5_all.sh admin stage on the same stack: demoted Admin old token refused, doors out of 16", "got": "16"},
+  {"entry": "E0142", "what": "g5_all.sh outage stage then down -v: PASS lines, containers left", "got": "62"},
+  {"entry": "E0142", "what": "grep for a deny decision checked downstream in deploy check scripts (only use is clearing holds before the outage)", "got": "1"}
+ ],
+ "open_questions": [
+  "On the current master, a refusal in Decide is only used to clear holds before a test; nothing checks what a refusal does next. Show on the live stack, in the browser, that refusing a held effect (a group, an agent post, a send) stops it downstream: nothing reaches Buzz or the worker, the job card and Ledger say refused, and the person who asked sees it. Pair it with the matching approve, and save counts.",
+  "Only a handful of the 47 app windows are fully Arabic, and the windows added most recently (Admin center, Inbox, Calendar, Files, Groups, Meetings) are not translated at all. Extend the closed-list translator to every served window, count untranslated strings per window in Arabic, and check right to left layout and overflow at 1280 by 800 and at phone width on a wizard-built stack.",
+  "The outage notice covers Work, Decide, Ledger, and the three places windows, but Settings, the Admin center, Groups, Meetings, and the home widgets are not proven to go blank and labelled when their service stops, and many windows still show mockup samples. Fold the paint rule (only nodes drawn from a server read show) into the master and prove, window by window on the live stack, that each one follows a change made through its API and goes unavailable when its service stops.",
+  "The air-gap guard that covers every socket in the slice and the model service (E0146) is not in the master, and an approved Buzz send was refused while air-gapped because only loopback counted as this server. Fold it into the master tree, show on the live stack that air-gapped mode makes 0 outside connections while Buzz, LiveKit, and Keycloak still work, and that the setting still survives a full down and up."
+ ]
+}

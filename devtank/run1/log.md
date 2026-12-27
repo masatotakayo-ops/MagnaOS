@@ -162,3 +162,7 @@
 - 2026-12-27 10:26  gate G5 review 1: FAILED (3/8)
 - 2026-12-27 10:26  round 27 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-27 13:03  round 27 collected: 6 candidates pending, 0 cells silent
+- 2026-12-27 13:44  round 27 verdicts applied: +4 accepted, 2 rejected, 1 retired
+- 2026-12-27 13:44  leading master set to E0142 by the orchestrator
+- 2026-12-27 13:57  round 27 settled: +4 accepted, 2 rejected, 1 retired, score 81.2
+- 2026-12-27 13:57  round 28 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

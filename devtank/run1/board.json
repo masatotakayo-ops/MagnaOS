@@ -3348,9 +3348,10 @@
    "role": "MICRO",
    "round": 26,
    "gate": "G5",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran g5_all.sh wizard, restart, and work on a copy from down -v: 113 PASS, 0 FAIL (64 plus 49, as claimed, 12 of 12 desktop effects before and after down and up), plants.py 4 of 4 RED; my own variation, rerunning the arabic stage on the same stack after my first attempt was cut by my timeout, gave 145 of 146 with one 409 console error on the wide view, so the Arabic stage is order sensitive rath"
+   "reason": "refuted or replaced by E0142",
+   "retired_round": 27
   },
   "E0137": {
    "id": "E0137",
@@ -3490,7 +3491,9 @@
    "role": "MICRO",
    "round": 27,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran all 7 g5_all.sh stages on a copy (project r27ref1): 389 PASS, 0 FAIL (36, 28, 49, 146, 40, 28, 62), down -v left 0 containers; plants.txt shows 26 of 26 red. It carries E0136's 259 (64, 49, and 146), E0137 (places 40), E0138 (outage), and E0141 (now 16 of 16 doors), and the stage totals match the saved out files, so it beats E0136 with no new contradiction. My own check: diffing slice_service."
   },
   "E0143": {
    "id": "E0143",
@@ -3510,7 +3513,9 @@
    "role": "MICRO",
    "round": 27,
    "gate": "G5",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Re-ran deny_live.sh up, deny, send, and outage on a copy (r27ref5): 61 PASS, 0 FAIL (16, 21, and 24); plants.py gives 5 of 5 red. I recomputed the notice delay from my run: 5.2 to 15.2 s, inside the claimed 5 to 16 s. This is a null probe: denied sends stay off target, which E0072, E0131, and E0135 already showed. The outage notice covers dependencies inside Decide only, with no badge and no Arabi"
   },
   "E0144": {
    "id": "E0144",
@@ -3531,7 +3536,9 @@
    "role": "EXP",
    "round": 27,
    "gate": "G5",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Ran live.sh narrow on a copy (r27ref4): 46 of 46 windows clean in English and in Arabic at 360x740, 5 of 5 toasts in Arabic, and 3479 Latin runs left in Arabic (claimed about 3450), as stated. My own check fails, though: I added a 320x640 view to walk.js and ran local.py, and only 39 (English) and 38 (Arabic) of 46 are clean, with 15 outside and 3 overlap findings (admin, setup, vscode, evolve). S"
   },
   "E0145": {
    "id": "E0145",
@@ -3554,7 +3561,9 @@
    "role": "EXP",
    "round": 27,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran admin_check.sh live on a fresh copy (r27ref3): 40 PASS, 0 FAIL. The demoted Admin's old token got 401 on 18 of 18 doors, also after a restart. A renewed Viewer got roomkey 409 and model 409, a 0 budget refused 3 of 3 jobs with 0 model asks, and a stopped Keycloak gave 503 with 0 rows and then recovered. plants.py gave 10 of 10 red. My own check: diffing against E0142's master confirms its adde"
   },
   "E0146": {
    "id": "E0146",
@@ -3576,7 +3585,9 @@
    "role": "THEO",
    "round": 27,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran live_airgap.py master on a copy (r27ref2): 22 PASS, 0 FAIL in 124 s, and the outside listener got 0 connections while air-gapped. plants.py gave 8 of 8 red. My own check: on egress.py alone, a fresh non-engine thread under the guard was refused for TCP to 203.0.113.5, UDP to 198.51.100.7, and a DNS lookup of example.org, with all 3 recorded. All 3 passed again once the toggle was turned off, w"
   },
   "E0147": {
    "id": "E0147",
@@ -3600,7 +3611,9 @@
    "role": "THEO",
    "round": 27,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran local.sh on master (11 checks, 0 failed) and on base (8 failed, 354 sample hits, versus the claimed 282). The live run of wizard then truth on a copy (r27ref6) gave 12 of 12 PASS, 0 painted sample hits, and 10 windows drawn with 36 not connected. My own check: the sample data is still in the served bytes (for example 'Line yield' 6 times in mockup.html), hidden by one inlined style, so it is u"
   }
  },
  "notes": [
