@@ -1,0 +1,20 @@
+dock buttons 1
+fonts [
+  'DIV Inter 500',
+  'H2 Inter 600',
+  'P Inter 500',
+  'B Inter 600',
+  'BR Inter 500',
+  'SMALL Inter 500',
+  'SELECT Inter 500'
+]
+window 1 live 1 row 1 errors []
+Settings
+
+Workspace settings, read from the server. A change applies to every desktop.
+
+Air-gapped mode
+x
+On
+Off
+Saved and recorded in the Work Ledger.

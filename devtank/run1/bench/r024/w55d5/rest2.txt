@@ -1,0 +1,18 @@
+FAIL  two users on two desktops at once, each held approval only for its desktop: AssertionError the other desktop moved
+FAIL  real Buzz: the AURORA group's message is read back from the relay: AssertionError the agent's message is not on the relay: 0 events
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+FAIL  budget stops a job before its first effect and raising it lets it continue: AssertionError ['D3', 'D5']
+PROBE-END
+FAIL  jobs held before the restart: AssertionError ['D3', 'D7']
+PROBE-END
+exit restart 1
+PASS  a job is held at its send (J4 is held at its send)
+DIES job verifying, relay 1
+buzz stopped
+PASS  died before the read-back, Buzz stopped: the desktop waits (the desktop answered 503, 503)
+PASS  Buzz stayed stopped through that check
+buzz healthy again
+PASS  Buzz back: the job finishes with exactly one message (J4 done; the relay went from 0 to 1)
+PASS  the desktop is free for the next job (a new job was accepted, 200)
+exit kill 0
+left: 0 containers

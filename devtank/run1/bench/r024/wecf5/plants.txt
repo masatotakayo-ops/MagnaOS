@@ -1,0 +1,6 @@
+RED  sample jobs stay | 2 failed, 3 passed in 27.62s
+RED  sample decisions stay | 2 failed, 3 passed in 27.74s
+RED  page can write a job state | 1 failed, 4 passed in 28.10s
+RED  no load on open | 2 failed, 3 passed in 27.24s
+RED  sidebar sample count | 2 failed, 3 passed in 27.76s
+RED  ledger screen left as mockup | 1 failed, 4 passed in 27.57s

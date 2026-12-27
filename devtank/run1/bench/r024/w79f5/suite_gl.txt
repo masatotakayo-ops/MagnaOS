@@ -1,0 +1,9 @@
+........................................................................ [ 88%]
+.........                                                                [100%]
+============================= slowest 5 durations ==============================
+42.77s call     tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[ksa-night]
+36.14s call     tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[ksa-day]
+27.60s call     tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[signature-day]
+27.48s call     tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[signature-night]
+23.14s call     tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[humain-night]
+81 passed in 282.54s (0:04:42)

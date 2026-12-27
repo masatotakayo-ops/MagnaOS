@@ -1,0 +1,144 @@
+Only in ../../r022/we0c1/master/aurora_contracts: __pycache__
+Only in ../../r022/we0c1/master/aurora_contracts/adapters: __pycache__
+diff -ru ../../r022/we0c1/master/aurora_contracts/settings.py master/aurora_contracts/settings.py
+--- ../../r022/we0c1/master/aurora_contracts/settings.py	2026-12-26 23:29:48.400622793 +0000
++++ master/aurora_contracts/settings.py	2026-12-27 03:29:58.161806335 +0000
+@@ -8,11 +8,11 @@
+ with open(os.path.join(os.path.dirname(__file__), "data", "settings.json")) as f:
+     CATALOG = {s["key"]: s for s in json.load(f)}
+ 
+-# AURORA settings the mockup does not show yet, so they are not in the generated settings.json.
+ ADDED = {"aur.worker_answer": {
+     "key": "aur.worker_answer", "label": "Answering a worker's own request", "scope": "workspace",
+     "adminOnly": True, "default": "in-scope", "lock": None, "type": "str", "owner": "AURORA", "held": "A",
+-    "options": ["approvable", "refuse-only", "in-scope"]}}
++    "options": ["approvable", "refuse-only", "in-scope"]}}      # these are AURORA's own, not in the mockup's list
++ADDED["aur.answer_model"] = {k: v for k, v in dict(ADDED["aur.worker_answer"], key="aur.answer_model", label="Model that answers Ask", default="").items() if k != "options"}
+ CATALOG.update(ADDED)
+ 
+ SCOPES = ("device", "me", "desktop", "workspace")
+Only in ../../r022/we0c1/master/aurora_slice: __pycache__
+diff -ru ../../r022/we0c1/master/aurora_slice/restore.py master/aurora_slice/restore.py
+--- ../../r022/we0c1/master/aurora_slice/restore.py	2026-12-26 23:29:48.426580889 +0000
++++ master/aurora_slice/restore.py	2026-12-27 03:29:42.217250978 +0000
+@@ -29,7 +29,7 @@
+     s.gate._n = itertools.count(max(used, default=0) + 1)
+     if not s.shared_settings:            # a shared holder restores itself; an old copy here must not win
+         s.settings.values.update({tuple(k.split("|")): v for k, v in table(state, "settings.values").items()})
+-        s.settings.locks.update({tuple(k.split("|")): v for k, v in table(state, "settings.locks").items()})
++        s.settings.locks.update(table(state, "settings.locks"))
+         s.settings.history[:] = state.get("settings.history", [])
+     s.words.done.update(table(state, "ask.done"))
+     s.board.decide.update(state.get("board.decide", {}))     # the board is recorded whole
+Only in master/aurora_slice: settings_api.py
+Only in master/aurora_slice: settings_screen.js
+diff -ru ../../r022/we0c1/master/aurora_slice/workspace.py master/aurora_slice/workspace.py
+--- ../../r022/we0c1/master/aurora_slice/workspace.py	2026-12-26 23:29:48.414347259 +0000
++++ master/aurora_slice/workspace.py	2026-12-27 03:29:42.216014463 +0000
+@@ -33,7 +33,7 @@
+         self.at = anchors_of(state)
+         self.settings = settings.Settings(self.ledger, {})
+         self.settings.values.update({tuple(k.split("|")): v for k, v in table(state, "settings.values").items()})
+-        self.settings.locks.update({tuple(k.split("|")): v for k, v in table(state, "settings.locks").items()})
++        self.settings.locks = table(state, "settings.locks") if "settings.locks" in state else self.settings.locks
+         self.settings.history[:] = state.get("settings.history", [])
+         # both sources are in place before the first commit, or it would record them as deleted
+         self.ledger.watched["anchor"] = lambda: {"anchor.at[%s]" % d: list(v) for d, v in self.at.items()}
+Only in master/deploy: settings_browser.js
+Only in master/deploy: settings_live.sh
+diff -ru ../../r022/we0c1/master/deploy/staging/model.py master/deploy/staging/model.py
+--- ../../r022/we0c1/master/deploy/staging/model.py	2026-12-26 23:29:48.407111177 +0000
++++ master/deploy/staging/model.py	2026-12-27 03:17:25.661357639 +0000
+@@ -5,6 +5,12 @@
+ 
+ UP = os.environ.get("AURORA_MODEL_UPSTREAM", "").rstrip("/")
+ NAME = os.environ.get("AURORA_MODEL") or "stand-in"
++OTHER = "stand-in-b"           # the stand-in offers a second name, so a change of model can be seen
++
++def answer(body):
++    asked = json.loads(body or b"{}").get("model") or NAME
++    said = "STAND-IN: no model ran." + ("" if asked == NAME else " Asked for %s." % asked)
++    return json.dumps({"model": asked, "response": said, "done": True}).encode()
+ 
+ def upstream(path, body=None):
+     with urllib.request.urlopen(urllib.request.Request(UP + path, body, {"Content-Type": "application/json"}),
+@@ -35,7 +41,7 @@
+                 ok = ready()
+                 return self._send(200 if ok else 503, json.dumps({"model": NAME, "stand_in": not UP, "ready": ok}).encode())
+             if self.path == "/api/tags":
+-                return self._send(200, upstream("/api/tags") if UP else json.dumps({"models": [{"name": NAME}]}).encode())
++                return self._send(200, upstream("/api/tags") if UP else json.dumps({"models": [{"name": NAME}, {"name": OTHER}]}).encode())
+         except Exception as e:
+             return self._send(503, json.dumps({"error": str(e)}).encode())
+         self._send(404, b"{}")
+@@ -45,8 +51,7 @@
+         if self.path != "/api/generate":
+             return self._send(404, b"{}")
+         try:
+-            out = upstream("/api/generate", body) if UP else json.dumps(
+-                {"model": NAME, "response": "STAND-IN: no model ran.", "done": True}).encode()
++            out = upstream("/api/generate", body) if UP else answer(body)
+         except Exception as e:
+             return self._send(503, json.dumps({"error": str(e)}).encode())
+         self._send(200, out)
+Only in master/deploy/staging: settings_check.py
+diff -ru ../../r022/we0c1/master/deploy/staging/slice_service.py master/deploy/staging/slice_service.py
+--- ../../r022/we0c1/master/deploy/staging/slice_service.py	2026-12-27 01:04:22.952452334 +0000
++++ master/deploy/staging/slice_service.py	2026-12-27 03:17:25.660569290 +0000
+@@ -8,7 +8,7 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import core, desktops, meeting, mocks, model, server, verify, workspace
++from aurora_slice import core, desktops, meeting, mocks, model, server, settings_api, verify, workspace
+ import keycloak
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+@@ -141,7 +141,9 @@
+                 own = desktops.personal_key(who[0])
+                 return self._json(200, {"desktops": desktops.group_desktops(who[0]) + ([desktops.MINE] if own else [])})
+             if u.path == "/":
+-                return self._send(200, server.page(os.path.join(server.HERE, "mockup.html")), "text/html")
++                return self._send(200, settings_api.add_screen(server.page(os.path.join(server.HERE, "mockup.html"))), "text/html")
++            if u.path == "/settings":
++                return self._json(200, settings_api.view(top, who[0]))
+             if u.path != "/state":
+                 return self._json(404, {"error": "no such path"})
+             try:
+@@ -205,6 +207,13 @@
+             if who is None:
+                 return
+             p, desktop = who
++            if self.path == "/settings":            # workspace settings: no desktop engine is opened
++                try:
++                    return self._json(200, settings_api.change(top, p, a["key"], a["value"]))
++                except (perm.Refused, KeyError, TypeError, ValueError) as e:
++                    return self._json(409, {"error": str(e)})
++                except OSError as e:
++                    return self._json(503, {"error": str(e)})
+             reply, app = {}, None
+             try:
+                 if self.path == "/say" and str(a.get("text", "")).strip().rstrip(".!").lower() in EVERY:
+@@ -216,7 +225,8 @@
+                     reply = {"token": meeting.agent_token(key.strip(), secret.strip(), app.agent_for(p),
+                                                           desktop, a["room"])}
+                 elif self.path == "/model/ask":
+-                    reply = {"said": model.Model().generate(p, desktop, str(a["text"]))}
++                    reply = {"said": model.Model(name=top.settings.get(settings_api.MODEL, p) or None
++                                                ).generate(p, desktop, str(a["text"]))}
+                 else:
+                     with lock:
+                         if self.path == "/say":
+diff -ru ../../r022/we0c1/master/tests/test_settings.py master/tests/test_settings.py
+--- ../../r022/we0c1/master/tests/test_settings.py	2026-12-26 23:29:48.406294240 +0000
++++ master/tests/test_settings.py	2026-12-27 03:17:25.660940135 +0000
+@@ -38,7 +38,7 @@
+     return next(k for k, s in sorted(CATALOG.items()) if s["owner"] != "AURORA" and s["scope"] == "me" and s["type"] == "bool")
+ 
+ def test_catalog():
+-    assert len(CATALOG) == 92 + len(ADDED) and list(ADDED) == ["aur.worker_answer"]
++    assert len(CATALOG) == 92 + len(ADDED) and list(ADDED) == ["aur.worker_answer", "aur.answer_model"]
+     assert all(s["scope"] in SCOPES and s["owner"] in OWNERS and s["label"] and s["type"] in ("bool", "int", "float", "str")
+                for s in CATALOG.values())
+     assert all(s["owner"] == "AURORA" for s in CATALOG.values() if s["held"] == "A")
+Only in master/tests: test_settings_screen.py

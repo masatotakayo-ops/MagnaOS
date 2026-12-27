@@ -1,0 +1,2 @@
+lock on sys.airgap after restart: None
+unlocked priv.retention locked again: True

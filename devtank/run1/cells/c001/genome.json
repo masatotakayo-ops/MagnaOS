@@ -1,14 +1,18 @@
 [
  {
-  "line": "Measure what backs a screen by marking the server's strings and looking for the mark; never trust the label.",
+  "line": "Draw a live screen only from server reads; kept sample lists and later timers bring false states back, so block them and compare counts with the server.",
+  "from": "E0119"
+ },
+ {
+  "line": "Merge accepted changes on a copy of the base, then re-run live; restart check needs the Buzz group set up first.",
   "from": "E0117"
  },
  {
-  "line": "Pin the screen count and mockup digest; an enumeration that shrinks silently must fail.",
-  "from": "E0112"
+  "line": "Judge a planted page only after it has loaded the job; count the break only when that judge fails.",
+  "from": "E0119"
  },
  {
-  "line": "Plant each break in a copy and count it only when the judge fails.",
-  "from": "E0049"
+  "line": "Wait for the condition, not a fixed time: under 4 cells of load a correct screen looks wrong.",
+  "from": "E0119"
  }
 ]

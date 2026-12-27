@@ -1,22 +1,22 @@
 [
  {
-  "line": "Plant a break in each new rule, unit and live; restart one service per plant on a single stack, so nine live plants cost one start-up.",
+  "line": "Plant a break per rule, unit and live; restart one service per live plant on one stack. Skip plants unless the clean run passed, or they go red for nothing.",
   "from": "E0081"
  },
  {
-  "line": "Check the refusal message names the rule, not only the status code.",
+  "line": "Assert the refusal names its rule, so a second guard behind a removed one still shows red.",
   "from": "E0087"
  },
  {
-  "line": "Serving a page is not loading it: open every window and theme in a real browser; missing files and outside links show only then.",
+  "line": "Click through the served page: demo windows cover panels and a redraw on change swallows clicks. Debug with a local page server before paying for a stack.",
   "from": "E0081"
  },
  {
-  "line": "When a step moves in start-up order, rerun every live check that assumed it existed.",
-  "from": "E0096"
+  "line": "Test with accounts created at run time: their token subject is a UUID.",
+  "from": "E0102"
  },
  {
-  "line": "Test with accounts created at run time: their token subject is a UUID, not the seeded user name.",
-  "from": "E0102"
+  "line": "Keycloak 26.8 admin API from a service client needs the admin URL audience and the kc-admin-api scope, else 401.",
+  "from": "E0120"
  }
 ]

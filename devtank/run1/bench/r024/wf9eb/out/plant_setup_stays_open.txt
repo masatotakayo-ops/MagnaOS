@@ -1,0 +1,19 @@
+FAIL  lena: the served sign-in page  (http://127.0.0.1:18765/setup)
+FAIL  lena sees only their desktops in the switcher  (["Plant","Finance","Personal","New desktop"])
+FAIL  lena: /desktops gives the same
+FAIL  lena is refused on finance, by name of the rule  ([401,"not signed in"])
+FAIL  the page carries the workspace name  (["Fabline",false])
+FAIL  lena asks the model  ([401,{"error":"not signed in"}])
+PASS  wrong code after setup: named rule  ([409,{"error":"setup refused: the setup code is wrong"}])
+FAIL  setup cannot run twice  ([200,{"workspace":"Second Try","desktops":["lab","yard"],"people":1}])
+FAIL  pete: the served sign-in page  (http://127.0.0.1:18765/setup)
+FAIL  pete sees only their desktops in the switcher  (["Plant","Finance","Personal","New desktop"])
+FAIL  pete: /desktops gives the same
+FAIL  omar: the served sign-in page  (http://127.0.0.1:18765/setup)
+FAIL  omar sees only their desktops in the switcher  (["Plant","Finance","Personal","New desktop"])
+FAIL  omar: /desktops gives the same
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 13
+model service was asked for: ["stand-in-large", "stand-in-large", "stand-in-large", "stand-in-large", "stand-in"]
+FAIL  the model chosen at setup is the one asked

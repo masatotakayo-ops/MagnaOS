@@ -1,0 +1,35 @@
+Base: master E0117 (bench/r022/we0c1/master). master/ is that tree plus E0119, E0120, E0122, E0123 folded in and wired. Copy master/ whole.
+added aurora_slice/answer.py: E0122 question jobs
+added aurora_slice/board.py: one screen read
+added aurora_slice/brand.py: E0123 brand door
+added aurora_slice/fonts/: local font files
+added aurora_slice/web.py: E0120 browser sign-in
+changed aurora_slice/bridge.js: live screens only
+changed aurora_slice/core.py: E0122 answer jobs
+changed aurora_slice/model.py: whole model report
+changed aurora_slice/server.py: brand, board, artwork
+changed deploy/staging/slice_service.py: sign-in, say, board
+changed deploy/staging/model.py: prompt digest answer
+added deploy/staging/ask_check.py: live Ask check
+added deploy/staging/web_check.py: live sign-in check
+changed deploy/smoke.sh: two more checks
+changed deploy/STANDINS.md: artwork stand-ins listed
+added deploy/INVENTORY.md: E0119 rows updated
+added deploy/ask_browser.py: browser Ask check
+added deploy/ask_browser.js: browser Ask check
+added deploy/screens_check.py: browser screens check
+added deploy/screens_check.js: browser screens check
+added tests/test_ask_answer.py: E0122 tests
+added tests/test_board.py: board route test
+added tests/test_brand.py: E0123 tests
+added tests/test_web.py: sign-in tests
+added tools/brand/: brand walk tools (oxford_ok.json has one more clause than E0123, the timed label that made the walk test fail)
+changed tools/make_designs.py: E0122 design rows
+changed tools/detections.py: E0122 detection rows
+changed specs/ask/design.md: regenerated file
+changed specs/budgets/design.md: regenerated file
+changed specs/buzz/design.md: regenerated file
+changed specs/decide/design.md: regenerated file
+changed specs/events/design.md: regenerated file
+changed specs/interface/design.md: regenerated file
+changed specs/model-gate/design.md: regenerated file

@@ -1,0 +1,39 @@
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+===== ask (03:36:29, load 18.16, 15.10, 11.29)
+PASS  Ask: a question becomes a done job, answered by the model service, in the Ledger (J1 done, 6 Ledger events)
+PASS  Ask: a Viewer, another desktop's member, and a command word make no job (vic 409, pete 403, lena 409)
+PASS  Ask: an answer job runs beside a held send and releases nothing (J3 answered while J2 waited in Decide)
+PROBE-END
+PASS  the answer is on screen and carries the digest of the typed words: AURORA answered J4 STAND-IN: no model ran. Prompt cf396dc1ccee received.
+PASS  Work holds the job: typed words, done, asker, answer: ['What is slipping today? <img src=x onerror=window.PWNED=1>', 'done', 'lena', 'STAND-IN: no model ran. Prompt cf396dc1ccee received.']
+PASS  the Work window shows the job: ('J4', 'Ask AURORA\nNow\nList\nBoard\nMAIN\nAsk\nInbox\nDecide\n3\nArtifacts\nPeople\nAgents\nGroups\nMeetings\nCalendar\nACTIVITY\nNow\n7\nLive\nScheduled\n8\nDone\nImproved\nDESKTOP\nProjects\nFiles\nTeach a task\nView\nSearch work\nSt')
+PASS  the typed markup ran nowhere: False
+PASS  the desktop's Ledger has the job from created to verified: ['job.created', 'worker.started', 'admin.action', 'admin.action', 'worker.done', 'verify.pass']
+seen, not part of the verdict: console errors [], outside requests []
+ask_browser: 0 failed
+exit ask: 0
+===== l1 (03:37:06, load 16.81, 15.15, 11.46)
+node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use 127.0.0.1:18765
+    at Server.setupListenHandle [as _listen2] (node:net:1941:16)
+    at listenInCluster (node:net:1998:12)
+    at node:net:2207:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1977:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '127.0.0.1',
+  port: 18765
+}
+
+Node.js v22.23.5
+exit l1: 1
+down: 0 containers left

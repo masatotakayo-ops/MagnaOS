@@ -1,0 +1,53 @@
+{
+ "cell": "c006",
+ "round": 24,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Judge a setting by what each desktop does, not by what the settings page or status says it holds.",
+   "from": "E0042"
+  },
+  {
+   "line": "Plant each break on the live stack and check that only the column it should turn red does.",
+   "from": "E0084"
+  },
+  {
+   "line": "After adding code, run the whole old suite in parts under 300 s and regenerate design documents.",
+   "from": "E0030"
+  },
+  {
+   "line": "A door offers a closed name list; every other name is refused and writes nothing.",
+   "from": "E0048"
+  },
+  {
+   "line": "A served page starts behind the mockup's gate overlay; a browser check must enter as a person does.",
+   "from": "E0123"
+  }
+ ],
+ "read": [
+  "E0115",
+  "E0041",
+  "E0098",
+  "E0122",
+  "E0123"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Offer a setting only if read where it acts, at use",
+   "statement": "Settings law: a row is changeable only if code reads it from the one workspace holder at the moment it acts (4 keys: air-gapped, model, worker answering, own budget warning), the other 90 are counted as not connected and refused, and setting a value already in force writes nothing. Live on E0117 plus this change, 3 changes made on the served Settings screen show 9 of 9 desktop effects (3 settings by plant, finance, personal) without a restart and 9 of 9 after full down and up, with 3 setting.changed entries in the workspace chain and 0 in the 3 desktop chains; reading the model once at start gives 6 of 9. Limits: stand-in model, air-gap effect read from each engine's status (no outside call attempted), the older /say path can still record unconnected keys, smoke.sh not rerun, base has no sign-in or local fonts (test injects the token, 4 Google font requests aborted), and the full run was cut by its 590 s timeout after the last check (teardown run by hand).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/w79f5/live_full.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r024/w79f5 && python3 -B live.py broken NAME change (about 4 to 5 min, 3 FAIL, live_planted.txt); python3 -B live.py master NAME full (5 to 10 min by load, live_full.txt, teardown_full.txt; then docker compose -p NAME down -v if cut). No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_settings_api.py; full suite 761 passed, 10 skipped in suite_af, suite_gl, suite_mr, suite_sz .txt. Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0117",
+    "E0115",
+    "E0041"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done; merger: apply CHANGES.txt from bench/r024/w79f5/master (model.chosen covers E0122 jobs too). Docker daemon died once mid-run; I restarted it."
+}

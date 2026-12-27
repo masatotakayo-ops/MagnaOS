@@ -1,0 +1,33 @@
+start 04:06:43, phase faults
+stack up 04:08:30
+PASS  change (200 changed, 200 same value again no change, 200 changed)
+  desktop lena:plant     air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop pete:finance   air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop lena:personal  air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop ada:personal   air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  chain _workspace                   setting.changed {'sys.airgap': 1, 'aur.answer_model': 1}
+  chain finance                      setting.changed none
+  chain p_cc967443070ab409a57a455d   setting.changed none
+  chain p_fdee430d40bd57deeac186cd   setting.changed none
+  chain plant                        setting.changed none
+PASS  count on stand-in-b (4 of 4 desktops air-gapped=True on model stand-in-b; recorded once in the workspace chain, 0 in 4 desktop chains)
+== model service stopped
+PASS  outage (model change 503, screen still reads 200, nothing recorded)
+model after the checks: exited
+== approved send while air-gapped (observation)
+PASS  send (ask 200 | approve D1 200 {} | approve D2 409 {"error": "air-gapped: buzz is outside this server"} | jobs {'J1': 'held'}, group messages 0, open ['D3'])
+== planted break: each desktop keeps its own settings (holder=None). This count must FAIL.
+1
+  desktop lena:plant     air-gapped=False model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop pete:finance   air-gapped=False model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop lena:personal  air-gapped=False model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop ada:personal   air-gapped=False model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  chain _workspace                   setting.changed {'sys.airgap': 1, 'aur.answer_model': 1}
+  chain finance                      setting.changed none
+  chain p_cc967443070ab409a57a455d   setting.changed none
+  chain p_fdee430d40bd57deeac186cd   setting.changed none
+  chain plant                        setting.changed none
+FAIL  count on stand-in-b: AssertionError ('desktops not in force', [('lena:plant', False, 'STAND-IN: no model ran. Asked for stand-in-b.'), ('pete:finance', False, 'STAND-IN: no model ran. Asked for stand-in-b.'), ('lena:personal', False, 'STAND-IN: no model ran. Asked for stand-in-b.'), ('ada:personal', False, 'STAND-IN: no model ran. Ask
+PASS  planted break goes red
+end 04:09:23; failed=0
+left: 0 containers, 0 volumes

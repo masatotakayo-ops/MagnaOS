@@ -8,7 +8,7 @@
  "gate": 4,
  "round": 24,
  "gate_round": 2,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -393,7 +393,7 @@
   "No served screen has been checked in Arabic. Can the interface switch between English and Arabic on every served screen, with right-to-left layout, an Arabic face served by the stack itself, and no untranslated strings on Ask, Work, Decide, and Ledger? Measure in Chromium at 1280 by 800 and at phone width: count untranslated strings, elements that overflow, and screens whose direction stays left-to-right, and plant one break of each kind."
  ],
  "gate_fails": 0,
- "next_id": 124,
+ "next_id": 130,
  "lab": {
   "G1": [
    {
@@ -603,5 +603,6 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0117"
+ "lead_master": "E0117",
+ "_round_problems": []
 }

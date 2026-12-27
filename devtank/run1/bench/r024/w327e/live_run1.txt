@@ -1,0 +1,51 @@
+start 03:44:17
+stack up 03:49:02
+PASS  door (unsigned 401; member, viewer, wrong type, gate off, unknown model 409; nothing recorded)
+  desktop lena:plant     air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop pete:finance   air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop lena:personal  air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop ada:personal   air-gapped=False model said 'STAND-IN: no model ran.'
+  chain _workspace                   setting.changed none
+  chain finance                      setting.changed none
+  chain p_cc967443070ab409a57a455d   setting.changed none
+  chain p_fdee430d40bd57deeac186cd   setting.changed none
+  chain plant                        setting.changed none
+PASS  count off stand-in (4 of 4 desktops air-gapped=False on model stand-in; recorded once in the workspace chain, 0 in 4 desktop chains)
+FAIL  browser change: TimeoutError: page.waitForSelector: Timeout 40000ms exceeded.
+Call log:
+[2m  - waiting for locator('.win[data-id="settings"] [data-row="sys.airgap"]') to be visible[22m
+
+  desktop lena:plant     air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop pete:finance   air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop lena:personal  air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop ada:personal   air-gapped=False model said 'STAND-IN: no model ran.'
+  chain _workspace                   setting.changed none
+  chain finance                      setting.changed none
+  chain p_cc967443070ab409a57a455d   setting.changed none
+  chain p_fdee430d40bd57deeac186cd   setting.changed none
+  chain plant                        setting.changed none
+FAIL  count on stand-in-b: AssertionError ('desktops not in force', [('lena:plant', False, 'STAND-IN: no model ran.'), ('pete:finance', False, 'STAND-IN: no model ran.'), ('lena:personal', False, 'STAND-IN: no model ran.'), ('ada:personal', False, 'STAND-IN: no model ran.')])
+== full stack down (volumes kept) and up
+containers after down: 0
+stack up 03:52:19
+  desktop lena:plant     air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop pete:finance   air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop lena:personal  air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop ada:personal   air-gapped=False model said 'STAND-IN: no model ran.'
+  chain _workspace                   setting.changed none
+  chain finance                      setting.changed none
+  chain p_cc967443070ab409a57a455d   setting.changed none
+  chain p_fdee430d40bd57deeac186cd   setting.changed none
+  chain plant                        setting.changed none
+FAIL  count on stand-in-b: AssertionError ('desktops not in force', [('lena:plant', False, 'STAND-IN: no model ran.'), ('pete:finance', False, 'STAND-IN: no model ran.'), ('lena:personal', False, 'STAND-IN: no model ran.'), ('ada:personal', False, 'STAND-IN: no model ran.')])
+FAIL  browser read: TimeoutError: page.waitForSelector: Timeout 40000ms exceeded.
+Call log:
+[2m  - waiting for locator('.win[data-id="settings"] [data-row="sys.airgap"]') to be visible[22m
+
+== model service stopped
+FAIL  outage: AssertionError {'key': 'aur.answer_model', 'label': 'Model that answers Ask', 'type': 'str', 'value': 'stand-in', 'read_by': 'Ask the model, on every desktop.', 'locked': False, 'can_change': True, 'options': None}
+model after the checks: exited
+== approved send while air-gapped (observation)
+PASS  send (ask 200 | approve D1 200 {} | approve D2 200 {} | approve D3 200 {} | jobs {'J1': 'done'}, group messages 1, open [])
+== planted break: each desktop keeps its own settings (holder=None). This count must FAIL.
+1

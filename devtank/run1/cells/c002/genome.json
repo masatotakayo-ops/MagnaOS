@@ -8,15 +8,19 @@
   "from": "E0117"
  },
  {
-  "line": "Compare what a page claims with the server's own job state after waiting; the mockup's demo timers keep running over real data.",
-  "from": "E0074"
+  "line": "Do not repaint a mockup card with server state; make its fields read-only views of the server, so no demo timer can write them.",
+  "from": "E0119"
  },
  {
-  "line": "A new script opens a desktop as the service does: an admin approves the group first, or the send never completes on a fresh stack.",
+  "line": "A script opens the desktop it means by name: an admin in two groups lands on the first one, not the one under test.",
   "from": "E0115"
  },
  {
   "line": "A rule the owner has not decided stays at its default-off setting; checks must not depend on it.",
   "from": "E0116"
+ },
+ {
+  "line": "After merging, delete each plant's guard and see red; a guard that stays green is redundant or the check looks in the wrong place.",
+  "from": "E0119"
  }
 ]

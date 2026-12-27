@@ -1,0 +1,29 @@
+## first start: stack up in 130 s, slice started 2026-12-27T03:34:35.831886221Z
+PASS  default: plant does 3 of 3 {"aur.worker_answer": "in-scope", "sys.airgap": false, "sys.model": "stand-in"}
+PASS  default: finance does 3 of 3 {"aur.worker_answer": "in-scope", "sys.airgap": false, "sys.model": "stand-in"}
+PASS  default: personal does 3 of 3 {"aur.worker_answer": "in-scope", "sys.airgap": false, "sys.model": "stand-in"}
+## default: 9 of 9 desktop effects as set
+   browser: {"fail": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#dock [data-dock=\"settings\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"dk \" data-dock=\"settings\" aria-label=\"Settings\">\u2026</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div id=\"gate\">\u2026</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting "}
+FAIL  an admin changes 3 settings on the served screen 
+FAIL  a second open screen shows the change with no reload None ms
+FAIL  a member's controls are disabled 
+PASS  refused: member, unknown model, unconnected setting [409, 409, 409]
+FAIL  setting the same values again changes nothing 
+PASS  after change, no restart: plant does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+PASS  after change, no restart: finance does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+PASS  after change, no restart: personal does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+## after change, no restart: 9 of 9 desktop effects as set
+PASS  the slice was not restarted 
+   before down chain _workspace entries  10, setting.changed 3, verify problems 0
+   before down chain finance    entries  12, setting.changed 0, verify problems 0
+   before down chain personal   entries  15, setting.changed 0, verify problems 0
+   before down chain plant      entries  12, setting.changed 0, verify problems 0
+PASS  before down: workspace chain holds each of 3 changes exactly once ['sys.airgap', 'sys.model', 'aur.worker_answer']
+PASS  before down: 3 desktop chains hold no settings entry 
+PASS  full stack down: no container left 
+## second start: stack up in 116 s, slice started 2026-12-27T03:37:31.766048579Z
+PASS  a new slice process 
+PASS  after down and up: plant does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+PASS  after down and up: finance does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+PASS  after down and up: personal does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+## after down and up: 9 of 9 desktop effects as set

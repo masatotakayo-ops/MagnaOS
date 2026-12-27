@@ -1,0 +1,12 @@
+aurora_slice/settings_api.py  added: settings read and write door
+aurora_slice/settings_screen.js  added: live Settings window
+aurora_slice/workspace.py  changed: locks survive restart
+aurora_slice/restore.py  changed: locks survive restart
+aurora_contracts/settings.py  changed: answer model setting
+deploy/staging/slice_service.py  changed: settings route, model
+deploy/staging/model.py  changed: stand-in second model
+deploy/staging/settings_check.py  added: live settings checks
+deploy/settings_browser.js  added: browser settings test
+deploy/settings_live.sh  added: one command runner
+tests/test_settings.py  changed: one expected key
+tests/test_settings_screen.py  added: unit tests

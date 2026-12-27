@@ -1,0 +1,15 @@
+E       AssertionError: <re.Match object; span=(119, 130), match='Scheduled 8'>
+E       assert ('Ask AURORA Now List Board MAIN Ask Inbox Decide 3 Artifacts People Agents Groups Meetings Calendar ACTIVITY Now 7 Liv...8 Waiting on you Supplier email, solder paste M H Watch Held 1 WO-2415 Held Supplier risk scan, 14 suppliers P H Watch' and not <re.Match object; span=(119, 130), match='Scheduled 8'>)
+E        +  where <re.Match object; span=(119, 130), match='Scheduled 8'> = <built-in method search of re.Pattern object at 0x20a9ff30>('Ask AURORA Now List Board MAIN Ask Inbox Decide 3 Artifacts People Agents Groups Meetings Calendar ACTIVITY Now 7 Liv...8 Waiting on you Supplier email, solder paste M H Watch Held 1 WO-2415 Held Supplier risk scan, 14 suppliers P H Watch')
+E        +    where <built-in method search of re.Pattern object at 0x20a9ff30> = re.compile('WO-\\d{4}|Line 3 yield recovery|oven zone|Shift handover|supplier scan|Board brief|\\bMei\\b|Scheduled 8').search
+E       AssertionError: <re.Match object; span=(111, 122), match='Scheduled 8'>
+E       assert ('Ask AURORA Decide MAIN Ask Inbox Decide 3 Artifacts People Agents Groups Meetings Calendar ACTIVITY Now 7 Live Schedu...order WO-2417 Evidence 6 of 6 checked Who can approve Line manager If it goes wrong Automatic rollback Approve Not now' and not <re.Match object; span=(111, 122), match='Scheduled 8'>)
+E        +  where <re.Match object; span=(111, 122), match='Scheduled 8'> = <built-in method search of re.Pattern object at 0x20a9ff30>('Ask AURORA Decide MAIN Ask Inbox Decide 3 Artifacts People Agents Groups Meetings Calendar ACTIVITY Now 7 Live Schedu...order WO-2417 Evidence 6 of 6 checked Who can approve Line manager If it goes wrong Automatic rollback Approve Not now')
+E        +    where <built-in method search of re.Pattern object at 0x20a9ff30> = re.compile('WO-\\d{4}|Line 3 yield recovery|oven zone|Shift handover|supplier scan|Board brief|\\bMei\\b|Scheduled 8').search
+E       KeyError: 'card'
+E       assert (0 == 1)
+FAILED tests/test_screens.py::test_a_screen_with_no_server_data_shows_no_sample_data[work]
+FAILED tests/test_screens.py::test_a_screen_with_no_server_data_shows_no_sample_data[decide]
+FAILED tests/test_screens.py::test_a_queued_job_cannot_become_done_on_the_page
+FAILED tests/test_screens.py::test_a_reload_shows_the_waiting_decision_and_the_signed_entries
+4 failed, 1 passed in 28.49s

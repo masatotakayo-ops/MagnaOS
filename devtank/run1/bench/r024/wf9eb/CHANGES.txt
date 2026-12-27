@@ -1,0 +1,12 @@
+# Apply AFTER E0120 (base here = bench/r023/w3651/master = E0117 + E0120). Patch form: change.diff.
+aurora_slice/first_run.py  added: setup service, pages
+aurora_slice/first_run.js  added: wizard sends answers
+deploy/staging/keycloak_setup.py  added: Keycloak admin port
+deploy/staging/realm_empty.json  added: empty realm, client
+tests/test_setup.py  added: 20 setup tests
+deploy/staging/slice_service.py  changed: setup routes, home
+deploy/staging/model.py  changed: two names, /asked
+deploy/compose.yaml  changed: realm, code, secret
+deploy/up.sh  changed: code, secret, AURORA_REALM
+# Note for the merger: a new Ask-as-job path (E0122) should call Model(name=setup.record.get("model")) too.
+# A .env written before this change has no setup code, so setup stays closed there (correct for seeded staging).

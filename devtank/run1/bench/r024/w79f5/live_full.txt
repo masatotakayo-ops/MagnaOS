@@ -1,0 +1,37 @@
+## first start: stack up in 234 s, slice started 2026-12-27T03:42:46.890022118Z
+PASS  default: plant does 3 of 3 {"aur.worker_answer": "in-scope", "sys.airgap": false, "sys.model": "stand-in"}
+PASS  default: finance does 3 of 3 {"aur.worker_answer": "in-scope", "sys.airgap": false, "sys.model": "stand-in"}
+PASS  default: personal does 3 of 3 {"aur.worker_answer": "in-scope", "sys.airgap": false, "sys.model": "stand-in"}
+## default: 9 of 9 desktop effects as set
+   browser: {"errors": [], "outside": ["fonts.googleapis.com", "fonts.googleapis.com", "fonts.googleapis.com", "fonts.googleapis.com"], "ada_before": {"sys.airgap": ["false", true], "sys.model": ["", true], "aur.worker_answer": ["in-scope", true], "aur.warn": ["80", true]}, "pete_before": {"sys.airgap": ["false", false], "sys.model": ["", false], "aur.worker_answer": ["in-scope", false], "aur.warn": ["80", true]}, "post sys.airgap": [200, {"changed": true, "value": true}], "post sys.model": [200, {"changed": true, "value": "stand-in-b"}], "post aur.worker_answer": [200, {"changed": true, "value": "refuse-only"}], "pete_saw_it_after_ms": 821, "pete_reloads": 0, "pete_after": {"sys.airgap": ["true", false], "sys.model": ["stand-in-b", false], "aur.worker_answer": ["refuse-only", false], "aur.warn": ["80", true]}}
+PASS  an admin changes 3 settings on the served screen 
+PASS  a second open screen shows the change with no reload 821 ms
+PASS  a member's controls are disabled 
+PASS  refused: member, unknown model, unconnected setting [409, 409, 409]
+PASS  setting the same values again changes nothing 
+PASS  after change, no restart: plant does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+PASS  after change, no restart: finance does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+PASS  after change, no restart: personal does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+## after change, no restart: 9 of 9 desktop effects as set
+PASS  the slice was not restarted 
+   before down chain _workspace entries  10, setting.changed 3, verify problems 0
+   before down chain finance    entries  12, setting.changed 0, verify problems 0
+   before down chain personal   entries  15, setting.changed 0, verify problems 0
+   before down chain plant      entries  12, setting.changed 0, verify problems 0
+PASS  before down: workspace chain holds each of 3 changes exactly once ['sys.airgap', 'sys.model', 'aur.worker_answer']
+PASS  before down: 3 desktop chains hold no settings entry 
+PASS  full stack down: no container left 
+## second start: stack up in 267 s, slice started 2026-12-27T03:48:10.377047452Z
+PASS  a new slice process 
+PASS  after down and up: plant does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+PASS  after down and up: finance does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+PASS  after down and up: personal does 3 of 3 {"aur.worker_answer": "refuse-only", "sys.airgap": true, "sys.model": "stand-in-b"}
+## after down and up: 9 of 9 desktop effects as set
+   browser: {"errors": [], "outside": ["fonts.googleapis.com", "fonts.googleapis.com", "fonts.googleapis.com", "fonts.googleapis.com"], "ada_before": {"sys.airgap": ["true", true], "sys.model": ["stand-in-b", true], "aur.worker_answer": ["refuse-only", true], "aur.warn": ["80", true]}, "pete_before": {"sys.airgap": ["true", false], "sys.model": ["stand-in-b", false], "aur.worker_answer": ["refuse-only", false], "aur.warn": ["80", true]}}
+PASS  the screen shows the 3 values after the restart 
+   after up chain _workspace entries  13, setting.changed 3, verify problems 0
+   after up chain finance    entries  13, setting.changed 0, verify problems 0
+   after up chain personal   entries  16, setting.changed 0, verify problems 0
+   after up chain plant      entries  13, setting.changed 0, verify problems 0
+PASS  after up: workspace chain holds each of 3 changes exactly once ['sys.airgap', 'sys.model', 'aur.worker_answer']
+PASS  after up: 3 desktop chains hold no settings entry 

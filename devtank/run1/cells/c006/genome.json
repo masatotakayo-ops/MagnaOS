@@ -1,22 +1,22 @@
 [
  {
-  "line": "Put a door rule in the served bytes plus a browser check; runtime-only CSS misses elements shown mid-animation.",
-  "from": "E0054"
- },
- {
-  "line": "Computed style can lie (font named, glyph missing): check what the component really draws, not what it declares.",
+  "line": "Judge a setting by what each desktop does, not by what the settings page or status says it holds.",
   "from": "E0042"
  },
  {
-  "line": "Open a route without sign-in only by closed name list; junk test: one answer per attempt, every other a refusal.",
-  "from": "E0048"
- },
- {
-  "line": "Plant each break and read the failure line; a missed plant means the assertion is too weak, fix it.",
+  "line": "Plant each break on the live stack and check that only the column it should turn red does.",
   "from": "E0084"
  },
  {
-  "line": "After adding code, run the whole old suite and regenerate design documents before submitting.",
+  "line": "After adding code, run the whole old suite in parts under 300 s and regenerate design documents.",
   "from": "E0030"
+ },
+ {
+  "line": "A door offers a closed name list; every other name is refused and writes nothing.",
+  "from": "E0048"
+ },
+ {
+  "line": "A served page starts behind the mockup's gate overlay; a browser check must enter as a person does.",
+  "from": "E0123"
  }
 ]

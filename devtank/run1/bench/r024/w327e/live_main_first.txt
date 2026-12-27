@@ -1,0 +1,55 @@
+start 04:00:31, phase main
+stack up 04:03:00
+PASS  door (unsigned 401; member, viewer, wrong type, gate off, unknown model 409; nothing recorded)
+  desktop lena:plant     air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop pete:finance   air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop lena:personal  air-gapped=False model said 'STAND-IN: no model ran.'
+  desktop ada:personal   air-gapped=False model said 'STAND-IN: no model ran.'
+  chain _workspace                   setting.changed none
+  chain finance                      setting.changed none
+  chain p_cc967443070ab409a57a455d   setting.changed none
+  chain p_fdee430d40bd57deeac186cd   setting.changed none
+  chain plant                        setting.changed none
+PASS  count off stand-in (4 of 4 desktops air-gapped=False on model stand-in; recorded once in the workspace chain, 0 in 4 desktop chains)
+PASS  browser change: screen shows the server values  (false, stand-in)
+PASS  browser change: a member sees them and cannot change them  (28 controls, all off)
+PASS  browser change: change sys.airgap in the screen  (200)
+PASS  browser change: change aur.answer_model in the screen  (200)
+PASS  browser change: the other open screen follows without a reload
+PASS  browser change: screen copy has no em dash and no slash  (2543 characters, 28 rows)
+PASS  browser change: no request to an outside host was let out  (tried and blocked: fonts.googleapis.com)
+PASS  browser change: no script error
+  requests to /settings counted at the browser: GET 6, POST 2
+PASS  browser change: writes sent equal changes made
+  desktop lena:plant     air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop pete:finance   air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop lena:personal  air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop ada:personal   air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  chain _workspace                   setting.changed {'sys.airgap': 1, 'aur.answer_model': 1}
+  chain finance                      setting.changed none
+  chain p_cc967443070ab409a57a455d   setting.changed none
+  chain p_fdee430d40bd57deeac186cd   setting.changed none
+  chain plant                        setting.changed none
+PASS  count on stand-in-b (4 of 4 desktops air-gapped=True on model stand-in-b; recorded once in the workspace chain, 0 in 4 desktop chains)
+== full stack down (volumes kept) and up
+containers after down: 0
+stack up 04:05:38
+  desktop lena:plant     air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop pete:finance   air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop lena:personal  air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  desktop ada:personal   air-gapped=True model said 'STAND-IN: no model ran. Asked for stand-in-b.'
+  chain _workspace                   setting.changed {'sys.airgap': 1, 'aur.answer_model': 1}
+  chain finance                      setting.changed none
+  chain p_cc967443070ab409a57a455d   setting.changed none
+  chain p_fdee430d40bd57deeac186cd   setting.changed none
+  chain plant                        setting.changed none
+PASS  count on stand-in-b (4 of 4 desktops air-gapped=True on model stand-in-b; recorded once in the workspace chain, 0 in 4 desktop chains)
+PASS  browser read: screen shows the server values  (true, stand-in-b)
+PASS  browser read: a member sees them and cannot change them  (28 controls, all off)
+PASS  browser read: screen copy has no em dash and no slash  (2503 characters, 28 rows)
+PASS  browser read: no request to an outside host was let out  (tried and blocked: fonts.googleapis.com)
+PASS  browser read: no script error
+  requests to /settings counted at the browser: GET 3, POST 0
+PASS  browser read: writes sent equal changes made
+end 04:06:09; failed=0
+left: 0 containers, 0 volumes

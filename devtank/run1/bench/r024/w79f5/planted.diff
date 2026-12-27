@@ -1,0 +1,6 @@
+diff -r master/deploy/staging/slice_service.py broken/deploy/staging/slice_service.py
+33c33,34
+<     model.chosen = lambda: settings_api.stored(top.settings, settings_api.MODEL)
+---
+>     at_start = settings_api.stored(top.settings, settings_api.MODEL)      # PLANTED: read once at start
+>     model.chosen = lambda: at_start

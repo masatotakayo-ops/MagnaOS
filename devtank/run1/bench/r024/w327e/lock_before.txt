@@ -1,0 +1,6 @@
+E       KeyError: 'sys.airgap'
+
+tests/test_settings_screen.py:49: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_settings_screen.py::test_a_lock_an_admin_set_survives_a_restart
+1 failed, 4 passed in 0.20s

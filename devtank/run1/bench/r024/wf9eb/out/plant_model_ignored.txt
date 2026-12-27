@@ -1,0 +1,16 @@
+PASS  lena sees only their desktops in the switcher  (["Plant","Personal"])
+PASS  lena: /desktops gives the same  (["plant","personal"])
+PASS  lena is refused on finance, by name of the rule  ([403,"no such desktop"])
+PASS  the page carries the workspace name  (["Acme Robotics",false])
+PASS  lena asks the model  ([200,{"said":"STAND-IN: no model ran."}])
+PASS  wrong code after setup: named rule  ([409,{"error":"setup refused: the setup code is wrong"}])
+PASS  setup cannot run twice  ([409,{"error":"setup refused: this workspace is already set up"}])
+PASS  pete sees only their desktops in the switcher  (["Finance","Personal"])
+PASS  pete: /desktops gives the same  (["finance","personal"])
+PASS  omar sees only their desktops in the switcher  (["Finance","Plant","Quality","Personal"])
+PASS  omar: /desktops gives the same  (["finance","plant","quality","personal"])
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 0
+model service was asked for: ["stand-in-large", "stand-in-large", "stand-in-large", "stand-in-large", "stand-in"]
+FAIL  the model chosen at setup is the one asked

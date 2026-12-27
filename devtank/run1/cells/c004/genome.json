@@ -1,18 +1,26 @@
 [
  {
-  "line": "Name the expected status codes first (401, 303, 503, then 303) and assert them, including the outage.",
+  "line": "Name the expected status codes first (401, 409, 200, 503) and assert each, the outage too.",
   "from": "E0034"
  },
  {
-  "line": "Run the browser check twice on one stack; count requests at the browser, not from the code.",
+  "line": "Run the browser check twice on one stack (before and after down and up); count requests at the browser.",
   "from": "E0064"
  },
  {
-  "line": "Stop the outside service with docker stop, assert it is still exited after the checks, then docker start.",
+  "line": "Stop the outside service with docker stop, assert it is still exited after the checks, then start it.",
   "from": "E0070"
  },
  {
-  "line": "A script-made request hides in a grep of the markup: drive every app in a real browser and log each request.",
-  "from": "E0064"
+  "line": "Test a restart by reading each kind of saved state back through its own lookup: restored locks had the wrong key type.",
+  "from": "E0114"
+ },
+ {
+  "line": "No published port: put a loopback forwarder in the browser script to the container address.",
+  "from": "E0120"
+ },
+ {
+  "line": "On a loaded machine split a live run into phases, each ending in down -v, with a trap on TERM.",
+  "from": "E0097"
  }
 ]

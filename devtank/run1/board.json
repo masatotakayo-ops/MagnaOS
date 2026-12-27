@@ -3017,39 +3017,148 @@
    "status": "active",
    "gain": 2,
    "reason": "Re-ran stage.sh on a copy (project r23ref6): 111 screens, 25438 strings (the claim had 25752), 0 outside, 0 off-brand families or weights, 0 em dashes, slashes, Oxford, and glyph misses, 4 image 404s, and 0 containers left. Variation: the door is 28 fixed string patches plus a weight clamp. An em dash I planted in new copy passed through brand() untouched, and the Oxford count of 0 is after a 17-i"
+  },
+  "E0124": {
+   "id": "E0124",
+   "kind": "data",
+   "title": "MASTER: first G5 build, Work, Decide, Ledger screens live",
+   "statement": "E0117 with E0119, E0120, E0122, and E0123 folded in; Work, Decide, and Ledger are drawn only from GET /board, a queued job stays 'Waiting on you' past 45 s, and the mockup's later sample decision is kept out; live screens check 19 PASS, 0 FAIL with 4 of 4 browser plants caught, browser check 0 failed (47 apps), Ask 0 failed, smoke 54 PASS, 0 FAIL before my 400 s limit cut it, workspace 9, restart, and kill checks pass; pytest 805 passed, 10 skipped, and the intermittent brand walk failure is fixed (one timed label added to oxford_ok.json). Limits: Mac, test.sh, and its planted breaks not run; 1 board test and one bridge line came after the full suite and were run separately; sidebar counts (Scheduled 8), widgets, some toasts, and all other screens are still mockup data; no desktop picker (?desktop= in the address); simple mode not checked; Ledger shows the last 60 entries and has no budget control.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/w55d5/screens.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r024/w55d5 && sh run.sh screens (stack up, 19 checks, down -v; 6 to 9 min by load, project r24c1); sh run.sh browser ask (browser_ask.txt); sh run.sh smoke (smoke.txt); sh run.sh workspace (rest.txt); sh run.sh restart (rest3.txt); sh run.sh kill (rest2.txt). No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-l]*.py then tests/test_[m-z]*.py (suite_al.txt, suite_mz.txt; final_front.txt, final_brand.txt)."
+   },
+   "builds_on": [
+    "E0117",
+    "E0119",
+    "E0120",
+    "E0122",
+    "E0123"
+   ],
+   "challenges": [
+    "E0117"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 24,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0125": {
+   "id": "E0125",
+   "kind": "data",
+   "title": "MASTER: served sign-in, Ask jobs, live Work, Decide, and Ledger",
+   "statement": "E0117 plus E0120, E0122, E0123, and E0119's inventory now shows only server data on Work, Decide, and Ledger; the mockup's demo timers cannot mark a job done (65 s after asking, server queued and page 'Waiting on you'), and the brand walk's two false list hits are fixed. On a fresh staging stack the browser check gives 15 of 15 and smoke 63 passed, 0 failed; tests give 811 passed, 10 skipped, and 6 of 6 planted breaks turn a screen test red. Limits: stand-in model and worker, Mac not run, no desktop switcher (?desktop=), budget change from the Ledger screen not exercised live, the List and Board toggle and new-work-order, pause, and resume controls do nothing or are gone, and the other screens are still mockup data.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/wecf5/live_screens.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r024/wecf5 && sh live.sh screens (3 to 7 min, project r24c2, ends with down -v); SMOKE_T=450 sh live.sh smoke (live_smoke.txt); python3 -B plants.py (3 min, no Docker, plants.txt); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-b]*.py, then [c-k], test_l3*.py, and [m-z] (suite_*.txt). Same screen test on unchanged E0117: 4 failed, 1 passed (base_screens.txt; the job-state case fails there only for lack of SLICE.card, E0119's drift run shows the real fault). Changes: CHANGES.txt."
+   },
+   "builds_on": [
+    "E0117",
+    "E0119",
+    "E0120",
+    "E0122",
+    "E0123"
+   ],
+   "challenges": [],
+   "cell": "c002",
+   "role": "MICRO",
+   "round": 24,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0126": {
+   "id": "E0126",
+   "kind": "data",
+   "title": "Wizard sets up an empty stack: accounts, desktops, model",
+   "statement": "On a live stack with 0 Keycloak users, Chromium drives the served wizard to create a workspace, 1 Owner and 2 Members, 3 desktops, and the model choice; each then signs in and the desktop switcher and /desktops show only their own, the model service is asked for the chosen model, and a second setup is refused, also after a slice restart. 12 of 12 unit plants and 4 of 4 live plants go red; 780 tests passed, 10 skipped; E0120's 17 browser checks still pass on the seeded realm. Limits: needs E0120 underneath; widgets and app windows still show mockup demo data (other wizard steps are not saved); no full down and up, smoke.sh, or Mac run; Ask 'finish setup' inside the wizard closes it without creating anything.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/wf9eb/",
+    "how_to_check": "cd bench/r024/wf9eb && sh run.sh  (empty stack, wizard, state before and after, restart, 4 live plants, down -v; 305 to 461 s here). sh seeded.sh (seeded realm, E0120 checks). python3 -B unit_plants.py. Saved output: out_run.txt, out_seeded.txt, out/ (state_before.txt, state_after.txt, browser.txt, plant_*.txt, suite.txt, unit_plants.txt, screenshots)."
+   },
+   "builds_on": [
+    "E0120",
+    "E0117"
+   ],
+   "challenges": [],
+   "cell": "c003",
+   "role": "EXP",
+   "round": 24,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0127": {
+   "id": "E0127",
+   "kind": "data",
+   "title": "Live Settings screen: one change, every desktop, survives down and up",
+   "statement": "On a copy of E0117, a served Settings window backed by GET and POST /settings changed air-gapped mode and the answering model: 4 of 4 opened desktops took both without a restart, the workspace chain holds each change once (0 in 4 desktop chains), and both held after a full stack down and up (planted per-desktop holder goes red; codes 401, 409, 200, 503). E0117 also lost an admin's lock at restart (restored under the wrong key) and brought a removed company lock back; both fixed, 759 tests pass and 10 are skipped. Found and not fixed: while air-gapped, an approved send on the live stack is refused (409, 'buzz is outside this server') and the job stays held, because only loopback counts as this server.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/w327e/live_main.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r024/w327e && sh master/deploy/settings_live.sh main r24ref /tmp (live_main.txt, 4 to 10 min by load); sh master/deploy/settings_live.sh faults r24ref /tmp (outage, air-gapped send, planted break: live_faults.txt); both end with down -v. Locks on E0117: python3 -B base_locks.py. No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_settings_screen.py; full suite in suite_ad.txt, suite_el.txt, suite_mz.txt. Diff: change.diff, CHANGES.txt."
+   },
+   "builds_on": [
+    "E0117"
+   ],
+   "challenges": [],
+   "cell": "c004",
+   "role": "EXP",
+   "round": 24,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0128": {
+   "id": "E0128",
+   "kind": "law",
+   "title": "MASTER: G5 merge; a card shows only the server's state",
+   "statement": "E0117 plus E0119, E0120, E0122, and E0123 in one tree (brand.py fonts and copy, web.py sign-in and stricter CSP), plus one law: a job card's status is copied from /state, outside the demo timers, and loaded on page open, so a queued job held in Decide shows Waiting, not Done. On the live stack: L1 17 of 17, Ask 3 API and 5 browser checks, brand walk 111 screens with 0 findings, 20 of 20 gate, refusal, up, live, and meeting checks; 805 tests passed, 10 skipped; 4 of 4 planted breaks red. Predicts no server card ever differs from /state for more than one 4 s read; sample cards remain on Work, Decide, and Ledger.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/wdf7e/master/MASTER.md",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r024/wdf7e && python3 -B plants.py (no Docker, about 3 min); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_cards.py; cd .. && sh live.sh ask ; sh live.sh l1 web ; sh live.sh web brand ; sh live.sh checks (each about 6 to 9 min under load, ends with down -v; saved: live1.txt to live4.txt, suite_al.txt, suite_mz.txt)"
+   },
+   "builds_on": [
+    "E0117",
+    "E0119",
+    "E0120",
+    "E0122",
+    "E0123"
+   ],
+   "challenges": [
+    "E0117"
+   ],
+   "cell": "c005",
+   "role": "THEO",
+   "round": 24,
+   "gate": "G5",
+   "status": "pending"
+  },
+  "E0129": {
+   "id": "E0129",
+   "kind": "law",
+   "title": "Offer a setting only if read where it acts, at use",
+   "statement": "Settings law: a row is changeable only if code reads it from the one workspace holder at the moment it acts (4 keys: air-gapped, model, worker answering, own budget warning), the other 90 are counted as not connected and refused, and setting a value already in force writes nothing. Live on E0117 plus this change, 3 changes made on the served Settings screen show 9 of 9 desktop effects (3 settings by plant, finance, personal) without a restart and 9 of 9 after full down and up, with 3 setting.changed entries in the workspace chain and 0 in the 3 desktop chains; reading the model once at start gives 6 of 9. Limits: stand-in model, air-gap effect read from each engine's status (no outside call attempted), the older /say path can still record unconnected keys, smoke.sh not rerun, base has no sign-in or local fonts (test injects the token, 4 Google font requests aborted), and the full run was cut by its 590 s timeout after the last check (teardown run by hand).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/w79f5/live_full.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r024/w79f5 && python3 -B live.py broken NAME change (about 4 to 5 min, 3 FAIL, live_planted.txt); python3 -B live.py master NAME full (5 to 10 min by load, live_full.txt, teardown_full.txt; then docker compose -p NAME down -v if cut). No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_settings_api.py; full suite 761 passed, 10 skipped in suite_af, suite_gl, suite_mr, suite_sz .txt. Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0117",
+    "E0115",
+    "E0041"
+   ],
+   "challenges": [],
+   "cell": "c006",
+   "role": "THEO",
+   "round": 24,
+   "gate": "G5",
+   "status": "pending"
   }
  },
  "notes": [
-  {
-   "round": 17,
-   "role": "MICRO",
-   "text": "Closed all 4 trunk slots and L1-L4 in bench/r017/w7810/master (DESIGN.md). Open: Mac run, gate on group set-up and budget, AgentVerse adapter unused, ledger-volume loss with pg kept."
-  },
-  {
-   "round": 17,
-   "role": "MICRO",
-   "text": "Merger: apply bench/r017/wfc6d/CHANGES.txt (core.py gains set_budget, caps, two say phrases; rerun design generator if it counts lines). Next: give the slice service LIVEKIT_SECRET; add slot4_check.py to smoke."
-  },
-  {
-   "round": 17,
-   "role": "EXP",
-   "text": "Merger: apply bench/r017/w27c1/CHANGES.txt after E0092 and E0091 files. Open: require relay membership, owner_only agents, per-group checker membership for non-story groups."
-  },
-  {
-   "round": 17,
-   "role": "EXP",
-   "text": "Slot 2: merger applies bench/r017/w7554/CHANGES.txt. Open: one shared Work Ledger with per-desktop views; AURORA_WITNESS now needs one folder per desktop (handled in workspace.py)."
-  },
-  {
-   "round": 17,
-   "role": "THEO",
-   "text": "Slot 2 closed (bench/r017/wf81c, apply CHANGES.txt). Next: one holder for workspace settings and one workspace Ledger view across desktop engines; my first break run left no stack behind after cleanup."
-  },
-  {
-   "round": 17,
-   "role": "THEO",
-   "text": "Slot 3: merger applies bench/r017/w8341/CHANGES.txt. Open: staging has no standing witness (AURORA_WITNESS unset), mail stand-in forgets sent mail on restart."
-  },
   {
    "round": 18,
    "role": "MICRO",
@@ -3169,6 +3278,36 @@
    "round": 23,
    "role": "THEO",
    "text": "Merger: take brand.py, fonts, tools/brand, test_brand. Fix next: 4 mockup images 404; bridge SLICE.ask posts /ask, absent on staging; CSP allows 'self' only, so a LiveKit browser client needs connect-src."
+  },
+  {
+   "round": 24,
+   "role": "MICRO",
+   "text": "Merger: copy bench/r024/w55d5/master whole (CHANGES.txt). Slot 4 (Arabic) NOT done: orchestrator asked c001 for the MASTER. Next: desktop picker, sidebar sample counts, Mac run. Machine rebooted mid-run; I restarted dockerd."
+  },
+  {
+   "round": 24,
+   "role": "MICRO",
+   "text": "Merger: copy bench/r024/wecf5/master whole. Slot 3 (Admin center) not done: this cell built the MASTER. Next: desktop switcher, admin/audit from /state. Docker daemon had stopped; restarted."
+  },
+  {
+   "round": 24,
+   "role": "EXP",
+   "text": "Merger: apply bench/r024/wf9eb/change.diff after E0120 (CHANGES.txt); give E0122's Ask job the chosen model. Next: full down and up, widgets still demo data."
+  },
+  {
+   "round": 24,
+   "role": "EXP",
+   "text": "Merger: CHANGES.txt; pass aur.answer_model to any new model call (E0122). Next: decide which hosts air-gap counts as this server. Limits: stand-in model, header sign-in, 24 of 28 rows saved only."
+  },
+  {
+   "round": 24,
+   "role": "THEO",
+   "text": "Took slot 5 (master); no open trunk slot closed. Merger: copy bench/r024/wdf7e/master whole. Next: remove sample cards from Work, Decide, Ledger; re-measure inventory."
+  },
+  {
+   "round": 24,
+   "role": "THEO",
+   "text": "Slot 2 done; merger: apply CHANGES.txt from bench/r024/w79f5/master (model.chosen covers E0122 jobs too). Docker daemon died once mid-run; I restarted it."
   }
  ]
 }

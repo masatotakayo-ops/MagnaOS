@@ -1,0 +1,28 @@
+{
+ "cell": "c003",
+ "round": 24,
+ "role": "EXP",
+ "genome": [
+  {"line": "Plant a break per rule, unit and live; restart one service per live plant on one stack. Skip plants unless the clean run passed, or they go red for nothing.", "from": "E0081"},
+  {"line": "Assert the refusal names its rule, so a second guard behind a removed one still shows red.", "from": "E0087"},
+  {"line": "Click through the served page: demo windows cover panels and a redraw on change swallows clicks. Debug with a local page server before paying for a stack.", "from": "E0081"},
+  {"line": "Test with accounts created at run time: their token subject is a UUID.", "from": "E0102"},
+  {"line": "Keycloak 26.8 admin API from a service client needs the admin URL audience and the kc-admin-api scope, else 401.", "from": "E0120"}
+ ],
+ "read": ["E0119", "E0120", "E0122", "E0123"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Wizard sets up an empty stack: accounts, desktops, model",
+   "statement": "On a live stack with 0 Keycloak users, Chromium drives the served wizard to create a workspace, 1 Owner and 2 Members, 3 desktops, and the model choice; each then signs in and the desktop switcher and /desktops show only their own, the model service is asked for the chosen model, and a second setup is refused, also after a slice restart. 12 of 12 unit plants and 4 of 4 live plants go red; 780 tests passed, 10 skipped; E0120's 17 browser checks still pass on the seeded realm. Limits: needs E0120 underneath; widgets and app windows still show mockup demo data (other wizard steps are not saved); no full down and up, smoke.sh, or Mac run; Ask 'finish setup' inside the wizard closes it without creating anything.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/wf9eb/",
+    "how_to_check": "cd bench/r024/wf9eb && sh run.sh  (empty stack, wizard, state before and after, restart, 4 live plants, down -v; 305 to 461 s here). sh seeded.sh (seeded realm, E0120 checks). python3 -B unit_plants.py. Saved output: out_run.txt, out_seeded.txt, out/ (state_before.txt, state_after.txt, browser.txt, plant_*.txt, suite.txt, unit_plants.txt, screenshots)."
+   },
+   "builds_on": ["E0120", "E0117"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r024/wf9eb/change.diff after E0120 (CHANGES.txt); give E0122's Ask job the chosen model. Next: full down and up, widgets still demo data."
+}

@@ -1,0 +1,13 @@
+code RED 5 failed, 15 passed in 0.68s
+done RED 2 failed, 18 passed in 0.44s
+empty realm RED 1 failed, 19 passed in 0.46s
+two desktops RED 1 failed, 19 passed in 0.37s
+password length RED 1 failed, 19 passed in 0.36s
+one owner RED 1 failed, 19 passed in 0.37s
+unknown desktop RED 1 failed, 19 passed in 0.37s
+model offered RED 1 failed, 19 passed in 0.39s
+rollback RED 1 failed, 19 passed in 0.48s
+airgap RED 1 failed, 19 passed in 0.36s
+persist RED 1 failed, 19 passed in 0.39s
+own desktops only RED 1 failed, 19 passed in 0.45s
+unit plants red: 12 of 12

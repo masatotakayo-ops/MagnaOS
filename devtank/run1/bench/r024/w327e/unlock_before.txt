@@ -1,0 +1,22 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_an_unlock_survives_a_restart _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8964/test_an_unlock_survives_a_rest0')
+
+    def test_an_unlock_survives_a_restart(tmp_path):
+        top = workspace.Workspace(str(tmp_path))
+        assert "priv.retention" in top.settings.locks       # a company starts with the schema's locks
+        top.settings.unlock("priv.retention", ADA)
+>       assert "priv.retention" not in workspace.Workspace(str(tmp_path)).settings.locks
+E       AssertionError: assert 'priv.retention' not in {'aur.gate': {'value': True, 'by': 'company policy'}, 'desk.plant.cloud': {'value': 'local', 'by': 'company policy'}, ...'Ask everyone each time', 'by': 'company policy'}, 'priv.retention': {'value': '2 years', 'by': 'company policy'}, ...}
+E        +  where {'aur.gate': {'value': True, 'by': 'company policy'}, 'desk.plant.cloud': {'value': 'local', 'by': 'company policy'}, ...'Ask everyone each time', 'by': 'company policy'}, 'priv.retention': {'value': '2 years', 'by': 'company policy'}, ...} = <aurora_contracts.settings.Settings object at 0x7f8d82b79c70>.locks
+E        +    where <aurora_contracts.settings.Settings object at 0x7f8d82b79c70> = <aurora_slice.workspace.Workspace object at 0x7f8d82b79b50>.settings
+E        +      where <aurora_slice.workspace.Workspace object at 0x7f8d82b79b50> = <class 'aurora_slice.workspace.Workspace'>('/tmp/pytest-of-root/pytest-8964/test_an_unlock_survives_a_rest0')
+E        +        where <class 'aurora_slice.workspace.Workspace'> = workspace.Workspace
+E        +        and   '/tmp/pytest-of-root/pytest-8964/test_an_unlock_survives_a_rest0' = str(PosixPath('/tmp/pytest-of-root/pytest-8964/test_an_unlock_survives_a_rest0'))
+
+tests/test_settings_screen.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_settings_screen.py::test_an_unlock_survives_a_restart - Ass...
+1 failed, 3 passed in 0.12s

@@ -1,0 +1,21 @@
+ Container r24c5-livekit-1 Started 
+ Container r24c5-livekit-1 Waiting 
+ Container r24c5-model-1 Started 
+ Container r24c5-model-1 Waiting 
+ Container r24c5-postgres-1 Started 
+ Container r24c5-postgres-1 Waiting 
+ Container r24c5-redis-1 Started 
+ Container r24c5-redis-1 Waiting 
+ Container r24c5-livekit-1 Healthy 
+ Container r24c5-postgres-1 Healthy 
+ Container r24c5-redis-1 Healthy 
+ Container r24c5-buzz-1 Starting 
+ Container r24c5-model-1 Healthy 
+ Container r24c5-buzz-1 Started 
+ Container r24c5-buzz-1 Waiting 
+ Container r24c5-buzz-1 Error dependency buzz failed to start
+ Container r24c5-keycloak-1 Skipped: condition "service_healthy" of service "keycloak" not reached: interrupted by the unmet condition "service_healthy" of service "buzz" 
+ Container r24c5-slice-1 not started: condition "service_healthy" of service "buzz" not met 
+ Container r24c5-contracts-1 not started: condition "service_healthy" of service "keycloak" not reached: interrupted by the unmet condition "service_healthy" of service "buzz" 
+dependency failed to start: container r24c5-buzz-1 exited (1)
+down: 0 containers left

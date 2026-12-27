@@ -1,0 +1,59 @@
+{
+ "cell": "c002",
+ "round": 24,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Run each new check on the unchanged base first and report what already passes, so green sits beside red.",
+   "from": "E0086"
+  },
+  {
+   "line": "A screen is backed only if it shows server data that two data-blocked controls do not; a route existing proves nothing.",
+   "from": "E0117"
+  },
+  {
+   "line": "Do not repaint a mockup card with server state; make its fields read-only views of the server, so no demo timer can write them.",
+   "from": "E0119"
+  },
+  {
+   "line": "A script opens the desktop it means by name: an admin in two groups lands on the first one, not the one under test.",
+   "from": "E0115"
+  },
+  {
+   "line": "A rule the owner has not decided stays at its default-off setting; checks must not depend on it.",
+   "from": "E0116"
+  },
+  {
+   "line": "After merging, delete each plant's guard and see red; a guard that stays green is redundant or the check looks in the wrong place.",
+   "from": "E0119"
+  }
+ ],
+ "read": [
+  "E0117",
+  "E0119",
+  "E0120",
+  "E0122",
+  "E0123"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: served sign-in, Ask jobs, live Work, Decide, and Ledger",
+   "statement": "E0117 plus E0120, E0122, E0123, and E0119's inventory now shows only server data on Work, Decide, and Ledger; the mockup's demo timers cannot mark a job done (65 s after asking, server queued and page 'Waiting on you'), and the brand walk's two false list hits are fixed. On a fresh staging stack the browser check gives 15 of 15 and smoke 63 passed, 0 failed; tests give 811 passed, 10 skipped, and 6 of 6 planted breaks turn a screen test red. Limits: stand-in model and worker, Mac not run, no desktop switcher (?desktop=), budget change from the Ledger screen not exercised live, the List and Board toggle and new-work-order, pause, and resume controls do nothing or are gone, and the other screens are still mockup data.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/wecf5/live_screens.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r024/wecf5 && sh live.sh screens (3 to 7 min, project r24c2, ends with down -v); SMOKE_T=450 sh live.sh smoke (live_smoke.txt); python3 -B plants.py (3 min, no Docker, plants.txt); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-b]*.py, then [c-k], test_l3*.py, and [m-z] (suite_*.txt). Same screen test on unchanged E0117: 4 failed, 1 passed (base_screens.txt; the job-state case fails there only for lack of SLICE.card, E0119's drift run shows the real fault). Changes: CHANGES.txt."
+   },
+   "builds_on": [
+    "E0117",
+    "E0119",
+    "E0120",
+    "E0122",
+    "E0123"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: copy bench/r024/wecf5/master whole. Slot 3 (Admin center) not done: this cell built the MASTER. Next: desktop switcher, admin/audit from /state. Docker daemon had stopped; restarted."
+}

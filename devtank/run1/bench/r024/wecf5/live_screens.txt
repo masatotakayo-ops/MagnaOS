@@ -1,0 +1,19 @@
+up in 32 s
+PASS  admin Decide shows the held group set-up from the server  (["D1"])
+PASS  work screen opens with no sample data  (Queued 0 Nothing here Running 0 Nothing here Waiting on you 0 Nothing here Done 0 Nothing here Stopped 0 Nothing here No)
+PASS  decide screen opens with no sample data  (Waiting on you 0 Nothing waiting. Decided D1 approved ada)
+PASS  ledger screen opens with no sample data  (Spend and Work Ledger Every signature verifies. Desktop spend, in credits 0 of no limit Ask to change the budget No spen)
+PASS  Ask: the model answer is on screen  (STAND-IN: no model ran. Prompt a1a06ed6a865 received.)
+PASS  Work: the Ask job shows done with its Ledger entries  (Queued 0 Nothing here Running 0 Nothing here Waiting on you 0 Nothing here Done 1 J1 done What is slipping on line 3? lena 1 of 120 Stopped 0 Nothing here J1 What is slipping on line 3? done Asked by )
+PASS  65 s later the queued job is not shown as done  (server queued, page column waiting)
+PASS  Work: done only after the server says done  (2 decisions, server done: Start the worker: Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads | Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested.)
+PASS  Decide: nothing waits, and every decision is listed with who decided  (Waiting on you 0 Nothing waiting. Decided D3 approved lena D2 approved lena D1 approved ada)
+PASS  Ledger: as many entries as the server has, and it verifies  (34 on screen, 34 served)
+PASS  after a reload the jobs are still shown
+PASS  brand: only Inter 500, Inter 600, and DM Mono load  (Inter 500, Inter 600, DM Mono 400)
+PASS  brand: these screens have no em dash
+PASS  no console errors
+PASS  no request to any outside host
+screens checks failed: 0
+exit 0
+left: 0 containers

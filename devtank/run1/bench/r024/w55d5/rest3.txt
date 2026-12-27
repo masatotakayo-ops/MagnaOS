@@ -1,0 +1,20 @@
+PASS  Buzz group set-up is held; setting off, the asker's own yes is taken (plant: 0 members before, 5 after one yes; finance: 0 members before, 5 after one yes)
+PASS  a budget change is held; setting off, the asker's own yes is taken (held D2; 3 members and viewers cannot ask or decide; applied once after the asker's own yes)
+PASS  80 percent warning, and same-desktop people without the right cannot decide (J2: desktop budget 2.50, spent 2, warn used=0.80 in the signed Ledger, Decide says 'Budget warning: 80 percent used')
+COUNT refused=22 accepted=10
+COUNT second_person=off own_yes_refused=0 second_admin_accepted=0 own_yes_accepted=6
+PROBE-END
+BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=200 sent=2 chain_ok=True relay_messages=2
+BEFORE finance: jobs={'J1': 'held'} open=1 ledger_entries=55 sent=0 chain_ok=True relay_messages=0
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+PASS  history and sign-in match the anchor kept on the host (history of 200 and 55 entries kept; a sign-in from before the restart still works)
+AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'held'} open=1 ledger_entries=201 sent=2 chain_ok=True relay_messages=2
+AFTER finance: jobs={'J1': 'held'} open=1 ledger_entries=56 sent=0 chain_ok=True relay_messages=0
+DONE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'done'} open=0 ledger_entries=215 sent=3 chain_ok=True relay_messages=3
+DONE finance: jobs={'J1': 'done'} open=0 ledger_entries=70 sent=1 chain_ok=True relay_messages=1
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END
+exit restart 0
+left: 0 containers

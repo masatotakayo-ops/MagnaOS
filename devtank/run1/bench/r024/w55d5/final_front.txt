@@ -1,0 +1,27 @@
+...F.........................................                            [100%]
+=================================== FAILURES ===================================
+________________ test_every_screen_in_chromium_keeps_the_brand _________________
+
+    def test_every_screen_in_chromium_keeps_the_brand():
+        if not (shutil.which("node") and os.path.isdir("/opt/node22/lib/node_modules/playwright")) \
+                and not os.environ.get("PLAYWRIGHT_MODULE"):
+            pytest.skip("Node Playwright is not here")
+        import walk
+        res = walk.walk()
+        v = score.score(res)
+        assert len(res["screens"]) >= 100, len(res["screens"])      # a walk that saw nothing passes nothing
+        assert {f.rsplit(" ", 1)[0] for f in res["faces"]} == {"Inter 500", "Inter 600", "DM Mono 400"}, res["faces"]
+        for rule in ("outside", "family", "weight", "emdash", "slash", "glyph"):
+            assert v[rule] == {}, (rule, v[rule])
+        new = sorted(t for t in v["oxford"] if t not in set(json.load(open(OK))))
+>       assert new == [], ("a list without its last comma, or a clause to add to oxford_ok.json", new)
+E       AssertionError: ('a list without its last comma, or a clause to add to oxford_ok.json', ['Order Desk, working, Open Mail and Orders'])
+E       assert ['Order Desk,...l and Orders'] == []
+E         
+E         Left contains one more item: 'Order Desk, working, Open Mail and Orders'
+E         Use -v to get more diff
+
+tests/test_brand.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_brand.py::test_every_screen_in_chromium_keeps_the_brand - A...
+1 failed, 44 passed in 176.89s (0:02:56)

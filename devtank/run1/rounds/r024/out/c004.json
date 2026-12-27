@@ -1,0 +1,29 @@
+{
+ "cell": "c004",
+ "round": 24,
+ "role": "EXP",
+ "genome": [
+  {"line": "Name the expected status codes first (401, 409, 200, 503) and assert each, the outage too.", "from": "E0034"},
+  {"line": "Run the browser check twice on one stack (before and after down and up); count requests at the browser.", "from": "E0064"},
+  {"line": "Stop the outside service with docker stop, assert it is still exited after the checks, then start it.", "from": "E0070"},
+  {"line": "Test a restart by reading each kind of saved state back through its own lookup: restored locks had the wrong key type.", "from": "E0114"},
+  {"line": "No published port: put a loopback forwarder in the browser script to the container address.", "from": "E0120"},
+  {"line": "On a loaded machine split a live run into phases, each ending in down -v, with a trap on TERM.", "from": "E0097"}
+ ],
+ "read": ["E0117", "E0120", "E0122", "E0123", "E0041", "E0115"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Live Settings screen: one change, every desktop, survives down and up",
+   "statement": "On a copy of E0117, a served Settings window backed by GET and POST /settings changed air-gapped mode and the answering model: 4 of 4 opened desktops took both without a restart, the workspace chain holds each change once (0 in 4 desktop chains), and both held after a full stack down and up (planted per-desktop holder goes red; codes 401, 409, 200, 503). E0117 also lost an admin's lock at restart (restored under the wrong key) and brought a removed company lock back; both fixed, 759 tests pass and 10 are skipped. Found and not fixed: while air-gapped, an approved send on the live stack is refused (409, 'buzz is outside this server') and the job stays held, because only loopback counts as this server.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r024/w327e/live_main.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r024/w327e && sh master/deploy/settings_live.sh main r24ref /tmp (live_main.txt, 4 to 10 min by load); sh master/deploy/settings_live.sh faults r24ref /tmp (outage, air-gapped send, planted break: live_faults.txt); both end with down -v. Locks on E0117: python3 -B base_locks.py. No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_settings_screen.py; full suite in suite_ad.txt, suite_el.txt, suite_mz.txt. Diff: change.diff, CHANGES.txt."
+   },
+   "builds_on": ["E0117"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: CHANGES.txt; pass aur.answer_model to any new model call (E0122). Next: decide which hosts air-gap counts as this server. Limits: stand-in model, header sign-in, 24 of 28 rows saved only."
+}

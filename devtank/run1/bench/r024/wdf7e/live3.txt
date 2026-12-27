@@ -1,0 +1,23 @@
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+===== web (04:00:20, load 19.26, 18.87, 15.67)
+PASS  web: the door for a browser (sign-in page to a browser, 401 to calls, fonts local)
+PASS  web: a wrong password (refusal names the rule)
+PASS  web: the sign-in cookie (signed in by cookie, renewed, signed out)
+PROBE-END
+exit web: 0
+===== brand (04:00:24, load 19.26, 18.87, 15.67)
+staging screens 111 strings 24856
+faces ['Inter 500 loaded', 'Inter 500 loaded', 'Inter 500 loaded', 'Inter 500 unloaded', 'Inter 600 loaded', 'Inter 600 loaded', 'Inter 600 loaded', 'Inter 600 unloaded', 'DM Mono 400 loaded']
+fonts fetched [('DMMono-Regular.ttf', 200), ('inter-cyrillic.woff2', 200), ('inter-latin-ext.woff2', 200), ('inter-latin.woff2', 200)]
+outside 0 []
+console 0 []
+family 0 []
+weight 0 []
+emdash 0 []
+slash 0 []
+oxford 0 []
+glyph 0 []
+exit brand: 0
+down: 0 containers left
