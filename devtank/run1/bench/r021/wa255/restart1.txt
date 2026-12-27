@@ -1,0 +1,26 @@
+===== restart (23:47:50, load 1.93, 1.67, 1.55)
+BEFORE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'cancelled', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done', 'J8': 'done', 'J9': 'done', 'J10': 'held'} open=1 ledger_entries=534 sent=8 chain_ok=True relay_messages=8
+BEFORE finance: jobs={'J1': 'cancelled', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'cancelled', 'J6': 'cancelled', 'J7': 'held'} open=1 ledger_entries=227 sent=3 chain_ok=True relay_messages=3
+PASS  jobs held before the restart (one job held at its send on each desktop)
+PROBE-END
+stack down: 0 containers, volumes kept
+PASS  history and sign-in match the anchor kept on the host (history of 534 and 227 entries kept; a sign-in from before the restart still works)
+AFTER plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'cancelled', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done', 'J8': 'done', 'J9': 'done', 'J10': 'held'} open=1 ledger_entries=535 sent=8 chain_ok=True relay_messages=8
+AFTER finance: jobs={'J1': 'cancelled', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'cancelled', 'J6': 'cancelled', 'J7': 'held'} open=1 ledger_entries=228 sent=3 chain_ok=True relay_messages=3
+DONE plant: jobs={'J1': 'done', 'J2': 'done', 'J3': 'cancelled', 'J4': 'done', 'J5': 'done', 'J6': 'done', 'J7': 'done', 'J8': 'done', 'J9': 'done', 'J10': 'done'} open=0 ledger_entries=549 sent=9 chain_ok=True relay_messages=9
+DONE finance: jobs={'J1': 'cancelled', 'J2': 'done', 'J3': 'done', 'J4': 'done', 'J5': 'cancelled', 'J6': 'cancelled', 'J7': 'done'} open=0 ledger_entries=242 sent=4 chain_ok=True relay_messages=4
+PASS  jobs, Decide items, and Ledger survive the restart (both held jobs completed after the restart)
+PROBE-END
+exit restart: 0
+===== time (23:49:26, load 1.80, 1.66, 1.56)
+/data/_workspace/ledger.jsonl 182 entries
+/data/finance/ledger.jsonl 242 entries
+/data/p_cc967443070ab409a57a455d/ledger.jsonl 113 entries
+/data/p_fdee430d40bd57deeac186cd/ledger.jsonl 19 entries
+/data/plant/ledger.jsonl 549 entries
+/data/quality/ledger.jsonl 70 entries
+health exit 0 11.87 s
+exit time: 0
+===== down (23:49:38, load 1.76, 1.66, 1.56)
+left: 0 containers
+exit down: 0

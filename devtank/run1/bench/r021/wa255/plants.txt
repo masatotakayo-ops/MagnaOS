@@ -1,0 +1,7 @@
+CAUGHT  a short or rewritten chain passes: 3 failed, 8 passed in 3.05s
+CAUGHT  opening skips the check: 2 failed, 9 passed in 3.16s
+CAUGHT  desktops keep their own settings: 2 failed, 9 passed in 3.12s
+CAUGHT  an old desktop copy wins: 1 failed, 10 passed in 3.20s
+CAUGHT  the anchor never moves on: 2 failed, 9 passed in 2.93s
+CAUGHT  saved settings not reloaded: 1 failed, 10 passed in 3.20s
+CAUGHT  health ignores the top chain: 1 failed, 10 passed in 3.66s

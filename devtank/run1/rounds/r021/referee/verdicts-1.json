@@ -1,0 +1,12 @@
+{
+ "verdicts": [
+  {
+   "id": "E0115",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran run.sh master up check time down on a copy: 9 of 9 PASS, health exit 0 in 1.32 s at 101 entries across 4 ledgers, and 7 of 7 plants CAUGHT, suite parts sum to 748 passed, 10 skipped, as claimed; my own check cut the last 1, 4, and 12 entries from finance (anchored at 37) and health failed all three times, then passed again once the full copy was back, so the top chain closes the open slot for one workspace holder (a rollback past the last anchor is still undetected, as the limits say); it builds on E0112 and does not refute it, and it is not a merged master."
+  }
+ ]
+}

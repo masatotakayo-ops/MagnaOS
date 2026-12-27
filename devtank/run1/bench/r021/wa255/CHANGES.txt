@@ -1,0 +1,14 @@
+Base: the E0112 master (bench/r020/wff0d/master). master/ is the complete new version.
+aurora_slice/workspace.py            added: top chain
+aurora_slice/core.py                 shared settings holder
+aurora_slice/restore.py              holder restores itself
+deploy/staging/slice_service.py      anchor, query, health
+deploy/staging/workspace_check.py    added: live check
+deploy/workspace_check.sh            added: live check
+deploy/smoke.sh                      one check added
+tests/test_workspace.py              added: 11 tests
+tools/design_head.md                 section, open points
+tools/make_designs.py                ledger failure rows
+tools/detections.py                  new rows' detections
+DESIGN.md                            regenerated, not edited
+specs/*/design.md                    regenerated, not edited

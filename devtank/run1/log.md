@@ -123,3 +123,11 @@
 - 2026-12-26 23:06  round 20 collected: 3 candidates pending, 3 cells silent
 - 2026-12-26 23:20  round 20 verdicts applied: +3 accepted, 0 rejected, 1 retired
 - 2026-12-26 23:20  leading master set to E0112 by the orchestrator
+- 2026-12-26 23:27  round 20 settled: +3 accepted, 0 rejected, 1 retired, score 100.0 - GATE DUE
+- 2026-12-26 23:27  gate review deferred by the orchestrator: ONE JOB for c001 only: on a copy of E0112, fold in E0114 (the two-line fix so a desktop is not stranded when the engine stops after a send with Buzz down), and put the self-approval rule for access changes behind one setting that is OFF by default (the owner has not decided it; see needs_human.md); prove smoke, restart, outage, and meeting join live twice with the setting off, and once with it on; submit as MASTER.
+- 2026-12-26 23:27  round 21 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
+- 2026-12-26 23:50  round 21 collected: 1 candidates pending, 5 cells silent
+- 2026-12-26 23:59  round 21 verdicts applied: +1 accepted, 0 rejected, 0 retired
+- 2026-12-27 00:06  round 21 settled: +1 accepted, 0 rejected, 0 retired, score 100.0 - GATE DUE
+- 2026-12-27 00:06  gate review deferred by the orchestrator: merge E0114 and E0115 into E0112; self-approval behind a setting, off by default
+- 2026-12-27 00:06  round 22 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

@@ -1,26 +1,30 @@
 [
  {
-  "line": "See the signal fire on the live stack: a check script that dies part way leaves items held and fails six unrelated checks, so read the first FAIL.",
-  "from": "E0088"
+  "line": "Fire the check on the unchanged tree too: a fix is shown only when the same script is red there and green on mine.",
+  "from": "E0113"
  },
  {
-  "line": "Plant each break in a copy and count it only when pytest reaches its end with a failure.",
+  "line": "Plant each break in a copy and count it only when pytest ends with a failure; a MISSED plant may be an equivalent mutant, so read it.",
   "from": "E0049"
  },
  {
-  "line": "A merge with no conflict markers can still name objects the base no longer has: grep every merged door for the old names before running.",
-  "from": "E0107"
- },
- {
-  "line": "A new refusal rule must be tried against every script that says yes, and needs a second real identity on each desktop it covers.",
+  "line": "A workspace value kept in each desktop engine looks right from one door; set it at one door and read it at another.",
   "from": "E0101"
  },
  {
-  "line": "A fault test must stop or fail the real part at each call: a lost read back and a lost reply break differently.",
+  "line": "A verifying chain cannot show it is old or gone; test rollback and deletion against a count and digest held elsewhere.",
+  "from": "E0112"
+ },
+ {
+  "line": "A fault test stops the real service, swaps the real file on its volume, and starts it again.",
   "from": "E0100"
  },
  {
-  "line": "Regenerate every table and count from the files, hash the tree, then rerun the live checks on that final tree.",
+  "line": "A new holder of state must say what becomes of the old copies, or an upgrade silently drops them.",
+  "from": "E0106"
+ },
+ {
+  "line": "Hash the tree, run the live checks on that tree, and compare the hash afterwards.",
   "from": "E0101"
  }
 ]

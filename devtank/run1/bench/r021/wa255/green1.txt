@@ -1,0 +1,32 @@
+===== up (23:30:44, load 0.08, 0.81, 1.69)
+ Container r21c001a-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+exit up: 0
+===== check (23:31:22, load 0.87, 0.95, 1.70)
+PASS  one holder for a workspace setting (set once on plant, in force on plant, finance, and a personal desktop, then off)
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+PASS  cross-desktop query keeps desktops apart (lena 2, pete 1, ada 2 desktops; no personal desktop shown to another; Ask gives the same)
+PASS  one history anchors each desktop (2 desktops match their anchor; top chain 11 entries, no request text)
+PASS  a setting and a desktop move before the fault (kept a finance copy of 24 entries; finance then grew to 36)
+PASS  the setting survives the restart (after a restart every desktop reads refuse-only)
+PASS  an older copy of finance is refused (health says 'FAILED: desktop finance has 24 entries, the workspace saw 36'; finance 503, plant served)
+PASS  a deleted finance ledger is refused (health says 'FAILED: desktop finance has 0 entries, the workspace saw 36'; finance 503, plant served)
+PASS  repair (the right copy is back: health passes and finance is served)
+exit check: 0
+===== time (23:32:12, load 0.86, 0.94, 1.66)
+/data/_workspace/ledger.jsonl 26 entries
+/data/finance/ledger.jsonl 37 entries
+/data/p_cc967443070ab409a57a455d/ledger.jsonl 18 entries
+/data/plant/ledger.jsonl 20 entries
+health exit 0 1.18 s
+exit time: 0
+===== down (23:32:14, load 0.96, 0.96, 1.66)
+left: 0 containers
+exit down: 0

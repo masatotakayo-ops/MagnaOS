@@ -1,0 +1,25 @@
+===== up (23:32:42, load 0.63, 0.88, 1.62)
+ Container r21c001r-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy
+exit up: 0
+===== check (23:33:15, load 1.51, 1.11, 1.67)
+FAIL  one holder for a workspace setting: AssertionError ('set on plant, in force', {'plant': True, 'finance': False, 'personal': False})
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+FAIL  cross-desktop query keeps desktops apart: AssertionError ('lena', 404, {'error': 'no such path'})
+FAIL  one history anchors each desktop: ImportError cannot import name 'workspace' from 'aurora_slice' (/app/aurora_slice/__init__.py)
+PASS  a setting and a desktop move before the fault (kept a finance copy of 25 entries; finance then grew to 37)
+FAIL  the setting survives the restart: AssertionError no workspace ledger
+FAIL  an older copy of finance is refused: AssertionError ('health', 0, '')
+FAIL  a deleted finance ledger is refused: AssertionError ('health', 0, '')
+PASS  repair (the right copy is back: health passes and finance is served)
+exit check: 1
+===== down (23:34:04, load 1.30, 1.11, 1.63)
+left: 0 containers
+exit down: 0

@@ -1,0 +1,60 @@
+{
+ "cell": "c001",
+ "round": 21,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Fire the check on the unchanged tree too: a fix is shown only when the same script is red there and green on mine.",
+   "from": "E0113"
+  },
+  {
+   "line": "Plant each break in a copy and count it only when pytest ends with a failure; a MISSED plant may be an equivalent mutant, so read it.",
+   "from": "E0049"
+  },
+  {
+   "line": "A workspace value kept in each desktop engine looks right from one door; set it at one door and read it at another.",
+   "from": "E0101"
+  },
+  {
+   "line": "A verifying chain cannot show it is old or gone; test rollback and deletion against a count and digest held elsewhere.",
+   "from": "E0112"
+  },
+  {
+   "line": "A fault test stops the real service, swaps the real file on its volume, and starts it again.",
+   "from": "E0100"
+  },
+  {
+   "line": "A new holder of state must say what becomes of the old copies, or an upgrade silently drops them.",
+   "from": "E0106"
+  },
+  {
+   "line": "Hash the tree, run the live checks on that tree, and compare the hash afterwards.",
+   "from": "E0101"
+  }
+ ],
+ "read": [
+  "E0112",
+  "E0113",
+  "E0098"
+ ],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "One workspace chain anchors desktop chains; rollback and divergence caught",
+   "statement": "On E0112 a setting set on Plant (air-gapped) stays off on Finance, and an older or deleted Finance Ledger passes health and is served; workspace_check.sh gives 3 passes and 6 fails there and 9 of 9 on a top chain anchoring the unchanged desktop chains (one settings holder, per-desktop count and digest, caller-scoped GET /workspace). On the new tree smoke gives 57 passed, 0 failed, restart passes, tests give 748 passed, 10 skipped, and 7 of 7 planted breaks fail a test. Limits: entries after the last anchor and a rollback of both chains together are not detected (no outside anchor), old desktop-held settings are not carried over, settings events leave the desktop feed, health took 11.9 s at 1175 entries (30 s timeout), one smoke run, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r021/wa255/green1.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r021/wa255 && sh run.sh NAME master up check down (about 2 min; green1.txt) and sh run.sh NAME red up check down (red1.txt). Full: sh run.sh NAME master up smoke, then restart time down (smoke1.txt, restart1.txt). No Docker: python3 -B plants.py (plants.txt); cd master && python3 -B -m pytest -q -p no:cacheprovider tests (run in parts: suite_a to suite_d.txt). Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0112",
+    "E0098"
+   ],
+   "challenges": [
+    "E0112"
+   ]
+  }
+ ],
+ "note": "Merger: take bench/r021/wa255/master (CHANGES.txt). Next: keep an anchor of the top chain head off the server, checkpoint Ledger verification (11.9 s at 1175 entries), Mac run."
+}

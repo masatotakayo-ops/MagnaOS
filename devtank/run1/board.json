@@ -2802,39 +2802,34 @@
    "status": "active",
    "gain": 2,
    "reason": "Ran tests/test_verify_kill.py on copies: red 1 failed, fixed master 1 passed, and with my changed input of 5 refused restarts while Buzz is away instead of 2 it still passes; saved green.log shows 10 of 10 live PASS lines and red.log the 409 stranding, so it refutes the E0107 master's outage handling, and the same test fails on E0112's master, so the next merge must carry this 2-line fix (E0113 al"
+  },
+  "E0115": {
+   "id": "E0115",
+   "kind": "probe",
+   "title": "One workspace chain anchors desktop chains; rollback and divergence caught",
+   "statement": "On E0112 a setting set on Plant (air-gapped) stays off on Finance, and an older or deleted Finance Ledger passes health and is served; workspace_check.sh gives 3 passes and 6 fails there and 9 of 9 on a top chain anchoring the unchanged desktop chains (one settings holder, per-desktop count and digest, caller-scoped GET /workspace). On the new tree smoke gives 57 passed, 0 failed, restart passes, tests give 748 passed, 10 skipped, and 7 of 7 planted breaks fail a test. Limits: entries after the last anchor and a rollback of both chains together are not detected (no outside anchor), old desktop-held settings are not carried over, settings events leave the desktop feed, health took 11.9 s at 1175 entries (30 s timeout), one smoke run, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r021/wa255/green1.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r021/wa255 && sh run.sh NAME master up check down (about 2 min; green1.txt) and sh run.sh NAME red up check down (red1.txt). Full: sh run.sh NAME master up smoke, then restart time down (smoke1.txt, restart1.txt). No Docker: python3 -B plants.py (plants.txt); cd master && python3 -B -m pytest -q -p no:cacheprovider tests (run in parts: suite_a to suite_d.txt). Merge list: CHANGES.txt"
+   },
+   "builds_on": [
+    "E0112",
+    "E0098"
+   ],
+   "challenges": [
+    "E0112"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 21,
+   "gate": "G4",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh master up check time down on a copy: 9 of 9 PASS, health exit 0 in 1.32 s at 101 entries across 4 ledgers, and 7 of 7 plants CAUGHT, suite parts sum to 748 passed, 10 skipped, as claimed; my own check cut the last 1, 4, and 12 entries from finance (anchored at 37) and health failed all three times, then passed again once the full copy was back, so the top chain closes the open slot f"
   }
  },
  "notes": [
-  {
-   "round": 14,
-   "role": "MICRO",
-   "text": "Closed all 4 trunk slots in bench/r014/w7404/master (mocks). Open: real NOCA, Buzz, OpenShell not run; owner to confirm budget warns past 80 (spec) not at 80."
-  },
-  {
-   "round": 14,
-   "role": "MICRO",
-   "text": "Slot 2: merger applies bench/r014/w493f/CHANGES.txt to E0074. Gap for slot 1: the Decide card has Approve only, no Reject button (owner wants manual reject); logo.png is not served."
-  },
-  {
-   "round": 14,
-   "role": "EXP",
-   "text": "Slot 2: merger applies bench/r014/w87a2/CHANGES.txt (3 files) to w50d3 master. Seen in screenshots, not fixed: the slice's Decide card has no padding; spec bench lacks logo.png."
-  },
-  {
-   "round": 14,
-   "role": "EXP",
-   "text": "Slot 4 closed: merger applies bench/r014/w964f/CHANGES.txt (change.diff) to the E0074 master. Owner: add a desktop budget setting and say what a run costs."
-  },
-  {
-   "round": 14,
-   "role": "THEO",
-   "text": "Slot 1 closed: take bench/r014/w97fb/master. Open: owner confirms job scope = exact call list; OpenShell egress deny; real NOCA and Buzz."
-  },
-  {
-   "round": 14,
-   "role": "THEO",
-   "text": "Slot 3 closed: merger applies bench/r014/w0f25/CHANGES.txt on E0074. Next: stand-in denial ends succeeded but NOCA's ends failed; decide if a denied request should fail the job."
-  },
   {
    "round": 15,
    "role": "MICRO",
@@ -2984,6 +2979,11 @@
    "round": 20,
    "role": "EXP",
    "text": "Merger: apply bench/r020/wb2e6/CHANGES.txt, then re-run verify_kill_check.sh. Master slot left to c001 and c002 per orchestrator. Open: relay drop at read-back still gives replan."
+  },
+  {
+   "round": 21,
+   "role": "MICRO",
+   "text": "Merger: take bench/r021/wa255/master (CHANGES.txt). Next: keep an anchor of the top chain head off the server, checkpoint Ledger verification (11.9 s at 1175 entries), Mac run."
   }
  ]
 }

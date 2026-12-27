@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 3,
- "round": 20,
- "gate_round": 2,
- "phase": "score",
+ "round": 22,
+ "gate_round": 4,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -322,18 +322,48 @@
    "retired": 1,
    "score": 100.0,
    "explore": false
+  },
+  {
+   "round": 20,
+   "gate": "G4",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 3,
+   "rejected": 0,
+   "retired": 1,
+   "score": 100.0,
+   "explore": false
+  },
+  {
+   "round": 21,
+   "gate": "G4",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 1,
+   "rejected": 0,
+   "retired": 0,
+   "score": 100.0,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "d421d7a99baf9b22",
  "open_questions": [
-  "In the current master, an admin who asks for an access change (a Buzz group set-up or a budget raise) may approve it herself, so one person alone can widen access. Decide and build the rule (for example a second approver, or the workspace owner above a limit), show on the live staging stack that the asker's own yes is refused and another right person's yes is accepted, with counts, record any choice the owner must make as an open decision, and carry the result into the master's design document.",
-  "Detection in the master is only named: 51 of 138 failure rows have a live signal and none is pushed to any person (a tampered Ledger only turns a Docker health check red). Design and build the alarm path for the live signals: which event goes where, who is told (a Decide item, a Buzz message to the desktop Admin, or a log line), and how fast. Show it on the staging stack for at least three failure modes, with times and counts, and update the master's detection counts.",
-  "Two proven pieces never reached the current master: E0106 signs every refused approve or deny as one policy.block Ledger entry, and E0110 records a LiveKit join as one meeting.join from the signed webhook. The master still says refusals leave no Ledger entry and a join is not an event. Merge both into the master tree on top of its list of desktops, keep its 44 smoke checks green, and show live counts for each (refusals signed, joins recorded, forged webhook refused), plus whether refusal entries need a rate limit.",
-  "A person who joins a desktop after its Buzz group was set up is never added to that group, and every new desktop's group always includes the workspace admin, so membership drifts from the realm. Design and build the sync: when a realm group gains or loses a member, the desktop's Buzz group follows through the safety gate, an agent's membership is kept, and a removed person can no longer read the group. Show it live on the staging stack with a joiner and a leaver, with member counts before and after."
+  "The desktop Ledgers are anchored by a workspace top chain, but entries written after the last anchor, and a rollback of the top chain and a desktop chain together, are not detected because nothing outside the server holds a copy. Design and prove an outside anchor (for example a digest pushed to a second store or to the Owner on a schedule): show on the live stack that a joint rollback and a truncated tail are each caught, give the gap in entries or seconds that can still be lost, and list the failure modes of the anchor itself.",
+  "A send whose relay connection drops at the read-back, with no crash, still ends the job in 'replan', and a relay that hangs rather than stops has never been tested. Make both cases end held with a Decide item and send exactly once after recovery: on the live stack, freeze the Buzz container (docker pause) during a send and separately cut the read-back reply, and report for each the job state, the Decide items, the relay message count before and after, and how long until the person is told.",
+  "On real Buzz an outsider's query of a private stream still returns 200 with an empty list, relay membership is not required, and a person who joins a desktop after its group was set up is never added. Fix these from outside Buzz, through its public settings and AURORA's adapter, so an outsider gets a refusal and a late joiner appears in the group only after a gated approval, and prove each on the live relay with a before and after member and message count.",
+  "Meetings record only an agent's media join: people's joins, leaving, and meeting end write nothing to the Ledger, and a join that arrives while the slice is down past LiveKit's webhook retries is lost. Design and prove meeting attendance end to end: record person joins, leaves, and meeting.end from LiveKit's signed webhooks, reconcile missed events against LiveKit's room and participant list after a slice restart, and show live counts with one join made while the slice is stopped."
  ],
  "gate_fails": 1,
- "next_id": 115,
+ "next_id": 116,
  "lab": {
   "G1": [
    {
@@ -500,36 +530,29 @@
  ],
  "late": [
   {
-   "round": 20,
+   "round": 21,
+   "cell": "c002"
+  },
+  {
+   "round": 21,
    "cell": "c003"
   },
   {
-   "round": 20,
+   "round": 21,
+   "cell": "c004"
+  },
+  {
+   "round": 21,
    "cell": "c005"
   },
   {
-   "round": 20,
+   "round": 21,
    "cell": "c006"
   }
  ],
- "deferred_at": 17,
- "deferred_why": "ONE JOB for the merge cell only: carry E0095 to E0099 into E0094 and route the two effects that skip the safety gate (setting up a Buzz private stream for a group, and raising a desktop budget) through the gate as held, approved once, and Ledger-recorded adapter calls, proven on the live stack; submit it as MASTER. Other cells: one change with its test (detection column in every failure-mode table; the 80 percent warning on the live stack; same-desktop role checks for approval).",
+ "deferred_at": 21,
+ "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0112",
- "_round_problems": [
-  "no submission from: c003, c005, c006"
- ],
- "_settle": {
-  "accepted": [
-   "E0112",
-   "E0113",
-   "E0114"
-  ],
-  "rejected": [],
-  "killed": [
-   "E0107"
-  ],
-  "pruned": []
- }
+ "lead_master": "E0112"
 }
