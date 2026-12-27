@@ -8,7 +8,7 @@
  "gate": 4,
  "round": 26,
  "gate_round": 4,
- "phase": "referee",
+ "phase": "gate",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -412,15 +412,30 @@
    "retired": 1,
    "score": 56.2,
    "explore": false
+  },
+  {
+   "round": 26,
+   "gate": "G5",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 4,
+   "rejected": 2,
+   "retired": 3,
+   "score": 75.0,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [
-  "The leading build's Work, Decide, and Ledger windows draw from the server, but nothing shows what a person sees when the service behind a window stops. Stop the board or slice service on a live staging stack and prove each live window turns to a clear, labelled unavailable state within one read, never stale cards or mockup samples, and recovers when the service returns. Add a planted break that keeps old data and show it goes red.",
-  "No work yet covers the Admin center on the live stack. Build a served Admin window that lists users and roles read from Keycloak, desktops, and per-desktop budgets from the services, and lets an Admin change a role or a budget there. Prove on a live stack that the change is enforced by the API at once (a demoted person is refused, a lowered budget stops the next job), with codes and counts saved.",
-  "Buzz groups, agent posts with signatures, and LiveKit meetings with an agent join (E0131), plus approve controls drawn only for people who may approve (E0135), are proven on older trees, not in the leading build with the wizard and Settings. Fold them into one tree, rerun their live checks on a wizard-built stack, and show deny as well as approve changing what happens downstream, with a Member refused by the API.",
-  "The language switch turns the page right to left, yet only 5 of 47 app windows are fully Arabic and about 3421 English strings remain. On the leading build, translate every served core screen (sign-in, wizard, Settings, Ask, Work, Decide, Ledger, People, Groups, Meetings), scan toasts too, and prove 0 untranslated strings and 0 overflow at 1280 by 800 and at phone width in Arabic and English."
+  "The leading build turns Groups and Meetings to an unavailable notice when their service stops, but its Work, Decide, and Ledger windows have no such state (a separate change did this on an older tree), and Settings still shows mockup sample people beside live rows, as do sidebar counts and desktop widgets. On the leading build, make every window that claims live data either show only server data or say plainly it is a stand-in, prove stop and recover on each on a live stack, and save the counts.",
+  "The leading build proves an approve in Decide changes what happens next, but no saved check shows a deny doing so. On a wizard-built live stack, deny a held send, a held group set-up, and a held agent post, and prove each never reaches its target (Buzz, the worker, the Ledger shows a refusal), that the job ends in a clear state, and that a Viewer calling the approve and deny routes directly is refused. Add a planted break that lets a denied effect through.",
+  "A served Admin center that demotes a person (old tokens refused at once) and lowers a budget (next jobs refused) exists only on an older tree, not in the leading build with the wizard, Settings, Buzz, and Meetings. Fold it into the leading build, list users and roles from Keycloak plus desktops and budgets from the services on a wizard-built stack, and prove a role change and a budget change are enforced by the API at once, with codes saved.",
+  "Arabic covers only 9 core windows on the leading build, with 446 Latin-letter strings left elsewhere, toasts not scanned, and a rerun of the language stage gave 145 of 146 with a 409 console error, so it depends on run order. Extend Arabic and right-to-left to every served window (Admin, Inbox, Calendar, Files, People, Agents, Meetings, and Settings rows included), scan toasts, and show the language check passes twice in a row and from a fresh stack at 1280 by 800 and phone width."
  ],
  "gate_fails": 0,
  "next_id": 142,
@@ -633,8 +648,5 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0130",
- "_round_problems": [
-  "1 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ]
+ "lead_master": "E0136"
 }

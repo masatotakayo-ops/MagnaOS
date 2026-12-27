@@ -1,0 +1,40 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 1,
+  "V3": 1,
+  "V4": 0.5,
+  "V5": 1,
+  "V6": 1,
+  "V7": 0.5,
+  "V8": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0136",
+   "what": "python3 -B plants.py on a copy of bench/r026/w25b9 (uuid_name, sample_person, agent_name, short_name)",
+   "got": "4"
+  },
+  {
+   "entry": "E0136",
+   "what": "pytest -q tests/test_[a-f]*.py on a copy of bench/r026/w25b9/master",
+   "got": "308"
+  },
+  {
+   "entry": "E0136",
+   "what": "count of PASS lines in saved out/1_wizard.txt, 2_restart.txt, 3_work.txt, 4_arabic.txt (claimed 259)",
+   "got": "259"
+  },
+  {
+   "entry": "E0136",
+   "what": "grep -c unavailable in master/aurora_slice/bridge.js (E0138 unavailable state for Work, Decide, Ledger folded in?)",
+   "got": "0"
+  }
+ ],
+ "open_questions": [
+  "The leading build turns Groups and Meetings to an unavailable notice when their service stops, but its Work, Decide, and Ledger windows have no such state (a separate change did this on an older tree), and Settings still shows mockup sample people beside live rows, as do sidebar counts and desktop widgets. On the leading build, make every window that claims live data either show only server data or say plainly it is a stand-in, prove stop and recover on each on a live stack, and save the counts.",
+  "The leading build proves an approve in Decide changes what happens next, but no saved check shows a deny doing so. On a wizard-built live stack, deny a held send, a held group set-up, and a held agent post, and prove each never reaches its target (Buzz, the worker, the Ledger shows a refusal), that the job ends in a clear state, and that a Viewer calling the approve and deny routes directly is refused. Add a planted break that lets a denied effect through.",
+  "A served Admin center that demotes a person (old tokens refused at once) and lowers a budget (next jobs refused) exists only on an older tree, not in the leading build with the wizard, Settings, Buzz, and Meetings. Fold it into the leading build, list users and roles from Keycloak plus desktops and budgets from the services on a wizard-built stack, and prove a role change and a budget change are enforced by the API at once, with codes saved.",
+  "Arabic covers only 9 core windows on the leading build, with 446 Latin-letter strings left elsewhere, toasts not scanned, and a rerun of the language stage gave 145 of 146 with a 409 console error, so it depends on run order. Extend Arabic and right-to-left to every served window (Admin, Inbox, Calendar, Files, People, Agents, Meetings, and Settings rows included), scan toasts, and show the language check passes twice in a row and from a fresh stack at 1280 by 800 and phone width."
+ ]
+}

@@ -156,3 +156,6 @@
 - 2026-12-27 07:11  round 25 settled: +5 accepted, 1 rejected, 1 retired, score 56.2
 - 2026-12-27 07:11  round 26 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-27 09:16  round 26 collected: 6 candidates pending, 0 cells silent
+- 2026-12-27 09:49  round 26 verdicts applied: +4 accepted, 2 rejected, 3 retired
+- 2026-12-27 09:49  leading master set to E0136 by the orchestrator
+- 2026-12-27 09:59  round 26 settled: +4 accepted, 2 rejected, 3 retired, score 75.0 - GATE DUE
