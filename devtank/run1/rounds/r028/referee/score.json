@@ -1,0 +1,40 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 1,
+  "V7": 1,
+  "V8": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0148",
+   "what": "python3 -B plants.py on a copy of master in the scratchpad (no Docker)",
+   "got": "16"
+  },
+  {
+   "entry": "E0148",
+   "what": "summed PASS lines across saved stage outputs out/01..11 (excluding 08 undeny); admin file holds 30 because it counts the 2 planted-run lines",
+   "got": "559"
+  },
+  {
+   "entry": "E0148",
+   "what": "pytest tests/test_truth.py tests/test_outage_notice.py tests/test_airgap_guard.py on the copy",
+   "got": "16"
+  },
+  {
+   "entry": "E0148",
+   "what": "pytest tests/test_admin.py tests/test_arabic.py on the copy; master aurora_slice/arabic.js line count (E0152's 1,479-entry data file is not folded)",
+   "got": "17"
+  }
+ ],
+ "open_questions": [
+  "In the current master, the Arabic walk covers sign-in, gate, bar, Ask, Work, Decide, Ledger, People, Groups, Agents, Meetings, and Settings, but it leaves out Inbox, Calendar, Files, and the Admin center, and the translator file in the master is small. Other entries translated those windows and the rest of the 47 apps on older bases. Bring that translation work onto the current master, and on a wizard-built live stack, show 0 untranslated strings and no overflow in Arabic at 1280 by 800 and at phone width for every served window, including toasts.",
+  "The Admin center reads people and roles from Keycloak, but the current master never shows what that window does when Keycloak is stopped or paused. An older entry did this on a different base. On the current master's live stack, stop Keycloak and show the Admin center turns to a labelled unavailable state with 0 rows and no old data, then recovers with no reload. Do the same for the People and Agents windows when Buzz is stopped. Report the counts and the time each notice took.",
+  "The current master checks most live windows one at a time. Write one table-driven check that reads the screen inventory, and for every window marked live, changes its data through the service API and sees the window follow, then blocks or stops the backing service and sees a labelled unavailable state with no rows. Run it on a wizard-built live stack and give the count per window, plus any window marked live that the table cannot drive.",
+  "The current master runs its stages as 11 separate commands on one stack and has not been run on the Mac. Show the full stage set once more from an empty stack with the model service set to a different value through its one setting (for example, a second stand-in model name or an Ollama address), and show every stage still passes with that one change, with no code edited. Report the pass and fail counts per stage and the total time."
+ ]
+}

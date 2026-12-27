@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 4,
- "round": 28,
- "gate_round": 2,
- "phase": "referee",
+ "round": 29,
+ "gate_round": 3,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -442,15 +442,30 @@
    "retired": 1,
    "score": 81.2,
    "explore": false
+  },
+  {
+   "round": 28,
+   "gate": "G5",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 5,
+   "rejected": 1,
+   "retired": 1,
+   "score": 87.5,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [
-  "On the current master, a refusal in Decide is only used to clear holds before a test; nothing checks what a refusal does next. Show on the live stack, in the browser, that refusing a held effect (a group, an agent post, a send) stops it downstream: nothing reaches Buzz or the worker, the job card and Ledger say refused, and the person who asked sees it. Pair it with the matching approve, and save counts.",
-  "Only a handful of the 47 app windows are fully Arabic, and the windows added most recently (Admin center, Inbox, Calendar, Files, Groups, Meetings) are not translated at all. Extend the closed-list translator to every served window, count untranslated strings per window in Arabic, and check right to left layout and overflow at 1280 by 800 and at phone width on a wizard-built stack.",
-  "The outage notice covers Work, Decide, Ledger, and the three places windows, but Settings, the Admin center, Groups, Meetings, and the home widgets are not proven to go blank and labelled when their service stops, and many windows still show mockup samples. Fold the paint rule (only nodes drawn from a server read show) into the master and prove, window by window on the live stack, that each one follows a change made through its API and goes unavailable when its service stops.",
-  "The air-gap guard that covers every socket in the slice and the model service (E0146) is not in the master, and an approved Buzz send was refused while air-gapped because only loopback counted as this server. Fold it into the master tree, show on the live stack that air-gapped mode makes 0 outside connections while Buzz, LiveKit, and Keycloak still work, and that the setting still survives a full down and up."
+  "In the current master, the Arabic walk covers sign-in, gate, bar, Ask, Work, Decide, Ledger, People, Groups, Agents, Meetings, and Settings, but it leaves out Inbox, Calendar, Files, and the Admin center, and the translator file in the master is small. Other entries translated those windows and the rest of the 47 apps on older bases. Bring that translation work onto the current master, and on a wizard-built live stack, show 0 untranslated strings and no overflow in Arabic at 1280 by 800 and at phone width for every served window, including toasts.",
+  "The Admin center reads people and roles from Keycloak, but the current master never shows what that window does when Keycloak is stopped or paused. An older entry did this on a different base. On the current master's live stack, stop Keycloak and show the Admin center turns to a labelled unavailable state with 0 rows and no old data, then recovers with no reload. Do the same for the People and Agents windows when Buzz is stopped. Report the counts and the time each notice took.",
+  "The current master checks most live windows one at a time. Write one table-driven check that reads the screen inventory, and for every window marked live, changes its data through the service API and sees the window follow, then blocks or stops the backing service and sees a labelled unavailable state with no rows. Run it on a wizard-built live stack and give the count per window, plus any window marked live that the table cannot drive.",
+  "The current master runs its stages as 11 separate commands on one stack and has not been run on the Mac. Show the full stage set once more from an empty stack with the model service set to a different value through its one setting (for example, a second stand-in model name or an Ollama address), and show every stage still passes with that one change, with no code edited. Report the pass and fail counts per stage and the total time."
  ],
  "gate_fails": 1,
  "next_id": 154,
@@ -659,12 +674,9 @@
   }
  ],
  "late": [],
- "deferred_at": 21,
- "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
+ "deferred_at": 28,
+ "deferred_why": "one merge cell: fold the Arabic entries E0149, E0150, E0151, E0152, and E0153 into E0148",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0142",
- "_round_problems": [
-  "1 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ]
+ "lead_master": "E0148"
 }

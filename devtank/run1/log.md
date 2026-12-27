@@ -167,3 +167,8 @@
 - 2026-12-27 13:57  round 27 settled: +4 accepted, 2 rejected, 1 retired, score 81.2
 - 2026-12-27 13:57  round 28 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-27 16:48  round 28 collected: 6 candidates pending, 0 cells silent
+- 2026-12-27 17:13  round 28 verdicts applied: +5 accepted, 1 rejected, 1 retired
+- 2026-12-27 17:13  leading master set to E0148 by the orchestrator
+- 2026-12-27 17:15  round 28 settled: +5 accepted, 1 rejected, 1 retired, score 87.5 - GATE DUE
+- 2026-12-27 17:15  gate review deferred by the orchestrator: one merge cell: fold the Arabic entries E0149, E0150, E0151, E0152, and E0153 into E0148
+- 2026-12-27 17:15  round 29 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

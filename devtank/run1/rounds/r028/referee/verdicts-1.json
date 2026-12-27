@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0148",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": ["E0142"],
+   "reason": "Re-ran plants.py on a copy (16 of 16 red) and, on one fresh wizard-built stack, the wizard, truth, deny, undeny, airgap, admin, and outage stages (restart, work, arabic, and places skipped to save time) and got 222 of 223 live PASS: wizard 36, paint law 12, airgap 24, admin 28 (plus the planted red), outage 62 with 0 containers left. My one change of input was skipping the restart stage, which leaves air-gapped mode on from the wizard. The deny stage then had 1 FAIL: the approved outside mail never reached the listener. That is the air-gap guard working, so it supports E0146 rather than refuting the master. It carries E0142's numbers (36, 28, 49, 40, 28, 62) and the E0141 door, folds E0146, E0147, and the refusal checks, and settles the conflict between the paint law and the Inbox, Calendar, Files, and Admin windows, closing open slots 1, 3, and 4. Still missing: Arabic for Admin, Inbox, Calendar, Files, Groups, and Meetings (E0149, E0151, E0152), the live 320 px walk of all windows (E0153), the mockup wordmark, and a Mac run."
+  },
+  {
+   "id": "E0149",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Ran run.sh up, walk, base, and down on a fresh stack and got 231 PASS, 0 failed, with 0 distinct Latin strings and 0 layout faults on the tree. As my own recount, the unchanged E0142 base gave 467 Latin strings and 95 faults (claimed 478 and 95), so the gap holds. I skipped the planted breaks for time. This moves V8 for Settings and the Admin center and finds a real fault: the role option has no value, so a translated Admin page breaks role change. It is a partial piece of open slot 2, and most Settings rows are still sample data."
+  },
+  {
+   "id": "E0150",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Ran run.sh tree wide a and tree narrow a with no Docker and got 0 untranslated and 0 layout faults on wall, stage, evolve, aurora, and teach at both widths. As my changed input, I also ran the narrow width, which the author's 'a' evidence did not show, and it also gave 0. The base wide a gives 405 untranslated on aurora, and tree wide b gives 4 of 4 Arabic schedule suggestions setting a schedule. Gain is low because nearly all translated text is mockup sample data. The paint law in E0147, folded into E0148, already hides that data as Not connected, so most of this work is not seen on the live master. Live checks were only partial."
+  },
+  {
+   "id": "E0151",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran harness.py tree with arabic_windows.js (no Docker) and got 72 PASS, 0 failed, with 0 Latin UI strings. Plants.py gave 3 of 3 red. As my own check, the same walk on unchanged E0142, a base the author did not run, gives 900 Latin strings and 39 failed. So the change translates People, Groups, Agents, Meetings, Inbox, Calendar, Files, and Search, the windows E0148 leaves in English, which moves V8 and open slot 2. The live walk was not re-run. The older live Arabic check in its own out/13 shows 3 FAIL (Ledger words write_file and book, and a 409) that the summary does not mention."
+  },
+  {
+   "id": "E0152",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran local.py tree with check.js (no Docker) and got 0 failed, with 0 untranslated strings on 35 phone screens. Phone overflow stays at 28 screens in Arabic against 29 in English, as stated. Plants.py gave 4 of 4 red. As my recount, the unchanged base gives 1,812 untranslated wide and 1,801 phone (claimed 1,753 and 1,801), so the control holds. The live walk was not re-run. This covers chrome that is really shown, namely the wizard, sign-in, gate, home, and toasts, which moves V8. Much of the store and system window text is sample data that the paint law hides, and phone overflow remains."
+  },
+  {
+   "id": "E0153",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran local.py tree walk.js at 320 px in English and Arabic and got 48 of 48 clean in both. The base gives 15 of 48 at 320 in English, and plants.py gave 4 of 4 red. As my changed input, I added an untested 340 by 600 view, which also gives 48 of 48 in both languages, so the rule is not tuned to one width. This closes E0148's stated gap (the 47-window walk at 320 px was not rerun) for the layout half of V8. The live 320 walk was not re-run, and ellipsis cuts (about 560 per language) are not judged."
+  }
+ ]
+}

@@ -3491,9 +3491,10 @@
    "role": "MICRO",
    "round": 27,
    "gate": "G5",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Ran all 7 g5_all.sh stages on a copy (project r27ref1): 389 PASS, 0 FAIL (36, 28, 49, 146, 40, 28, 62), down -v left 0 containers; plants.txt shows 26 of 26 red. It carries E0136's 259 (64, 49, and 146), E0137 (places 40), E0138 (outage), and E0141 (now 16 of 16 doors), and the stage totals match the saved out files, so it beats E0136 with no new contradiction. My own check: diffing slice_service."
+   "reason": "refuted or replaced by E0148",
+   "retired_round": 28
   },
   "E0143": {
    "id": "E0143",
@@ -3639,7 +3640,9 @@
    "role": "MICRO",
    "round": 28,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran plants.py on a copy (16 of 16 red) and, on one fresh wizard-built stack, the wizard, truth, deny, undeny, airgap, admin, and outage stages (restart, work, arabic, and places skipped to save time) and got 222 of 223 live PASS: wizard 36, paint law 12, airgap 24, admin 28 (plus the planted red), outage 62 with 0 containers left. My one change of input was skipping the restart stage, which lea"
   },
   "E0149": {
    "id": "E0149",
@@ -3660,7 +3663,9 @@
    "role": "MICRO",
    "round": 28,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran run.sh up, walk, base, and down on a fresh stack and got 231 PASS, 0 failed, with 0 distinct Latin strings and 0 layout faults on the tree. As my own recount, the unchanged E0142 base gave 467 Latin strings and 95 faults (claimed 478 and 95), so the gap holds. I skipped the planted breaks for time. This moves V8 for Settings and the Admin center and finds a real fault: the role option has no v"
   },
   "E0150": {
    "id": "E0150",
@@ -3681,7 +3686,9 @@
    "role": "EXP",
    "round": 28,
    "gate": "G5",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Ran run.sh tree wide a and tree narrow a with no Docker and got 0 untranslated and 0 layout faults on wall, stage, evolve, aurora, and teach at both widths. As my changed input, I also ran the narrow width, which the author's 'a' evidence did not show, and it also gave 0. The base wide a gives 405 untranslated on aurora, and tree wide b gives 4 of 4 Arabic schedule suggestions setting a schedule. "
   },
   "E0151": {
    "id": "E0151",
@@ -3702,7 +3709,9 @@
    "role": "EXP",
    "round": 28,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran harness.py tree with arabic_windows.js (no Docker) and got 72 PASS, 0 failed, with 0 Latin UI strings. Plants.py gave 3 of 3 red. As my own check, the same walk on unchanged E0142, a base the author did not run, gives 900 Latin strings and 39 failed. So the change translates People, Groups, Agents, Meetings, Inbox, Calendar, Files, and Search, the windows E0148 leaves in English, which move"
   },
   "E0152": {
    "id": "E0152",
@@ -3723,7 +3732,9 @@
    "role": "THEO",
    "round": 28,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran local.py tree with check.js (no Docker) and got 0 failed, with 0 untranslated strings on 35 phone screens. Phone overflow stays at 28 screens in Arabic against 29 in English, as stated. Plants.py gave 4 of 4 red. As my recount, the unchanged base gives 1,812 untranslated wide and 1,801 phone (claimed 1,753 and 1,801), so the control holds. The live walk was not re-run. This covers chrome th"
   },
   "E0153": {
    "id": "E0153",
@@ -3747,7 +3758,9 @@
    "role": "THEO",
    "round": 28,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran local.py tree walk.js at 320 px in English and Arabic and got 48 of 48 clean in both. The base gives 15 of 48 at 320 in English, and plants.py gave 4 of 4 red. As my changed input, I added an untested 340 by 600 view, which also gives 48 of 48 in both languages, so the rule is not tuned to one width. This closes E0148's stated gap (the 47-window walk at 320 px was not rerun) for the layout "
   }
  },
  "notes": [
