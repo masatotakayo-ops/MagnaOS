@@ -1,0 +1,63 @@
+## empty stack up at 71 s
+PASS  setup makes 4 people and 2 desktops  ({"workspace":"Acme Robotics","desktops":["lab","yard"],"people":4})
+FAIL  Member: admin, role, budget, and setting doors refused  (state 200, admin 403, ask 200, budget 409, setting 409, role 404, everywhere 200, board 200, desktops 200, settings 200, team 200, meetings 200, group 409, post 409, meeting 200, roomkey 200, model 200, decide 409)
+PASS  Member: no Admin center button is offered
+PASS  Admin window lists the 4 Keycloak users and roles; only non-self, non-Owner rows offer a change  (ada=Admin+ bob=Admin+ lena=Member+ omar=Owner)
+PASS  2 desktop rows show budget and spend  (lab limit none, spent 1)
+PASS  budget held, not yet applied: the next job still runs  (200)
+PASS  after the yes the window shows the new budget  (0)
+PASS  lowered budget: 3 of 3 next jobs refused  (409,409,409 desktop budget: cost 1, left 0; nothing was run)
+PASS  lowered budget: the model was asked 0 more times  (0)
+PASS  raised budget: the next job runs again  (200, model asks +1)
+PASS  control, ada as Admin: no door answers 401; admin, ask, budget, setting accepted  (state 200, admin 200, ask 200, budget 200, setting 200, role 404, everywhere 200, board 200, desktops 200, settings 200, team 200, meetings 200, group 409, post 409, meeting 409, roomkey 200, model 200, decide 409)
+PASS  the picked role Viewer survives a live redraw  (select shows Viewer)
+FAIL  the run finished  (TimeoutError: page.waitForSelector: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('[data-adm-waiting] [data-adm-do="yes"]') to be visible[22m )
+FAIL  no page errors or console errors  (Failed to load resource: the server responded with a status of 404 (Not Found))
+PASS  no outside requests
+main: checks failed: 3
+## admin checks at 147 s
+FAIL  a change for ada is held before the outage  (404)
+PASS  Keycloak is stopped  (exited)
+PASS  outage: GET /admin answers 503  (503)
+FAIL  outage: approve answers 503  (404)
+PASS  outage: the window says so and shows 0 people  (0 rows: The Admin center cannot reach the people directory. It will try again.)
+PASS  Keycloak is still stopped after those checks  (exited)
+FAIL  after start the held change is approved: 200  (404 no such path)
+FAIL  the window recovers with no reload and shows ada as Member
+PASS  no page errors or console errors
+PASS  no outside requests
+outage: checks failed: 4
+## outage checks at 254 s
+FAIL  Ledger: each role change asked and set once, by name  ([])
+PASS  Ledger: budget 0 and budget 50 each held, decided, and set  ([('omar', 'lab 0'), ('omar', 'lab 50')], 3 held, 2 decided)
+FAIL  Ledger verifies  (36 workspace and 125 lab entries, 3 budget blocks)
+## slice restarted at 275 s
+FAIL  the run finished  (Error: ENOENT: no such file or directory, open '/tmp/tmp.7OQFyu9X0V/shots/old_token')
+PASS  no page errors or console errors
+PASS  no outside requests
+again: checks failed: 1
+PASS  redraw plant went red:
+  [plant] FAIL  the picked role Viewer survives a live redraw  (select shows Member)
+  [plant] PASS  no page errors or console errors
+  [plant] PASS  no outside requests
+  [plant] pick: checks failed: 1
+## slice restarted: door order wrong at 323 s
+FAIL  plant A did not go red where it should
+  [plant A] PASS  the picked role Viewer survives a live redraw  (select shows Viewer)
+  [plant A] FAIL  the run finished  (TimeoutError: page.waitForSelector: Timeout 30000ms exceeded. Call log: [2m  - waiting for locator('[data-adm-waiting] [data-adm-do="yes"]') to be visible[22m )
+  [plant A] FAIL  no page errors or console errors  (Failed to load resource: the server responded with a status of 404 (Not Found))
+  [plant A] PASS  no outside requests
+  [plant A] plant: checks failed: 2
+## slice restarted: E0141 folded as written at 396 s
+PASS  plant B went red:
+  [plant B] FAIL  approve answers 200  (404 no such path)
+  [plant B] PASS  no page errors or console errors
+  [plant B] PASS  no outside requests
+  [plant B] naive: checks failed: 1
+slice-1  | Traceback (most recent call last):
+slice-1  | BrokenPipeError: [Errno 32] Broken pipe
+slice-1  | Traceback (most recent call last):
+slice-1  |     return self._json(503, {"error": str(e)})
+slice-1  | BrokenPipeError: [Errno 32] Broken pipe
+admin_check: exit 1
+containers left: 0, volumes left: 0

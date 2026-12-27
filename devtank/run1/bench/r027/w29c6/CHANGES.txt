@@ -1,0 +1,11 @@
+Base: master E0136 (bench/r026/w25b9/master). change/ is that tree plus the lines below. Not a MASTER.
+added aurora_slice/outage.py: probes of Buzz, LiveKit, model service, Keycloak
+changed aurora_slice/bridge.js: notice in Decide, redraw when the set of down services changes
+changed deploy/staging/slice_service.py: start the probes, "outages" on GET /board
+changed aurora_slice/mail.py, core.py: an approved mail is posted to AURORA_MAIL_URL when set
+changed deploy/compose.yaml: AURORA_MAIL_URL, host.docker.internal for the slice
+changed aurora_slice/web.py: a token renewal that cannot reach the service no longer raises a page error
+added deploy/deny_live.sh, deny_check.py, deny_check.js: live proof
+added tests/test_outage_notice.py
+changed specs/*/design.md: regenerated with tools/make_designs.py
+change.diff holds the edits to existing code files. tree/ is a work copy with stray generated folders: ignore it.

@@ -1,0 +1,39 @@
+--- Admin center: roles, budgets, old tokens
+PASS  Member: admin, role, budget, and setting doors refused  (team 200, meetings 200, inbox 200, calendar 200, files 200, group 409, room 409, save 200, book 200, state 200, admin 403, ask 200, budget 409, setting 409, role 409, everywhere 200)
+PASS  Member: no Admin center button is offered
+PASS  Admin window lists the 5 wizard people; the Owner is offered no change of himself  (lena=Member+ moe=Member+ omar=Owner pete=Member+ vic=Viewer+)
+PASS  the picked role Admin survives a live redraw  (select shows Admin)
+PASS  a wizard-made Member is made an Admin in the window  (200 Moe Test: Member to Admin)
+PASS  window shows moe as Admin, from Keycloak  (Admin)
+PASS  3 desktop rows show budget and spend  (plant limit 100000)
+PASS  budget held, not yet applied: the next job still runs  (200)
+PASS  after the yes the window shows the new budget  (0)
+PASS  lowered budget: 3 of 3 next jobs refused  (409,409,409 desktop budget: cost 1, left 0; nothing was run)
+PASS  lowered budget: the model was asked 0 more times  (0)
+PASS  raised budget: the next job runs again  (200, model asks +1)
+PASS  control, moe as Admin: admin, ask, budget, setting, and the 5 window reads accepted  (team 200, meetings 200, inbox 200, calendar 200, files 200, group 200, room 409, save 200, book 200, state 200, admin 200, ask 200, budget 200, setting 200, role 409, everywhere 200)
+PASS  the picked role Viewer survives a live redraw  (select shows Viewer)
+PASS  the request is the one picked  (Moe Test: Admin to Viewer)
+PASS  the Admin window approve answers 200
+PASS  moe demoted: his old token is refused on 16 of 16 doors at once, the merged windows included  (team 401, meetings 401, inbox 401, calendar 401, files 401, group 401, room 401, save 401, book 401, state 401, admin 401, ask 401, budget 401, setting 401, role 401, everywhere 401)
+PASS  that old token still says Admin and has time left  (expires in 290 s)
+PASS  old token gets the sign-in page, not the workspace  (200)
+PASS  renewal gives a token with the new role  (200)
+PASS  moe renewed as Viewer: reads, and changes nothing  (team 200, meetings 200, inbox 200, calendar 200, files 200, group 409, room 409, save 409, book 409, state 200, admin 403, ask 409, budget 409, setting 409, role 409, everywhere 200)
+PASS  window shows moe as Viewer, from Keycloak  (Viewer)
+PASS  no page errors or console errors
+PASS  no outside requests
+fold: checks failed: 0
+## admin checks at 41 s
+PASS  after a slice restart the old token is still refused on every door  (team 401, meetings 401, inbox 401, calendar 401, files 401, group 401, room 401, save 401, book 401, state 401, admin 401, ask 401, budget 401, setting 401, role 401, everywhere 401)
+PASS  no page errors or console errors
+PASS  no outside requests
+again: checks failed: 0
+## old token after a slice restart at 62 s
+PASS  door plant went red:
+  [plant] FAIL  after a slice restart the old token is still refused on every door  (team 200, meetings 200, inbox 200, calendar 200, files 200, group 200, room 409, save 200, book 409, state 200, admin 200, ask 200, budget 200, setting 200, role 409, everywhere 200)
+  [plant] PASS  no page errors or console errors
+  [plant] PASS  no outside requests
+  [plant] again: checks failed: 1
+## door check restored at 104 s
+g5_all admin: exit 0

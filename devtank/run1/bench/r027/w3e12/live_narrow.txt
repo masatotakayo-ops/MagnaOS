@@ -1,0 +1,13 @@
+stack up at 271 s
+PASS  object as reason  ["رفض AURORA الطلبلم تذكر الخدمة سبباً مقروءاً."]
+PASS  no reason  ["رفض AURORA الطلبلم تذكر الخدمة سبباً مقروءاً."]
+PASS  JSON text as reason  ["رفض AURORA الطلبلم تذكر الخدمة سبباً مقروءاً."]
+PASS  HTML, not JSON  ["AURORAتعذر الوصول إلى الخدمة."]
+PASS  array as reason  ["رفض AURORA الطلبلم تذكر الخدمة سبباً مقروءاً."]
+0 failed
+toasts done at 288 s
+{"narrow en":{"windows":47,"clean":46,"missing":1,"broken":0,"outside":0,"overlap":0,"offscreen":0,"latin":4502},"narrow ar":{"windows":47,"clean":46,"missing":1,"broken":0,"outside":0,"overlap":0,"offscreen":0,"latin":3447}}
+page errors 0 []
+missing ['narrow en admincenter', 'narrow ar admincenter']
+walk done at 400 s
+containers left: 0, volumes left: 0

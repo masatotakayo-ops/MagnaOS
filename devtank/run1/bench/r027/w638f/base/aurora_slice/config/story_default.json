@@ -1,0 +1,8 @@
+{"desktop": "{desktop}",
+ "person": null,
+ "group": "{Title} leads",
+ "supplier": "SolderCo",
+ "file": "line3_shipment.json",
+ "request": "Chase the delayed shipment in line3_shipment.json with SolderCo and tell {Title} leads",
+ "message": "Chasing {supplier}: {item} for Line {line} is {days_late} days late. New date requested.",
+ "facts": ["supplier", "item", "line", "days_late"]}

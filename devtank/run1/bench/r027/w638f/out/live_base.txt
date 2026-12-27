@@ -1,0 +1,26 @@
+## stack up at 200 s
+=== A. the slice's model setting points at http://outside:11434
+proxy variables in slice: 0
+PASS  control, air-gap off: the outside listener gets the prompt  [(200, {'said': 'OUTSIDE-ANSWER', 'job': 'J1'}, (1, 1))]
+PASS  air-gapped set to True from Settings, no restart  [(200, {'changed': True, 'value': True})]
+PASS  sign-in still works (Keycloak is inside)  []
+FAIL  air-gap on: Ask on plant is refused with its reason  [(200, {'said': 'OUTSIDE-ANSWER', 'job': 'J2'})]
+FAIL  air-gap on: Ask on finance is refused with its reason  [(200, {'said': 'OUTSIDE-ANSWER', 'job': 'J1'})]
+FAIL  air-gap on: /model/ask is refused  [(200, {'said': 'OUTSIDE-ANSWER', 'model': 'stand-in'})]
+FAIL  air-gap on: Settings still opens and says the model is unreachable  [(200, {'key': 'sys.model', 'label': 'Model', 'type': 'str', 'value': '', 'scope': 'workspace', 'may_change': True, 'options': ['', 'stand-in'], 'default_name': 'stand-in', 'reachable': True})]
+FAIL  air-gap on: the listener got NOTHING, not one connection  [((1, 1), (5, 4))]
+FAIL  each of the 4 refused calls is in a Ledger  [[]]
+PASS  air-gap on: /team still served from inside the stack  [(200, {'desktop': 'plant', 'me': 'ada', 'groups': [], 'group': None, 'messages': [], 'people': [{'id': 'ada', 'name': 'Ada', 'groups': []}], 'agents': [{'id': 'yield-analyst', 'name': 'Yield Analyst', 'groups': []}, {'id': 'checke]
+PASS  air-gap on: /meetings still served from inside the stack  [(200, {'desktop': 'plant', 'rooms': []})]
+holds: [('D1', 'Set up the group Plant leads in Buzz with 4 members', True)]
+FAIL  air-gap on: an approved Buzz group set-up goes through (E0127 found Buzz refused)  [('D1', 409, {'error': 'air-gapped: buzz is outside this server'})]
+FAIL  air-gap on: the group is then read back from Buzz  [(None, [])]
+FAIL  air-gap on: still nothing outside  [((1, 1), (5, 4))]
+PASS  air-gapped set to False from Settings, no restart  [(200, {'changed': True, 'value': False})]
+PASS  control, off again: the same running slice reaches the listener  [(200, (6, 5))]
+## part A done at 256 s
+=== B. the model service's upstream points at http://172.22.0.2:11434 (an address, no name)
+FAIL  the check ran to the end  [RuntimeError: docker compose -p r27c638f -f /home/user/MagnaOS/devtank/run1/bench/r027/w638f/base/deploy/compose.yaml -f /home/user/MagnaOS/devtank/run1/bench/r027/w638f/override.yaml -> 1  Container r27c638f-redis-1 Running 
+ Con]
+containers left: 0, volumes left: 0
+TOTAL 7 PASS, 10 FAIL in 535 s

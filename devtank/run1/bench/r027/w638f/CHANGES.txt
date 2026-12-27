@@ -1,0 +1,11 @@
+changed aurora_slice/egress.py
+changed aurora_slice/model.py
+changed aurora_slice/settings_api.py
+changed breaks_slice.py
+changed deploy/compose.yaml
+changed deploy/staging/model.py
+changed deploy/staging/slice_service.py
+changed deploy/up.sh
+changed specs/airgap/design.md
+changed specs/model-gate/design.md
+Only in master/tests: test_airgap_guard.py

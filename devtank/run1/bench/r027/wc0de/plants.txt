@@ -1,0 +1,3 @@
+RED paint rule off -> no mockup sample word or number is painted anywhere  (245 hits: window store: On the
+RED home widgets back -> no mockup sample word or number is painted anywhere  (69 hits: home: Line yield | ho
+GREEN settings not redrawn -> the live screens are drawn from the service; a setting changed in the service shows in the open Settings window  ([null,"65",200,; reads blocked: Settings shows no row

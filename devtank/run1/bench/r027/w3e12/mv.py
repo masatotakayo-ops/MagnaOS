@@ -1,0 +1,5 @@
+p='tree/aurora_slice/brand.py'; L=open(p).read().split('\n')
+i=next(k for k,l in enumerate(L) if l.strip().startswith('"@media (max-width:480px){.win .adc-hd'))
+mine=L.pop(i)
+j=next(k for k,l in enumerate(L) if 'overflow-wrap:anywhere}}</style>"' in l)
+L[j]=L[j].replace('</style>"','"'); L.insert(j+1,mine[:-1]+'</style>"'); open(p,'w').write('\n'.join(L))

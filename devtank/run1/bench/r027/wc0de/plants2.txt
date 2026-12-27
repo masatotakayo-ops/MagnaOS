@@ -1,0 +1,3 @@
+RED settings not redrawn -> the live screens are drawn from the service; a setting changed in the service shows in the open Settings window  ([null,"65",200,; reads blocked: Settings shows no row
+RED settings keeps old rows when unreachable -> reads blocked: Settings shows no row  (Reading from the service.)
+RED widgets read once -> a new job in the service moves the home widgets  ([200,{"decide":"0","jobs":"0","don; reads blocked: the home widgets say so and show no number  ({"decide":"0","jobs":"1"

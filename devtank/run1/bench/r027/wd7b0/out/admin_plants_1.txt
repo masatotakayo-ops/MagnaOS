@@ -1,0 +1,32 @@
+## empty stack up at 139 s
+PASS  setup makes 4 people and 2 desktops  (200)
+PASS  no page errors or console errors
+PASS  no outside requests
+seed: checks failed: 0
+## people made at 148 s
+PASS  redraw plant went red:
+  [plant] FAIL  the picked role Viewer survives a live redraw  (select shows Member)
+  [plant] PASS  no page errors or console errors
+  [plant] PASS  no outside requests
+  [plant] pick: checks failed: 1
+## slice restarted: door order wrong at 188 s
+PASS  plant A went red:
+  [plant A] PASS  the picked role Viewer survives a live redraw  (select shows Viewer)
+  [plant A] PASS  approve answers 200
+  [plant A] FAIL  bob demoted: his old token is refused on 18 of 18 doors at once  (state 200, admin 200, ask 200, budget 200, setting 200, role 409, everywhere 200, board 200, desktops 200, settings 200, team 200, meetings 200, group 409, post 409, meeting 409, roomkey 200, model 200, decide 409)
+  [plant A] PASS  no page errors or console errors
+  [plant A] PASS  no outside requests
+  [plant A] plant: checks failed: 1
+## slice restarted: E0141 folded as written at 236 s
+PASS  plant B went red:
+  [plant B] FAIL  approve answers 200  (409 no such person)
+  [plant B] PASS  no page errors or console errors
+  [plant B] PASS  no outside requests
+  [plant B] naive: checks failed: 1
+slice-1  | Traceback (most recent call last):
+slice-1  | BrokenPipeError: [Errno 32] Broken pipe
+slice-1  | Traceback (most recent call last):
+slice-1  |     return self._json(503, {"error": str(e)})
+slice-1  | BrokenPipeError: [Errno 32] Broken pipe
+admin_check plants: exit 0
+containers left: 0, volumes left: 0

@@ -1,0 +1,25 @@
+{
+ "res": {
+  "narrow en mcp": {
+   "bad": {},
+   "latin": 56,
+   "words": 67
+  },
+  "narrow en wall": {
+   "bad": {},
+   "latin": 707,
+   "words": 53
+  },
+  "narrow ar mcp": {
+   "bad": {},
+   "latin": 50,
+   "words": 65
+  },
+  "narrow ar wall": {
+   "bad": {},
+   "latin": 596,
+   "words": 54
+  }
+ },
+ "errs": []
+}

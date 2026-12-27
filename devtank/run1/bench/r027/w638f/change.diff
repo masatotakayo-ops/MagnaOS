@@ -1,0 +1,360 @@
+diff -ru -x __pycache__ -x '*.md' base/aurora_slice/egress.py master/aurora_slice/egress.py
+--- base/aurora_slice/egress.py	2026-12-27 07:12:18.000000000 +0000
++++ master/aurora_slice/egress.py	2026-12-27 10:30:10.358751911 +0000
+@@ -1,46 +1,110 @@
+-"""Air-gapped mode. While an engine operation runs with sys.airgap on, any attempt by this Python
+-process to reach a host other than this machine, or to start another program, is refused and recorded.
++"""Air-gapped mode. One rule for every outgoing connection this Python process makes: while air-gapped,
++only this machine and the stack's own services (AURORA_INSIDE, by name) may be reached. The setting is
++read at the moment of each connection and name lookup, in every thread, so a client written tomorrow is
++covered without knowing about it. Every refusal is recorded in a Ledger.
++
++Inside an engine operation (fence) starting a program or loading native code is refused too.
+ An audit hook sees UDP and spawn calls that patching socket.connect misses (E0066's referee).
+ It does not see native code or other processes: a real server also needs a firewall."""
+-import contextlib, ipaddress, sys, threading
++import contextlib, ipaddress, json, os, socket, sys, threading, urllib.error, urllib.request
+ from aurora_contracts import permissions as perm
+ 
+ _here = threading.local()
++_process = None          # (is air-gap on now, record a refused target), set once by the service
+ NET = {"socket.connect": 1, "socket.sendto": 1, "socket.sendmsg": 1, "socket.getaddrinfo": 0,
+        "socket.gethostbyname": 0}
+ SPAWN = ("subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn", "os.fork", "os.forkpty",
+          "ctypes.dlopen", "ctypes.dlsym")        # native code would pass the fence unseen (E0070)
++HEADER = "X-Aurora-Air-Gapped"
++
++def _ip(host):
++    try:
++        return ipaddress.ip_address(str(host).split("%")[0])
++    except ValueError:
++        return None
+ 
+ def local(host):
+     if host in (None, "", "localhost"):
+         return True
+-    try:
+-        return ipaddress.ip_address(str(host).split("%")[0]).is_loopback
+-    except ValueError:
++    ip = _ip(host)
++    return bool(ip and (ip.is_loopback or ip.is_unspecified))
++
++def inside(host):
++    """This machine, a named service of the stack, or an address such a name has right now."""
++    if isinstance(host, bytes):
++        host = host.decode("ascii", "replace")
++    if local(host):
++        return True
++    names = [n.strip() for n in os.environ.get("AURORA_INSIDE", "").split(",") if n.strip()]
++    if host in names:
++        return True
++    if _ip(host) is None:
+         return False
++    for name in names:
++        try:
++            if any(a[4][0] == host for a in socket.getaddrinfo(name, None)):
++                return True
++        except OSError:
++            pass                             # a name that does not resolve adds no address
++    return False
++
++def guard(airgapped, record):
++    """The process-wide rule. airgapped() reads the one holder each time it is called."""
++    global _process
++    _process = (airgapped, record)
++
++def now_on():
++    """Air-gapped right now, for this thread. A setting that cannot be read counts as on."""
++    if getattr(_here, "refused", None) is not None:
++        return True
++    if _process is None:
++        return False
++    try:
++        return bool(_process[0]())
++    except Exception:
++        return True
++
++def record(target):
++    """Write one refusal where this thread's refusals go."""
++    write = getattr(_here, "refused", None) or (_process and _process[1])
++    if write:
++        busy, _here.busy = getattr(_here, "busy", False), True
++        try:
++            write(str(target))
++        finally:
++            _here.busy = busy
++
++def _refusal(target):
++    record(target)
++    return perm.Refused("air-gapped: %s is outside this server" % target)
+ 
+ def _hook(event, args):
+-    refused = getattr(_here, "refused", None)
+-    if refused is None:
++    if getattr(_here, "busy", False):
+         return
++    fenced = getattr(_here, "refused", None) is not None
+     if event in NET:
+-        target = args[NET[event]]
+-        if event in ("socket.connect", "socket.sendto", "socket.sendmsg"):
+-            if not isinstance(target, tuple):
+-                return                      # a local (unix) socket
+-            target = target[0]
+-        if local(target):
++        if not fenced and _process is None:
+             return
+-    elif event in SPAWN:
++        _here.busy = True                    # reading the setting and resolving must not trip the hook
++        try:
++            if not now_on():
++                return
++            target = args[NET[event]]
++            if event in ("socket.connect", "socket.sendto", "socket.sendmsg"):
++                if not isinstance(target, tuple):
++                    return                   # a local (unix) socket
++                target = target[0]
++            elif _ip(target) is not None:
++                return                       # a literal address is looked up nowhere; connect decides
++            if inside(target):
++                return
++        finally:
++            _here.busy = False
++    elif event in SPAWN and fenced:
+         target = event
+     else:
+         return
+-    _here.refused = None                    # recording must not trip the hook again
+-    try:
+-        refused(str(target))
+-    finally:
+-        _here.refused = refused
+-    raise perm.Refused("air-gapped: %s is outside this server" % target)
++    raise _refusal(target)
+ 
+ sys.addaudithook(_hook)
+ 
+@@ -52,3 +116,14 @@
+         yield
+     finally:
+         _here.refused = before
++
++def urlopen(url, data=None, timeout=30):
++    """For the model service, which forwards in a process of its own: each request carries the mode as
++    it is now. Its 451 names an address it refused to forward to, and that is recorded here."""
++    req = urllib.request.Request(url, data, {"Content-Type": "application/json", HEADER: "on" if now_on() else "off"})
++    try:
++        return urllib.request.urlopen(req, timeout=timeout)
++    except urllib.error.HTTPError as e:
++        if e.code != 451:
++            raise
++        raise _refusal(str(json.load(e).get("outside"))[:200])
+diff -ru -x __pycache__ -x '*.md' base/aurora_slice/model.py master/aurora_slice/model.py
+--- base/aurora_slice/model.py	2026-12-27 07:12:18.000000000 +0000
++++ master/aurora_slice/model.py	2026-12-27 10:30:10.384619000 +0000
+@@ -1,8 +1,9 @@
+ """The one way AURORA asks a model. One setting names the address (AURORA_MODEL_URL): the stand-in
+ here, Ollama on the Mac, the AgentVerse model gate on the server. A cloud address takes only open and
+ internal data, and nothing while air-gapped."""
+-import json, os, urllib.request
++import json, os
+ from aurora_contracts import permissions as perm
++from . import egress
+ 
+ def chosen():
+     """The workspace's model choice, empty for the deployment default. The service points this at the holder."""
+@@ -29,6 +30,5 @@
+         if self.ledger:
+             self.ledger.emit("admin.action", p.id, desktop, data={"cat": "model", "act": "asked", "obj": self.name})
+         body = json.dumps({"model": self.name, "prompt": prompt, "stream": False}).encode()
+-        with urllib.request.urlopen(urllib.request.Request(self.url + "/api/generate", body,
+-                                    {"Content-Type": "application/json"}), timeout=120) as r:
++        with egress.urlopen(self.url + "/api/generate", body, timeout=120) as r:
+             return json.load(r)
+diff -ru -x __pycache__ -x '*.md' base/aurora_slice/settings_api.py master/aurora_slice/settings_api.py
+--- base/aurora_slice/settings_api.py	2026-12-27 07:12:18.000000000 +0000
++++ master/aurora_slice/settings_api.py	2026-12-27 10:30:10.387024271 +0000
+@@ -1,8 +1,9 @@
+ """The one door for Settings. A row is offered for change only when code reads it where it acts (LIVE),
+ and every reader asks the one holder at the moment of use, so a change needs no restart. Every other
+ setting is counted as not connected and is refused here: a saved value nothing reads is a false switch."""
+-import json, os, urllib.request
++import json, os
+ from aurora_contracts import permissions as perm, settings
++from . import egress
+ 
+ AIR, MODEL, WORKER, WARN = "sys.airgap", "sys.model", "aur.worker_answer", "aur.warn"
+ # key -> (label on screen, where it is read)
+@@ -21,13 +22,13 @@
+     url = os.environ.get("AURORA_MODEL_URL", "").rstrip("/")
+     if not url:
+         raise OSError("no model address is set")
+-    with urllib.request.urlopen(url + "/api/tags", timeout=20) as r:
++    with egress.urlopen(url + "/api/tags", timeout=20) as r:
+         return [m["name"] for m in json.load(r)["models"]]
+ 
+ def view(holder, p, offered=models):
+     try:
+         names, reachable = offered(), True
+-    except OSError:
++    except (OSError, perm.Refused):
+         names, reachable = [], False
+     rows = []
+     for key, (label, _reader) in LIVE.items():
+diff -ru -x __pycache__ -x '*.md' base/breaks_slice.py master/breaks_slice.py
+--- base/breaks_slice.py	2026-12-27 07:12:18.000000000 +0000
++++ master/breaks_slice.py	2026-12-27 11:03:49.211195258 +0000
+@@ -24,7 +24,7 @@
+  ('core', '        if not perm.may_approve(p, job.asked_by, "send", job.desktop):', '        if False:'),
+  ('core', '            self._drop(i)\n\n    # ---- Checker', '            pass\n\n    # ---- Checker'),
+  ('core', '        ok = len(new) == 1 and len(same) == 1 and said', '        ok = said'),
+- ('egress', '    elif event in SPAWN:', '    elif False:'),
++ ('egress', '    elif event in SPAWN and fenced:', '    elif False:'),
+  ('egress', 'NET = {"socket.connect": 1, "socket.sendto": 1,', 'NET = {"socket.connect": 1,'),
+  ('mocks', '            if t["answer"] == "approve":', '            if True:'),
+  ('server', '                return self._say_no(401, e)', '                p = perm.Principal("lena", "Member", desktops=frozenset({desktop}))'),
+diff -ru -x __pycache__ -x '*.md' base/deploy/compose.yaml master/deploy/compose.yaml
+--- base/deploy/compose.yaml	2026-12-27 07:12:18.000000000 +0000
++++ master/deploy/compose.yaml	2026-12-27 10:30:10.429413152 +0000
+@@ -8,6 +8,8 @@
+   volumes: ["..:/app:ro"]
+   environment: &pyenv
+     PYTHONDONTWRITEBYTECODE: "1"
++    # The stack's own services: all that air-gapped mode lets AURORA reach besides this machine.
++    AURORA_INSIDE: ${AURORA_INSIDE:-model,contracts,slice,buzz,keycloak,livekit,postgres,redis}
+ 
+ x-health: &health
+   interval: 5s
+@@ -130,7 +132,7 @@
+       AURORA_BUZZ_URL: http://buzz:3000
+       AURORA_BUZZ_SEED: ${AURORA_BUZZ_SEED:?run deploy/up.sh}
+       LIVEKIT_KEYS: "aurora: ${LIVEKIT_SECRET:?run deploy/up.sh}"
+-      AURORA_MODEL_URL: http://model:11434
++      AURORA_MODEL_URL: ${AURORA_MODEL_URL:-http://model:11434}
+       AURORA_MODEL: ${AURORA_MODEL:-stand-in}
+     depends_on:
+       contracts: {condition: service_healthy}
+diff -ru -x __pycache__ -x '*.md' base/deploy/staging/model.py master/deploy/staging/model.py
+--- base/deploy/staging/model.py	2026-12-27 07:12:18.000000000 +0000
++++ master/deploy/staging/model.py	2026-12-27 10:30:10.426719584 +0000
+@@ -1,7 +1,15 @@
+ """The one address for the model: http://model:11434. With AURORA_MODEL_UPSTREAM empty it is a
+ STAND-IN (fixed text, no model). With it set it passes /api/ calls to Ollama on the host."""
+-import hashlib, json, os, sys, urllib.request
++import hashlib, json, os, sys, threading, urllib.request
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")]
++from aurora_contracts import permissions as perm
++from aurora_slice import egress
++
++# Forwarding leaves this process, so the slice's guard cannot see it. The same rule runs here, on the
++# mode the caller states with each request. No statement, or anything but "off", counts as air-gapped.
++_ask = threading.local()
++egress.guard(lambda: getattr(_ask, "mode", None) != "off", lambda host: setattr(_ask, "outside", host))
+ 
+ UP = os.environ.get("AURORA_MODEL_UPSTREAM", "").rstrip("/")
+ NAME = os.environ.get("AURORA_MODEL") or "stand-in"
+@@ -17,7 +25,10 @@
+     """Ready means the named model can be asked for, not that a port is open."""
+     if not UP:
+         return True
+-    names = [m["name"] for m in json.loads(upstream("/api/tags"))["models"]]
++    try:
++        names = [m["name"] for m in json.loads(upstream("/api/tags"))["models"]]
++    except perm.Refused:
++        return True          # outside the stack: not probed, asked only when a caller says air-gap is off
+     return NAME in names or NAME + ":latest" in names
+ 
+ class H(BaseHTTPRequestHandler):
+@@ -32,12 +43,15 @@
+         self.wfile.write(body)
+ 
+     def do_GET(self):
++        _ask.mode = self.headers.get(egress.HEADER)
+         try:
+             if self.path == "/health":
+                 ok = ready()
+                 return self._send(200 if ok else 503, json.dumps({"model": NAME, "stand_in": not UP, "ready": ok}).encode())
+             if self.path == "/api/tags":
+                 return self._send(200, upstream("/api/tags") if UP else json.dumps({"models": [{"name": NAME}, {"name": NAME + "-large"}]}).encode())
++        except perm.Refused:
++            return self._send(451, json.dumps({"outside": _ask.outside}).encode())
+         except Exception as e:
+             return self._send(503, json.dumps({"error": str(e)}).encode())
+         if self.path == "/asked" and not UP:
+@@ -45,6 +59,7 @@
+         self._send(404, b"{}")
+ 
+     def do_POST(self):
++        _ask.mode = self.headers.get(egress.HEADER)
+         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+         if self.path != "/api/generate":
+             return self._send(404, b"{}")
+@@ -58,6 +73,8 @@
+                 out = json.dumps({"model": asked, "done": True, "response":
+                                   "STAND-IN: no model ran. Prompt %s received. Asked for %s." %
+                                   (hashlib.sha256(str(a.get("prompt")).encode()).hexdigest()[:12], asked)}).encode()
++        except perm.Refused:
++            return self._send(451, json.dumps({"outside": _ask.outside}).encode())
+         except Exception as e:
+             return self._send(503, json.dumps({"error": str(e)}).encode())
+         self._send(200, out)
+diff -ru -x __pycache__ -x '*.md' base/deploy/staging/slice_service.py master/deploy/staging/slice_service.py
+--- base/deploy/staging/slice_service.py	2026-12-27 08:07:44.000000000 +0000
++++ master/deploy/staging/slice_service.py	2026-12-27 10:30:10.408613910 +0000
+@@ -8,7 +8,7 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, team, verify, web, workspace
++from aurora_slice import answer, board, brand, core, desktops, egress, first_run, meeting, mocks, model, server, settings_api, team, verify, web, workspace
+ import keycloak, keycloak_setup
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+@@ -32,6 +32,10 @@
+     mocks.MOCKED = tuple(m for m in mocks.MOCKED
+                          if not m.startswith("Keycloak") and not (LIVE and m.startswith("Buzz")))
+     top = workspace.Workspace(DATA)
++    # every connection this process makes, in every thread: read the one holder now, record in the top chain
++    egress.guard(lambda: settings_api.stored(top.settings, settings_api.AIR),
++                 lambda host: top.ledger.emit("admin.action", "aurora", "workspace",
++                                              data={"cat": "airgap", "act": "refused outside call", "obj": host}))
+     model.chosen = lambda: settings_api.stored(top.settings, settings_api.MODEL)
+     boards, asked_setup = desktops.Desktops(DATA, lambda d, s, f: load(d, s, f, top)), set()
+     for d in boards.saved():          # a restart finds every desktop that ever held something
+@@ -73,13 +77,8 @@
+ 
+     keys = keycloak.keys()[1]
+ 
+-    def offered():
+-        url = os.environ.get("AURORA_MODEL_URL", "")
+-        with urllib.request.urlopen(url + "/api/tags", timeout=10) as r:
+-            return [m["name"] for m in json.load(r)["models"]]
+-
+     setup = first_run.FirstRun(top, keycloak_setup.KeycloakSetup(os.environ.get("AURORA_SETUP_SECRET", "")),
+-                               os.environ.get("AURORA_SETUP_CODE", ""), offered)
++                               os.environ.get("AURORA_SETUP_CODE", ""), settings_api.models)
+     top.roster = setup.roster
+ 
+     class H(BaseHTTPRequestHandler):
+@@ -117,7 +116,7 @@
+                 if why:
+                     return self._json(409, {"error": "setup refused: " + why})
+                 if self.path == "/setup/options":
+-                    return self._json(200, {"models": offered()})
++                    return self._json(200, {"models": settings_api.models()})
+                 with open(os.path.join(server.HERE, "first_run.js"), "rb") as f:
+                     script = f.read()
+                 html = server.page(os.path.join(server.HERE, "mockup.html"), bridge=False)   # nobody is signed in: no live reads
+diff -ru -x __pycache__ -x '*.md' base/deploy/up.sh master/deploy/up.sh
+--- base/deploy/up.sh	2026-12-27 07:12:18.000000000 +0000
++++ master/deploy/up.sh	2026-12-27 10:30:10.429638913 +0000
+@@ -12,7 +12,7 @@
+     # An empty server with the setup wizard: AURORA_REALM=./staging/realm_empty.json sh deploy/up.sh
+     if [ -n "${AURORA_REALM:-}" ]; then echo "AURORA_REALM=$AURORA_REALM" >> .env; fi
+     if [ "$(uname)" = Darwin ]; then
+-      printf 'AURORA_MODEL_UPSTREAM=http://host.docker.internal:11434\nAURORA_MODEL=%s\n' "${AURORA_MODEL:?on the Mac set AURORA_MODEL to a name from: ollama list}" >> .env
++      printf 'AURORA_MODEL_UPSTREAM=http://host.docker.internal:11434\nAURORA_INSIDE=model,contracts,slice,buzz,keycloak,livekit,postgres,redis,host.docker.internal\nAURORA_MODEL=%s\n' "${AURORA_MODEL:?on the Mac set AURORA_MODEL to a name from: ollama list}" >> .env
+     fi ) || { rm -f .env; exit 1; }
+ fi
+ docker compose -p "${1:-aurora}" -f compose.yaml --env-file .env up -d --wait --wait-timeout 420
+Only in master/tests: test_airgap_guard.py

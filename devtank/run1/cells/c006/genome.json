@@ -1,26 +1,26 @@
 [
  {
-  "line": "Judge a right by what the screen offers and what the door does: one function feeds both, and a live redraw must never change what a button will do.",
+  "line": "Make honesty one fail-closed rule: paint only nodes an AURORA renderer marked from a server read, never a list of screens to clean.",
+  "from": "E0128"
+ },
+ {
+  "line": "Judge a right by what the screen offers and what the door does; before hiding anything, find every input a person types into and keep it working.",
   "from": "E0135"
  },
  {
-  "line": "A token is a cached copy of a right: after any change of a right, replay an already issued token on every door, then again after a restart.",
-  "from": "E0048"
+  "line": "Offer a control only if code reads its effect; prove a screen is live by changing service data and by blocking the read.",
+  "from": "E0129"
  },
  {
-  "line": "Plant each break on the live code and require red for the named reason: a plant that fails at sign-in proves nothing.",
+  "line": "Plant each break on the live code and require red for the named reason; keep rule names in the plant script equal to the check names.",
   "from": "E0084"
  },
  {
-  "line": "After adding code, run the whole old suite in parts under 300 s and regenerate design documents.",
-  "from": "E0030"
- },
- {
-  "line": "Enter a served page as a person does: sign in, pass the gate, open windows by their buttons, and check the font of controls, not only of text.",
+  "line": "Enter a served page as a person does, in every mode (Simple too), and read only what is painted.",
   "from": "E0123"
  },
  {
-  "line": "Offer a control only if code reads its effect where it acts; prove it by the next action downstream and by a count at the model or worker.",
-  "from": "E0129"
+  "line": "A token is a cached copy of a right: after any change of a right, replay an issued token on every door, then after a restart.",
+  "from": "E0048"
  }
 ]

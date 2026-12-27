@@ -1,0 +1,4 @@
+Base: E0136 (bench/r026/w25b9/master). Apply change.diff, or copy tree/aurora_slice/{brand.py,arabic.js,bridge.js}.
+brand.py: phone layout rules (max-width 480px), 3 right-to-left fixes, a toast guard (never an object or JSON).
+arabic.js: 156 titles, headings, and shared controls, plus toast sentences. bridge.js: a lost or non-JSON reply raises a toast.
+Proof: walk.js, toast.js (test server or stack), live.sh <project> <view> [tree]. NOT done: window content is still mostly English.

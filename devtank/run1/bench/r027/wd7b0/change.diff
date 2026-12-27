@@ -1,0 +1,768 @@
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/aurora_slice/admin.py master/aurora_slice/admin.py
+--- ../../r026/w25b9/master/aurora_slice/admin.py	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/admin.py	2026-12-27 10:28:32.944546397 +0000
+@@ -0,0 +1,181 @@
++"""The Admin door: people and roles from Keycloak, desktops and budgets from the engines.
++
++The law this file keeps:
++1. A token is a copy of a right. After AURORA changes a role, a token that disagrees with the new role and
++   was issued before the change (plus SKEW) is refused at the one place every door reads a token.
++2. The screen offers exactly what the door accepts: may_offer and may_decide are the only rules, and both
++   the list and the change call them.
++3. A role is a workspace right, so only an Owner or Admin role changes it (never a delegated or personal
++   desktop admin), and it is held on the workspace, never on a desktop.
++4. Budgets use the door that exists (Slice.set_budget, held in that desktop's Decide). This file only reads them.
++
++kc is the Keycloak port: users() -> [{id, username, name, role, desktops}], groups(), set_role(id, role).
++
++Two names for one person (found folding E0141 onto E0136): a token carries the Keycloak subject, but AURORA
++knows a wizard-made person by user name (first_run.person). So the door reads the token BEFORE the rename,
++the record is kept by subject, and everything a person sees or decides uses the AURORA name.
++people is first_run's roster: name -> {sub, role, desktops}."""
++import base64, dataclasses, json, os, threading, time
++from aurora_contracts import gate as gates, permissions as perm
++from . import desktops
++from .ledger import replay
++from .restore import table
++
++GIVE = ("Admin", "Member", "Viewer")     # never Owner; a Guest needs an end date, which this door cannot set
++BOSSES = ("Owner", "Admin")
++SKEW = 30                                # seconds two clocks may differ; it only ever touches a mismatched token
++PLACE = "_workspace"                     # no desktop can have this name
++
++def issued(token):
++    """iat of a token that identity.authenticate has ALREADY accepted. 0 (refused on a mismatch) if absent."""
++    body = token.split(".")[1]
++    try:
++        return float(json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))).get("iat", 0))
++    except (ValueError, TypeError, AttributeError):
++        return 0.0
++
++def boss(p):
++    if p.kind != "person" or p.role not in BOSSES:
++        raise perm.Refused("only an Owner or an Admin uses the Admin center")
++
++def may_offer(actor, user):
++    """The roles actor may ask to give this person."""
++    if actor.kind != "person" or actor.role not in BOSSES or user["id"] == actor.id or user["role"] == "Owner":
++        return []
++    return [r for r in GIVE if r != user["role"]]
++
++def _there(p):
++    return dataclasses.replace(p, desktops=p.desktops | {PLACE})
++
++def may_decide(approver, item):
++    return (approver.kind == "person" and approver.role in BOSSES and approver.id != item["user"]
++            and perm.may_approve(_there(approver), item["by"].id, "access", PLACE))
++
++class Admin:
++    def __init__(self, top, kc, boards, clock=time.time, people=dict):
++        """Make this before anything commits to the workspace Ledger."""
++        self.top, self.kc, self.boards, self.clock, self.people = top, kc, boards, clock, people
++        self.record = dict(table(json.loads(json.dumps(replay(top.ledger.events))), "admin.role"))
++        top.ledger.watched["admin"] = lambda: {"admin.role[%s]" % k: dict(v) for k, v in self.record.items()}
++        self.gate, self.pending, self.lock = gates.Gate(), {}, threading.RLock()
++
++    # ---- the door
++    def door(self, p, token):
++        r = self.record.get(p.id)
++        if r and p.role != r["role"] and issued(token) <= r["at"] + SKEW:
++            raise perm.Refused("your role changed: sign in again")
++        return p
++
++    # ---- names
++    def _all(self):
++        """Keycloak's people under the names AURORA uses; sub stays the Keycloak subject."""
++        names = {r["sub"]: n for n, r in self.people().items()}
++        return [dict(u, sub=u["id"], id=names.get(u["id"], u["id"])) for u in self.kc.users()]
++
++    def roster(self, made):
++        """The wizard's roster with the roles as they are now, for the code that reads roles from it."""
++        return {n: dict(r, role=self.record[r["sub"]]["role"]) if r["sub"] in self.record else r
++                for n, r in made.items()}
++
++    # ---- what the window shows
++    def view(self, p):
++        boss(p)
++        users = self._all()
++        with self.lock:
++            waiting = [{"id": i, "user": x["user"], "name": x["name"], "role": x["role"], "was": x["was"],
++                        "may_decide": may_decide(p, x)} for i, x in self.pending.items()]
++        return {"you": p.id, "users": [dict(u, offer=may_offer(p, u)) for u in users],
++                "waiting": waiting, "desktops": [self._desk(p, g) for g in sorted(self.kc.groups())
++                                                 if desktops.GROUP.fullmatch(g) and not desktops.reserved(g)]}
++
++    def _desk(self, p, g):
++        try:
++            q, _key = desktops.resolve(p, g, known=tuple(self.boards.apps))
++        except perm.Refused:
++            return {"key": g, "on": False}            # no figures of a desktop this person may not read
++        app, lock = self.boards.get(g)
++        try:
++            perm.check(q, "access", g)
++            may = True
++        except perm.Refused:
++            may = False
++        with lock:
++            asked = [{"id": i, "amount": s["args"]["amount"],
++                      "may_decide": perm.may_approve(q, app.board.decide[i]["owner"], "access", g)}
++                     for i, s in app.then.items() if (s or {}).get("do") == "budget" and i in app.board.decide]
++            out = {"key": g, "on": True, "may_change": may, "waiting": asked,
++                   "spent": sum(j.spent_money for j in app.jobs.values() if j.desktop == g),
++                   "limit": app.caps.get(g, app.story.get("desktop_budget", app.story.get("budget")))}
++        self.top.anchor(g, app.ledger)
++        return out
++
++    # ---- changing a role: asked, held, decided, done
++    def _user(self, uid):
++        found = [u for u in self._all() if u["id"] == uid]
++        if not found:
++            raise perm.Refused("no such person")
++        return found[0]
++
++    def _note(self, by, act, obj):
++        with self.top.ledger.lock:
++            self.top.ledger.emit("admin.action", by, "workspace", data={"cat": "role", "act": act, "obj": obj})
++
++    def ask(self, p, uid, role):
++        boss(p)
++        with self.lock:
++            u = self._user(uid)
++            if role not in may_offer(p, u):
++                raise perm.Refused("that role change is not allowed")
++            for i, x in self.pending.items():
++                if (x["user"], x["role"]) == (uid, role):
++                    return i
++            args = {"user": uid, "role": role}
++            try:
++                self.gate.pass_through(_there(p), "role.set", args, "access", PLACE)
++            except gates.Held as h:
++                self.pending[h.item["id"]] = dict(args, name=u["name"], was=u["role"], by=p)
++                self._note(p.id, "asked", "%s %s to %s" % (u["username"], u["role"], role))
++                return h.item["id"]
++            raise perm.Refused("the gate did not hold an access change")
++
++    def decide(self, p, item_id, decision):
++        boss(p)
++        with self.lock:
++            x = self.pending.get(item_id)
++            if x is None:
++                raise perm.Refused("nothing to decide")
++            if decision == "deny":
++                del self.pending[item_id], self.gate.pending[item_id]
++                self._note(p.id, "denied", "%s to %s" % (x["user"], x["role"]))
++                return {"done": "denied"}
++            if decision != "approve":
++                raise perm.Refused("approve or deny")
++            if not may_decide(p, x):
++                raise perm.Refused("this person may not approve it")
++            u, asker = self._user(x["user"]), self._user(x["by"].id)
++            if asker["role"] not in BOSSES or u["role"] == "Owner":      # the world moved since it was asked
++                del self.pending[item_id], self.gate.pending[item_id]
++                raise perm.Refused("that request is no longer allowed; it was dropped")
++            token = self.gate.approve(item_id, _there(p))
++            del self.pending[item_id]
++            args = {"user": x["user"], "role": x["role"]}
++            self.gate.pass_through(_there(x["by"]), "role.set", args, "access", PLACE, approval=token)
++            self._hold(u["sub"], x["role"])           # refuse old tokens first: a failure here fails closed
++            self.kc.set_role(u["sub"], x["role"])
++            self._hold(u["sub"], x["role"])           # and count from when Keycloak has it
++            self._note(p.id, "set", "%s %s to %s" % (u["username"], u["role"], x["role"]))
++            return {"done": "approved", "role": x["role"]}
++
++    def _hold(self, uid, role):
++        with self.top.ledger.lock:
++            self.record[uid] = {"role": role, "at": self.clock()}
++            self.top.ledger.commit("aurora", "role " + uid)
++
++def page(html):
++    """The served page with the mockup's Admin center window fed by this API."""
++    with open(os.path.join(os.path.dirname(__file__), "admin_screen.js"), "rb") as f:
++        script = f.read()
++    head, mark, tail = html.rpartition(b"\n}\n\n</script>")
++    if not mark:
++        raise RuntimeError("the page's closing block was not found")
++    return head + b"\n" + script + mark + tail
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/aurora_slice/admin_screen.js master/aurora_slice/admin_screen.js
+--- ../../r026/w25b9/master/aurora_slice/admin_screen.js	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/admin_screen.js	2026-12-27 10:29:22.599742363 +0000
+@@ -0,0 +1,44 @@
++/* Admin center window: every row comes from GET /admin, every change goes to the service.
++   It replaces the mockup's sample console. Appended inside the page's own block. */
++(function(){
++ const MONO="font-family:'DM Mono',monospace;font-weight:400", ROW="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0";
++ let note='', drawn='', began=0, painted=0;
++ const box=()=>document.querySelector('[data-adm]');
++ const get=async u=>{ const r=await fetch(u); const o=await r.json(); if(r.status===503) o.error='The Admin center cannot reach the people directory. It will try again.'; return [r.ok,o]; };
++ const btn=(a,attrs,label)=>`<button class="btn o sm" data-adm-do="${a}" ${attrs}>${label}</button>`;
++ const name=k=>k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
++ function person(u){
++  return `<div class="card" style="${ROW}" data-adm-user="${esc(u.username)}"><b style="font-weight:600;min-width:120px">${esc(u.name)}</b><span style="${MONO}">${esc(u.username)}</span><span data-adm-role style="${MONO}">${esc(u.role)}</span><span>${u.desktops.map(d=>esc(name(d))).join(', ')}</span>`+
++   (u.offer.length?`<select style="font:500 13px Inter,sans-serif" aria-label="New role for ${esc(u.username)}" data-adm-sel="${esc(u.id)}">${u.offer.map(r=>`<option>${r}</option>`).join('')}</select>${btn('role',`data-id="${esc(u.id)}"`,'Change role')}`:'')+'</div>'; }
++ const waiting=w=>`<div class="card" style="${ROW}" data-adm-waiting="${esc(w.id)}"><span>${esc(w.name)}: <span style="${MONO}">${esc(w.was)}</span> to <span style="${MONO}">${esc(w.role)}</span></span>`+
++   (w.may_decide?btn('yes',`data-id="${esc(w.id)}"`,'Approve'):'<span>Waiting for another admin</span>')+btn('no',`data-id="${esc(w.id)}"`,'Deny')+'</div>';
++ function desk(d){
++  if(!d.on) return `<div class="card" style="${ROW}" data-adm-desk="${esc(d.key)}"><b style="font-weight:600">${esc(name(d.key))}</b><span>You are not on this desktop</span></div>`;
++  return `<div class="card" style="${ROW}" data-adm-desk="${esc(d.key)}"><b style="font-weight:600;min-width:120px">${esc(name(d.key))}</b><span>Spent <span style="${MONO}" data-adm-spent>${d.spent}</span></span><span>Budget <span style="${MONO}" data-adm-limit>${d.limit==null?'none':d.limit}</span></span>`+
++   (d.may_change?`<input type="number" min="0" style="${MONO};width:110px" aria-label="New budget for ${esc(name(d.key))}" data-adm-amount="${esc(d.key)}">${btn('budget',`data-desk="${esc(d.key)}"`,'Set budget')}`:'')+
++   d.waiting.map(w=>`<span data-adm-held>Asked: <span style="${MONO}">${w.amount}</span></span>`+(w.may_decide?btn('byes',`data-desk="${esc(d.key)}" data-id="${esc(w.id)}"`,'Approve')+btn('bno',`data-desk="${esc(d.key)}" data-id="${esc(w.id)}"`,'Deny'):'<span>Waiting for another admin</span>')).join('')+'</div>'; }
++ async function draw(force){
++  const el=box(); if(!el||(!force&&el.contains(document.activeElement))) return;
++  const turn=++began, [ok,v]=await get('/admin'), now=box(); if(!now||turn<painted) return; painted=turn;   /* a late, older answer is dropped */
++  const html=!ok?`<p data-adm-note>${esc(v.error)}</p>`:`<h3 style="font-weight:600">People and roles</h3>${v.waiting.map(waiting).join('')}${v.users.map(person).join('')}<h3 style="font-weight:600">Desktops and budgets</h3>${v.desktops.map(desk).join('')}<p data-adm-note>${esc(note)}</p>`;
++  if(force||html!==drawn){ const picked=[...now.querySelectorAll('[data-adm-sel],[data-adm-amount]')].map(e=>[e.dataset.admSel?'[data-adm-sel="'+CSS.escape(e.dataset.admSel)+'"]':'[data-adm-amount="'+CSS.escape(e.dataset.admAmount)+'"]',e.value]);
++   drawn=html; now.innerHTML=html;
++   for(const [q,val] of picked){ const e=now.querySelector(q); if(e&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===val))) e.value=val; } /* KEEP PICK: a redraw never changes what a button will do */ } }
++ async function post(path,body){ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); const o=await r.json();
++  note=r.ok?(o.held?'Held. Approve it to apply.':'Done.'):r.status===503?'Nothing changed: the people directory cannot be reached.':'Refused: '+o.error; await draw(true); }
++ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-adm-do]'); if(!b) return; const a=b.dataset.admDo, id=b.dataset.id, d=b.dataset.desk; b.blur();
++  if(a==='role') post('/admin/role',{user:id,role:box().querySelector(`[data-adm-sel="${CSS.escape(id)}"]`).value});
++  else if(a==='yes'||a==='no') post('/admin/decide',{id,decision:a==='yes'?'approve':'deny'});
++  else if(a==='budget'){ const i=box().querySelector(`[data-adm-amount="${CSS.escape(d)}"]`); if(i.value===''){ note='Type a number first.'; draw(true); return; } post('/budget',{desktop:d,amount:Number(i.value)}); }
++  else post('/decide',{desktop:d,id,decision:a==='byes'?'approve':'deny'}); });
++ (function install(){ const A=APPS.admincenter; if(!A) return setTimeout(install,100);
++  A.body=function(){ setTimeout(()=>draw(true),0); return '<div data-adm style="padding:16px;overflow:auto;height:100%;box-sizing:border-box">Loading</div>'; };
++  A.mount=function(){ draw(true); }; })();
++ /* a person's way in: a button under the live Settings rows, offered only if GET /admin answers */
++ let allowed=null;      /* asked once, when Settings is first open: GET /admin costs Keycloak calls per person */
++ setInterval(()=>{ const s=document.querySelector('[data-aset]'); if(!s) return;
++  if(allowed===null){ allowed=false; get('/admin').then(([ok])=>{ allowed=ok; }).catch(()=>{ allowed=null; }); } let b=s.parentElement.querySelector('[data-adm-open]');
++  if(allowed&&!b){ b=document.createElement('button'); b.className='btn o sm'; b.dataset.admOpen='1'; b.textContent='Open Admin center'; b.onclick=()=>open('admincenter'); s.insertAdjacentElement('afterend',b); }
++  else if(!allowed&&b) b.remove(); },300);
++ setInterval(()=>draw(false),5000);
++})();
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/deploy/INVENTORY.md master/deploy/INVENTORY.md
+--- ../../r026/w25b9/master/deploy/INVENTORY.md	2026-12-27 09:15:19.467129615 +0000
++++ master/deploy/INVENTORY.md	2026-12-27 10:29:22.629225280 +0000
+@@ -3,6 +3,7 @@
+ Routes on a stand-in row exist on the stack but the screen does not use them.
+ Also live in this master: sign-in (/signin), and Ask by the command bar (/say): a question becomes a job (E0122). Other rows are as E0119 measured them and were not measured again.
+ Added after that: /setup (the wizard on an empty realm) and one Settings window on GET and POST /settings (air-gapped, model, worker answering, own budget warning; checked by g5_live.sh).
++Then: the Admin center window (people, roles, desktop budgets). Its other mockup pages are no longer shown in that window.
+ 
+ 
+ | Screen | Features | Backing | Route | Adapter file | Note |
+@@ -24,10 +25,10 @@
+ | au/projects | projects | stand-in |  | aurora_contracts/adapters/agentverse.py | mockup data on screen; AgentVerse projects are not connected |
+ | au/files | files | stand-in |  | aurora_contracts/adapters/agentverse.py | mockup data on screen; file adapter not served |
+ | admin/overview | admincenter, workspace | stand-in | GET /workspace |  | mockup data on screen; workspace totals are served but not shown |
+-| admin/people | admincenter, identity | stand-in |  | aurora_contracts/adapters/keycloak.py | mockup data on screen; no directory route; people live in Keycloak |
+-| admin/roles | admincenter, identity | stand-in |  | aurora_contracts/adapters/keycloak.py | mockup data on screen; no directory route |
++| admin/people | admincenter, identity | live | GET /admin |  | people read from Keycloak (admin_check.sh); adding, suspending, and guests are not built |
++| admin/roles | admincenter, identity | live | GET /admin, POST /admin/role, POST /admin/decide |  | role change held, approved, set in Keycloak; old tokens refused at once (admin_check.sh) |
+ | admin/permissions | admincenter, identity, safety | stand-in |  |  | mockup data on screen; permission rules are enforced in code but not listed by any route |
+-| admin/desktops | admincenter, desktops | stand-in | GET /desktops |  | mockup data on screen; the route lists the caller's desktops; the screen does not call it |
++| admin/desktops | admincenter, desktops, budgets | live | GET /admin, POST /budget, POST /decide |  | spend and budget per desktop, change held in Decide (admin_check.sh); creating a desktop is not built |
+ | admin/agents | admincenter, agents, autonomy | stand-in |  |  | mockup data on screen; earned autonomy is not served |
+ | admin/devices | admincenter, devices | stand-in |  |  | mockup data on screen; no device registry |
+ | admin/policies | admincenter, autonomy, network, safety | stand-in | POST /say | aurora_contracts/adapters/nemo.py | mockup data on screen; settings change by sentence on /say; the screen neither reads nor sends them |
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/deploy/admin_check.js master/deploy/admin_check.js
+--- ../../r026/w25b9/master/deploy/admin_check.js	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/admin_check.js	2026-12-27 10:46:42.997834618 +0000
+@@ -0,0 +1,132 @@
++// Chromium against the RUNNING stack, started empty. argv: slice-ip model-ip mode(main|again|plant); env CODE, PW, SAVE, SHOTS
++const {chromium}=require('playwright'), net=require('net'), http=require('http'), fs=require('fs');
++const [ip,mip,mode]=process.argv.slice(2), {CODE,PW,SAVE,SHOTS,DC}=process.env, {execSync}=require('child_process'), PORT=19100+(process.pid%700), BASE='http://127.0.0.1:'+PORT;
++const fwd=net.createServer(c=>{ const u=net.connect(8765,ip); c.pipe(u).pipe(c); c.on('error',()=>u.destroy()); u.on('error',()=>c.destroy()); });
++let fails=0; const ok=(n,c,x='')=>{ if(!c) fails++; console.log((c?'PASS':'FAIL')+'  '+n+(x!==''?'  ('+x+')':'')); };
++const errs=[], outside=[];
++const raw=(method,path,cookie,body,accept)=>new Promise((res,rej)=>{ const b=body?JSON.stringify(body):null;
++ const r=http.request({host:'127.0.0.1',port:PORT,method,path,agent:false,headers:Object.assign({Host:'127.0.0.1:'+PORT},cookie?{Cookie:cookie}:{},b?{'Content-Type':'application/json','Content-Length':Buffer.byteLength(b)}:{},accept?{Accept:accept}:{})},m=>{ let d=''; m.on('data',x=>d+=x); m.on('end',()=>{ let j; try{ j=JSON.parse(d); }catch(e){ j=d; } res([m.statusCode,j,m.headers['set-cookie']||[]]); }); });
++ r.setTimeout(90000,()=>r.destroy(new Error('no answer in 90 s: '+path))); r.on('error',rej); if(b) r.write(b); r.end(); });
++const asked=()=>new Promise((res,rej)=>http.get({host:mip,port:11434,path:'/asked'},m=>{ let d=''; m.on('data',x=>d+=x); m.on('end',()=>res(JSON.parse(d).length)); }).on('error',rej));
++const claims=c=>JSON.parse(Buffer.from(/aurora_token=([^;]+)/.exec(c)[1].split('.')[1],'base64url'));
++async function signIn(user){ const [s,b,set]=await raw('POST','/signin',null,{username:user,password:PW}); if(s!==200) throw new Error('sign-in '+user+' '+s+' '+JSON.stringify(b));
++ const c=Object.fromEntries(set.map(x=>x.split(';')[0].split(/=(.*)/s).slice(0,2))); return {access:'aurora_token='+c.aurora_token, refresh:'aurora_refresh='+c.aurora_refresh}; }
++async function open_(b,user){ const ctx=await b.newContext({viewport:{width:1280,height:800}}), pg=await ctx.newPage(); pg.setDefaultTimeout(30000);
++ pg.on('pageerror',e=>errs.push(String(e).slice(0,160))); pg.on('console',m=>{ if(m.type()==='error'&&!/status of (401|403|409|503)/.test(m.text())) errs.push(m.text().slice(0,160)); });
++ pg.on('request',r=>{ const u=r.url(); if(!u.startsWith('data:')&&!u.startsWith('blob:')&&new URL(u).host!=='127.0.0.1:'+PORT) outside.push(u); });
++ await pg.goto(BASE+'/'); await pg.fill('[name=username]',user); await pg.fill('[name=password]',PW);
++ await Promise.all([pg.waitForNavigation({waitUntil:'load'}), pg.click('button')]); await pg.waitForSelector('#wkB',{state:'attached'}); await pg.waitForTimeout(1500);
++ const en=pg.locator('#enter'); if(await en.isVisible()) await en.click(); await pg.waitForSelector('#gate',{state:'detached'}).catch(()=>{}); await pg.waitForTimeout(1200);
++ return pg; }
++const openSettings=async pg=>{ await pg.click('#dock [data-dock="settings"]'); await pg.waitForSelector('[data-aset-row]'); };
++async function openAdmin(b){ const pg=await open_(b,'omar'); await openSettings(pg); await pg.click('[data-adm-open]'); await pg.waitForSelector('[data-adm-user]'); return pg; }
++const roleIn=(pg,u)=>pg.textContent(`[data-adm-user="${u}"] [data-adm-role]`);
++/* a person picks, then the figures behind the window change and it redraws: the pick must still be there */
++async function pickHolds(pg,user,role,change){
++ const row=`[data-adm-user="${user}"]`; await pg.selectOption(row+' select',role); await pg.evaluate(()=>document.activeElement.blur());
++ const spent=await pg.textContent('[data-adm-desk="lab"] [data-adm-spent]'); await change();
++ await pg.waitForFunction(s=>document.querySelector('[data-adm-desk="lab"] [data-adm-spent]').textContent!==s, spent);
++ const now=await pg.$eval(row+' select',e=>e.value); ok('the picked role '+role+' survives a live redraw', now===role, 'select shows '+now); }
++async function setRole(pg,user,role,change){
++ const row=`[data-adm-user="${user}"]`; await pickHolds(pg,user,role,change); await pg.click(row+' [data-adm-do="role"]');
++ await pg.waitForSelector('[data-adm-waiting] [data-adm-do="yes"]'); const before=await roleIn(pg,user), asked=await pg.textContent('[data-adm-waiting] span');
++ const [r]=await Promise.all([pg.waitForResponse(x=>x.url().endsWith('/admin/decide')), pg.click('[data-adm-waiting] [data-adm-do="yes"]')]);
++ return {before, asked, code:r.status()}; }
++/* every door with one already issued token */
++async function doors(c){ const out={};
++ for(const [n,m,p,body] of [['state','GET','/state?desktop=lab'],['admin','GET','/admin'],['ask','POST','/say',{text:'why is rain wet',desktop:'lab'}],
++   ['budget','POST','/budget',{desktop:'lab',amount:999}],['setting','POST','/settings',{key:'sys.airgap',value:true}],['role','POST','/admin/role',{user:'x',role:'Viewer'}],['everywhere','GET','/workspace'],
++   ['board','GET','/board?desktop=lab'],['desktops','GET','/desktops'],['settings','GET','/settings'],['team','GET','/team?desktop=lab'],['meetings','GET','/meetings?desktop=lab'],
++   ['group','POST','/team/group',{desktop:'lab',name:'door test',people:[],agents:[]}],['post','POST','/team/post',{desktop:'lab',group:'none',text:'hello'}],
++   ['meeting','POST','/meeting/start',{desktop:'lab',name:'door test'}],['roomkey','POST','/meeting/token',{desktop:'lab',room:'lab-x'}],['model','POST','/model/ask',{desktop:'lab',text:'hello'}],['decide','POST','/decide',{desktop:'lab',id:'none',decision:'approve'}]]){
++  const [s,j]=await raw(m,p,c,body); out[n]=[s,j&&j.error||'']; }
++ return out; }
++const N=18, dead=d=>Object.values(d).length===N&&Object.values(d).every(v=>v[0]===401&&/your role changed/.test(v[1]));
++const codes=d=>Object.entries(d).map(([k,v])=>k+' '+v[0]).join(', ');
++async function main(b){
++ const person=(u,role,desks)=>({name:u+' Test',email:u+'@acme.test',username:u,password:PW,role,desktops:desks});
++ const s=await raw('POST','/setup',null,{code:CODE,workspace:'Acme Robotics',desktops:['Lab','Yard'],model:'stand-in',
++  owner:person('omar','Owner',['Lab','Yard']),people:[person('ada','Admin',['Lab','Yard']),person('bob','Admin',['Lab']),person('lena','Member',['Lab'])]});
++ ok('setup makes 4 people and 2 desktops', s[0]===200&&s[1].people===4, JSON.stringify(s[1]));
++ const lena=await signIn('lena'), ada=await signIn('ada');
++ let d=await doors(lena.access); ok('Member: admin, role, budget, and setting doors refused', d.admin[0]===403&&d.role[0]===409&&d.budget[0]===409&&d.setting[0]===409&&d.ask[0]===200, codes(d));
++ const lp=await open_(b,'lena'); await openSettings(lp); await lp.waitForTimeout(1500);
++ ok('Member: no Admin center button is offered', await lp.locator('[data-adm-open]').count()===0); await lp.context().close();
++ const pg=await openAdmin(b);
++ const shown=await pg.$$eval('[data-adm-user]',l=>l.map(e=>e.dataset.admUser+'='+e.querySelector('[data-adm-role]').textContent+(e.querySelector('select')?'+':'')).sort());
++ ok('Admin window lists the 4 Keycloak users and roles; only non-self, non-Owner rows offer a change', JSON.stringify(shown)===JSON.stringify(['ada=Admin+','bob=Admin+','lena=Member+','omar=Owner']), shown.join(' '));
++ const lab='[data-adm-desk="lab"]', limit=()=>pg.textContent(lab+' [data-adm-limit]'), spent=()=>pg.textContent(lab+' [data-adm-spent]');
++ const budget=async v=>{ await pg.fill(lab+' input',String(v)); await pg.click(lab+' [data-adm-do="budget"]'); await pg.waitForSelector(lab+' [data-adm-do="byes"]'); };
++ const yes=async()=>{ await Promise.all([pg.waitForResponse(x=>x.url().endsWith('/decide')), pg.click(lab+' [data-adm-do="byes"]')]); await pg.waitForTimeout(800); };
++ const ask=()=>raw('POST','/say',lena.access,{text:'why is the sky blue',desktop:'lab'});
++ ok('2 desktop rows show budget and spend', (await pg.locator('[data-adm-desk]').count())===2, 'lab limit '+await limit()+', spent '+await spent());
++ await budget(0);
++ let a=await ask(); ok('budget held, not yet applied: the next job still runs', a[0]===200, a[0]);
++ const n0=await asked(); await yes();
++ await pg.waitForFunction(()=>document.querySelector('[data-adm-desk="lab"] [data-adm-limit]').textContent==='0',null,{timeout:15000}).catch(()=>{});
++ ok('after the yes the window shows the new budget', await limit()==='0', await limit());
++ const got=[]; for(let i=0;i<3;i++) got.push(await ask());
++ ok('lowered budget: 3 of 3 next jobs refused', got.every(x=>x[0]===409&&/desktop budget/.test(x[1].error)), got.map(x=>x[0]).join(',')+' '+got[0][1].error);
++ ok('lowered budget: the model was asked 0 more times', await asked()===n0, (await asked()-n0));
++ await budget(50); await yes(); a=await ask(); ok('raised budget: the next job runs again', a[0]===200&&await asked()===n0+1, a[0]+', model asks +'+(await asked()-n0));
++ d=await doors(ada.access); ok('control, ada as Admin: no door answers 401; admin, ask, budget, setting accepted', Object.values(d).every(v=>v[0]!==401)&&d.admin[0]===200&&d.ask[0]===200&&d.budget[0]===200&&d.setting[0]===200, codes(d));
++ await raw('POST','/settings',(await signIn('omar')).access,{key:'sys.airgap',value:false});
++ const ch=await setRole(pg,'ada','Viewer',ask);
++ ok('the request is the one picked', ch.asked.includes('Admin to Viewer'), ch.asked);
++ d=await doors(ada.access); const left=claims(ada.access).exp-Math.floor(Date.now()/1000);
++ ok('the Admin window approve answers 200', ch.code===200, 'role shown before the yes: '+ch.before);
++ ok('ada demoted: her old token is refused on '+N+' of '+N+' doors at once', dead(d), codes(d));
++ ok('that old token still says Admin and has time left', claims(ada.access).realm_access.roles.includes('Admin')&&left>0, 'expires in '+left+' s');
++ const page=await raw('GET','/',ada.access,null,'text/html'); ok('old token gets the sign-in page, not the workspace', /Sign in to AURORA/.test(String(page[1])), page[0]);
++ const ren=await raw('POST','/signin/renew',ada.refresh,{}); const fresh=(ren[2].find(x=>x.startsWith('aurora_token='))||'').split(';')[0];
++ ok('renewal gives a token with the new role', ren[0]===200&&claims(fresh).realm_access.roles.includes('Viewer')&&!claims(fresh).realm_access.roles.includes('Admin'), ren[0]);
++ d=await doors(fresh); ok('ada renewed as Viewer: reads, and changes nothing', d.state[0]===200&&d.admin[0]===403&&['ask','budget','setting','role','group','post','meeting','roomkey','model','decide'].every(k=>d[k][0]===409), codes(d));
++ await pg.waitForFunction(()=>document.querySelector('[data-adm-user="ada"] [data-adm-role]').textContent==='Viewer',null,{timeout:20000}).catch(()=>{}); ok('window shows ada as Viewer, from Keycloak', await roleIn(pg,'ada')==='Viewer', await roleIn(pg,'ada'));
++ const br=await pg.evaluate(()=>{ const bad=[], W=document.createTreeWalker(document.querySelector('[data-adm]'),NodeFilter.SHOW_TEXT); let n, seen=0;
++  while(n=W.nextNode()){ const e=n.parentElement, t=n.nodeValue.trim(); if(!t||e.tagName==='OPTION'||!e.getClientRects().length) continue; const c=getComputedStyle(e); seen++; const f=c.fontFamily.split(',')[0].replace(/["']/g,'').trim();
++   if(!((f==='Inter'&&(c.fontWeight==='500'||c.fontWeight==='600'))||f==='DM Mono')||/\u2014| \/ /.test(t)) bad.push(f+' '+c.fontWeight+' '+t.slice(0,30)); } /* a select draws its words with its own font, not the option's */
++  for(const s of document.querySelectorAll('[data-adm] select,[data-adm] input,[data-adm] button')){ const c=getComputedStyle(s), f=c.fontFamily.split(',')[0].replace(/["']/g,'').trim(); seen++; if(!((f==='Inter'&&(c.fontWeight==='500'||c.fontWeight==='600'))||f==='DM Mono')) bad.push(s.tagName+' '+f+' '+c.fontWeight); }
++  return {seen,bad:bad.slice(0,5)}; });
++ ok('brand on the Admin window', br.seen>10&&!br.bad.length, br.bad.join(' | ')||br.seen+' texts');
++ if(SHOTS) await pg.screenshot({path:SHOTS+'/admin.png'});
++ fs.writeFileSync(SAVE,ada.access);
++}
++/* the plant phase starts its own stack: only the wizard's four people and two desktops */
++async function seed(){ const person=(u,role,desks)=>({name:u+' Test',email:u+'@acme.test',username:u,password:PW,role,desktops:desks});
++ const s=await raw('POST','/setup',null,{code:CODE,workspace:'Acme Robotics',desktops:['Lab','Yard'],model:'stand-in',
++  owner:person('omar','Owner',['Lab','Yard']),people:[person('ada','Admin',['Lab','Yard']),person('bob','Admin',['Lab']),person('lena','Member',['Lab'])]});
++ ok('setup makes 4 people and 2 desktops', s[0]===200&&s[1].people===4, s[0]);
++ await raw('POST','/say',(await signIn('lena')).access,{text:'why is rain wet',desktop:'lab'}); }
++/* after a restart of the slice: the same old token */
++async function again(){ const d=await doors(fs.readFileSync(SAVE,'utf8')); ok('after a slice restart the old token is still refused on '+N+' of '+N, dead(d), codes(d)); }
++/* run with the door check removed from the live code: this check MUST fail */
++const job=async()=>{ const l=await signIn('lena'); await raw('POST','/say',l.access,{text:'why is snow white',desktop:'lab'}); };
++/* run with the KEEP PICK line removed from the live page code: this check MUST fail */
++async function pick(b){ const pg=await openAdmin(b); await pickHolds(pg,'bob','Viewer',job); }
++async function plant(b){ const bo=await signIn('bob'), pg=await openAdmin(b); const ch=await setRole(pg,'bob','Viewer',job); ok('approve answers 200', ch.code===200);
++ const d=await doors(bo.access); ok('bob demoted: his old token is refused on '+N+' of '+N+' doors at once', dead(d), codes(d)); }
++/* E0141 folded as written: the door reads the renamed person and Keycloak rows keep their subjects. MUST fail. */
++async function naive(){ const o=await signIn('omar'), v=await raw('GET','/admin',o.access), lena=v[1].users.find(u=>u.username==='lena');
++ const h=await raw('POST','/admin/role',o.access,{user:lena.id,role:'Viewer'}), r=await raw('POST','/admin/decide',o.access,{id:h[1].held,decision:'approve'});
++ ok('approve answers 200', r[0]===200, r[0]+' '+(r[1].error||'')); }
++/* Keycloak stopped: expected codes GET /admin 503, approve 503, nothing changed; after start, approve 200 */
++async function outage(b){ const pg=await openAdmin(b), o=await signIn('omar');
++ const v=await raw('GET','/admin',o.access), ada=v[1].users.find(u=>u.username==='ada'); const h=await raw('POST','/admin/role',o.access,{user:ada.id,role:'Member'});
++ ok('a change for ada is held before the outage', h[0]===200&&!!h[1].held, h[0]);
++ const state=()=>execSync(DC+" ps -a --format '{{.State}}' keycloak",{encoding:'utf8'}).trim();
++ execSync(DC+' stop keycloak',{stdio:'ignore'}); ok('Keycloak is stopped', state()==='exited', state());
++ const a=await raw('GET','/admin',o.access); ok('outage: GET /admin answers 503', a[0]===503, a[0]);
++ const d=await raw('POST','/admin/decide',o.access,{id:h[1].held,decision:'approve'}); ok('outage: approve answers 503', d[0]===503, d[0]);
++ await pg.waitForFunction(()=>/cannot reach/.test(document.querySelector('[data-adm]').textContent),null,{timeout:60000}).catch(()=>{});
++ const rows=await pg.locator('[data-adm-user]').count(), text=await pg.textContent('[data-adm]'); ok('outage: the window says so and shows 0 people', rows===0&&/cannot reach/.test(text), rows+' rows: '+text.slice(0,90));
++ ok('Keycloak is still stopped after those checks', state()==='exited', state());
++ execSync(DC+' start keycloak',{stdio:'ignore'}); const health=()=>execSync("docker inspect -f '{{.State.Health.Status}}' $("+DC+" ps -q keycloak)",{encoding:'utf8'}).trim(); for(let n=0;n<70&&health()!=='healthy';n++) await pg.waitForTimeout(5000); ok('Keycloak is healthy again', health()==='healthy', health());
++ let d2; for(let n=0;n<10;n++){ d2=await raw('POST','/admin/decide',(await signIn('omar')).access,{id:h[1].held,decision:'approve'}); if(d2[0]!==503) break; await pg.waitForTimeout(3000); }
++ ok('after start the held change is approved: 200', d2[0]===200, d2[0]+' '+(d2[1].error||''));
++ await pg.waitForFunction(()=>(document.querySelector('[data-adm-user="ada"] [data-adm-role]')||{}).textContent==='Member',null,{timeout:30000}).catch(()=>{});
++ ok('the window recovers with no reload and shows ada as Member', await roleIn(pg,'ada').catch(()=>'no row')==='Member'); }
++(async()=>{ await new Promise(r=>fwd.listen(PORT,'127.0.0.1',r));
++ const b=await chromium.launch({args:['--no-proxy-server']});
++ try{ await ({main,again,seed,pick,plant,naive,outage})[mode](b); }catch(e){ ok('the run finished', false, String(e).split('\n').slice(0,4).join(' ')); }
++ ok('no page errors or console errors', !errs.length, errs.slice(0,3).join(' | ')); ok('no outside requests', !outside.length, outside.slice(0,3).join(' '));
++ console.log(mode+': checks failed: '+fails); await b.close(); fwd.close(); process.exit(fails?1:0); })();
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/deploy/admin_check.sh master/deploy/admin_check.sh
+--- ../../r026/w25b9/master/deploy/admin_check.sh	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/admin_check.sh	2026-12-27 10:46:42.990190577 +0000
+@@ -0,0 +1,55 @@
++#!/bin/sh
++# sh deploy/admin_check.sh <project> live|plants : one command against an EMPTY stack, ends with down -v. Use a
++# fresh copy of the tree for each: "plants" breaks the served code on purpose to prove the checks can see it.
++D=$(cd "$(dirname "$0")" && pwd); P=$1; K=$2
++case $K in live|plants) ;; *) echo "say live or plants"; exit 2;; esac
++C="docker compose -p $P -f $D/compose.yaml --env-file $D/.env"
++[ -f "$D/.env" ] && { echo "deploy/.env exists: use a fresh copy of the tree"; exit 2; }
++trap '$C down -v --remove-orphans >/dev/null 2>&1; rm -f "$D/.env"; echo "containers left: $(docker ps -aq --filter label=com.docker.compose.project=$P | wc -l), volumes left: $(docker volume ls -q --filter label=com.docker.compose.project=$P | wc -l)"' EXIT
++trap 'exit 1' TERM INT
++export DC="$C" NODE_PATH=${NODE_PATH:-$(npm root -g)} SHOTS=${SHOTS:-/tmp/adm-$P}; mkdir -p "$SHOTS"; export SAVE="$SHOTS/old_token"
++S=$(date +%s); R=0
++at() { echo "## $1 at $(($(date +%s)-S)) s"; }
++AURORA_REALM=./staging/realm_empty.json timeout 400 sh "$D/up.sh" "$P" > "$SHOTS/up.log" 2>&1 || { tail -20 "$SHOTS/up.log"; $C logs --tail 15 keycloak slice; exit 1; }
++at "empty stack up"
++env_of() { sed -n "s/^$1=//p" "$D/.env"; }
++export CODE=$(env_of AURORA_SETUP_CODE) PW="pw-$(env_of STAGING_PASSWORD | cut -c1-20)"
++ip() { docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $($C ps -q $1); }
++run() { timeout ${T:-150} node "$D/admin_check.js" $(ip slice) $(ip model) "$1"; }
++if [ $K = live ]; then
++run main || R=1; at "admin checks"
++# restart first: the old token lives 300 s, and the check wants "your role changed", not "expired"
++$C restart slice >/dev/null 2>&1; timeout 120 $C up -d --wait slice >/dev/null 2>&1; at "slice restarted"
++run again || R=1
++T=420 run outage || R=1; at "outage checks"
++$C exec -T -e PYTHONDONTWRITEBYTECODE=1 slice python - < "$D/admin_ledger.py" || R=1
++else
++run seed || R=1; at "people made"
++# second plant: the page code is read on every load, so no restart is needed
++cp "$D/../aurora_slice/admin_screen.js" "$SHOTS/screen.js"
++sed -i '/KEEP PICK/s/.*/ } }/' "$D/../aurora_slice/admin_screen.js"
++run pick > "$SHOTS/pick.log" 2>&1
++if grep -q '^FAIL  the picked role Viewer survives' "$SHOTS/pick.log"; then echo "PASS  redraw plant went red:"; else echo "FAIL  redraw plant did not go red"; R=1; fi
++sed 's/^/  [plant] /' "$SHOTS/pick.log"
++cp "$SHOTS/screen.js" "$D/../aurora_slice/admin_screen.js"
++cp "$D/staging/slice_service.py" "$SHOTS/service.py"
++# plant A: only the door order is wrong (reads the renamed person). Plant B: E0141 folded as written.
++python3 - "$D/staging/slice_service.py" order <<'PY'
++import sys; p = sys.argv[1]; s = open(p).read()
++a = "return setup.person(office.door(identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time()), tok))"
++assert s.count(a) == 1
++open(p, "w").write(s.replace(a, "return office.door(setup.person(identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time())), tok)"))
++PY
++$C restart slice >/dev/null 2>&1; timeout 120 $C up -d --wait slice >/dev/null 2>&1; at "slice restarted: door order wrong"
++run plant > "$SHOTS/plant.log" 2>&1
++if grep -q '^PASS  approve answers 200' "$SHOTS/plant.log" && grep -q '^FAIL  bob demoted' "$SHOTS/plant.log"; then echo "PASS  plant A went red:"; else echo "FAIL  plant A did not go red where it should"; R=1; fi
++sed 's/^/  [plant A] /' "$SHOTS/plant.log"
++sed -i 's/people=setup.roster)$/)/' "$D/staging/slice_service.py"
++$C restart slice >/dev/null 2>&1; timeout 120 $C up -d --wait slice >/dev/null 2>&1; at "slice restarted: E0141 folded as written"
++run naive > "$SHOTS/naive.log" 2>&1
++if grep -q '^FAIL  approve answers 200' "$SHOTS/naive.log"; then echo "PASS  plant B went red:"; else echo "FAIL  plant B did not go red"; R=1; fi
++sed 's/^/  [plant B] /' "$SHOTS/naive.log"
++cp "$SHOTS/service.py" "$D/staging/slice_service.py"
++fi
++$C logs slice 2>&1 | grep -i -E "error|traceback" | head -5
++echo "admin_check $K: exit $R"; exit $R
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/deploy/admin_ledger.py master/deploy/admin_ledger.py
+--- ../../r026/w25b9/master/deploy/admin_ledger.py	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/admin_ledger.py	2026-12-27 10:36:56.113832264 +0000
+@@ -0,0 +1,22 @@
++"""Run inside the slice after admin_check.js main and outage: every Admin change is in a Ledger that verifies."""
++import sys; sys.path[:0] = ['/app']
++from aurora_slice.ledger import check_folder
++bad = broken = 0
++def read(name):
++    global broken
++    problems, es = check_folder('/data/' + name); broken += len(problems); return es
++def ok(name, c, x):
++    global bad
++    bad += not c; print("%s  %s  (%s)" % ("PASS" if c else "FAIL", name, x))
++top, lab = read('_workspace'), read('lab')
++roles = [(e['actor'], e['data']['act'], e['data']['obj']) for e in top if e['type'] == 'admin.action' and e['data'].get('cat') == 'role']
++ok("Ledger: each role change asked and set once, by name", roles == [('omar', 'asked', 'ada Admin to Viewer'), ('omar', 'set', 'ada Admin to Viewer'),
++   ('omar', 'asked', 'ada Viewer to Member'), ('omar', 'set', 'ada Viewer to Member')], roles)
++# the doors() control also asks ada's budget of 999; it stays held
++sets = [(e['actor'], e['data']['obj']) for e in lab if e['type'] == 'admin.action' and e['data'].get('cat') == 'budget']
++need = [e['data']['id'] for e in lab if e['type'] == 'decision.needed' and 'budget' in e['data'].get('title', '')]
++done = [e['data']['id'] for e in lab if e['type'] == 'decision.done' and e['data']['id'] in need]
++ok("Ledger: budget 0 and budget 50 each held, decided, and set", sets == [('omar', 'lab 0'), ('omar', 'lab 50')] and len(done) == 2, "%s, %d held, %d decided" % (sets, len(need), len(done)))
++blocks = sum(e['type'] == 'policy.block' and 'budget' in str(e['data']) for e in lab)
++ok("Ledger verifies", not broken, "%d workspace and %d lab entries, %d budget blocks" % (len(top), len(lab), blocks))
++sys.exit(bool(bad))
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/deploy/staging/keycloak_admin.py master/deploy/staging/keycloak_admin.py
+--- ../../r026/w25b9/master/deploy/staging/keycloak_admin.py	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/staging/keycloak_admin.py	2026-12-27 10:28:32.926763760 +0000
+@@ -0,0 +1,28 @@
++"""The Keycloak port of aurora_slice/admin.py, over the admin REST API as the setup service client."""
++from aurora_contracts import permissions as perm
++from keycloak_setup import KeycloakSetup
++
++class KeycloakAdmin(KeycloakSetup):
++    def _get(self, path):
++        return self._need((200,), "GET", path)[1]
++
++    def groups(self):
++        return [g["name"] for g in self._get("/groups?max=200")]
++
++    def users(self):
++        out = []
++        for u in self._get("/users?max=200"):
++            roles = [r["name"] for r in self._get("/users/%s/role-mappings/realm" % u["id"]) if r["name"] in perm.ROLES]
++            out.append({"id": u["id"], "username": u["username"],
++                        "name": " ".join(x for x in (u.get("firstName"), u.get("lastName")) if x) or u["username"],
++                        "role": roles[0] if len(roles) == 1 else "none",
++                        "desktops": sorted(g["name"] for g in self._get("/users/%s/groups" % u["id"]))})
++        return out
++
++    def set_role(self, uid, role):
++        path = "/users/%s/role-mappings/realm" % uid
++        old = [r for r in self._get(path) if r["name"] in perm.ROLES]
++        new = self._get("/roles/" + role)
++        if old:
++            self._need((204,), "DELETE", path, old)
++        self._need((204,), "POST", path, [new])
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/deploy/staging/slice_service.py master/deploy/staging/slice_service.py
+--- ../../r026/w25b9/master/deploy/staging/slice_service.py	2026-12-27 08:07:44.523539828 +0000
++++ master/deploy/staging/slice_service.py	2026-12-27 10:46:42.982872541 +0000
+@@ -8,8 +8,8 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, team, verify, web, workspace
+-import keycloak, keycloak_setup
++from aurora_slice import admin, answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, team, verify, web, workspace
++import keycloak, keycloak_admin, keycloak_setup
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+ HOSTS = ("127.0.0.1", "localhost", "slice")
+@@ -80,7 +80,9 @@
+ 
+     setup = first_run.FirstRun(top, keycloak_setup.KeycloakSetup(os.environ.get("AURORA_SETUP_SECRET", "")),
+                                os.environ.get("AURORA_SETUP_CODE", ""), offered)
+-    top.roster = setup.roster
++    office = admin.Admin(top, keycloak_admin.KeycloakAdmin(os.environ.get("AURORA_SETUP_SECRET", "")), boards,
++                         people=setup.roster)
++    top.roster = lambda: office.roster(setup.roster())
+ 
+     class H(BaseHTTPRequestHandler):
+         def log_message(self, *a):
+@@ -101,7 +103,7 @@
+             self._send(code, json.dumps(value).encode())
+ 
+         def _signed_in(self, tok):
+-            return setup.person(identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time()))
++            return setup.person(office.door(identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time()), tok))
+ 
+         def _setup(self):
+             """The only door without a sign-in that writes: the setup code, and only while empty."""
+@@ -237,12 +239,19 @@
+                 html = server.page(os.path.join(server.HERE, "mockup.html"))
+                 own = desktops.personal_key(who[0])
+                 html = first_run.home(html, setup, desktops.group_desktops(who[0]) + ([desktops.MINE] if own else []))
+-                html = settings_api.page(html)                      # after every other rewrite of the page
++                html = admin.page(settings_api.page(html))                      # after every other rewrite of the page
+                 if self.headers.get("Authorization") is None:       # signed in by cookie: keep it fresh
+                     html = html.replace(b"</body>", web.RENEW + b"</body>") if b"</body>" in html else html + web.RENEW
+                 return self._send(200, html, "text/html")
+             if u.path == "/settings":
+                 return self._json(200, settings_api.view(top.settings, who[0]))
++            if u.path == "/admin":
++                try:
++                    return self._json(200, office.view(who[0]))
++                except perm.Refused as e:
++                    return self._json(403, {"error": str(e)})
++                except OSError as e:
++                    return self._json(503, {"error": str(e)})
+             if u.path in ("/team", "/meetings"):
+                 try:
+                     app, lock = boards.get(who[1])
+@@ -328,8 +337,15 @@
+                     return self._json(200, everywhere(p))
+                 if self.path == "/settings":
+                     return self._json(200, settings_api.change(top.settings, p, a["key"], a["value"]))
++                if self.path == "/admin/role":
++                    return self._json(200, {"held": office.ask(p, a["user"], a["role"])})
++                if self.path == "/admin/decide":
++                    return self._json(200, office.decide(p, a["id"], a["decision"]))
+                 app, lock = boards.get(desktop)
+                 offer_group(app, lock, p, desktop)
++                if self.path in ("/meeting/token", "/model/ask"):
++                    # the room key is the AGENT's (always a Member), so judge the person who asks for it
++                    perm.check(p, "write", desktop)
+                 if self.path == "/meeting/token":
+                     key, _, secret = os.environ["LIVEKIT_KEYS"].partition(":")
+                     reply = {"token": meeting.agent_token(key.strip(), secret.strip(), app.agent_for(p),
+diff -ruN -x __pycache__ -x .env ../../r026/w25b9/master/tests/test_admin.py master/tests/test_admin.py
+--- ../../r026/w25b9/master/tests/test_admin.py	1970-01-01 00:00:00.000000000 +0000
++++ master/tests/test_admin.py	2026-12-27 10:29:22.597163764 +0000
+@@ -0,0 +1,182 @@
++"""The Admin door: old tokens die at a role change, the screen offers what the door takes, budgets act."""
++import base64, json
++import pytest
++from aurora_contracts import permissions as perm
++from aurora_slice import admin, answer, core, desktops, workspace
++from aurora_slice.ledger import check_folder
++
++def person(uid, role, *d):
++    return perm.Principal(uid, role, desktops=frozenset(d))
++
++OMAR, ADA, BO = person("omar", "Owner", "plant", "finance"), person("ada", "Admin", "plant"), person("bo", "Admin", "plant")
++LENA = person("lena", "Member", "plant")
++
++class KC:
++    def __init__(self):
++        self.role = {"omar": "Owner", "ada": "Admin", "bo": "Admin", "lena": "Member"}
++    def groups(self):
++        return ["plant", "finance"]
++    def users(self):
++        return [{"id": u, "username": u, "name": u.title(), "role": r, "desktops": ["plant"]} for u, r in self.role.items()]
++    def set_role(self, uid, role):
++        self.role[uid] = role
++
++def token(iat):
++    return "h.%s.s" % base64.urlsafe_b64encode(json.dumps({"iat": iat}).encode()).decode().rstrip("=")
++
++def stack(data, kc, now=1000.0):
++    top = workspace.Workspace(str(data))
++    boards = desktops.Desktops(str(data), lambda d, s, f: core.Slice(s, f, holder=top.settings))
++    return admin.Admin(top, kc, boards, clock=lambda: now)
++
++def demote(o, asker=OMAR, approver=OMAR, uid="ada", role="Viewer"):
++    return o.decide(approver, o.ask(asker, uid, role), "approve")
++
++def test_old_token_is_refused_and_new_one_taken(tmp_path):
++    kc = KC()
++    o = stack(tmp_path, kc)
++    assert o.door(ADA, token(990)) is ADA
++    demote(o)
++    assert kc.role["ada"] == "Viewer"
++    for iat in (990, 1000, 1000 + admin.SKEW):                 # issued before the change, or too close to tell
++        with pytest.raises(perm.Refused):
++            o.door(ADA, token(iat))
++    o.door(person("ada", "Viewer", "plant"), token(990))       # the token agrees: nothing to refuse
++    o.door(ADA, token(1001 + admin.SKEW))                      # Keycloak issued it later: Keycloak is believed
++    o.door(LENA, token(990))
++    with pytest.raises(perm.Refused):
++        o.door(ADA, "h.e30.s")                                 # no iat on a mismatch: refused
++
++def test_the_change_survives_a_restart(tmp_path):
++    kc = KC()
++    demote(stack(tmp_path, kc))
++    o = stack(tmp_path, kc)
++    with pytest.raises(perm.Refused):
++        o.door(ADA, token(990))
++    bad, entries = check_folder(str(tmp_path / "_workspace"))
++    assert not bad
++    assert [e["data"]["act"] for e in entries if e["type"] == "admin.action"] == ["asked", "set"]
++
++def test_nothing_changes_before_a_yes_and_a_no_drops_it(tmp_path):
++    kc = KC()
++    o = stack(tmp_path, kc)
++    i = o.ask(OMAR, "lena", "Admin")
++    assert o.ask(OMAR, "lena", "Admin") == i and kc.role["lena"] == "Member"
++    o.decide(OMAR, i, "deny")
++    with pytest.raises(perm.Refused):
++        o.decide(OMAR, i, "approve")
++    assert kc.role["lena"] == "Member"
++
++@pytest.mark.parametrize("who", [LENA, person("v", "Viewer", "plant"),
++                                 perm.Principal("lena", "Member", desktops=frozenset({"plant"}),
++                                                admin_of=frozenset({"plant", "p_x"}))])
++def test_only_an_admin_role_changes_roles(tmp_path, who):
++    o = stack(tmp_path, KC())
++    for call in (lambda: o.view(who), lambda: o.ask(who, "ada", "Viewer")):
++        with pytest.raises(perm.Refused):
++            call()
++    i = o.ask(OMAR, "ada", "Viewer")
++    with pytest.raises(perm.Refused):
++        o.decide(who, i, "approve")
++
++def test_screen_offers_exactly_what_the_door_takes(tmp_path):
++    o = stack(tmp_path, KC())
++    for actor in (OMAR, ADA):
++        shown = {u["id"]: u["offer"] for u in o.view(actor)["users"]}
++        for uid in shown:
++            for role in ("Owner", "Admin", "Member", "Viewer", "Guest"):
++                try:
++                    o.decide(actor, o.ask(actor, uid, role), "deny")
++                    took = True
++                except perm.Refused:
++                    took = False
++                assert took == (role in shown[uid]), (actor.id, uid, role)
++
++def test_a_demoted_asker_loses_the_request(tmp_path):
++    kc = KC()
++    o = stack(tmp_path, kc)
++    i = o.ask(BO, "lena", "Admin")
++    demote(o, uid="bo")
++    with pytest.raises(perm.Refused):
++        o.decide(ADA, i, "approve")
++    assert kc.role["lena"] == "Member"
++
++def test_second_person_setting_is_obeyed(tmp_path, monkeypatch):
++    monkeypatch.setenv("AURORA_SECOND_PERSON", "on")
++    kc = KC()
++    o = stack(tmp_path, kc)
++    i = o.ask(ADA, "lena", "Admin")
++    assert [w["may_decide"] for w in o.view(ADA)["waiting"]] == [False]
++    with pytest.raises(perm.Refused):
++        o.decide(ADA, i, "approve")
++    o.decide(BO, i, "approve")
++    assert kc.role["lena"] == "Admin"
++
++class Model:
++    name = "stand-in"
++    def reply(self, *a):
++        return {"response": "ok", "done": True, "model": "stand-in"}
++
++def test_a_lowered_budget_stops_the_next_job_and_shows(tmp_path):
++    o = stack(tmp_path, KC())
++    app, lock = o.boards.get("plant")
++    ask = lambda: answer.ask(app, lock, lambda: None, "why is the sky blue", LENA, "plant", Model())
++    ask()
++    item = app.set_budget("plant", 0, ADA)
++    row = lambda: [d for d in o.view(ADA)["desktops"] if d["key"] == "plant"][0]
++    assert row()["waiting"] == [{"id": item, "amount": 0.0, "may_decide": True}]
++    ask()                                        # held, not yet applied
++    app.approve(item, ADA)
++    assert row()["limit"] == 0 and row()["spent"] == 2 and not row()["waiting"]
++    with pytest.raises(perm.Refused, match="desktop budget"):
++        ask()
++    assert [d for d in o.view(ADA)["desktops"] if d["key"] == "finance"][0] == {"key": "finance", "on": False}
++
++def test_keycloak_failing_half_way_still_fails_closed_after_a_restart(tmp_path):
++    kc = KC()
++    def broken(uid, role):
++        raise OSError("Keycloak is away")
++    kc.set_role = broken
++    with pytest.raises(OSError):
++        demote(stack(tmp_path, kc))
++    with pytest.raises(perm.Refused):
++        stack(tmp_path, kc).door(ADA, token(990))
++
++def test_the_owner_is_never_offered_a_change(tmp_path):
++    o = stack(tmp_path, KC())
++    assert {u["id"]: u["offer"] for u in o.view(ADA)["users"]}["omar"] == []
++    with pytest.raises(perm.Refused):
++        o.ask(ADA, "omar", "Viewer")
++
++# a wizard-made workspace: tokens carry the Keycloak subject, AURORA calls people by name
++NAMES = {n: {"sub": "kc-" + n, "role": r, "desktops": ["plant"]}
++         for n, r in (("omar", "Owner"), ("ada", "Admin"), ("lena", "Member"))}
++
++class SubKC(KC):
++    def __init__(self):
++        self.role = {"kc-" + n: r["role"] for n, r in NAMES.items()}
++
++def wizard(tmp_path, kc):
++    top = workspace.Workspace(str(tmp_path))
++    boards = desktops.Desktops(str(tmp_path), lambda d, s, f: core.Slice(s, f, holder=top.settings))
++    return admin.Admin(top, kc, boards, clock=lambda: 1000.0, people=lambda: NAMES)
++
++def test_wizard_people_keep_their_names_and_the_door_reads_the_subject(tmp_path):
++    kc = SubKC()
++    o = wizard(tmp_path, kc)
++    shown = {u["id"]: u["offer"] for u in o.view(ADA)["users"]}
++    assert sorted(shown) == ["ada", "lena", "omar"] and shown["ada"] == []      # own row, by name
++    assert demote(o, uid="ada")["role"] == "Viewer"
++    assert kc.role["kc-ada"] == "Viewer"
++    with pytest.raises(perm.Refused):
++        o.door(person("kc-ada", "Admin", "plant"), token(990))
++
++def test_the_roster_follows_the_role(tmp_path):
++    o = wizard(tmp_path, SubKC())
++    demote(o, uid="lena")
++    seen = o.roster(NAMES)
++    assert seen["lena"]["role"] == "Viewer" and NAMES["lena"]["role"] == "Member"
++
++    class App:
++        roster = staticmethod(lambda: seen)
++    assert desktops.on_desktop(App, "plant") == ["ada", "omar"]                 # no longer in the group set-up

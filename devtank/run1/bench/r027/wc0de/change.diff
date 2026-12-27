@@ -1,0 +1,162 @@
+diff -ru base/aurora_slice/arabic.js master/aurora_slice/arabic.js
+--- base/aurora_slice/arabic.js	2026-12-27 10:28:34.116061910 +0000
++++ master/aurora_slice/arabic.js	2026-12-27 11:48:35.213829594 +0000
+@@ -5,6 +5,9 @@
+    One switch: the button in the top bar and on the sign-in page; the choice is kept in this browser. */
+ (function(){
+  const D={
++  /* home widgets and the Ask window */
++  'No questions yet':'لا أسئلة بعد',
++  'Decisions you can make':'قرارات يمكنك البت فيها','Jobs on this desktop':'المهام على سطح المكتب هذا','Jobs done':'المهام المنجزة','Spent on this desktop':'المنفق على سطح المكتب هذا','Signed entries':'القيود الموقّعة',
+   /* sign-in */
+   'Sign in to AURORA':'تسجيل الدخول إلى AURORA','User name':'اسم المستخدم','Password':'كلمة المرور','Sign in':'دخول',
+   'sign-in refused: the user name or password is wrong':'رُفض الدخول: اسم المستخدم أو كلمة المرور غير صحيحة',
+diff -ru base/aurora_slice/bridge.js master/aurora_slice/bridge.js
+--- base/aurora_slice/bridge.js	2026-12-27 10:28:34.115803610 +0000
++++ master/aurora_slice/bridge.js	2026-12-27 10:32:40.213836701 +0000
+@@ -11,8 +11,8 @@
+  const DESK=new URLSearchParams(location.search).get('desktop');   // ?desktop=plant: which of the person's desktops
+  const at=path=>DESK?path+(path.includes('?')?'&':'?')+'desktop='+encodeURIComponent(DESK):path;
+  const post=(path,body)=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(DESK?Object.assign({desktop:DESK},body):body)})
+-  .then(async r=>{ const out=await r.json(); if(!r.ok) toast('AURORA refused',out.error,{quiet:true}); await pull();
+-   if(r.ok&&out.job) toast('AURORA answered '+out.job,out.said,{quiet:true}); });   // toast() escapes its text
++  .then(async r=>{ const out=await r.json(); if(!r.ok) toast('AURORA refused',out.error,{server:true,quiet:true}); await pull();
++   if(r.ok&&out.job) toast('AURORA answered '+out.job,out.said,{server:true,quiet:true}); });   // toast() escapes its text
+  /* state of a server job -> [column, label, pill, step of 8] */
+  const COLS=[['queued','Queued'],['waiting','Waiting on you'],['running','Running'],['held','Held'],['replan','Replan'],['done','Done'],['failed','Failed'],['cancelled','Cancelled']];
+  const STEP={queued:0,waiting:6,running:3,held:5,replan:4,done:8,failed:4,cancelled:0};
+@@ -70,10 +70,10 @@
+  function apply(e){
+   AUR.emit(e.type,e.data);                 // the Ledger entry, unchanged
+   if(NAIVE) return;
+-  if(e.type==='decision.needed') toast(e.data.title,e.data.body,{quiet:true});
++  if(e.type==='decision.needed') toast(e.data.title,e.data.body,{server:true,quiet:true});
+   if(e.type==='budget.warn'){ WARN[e.data.id]='Budget at '+Math.round(100*e.data.used/e.data.cap)+' percent';
+-   toast(WARN[e.data.id],e.data.id+' is close to its budget. Agents keep working, and you can raise the cap.',{quiet:true,icon:'work'}); }
+-  if(e.type==='verify.fail') toast('Replan','The checker could not confirm '+e.job+'. Fix the evidence, then say run it again.',{quiet:true}); }
++   toast(WARN[e.data.id],e.data.id+' is close to its budget. Agents keep working, and you can raise the cap.',{server:true,quiet:true,icon:'work'}); }
++  if(e.type==='verify.fail') toast('Replan','The checker could not confirm '+e.job+'. Fix the evidence, then say run it again.',{server:true,quiet:true}); }
+  const get=async path=>{ const r=await fetch(at(path)); if(!r.ok) throw new Error(path+' '+r.status); return r.json(); };
+  /* One pull at a time, so two answers can never replay an event twice. One request brings the picture and the
+     new events. The screens are filled first, so the mockup's handlers find the job's card when its event arrives. */
+diff -ru base/aurora_slice/settings_screen.js master/aurora_slice/settings_screen.js
+--- base/aurora_slice/settings_screen.js	2026-12-27 10:28:34.116013545 +0000
++++ master/aurora_slice/settings_screen.js	2026-12-27 10:32:40.185856953 +0000
+@@ -3,7 +3,11 @@
+ (function(){
+  const MONO="font-family:'DM Mono',monospace;font-weight:500";
+  let note='';
+- const box=()=>document.querySelector('[data-aset]');
++ /* our own node, a direct child of the window's content: whatever the mockup draws there is not painted */
++ const box=()=>{ const wc=document.querySelector('.win[data-id="settings"] .wc'); if(!wc) return null;
++  let el=wc.querySelector(':scope > [data-aset]');
++  if(!el){ el=document.createElement('div'); el.dataset.aset=''; el.dataset.live='settings'; el.style.cssText='padding:16px;overflow:auto;height:100%;box-sizing:border-box'; el.textContent='Reading from the service.'; wc.appendChild(el); }
++  return el; };
+  const shown=(r,o)=>r.type==='bool'?(o?'On':'Off'):r.key==='sys.model'&&!o?'Server default ('+r.default_name+')':String(o);
+  function control(r){
+   const off=r.may_change?'':' disabled';
+@@ -12,13 +16,15 @@
+   return `<select data-aset-key="${r.key}" data-type="${r.type}" style="${MONO}"${off}>${opts.map(o=>`<option value="${esc(String(o))}"${o===r.value?' selected':''}>${esc(shown(r,o))}</option>`).join('')}</select>`; }
+  async function draw(force){
+   const el=box(); if(!el||(!force&&el.contains(document.activeElement))) return;
+-  const res=await fetch('/settings'); const v=await res.json(), now=box(); if(!now) return;
++  let res, v; try{ res=await fetch('/settings',{signal:AbortSignal.timeout(6000)}); v=await res.json(); }
++  catch(e){ const gone=box(); if(gone) gone.textContent='The service cannot be reached.'; return; }
++  const now=box(); if(!now) return;
+   if(!res.ok){ now.textContent=v.error; return; }
+   now.innerHTML=`<h3 style="font-weight:600">Workspace settings</h3>`+
+    v.rows.map(r=>`<div class="card" data-aset-row="${r.key}" style="display:flex;justify-content:space-between;gap:12px"><b style="font-weight:600">${esc(r.label)}</b>${control(r)}</div>`).join('')+
+    `<p data-aset-note style="font-weight:500">${esc(note)}</p><p style="font-weight:500">Settings not connected yet: <span style="${MONO}">${v.not_connected}</span></p>`; }
+- APPS.settings.body=function(){ setTimeout(()=>draw(true),0); return '<div data-aset>Loading</div>'; };
+- APPS.settings.mount=function(){ draw(true); };
++ const wins=document.querySelector('#wins');                 /* drawn as soon as the window is there */
++ new MutationObserver(()=>{ const wc=wins.querySelector('.win[data-id="settings"] .wc'); if(wc&&!wc.querySelector(':scope > [data-aset]')) draw(true); }).observe(wins,{childList:true,subtree:true});
+  document.addEventListener('change',async e=>{ const s=e.target.closest&&e.target.closest('[data-aset-key]'); if(!s) return;
+   const t=s.dataset.type, value=t==='bool'?s.value==='true':t==='int'?Number(s.value):s.value;
+   s.blur();
+diff -ru base/aurora_slice/team.js master/aurora_slice/team.js
+--- base/aurora_slice/team.js	2026-12-27 10:28:34.116046556 +0000
++++ master/aurora_slice/team.js	2026-12-27 10:32:40.216205107 +0000
+@@ -53,8 +53,8 @@
+    const now=JSON.stringify([S.team,S.meet,S.down,w]); if(now!==last.v){ last.v=now; redraw(); } }); }
+  async function send(path,body){ S.busy++;
+   try{ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(DESK?Object.assign({desktop:DESK},body):body)});
+-   const out=await r.json(); if(!r.ok) toast('AURORA refused',out.error,{quiet:true}); else toast('AURORA',out.said||(out.held?'Waits in Decide as '+out.held:'Done'),{quiet:true}); return r.ok;
+-  }catch(e){ toast('AURORA','The service cannot be reached.',{quiet:true}); return false; }
++   const out=await r.json(); if(!r.ok) toast('AURORA refused',out.error,{server:true,quiet:true}); else toast('AURORA',out.said||(out.held?'Waits in Decide as '+out.held:'Done'),{server:true,quiet:true}); return r.ok;
++  }catch(e){ toast('AURORA','The service cannot be reached.',{server:true,quiet:true}); return false; }
+   finally{ S.busy--; last={}; await pull(); if(window.SLICE) SLICE.pull(); } }
+ 
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-t]'); if(!t) return; e.stopPropagation(); e.preventDefault();
+Only in master/aurora_slice: truth.css
+Only in master/aurora_slice: truth.js
+Only in master/aurora_slice: truth.py
+diff -ru base/deploy/INVENTORY.md master/deploy/INVENTORY.md
+--- base/deploy/INVENTORY.md	2026-12-27 10:28:34.117800938 +0000
++++ master/deploy/INVENTORY.md	2026-12-27 12:22:29.439805836 +0000
+@@ -1,5 +1,9 @@
+ # Screen inventory (from E0119 on E0117; rows for Work, Decide, and Ledger updated for this master)
+ 
++## Paint law (truth.css), which overrides the rows below on what is shown
++Live, drawn from a server read: Ask window and Simple mode box (/say, /board), Work, Decide, Ledger (/board), People, Groups, Agents, Meetings, Huddles (/team, /meetings), Settings (/settings), home widgets and the chat bar status line (/board). Every other window, the notification panel, the search panel, the screen-agent picker, the chat bar body, and the Simple mode lists say "Not connected yet" and paint nothing of the mockup. Not covered: the top bar, dock, side list, desktop menu, wizard, and sign-in page still come from the mockup (labels, and on a seeded stack without the wizard its desktop names).
++
++
+ Routes on a stand-in row exist on the stack but the screen does not use them.
+ Also live in this master: sign-in (/signin), and Ask by the command bar (/say): a question becomes a job (E0122). Other rows are as E0119 measured them and were not measured again.
+ Added after that: /setup (the wizard on an empty realm) and one Settings window on GET and POST /settings (air-gapped, model, worker answering, own budget warning; checked by g5_live.sh).
+diff -ru base/deploy/g5_all.sh master/deploy/g5_all.sh
+--- base/deploy/g5_all.sh	2026-12-27 10:28:34.117900946 +0000
++++ master/deploy/g5_all.sh	2026-12-27 11:06:23.275576084 +0000
+@@ -1,5 +1,5 @@
+ #!/bin/sh
+-# sh deploy/g5_all.sh <project> [wizard|restart|work|arabic|down|all] : ONE stack, started empty, checked in order, down -v.
++# sh deploy/g5_all.sh <project> [wizard|restart|work|truth|arabic|down|all] : ONE stack, started empty, checked in order, down -v.
+ # "all" runs the three stages in one command (about 20 min). The stages exist for callers with a time limit:
+ # the stack and its data stay up between them, and "arabic" (or any failed "wizard") ends with down -v.
+ D=$(cd "$(dirname "$0")" && pwd); P=$1; K=${2:-all}
+@@ -45,6 +45,10 @@
+   echo "--- Ask, Work, Decide, Ledger"; ADMIN=omar STAGING_PASSWORD="$PW" timeout 300 python3 -B "$D/screens_check.py" "$P" "$SHOTS" || R=1; at "screens checked"
+   echo "--- People, Groups, Agents, Meetings"; ADMIN=omar STAGING_PASSWORD="$PW" timeout 300 python3 -B "$D/team_check.py" "$P" "$SHOTS" || R=1; at "team checked"
+ }
++truth() {
++  pw
++  echo "--- nothing invented: every window, panel, and mode"; USER_A=lena USER_B=pete PW="$PW" timeout 300 python3 -B "$D/forward.py" $(ip) node "$D/truth_walk.js" || R=1; at "walk done"
++}
+ arabic() {
+   pw
+   echo "--- English and Arabic at 1280 by 800 and 360 px"; QUICK=1 VIEWS=wide:1280x800,narrow:360x740 timeout 400 python3 -B "$D/forward.py" $(ip) node "$D/arabic_check.js" "$SHOTS" || R=1; at "languages checked"
+@@ -53,8 +57,9 @@
+   wizard) wizard;;
+   restart) restart;;
+   work) work;;
++  truth) truth;;
+   arabic) arabic; down;;
+   down) down;;
+-  all) trap down EXIT; wizard; restart; work; arabic;;
++  all) trap down EXIT; wizard; restart; work; truth; arabic;;
+ esac
+ echo "g5_all $K: exit $R"; exit $R
+diff -ru base/deploy/staging/slice_service.py master/deploy/staging/slice_service.py
+--- base/deploy/staging/slice_service.py	2026-12-27 10:28:34.117931041 +0000
++++ master/deploy/staging/slice_service.py	2026-12-27 10:32:40.219650933 +0000
+@@ -8,7 +8,7 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, team, verify, web, workspace
++from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, team, truth, verify, web, workspace
+ import keycloak, keycloak_setup
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+@@ -237,7 +237,8 @@
+                 html = server.page(os.path.join(server.HERE, "mockup.html"))
+                 own = desktops.personal_key(who[0])
+                 html = first_run.home(html, setup, desktops.group_desktops(who[0]) + ([desktops.MINE] if own else []))
+-                html = settings_api.page(html)                      # after every other rewrite of the page
++                html = settings_api.page(html)
++                html = truth.page(html)                             # after every other rewrite of the page
+                 if self.headers.get("Authorization") is None:       # signed in by cookie: keep it fresh
+                     html = html.replace(b"</body>", web.RENEW + b"</body>") if b"</body>" in html else html + web.RENEW
+                 return self._send(200, html, "text/html")
+Only in master/deploy: truth_walk.js
+Only in master/tests: test_truth.py

@@ -1,0 +1,19 @@
+PASS  no clicked and recorded: Set up the group Finance leads in Buzz with 4 members  (D1 {"id":"D1","outcome":"denied","by":"ada","job":null})
+PASS  group set-up refused: Buzz has no channel Finance leads
+PASS  yes clicked and recorded: Set up the group Plant leads in Buzz with 4 members  (D1 {"id":"D1","outcome":"approved","by":"ada","job":null})
+PASS  control: the approved set-up made Plant leads in Buzz  (Plant leads)
+PASS  group Deny zq7 is held  ([200,{"held":"D2"}])
+PASS  no clicked and recorded: Make the private group Deny zq7 in Buzz with 3 members  (D2 {"id":"D2","outcome":"denied","by":"ada","job":null})
+PASS  group Keep zq7 is held  ([200,{"held":"D3"}])
+PASS  yes clicked and recorded: Make the private group Keep zq7 in Buzz with 3 members  (D3 {"id":"D3","outcome":"approved","by":"ada","job":null})
+PASS  group refused: no channel Deny zq7 in Buzz; control: Keep zq7 is there  (Keep zq7, Plant leads)
+PASS  the agent drafted and its post is held  ([200,{"said":"Yield Analyst drafted an answer in job J1. It waits in Decide as D5.","job":"J1","held":"D5"}])
+PASS  no clicked and recorded: Yield Analyst asks to post in Keep zq7  (D5 {"id":"D5","outcome":"denied","by":"ada","job":null})
+PASS  agent post refused: Buzz holds no message signed by the agent, the draft included  ([])
+PASS  the agent drafted and its post is held  ([200,{"said":"Yield Analyst drafted an answer in job J2. It waits in Decide as D7.","job":"J2","held":"D7"}])
+PASS  yes clicked and recorded: Yield Analyst asks to post in Keep zq7  (D7 {"id":"D7","outcome":"approved","by":"ada","job":null})
+PASS  control: the approved post is in Buzz once, signed by the agent  ([{"key":"4a990e9d9a52fe51cd06e8b842694be04aaf0f62e29c39b04e64dfaf7f9c4501","text":"STAND-IN: no model ran. Prompt 9c8edc1fc186 received. Asked for stand-in."}])
+PASS  no request to an outside host, no page errors
+deny_check deny: 0 failed
+## deny checked at 133 s
+deny_live deny: exit 0

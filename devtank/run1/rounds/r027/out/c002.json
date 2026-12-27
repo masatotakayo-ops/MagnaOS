@@ -1,0 +1,30 @@
+{
+ "cell": "c002",
+ "round": 27,
+ "role": "MICRO",
+ "genome": [
+  {"line": "Prove a 'no' at the target's own store (Buzz postgres, a listener outside the stack), with a 'yes' on the same path beside it so an empty target means something.", "from": "E0131"},
+  {"line": "A live notice needs its own redraw key: the board's Ledger head does not move when a service dies; plant that compare away and want red.", "from": "E0136"},
+  {"line": "Stop and pause every service separately (stop fails on name lookup, pause hangs): probe off the request thread, and count a probe that never returns as down.", "from": "E0117"},
+  {"line": "Debug a live walk in short stages on one stack, then repeat it all from down -v; a restart step also catches page timers that fetch without a catch.", "from": "E0136"},
+  {"line": "Delete each guard in a copy and want red; a second check the adapter already makes goes.", "from": "E0119"},
+  {"line": "A screen is backed only if blocking its GET empties it and it shows no mockup sample: run that as one table-driven probe on old and new tree.", "from": "E0117"},
+  {"line": "Test a live POST with ?desktop= set: exact-path routes 404 on a query string that a harness without desktops never sends.", "from": "E0125"}
+ ],
+ "read": ["E0136", "E0137", "E0138", "E0131"],
+ "candidates": [
+  {
+   "kind": "probe",
+   "title": "Decide shows outages; every refused send proven at its target",
+   "statement": "On E0136 plus one change, Decide shows a notice (nothing to approve) within 5 to 16 s when LiveKit or the model service is stopped, Buzz is stopped or paused, or Keycloak is paused, and drops it on recovery without reload; a refused desktop group set-up, asked-for group, agent post, worker mail, and group send never reach Buzz's database or a mail listener outside the compose network, each beside an approved control, also after a slice restart: 61 live checks, 0 failed. No deny defect was found; the added mail delivery setting (AURORA_MAIL_URL) makes the outside listener a real target, and 5 of 5 unit plants and 2 browser plants go red, with 860 tests passed and 10 skipped and E0136's screens and team checks at 0 failed. Limits: stand-in model, worker, and mail server; the notice is only inside Decide (no badge, not translated to Arabic); the model probe does not see the model behind the service (Ollama); wizard, restart, Arabic stages, smoke.sh, and Mac not run; not a MASTER.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r027/w29c6/out_final2/",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r027/w29c6; T=$(mktemp -d); cp -r change $T/t; cd $T/t; export SHOTS=$T/shots; sh deploy/deny_live.sh r27ref up; sh deploy/deny_live.sh r27ref deny; sh deploy/deny_live.sh r27ref send; sh deploy/deny_live.sh r27ref outage; sh deploy/deny_live.sh r27ref down  (stages in this order, each under 600 s; 'all' was not run as one command; at load 25 up took about 280 s and the stages 90 to 150 s). Plants: cd bench/r027/w29c6 && python3 -B plants.py. Saved: out_final2/1_deny.txt, 2_send.txt, 3_outage.txt, 5a to 5c suite, out_reg/screens.txt, team.txt. Files changed: bench/r027/w29c6/CHANGES.txt and change.diff."
+   },
+   "builds_on": ["E0136"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r027/w29c6/CHANGES.txt from change/ (not tree/); E0138's bridge.js edits are not in this base. Next: Decide badge and Arabic for the notice; a half-made team group is not held again after a Buzz failure (team.py run)."
+}

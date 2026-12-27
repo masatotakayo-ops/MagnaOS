@@ -1,0 +1,27 @@
+PASS  all services up: no notice  ([])
+PASS  a group is held while Buzz is up  ([200,{"held":"D20"}])
+PASS  livekit stop: Decide shows one notice for it, window already open  (after 5.7 s: LiveKit cannot be reached Meetings cannot be started or joined until it is back. Not answering since 11:19:42 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 126 ms)
+PASS  control: page that does not redraw on an outage shows no notice
+PASS  control: page without the notice shows none
+PASS  livekit start: the notice goes, no reload  (after 3.7 s)
+PASS  buzz pause: Decide shows one notice for it, window already open  (after 13.9 s: Buzz cannot be reached Groups, messages, and sends to a group do not work until it is back. Decide on items that need Buzz after it returns. Not answering since 11:19:53 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 266 ms)
+PASS  buzz unpause: the notice goes, no reload  (after 1.8 s)
+PASS  buzz stop: Decide shows one notice for it, window already open  (after 5.6 s: Buzz cannot be reached Groups, messages, and sends to a group do not work until it is back. Decide on items that need Buzz after it returns. Not answering since 11:20:07 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 154 ms)
+PASS  a Member sees the notice too  (buzz)
+PASS  no clicked and recorded: Make the private group Down zq7 in Buzz with 3 members  (D20 {"id":"D20","outcome":"denied","by":"ada","job":null})
+PASS  a no given while Buzz is down is taken, and the notice stays  (buzz)
+PASS  buzz start: the notice goes, no reload  (after 7.5 s)
+PASS  Buzz back: the group refused during the outage was never made  (Keep zq7, Plant leads)
+PASS  model stop: Decide shows one notice for it, window already open  (after 15.3 s: The model service cannot be reached Questions to AURORA fail until it is back. Not answering since 11:21:00 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 114 ms)
+PASS  model start: the notice goes, no reload  (after 8.4 s)
+PASS  keycloak pause: Decide shows one notice for it, window already open  (after 13.6 s: Keycloak cannot be reached New sign-ins and renewed sign-ins fail until it is back. Not answering since 11:21:15 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 68 ms)
+PASS  keycloak unpause: the notice goes, no reload  (after 1.8 s)
+PASS  no request to an outside host, no page errors
+deny_check outage: 0 failed
+## outage checked at 134 s
+deny_live outage: exit 0

@@ -1,0 +1,49 @@
+## empty stack up at 132 s
+PASS  setup makes 4 people and 2 desktops  ({"workspace":"Acme Robotics","desktops":["lab","yard"],"people":4})
+PASS  Member: admin, role, budget, and setting doors refused  (state 200, admin 403, ask 200, budget 409, setting 409, role 409, everywhere 200, board 200, desktops 200, settings 200, team 200, meetings 200, group 409, post 409, meeting 200, roomkey 200, model 200, decide 409)
+PASS  Member: no Admin center button is offered
+PASS  Admin window lists the 4 Keycloak users and roles; only non-self, non-Owner rows offer a change  (ada=Admin+ bob=Admin+ lena=Member+ omar=Owner)
+PASS  2 desktop rows show budget and spend  (lab limit none, spent 1)
+PASS  budget held, not yet applied: the next job still runs  (200)
+PASS  after the yes the window shows the new budget  (0)
+PASS  lowered budget: 3 of 3 next jobs refused  (409,409,409 desktop budget: cost 1, left 0; nothing was run)
+PASS  lowered budget: the model was asked 0 more times  (0)
+PASS  raised budget: the next job runs again  (200, model asks +1)
+PASS  control, ada as Admin: no door answers 401; admin, ask, budget, setting accepted  (state 200, admin 200, ask 200, budget 200, setting 200, role 409, everywhere 200, board 200, desktops 200, settings 200, team 200, meetings 200, group 409, post 409, meeting 409, roomkey 200, model 200, decide 409)
+PASS  the picked role Viewer survives a live redraw  (select shows Viewer)
+PASS  the request is the one picked  (ada Test: Admin to Viewer)
+PASS  the Admin window approve answers 200  (role shown before the yes: Admin)
+PASS  ada demoted: her old token is refused on 18 of 18 doors at once  (state 401, admin 401, ask 401, budget 401, setting 401, role 401, everywhere 401, board 401, desktops 401, settings 401, team 401, meetings 401, group 401, post 401, meeting 401, roomkey 401, model 401, decide 401)
+PASS  that old token still says Admin and has time left  (expires in 228 s)
+PASS  old token gets the sign-in page, not the workspace  (200)
+PASS  renewal gives a token with the new role  (200)
+PASS  ada renewed as Viewer: reads, and changes nothing  (state 200, admin 403, ask 409, budget 409, setting 409, role 409, everywhere 200, board 200, desktops 200, settings 200, team 200, meetings 200, group 409, post 409, meeting 409, roomkey 409, model 409, decide 409)
+PASS  window shows ada as Viewer, from Keycloak  (Viewer)
+PASS  brand on the Admin window  (50 texts)
+PASS  no page errors or console errors
+PASS  no outside requests
+main: checks failed: 0
+## admin checks at 231 s
+## slice restarted at 250 s
+PASS  after a slice restart the old token is still refused on 18 of 18  (state 401, admin 401, ask 401, budget 401, setting 401, role 401, everywhere 401, board 401, desktops 401, settings 401, team 401, meetings 401, group 401, post 401, meeting 401, roomkey 401, model 401, decide 401)
+PASS  no page errors or console errors
+PASS  no outside requests
+again: checks failed: 0
+PASS  a change for ada is held before the outage  (200)
+PASS  Keycloak is stopped  (exited)
+PASS  outage: GET /admin answers 503  (503)
+PASS  outage: approve answers 503  (503)
+PASS  outage: the window says so and shows 0 people  (0 rows: The Admin center cannot reach the people directory. It will try again.)
+PASS  Keycloak is still stopped after those checks  (exited)
+PASS  Keycloak is healthy again  (healthy)
+PASS  after start the held change is approved: 200  (200 )
+PASS  the window recovers with no reload and shows ada as Member
+PASS  no page errors or console errors
+PASS  no outside requests
+outage: checks failed: 0
+## outage checks at 379 s
+PASS  Ledger: each role change asked and set once, by name  ([('omar', 'asked', 'ada Admin to Viewer'), ('omar', 'set', 'ada Admin to Viewer'), ('omar', 'asked', 'ada Viewer to Member'), ('omar', 'set', 'ada Viewer to Member')])
+PASS  Ledger: budget 0 and budget 50 each held, decided, and set  ([('omar', 'lab 0'), ('omar', 'lab 50')], 3 held, 2 decided)
+PASS  Ledger verifies  (47 workspace and 127 lab entries, 3 budget blocks)
+admin_check live: exit 0
+containers left: 0, volumes left: 0

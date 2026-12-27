@@ -1,0 +1,72 @@
+ Network r27c1_default Creating 
+ Network r27c1_default Created 
+ Container r27c1-redis-1 Creating 
+ Container r27c1-livekit-1 Creating 
+ Container r27c1-postgres-1 Creating 
+ Container r27c1-model-1 Creating 
+ Container r27c1-keycloak-1 Creating 
+ Container r27c1-keycloak-1 Created 
+ Container r27c1-contracts-1 Creating 
+ Container r27c1-livekit-1 Created 
+ Container r27c1-postgres-1 Created 
+ Container r27c1-redis-1 Created 
+ Container r27c1-buzz-1 Creating 
+ Container r27c1-model-1 Created 
+ Container r27c1-contracts-1 Created 
+ Container r27c1-buzz-1 Created 
+ Container r27c1-slice-1 Creating 
+ Container r27c1-slice-1 Created 
+ Container r27c1-keycloak-1 Starting 
+ Container r27c1-livekit-1 Starting 
+ Container r27c1-redis-1 Starting 
+ Container r27c1-postgres-1 Starting 
+ Container r27c1-model-1 Starting 
+ Container r27c1-keycloak-1 Started 
+ Container r27c1-keycloak-1 Waiting 
+ Container r27c1-livekit-1 Started 
+ Container r27c1-livekit-1 Waiting 
+ Container r27c1-redis-1 Started 
+ Container r27c1-redis-1 Waiting 
+ Container r27c1-postgres-1 Started 
+ Container r27c1-postgres-1 Waiting 
+ Container r27c1-model-1 Started 
+ Container r27c1-model-1 Waiting 
+ Container r27c1-livekit-1 Healthy 
+ Container r27c1-redis-1 Healthy 
+ Container r27c1-postgres-1 Healthy 
+ Container r27c1-buzz-1 Starting 
+ Container r27c1-buzz-1 Started 
+ Container r27c1-buzz-1 Waiting 
+ Container r27c1-model-1 Healthy 
+ Container r27c1-buzz-1 Healthy 
+ Container r27c1-keycloak-1 Healthy 
+ Container r27c1-contracts-1 Starting 
+ Container r27c1-contracts-1 Started 
+ Container r27c1-contracts-1 Waiting 
+ Container r27c1-contracts-1 Healthy 
+ Container r27c1-slice-1 Starting 
+ Container r27c1-slice-1 Started 
+ Container r27c1-postgres-1 Waiting 
+ Container r27c1-redis-1 Waiting 
+ Container r27c1-buzz-1 Waiting 
+ Container r27c1-keycloak-1 Waiting 
+ Container r27c1-livekit-1 Waiting 
+ Container r27c1-model-1 Waiting 
+ Container r27c1-contracts-1 Waiting 
+ Container r27c1-slice-1 Waiting 
+ Container r27c1-model-1 Healthy 
+ Container r27c1-buzz-1 Healthy 
+ Container r27c1-livekit-1 Healthy 
+ Container r27c1-postgres-1 Healthy 
+ Container r27c1-keycloak-1 Healthy 
+ Container r27c1-redis-1 Healthy 
+ Container r27c1-contracts-1 Healthy 
+ Container r27c1-slice-1 Healthy 
+buzz aurora/buzz:82f5941 healthy
+contracts python:3.12-alpine healthy
+keycloak quay.io/keycloak/keycloak:26.8.4 healthy
+livekit livekit/livekit-server:v1.14.1 healthy
+model python:3.12-alpine healthy
+postgres postgres:17 healthy
+redis redis:7.2-alpine healthy
+slice python:3.12-alpine healthy

@@ -1,0 +1,47 @@
+PASS  Groups is the live screen, with no mockup people or messages  (Groups Plant leads Plant leads Private stream in Buzz Checker Agent Yield Analyst Agent Ada Person Lena Person Add Auror)
+PASS  a group made in the interface waits: nothing in Buzz yet  ([])
+PASS  after the yes, the relay holds it as a private stream  ([["d","1fc1034a-d078-5d47-a63c-1fa86b8a018b"],["name","Line two"],["private"],["restricted"],["closed"],["t","stream"],["P","c5e04f9bcb3bc9793748aec2278e6f3455c1f2608fef1710282f388d02abd08c"],["created_at","1798371234"],["join_role","member"]])
+PASS  the screen shows the group from Buzz with its agent  (Groups Line two Plant leads Line two Private stream in Buzz Yield Analyst Agent Ada Person Lena Person Add Checker Add Aurora Ask No messages yet. Send New group A private stream in Buzz. An owner or )
+PASS  a typed message is in Buzz and shows verified
+PASS  the agent post waits in Decide, nothing signed by the agent in Buzz  (Yield Analyst asks to post in Line two)
+PASS  a Member who did not ask: the post is listed, no approve control, the API refuses  (0 [409,{"error":"this person may not approve it"}])
+PASS  after the yes, exactly the approved bytes are in Buzz, signed by the agent key  ([["7f0a00a68014920ea8f70c40dc532eb394395cd623d148c9c4676bd0df75efe6","STAND-IN: no model ran. Prompt d5c74342c8eb received. Asked for stand-in.","f80e11528872eff0ab37351350e42f59b7f567a6a396e918606c4d)
+PASS  the agent post shows in the group screen with a verified signature  (Yield Analyst Agent 11:35 UTC
+
+STAND-IN: no model ran. Prompt d5c74342c8eb received. Asked for stand-in.
+
+Signature verified Key 7f0a00a68014920e)
+PASS  the desktop Ledger has the post, and every signature verifies  (message.post:yield-analyst admin.action:yield-analyst decision.done:ada policy.block:mo)
+PASS  People lists the members Buzz has  (People Members of the Buzz groups you can see on this desktop. Ada (you) Line two, Plant leads Lena Line two, Plant leads)
+PASS  Agents lists the agent with its Buzz groups  (Agents Agents and the Buzz groups they are members of. Yield Analyst Line two, Plant leads Checker Plant leads Aurora Ask In no group you can see)
+PASS  a member of the group sees it and its messages
+PASS  a Member cannot make a group: the server refuses  ([409,{"error":"role Member may not access"}])
+PASS  a plant member outside the group sees neither it nor its messages  ([])
+PASS  a person on another desktop is refused  (403)
+PASS  a meeting started in the interface is a running LiveKit room  (plant-standup-zq7 Running
+
+In the room now: nobody
+
+Invite Yield Analyst)
+PASS  invited, not yet joined: the screen says waiting, not joined
+PASS  the agent is shown in the room while it is connected
+PASS  the join shows in the meeting screen with its Ledger entry  (plant-standup-zq7 Running In the room now: Yield Analyst Yield Analyst joined 11:36 UTC, Ledger entry 126)
+PASS  the runner made a real media join  (plant-standup-zq7 ["connected",["pb1","pong","refreshToken","offer","trickle","update","pong","update"]])
+PASS  that entry number is a signed meeting.join in the desktop Ledger  (126)
+PASS  and the Ledger screen shows it
+PASS  GET /team blocked: unavailable, no group, no message  (Groups The service cannot be reached.)
+PASS  GET /meetings blocked: unavailable, no room
+ Container r27c002-buzz-1 Stopping 
+ Container r27c002-buzz-1 Stopped 
+PASS  Buzz stopped: the group screen says unavailable and keeps nothing  (Groups The service cannot be reached.)
+ Container r27c002-postgres-1 Waiting 
+ Container r27c002-redis-1 Waiting 
+ Container r27c002-redis-1 Healthy 
+ Container r27c002-postgres-1 Healthy 
+ Container r27c002-buzz-1 Starting 
+ Container r27c002-buzz-1 Started 
+PASS  Buzz back: the messages return
+PASS  no em dash or copy slash on the four screens
+PASS  no request to an outside host
+PASS  no page errors  (Failed to load resource: net::ERR_FAILED http://127.0.0.1:42531/team?group=line-two&desktop=plant | Failed to load resource: net::ERR_FAILED http://127.0.0.1:42531/meetings?desktop=plant | Failed to load resource: the server responded with a status of 503 (Ser)
+team_check: 0 failed

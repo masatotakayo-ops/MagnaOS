@@ -1,0 +1,45 @@
+containers left: 0, volumes left: 0
+## empty stack up at 54 s
+PASS  empty server: an unsigned browser lands on setup  (http://127.0.0.1:19116/setup)
+PASS  wrong code: the wizard shows the rule  (setup refused: the setup code is wrong)
+PASS  brand: wizard review step  (131 texts)
+PASS  Finish creates the workspace and shows the sign-in page
+PASS  lena sees only their desktops in the switcher  (["Plant","Personal"])
+PASS  lena: /desktops gives the same  (["plant","personal"])
+PASS  lena is refused on finance, by name of the rule  ([403,"no such desktop"])
+PASS  the page carries the workspace name  (["Acme Robotics",false])
+PASS  lena asks the model  ([200,{"said":"STAND-IN: no model ran. Prompt 2cf24dba5fb0 received. Asked for stand-in-large.","model":"stand-in-large"}])
+PASS  wrong code after setup: named rule  ([409,{"error":"setup refused: the setup code is wrong"}])
+PASS  setup cannot run twice  ([409,{"error":"setup refused: this workspace is already set up"}])
+PASS  pete sees only their desktops in the switcher  (["Finance","Personal"])
+PASS  pete: /desktops gives the same  (["finance","personal"])
+PASS  omar sees only their desktops in the switcher  (["Finance","Plant","Quality","Personal"])
+PASS  omar: /desktops gives the same  (["finance","plant","quality","personal"])
+PASS  no page errors or console errors
+PASS  no outside requests
+browser checks failed: 0
+## wizard done at 87 s
+PASS  as set up by the wizard: plant does 3 of 3  ([false,"stand-in-large","in-scope"])
+PASS  as set up by the wizard: finance does 3 of 3  ([false,"stand-in-large","in-scope"])
+PASS  as set up by the wizard: quality does 3 of 3  ([false,"stand-in-large","in-scope"])
+PASS  as set up by the wizard: personal does 3 of 3  ([false,"stand-in-large","in-scope"])
+## as set up by the wizard: 12 of 12 desktop effects as set
+PASS  Settings shows the model the wizard chose  (["stand-in-large",true])
+PASS  Owner changes sys.airgap on the served screen  (200 {"changed":true,"value":true})
+PASS  Owner changes sys.model on the served screen  (200 {"changed":true,"value":"stand-in"})
+PASS  Owner changes aur.worker_answer on the served screen  (200 {"changed":true,"value":"refuse-only"})
+PASS  a second person's open screen shows the change with no reload
+PASS  a Member's controls are disabled  ({"sys.airgap":["true",false],"sys.model":["stand-in",false],"aur.worker_answer":["refuse-only",false],"aur.warn":["80",true]})
+PASS  a Member's change is refused by the API  ([409,{"error":"only an admin changes this"}])
+PASS  brand: Settings window  (8 texts)
+PASS  after the change, no restart: plant does 3 of 3  ([true,"stand-in","refuse-only"])
+PASS  after the change, no restart: finance does 3 of 3  ([true,"stand-in","refuse-only"])
+PASS  after the change, no restart: quality does 3 of 3  ([true,"stand-in","refuse-only"])
+PASS  after the change, no restart: personal does 3 of 3  ([true,"stand-in","refuse-only"])
+## after the change, no restart: 12 of 12 desktop effects as set
+PASS  a question asked after the change reaches the new model  (STAND-IN: no model ran. Prompt 7caae9a771ec received. Asked for stand-in.)
+PASS  no page errors or console errors
+PASS  no outside requests
+browser checks failed: 0
+## settings changed at 106 s
+g5_all wizard: exit 0

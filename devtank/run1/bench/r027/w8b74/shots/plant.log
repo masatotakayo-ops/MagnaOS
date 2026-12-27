@@ -1,0 +1,4 @@
+FAIL  after a slice restart the old token is still refused on every door  (team 200, meetings 200, inbox 200, calendar 200, files 200, group 200, room 409, save 200, book 409, state 200, admin 200, ask 200, budget 200, setting 200, role 409, everywhere 200)
+PASS  no page errors or console errors
+PASS  no outside requests
+again: checks failed: 1

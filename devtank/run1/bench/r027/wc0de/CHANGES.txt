@@ -1,0 +1,3 @@
+Base: master E0136 (bench/r026/w25b9/master). One change: nothing invented on the signed-in page. NOT a master.
+added aurora_slice/truth.css, truth.js, truth.py; deploy/truth_walk.js; tests/test_truth.py
+changed settings_screen.js, bridge.js and team.js (toasts marked server), arabic.js, slice_service.py, g5_all.sh (stage truth), INVENTORY.md

@@ -1,30 +1,30 @@
 [
  {
-  "line": "A screen is backed only if blocking its GET empties it and it shows no mockup sample: run that as one table-driven probe on old and new tree.",
-  "from": "E0117"
- },
- {
-  "line": "A stopped container hangs a request instead of refusing it: give every screen fetch a timeout, and test with SIGSTOP or compose stop, not only abort.",
-  "from": "E0117"
- },
- {
-  "line": "Replace a mockup window's body with own data attributes, after the mockup's own setTimeout blocks have created the app, or the override throws.",
-  "from": "E0119"
- },
- {
-  "line": "Debug screen code on a no-Docker harness (one engine, in-memory Buzz) first; a stack run at load 20 is too dear for a typo.",
+  "line": "Prove a 'no' at the target's own store (Buzz postgres, a listener outside the stack), with a 'yes' on the same path beside it so an empty target means something.",
   "from": "E0131"
  },
  {
-  "line": "Test a live POST with ?desktop= set: exact-path routes 404 on a query string that a harness without desktops never sends.",
-  "from": "E0130"
+  "line": "A live notice needs its own redraw key: the board's Ledger head does not move when a service dies; plant that compare away and want red.",
+  "from": "E0136"
+ },
+ {
+  "line": "Stop and pause every service separately (stop fails on name lookup, pause hangs): probe off the request thread, and count a probe that never returns as down.",
+  "from": "E0117"
+ },
+ {
+  "line": "Debug a live walk in short stages on one stack, then repeat it all from down -v; a restart step also catches page timers that fetch without a catch.",
+  "from": "E0136"
  },
  {
   "line": "Delete each guard in a copy and want red; a second check the adapter already makes goes.",
   "from": "E0119"
  },
  {
-  "line": "Read the outcome from the component by a second path (relay query, Ledger entry, bytes on disk), not from the screen's endpoint.",
-  "from": "E0131"
+  "line": "A screen is backed only if blocking its GET empties it and it shows no mockup sample: run that as one table-driven probe on old and new tree.",
+  "from": "E0117"
+ },
+ {
+  "line": "Test a live POST with ?desktop= set: exact-path routes 404 on a query string that a harness without desktops never sends.",
+  "from": "E0130"
  }
 ]

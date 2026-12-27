@@ -1,0 +1,11 @@
+........................................................................ [ 32%]
+........................................................................ [ 64%]
+.......................................................................s [ 96%]
+sssssssss                                                                [100%]
+============================= slowest 5 durations ==============================
+62.67s call     tests/test_brand.py::test_every_screen_in_chromium_keeps_the_brand
+2.33s call     tests/test_desktops.py::test_three_desktops_hold_jobs_at_once_and_a_fourth_needs_no_code
+1.88s call     tests/test_designs.py::test_a_new_architecture_part_needs_a_design
+1.23s call     tests/test_brand.py::test_only_the_named_fonts_are_served_without_sign_in
+1.12s call     tests/test_budget.py::test_an_affordable_second_run_is_paid_and_warns_once
+215 passed, 10 skipped in 100.44s (0:01:40)

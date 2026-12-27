@@ -1,0 +1,37 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+______________ test_story_reacts_and_reads_in_each_look[ksa-day] _______________
+
+theme = 'KSA Scape', sky = 'day'
+
+    @pytest.mark.parametrize("theme,sky", LOOKS, ids=["%s-%s" % (THEMES[t][0], s) for t, s in LOOKS])
+    def test_story_reacts_and_reads_in_each_look(theme, sky):
+        story = load_story()
+        s = make(0, story)
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        try:
+            p = subprocess.run(["node", os.path.join(SLICE, "browser_check.js"), "http://127.0.0.1:%d" % s.server_port,
+                                s.realm.token("lena", now=time.time()), "real", story["request"], theme, sky],
+                               capture_output=True, text=True, timeout=120)
+        finally:
+            s.shutdown()
+        assert p.returncode == 0, p.stderr
+        out = json.loads(p.stdout)
+        if os.environ.get("AURORA_OUT"):
+            with open(os.path.join(os.environ["AURORA_OUT"], "%s-%s.json" % (THEMES[theme][0], sky)), "w") as f:
+                json.dump(out, f, indent=1)
+        tid, world = THEMES[theme]
+        classes = (["dark"] if sky == "night" else []) + (["signature"] if tid == "signature" else []) \
+            + (["sigpaper"] if (tid, sky) == ("signature", "day") else [])
+        assert out["look"] == {"theme": tid, "classes": classes}            # the theme really changed
+        obs = out["obs"]
+>       assert [e["type"] for e in obs["events"]] == ORDER and out["errors"] == []
+E       AssertionError: assert (['job.created...er.step', ...] == ['job.created...er.step', ...]
+E         
+E         Left contains one more item: 'decision.needed'
+E         Use -v to get more diff)
+
+tests/test_l3_themes.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_l3_themes.py::test_story_reacts_and_reads_in_each_look[ksa-day]
+1 failed, 1 passed, 4 deselected in 101.33s (0:01:41)

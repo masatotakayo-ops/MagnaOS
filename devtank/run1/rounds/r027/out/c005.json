@@ -1,0 +1,49 @@
+{
+ "cell": "c005",
+ "round": 27,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Put a mode's rule where every client must pass (the process's connect), read the one holder there, and grep for calls outside engine locks.",
+   "from": "E0122"
+  },
+  {
+   "line": "A setting counts only if read where it acts, at use; flip it on and off on one running stack and watch the far end, not the status text.",
+   "from": "E0129"
+  },
+  {
+   "line": "Plant one break per guard on a copy, then run the unbroken tree; run the unchanged base through the same live check as the control.",
+   "from": "E0092"
+  },
+  {
+   "line": "A refusal counts only with its reason, read per desktop, and with an assert of what must be absent: zero connections, not zero answers.",
+   "from": "E0098"
+  }
+ ],
+ "read": [
+  "E0136",
+  "E0127",
+  "E0129",
+  "E0122",
+  "E0070"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Air-gap law: guard every connection where it is made, read then",
+   "statement": "A guard around engine operations misses every client called outside them: on unchanged E0136, air-gapped, a listener outside the compose network took 4 new connections (2 Asks, /model/ask, model list) with 0 Ledger entries, and an approved Buzz group was refused. One rule on every socket connect and name lookup in every thread (only this machine and the named stack services, setting read at that moment), repeated in the forwarding model service which fails closed, gives 22 of 22 live checks: 0 connections while on, 6 of 6 refusals in the workspace chain, Buzz and LiveKit still served, and the listener reached again when off without a restart. 8 of 8 planted breaks turn the 6 new tests red and 861 tests pass, 10 skipped (two runs: 847 and 14). Predicts a new Python client in these two processes is covered with no code; it breaks for third-party containers (Keycloak, Buzz, LiveKit, Postgres, Redis), child processes, and already open connections, which need a firewall; stand-in model, API driven (no browser), smoke.sh and Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r027/w638f/out/live_master.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r027/w638f; python3 -B live_airgap.py master r27ref (about 6 min at load 17, needs master/deploy/.env absent, ends with down -v; saved out/live_master.txt 22 PASS). Control: python3 -B live_airgap.py base r27ref (out/live_base.txt: part A 10 FAIL lines counted with part B's abort, listener 1 to 5 while on; part B does not start on base because its model service probes the upstream at start). python3 -B plants.py (out/plants.txt, seconds). cd master && python3 -B -m pytest -q -p no:cacheprovider tests (about 12 min under load; saved out/suite.txt and out/suite_l3.txt). Diff: change.diff, CHANGES.txt."
+   },
+   "builds_on": [
+    "E0136",
+    "E0127",
+    "E0129"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 3 done; merger: apply bench/r027/w638f/CHANGES.txt on E0136 (fixes E0127's refused Buzz send too). Next: firewall or internal network for Buzz, Keycloak, and LiveKit; smoke.sh; Mac run."
+}

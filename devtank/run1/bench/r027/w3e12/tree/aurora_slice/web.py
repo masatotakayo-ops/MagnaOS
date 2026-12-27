@@ -1,0 +1,77 @@
+"""What a browser needs to sign in: a page that holds no data, the sign-in cookie, and stand-in artwork."""
+import json, urllib.error, urllib.parse, urllib.request
+from http.cookies import CookieError, SimpleCookie
+
+from . import brand
+
+# The page's rule lives in brand.py, one place: the browser refuses any outside host.
+CSP = brand.CSP
+OUTSIDE = (b"fonts.googleapis.com/css2", b"fonts.gstatic.com")
+
+# ---- artwork the mockup asks for and the spec bundle does not contain (STAND-INS, deploy/STANDINS.md)
+ARTWORK = ("logo.png", "logo_dark.png", "glyph.png", "humain_layers.jpg", "humain_voice.jpg")
+BLANK = b'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="24" viewBox="0 0 96 24"/>'
+BOX = (b'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="24" viewBox="0 0 96 24"><rect x="1" y="1" '
+       b'width="94" height="22" rx="6" fill="none" stroke="#888" stroke-dasharray="4 3"/></svg>')
+
+def artwork(path):
+    """A visible dashed box for a logo, an empty picture for scene art. Only names on the list."""
+    name = path[1:]
+    if name not in ARTWORK:
+        return None
+    return (BLANK if name.startswith("humain_") else BOX), "image/svg+xml"
+
+# ---- the sign-in cookie
+ACCESS, REFRESH = "aurora_token", "aurora_refresh"
+
+def cookie(headers, name):
+    try:
+        got = SimpleCookie(headers.get("Cookie", "")).get(name)
+    except CookieError:
+        return ""
+    return got.value if got else ""
+
+def bearer(headers):
+    """The token a request carries. An Authorization header, even a bad one, wins over the cookie."""
+    if headers.get("Authorization") is not None:
+        scheme, _, tok = headers["Authorization"].partition(" ")
+        return tok if scheme == "Bearer" else ""
+    return cookie(headers, ACCESS)
+
+def is_browser(headers):
+    return headers.get("Authorization") is None and "text/html" in headers.get("Accept", "")
+
+def grant(url, form):
+    """Ask Keycloak for tokens. None when Keycloak says no."""
+    try:
+        with urllib.request.urlopen(url, urllib.parse.urlencode(dict(form, client_id="aurora")).encode(),
+                                    timeout=20) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 401):
+            return None
+        raise
+
+def cookies(tokens):
+    """Set-Cookie values: no script can read them, no other site can send them. None: sign out.
+    STAGING is plain HTTP, so no Secure flag; the server build adds TLS and the flag."""
+    rows = ((ACCESS, tokens and tokens["access_token"], "/"), (REFRESH, tokens and tokens.get("refresh_token"), "/signin"))
+    return ["%s=%s; Path=%s; HttpOnly; SameSite=Strict%s" % (n, v or "", p, "" if v else "; Max-Age=0")
+            for n, v, p in rows]
+
+# The signed-in page renews its token; a refused renewal goes back to the sign-in page.
+RENEW = (b"<script>setInterval(()=>fetch('/signin/renew',{method:'POST',headers:{'Content-Type':'application/json'},"
+         b"body:'{}'}).then(r=>{if(r.status===401)location.replace('/')}),120000)</script>")
+
+SIGNIN = b"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in to AURORA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">""" + brand.style() + b"""
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d12;color:#eef0f4;font:500 15px Inter,sans-serif}
+form{display:grid;gap:12px;width:280px}h1{font:600 22px Inter,sans-serif;margin:0 0 4px}
+input,button{font:500 15px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid #333a48;background:#141821;color:inherit}
+button{font-weight:600;background:#eef0f4;color:#0b0d12;cursor:pointer}p{margin:0;min-height:20px;color:#ff9a9a}</style></head><body>
+<form id="f"><h1>Sign in to AURORA</h1><input name="username" placeholder="User name" aria-label="User name" autocomplete="username" required>
+<input name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+<button type="submit">Sign in</button><p id="why" role="alert"></p></form>
+<script>f.onsubmit=async e=>{e.preventDefault();why.textContent='';
+const r=await fetch('/signin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+if(r.ok)location.replace('/');else why.textContent=(await r.json()).error;};</script></body></html>"""

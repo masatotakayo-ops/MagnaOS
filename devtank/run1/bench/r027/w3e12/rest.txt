@@ -1,0 +1,1442 @@
+670|Any app, agent, use case, or work order can live on your desktop. Pick a size, then drag it where you want it.
+671|Use cases
+672|Search widgets
+673|Open work orders
+674|open orders: 0 waiting on you, 0 running, 0 held
+675|Queued: 0
+676|Plan: 0
+677|Research: 0
+678|Build and act: 0
+679|Prove: 0
+680|Decide: 0
+681|Learn and done: 0
+682|Apps, Open work orders
+683|Add Work size S
+684|Add Work size M
+686|Add Work size L
+688|Apps, Waiting on you
+689|Add Decisions size S
+690|Add Decisions size M
+691|Add Decisions size L
+692|Everyone in the Fabline workspace
+693|8 working, 2 waiting, 1 held
+694|Codex 1: Waiting
+696|Reviewer 1: Idle
+698|Hermes 1: Held
+700|Hermes 2: Waiting
+701|Docs 1: Working
+703|Vision 1: Working
+705|Codex 2: Working
+706|Codex 3: Working
+707|Reviewer 2: Working
+708|Planner 1: Working
+710|Docs 2: Working
+711|Sentinel: Working
+712|Apps, Everyone in the Fabline workspace
+713|Add Agents size S
+714|Add Agents size M
+715|Add Agents size L
+716|Noticed and routines
+717|Noticed: Morning yield brief
+718|Apps, Noticed and routines
+719|Add Evolve size S
+720|Add Evolve size M
+721|Add Evolve size L
+722|Updates and versions
+723|apps kept improving by Evolve, 1 own version behind
+724|Supplier Risk
+726|Apps, Updates and versions
+727|Add App Store size S
+728|Add App Store size M
+729|Add App Store size L
+730|What's slipping
+731|Live from Ask
+732|Nothing is slipping right now.
+733|Apps, Live from Ask
+734|Add What's slipping size S
+735|Add What's slipping size M
+736|Add What's slipping size L
+737|Server monitor
+738|The Fabline workspace, live
+739|CPU
+740|RAM
+742|Disk
+743|Network
+744|Mbps
+745|Apps, The Fabline workspace, live
+746|Add Server monitor size S
+747|Add Server monitor size M
+748|Add Server monitor size L
+749|Weather
+750|Today and 3 days
+751|Riyadh
+752|Clear, high
+753|low
+754|Mon
+755|Tue
+756|Wed
+757|Apps, Today and 3 days
+758|Add Weather size S
+759|Add Weather size M
+760|Add Weather size L
+761|News
+762|Three neutral headlines
+763|Regional rail adds a second morning service between two industrial parks
+764|Metro desk,
+765|Electronics trade body publishes updated soldering safety guidance
+766|Industry wire,
+767|Apps, Three neutral headlines
+768|Add News size S
+769|Add News size M
+770|Add News size L
+772|aoi-vision
+773|Building
+774|maint-planner
+775|Waits on you
+776|Apps, On the Fabline workspace
+777|Add Projects size S
+778|Add Projects size M
+779|Add Projects size L
+780|Magna AI
+781|Line 3: cause found, fix waits for you
+782|Version 2.4, score 0.81
+783|Latest: Asks for the oven zone before the defect type.
+784|Apps, Magna AI
+785|Add Yield Analyst size S
+786|Add Yield Analyst size M
+787|Add Yield Analyst size L
+788|Northbeam Analytics
+789|3 suppliers at risk this week
+790|Version 1.5-mei, score 0.77
+791|Latest: Reads customs notices in Thai and Vietnamese.
+792|Apps, Northbeam Analytics
+793|Add Supplier Risk size S
+794|Add Supplier Risk size M
+795|Add Supplier Risk size L
+796|8D Report Writer
+797|Your team, Quality
+798|2 reports in progress
+799|Version 3.1, score 0.74
+800|Latest: Root cause section follows the 5 Whys template.
+801|Apps, Your team, Quality
+802|Add 8D Report Writer size S
+803|Add 8D Report Writer size M
+804|Add 8D Report Writer size L
+805|Board Brief
+806|Your team, Finance
+807|Next brief: Fri 11:00
+808|Version 1.4
+809|Latest: New: risks section.
+810|Apps, Your team, Finance
+811|Add Board Brief size S
+812|Add Board Brief size M
+813|Add Board Brief size L
+814|Fabline Systems
+815|412 tools connected
+816|Version 5.0
+817|Latest: New: GEM300 support.
+818|Apps, Fabline Systems
+819|Add SECS GEM Bridge size S
+820|Add SECS GEM Bridge size M
+821|Add SECS GEM Bridge size L
+822|Your team, Line Ops
+823|Next notes at 06:00
+824|Version 6.0, score 0.83
+825|Latest: Lists open safety items first.
+826|Apps, Your team, Line Ops
+827|Add Shift Handover size S
+828|Add Shift Handover size M
+829|Add Shift Handover size L
+830|Codex 1
+832|Root cause found, waiting on the decision
+833|Runs on gpt-oss-120b, in the Fabline workspace. Nothing leaves the building.
+834|Agents, gpt-oss-120b
+835|Add Codex 1 size S
+836|Add Codex 1 size M
+837|Add Codex 1 size L
+838|Reviewer 1
+839|Idle
+840|Independent check, finished
+841|Runs on nemotron-super, in the Fabline workspace. Nothing leaves the building.
+842|Agents, nemotron-super
+843|Add Reviewer 1 size S
+844|Add Reviewer 1 size M
+845|Add Reviewer 1 size L
+846|Hermes 1
+848|Supplier risk research
+849|Runs on qwen3-235b, in the Fabline workspace. Nothing leaves the building.
+850|Agents, qwen3-235b
+851|Add Hermes 1 size S
+852|Add Hermes 1 size M
+853|Add Hermes 1 size L
+854|Hermes 2
+856|Supplier email draft
+857|Add Hermes 2 size S
+858|Add Hermes 2 size M
+859|Add Hermes 2 size L
+860|Docs 1
+861|Working
+863|Board brief, section 3 of 5
+864|Runs on llama-3.3-70b, in the Fabline workspace. Nothing leaves the building.
+865|Agents, llama-3.3-70b
+866|Add Docs 1 size S
+867|Add Docs 1 size M
+868|Add Docs 1 size L
+869|Vision 1
+872|AOI image review
+873|Runs on qwen2.5-vl-72b, in the Fabline workspace. Nothing leaves the building.
+874|Agents, qwen2.5-vl-72b
+875|Add Vision 1 size S
+876|Add Vision 1 size M
+877|Add Vision 1 size L
+878|Codex 2
+879|False call analysis
+880|Add Codex 2 size S
+881|Add Codex 2 size M
+882|Add Codex 2 size L
+883|Codex 3
+885|ECN impact on routing
+886|Add Codex 3 size S
+887|Add Codex 3 size M
+888|Add Codex 3 size L
+889|Reviewer 2
+890|Checking 9 claims
+891|Add Reviewer 2 size S
+892|Add Reviewer 2 size M
+893|Add Reviewer 2 size L
+894|Planner 1
+897|8D plan
+898|Runs on gpt-oss-20b, in the Fabline workspace. Nothing leaves the building.
+899|Agents, gpt-oss-20b
+900|Add Planner 1 size S
+901|Add Planner 1 size M
+902|Add Planner 1 size L
+903|Docs 2
+904|8D template
+905|Add Docs 2 size S
+906|Add Docs 2 size M
+907|Add Docs 2 size L
+908|Sentinel
+909|Cell
+910|Watches policy and taint
+911|Add Sentinel size S
+912|Add Sentinel size M
+913|Add Sentinel size L
+914|Use case, yield recovery
+915|Use cases, Use case, yield recovery
+916|Add Line yield size S
+917|Add Line yield size M
+918|Add Line yield size L
+919|OEE
+920|Use case, equipment effectiveness
+921|Plant OEE, up 1.6 points this week
+922|Use cases, Use case, equipment effectiveness
+923|Add OEE size S
+924|Add OEE size M
+925|Add OEE size L
+926|Energy per board
+927|Use case, energy
+928|0.42 kWh
+929|Down 6% since the reflow schedule change
+930|Use cases, Use case, energy
+931|Add Energy per board size S
+932|Add Energy per board size M
+933|Add Energy per board size L
+934|Supplier on time
+935|Use case, supply chain
+936|Kestrel
+937|Aurum
+938|Use cases, Use case, supply chain
+939|Add Supplier on time size S
+940|Add Supplier on time size M
+941|Add Supplier on time size L
+942|First pass yield
+943|Use case, quality
+944|AOI false calls down 12% on Line 2
+945|Use cases, Use case, quality
+946|Add First pass yield size S
+947|Add First pass yield size M
+948|Add First pass yield size L
+949|Safety
+950|Use case, safety
+951|214 days
+952|Without a lost-time incident
+953|2 open safety items, both on Line 4, first on the handover notes.
+954|Use cases, Use case, safety
+955|Add Safety size S
+956|Add Safety size M
+957|Add Safety size L
+958|Watch
+959|A job on screen, in a sealed sandbox
+960|Mail
+961|Orders
+962|Sheets
+963|Compose
+964|Starred
+965|Sent
+966|Drafts
+967|Archive
+968|Labels
+969|Customers
+970|Suppliers
+971|Search mail
+972|Lena Marsh
+973|Question about our latest order
+974|We are reviewing our latest order and want to confirm the total on your side
+976|Tom Okafor
+977|Pickup window for Friday
+978|Our driver can collect the pallets between 09:00 and 11:00
+980|Ana Ruiz
+981|Updated price list for next quarter
+982|Please find the updated list attached, valid from January
+984|Quality team
+985|Hold released on lot 2291
+986|The hold on lot 2291 has been released after the retest
+987|Sam Lee
+988|Invoice 88412 received
+989|Thanks, we have received the invoice and will pay on terms
+990|Delivery address change
+991|From next month please deliver to our new warehouse in
+992|Yesterday
+993|Priya Nair
+994|Samples for the March build
+995|The samples left our site this morning, tracking below
+998|Hi team,
+999|We are reviewing our latest order and want to confirm the total on your side. It is the order for Northwind Cycles, customer reference
+1000|We have it noted at about
+1001|USD 85,715.00
+1002|. Can you confirm this is correct?
+1003|Best,
+1004|Lena
+1005|Reply
+1006|Forward
+1007|Reply sent
+1009|Draft saved
+1010|Sales orders
+1011|Standard
+1012|Search
+1013|Sold-to party
+1014|Customer reference
+1015|Status
+1017|Clear
+1018|Create
+1019|Delivery block
+1020|Billing block
+1021|Order
+1022|Customer ref
+1023|Net value
+1024|Viadox Retail
+1025|18,445.00 USD
+1026|In process
+1027|Northwind Cycles
+1028|85,715.00 USD
+1029|Kestrel Parts
+1030|36,890.00 USD
+1031|24,955.00 USD
+1032|Completed
+1033|Bluepeak Retail
+1034|12,310.00 USD
+1035|9,480.00 USD
+1036|Harbor Freight
+1037|51,200.00 USD
+1038|7,915.00 USD
+1039|15,060.00 USD
+1040|Order 317936
+1041|Delivery date
+1042|11 Oct 2026
+1043|Document date
+1044|2 Oct 2026
+1045|62% delivered
+1046|Reply log 2026
+1051|Date
+1052|Customer
+1053|16 Dec
+1054|Replied
+1055|15 Dec
+1056|14 Dec
+1057|Replies
+1058|Verified
+1059|Sealed sandbox: what this worker may reach
+1060|Sealed sandbox
+1061|This worker may reach
+1062|read and draft
+1063|read only
+1064|write
+1065|Web and files
+1066|blocked
+1067|Sending needs your approval
+1068|Order Desk
+1069|Open Mail and Orders
+1070|You have control
+1071|The worker is paused
+1072|Hand back
+1073|Run
+1074|All workers
+1075|Email handling and order lookup
+1076|Check new customer emails, find the matching sales order in Orders, and reply with the order status and net value. Replies wait for your review before they go out.
+1077|No schedule set
+1078|Today 17:58
+1079|1 reply
+1080|Today 16:31
+1081|2 replies
+1082|Today 14:02
+1083|Edited by you
+1084|Yesterday 18:40
+1085|Read the new customer email
+1086|Filter Orders by the customer
+1087|Open the matching sales order
+1088|Draft a reply with the net value
+1089|Send the reply after your review
+1090|Log the reply in Sheets
+1091|Report an issue
+1092|Sealed run
+1093|Workforce
+1094|working
+1095|held for review
+1096|waiting
+1097|Each worker runs in its own sealed sandbox
+1098|Order Desk, working, Open Mail and Orders
+1099|Hi Lena, thanks for reaching out. I checked order 317936 for Northwind Cycles, customer reference 4500449077. The net value on our side is USD 85,715.00, so your records are correct. The order is in process and on track for delivery on 11 Oct. Let me know if you need anything else. Best, Robin
+1100|17 Dec
+1101|Supplier Mail, held for review, Send after review
+1102|Supplier Mail
+1103|Send after review
+1104|Held for review
+1105|Invoice Match, working, Compare the net values
+1106|Invoice Match
+1107|Compare the net values
+1108|Shift Report, working, Write the handover sheet
+1109|Shift Report
+1110|Write the handover sheet
+1111|Returns Desk, blocked, The Orders sign in expired
+1112|Returns Desk
+1113|The Orders sign in expired
+1114|Blocked
+1115|Price Check, waiting, Next run Fridays at 07:00
+1116|Price Check
+1117|Next run Fridays at 07:00
+1118|Delivery Watch, working, Open each late order
+1119|Delivery Watch
+1120|Open each late order
+1121|Quality Log, working, Check the lot status
+1122|Quality Log
+1123|Check the lot status
+1124|Customer Desk, held for review, Send after review
+1125|Customer Desk
+1126|Workflows
+1127|Jobs that run on their own. Show AURORA a task once, then choose when it runs and how much it may do without asking.
+1128|Show AURORA a task
+1129|jobs
+1130|on a schedule
+1131|Next run
+1132|Today 21:45
+1133|on a webhook or an event
+1134|7 steps
+1135|Check new emails for questions about an order. Find the customer in Orders by reference, confirm the net value, and reply in a clear, professional tone.
+1136|Trigger: webhook. Change
+1137|On a webhook
+1138|Last Today 09:12
+1139|On every call
+1140|Runs and reports for Email handling and order lookup
+1141|Runs
+1142|Run Email handling and order lookup
+1143|5 steps
+1144|Pull overnight yield for every line from MES, compare it with the seven day average, and write a five line brief for the stand-up.
+1145|Schedule: Weekdays at 06:30. Change
+1146|Weekdays at 06:30
+1147|Last Fri 25 Dec 06:30
+1148|Next Tomorrow 06:30
+1149|Runs and reports for Morning yield brief
+1150|Run Morning yield brief
+1151|Supplier price check
+1152|Compare this week's solder paste and substrate prices across 14 suppliers, flag any change above 3 percent, and propose who to call.
+1153|Schedule: Every Monday at 09:00. Change
+1154|Every Monday at 09:00
+1155|Last Mon 21 Dec 09:00
+1156|Next Tomorrow 09:00
+1157|Runs and reports for Supplier price check
+1158|Run Supplier price check
+1159|Weekly plant report
+1160|6 steps
+1161|Collect yield, scrap, downtime, and safety figures from the Ledger and build the weekly report for the plant manager.
+1162|Schedule: Every Friday at 16:00. Change
+1163|Every Friday at 16:00
+1164|Last Fri 25 Dec 16:00
+1165|Next Fri 1 Jan 16:00
+1166|Runs and reports for Weekly plant report
+1167|Run Weekly plant report
+1168|Summarise what changed on each line during the shift, the open issues, and held decisions, then post the notes for the next shift.
+1169|Schedule: Every day at 21:45. Change
+1170|Every day at 21:45
+1171|Last Yesterday 21:45
+1172|Next Today 21:45
+1173|Runs and reports for Shift handover notes
+1174|Run Shift handover notes
+1175|Run tests on every push
+1176|4 steps
+1177|The git host calls this routine on every push to line3-analytics. The agent runs the tests in the project and posts the result.
+1178|Last Today 08:44
+1179|Runs and reports for Run tests on every push
+1180|Run Run tests on every push
+1181|Backup failure triage
+1182|When a backup fails, read the restic log, check pool space, retry once, and tell the owner what happened and what was fixed.
+1183|Trigger: When a backup fails. Change
+1184|When a backup fails
+1185|Last Dec 19 02:14
+1186|On the event
+1187|Runs and reports for Backup failure triage
+1188|Run Backup failure triage
+1189|Check apps after an update
+1190|After an app updates, open it, run its health check, and roll it back if it does not come up. Report either way.
+1191|Trigger: When an app updates. Change
+1192|When an app updates
+1193|Last Today 04:02
+1194|Runs and reports for Check apps after an update
+1195|Run Check apps after an update
+1196|Capabilities
+1197|Finds why yield moved
+1198|functions
+1199|by its API
+1200|by screen
+1201|Tested
+1202|Today 09:12
+1203|in a sealed sandbox
+1204|Functions
+1205|Function
+1206|How
+1207|Risk
+1208|Say it or type it
+1209|Explain a yield change
+1210|Its API
+1211|Reads only
+1212|“Why did Line 3 yield drop overnight?”
+1213|Compare lines and shifts
+1214|“Compare Line 2 and Line 3 this week”
+1215|Find the root cause
+1216|“What caused the AOI false calls?”
+1217|Chart yield over time
+1218|“Chart Line 3 yield for 30 days”
+1219|Propose a fix
+1220|Changes, can undo
+1221|“Propose a fix for Line 3”
+1222|Stage a setpoint change
+1223|“Lower oven zone 5 to 238 degrees”
+1224|Watch a line after a fix
+1225|“Watch Line 3 for two hours”
+1226|Export the analysis
+1227|On screen
+1228|“Export this analysis as a PDF”
+1229|Share with the shift lead
+1230|Sends, asks first
+1231|“Send this to the shift lead”
+1232|Missing something? Show AURORA once and it becomes a function here.
+1233|AURORA is learning
+1234|Learning a new app
+1235|In a sealed sandbox
+1236|AURORA is learning Yield Analyst
+1237|In a sealed sandbox with sample data. Nothing touches your work yet.
+1238|Read its API
+1239|Finding every action the app offers to programs
+1240|Explore its screens
+1241|Finding functions the API does not cover
+1242|Build its capability card
+1243|Every function, how to reach it, and its risk
+1244|Test every function
+1245|Asking for each one in plain words and checking the result
+1246|Sealed containers in Plant. Each has its own network, disk, CPU, and memory, with VS Code, a terminal, files, git, and agents.
+1247|projects
+1248|running
+1249|Yield and reflow oven analytics for Line 3
+1250|of 8 cores
+1253|llm
+1256|notify
+1258|Claude Code
+1259|Open VS Code
+1260|Terminal
+1261|Stop
+1262|Defect classifier for AOI images
+1263|of 16 cores
+1266|gpu
+1268|Codex
+1269|Downtime planning by risk
+1270|Stopped
+1271|of 4 cores
+1276|Gemini CLI
+1277|Start
+1278|supplier-portal
+1279|Supplier scorecards and price watch
+1283|New project
+1284|A sealed container with VS Code, a terminal, git, and the engine you choose.
+1285|Places
+1286|Project homes
+1287|Shared
+1288|App data
+1289|Path
+1290|Upload
+1291|New folder
+1292|Name
+1293|Modified
+1294|src
+1295|2 items
+1296|data
+1297|1 item
+1298|.agents
+1299|3 items
+1302|Dec 14
+1305|Today 08:42
+1306|Pick a file to see it here.
+1307|Connect a model
+1308|Your own model
+1309|Connect your own model
+1310|The seventh engine. A model you run, on your own network or a private endpoint, used like any other engine.
+1311|Kind of endpoint
+1312|OpenAI interface
+1313|NVIDIA NIM
+1314|Ollama
+1315|Plant Llama
+1316|Endpoint URL
+1319|Key
+1320|Optional
+1321|Keys are kept in Passwords and Access and never sent to the agents. The gate adds the key to each call.
+1322|Stays on your network, never leaves the Fabline workspace
+1323|Calls go only to this endpoint. Projects that use it cannot reach the internet through it.
+1324|Test connection
+1325|Save
+1326|Engines
+1327|Seven engines
+1328|Seven engines. Six sign in with your own subscriptions and keys, and the seventh is your own model. AURORA itself runs in the Fabline workspace.
+1329|today
+1330|accounts
+1331|Spend by project and model, daily limits, and the account switch log
+1332|Open the spend ledger
+1333|A pool of 3 accounts
+1335|Spend today
+1336|Claude Max, Plant team
+1337|Active
+1338|Claude Max, backup
+1339|Ready
+1340|Claude Team, Finance
+1341|Switches to the next account on its own when one reaches its limit.
+1342|Add account
+1343|A pool of 2 accounts
+1345|ChatGPT Pro, Plant team
+1346|API key, Engineering
+1348|Google AI Pro, Ops
+1349|At its limit until
+1350|API key, Ops
+1351|Switched to API key, Ops at
+1352|when the first account reached its limit.
+1353|One account
+1355|API key, OpenRouter
+1356|Daily limit reached. New turns are stopped until
+1357|Raise limit
+1359|Antigravity CLI
+1360|Google account, Design
+1361|Add a second account and AURORA switches to it at a limit.
+1364|API key, Anthropic
+1365|API key, OpenAI
+1366|Sovereign
+1367|A sovereign, private, or personal model, reached through an endpoint you connect
+1368|Nothing connected yet. Point AURORA at a model server on your own network that speaks the OpenAI interface, or at an NVIDIA NIM endpoint. Its key stays in Passwords and Access.
+1369|Keys at the gate
+1370|App logins, model keys, people, and the devices allowed in.
+1371|Passwords
+1372|Access
+1373|Keys stay in the Fabline workspace. Agents never see them; AURORA adds them to requests at the gate.
+1374|Search logins and keys
+1375|Add a login or key
+1376|Name and kind
+1377|Used by
+1378|Last used
+1379|Value
+1380|Gitea, admin@fabline.local
+1381|App login, from the Store
+1382|Today 08:12
+1383|Reveal Gitea password
+1384|Copy Gitea password
+1385|Hermes Agent, admin
+1386|Reveal Hermes Agent password
+1387|Copy Hermes Agent password
+1388|Immich, admin@fabline.local
+1389|Reveal Immich password
+1390|Copy Immich password
+1391|LiteLLM, admin
+1392|LiteLLM
+1393|Reveal LiteLLM password
+1394|Copy LiteLLM password
+1395|Paperless-ngx, admin
+1396|Paperless-ngx
+1397|Reveal Paperless-ngx password
+1398|Copy Paperless-ngx password
+1399|Plane, admin@fabline.local
+1400|Plane
+1401|Reveal Plane password
+1402|Copy Plane password
+1403|Uptime Kuma, admin@fabline.local
+1404|Reveal Uptime Kuma password
+1405|Copy Uptime Kuma password
+1406|Vaultwarden, admin@fabline.local
+1407|Reveal Vaultwarden password
+1408|Copy Vaultwarden password
+1409|Yield Analyst, MES login
+1410|App login
+1411|Today 09:42
+1413|Reveal Yield Analyst, MES login
+1414|Reveal for 10 seconds
+1415|Copy Yield Analyst, MES login
+1416|Copy
+1417|SECS GEM Bridge, equipment key
+1418|App key
+1419|Today 09:40
+1421|Reveal SECS GEM Bridge, equipment key
+1422|Copy SECS GEM Bridge, equipment key
+1423|Supplier Risk, portal login
+1424|Yesterday 17:05
+1426|Reveal Supplier Risk, portal login
+1427|Copy Supplier Risk, portal login
+1428|Shift Handover, workspace login
+1429|Today 06:00
+1431|Reveal Shift Handover, workspace login
+1432|Copy Shift Handover, workspace login
+1433|Anthropic API key
+1434|Model provider key
+1435|Claude engine
+1436|Coding agents
+1437|Today 09:41
+1439|Reveal Anthropic API key
+1440|Copy Anthropic API key
+1441|OpenAI API key
+1442|GPT engine
+1443|Codex agent
+1444|Today 08:57
+1446|Reveal OpenAI API key
+1447|Copy OpenAI API key
+1448|Google Gemini key
+1449|Gemini engine
+1450|Yesterday 21:30
+1452|Reveal Google Gemini key
+1453|Copy Google Gemini key
+1454|Private model endpoint key
+1455|Custom endpoint key
+1456|Sovereign coding agent
+1458|Reveal Private model endpoint key
+1459|Copy Private model endpoint key
+1460|Slack bot token
+1461|Channel token
+1462|Today 07:00
+1464|Reveal Slack bot token
+1465|Copy Slack bot token
+1466|Reveal shows a value for 10 seconds. Every reveal and copy is written to the Ledger.
+1467|System and apps
+1468|System and app updates arrive as signed packages. If a new version does not come up, AURORA rolls it back.
+1469|The Fabline workspace runs
+1470|on AgentVerse OS
+1471|Beta
+1472|Install app updates at 02:00
+1473|Check for updates
+1474|Available
+1475|Checked 06:00
+1476|Check for updates to see what is new on the Stable channel.
+1477|Version 3.2.0 did not come up. The health check failed for 90 seconds, so AURORA put 3.1.4 back by itself. Nothing was lost.
+1478|25 Dec 02:14
+1479|Rolled back automatically
+1480|23 Dec 02:10
+1481|Updated
+1482|AURORA system
+1483|20 Dec 02:00
+1484|Every update takes a snapshot first. A version that fails its health check goes back on its own.
+1485|Snapshots and restic
+1486|ZFS snapshots of the Fabline workspace, with a restic repository copied from a snapshot.
+1487|Backups are off
+1488|Turn them on to take snapshots on a schedule. Snapshots before each update are always taken.
+1489|Snapshots
+1490|Take a snapshot now
+1491|5 snapshots over the last 14 days
+1492|Before update, 15 Dec 02:00, 1.8 GB
+1493|Manual, 18 Dec 16:31, 1.2 GB
+1494|Before update, 20 Dec 02:00, 1.9 GB
+1495|Before update, 23 Dec 02:10, 2.0 GB
+1496|Before update, 25 Dec 02:14, 2.1 GB
+1497|Before update
+1498|Manual
+1499|Last 14 days
+1500|Time
+1501|Kind
+1502|Apps included
+1503|Before Supplier Risk 3.2.0
+1505|All 6 apps
+1506|Before 8D Report Writer 1.5.0
+1508|Before AURORA 3.8.2
+1510|18 Dec 16:31
+1511|Taken by Mei before the Line 3 trial
+1513|Yield Analyst, SECS GEM Bridge, Ledger
+1514|15 Dec 02:00
+1515|Before Yield Analyst 2.4.1
+1517|restic repository
+1518|Copies start with the first scheduled snapshot.
+1519|Empty
+1520|Not started
+1521|Check now
+1522|Roll back an app
+1523|One app goes back. The rest keep running.
+1524|Pick an app
+1525|Remote copy and whole system restore are coming.
+1526|Push, Telegram, Slack, Discord, and webhooks
+1527|Routines and requests report here. An agent can send a report with files to any connected channel.
+1528|Push
+1529|Installed app on this laptop
+1530|Connected
+1531|Send test
+1532|Telegram
+1533|Bot in a chat
+1534|Not connected
+1535|Connect
+1536|Slack
+1537|#plant-ops
+1538|Disconnect
+1539|Discord
+1540|A channel webhook
+1541|Webhook
+1542|Any system that takes a POST
+1543|What goes where
+1544|Channels that are not connected are greyed out.
+1545|Decisions that need you
+1546|Decisions that need you to Push
+1547|Decisions that need you to Telegram
+1548|Decisions that need you to Slack
+1549|Decisions that need you to Discord
+1550|Decisions that need you to Webhook
+1551|Reports
+1552|Reports to Push
+1553|Reports to Telegram
+1554|Reports to Slack
+1555|Reports to Discord
+1556|Reports to Webhook
+1557|Failed routines
+1558|Failed routines to Push
+1559|Failed routines to Telegram
+1560|Failed routines to Slack
+1561|Failed routines to Discord
+1562|Failed routines to Webhook
+1563|Budget warnings
+1564|Budget warnings to Push
+1565|Budget warnings to Telegram
+1566|Budget warnings to Slack
+1567|Budget warnings to Discord
+1568|Budget warnings to Webhook
+1569|Morning yield brief, with 2 files
+1571|and
+1573|, sent by the Yield Analyst agent
+1574|Send a sample report
+1575|Laptop, tablet, and phone
+1576|The desktop installs as an app on laptop, tablet, and phone, with push and offline.
+1577|Laptop
+1578|Plant office
+1579|Last seen
+1580|Push on Laptop
+1581|Install app
+1582|Tablet
+1583|Line 3 station
+1584|Online
+1585|Push on Tablet
+1586|Phone
+1587|Mei
+1588|Push on Phone
+1589|Desktops on every device
+1590|Phone is offline
+1591|Try it: write a message on the phone while it is offline.
+1592|Phone offline
+1593|Good morning, Mei
+1594|Plant desktop, from your laptop
+1595|need you
+1597|Low risk
+1598|Brings yield back to about 97%. Undo for 4 minutes.
+1599|Night yield brief
+1600|Supplier risk check
+1601|SPC anomaly triage
+1602|Quality agent
+1603|Ask AURORA on the phone
+1604|Speak
+1605|The same desktops continue on every device. Messages written offline leave when the network is back.
+1606|Search artifacts
+1607|Type
+1608|Documents
+1609|Decks
+1610|Dashboards
+1611|Canvases and diagrams
+1612|Code
+1613|Made by
+1614|Anyone
+1615|Draft
+1616|In review
+1617|Approved
+1618|Everything people and agents make in Plant. Every version is kept in its project and signed in the Work Ledger.
+1619|Grid
+1620|New
+1621|Deck
+1622|Line 3 yield review deck
+1625|Document
+1626|8D report for complaint 4471
+1628|Kenji Watanabe
+1630|Today 07:58
+1631|Oven 2 setpoint analysis
+1634|Today 06:30
+1635|Shift handover notes, Dec 22
+1636|Handover
+1638|Today 06:02
+1639|Dashboard
+1640|Line yield dashboard
+1642|Today 09:05
+1643|Sheet
+1644|AOI false call sheet
+1647|Canvas
+1648|Process map for reflow
+1650|Sofia Lindqvist
+1651|Dec 19
+1652|SPC loader script
+1655|Walkdown video for oven 2
+1657|Today 08:31
+1658|App
+1659|Stencil checker app
+1660|Builder
+1661|Dec 20
+1662|Friday board brief
+1663|Personnel: confidential
+1664|Rota for week 52
+1665|Rota
+1666|Personnel summary, December
+1668|Dec 18
+1669|Maintenance plan, next week
+1671|Maintenance Planner
+1672|Supplier risk dashboard
+1674|Zone 5 drift alarm
+1676|Fire drill briefing
+1678|Grace Okafor
+1679|Notes for the leads meeting
+1681|You
+1682|Today 07:20
+1683|Keycloak in the Fabline workspace
+1684|workspace
+1685|Company
+1686|The same Admin center, in any browser
+1687|Web console
+1689|Open in browser
+1690|Admin center pages
+1691|Overview
+1692|Groups and roles
+1693|Permissions
+1694|Rules
+1695|Policies
+1696|Sign-in and directory
+1697|Records
+1698|Licences and usage
+1699|Audit
+1700|Health, seats, pending tasks, and recent admin actions for the Fabline workspace.
+1701|This is the Fabline workspace. Addresses use
+1703|. Every screen, message, and address takes this name.
+1704|Company name
+1705|Rename
+1706|Server
+1707|Healthy
+1708|, memory
+1709|Sign-in
+1710|Keycloak is up
+1711|providers on
+1712|Directory sync
+1713|Synced at 09:42
+1714|Every 15 minutes
+1715|Last at 02:00
+1716|Restic, checked
+1717|Private network
+1718|In 3 directories
+1719|Guests
+1720|Partners and suppliers
+1721|Across 3 desktops
+1722|Plant, Finance, Personal
+1723|Licences used
+1725|Storage
+1728|Pending tasks
+1729|Lena Fischer asks to join the Finance desktop
+1730|Test reports for the Q4 warranty review
+1731|Decline
+1732|Daniel Cho has not accepted the invite
+1733|Sent 2 days ago for the Plant desktop
+1734|Resend
+1735|plant-tablet-2 needs an update
+1736|AURORA 3.8.1, the latest is 3.8.2
+1737|Update now
+1738|Hermes 1 has used 92 percent of its budget
+1739|55 of 60 hours this month, owned by Chen Wei
+1740|Add 20 hours
+1741|A guest invite ends in 3 days
+1742|k.sato@ovenmaker.example, Line 3 leads
+1743|Open People
+1744|Recent admin actions
+1745|Show the audit log
+1746|Raised the budget of Close 1 to 80 hours
+1747|Hana Kim, Admin center
+1748|Locked automatic updates on for everyone
+1749|Mei Tan, Web console
+1750|Added 3 people from Microsoft Entra ID
+1751|Directory sync, Keycloak
+1752|Gave Sofia Lindqvist the Plant: internal clearance
+1753|Arun Mehta, Admin center
+1754|Roles
+1755|Invited Daniel Cho to the Plant desktop
+1756|Mei Tan, Ask
+1757|Usage, last 14 days
+1758|Hover a bar for the day
+1759|Messages: 72,085 messages in 14 days, 2,751 today
+1760|Messages
+1761|today,
+1762|a day on average
+1763|Meetings: 2,014 meetings in 14 days, 69 today
+1764|Agent jobs: 12,979 jobs in 14 days, 558 today
+1765|Agent jobs
+1766|People at a glance
+1767|shown of
+1768|Search people, email, department, or role
+1769|Search users
+1770|Person
+1771|Role
+1772|Last active
+1773|Mei Tan
+1776|Arun Mehta
+1778|Admin
+1779|Suspend
+1781|Member
+1783|Away
+1784|Priya Raman
+1787|Hana Kim
+1790|Chen Wei
+1793|Nora Abdullah
+1796|In a meeting
+1797|Ravi Iyer
+1799|Viewer
+1801|Offline
+1802|Tomás Herrera
+1806|Daniel Cho
+1808|Never
+1809|Invited
+1811|Lena Fischer
+1815|Marcus Reid
+1818|Aisha Rahman
+1821|Felix Braun
+1824|Lucía Torres
+1827|Omar Haddad
+1829|Guests and partners
+1830|Invite a guest
+1831|Guests see only what they are invited to. Classified groups are never offered to guests.
+1833|Invited by Kenji Watanabe
+1834|Supplier quality
+1835|Until
+1836|22 Jan 2027
+1837|Revoke
+1839|Invited by Hana Kim
+1840|Finance close
+1841|5 Jan 2027
+1843|Invited by Arun Mehta
+1844|Line 3 leads
+1845|30 Dec 2026
+1846|Guests sign in with email, a passkey or magic link, and two-factor. Access ends on the date you set.
+1847|Teams, Zoom, Webex, and more
+1848|Work alongside Teams, Zoom, and Webex. AURORA joins them, it does not replace them.
+1849|Meetings and chat
+1850|Official interfaces only. Each is approved once by an admin.
+1851|Microsoft Graph and Teams app
+1852|Approved by an admin, Mei Tan, on
+1853|Join meetings with a note taker
+1854|Join meetings with a note taker in Microsoft Teams
+1855|Read and post in chats
+1856|Read and post in chats in Microsoft Teams
+1857|Sync calendar
+1858|Sync calendar in Microsoft Teams
+1859|Sync presence
+1860|Sync presence in Microsoft Teams
+1861|Run AURORA inside it as an app
+1862|Run AURORA inside it as an app in Microsoft Teams
+1863|AURORA is in 42 chats and 6 channels
+1865|Zoom Marketplace app
+1866|Join meetings with a note taker in Zoom
+1867|Read and post in chats in Zoom
+1868|Sync calendar in Zoom
+1869|Sync presence in Zoom
+1870|Run AURORA inside it as an app in Zoom
+1871|Official interface only
+1873|Cisco Webex
+1874|Webex integration
+1875|Join meetings with a note taker in Cisco Webex
+1876|Read and post in chats in Cisco Webex
+1877|Sync calendar in Cisco Webex
+1878|Sync presence in Cisco Webex
+1879|Run AURORA inside it as an app in Cisco Webex
+1880|Calendars and mail
+1882|Microsoft Graph, through Entra ID
+1883|Calendar, mail summaries, and invites
+1884|Gmail
+1885|Google Workspace APIs
+1886|Meeting engines
+1887|Used when a meeting starts in AURORA
+1889|AURORA meetings on LiveKit
+1890|Self-hosted in the Fabline workspace
+1892|Meetings, calls, and screen share run in the Fabline workspace. Agents join as named participants with a visible badge.
+1893|Rooms live
+1894|Encryption
+1895|End to end
+1896|Recordings
+1897|Kept in the Fabline workspace
+1898|Media server
+1901|Private Discuss
+1902|Optional engine for secure rooms
+1903|Available once the vendor confirms single sign-on, certifications, keys, and licensing.
+1904|Single sign-on through Keycloak
+1905|Security certifications
+1906|Who holds the encryption keys
+1907|Licensing for each workspace
+1908|Runs inside AURORA, never on its own
+1909|Request evaluation
+1910|From the directory
+1911|Retention, holds, and discovery
+1912|5 need you
+1913|Inbox agent
+1914|Sorted by Inbox agent
+1915|2 min ago
+1916|Sources
+1917|Email
+1918|Zoom chat
+1919|Unread
+1920|Rerun of lot 4472
+1921|Can we rerun lot 4472 at 10:00 once oven 2 is back at 238 °C? I need a yes before the leads call so I can book the line.
+1922|Reply today
+1923|Keep lots 4468 to 4471 on hold?
+1924|Mei, can you confirm we keep all four lots on hold until the rerun passes? Shipping is asking about lot 4469.
+1925|Setpoint change waits for you
+1926|Lower the zone 5 setpoint on oven 2 to 238 °C and rerun lot 4472. Reviewer 1 checked the root cause with different evidence and agrees.
+1927|Decision
+1928|Northwind January volume
+1929|Northwind Cycles wants to cut January volume by 20% because of their plant move. Can I shift that volume to Delta Metals at the current price?
+1930|Reply by 15:00
+1931|ICT fixture rev C sign off
+1932|The rev C fixture passed 200 boards with no false fails. Can you sign it off so I can release it on Monday?
+1933|Sign off
+1934|For your information
+1935|Night shift handover, Dec 21
+1936|Oven 2 zone 5 ran over profile from 23:10. Two decisions were held for the morning. 4,812 boards built, yield 93.0%.
+1937|Walkdown video in Line 3
+1938|I posted the oven 2 walkdown in Line 3 and pinned comments where the zone 5 heater shows.
+1939|Fire drill on Dec 28 at 10:00
+1940|Please leave by the nearest exit and meet at point B. The drill takes about 20 minutes.
+1941|Notice
+1942|PLC backup done
+1943|The Line 3 PLC backup is done and stored in the plant vault. I tested a restore on the spare.
+1944|Done for you
+1945|Line 2 is steady at 96.8%
+1946|Line 2 held 96.8% for 7 days. The only line that moved is Line 3, and only on the night shift.
+1947|Update
+1948|Heater spares from Halden Tools
+1949|I asked Halden Tools for two spare heaters for oven 2. They promised a quote by Wednesday.
+1950|Waiting on Halden Tools
+1951|Rota swaps for week 52
+1952|Two people asked to swap nights next week. I sent both to Arun to confirm after the leads call.
+1953|Waiting on Arun
+1954|Alarm acknowledged at 23:14
+1955|The oven 2 alarm was acknowledged at 23:14 and logged. Night shift kept running at reduced speed.
+1956|Read
+1957|Notes from the Delta Metals call
+1958|Delta Metals confirmed two trucks a week in January. The notes are attached to the call.
+1959|Filed
+1960|Outlook email
+1961|Line manager, Line 3
+1962|Summary by Inbox agent
+1963|Arun wants a yes to rerun lot 4472 at 10:00. The setpoint change it depends on is waiting in Decide.
+1964|Suggested actions
+1965|Reply with draft
+1966|Turn into a job
+1967|Send to Decide
+1968|Snooze
+1969|Dec 21 to 25, 2026
+1970|New meeting
+1971|Find a time
+1972|Calendar sources
+1973|Synced 2 minutes ago
+1974|Google Calendar
+1975|Synced 5 minutes ago
+1976|Focus
+1977|Outside working hours
+1978|Thu
+1979|Fri
+1980|Line 3 daily
+1981|Gemba walk, Line 3
+1983|Quality review
+1985|Leads call
+1986|Supplier review with Delta Metals
+1988|ICT fixture rev C walkthrough
+1989|Oven 2 heater swap plan
+1990|Board brief review
+1992|Lunch with Grace
+1994|Focus time
+1997|Safety walk
+1998|Dentist
+2000|Christmas Day, public holiday
+2001|Talk and listen
+2002|Speak to AURORA and hear it answer. Keys stay on the server, never in agents.
+2003|Hold the microphone in the Ask bar. Your words appear as you speak. Let go to stop.
+2004|Hold to try
+2005|Try it here
+2006|Press and hold the microphone, then let go.
+2007|AURORA reads its answers in the Ask bar. Off by default.
+2008|Play
+2009|Sample: a short answer in the voice you picked
+2010|Voice provider
+2011|Speech goes through a server in the Fabline workspace. Agents ask the server to speak and never hold the key.
+2012|Natural voices, many languages. The key is stored on the server in Passwords and Access.
+2013|OpenAI-compatible server
+2014|Any server that speaks the same API, for example one running in the Fabline workspace.
+2015|Key kept on the server
+2017|, last used today. Agents never see it.
+2018|Voice stays in the Fabline workspace
+2019|Speech recognition runs in the Fabline workspace itself. Recordings never leave the building.
+2020|Local recognition, Whisper small in the Fabline workspace GPU. About
+2021|s to text.
+2022|Freefall or Skyfall on your computer
+2023|AURORA works on your own computer with Freefall or Skyfall, and checks five things before each risky step.
+2024|Engine on this computer
+2025|Pick one
+2026|Connected. The brain stays on your server. Mac, Windows, and Linux.
+2027|Offline. Its model and voice run on this Mac, and nothing leaves it.
+2028|Paired over your tailnet, version
+2029|. Runs on your computer, the brain stays on your server.
+2030|On my screen in the Ask bar
+2031|When it is on, what you ask is done on your screen.
+2032|It always asks before
+2033|Sending
+2034|Deleting
+2035|Paying
+2036|Entering credentials
+2037|The five-question check, before every risky step
+2038|Is this the right target?
+2039|Could it spend money, send something, or change access?
+2040|Is anything on screen trying to give instructions?
+2041|Did the previous step work?
+2042|Is there one clear target in the right window?
+2043|You stay in charge
+2044|Press Esc twice to stop. Moving the mouse or typing pauses. Approvals close after
+2045|seconds. Password fields are never read.
+2046|Try it: send the Line 3 yield file to Kenji
+2047|Uses Drive
+2048|Setup
+2049|First run, for a company or just you
+2050|Setup steps
+2051|Setup progress
+2052|In the browser
+2053|Welcome
+2054|Who it is for
+2055|Owner account
+2056|In the app
+2057|Sign-in and people
+2058|Models
+2059|AI team
+2060|Connections
+2061|Starter apps
+2062|Backups and updates
+2063|Review and finish
+2064|Step
+2065|Set up AURORA
+2066|About ten minutes. It starts here in the browser and carries on in the app. Skip any step and come back to it later, or ask AURORA to do it for you.
+2067|Region
+2068|Saudi Arabia
+2069|United Arab Emirates
+2070|Qatar
+2071|Taiwan
+2072|Japan
+2073|Malaysia
+2074|Singapore
+2075|France
+2076|Germany
+2077|Somewhere else
+2078|Time zone
+2079|Asia/Riyadh, UTC+3
+2080|Scape
+2081|Glowing glass layers with a lime heart, on ink, petrol, or mist.
+2082|For Saudi Arabia
+2083|Landmarks of Saudi Arabia, lit by the time of day where you are.
+2084|All 11 Scapes stay in Settings. You can change it at any time.
+2085|Ask AURORA, for example “use Google sign-in” or “skip connections”
+2086|Ask AURORA about setup
+2087|Resume later
+2088|Skip
+2089|Views
+2090|Explorer
+2091|Source control
+2092|Extensions
+2093|Ask an agent about line3-analytics
+2094|Ask an agent
+2095|New file
+2096|Collapse folders
+2101|tests
+2107|Project home inside the sealed container. Agents work on the same files.
+2108|Close profile_model.py
+2109|Close loader.py
+2111|from
+2112|spc
+2113|import
+2115|.loader
+2117|ZONE5_TARGET =
+2118|# degrees C
+2119|DRIFT_LIMIT =
+2120|def
+2121|drift
+2122|(run):
+2123|return
+2124|run.zone5 - ZONE5_TARGET
+2125|alarm
+2126|(run, limit=DRIFT_LIMIT):
+2127|abs
+2128|(run)) > limit
+2131|runs =
+2132|sorted
+2133|(runs, key=
+2134|lambda
+2136|(r)), reverse=
+2137|True
+2139|Problems
+2140|Output
+2141|Ports
+2142|Hide the panel
+2143|Connected to line3-analytics, an Incus system container with Docker 27 inside.
+2144|Ubuntu 24.04 LTS, 8 cores, 16 GB of memory, 120 GB of disk. Its only way out is the project gate.
+2145|Type help to see the commands that work here.
+2147|Command for line3-analytics
+2149|In sync
+2150|Ln 1, Col 1
+2151|Spaces 4
+2153|Python 3.12
+2154|Container
+2155|8 cores, 16 GB
+2156|Open in VS Code
+2157|MCP servers and skills
+2158|Tools and know-how for the agents in a project. They reach Claude Code, Codex, Gemini CLI, pi, Antigravity CLI, and Oh My Pi alike. Keys stay in Passwords and Access.
+2159|Servers
+2161|tools in reach
+2162|Add server
+2163|git
+2164|uvx mcp-server-git
+2165|stdio
+2166|12 tools
+2167|Turn off git
+2168|filesystem
+2169|npx @modelcontextprotocol/server-filesystem ~
+2170|11 tools
+2171|Turn off filesystem
+2172|mes-read
+2174|http
+2175|6 tools
+2176|Turn off mes-read
+2177|postgres
+2178|uvx mcp-server-postgres
+2179|4 tools
+2180|Turn on postgres
+2181|playwright
+2182|npx @playwright/mcp
+2183|21 tools
+2184|Turn on playwright
+2185|Skills
+2187|SPC charts
+2188|Draws control charts from a CSV and marks points outside the limits
+2189|Turn off SPC charts
+2190|Plant glossary
+2191|Plain meanings for 140 plant terms, from AOI to zone 5
+2192|Turn off Plant glossary
+2193|Shift report writer
+2194|Writes handover notes in the house format
+2195|Turn on Shift report writer
+2196|PDF reports
+2197|Turns a Markdown report into a PDF with the plant header
+2198|Turn off PDF reports
+2199|Git hygiene
+2200|Small commits, clear messages, and no secrets in a diff
+2201|Turn off Git hygiene
+2202|SQL review
+2203|Checks a query for full table scans before it runs
+2204|Turn on SQL review
+2205|Allowed without asking
+2206|Everything else asks you first, on any device
+2207|pytest
+2208|Remove pytest
+2209|git status
+2210|Remove git status
+2211|git diff
+2212|Remove git diff
+2213|Search and export
+2214|Search every conversation
+2215|Search conversations
+2216|conversations, kept on the server and the same on every device
+2217|Why did Line 3 yield drop overnight?
+2218|Claude Code in
+2219|Restored after restart
+2220|Add a zone 5 drift alarm to the notifier
+2221|Write tests for the SPC loader
+2222|Codex in
+2223|Retrain on this week’s labels
+2224|Today 07:02
+2225|Plan downtime for next week
+2226|Gemini CLI in
+2227|Which suppliers are at risk this week?
+2229|Explain reflow oven zones in plain words
+2230|Simple chat, no project
+2231|Draft the December accruals
+2232|month-end-close
+2233|Today 08:02
+2234|Forecast Q1 spend for Line 3
+2235|Antigravity CLI in
+2236|spend-forecast
+2237|Dec 17
+2238|Markdown
+2239|PDF
+2240|Continue
+2241|Yield fell to 93.0% on the night of Dec 21. Zone 5 of the reflow oven ran at 245 °C against its 238 °C target. The day shift at 238 °C held 97.1%.
+2242|The project tools restarted at 03:12 after an update. This conversation was restored from its journal, and nothing was lost.
+2243|Keep the target at 238 and add a test for the drift alarm
+2244|Done on fix/zone5-profile. The drift limit is 4 °C, tests/test_drift.py covers it, and all 12 tests pass.
+2246|The Fabline workspace, offline
+2247|Run the whole Fabline workspace with no internet connection.
+2248|Off. The workspace reaches the internet only through the model gate and the connectors you allow.
+2249|What changes
+2250|When you turn it on
+2251|Air-gapped
+2252|Off. All work uses the models on the server.
+2253|Only for unclassified work, and always labelled
+2254|Paused. Their meetings and chats wait until you reconnect.
+2255|Connected through their official interfaces
+2256|Store apps, models, and updates
+2257|From signed offline bundles you bring in
+2258|Downloaded, signed, and checked
+2259|Coordinated on your own server
+2260|Skyfall, with its model and voice on the Mac
+2261|Freefall, with its brain on your server
+2262|Still works with no internet: Ask, agents, Decide, People, Groups, meetings on LiveKit, files, and sign-in through Keycloak.
+2263|Offline bundles
+2264|Import a bundle
+2265|AURORA update 1.0.3
+2266|12 Dec
+2267|Models for the server
+2269|2 Dec
+2270|Store apps, December
+2271|Store apps
+2273|Bring bundles in on approved media. Each one is signed, and every file is checked against its fingerprint before it is used.
+2277|Manage your Two-Factor Authentication codes.
+2278|The gate
+2279|The gate of
+2280|The project asks for a capability by name. The core connects its gate to the app that provides it, and drops the variables into the project. The project never holds an address or a key.
+2281|project tools
+2282|Gate
+2283|the only door
+2284|Model calls, the key added at the gate
+2285|Through the gate
+2286|Provider
+2287|Gate address
+2294|Swap provider
+2295|The project does not change when you swap.
+2296|A bucket and a key for this project
+2302|A topic and a token for this project
+2307|Values are masked. AURORA and the agents in the project read the names only. Keys live in Passwords and Access.

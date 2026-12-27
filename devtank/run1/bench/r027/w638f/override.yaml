@@ -1,0 +1,8 @@
+# test only: the two model address settings, pointed where the check says
+services:
+  slice:
+    environment:
+      AURORA_MODEL_URL: ${T_URL:-http://model:11434}
+  model:
+    environment:
+      AURORA_MODEL_UPSTREAM: ${T_UP:-}

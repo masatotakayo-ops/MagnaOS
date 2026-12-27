@@ -1,27 +1,27 @@
 [
  {
-  "line": "Name the expected codes first (401, 403, 409) and assert each, the outage too.",
+  "line": "Name the expected codes first (401, 403, 409, 503) and assert each on every door, the newest doors included.",
   "from": "E0133"
  },
  {
-  "line": "Stop the outside service with docker stop, check, assert still exited, then start it. A stopped server can hang a fetch, not refuse it: give every screen read a timeout.",
+  "line": "Folding a change onto a newer base: check the identity each side keys on, and plant the as-written merge to watch it go red.",
+  "from": "E0126"
+ },
+ {
+  "line": "docker stop the outside service, assert still exited, then start it; poll its health instead of compose wait, under a long outer timeout.",
   "from": "E0070"
  },
  {
-  "line": "Test a restart by reading each kind of saved state back through its own lookup.",
+  "line": "Run restart checks before slow outage checks: short-lived tokens expire and turn a refusal into the wrong refusal.",
   "from": "E0114"
  },
  {
-  "line": "No published port: put a loopback forwarder in the browser script to the container address.",
-  "from": "E0120"
- },
- {
-  "line": "On a loaded machine split live runs into fresh-stack phases, each ending in down -v.",
+  "line": "On a loaded machine split live runs into fresh-stack phases (real checks, planted breaks), each ending in down -v.",
   "from": "E0097"
  },
  {
-  "line": "Test a yes and a no on the served Decide window and read the downstream state after each.",
-  "from": "E0133"
+  "line": "A live screen on an outage says so and shows no rows; test it by stopping the service, not by injecting a status.",
+  "from": "E0138"
  },
  {
   "line": "Copy trees into new mktemp directories and keep output files under new names; never delete or rename to make room.",

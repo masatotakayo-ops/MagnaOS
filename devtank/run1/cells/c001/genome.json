@@ -1,22 +1,22 @@
 [
  {
-  "line": "Fold parallel features, then run each feature's live check on the wizard-built stack, not its seeded realm: that is where merges break.",
-  "from": "E0131"
+  "line": "Fold parallel features, then run each live check on the wizard-built, already used stack; seeded-realm assumptions break there.",
+  "from": "E0136"
  },
  {
-  "line": "Draw a live screen only from server reads; keep browser plants that block sample lists, and rerun them after every merge.",
-  "from": "E0124"
+  "line": "Keep browser plants that block a window's GET and sample text, and rerun every plant after each merge.",
+  "from": "E0137"
  },
  {
-  "line": "Merge by copying the leading tree, git merge-file each shared file, then give each choice one place and a planted break.",
+  "line": "Name the desktop in every check's read: an Owner's default desktop is not the one under test.",
+  "from": "E0136"
+ },
+ {
+  "line": "Split the one-stack proof into stages that keep the stack up, each under the time limit, the last ending with down -v.",
   "from": "E0130"
  },
  {
-  "line": "Split the one-stack proof into stages that keep the stack up, each call under the time limit, the last ending with down -v.",
-  "from": "E0130"
- },
- {
-  "line": "Wait for the condition, not a fixed time, and check load before a live run: Keycloak times out near load 20.",
-  "from": "E0119"
+  "line": "Wait on the condition and check load before a live stage: the empty stack took 43 s at load 6 and 330 s at load 25.",
+  "from": "E0136"
  }
 ]

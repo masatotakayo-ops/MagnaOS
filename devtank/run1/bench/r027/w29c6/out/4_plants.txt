@@ -1,0 +1,6 @@
+RED   one miss is an outage
+RED   a hung probe is not seen
+RED   a good answer does not clear
+RED   a server error counts as there
+RED   mail kept before delivery
+5 of 5 plants red

@@ -1,0 +1,33 @@
+Base: E0136 (bench/r026/w25b9/master). master/ is that tree with E0138, E0141, and E0137 folded in. Copy master/ whole.
+added ./aurora_slice/admin.py
+added ./aurora_slice/admin_screen.js
+added ./aurora_slice/places.py
+added ./aurora_slice/places_screen.js
+added ./deploy/admin_check.js
+added ./deploy/admin_check.sh
+added ./deploy/outage_browser.js
+added ./deploy/outage_live.sh
+added ./deploy/places_backing.js
+added ./deploy/places_check.js
+added ./deploy/places_lib.js
+added ./deploy/staging/keycloak_admin.py
+added ./tests/test_admin.py
+added ./tests/test_places.py
+changed ./aurora_slice/bridge.js
+changed ./aurora_slice/web.py
+changed ./deploy/INVENTORY.md
+changed ./deploy/g5_all.sh
+changed ./deploy/staging/slice_service.py
+
+Fixed by the fold (absent from each entry alone):
+1. E0141 on top of E0131's rename: the Admin door compared Keycloak subjects with wizard names, so a demoted wizard-made
+   person kept the old rights, an Admin could be offered a change of herself, and no role approval found its asker.
+   One place now renames Keycloak's list (admin.Admin.users); test_wizard_named_people_have_one_id_at_every_admin_rule.
+2. E0138 on top of E0135: one rule per screen (no answer: the labelled notice; else the server's approve and refuse flags).
+3. Checks moved to a used, wizard-built stack: places_*.js (from E0137), admin_check.js mode fold, outage_browser.js
+   (USED, BOSS), and three new g5_all.sh stages. The outage plant "no read timeout" is now judged on pause only: a
+   killed container sometimes refuses the connection at once, so the plant does not go red there (out_run2/7_outage.txt).
+
+Evidence: out/1..7 (one stack, project r27c1, final run), out/8_smoke.txt, suite_al.txt, suite_mz.txt, plants.txt.
+out_run1..3 are earlier runs whose failures were in the new check scripts (seeded assumptions, a variable, a comment).
+Not folded: nothing from round 27 was on the board when this finished.

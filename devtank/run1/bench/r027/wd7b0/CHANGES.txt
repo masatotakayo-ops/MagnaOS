@@ -1,0 +1,10 @@
+Base: E0136 (bench/r026/w25b9/master). master/ is that tree with E0141 folded in. Replaces E0141 for the leading build.
+added aurora_slice/admin.py: E0141, plus names (subject vs user name) and roster overlay
+added aurora_slice/admin_screen.js: E0141, plus a plain notice on 503
+added deploy/staging/keycloak_admin.py: E0141 unchanged
+changed deploy/staging/slice_service.py: door BEFORE setup.person, /admin routes, page, roster overlay, write check on /meeting/token and /model/ask
+added deploy/admin_check.sh: now <project> live|plants
+added deploy/admin_check.js: 18 doors, outage, seed, naive-fold plant
+added deploy/admin_ledger.py: Ledger read-back
+added tests/test_admin.py: 14 tests
+changed deploy/INVENTORY.md: three admin rows live

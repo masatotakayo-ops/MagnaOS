@@ -1,0 +1,14 @@
+FAIL  all 47 apps opened: each window is drawn by AURORA or says it is not connected  (8 drawn, 0 say not connected; ask Ask AURORA Ask anything about the plant. Your team works in  | store App Store 978 apps Discover Business 8 Certified 54 All apps | settings Settings Everything in one place Me AURORA De)
+## not drawn: ask
+FAIL  the live screens are drawn from the service
+FAIL  no mockup sample word or number is painted anywhere  (282 hits: home: Line yield | home: 93.0% | home: Line 3, down from 97.1% overnight | window ask: Ask anything about the plant. Your team works in t | window ask: Why did Line 3 yield drop? | window ask: Find a second sol)
+## distinct painted strings: 2359; surfaces with hits: 35
+FAIL  a new job in the service moves the home widgets  ([200,{},{}])
+PASS  and shows on Work
+PASS  a setting changed in the service shows in the open Settings window  (["80","65",200,{"changed":true,"value":65}])
+FAIL  a question typed in the Ask window comes back from the service there  (Ask AURORA Ask Main Ask Inbox Decide Artifacts People Agents Groups Meetings Calendar Activity Now Live Scheduled 8 Done Improved Desktop Projects Files Teach a)
+PASS  a question typed in Simple mode becomes a job
+FAIL  reads blocked: the home widgets say so and show no number  ({})
+FAIL  reads blocked: Settings shows no row  (Me AURORA Desktops Communication Apps Privacy and data System First-run setup Your workspace History 2 Admin center Sear)
+FAIL  no page errors  (TypeError: Failed to fetch | TypeError: Failed to fetch | TypeError: Failed to fetch | TypeError: Failed to fetch)
+8 failed

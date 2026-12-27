@@ -1,0 +1,99 @@
+{
+  "realm": "aurora",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      {
+        "name": "Owner"
+      },
+      {
+        "name": "Admin"
+      },
+      {
+        "name": "Member"
+      },
+      {
+        "name": "Viewer"
+      },
+      {
+        "name": "Guest"
+      }
+    ]
+  },
+  "groups": [],
+  "users": [
+    {
+      "username": "service-account-aurora-setup",
+      "enabled": true,
+      "serviceAccountClientId": "aurora-setup",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "view-realm"
+        ]
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "aurora",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "aurora",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "desktops",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "aurora_desktops",
+            "full.path": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "aurora-setup",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${AURORA_SETUP_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "admin-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "http://keycloak:8080/admin/realms/aurora",
+            "access.token.claim": "true"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email",
+        "service_account",
+        "kc-admin-api"
+      ]
+    }
+  ]
+}

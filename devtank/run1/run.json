@@ -8,7 +8,7 @@
  "gate": 4,
  "round": 27,
  "gate_round": 1,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -438,7 +438,7 @@
   "Nothing on a live screen may be invented: the desktop home widgets and the Settings window still show mockup people and numbers beside live data. Every screen the inventory marks live must show only server data for the signed-in person, and any part with no service behind it must say so plainly. Prove it by changing data in the services and walking every live screen."
  ],
  "gate_fails": 1,
- "next_id": 142,
+ "next_id": 148,
  "lab": {
   "G1": [
    {
@@ -648,5 +648,8 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0136"
+ "lead_master": "E0136",
+ "_round_problems": [
+  "3 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

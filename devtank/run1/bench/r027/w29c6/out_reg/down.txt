@@ -1,0 +1,2 @@
+containers left: 0, volumes left: 0
+deny_live down: exit 0

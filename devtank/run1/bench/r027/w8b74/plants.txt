@@ -1,0 +1,27 @@
+RED   door off (token only, as E0130)          1 failed in 0.57s
+RED   no skew margin                           1 failed in 0.13s
+RED   record not saved to the Ledger           1 failed, 10 passed in 0.84s
+RED   delegated admin allowed                  1 failed, 3 passed in 0.22s
+RED   Owner row offered                        1 failed, 11 passed in 0.74s
+RED   demoted asker keeps the request          1 failed, 7 passed in 0.38s
+RED   second person ignored                    1 failed, 8 passed in 0.43s
+RED   mail is per person                       1 failed, 1 passed in 0.19s
+RED   others are only Busy                     1 failed, 5 passed in 0.39s
+RED   calendar desktop filter                  1 failed, 5 passed in 0.37s
+RED   clash refused at booking                 1 failed, 6 passed in 0.44s
+RED   find skips busy                          1 failed, 6 passed in 0.47s
+RED   unreadable calendar not free             1 failed, 7 passed in 0.55s
+RED   booking passes the gate                  1 failed, 8 passed in 0.63s
+RED   booking is in the Ledger                 1 failed, 6 passed in 0.44s
+RED   listing hides outward links              1 failed, 9 passed in 0.63s
+RED   listing path confined                    1 failed, 9 passed in 0.67s
+RED   project must exist, read                 1 failed, 9 passed in 0.73s
+RED   project must exist, save                 1 failed, 9 passed in 0.67s
+RED   bad shape named                          1 failed, 3 passed in 0.31s
+RED   uuid_name                                1 failed, 23 passed in 0.41s
+RED   sample_person                            1 failed, 24 passed in 0.40s
+RED   agent_name                               1 failed, 22 passed in 0.41s
+RED   short_name                               1 failed, 21 passed in 0.39s
+RED   admin compares Keycloak numbers          1 failed, 12 passed in 0.80s
+RED   role change sent under the chosen name   1 failed, 12 passed in 0.83s
+plants: 26, not red: 0

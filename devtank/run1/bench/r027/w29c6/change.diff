@@ -1,0 +1,133 @@
+--- ../../../r026/w25b9/master/aurora_slice/bridge.js	2026-12-27 07:12:18.917938456 +0000
++++ aurora_slice/bridge.js	2026-12-27 11:00:50.334897194 +0000
+@@ -43,12 +43,15 @@
+   return `<div class="ws kbw nonav" data-live="work"><div class="kb">${head()}<div class="kbt"><span class="lbl"><span class="mono">${L.length}</span> job${L.length===1?'':'s'} on this desktop</span><span style="margin-left:auto">${openBtn('ledger','Ledger')}</span></div>
+    <div class="kbb" data-keep="b">${cols.map(([k,l])=>{ const C=L.filter(j=>columnOf(j)===k), n=k==='waiting'&&C.some(j=>!mine(j))?'Waiting':l; return `<section class="kc" data-col="${k}" aria-label="${n}"><div class="kch"><span>${n}</span><span class="n mono">${C.length}</span></div><div class="kcl">${C.map(card).join('')||empty('Nothing here')}</div></section>`; }).join('')}</div></div></div>`; }
+ 
++ /* a service that does not answer: a notice, with nothing to approve. It goes when the server drops it. */
++ const outages=()=>((LIVE&&LIVE.outages)||[]).map(o=>`<div class="card need" role="status" data-outage="${esc(o.service)}" style="margin-bottom:12px"><b>${esc(o.title)}</b><p>${esc(o.body)}</p><span class="lbl">Not answering since <span class="mono">${esc(new Date(o.since*1000).toISOString().slice(11,19))} UTC</span></span></div>`).join('');
++ const downs=b=>JSON.stringify((b.outages||[]).map(o=>o.service));
+  function decideBody(){ const D=LIVE?LIVE.decide:[];
+   const M=D.filter(can), O=D.filter(d=>!can(d));   // mine to decide, and the others
+   const warns=Object.entries(WARN).map(([j,w])=>`<div class="card" data-slice-warn="${esc(j)}"><b>${esc(w)}</b><p>${esc(j)} is close to its budget.</p></div>`).join('');
+   const card=d=>`<div class="card${can(d)?' need':''}" data-slice="${esc(d.id)}" style="margin-bottom:12px"><span class="lbl"><span class="mono">${esc(d.id)}</span>${d.job?', job <span class="mono">'+esc(d.job)+'</span>':''}, owner ${u(d.owner)}</span><br><b style="overflow-wrap:anywhere">${title(d.title)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${/^(Stopped by budget|Budget set to)/.test(d.body)?esc(d.body):u(d.body)}</p>${d.warning?'<p>'+esc(d.warning)+'</p>':''}${d.may_approve?`<button class="btn" type="button" data-slice-ok="${esc(d.id)}">Approve</button> `:''}${d.may_refuse?(d.may_approve?'':'<p>Refuse only.</p>')+`<button class="btn o" type="button" data-slice-no="${esc(d.id)}">Reject</button>`:'<p>Only the asker or an admin can decide this.</p>'}</div>`;
+   const done=(LIVE?LIVE.decided:[]).map(x=>`<div class="row"><span><span class="mono">${esc(x.id)}</span> <span>${esc(x.outcome)}</span></span><span class="lbl"><span>by</span> ${u(x.by)}</span></div>`).join('');
+-  return `<div data-live="decide" style="padding:16px;overflow:auto;height:100%;box-sizing:border-box">${head()}<div class="nh">Waiting on you <span class="mono">${M.length}</span></div>${warns}${M.map(card).join('')||empty(LIVE?'Nothing waits on you':'')}${O.length?`<div class="nh" style="margin-top:14px">Waiting on others</div>${O.map(card).join('')}`:''}<div class="nh" style="margin-top:14px">Decided</div>${done||empty(LIVE?'Nothing decided yet':'')}</div>`; }
++  return `<div data-live="decide" style="padding:16px;overflow:auto;height:100%;box-sizing:border-box">${head()}${outages()}<div class="nh">Waiting on you <span class="mono">${M.length}</span></div>${warns}${M.map(card).join('')||empty(LIVE?'Nothing waits on you':'')}${O.length?`<div class="nh" style="margin-top:14px">Waiting on others</div>${O.map(card).join('')}`:''}<div class="nh" style="margin-top:14px">Decided</div>${done||empty(LIVE?'Nothing decided yet':'')}</div>`; }
+ 
+  function ledgerBody(){ const B=LIVE;
+   if(!B) return `<div data-live="ledger">${head()}</div>`;
+@@ -78,7 +81,7 @@
+  /* One pull at a time, so two answers can never replay an event twice. One request brings the picture and the
+     new events. The screens are filled first, so the mockup's handlers find the job's card when its event arrives. */
+  function pull(){ return busy=busy.then(async()=>{
+-   const b=await get('/board?after='+seen), first=!LIVE, changed=first||LIVE.head!==b.head||!!DOWN; DOWN=''; LIVE=b;
++   const b=await get('/board?after='+seen), first=!LIVE, changed=first||LIVE.head!==b.head||downs(LIVE)!==downs(b)||!!DOWN; DOWN=''; LIVE=b;
+    if(NAIVE){ for(const e of b.events){ if(e.seq<=seen) continue; seen=e.seq; apply(e); } return; }
+    if(!changed) return;
+    fill(); if(!first&&b.events.some(e=>e.type==='job.created')&&!st.wins.decide) open('work');
+--- ../../../r026/w25b9/master/aurora_slice/core.py	2026-12-27 07:12:18.677724147 +0000
++++ aurora_slice/core.py	2026-12-27 11:00:50.340780317 +0000
+@@ -11,6 +11,7 @@
+ from . import egress, hands, mocks, restore, worker_answer, workers
+ from .desk import Desk, MockHands
+ from .ledger import STATE, WorkLedger, encode, replay
++from . import mail
+ from .mail import Mail
+ 
+ CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config")
+@@ -111,7 +112,7 @@
+         self.places = {self.channel: perm.Place(self.story["desktop"], "internal")}
+         self.noca = self.ledger.watch("noca", worker_answer.PolicedNoca(self.worker, self.gate, self.ledger,
+                                                                     self._worker_rule))
+-        self.mail = self.ledger.watch("mail", Mail(self.mail_out.append, self.gate, self.ledger))
++        self.mail = self.ledger.watch("mail", Mail(mail.outlet(self.mail_out), self.gate, self.ledger))
+         self.desk = self.ledger.watch("desk", Desk(self.hands_mock, self.gate, self.ledger))
+         self.desk.project = self.hands_mock.project
+         self.shared_settings = holder is not None        # the holder records them, this desktop does not
+--- ../../../r026/w25b9/master/aurora_slice/mail.py	2026-12-27 07:12:18.442354022 +0000
++++ aurora_slice/mail.py	2026-12-27 11:00:50.347124800 +0000
+@@ -1,6 +1,18 @@
+ """AURORA's mail adapter for the slice: the same shape as every other adapter. MOCK server behind it."""
++import json, os, urllib.request
+ from aurora_contracts.adapters.base import Adapter, Op
+ 
++def outlet(sent):
++    """Where an approved mail goes. With AURORA_MAIL_URL set it is posted there (a stand-in for a mail
++    server); it is also kept in `sent`, which the screens count. Unset: the list only."""
++    def send(args):
++        url = os.environ.get("AURORA_MAIL_URL")
++        if url:
++            urllib.request.urlopen(urllib.request.Request(url, json.dumps(args).encode(),
++                                   {"Content-Type": "application/json"}), timeout=10).close()
++        sent.append(args)
++    return send
++
+ class Mail(Adapter):
+     component = "mail"
+     ops = (Op("send", "send", "mail", "Send this mail", ("to", "body")),)
+--- ../../../r026/w25b9/master/aurora_slice/web.py	2026-12-27 07:12:18.442221673 +0000
++++ aurora_slice/web.py	2026-12-27 11:11:06.091764796 +0000
+@@ -61,7 +61,7 @@
+ 
+ # The signed-in page renews its token; a refused renewal goes back to the sign-in page.
+ RENEW = (b"<script>setInterval(()=>fetch('/signin/renew',{method:'POST',headers:{'Content-Type':'application/json'},"
+-         b"body:'{}'}).then(r=>{if(r.status===401)location.replace('/')}),120000)</script>")
++         b"body:'{}'}).then(r=>{if(r.status===401)location.replace('/')}).catch(()=>{}),120000)</script>")
+ 
+ SIGNIN = b"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in to AURORA</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1">""" + brand.style() + b"""
+--- ../../../r026/w25b9/master/deploy/compose.yaml	2026-12-27 07:12:18.444886190 +0000
++++ deploy/compose.yaml	2026-12-27 11:00:50.352693478 +0000
+@@ -122,6 +122,8 @@
+     environment:
+       <<: *pyenv
+       AURORA_BUZZ: live
++      # Where an approved mail is posted (a stand-in mail server). Empty: mail stays in a list.
++      AURORA_MAIL_URL: ${AURORA_MAIL_URL:-}
+       # First-run setup: the code the installer types, and the service client that creates people.
+       AURORA_SETUP_CODE: ${AURORA_SETUP_CODE:-}
+       AURORA_SETUP_SECRET: ${AURORA_SETUP_SECRET:-}
+@@ -132,6 +134,7 @@
+       LIVEKIT_KEYS: "aurora: ${LIVEKIT_SECRET:?run deploy/up.sh}"
+       AURORA_MODEL_URL: http://model:11434
+       AURORA_MODEL: ${AURORA_MODEL:-stand-in}
++    extra_hosts: ["host.docker.internal:host-gateway"]
+     depends_on:
+       contracts: {condition: service_healthy}
+       model: {condition: service_healthy}
+--- ../../../r026/w25b9/master/deploy/staging/slice_service.py	2026-12-27 08:07:44.523539828 +0000
++++ deploy/staging/slice_service.py	2026-12-27 11:00:50.372794826 +0000
+@@ -8,7 +8,7 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, team, verify, web, workspace
++from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, outage, server, settings_api, team, verify, web, workspace
+ import keycloak, keycloak_setup
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+@@ -32,6 +32,13 @@
+     mocks.MOCKED = tuple(m for m in mocks.MOCKED
+                          if not m.startswith("Keycloak") and not (LIVE and m.startswith("Buzz")))
+     top = workspace.Workspace(DATA)
++    watch = outage.Watch({name: outage.http_probe(url) for name, url in {
++        "buzz": os.environ.get("AURORA_BUZZ_HEALTH_URL", "http://buzz:8080/_readiness"),
++        "livekit": os.environ.get("AURORA_LIVEKIT_URL", "http://livekit:7880") + "/",
++        # the model service itself, never what is behind it: any answer, a 404 too, means it is there
++        "model": os.environ.get("AURORA_MODEL_URL", "") + "/alive",
++        "keycloak": keycloak.ISSUER + "/.well-known/openid-configuration"}.items()
++        if LIVE or name != "buzz"}).start()
+     model.chosen = lambda: settings_api.stored(top.settings, settings_api.MODEL)
+     boards, asked_setup = desktops.Desktops(DATA, lambda d, s, f: load(d, s, f, top)), set()
+     for d in boards.saved():          # a restart finds every desktop that ever held something
+@@ -261,7 +268,8 @@
+                 return self._json(503, {"error": str(e)})
+             with lock:
+                 if u.path == "/board":
+-                    return self._json(200, board.board(app, who[1], int(q.get("after", ["-1"])[0]), who[0]))
++                    shown = board.board(app, who[1], int(q.get("after", ["-1"])[0]), who[0])
++                    return self._json(200, dict(shown, outages=watch.down()))
+                 job = next(reversed(app.jobs.values()), None)
+                 after = int(q.get("after", ["-1"])[0])
+                 self._json(200, {

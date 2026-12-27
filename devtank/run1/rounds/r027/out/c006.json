@@ -1,0 +1,62 @@
+{
+ "cell": "c006",
+ "round": 27,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Make honesty one fail-closed rule: paint only nodes an AURORA renderer marked from a server read, never a list of screens to clean.",
+   "from": "E0128"
+  },
+  {
+   "line": "Judge a right by what the screen offers and what the door does; before hiding anything, find every input a person types into and keep it working.",
+   "from": "E0135"
+  },
+  {
+   "line": "Offer a control only if code reads its effect; prove a screen is live by changing service data and by blocking the read.",
+   "from": "E0129"
+  },
+  {
+   "line": "Plant each break on the live code and require red for the named reason; keep rule names in the plant script equal to the check names.",
+   "from": "E0084"
+  },
+  {
+   "line": "Enter a served page as a person does, in every mode (Simple too), and read only what is painted.",
+   "from": "E0123"
+  },
+  {
+   "line": "A token is a cached copy of a right: after any change of a right, replay an issued token on every door, then after a restart.",
+   "from": "E0048"
+  }
+ ],
+ "read": [
+  "E0136",
+  "E0137",
+  "E0138",
+  "E0141",
+  "E0135",
+  "E0128",
+  "E0129",
+  "E0123"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Paint law: only what AURORA drew from a server read shows",
+   "statement": "A content surface paints only nodes marked data-live from a closed list (plus the real Ask input boxes), by one CSS rule; everything else says Not connected, so nothing invented can show, without a list of screens. On a fresh wizard-built live stack a walk of 47 apps and the panels passes 12 of 12 (0 mockup sample hits in 355 painted strings; home widgets, Work, Ask, and Settings follow service changes; blocked reads leave no number or row), while E0136 fails 8 of 11 with 282 hits on 35 surfaces on the no-Docker harness; E0136's 259 live checks still pass, 858 tests pass with 10 skipped, and 5 of 5 planted breaks go red. Predicts: a new mockup screen with no renderer says Not connected; breaks if a renderer copies mockup data into a data-live node, or in the chrome (top bar, dock, side list, desktop menu, wizard), which the rule does not cover.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r027/wc0de/live_truth.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r027/wc0de; no Docker (2 min): sh local.sh $PWD/master 19501 (0 failed), sh local_base.sh $PWD/base 19502 (8 failed); python3 -B plants.py (first 3 within 590 s), python3 -B plants.py 2 (last 3). Live: T=$(mktemp -d); cp -r master $T/m; cd $T/m; export SHOTS=$T/shots; sh deploy/g5_all.sh r27ref wizard; sh deploy/g5_all.sh r27ref truth; sh deploy/g5_all.sh r27ref down (about 5 min at low load). Regression: fresh copy, stages wizard, restart, work, arabic (about 14 min; arabic ends with down -v). Run truth straight after wizard: after work, the tests' own SolderCo messages are server data and trip the sample words."
+   },
+   "builds_on": [
+    "E0136",
+    "E0135",
+    "E0128"
+   ],
+   "challenges": [
+    "E0136"
+   ]
+  }
+ ],
+ "note": "Slot 4 done, no MASTER: merger applies bench/r027/wc0de/change.diff on E0136 (CHANGES.txt). Open: E0137 and E0138 not folded, Decide cards and toasts still show raw JSON, chrome not covered, Mac not run."
+}

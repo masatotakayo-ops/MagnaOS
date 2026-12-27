@@ -1,26 +1,18 @@
 [
  {
-  "line": "A merge onto the leading build reruns its own screen check on the seeded stack before submitting.",
+  "line": "Run the new check on the unchanged base too: the base is the planted break, and both must use the same final check.",
   "from": "E0120"
  },
  {
-  "line": "Outage test: empty every list the server filled, then search the whole page for claims read from emptiness (Nothing waits, All quiet).",
-  "from": "E0133"
+  "line": "Feed the served page bad replies (object, none, HTML) and read every toast it shows.",
+  "from": "E0138"
  },
  {
-  "line": "A killed container behind a forwarder hangs like a paused one; give every read a timeout and do not count kill as a fast refusal.",
-  "from": "E0127"
- },
- {
-  "line": "Plant in one browser tab by rewriting the served page, so all plants share one outage and name the rule that goes red.",
+  "line": "Walk every window, not the core nine, and look at screenshots before trusting a layout count: scaled thumbnails read as overlaps.",
   "from": "E0087"
  },
  {
-  "line": "A planted page that sends requests changes the shared stack; count jobs by their words, not by a total.",
-  "from": "E0081"
- },
- {
-  "line": "Wait for every changed value on a redraw, and for the first server read before opening windows.",
+  "line": "At high load split suites and stack runs; a stack that will not come up is reported as not run.",
   "from": "E0127"
  }
 ]

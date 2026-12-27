@@ -1,0 +1,5 @@
+python3 -B -m pytest -q -p no:cacheprovider, run in chunks (load 20 to 30):
+test_[a-k]*: 374 passed, 10 skipped, 1 failed (brand fix string, then corrected: test_brand 4 passed)
+test_l3 l3_budget locks meeting_hook: 20 passed; test_l3_themes: 6 passed
+test_outage test_[m-n]* test_[p-r]*: 124 passed; test_s*: 220 passed; test_[t-z]*: 120 passed
+Total 865 passed, 10 skipped.

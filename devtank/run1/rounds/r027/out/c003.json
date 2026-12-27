@@ -1,0 +1,27 @@
+{
+ "cell": "c003",
+ "round": 27,
+ "role": "EXP",
+ "genome": [
+  {"line": "Run the new check on the unchanged base too: the base is the planted break, and both must use the same final check.", "from": "E0120"},
+  {"line": "Feed the served page bad replies (object, none, HTML) and read every toast it shows.", "from": "E0138"},
+  {"line": "Walk every window, not the core nine, and look at screenshots before trusting a layout count: scaled thumbnails read as overlaps.", "from": "E0087"},
+  {"line": "At high load split suites and stack runs; a stack that will not come up is reported as not run.", "from": "E0127"}
+ ],
+ "read": ["E0136", "E0135"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "All windows fit at 360 px; Arabic content still mostly English",
+   "statement": "A walk of 47 apps on E0136 at 360x740 finds only 25 (English) and 27 (Arabic) clean of cut, overflowing, or overlapping words; with one change to three files, 46 of 46 windows that exist are clean in both languages at 360x740 (live seeded stack) and at 1280x800 (test server; the base was already 45 or 46 there), and 5 of 5 bad service replies show an Arabic toast instead of [object Object], undefined, raw JSON, or nothing. Slot 4 is NOT closed: about 3,450 text runs per size in Arabic mode are still Latin letters, names and data included, because the mockup's window content is about 2,300 untranslated strings.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r027/w3e12/live_narrow.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r027/w3e12; live: sh live.sh r27ref narrow (stack up about 270 s, total about 400 s, ends with down -v). No Docker: LT=560 python3 -B local.py tree $PWD/walk.js $PWD/w.json all narrow && python3 sum.py w.json; same with base (25 and 27 clean); toasts: python3 -B local.py tree $PWD/toast.js (0 failed) and local.py base (3 FAIL, then stops on the HTML reply)."
+   },
+   "builds_on": ["E0136", "E0135"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply bench/r027/w3e12/change.diff. Arabic content not done (about 2,300 strings, todo.json): translate after slot 4 removes invented data. Live wide not run (load 28)."
+}

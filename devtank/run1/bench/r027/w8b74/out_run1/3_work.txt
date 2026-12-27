@@ -1,0 +1,72 @@
+--- Ask, Work, Decide, Ledger
+PASS  an admin sees the group set-up in Decide  (["Set up the group Plant leads in Buzz with 5 members"])
+PASS  the admin yes empties Decide, no errors on that page
+PASS  empty stack: the three screens hold no sample data
+PASS  Ask by command bar makes a queued job with one hold  (["queued",1])
+PASS  after 45 s a queued job is shown waiting, not Done  (waiting 1 job on this desktop Ledger Waiting on you 1 J1 Waiting on you Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads Waits for a)
+PASS  after 45 s the Decide count is the server count, no sample decision added  (1)
+PASS  plant caught: sample spend screen left in place
+PASS  plant caught: Decide not loaded from the server
+PASS  plant caught: a queued job painted Done
+PASS  plant caught: the mockup sample decision let in
+PASS  after a reload Decide shows the hold the server holds  (D2)
+PASS  approving the start brings the send to Decide  (["Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested."])
+PASS  approving the send ends the job: server done, screen Done  (done done)
+PASS  a question is a job in Work with the marked words and the model answer  (STAND-IN: no model ran. Prompt 8bfc1ea8389e received. Asked for stand-in.)
+PASS  Ledger shows the server entries, head, spend, and the marked job  (36 36 237972366cec5760 36)
+PASS  the three screens hold no sample data after use
+PASS  no em dash or copy slash on the three screens
+PASS  no page errors or console errors
+PASS  no request to an outside host
+screens_check: 0 failed
+## screens checked at 204 s
+--- People, Groups, Agents, Meetings
+PASS  Groups is the live screen, with no mockup people or messages  (Groups Plant leads Plant leads Private stream in Buzz Checker Agent Yield Analyst Agent Lena Person Moe Person Omar Pers)
+PASS  a group made in the interface waits: nothing in Buzz yet  ([])
+PASS  after the yes, the relay holds it as a private stream  ([["d","1fc1034a-d078-5d47-a63c-1fa86b8a018b"],["name","Line two"],["private"],["restricted"],["closed"],["t","stream"],["P","d6238c9fdd2c5b802387877743f9eddbc7f0addc0ad6581eef21afea4cc3c3fa"],["created_at","1798369213"],["join_role","member"]])
+PASS  the screen shows the group from Buzz with its agent  (Groups Line two Plant leads Line two Private stream in Buzz Yield Analyst Agent Lena Person Omar Person Add Checker Add Aurora Ask No messages yet. Send New group A private stream in Buzz. An owner or)
+PASS  a typed message is in Buzz and shows verified
+PASS  the agent post waits in Decide, nothing signed by the agent in Buzz  (Yield Analyst asks to post in Line two)
+PASS  a Member who did not ask: the post is listed, no approve control, the API refuses  (0 [409,{"error":"this person may not approve it"}])
+PASS  after the yes, exactly the approved bytes are in Buzz, signed by the agent key  ([["5f48be2861aaf951493be3d69cdb8c72114d2177bc962ff9d201489c65dfe751","STAND-IN: no model ran. Prompt d5c74342c8eb received. Asked for stand-in.","b36112b234483d556c421c1dc27309757b10b26919e332a70e598c)
+PASS  the agent post shows in the group screen with a verified signature  (Yield Analyst Agent 11:00 UTC
+
+STAND-IN: no model ran. Prompt d5c74342c8eb received. Asked for stand-in.
+
+Signature verified Key 5f48be2861aaf951)
+PASS  the desktop Ledger has the post, and every signature verifies  (message.post:yield-analyst admin.action:yield-analyst decision.done:omar policy.block:moe)
+PASS  People lists the members Buzz has  (People Members of the Buzz groups you can see on this desktop. Omar (you) Line two, Plant leads Lena Line two, Plant leads Moe Plant leads)
+PASS  Agents lists the agent with its Buzz groups  (Agents Agents and the Buzz groups they are members of. Yield Analyst Line two, Plant leads Checker Plant leads Aurora Ask In no group you can see)
+PASS  a member of the group sees it and its messages
+PASS  a Member cannot make a group: the server refuses  ([409,{"error":"role Member may not access"}])
+PASS  a plant member outside the group sees neither it nor its messages  (["Plant leads"])
+PASS  a person on another desktop is refused  (403)
+PASS  a meeting started in the interface is a running LiveKit room  (plant-standup-zq7 Running
+
+In the room now: nobody
+
+Invite Yield Analyst)
+PASS  invited, not yet joined: the screen says waiting, not joined
+PASS  the agent is shown in the room while it is connected
+PASS  the join shows in the meeting screen with its Ledger entry  (plant-standup-zq7 Running In the room now: Yield Analyst Yield Analyst joined 11:01 UTC, Ledger entry 128)
+PASS  the runner made a real media join  (plant-standup-zq7 ["connected",["pb1","pong","refreshToken","offer","trickle","update","pong","connectionQuality"]])
+PASS  that entry number is a signed meeting.join in the desktop Ledger  (128)
+PASS  and the Ledger screen shows it
+PASS  GET /team blocked: unavailable, no group, no message  (Groups The service cannot be reached.)
+PASS  GET /meetings blocked: unavailable, no room
+ Container r27c1-buzz-1 Stopping 
+ Container r27c1-buzz-1 Stopped 
+PASS  Buzz stopped: the group screen says unavailable and keeps nothing  (Groups The service cannot be reached.)
+ Container r27c1-redis-1 Waiting 
+ Container r27c1-postgres-1 Waiting 
+ Container r27c1-postgres-1 Healthy 
+ Container r27c1-redis-1 Healthy 
+ Container r27c1-buzz-1 Starting 
+ Container r27c1-buzz-1 Started 
+PASS  Buzz back: the messages return
+PASS  no em dash or copy slash on the four screens
+PASS  no request to an outside host
+PASS  no page errors  (Failed to load resource: net::ERR_FAILED http://127.0.0.1:46873/team?group=line-two&desktop=plant | Failed to load resource: net::ERR_FAILED http://127.0.0.1:46873/meetings?desktop=plant)
+team_check: 0 failed
+## team checked at 344 s
+g5_all work: exit 0

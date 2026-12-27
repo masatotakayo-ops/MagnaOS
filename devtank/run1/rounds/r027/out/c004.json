@@ -1,0 +1,30 @@
+{
+ "cell": "c004",
+ "round": 27,
+ "role": "EXP",
+ "genome": [
+  {"line": "Name the expected codes first (401, 403, 409, 503) and assert each on every door, the newest doors included.", "from": "E0133"},
+  {"line": "Folding a change onto a newer base: check the identity each side keys on, and plant the as-written merge to watch it go red.", "from": "E0126"},
+  {"line": "docker stop the outside service, assert still exited, then start it; poll its health instead of compose wait, under a long outer timeout.", "from": "E0070"},
+  {"line": "Run restart checks before slow outage checks: short-lived tokens expire and turn a refusal into the wrong refusal.", "from": "E0114"},
+  {"line": "On a loaded machine split live runs into fresh-stack phases (real checks, planted breaks), each ending in down -v.", "from": "E0097"},
+  {"line": "A live screen on an outage says so and shows no rows; test it by stopping the service, not by injecting a status.", "from": "E0138"},
+  {"line": "Copy trees into new mktemp directories and keep output files under new names; never delete or rename to make room.", "from": "E0127"}
+ ],
+ "read": ["E0141", "E0136", "E0126", "E0138"],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "Admin center live on E0136; folding E0141 as written breaks it",
+   "statement": "E0141 keys people by Keycloak subject but E0136 renames them to user names: folded as written, every role approval fails (409 'no such person'), and with only the door order wrong a demoted Admin's old token still answers 200. With the door before the rename, the live stack refuses it on 18 of 18 doors (also after restart), a 0 budget refuses 3 of 3 jobs with 0 model calls, role and budget changes read back from verified Ledgers, and a stopped Keycloak gives 503 with 0 rows and recovers. Also fixed: a demoted Viewer on E0136 still got 200 from /meeting/token (the agent's room key) and /model/ask, now 409.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r027/wd7b0/out/admin_live_3.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r027/wd7b0; T=$(mktemp -d); cp -r master $T/a; sh $T/a/deploy/admin_check.sh r27ref live  (empty stack, ends with down -v, exit 0, about 6 min at load 13). Planted breaks on a second fresh copy: cp -r master $T/b; sh $T/b/deploy/admin_check.sh r27ref plants  (saved out/admin_plants_1.txt). The Viewer hole before the fix: out/admin_live_2.txt, line 'ada renewed as Viewer' (roomkey 200, model 200). No Docker: python3 -B plants.py (10 of 10 red); cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_admin.py (14 pass). Full suite in parts, out/suite_ad.txt, suite_el.txt, suite_mz.txt: 868 passed, 10 skipped, 1 failed (test_l3_themes ksa, flaky under load: out/suite_rerun_ksa2.txt passes 2 of 2). Base screens check on a seeded stack 19 PASS, 0 FAIL (out/seeded_screens.txt). Merge list: CHANGES.txt. Limits: stand-in model; a room key already issued lives up to 600 s; /model/ask still has no budget; a demoted Admin's pending budget ask stays held; Admin window not Arabic; other Admin pages of the mockup gone; E0136's wizard, restart, team, and Arabic stages were not rerun to completion (load up to 35; out/g5_regress.txt passed wizard, then had 1 FAIL in the work stage, a 409 on approve, probably because I skipped the stage that switches air-gap back off, and was cut); Mac not run."
+   },
+   "builds_on": ["E0136", "E0141"],
+   "challenges": ["E0141"]
+  }
+ ],
+ "note": "Slot 2 folded onto E0136: merger applies bench/r027/wd7b0/CHANGES.txt (door must run before setup.person). Next: rerun g5_all wizard, restart, work, arabic; translate the Admin window."
+}

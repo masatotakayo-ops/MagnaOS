@@ -1,0 +1,10 @@
+{
+ "traced": 41,
+ "fired": 40,
+ "not_fired": [
+  [
+   "job",
+   "A kill between two writes"
+  ]
+ ]
+}

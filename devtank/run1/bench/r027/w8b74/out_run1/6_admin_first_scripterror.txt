@@ -1,0 +1,21 @@
+--- Admin center: roles, budgets, old tokens
+PASS  Member: admin, role, budget, and setting doors refused  (team 200, meetings 200, inbox 200, calendar 200, files 200, group 409, room 409, save 200, book 200, state 200, admin 403, ask 200, budget 409, setting 409, role 409, everywhere 200)
+PASS  Member: no Admin center button is offered
+PASS  Admin window lists the 5 wizard people; the Owner is offered no change of himself  (lena=Member+ moe=Member+ omar=Owner pete=Member+ vic=Viewer+)
+FAIL  the run finished  (Error: page.waitForFunction: ReferenceError: DESK is not defined     at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:46)     at predicate (eval at evaluate (:311:30), <anonymous>:7:27)     at next (eval at evaluate (:311:30), <anonymous>:29:33))
+FAIL  no page errors or console errors  (ReferenceError: DESK is not defined)
+PASS  no outside requests
+fold: checks failed: 2
+## admin checks at 33 s
+FAIL  the run finished  (Error: ENOENT: no such file or directory, open '/home/user/MagnaOS/devtank/run1/bench/r027/w8b74/run/m/../../shots/old_token')
+PASS  no page errors or console errors
+PASS  no outside requests
+again: checks failed: 1
+## old token after a slice restart at 54 s
+FAIL  door plant did not go red
+  [plant] FAIL  the run finished  (Error: ENOENT: no such file or directory, open '/home/user/MagnaOS/devtank/run1/bench/r027/w8b74/run/m/../../shots/old_token')
+  [plant] PASS  no page errors or console errors
+  [plant] PASS  no outside requests
+  [plant] again: checks failed: 1
+## door check restored at 120 s
+g5_all admin: exit 1

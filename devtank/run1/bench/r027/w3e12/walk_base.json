@@ -1,0 +1,1003 @@
+{
+ "res": {
+  "narrow en ask": {
+   "bad": {},
+   "latin": 34,
+   "words": 58
+  },
+  "narrow en store": {
+   "bad": {},
+   "latin": 191,
+   "words": 84
+  },
+  "narrow en settings": {
+   "bad": {},
+   "latin": 607,
+   "words": 95
+  },
+  "narrow en work": {
+   "bad": {},
+   "latin": 28,
+   "words": 19
+  },
+  "narrow en decide": {
+   "bad": {},
+   "latin": 4,
+   "words": 13
+  },
+  "narrow en agents": {
+   "bad": {},
+   "latin": 3,
+   "words": 7
+  },
+  "narrow en evolve": {
+   "bad": {},
+   "latin": 63,
+   "words": 97
+  },
+  "narrow en widgets": {
+   "bad": {},
+   "latin": 256,
+   "words": 44
+  },
+  "narrow en stage": {
+   "bad": {},
+   "latin": 59,
+   "words": 58
+  },
+  "narrow en wall": {
+   "bad": {
+    "outside": [
+     "Supplier +4 in span.xwtn>b"
+    ]
+   },
+   "latin": 707,
+   "words": 53
+  },
+  "narrow en flows": {
+   "bad": {
+    "overlap": [
+     "Scheduled x Show in div>h2.h1 and div.fl-top>button.btn.o.fl-teach"
+    ]
+   },
+   "latin": 100,
+   "words": 50
+  },
+  "narrow en aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2
+  },
+  "narrow en opcap": {
+   "bad": {
+    "outside": [
+     "only +25 in div.op-tr>span",
+     "Compare +13 in div.op-tr>span.op-fn",
+     "and +11 in div.op-tr>span.op-fn"
+    ]
+   },
+   "latin": 52,
+   "words": 70
+  },
+  "narrow en learn": {
+   "bad": {},
+   "latin": 20,
+   "words": 99
+  },
+  "narrow en projects": {
+   "bad": {},
+   "latin": 105,
+   "words": 68
+  },
+  "narrow en files": {
+   "bad": {
+    "outside": [
+     "line3-analytics +32 in nav.pj-crumb>span.pj-cc",
+     "line3-analytics +53 in nav.pj-crumb>span.pj-cc",
+     "Upload +3 in span.pj-ftb>button.pj-b",
+     "New +76 in span.pj-ftb>button.pj-b",
+     "folder +114 in span.pj-ftb>button.pj-b",
+     "Pick +55 in div.pj-pe>span",
+     "a +65 in div.pj-pe>span",
+     "file +88 in div.pj-pe>span",
+     "to +103 in div.pj-pe>span",
+     "see +129 in div.pj-pe>span",
+     "it +140 in div.pj-pe>span",
+     "here. +174 in div.pj-pe>span"
+    ]
+   },
+   "latin": 49,
+   "words": 16
+  },
+  "narrow en sovconn": {
+   "bad": {},
+   "latin": 16,
+   "words": 80
+  },
+  "narrow en engines": {
+   "bad": {
+    "outside": [
+     "Engines +39 in div>h2.h1",
+     "accounts +52 in div>h2.h1",
+     "engines. +11 in div>p.sub",
+     "subscriptions +43 in div>p.sub",
+     "seventh +8 in div>p.sub",
+     "AURORA +13 in div>p.sub",
+     "Fabline +3 in div>p.sub",
+     "workspace. +32 in div>p.sub"
+    ]
+   },
+   "latin": 74,
+   "words": 39
+  },
+  "narrow en passwords": {
+   "bad": {
+    "outside": [
+     "admin@fabline.local +59 in span.sy-nm>b",
+     "Agent +32 in span.sy-chips>span.sy-chip"
+    ]
+   },
+   "latin": 89,
+   "words": 80
+  },
+  "narrow en updates": {
+   "bad": {},
+   "latin": 27,
+   "words": 61
+  },
+  "narrow en backups": {
+   "bad": {
+    "outside": [
+     "Scheduled +8 in div.sy-leg>span",
+     "Manual +4 in div.sy-leg>span"
+    ]
+   },
+   "latin": 56,
+   "words": 80
+  },
+  "narrow en channels": {
+   "bad": {
+    "outside": [
+     "Push +31 in span.sy-nm>b",
+     "Installed +48 in span.sy-nm>small",
+     "app +21 in span.sy-nm>small",
+     "on +14 in span.sy-nm>small",
+     "this +21 in span.sy-nm>small",
+     "laptop +35 in span.sy-nm>small",
+     "Connected +84 in div.sy-chm>span",
+     "Telegram +58 in span.sy-nm>b",
+     "Bot +19 in span.sy-nm>small",
+     "in +10 in span.sy-nm>small",
+     "a +7 in span.sy-nm>small",
+     "chat +25 in span.sy-nm>small",
+     "Not +29 in div.sy-chm>span",
+     "connected +93 in div.sy-chm>span",
+     "Slack +34 in span.sy-nm>b",
+     "#plant-ops +48 in span.sy-nm>small",
+     "#plant-ops +21 in span.sy-nm>small",
+     "Discord +48 in span.sy-nm>b",
+     "A +8 in span.sy-nm>small",
+     "channel +45 in span.sy-nm>small",
+     "webhook +52 in span.sy-nm>small",
+     "Webhook +59 in span.sy-nm>b"
+    ],
+    "overlap": [
+     "Send x Connected in span.sy-upr>button.btn.o.sm and div.sy-chm>span"
+    ]
+   },
+   "latin": 42,
+   "words": 62
+  },
+  "narrow en devices": {
+   "bad": {
+    "overlap": [
+     "11:37 x The in div.ph-status>span.mono and div.sy-ht>p.sub",
+     "desktop x Good in div.sy-ht>p.sub and div>b",
+     "need x an in div.ph-dh>b and div.sy-ht>p.sub",
+     "Low x on in div.ph-card>span.ph-risk and div.sy-ht>p.sub",
+     "Lower x laptop, in div.ph-card>b and div.sy-ht>p.sub",
+     "°C x tablet, in div.ph-card>b and div.sy-ht>p.sub",
+     "Brings x and in div.ph-card>span and div.sy-ht>p.sub",
+     "and x minutes. in div.sy-ht>p.sub and div.ph-card>span",
+     "and x Now in div.sy-ht>p.sub and div.ph-now>div.ph-sh",
+     "This x Supplier in div.sy-dcm>span.pill.b and div>b",
+     "device x risk in div.sy-dcm>span.pill.b and div>b",
+     "device x check in div.sy-dcm>span.pill.b and div>b",
+     "Plant x Supplier in span.sy-nm>small and div>b",
+     "office x Supplier in span.sy-nm>small and div>span"
+    ]
+   },
+   "latin": 47,
+   "words": 92
+  },
+  "narrow en people": {
+   "bad": {},
+   "latin": 3,
+   "words": 7
+  },
+  "narrow en groups": {
+   "bad": {},
+   "latin": 22,
+   "words": 10
+  },
+  "narrow en huddles": {
+   "bad": {},
+   "latin": 22,
+   "words": 10
+  },
+  "narrow en artifacts": {
+   "bad": {},
+   "latin": 161,
+   "words": 49
+  },
+  "narrow en identity": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +21 in header.adc-hd>button.btn.o.sm",
+     "browser +27 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "Open x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "admin.fabline.example x Web in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ]
+   },
+   "latin": 272,
+   "words": 52
+  },
+  "narrow en integrations": {
+   "bad": {},
+   "latin": 79,
+   "words": 82
+  },
+  "narrow en orgchart": {
+   "bad": {
+    "outside": [
+     "Admin +15 in div.sy-nm.adc-ht>b",
+     "center +15 in div.sy-nm.adc-ht>b",
+     "Fabline +11 in div.sy-nm.adc-ht>small",
+     "workspace +33 in div.sy-nm.adc-ht>small",
+     "Company +29 in header.adc-hd>span.adc-mode.c",
+     "Web +8 in span.adc-web>span.lbl",
+     "console +54 in span.adc-web>span.lbl",
+     "Open +17 in header.adc-hd>button.btn.o.sm",
+     "browser +23 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "Open x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ]
+   },
+   "latin": 272,
+   "words": 57
+  },
+  "narrow en admin": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +21 in header.adc-hd>button.btn.o.sm",
+     "browser +27 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "Open x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "admin.fabline.example x Web in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ]
+   },
+   "latin": 272,
+   "words": 47
+  },
+  "narrow en compliance": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +21 in header.adc-hd>button.btn.o.sm",
+     "browser +27 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "Open x console in header.adc-hd>button.btn.o.sm and span.adc-web>span.lbl",
+     "admin.fabline.example x Web in span.adc-web>span.mono and span.adc-web>span.lbl",
+     "admin.fabline.example x console in span.adc-web>span.mono and span.adc-web>span.lbl"
+    ]
+   },
+   "latin": 272,
+   "words": 49
+  },
+  "narrow en inbox": {
+   "bad": {
+    "overlap": [
+     "Line x 08:52 in span>span.lbl and div.uc-from>span.mono.lbl.uc-at"
+    ]
+   },
+   "latin": 103,
+   "words": 147
+  },
+  "narrow en meetings": {
+   "bad": {},
+   "latin": 22,
+   "words": 10
+  },
+  "narrow en calendar": {
+   "bad": {
+    "outside": [
+     "Calendar +38 in div.uc-lt>h2",
+     "to +3 in div.uc-lt>span.mono.lbl",
+     "25, +32 in div.uc-lt>span.mono.lbl",
+     "2026 +68 in div.uc-lt>span.mono.lbl",
+     "meeting +6 in div.uc-ctb>button.uc-b",
+     "time +3 in div.uc-ctb>button.uc-b.pri"
+    ],
+    "overlap": [
+     "Calendar x Dec in div.uc-lt>h2 and div.uc-lt>span.mono.lbl",
+     "New x 25, in div.uc-ctb>button.uc-b and div.uc-lt>span.mono.lbl",
+     "New x 2026 in div.uc-ctb>button.uc-b and div.uc-lt>span.mono.lbl",
+     "meeting x 2026 in div.uc-ctb>button.uc-b and div.uc-lt>span.mono.lbl"
+    ]
+   },
+   "latin": 58,
+   "words": 74
+  },
+  "narrow en voice": {
+   "bad": {},
+   "latin": 25,
+   "words": 75
+  },
+  "narrow en deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 99
+  },
+  "narrow en setup": {
+   "bad": {
+    "outside": [
+     "Resume +40 in div.wz2-ft>button.wz2-later",
+     "later +18 in div.wz2-ft>button.wz2-later",
+     "Start +72 in div.wz2-ft>button.btn.wz2-go"
+    ]
+   },
+   "latin": 41,
+   "words": 80
+  },
+  "narrow en vscode": {
+   "bad": {
+    "outside": [
+     "src +12 in div.wt-crumb.mono>span",
+     "profile_model.py +62 in div.wt-crumb.mono>span.wt-cl",
+     "Problems +53 in div.wt-bpt>button",
+     "Output +38 in div.wt-bpt>button",
+     "Terminal +49 in div.wt-bpt>button",
+     "Ports +29 in div.wt-bpt>button",
+     "fix/zone5-profile +43 in button>span.mono",
+     "sync +8 in footer.wt-stat>span",
+     "0 +3 in span>span.mono",
+     "line3-analytics +57 in span.wt-cont>span.mono"
+    ],
+    "broken": [
+     "Connected in div.wt-tl>div.wt-o.o-dim",
+     "container in div.wt-tl>div.wt-o.o-dim"
+    ],
+    "overlap": [
+     "Ports x Output in div.wt-bpt>button and div.wt-bpt>button",
+     "Ports x Terminal in div.wt-bpt>button and div.wt-bpt>button",
+     "Output x 1 in div.wt-bpt>button and div.wt-bpt>button",
+     "Terminal x 1 in div.wt-bpt>button and div.wt-bpt>button"
+    ]
+   },
+   "latin": 69,
+   "words": 82
+  },
+  "narrow en terminal": {
+   "bad": {
+    "outside": [
+     "mei@line3-analytics +10 in span.wt-tab1>span.mono",
+     "mei@line3-analytics +3 in span.wt-tab1>span.mono",
+     "Running +15 in div.wt-tah>span.pill.g"
+    ],
+    "overlap": [
+     "Running x cores, in div.wt-tah>span.pill.g and div.wt-tah>span.lbl.mono"
+    ]
+   },
+   "latin": 10,
+   "words": 58
+  },
+  "narrow en mcp": {
+   "bad": {
+    "outside": [
+     "git +16 in span.wt-mn>b",
+     "stdio +19 in div.wt-mr>span.pill",
+     "filesystem +65 in span.wt-mn>b",
+     "mes-read +32 in span.wt-mn>b",
+     "mes-read +28 in span.wt-mn>b",
+     "http +13 in div.wt-mr>span.pill",
+     "postgres +55 in span.wt-mn>b",
+     "stdio +19 in div.wt-mr.off>span.pill"
+    ],
+    "overlap": [
+     "filesystem x stdio in span.wt-mn>b and div.wt-mr>span.pill",
+     "filesystem x 11 in span.wt-mn>b and div.wt-mr>span.mono.wt-mt",
+     "http x mes-read in div.wt-mr>span.pill and span.wt-mn>b"
+    ]
+   },
+   "latin": 56,
+   "words": 72
+  },
+  "narrow en convos": {
+   "bad": {
+    "outside": [
+     "CC +33 in div.wt-cvh>span.wt-eav",
+     "Why +41 in div.wt-cvht>b",
+     "did +30 in div.wt-cvht>b",
+     "Line +38 in div.wt-cvht>b",
+     "3 +17 in div.wt-cvht>b",
+     "yield +43 in div.wt-cvht>b",
+     "drop +41 in div.wt-cvht>b",
+     "overnight? +85 in div.wt-cvht>b",
+     "Claude +48 in div.wt-cvht>span.lbl",
+     "Code +38 in div.wt-cvht>span.lbl",
+     "in +18 in div.wt-cvht>span.lbl",
+     "line3-analytics +51 in div.wt-cvht>span.lbl",
+     "line3-analytics +73 in div.wt-cvht>span.lbl",
+     ", +76 in div.wt-cvht>span.lbl",
+     "Today +44 in div.wt-cvht>span.lbl",
+     "08:31 +44 in div.wt-cvht>span.lbl",
+     "Markdown +57 in div.wt-cvx>button.btn.o.wt-sm",
+     "PDF +69 in div.wt-cvx>button.btn.o.wt-sm",
+     "Continue +115 in div.wt-cvx>button.btn.wt-sm",
+     "Restored +84 in section.wt-cvd>div.pill.g.wt-rpill",
+     "after +112 in section.wt-cvd>div.pill.g.wt-rpill",
+     "restart +150 in section.wt-cvd>div.pill.g.wt-rpill"
+    ]
+   },
+   "latin": 60,
+   "words": 132
+  },
+  "narrow en ledger": {
+   "bad": {},
+   "latin": 22,
+   "words": 61
+  },
+  "narrow en airgap": {
+   "bad": {},
+   "latin": 44,
+   "words": 85
+  },
+  "narrow en admincenter": {
+   "missing": 1,
+   "bad": [],
+   "latin": 0
+  },
+  "narrow en sxapp": {
+   "bad": {
+    "outside": [
+     "2fauth.cell.tail3f2a.ts.net +11 in div.sx-abar>span.mono"
+    ]
+   },
+   "latin": 5,
+   "words": 11
+  },
+  "narrow en sxgate": {
+   "bad": {},
+   "latin": 58,
+   "words": 79
+  },
+  "narrow ar ask": {
+   "bad": {},
+   "latin": 4,
+   "words": 56
+  },
+  "narrow ar store": {
+   "bad": {},
+   "latin": 190,
+   "words": 85
+  },
+  "narrow ar settings": {
+   "bad": {},
+   "latin": 596,
+   "words": 95
+  },
+  "narrow ar work": {
+   "bad": {},
+   "latin": 1,
+   "words": 20
+  },
+  "narrow ar decide": {
+   "bad": {},
+   "latin": 1,
+   "words": 12
+  },
+  "narrow ar agents": {
+   "bad": {},
+   "latin": 1,
+   "words": 7
+  },
+  "narrow ar evolve": {
+   "bad": {},
+   "latin": 44,
+   "words": 108
+  },
+  "narrow ar widgets": {
+   "bad": {},
+   "latin": 238,
+   "words": 53
+  },
+  "narrow ar stage": {
+   "bad": {},
+   "latin": 24,
+   "words": 58
+  },
+  "narrow ar wall": {
+   "bad": {
+    "outside": [
+     "Supplier +4 in span.xwtn>b"
+    ]
+   },
+   "latin": 671,
+   "words": 54
+  },
+  "narrow ar flows": {
+   "bad": {},
+   "latin": 80,
+   "words": 51
+  },
+  "narrow ar aurora": {
+   "bad": {},
+   "latin": 1,
+   "words": 2
+  },
+  "narrow ar opcap": {
+   "bad": {
+    "outside": [
+     "only +25 in div.op-tr>span",
+     "Compare +13 in div.op-tr>span.op-fn",
+     "lines +13 in div.op-tr>span.op-fn",
+     "shifts +13 in div.op-tr>span.op-fn"
+    ],
+    "overlap": [
+     "Its x only in div.op-tr>span and div.op-tr>span",
+     "only x API in div.op-tr>span and div.op-tr>span"
+    ]
+   },
+   "latin": 51,
+   "words": 73
+  },
+  "narrow ar learn": {
+   "bad": {},
+   "latin": 20,
+   "words": 100
+  },
+  "narrow ar projects": {
+   "bad": {},
+   "latin": 78,
+   "words": 71
+  },
+  "narrow ar files": {
+   "bad": {
+    "outside": [
+     "line3-analytics +32 in nav.pj-crumb>span.pj-cc",
+     "line3-analytics +53 in nav.pj-crumb>span.pj-cc",
+     "New +68 in span.pj-ftb>button.pj-b",
+     "folder +38 in span.pj-ftb>button.pj-b",
+     "Pick +127 in div.pj-pe>span",
+     "a +98 in div.pj-pe>span",
+     "file +87 in div.pj-pe>span",
+     "to +65 in div.pj-pe>span",
+     "see +50 in div.pj-pe>span",
+     "it +24 in div.pj-pe>span",
+     "here. +13 in div.pj-pe>span"
+    ]
+   },
+   "latin": 30,
+   "words": 15
+  },
+  "narrow ar sovconn": {
+   "bad": {},
+   "latin": 15,
+   "words": 82
+  },
+  "narrow ar engines": {
+   "bad": {
+    "outside": [
+     "Engines +43 in div>h2.h1",
+     "accounts +56 in div>h2.h1",
+     "engines. +15 in div>p.sub",
+     "subscriptions +47 in div>p.sub",
+     "seventh +12 in div>p.sub",
+     "model. +4 in div>p.sub",
+     "AURORA +17 in div>p.sub"
+    ]
+   },
+   "latin": 73,
+   "words": 31
+  },
+  "narrow ar passwords": {
+   "bad": {
+    "outside": [
+     "Gitea, +59 in span.sy-nm>b",
+     "admin@fabline.local +59 in span.sy-nm>b",
+     "Hermes +32 in span.sy-chips>span.sy-chip"
+    ]
+   },
+   "latin": 89,
+   "words": 81
+  },
+  "narrow ar updates": {
+   "bad": {},
+   "latin": 27,
+   "words": 62
+  },
+  "narrow ar backups": {
+   "bad": {},
+   "latin": 54,
+   "words": 81
+  },
+  "narrow ar channels": {
+   "bad": {
+    "outside": [
+     "Push +31 in span.sy-nm>b",
+     "Installed +48 in span.sy-nm>small",
+     "app +21 in span.sy-nm>small",
+     "on +14 in span.sy-nm>small",
+     "this +21 in span.sy-nm>small",
+     "laptop +35 in span.sy-nm>small",
+     "Connected +71 in div.sy-chm>span",
+     "Telegram +58 in span.sy-nm>b",
+     "Bot +19 in span.sy-nm>small",
+     "in +10 in span.sy-nm>small",
+     "a +7 in span.sy-nm>small",
+     "chat +25 in span.sy-nm>small",
+     "Not +29 in div.sy-chm>span",
+     "connected +93 in div.sy-chm>span",
+     "Slack +34 in span.sy-nm>b",
+     "#plant-ops +48 in span.sy-nm>small",
+     "#plant-ops +21 in span.sy-nm>small",
+     "Discord +48 in span.sy-nm>b",
+     "A +8 in span.sy-nm>small",
+     "channel +45 in span.sy-nm>small",
+     "webhook +52 in span.sy-nm>small",
+     "Webhook +59 in span.sy-nm>b"
+    ],
+    "overlap": [
+     "app x Connected in span.sy-nm>small and div.sy-chm>span",
+     "T x connected in div.sy-chm>span.sy-cico and div.sy-chm>span",
+     "Not x in in div.sy-chm>span and span.sy-nm>small",
+     "S x Connected in div.sy-chm>span.sy-cico and div.sy-chm>span",
+     "Connected x #plant-ops in div.sy-chm>span and span.sy-nm>small",
+     "A x Not in span.sy-nm>small and div.sy-chm>span",
+     "D x connected in div.sy-chm>span.sy-cico and div.sy-chm>span"
+    ]
+   },
+   "latin": 42,
+   "words": 63
+  },
+  "narrow ar devices": {
+   "bad": {
+    "overlap": [
+     "11:38 x The in div.ph-status>span.mono and div.sy-ht>p.sub",
+     "you x an in div.ph-dh>b and div.sy-ht>p.sub",
+     "risk x on in div.ph-card>span.ph-risk and div.sy-ht>p.sub",
+     "238 x laptop, in div.ph-card>b and div.sy-ht>p.sub",
+     "4 x and in div.ph-card>span and div.sy-ht>p.sub",
+     "and x الآن in div.sy-ht>p.sub and div.ph-now>div.ph-sh",
+     "seen x Push in div.sy-dcr>span.lbl and span.sy-push>span.lbl"
+    ]
+   },
+   "latin": 43,
+   "words": 93
+  },
+  "narrow ar people": {
+   "bad": {},
+   "latin": 1,
+   "words": 9
+  },
+  "narrow ar groups": {
+   "bad": {},
+   "latin": 1,
+   "words": 9
+  },
+  "narrow ar huddles": {
+   "bad": {},
+   "latin": 1,
+   "words": 9
+  },
+  "narrow ar artifacts": {
+   "bad": {},
+   "latin": 137,
+   "words": 49
+  },
+  "narrow ar identity": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +27 in header.adc-hd>button.btn.o.sm",
+     "browser +21 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "Company x console in header.adc-hd>span.adc-mode.c and span.adc-web>span.lbl"
+    ]
+   },
+   "latin": 262,
+   "words": 57
+  },
+  "narrow ar integrations": {
+   "bad": {},
+   "latin": 79,
+   "words": 83
+  },
+  "narrow ar orgchart": {
+   "bad": {
+    "outside": [
+     "Admin +15 in div.sy-nm.adc-ht>b",
+     "center +15 in div.sy-nm.adc-ht>b",
+     "Fabline +11 in div.sy-nm.adc-ht>small",
+     "workspace +33 in div.sy-nm.adc-ht>small",
+     "Company +29 in header.adc-hd>span.adc-mode.c",
+     "Web +8 in span.adc-web>span.lbl",
+     "console +54 in span.adc-web>span.lbl",
+     "Open +23 in header.adc-hd>button.btn.o.sm",
+     "browser +17 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c"
+    ]
+   },
+   "latin": 262,
+   "words": 57
+  },
+  "narrow ar admin": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +27 in header.adc-hd>button.btn.o.sm",
+     "browser +21 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "Company x console in header.adc-hd>span.adc-mode.c and span.adc-web>span.lbl"
+    ]
+   },
+   "latin": 262,
+   "words": 52
+  },
+  "narrow ar compliance": {
+   "bad": {
+    "outside": [
+     "Admin +23 in div.sy-nm.adc-ht>b",
+     "center +23 in div.sy-nm.adc-ht>b",
+     "Fabline +19 in div.sy-nm.adc-ht>small",
+     "workspace +41 in div.sy-nm.adc-ht>small",
+     "Company +33 in header.adc-hd>span.adc-mode.c",
+     "Web +14 in span.adc-web>span.lbl",
+     "console +59 in span.adc-web>span.lbl",
+     "Open +27 in header.adc-hd>button.btn.o.sm",
+     "browser +21 in header.adc-hd>button.btn.o.sm"
+    ],
+    "overlap": [
+     "center x Company in div.sy-nm.adc-ht>b and header.adc-hd>span.adc-mode.c",
+     "Company x console in header.adc-hd>span.adc-mode.c and span.adc-web>span.lbl"
+    ]
+   },
+   "latin": 262,
+   "words": 54
+  },
+  "narrow ar inbox": {
+   "bad": {
+    "outside": [
+     "Needs +5 in span.uc-src>span.pill.r",
+     "Arun +23 in span>b",
+     "Mehta +33 in span>b",
+     "Line +17 in span>span.lbl",
+     "manager, +46 in span>span.lbl",
+     "08:52 +34 in div.uc-from>span.mono.lbl.uc-at",
+     "Summary +23 in div.uc-sumh>b"
+    ],
+    "overlap": [
+     "Line x 08:52 in span>span.lbl and div.uc-from>span.mono.lbl.uc-at"
+    ]
+   },
+   "latin": 98,
+   "words": 146
+  },
+  "narrow ar meetings": {
+   "bad": {},
+   "latin": 1,
+   "words": 7
+  },
+  "narrow ar calendar": {
+   "bad": {
+    "outside": [
+     "التقويم +32 in div.uc-lt>h2",
+     "25, +30 in div.uc-lt>span.mono.lbl",
+     "2026 +66 in div.uc-lt>span.mono.lbl",
+     "New +5 in div.uc-ctb>button.uc-b",
+     "Find +2 in div.uc-ctb>button.uc-b.pri"
+    ],
+    "overlap": [
+     "التقويم x 21 in div.uc-lt>h2 and div.uc-lt>span.mono.lbl",
+     "التقويم x to in div.uc-lt>h2 and div.uc-lt>span.mono.lbl",
+     "التقويم x 25, in div.uc-lt>h2 and div.uc-lt>span.mono.lbl",
+     "review x Z in button.uc-ev.s-outlook>span.uc-evt and span.uc-evb>span.uc-bd"
+    ]
+   },
+   "latin": 37,
+   "words": 75
+  },
+  "narrow ar voice": {
+   "bad": {},
+   "latin": 25,
+   "words": 77
+  },
+  "narrow ar deskagent": {
+   "bad": {},
+   "latin": 40,
+   "words": 100
+  },
+  "narrow ar setup": {
+   "bad": {
+    "outside": [
+     "Resume +40 in div.wz2-ft>button.wz2-later",
+     "later +18 in div.wz2-ft>button.wz2-later",
+     "Start +72 in div.wz2-ft>button.btn.wz2-go"
+    ]
+   },
+   "latin": 40,
+   "words": 80
+  },
+  "narrow ar vscode": {
+   "bad": {
+    "outside": [
+     "src +12 in div.wt-crumb.mono>span",
+     "profile_model.py +62 in div.wt-crumb.mono>span.wt-cl",
+     "Problems +53 in div.wt-bpt>button",
+     "Output +38 in div.wt-bpt>button",
+     "Terminal +49 in div.wt-bpt>button",
+     "Ports +29 in div.wt-bpt>button",
+     "mei@line3-analytics +125 in label.wt-tin>span.mono.wt-pr",
+     ": +132 in label.wt-tin>span.mono.wt-pr",
+     "~ +140 in label.wt-tin>span.mono.wt-pr",
+     "$ +147 in label.wt-tin>span.mono.wt-pr",
+     "fix/zone5-profile +43 in button>span.mono",
+     "In +8 in footer.wt-stat>span",
+     "0 +3 in span>span.mono",
+     "line3-analytics +57 in span.wt-cont>span.mono"
+    ],
+    "broken": [
+     "Connected in div.wt-tl>div.wt-o.o-dim",
+     "container in div.wt-tl>div.wt-o.o-dim"
+    ],
+    "overlap": [
+     "profile_model.py x line3-analytics in div.wt-crumb.mono>span.wt-cl and aside.wt-side>div.wt-root.mono",
+     "Ports x Output in div.wt-bpt>button and div.wt-bpt>button",
+     "Ports x Terminal in div.wt-bpt>button and div.wt-bpt>button",
+     "Problems x Terminal in div.wt-bpt>button and div.wt-bpt>button",
+     "Output x 1 in div.wt-bpt>button and div.wt-bpt>button",
+     "Terminal x 1 in div.wt-bpt>button and div.wt-bpt>button"
+    ]
+   },
+   "latin": 69,
+   "words": 80
+  },
+  "narrow ar terminal": {
+   "bad": {
+    "outside": [
+     "mei@line3-analytics +10 in span.wt-tab1>span.mono",
+     "mei@line3-analytics +3 in span.wt-tab1>span.mono",
+     "التنفيذ +16 in div.wt-tah>span.pill.g"
+    ]
+   },
+   "latin": 9,
+   "words": 62
+  },
+  "narrow ar mcp": {
+   "bad": {
+    "outside": [
+     "git +16 in span.wt-mn>b",
+     "stdio +19 in div.wt-mr>span.pill",
+     "filesystem +65 in span.wt-mn>b",
+     "mes-read +32 in span.wt-mn>b",
+     "mes-read +28 in span.wt-mn>b",
+     "http +13 in div.wt-mr>span.pill",
+     "postgres +55 in span.wt-mn>b",
+     "stdio +19 in div.wt-mr.off>span.pill"
+    ],
+    "overlap": [
+     "stdio x tools in div.wt-mr>span.pill and div.wt-mr>span.mono.wt-mt",
+     "http x tools in div.wt-mr>span.pill and div.wt-mr>span.mono.wt-mt"
+    ]
+   },
+   "latin": 55,
+   "words": 73
+  },
+  "narrow ar convos": {
+   "bad": {
+    "outside": [
+     "CC +33 in div.wt-cvh>span.wt-eav",
+     "Why +33 in div.wt-cvht>b",
+     "did +22 in div.wt-cvht>b",
+     "Line +30 in div.wt-cvht>b",
+     "3 +9 in div.wt-cvht>b",
+     "yield +35 in div.wt-cvht>b",
+     "drop +33 in div.wt-cvht>b",
+     "overnight? +77 in div.wt-cvht>b",
+     "Claude +40 in div.wt-cvht>span.lbl",
+     "Code +30 in div.wt-cvht>span.lbl",
+     "in +10 in div.wt-cvht>span.lbl",
+     "line3-analytics +43 in div.wt-cvht>span.lbl",
+     "line3-analytics +65 in div.wt-cvht>span.lbl",
+     ", +68 in div.wt-cvht>span.lbl",
+     "Today +36 in div.wt-cvht>span.lbl",
+     "08:31 +36 in div.wt-cvht>span.lbl",
+     "Markdown +57 in div.wt-cvx>button.btn.o.wt-sm",
+     "PDF +69 in div.wt-cvx>button.btn.o.wt-sm",
+     "Continue +115 in div.wt-cvx>button.btn.wt-sm",
+     "Restored +150 in section.wt-cvd>div.pill.g.wt-rpill",
+     "after +99 in section.wt-cvd>div.pill.g.wt-rpill",
+     "restart +71 in section.wt-cvd>div.pill.g.wt-rpill"
+    ]
+   },
+   "latin": 59,
+   "words": 147
+  },
+  "narrow ar ledger": {
+   "bad": {},
+   "latin": 0,
+   "words": 69
+  },
+  "narrow ar airgap": {
+   "bad": {},
+   "latin": 44,
+   "words": 86
+  },
+  "narrow ar admincenter": {
+   "missing": 1,
+   "bad": [],
+   "latin": 0
+  },
+  "narrow ar sxapp": {
+   "bad": {
+    "outside": [
+     "2fauth.cell.tail3f2a.ts.net +11 in div.sx-abar>span.mono"
+    ]
+   },
+   "latin": 5,
+   "words": 12
+  },
+  "narrow ar sxgate": {
+   "bad": {},
+   "latin": 58,
+   "words": 80
+  }
+ },
+ "errs": []
+}

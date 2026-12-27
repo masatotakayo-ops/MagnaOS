@@ -1,0 +1,152 @@
+--- English and Arabic at 1280 by 800 and 360 px
+PASS  wide signin: on screen with words  (1 boxes, 3 text runs)
+PASS  wide signin: no untranslated string
+PASS  wide signin: nothing overflows
+PASS  wide signin: right to left
+PASS  wide signin refused: on screen with words  (1 boxes, 4 text runs)
+PASS  wide signin refused: no untranslated string
+PASS  wide signin refused: nothing overflows
+PASS  wide signin refused: right to left
+PASS  wide gate: on screen with words  (1 boxes, 11 text runs)
+PASS  wide gate: no untranslated string
+PASS  wide gate: nothing overflows
+PASS  wide gate: right to left
+PASS  wide bar, dock, and chat strip: on screen with words  (3 boxes, 9 text runs)
+PASS  wide bar, dock, and chat strip: no untranslated string
+PASS  wide bar, dock, and chat strip: nothing overflows
+PASS  wide bar, dock, and chat strip: right to left
+PASS  wide ask: on screen with words  (1 boxes, 42 text runs)
+PASS  wide ask: no untranslated string
+PASS  wide ask: nothing overflows
+PASS  wide ask: right to left
+PASS  wide work: on screen with words  (1 boxes, 78 text runs)
+PASS  wide work: no untranslated string
+PASS  wide work: nothing overflows
+PASS  wide work: right to left
+PASS  wide decide: on screen with words  (1 boxes, 59 text runs)
+PASS  wide decide: no untranslated string
+PASS  wide decide: nothing overflows
+PASS  wide decide: right to left
+PASS  wide ledger: on screen with words  (1 boxes, 295 text runs)
+PASS  wide ledger: no untranslated string
+PASS  wide ledger: nothing overflows
+PASS  wide ledger: right to left
+PASS  wide chat strip with a hold waiting: on screen with words  (1 boxes, 4 text runs)
+PASS  wide chat strip with a hold waiting: no untranslated string
+PASS  wide chat strip with a hold waiting: nothing overflows
+PASS  wide chat strip with a hold waiting: right to left
+PASS  wide decide: the asker sees one approve control
+PASS  wide marked user words all come from the service
+PASS  wide no page errors, no outside request
+PASS  Arabic face is fetched from the stack  (200 DejaVuSans-Bold.ttf 200 DejaVuSans-Bold.ttf 200 DejaVuSans.ttf)
+PASS  Inter 500 and 600 draw Arabic from a served face  ([["U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFF loaded"],["U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFF loaded"]])
+PASS  switching back gives English, left to right  (Ask AURORANowListBoardMainAskInboxDecide1ArtifactsPeopleAgentsGroupsMeetingsCalendarActivityNow1LiveScheduled8DoneImprov)
+PASS  the choice is kept after a reload
+PASS  wide moe: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  wide decide as moe: on screen with words  (1 boxes, 59 text runs)
+PASS  wide decide as moe: no untranslated string
+PASS  wide decide as moe: nothing overflows
+PASS  wide decide as moe: right to left
+PASS  wide moe: the door refuses the approve as well  (409)
+PASS  wide vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  wide decide as vic: on screen with words  (1 boxes, 59 text runs)
+PASS  wide decide as vic: no untranslated string
+PASS  wide decide as vic: nothing overflows
+PASS  wide decide as vic: right to left
+PASS  wide vic: the door refuses the approve as well  (409)
+PASS  narrow signin: on screen with words  (1 boxes, 3 text runs)
+PASS  narrow signin: no untranslated string
+PASS  narrow signin: nothing overflows
+PASS  narrow signin: right to left
+PASS  narrow signin refused: on screen with words  (1 boxes, 4 text runs)
+PASS  narrow signin refused: no untranslated string
+PASS  narrow signin refused: nothing overflows
+PASS  narrow signin refused: right to left
+PASS  narrow gate: on screen with words  (1 boxes, 11 text runs)
+PASS  narrow gate: no untranslated string
+PASS  narrow gate: nothing overflows
+PASS  narrow gate: right to left
+PASS  narrow bar, dock, and chat strip: on screen with words  (3 boxes, 8 text runs)
+PASS  narrow bar, dock, and chat strip: no untranslated string
+PASS  narrow bar, dock, and chat strip: nothing overflows
+PASS  narrow bar, dock, and chat strip: right to left
+PASS  narrow ask: on screen with words  (1 boxes, 36 text runs)
+PASS  narrow ask: no untranslated string
+PASS  narrow ask: nothing overflows
+PASS  narrow ask: right to left
+PASS  narrow work: on screen with words  (1 boxes, 72 text runs)
+PASS  narrow work: no untranslated string
+PASS  narrow work: nothing overflows
+PASS  narrow work: right to left
+PASS  narrow decide: on screen with words  (1 boxes, 50 text runs)
+PASS  narrow decide: no untranslated string
+PASS  narrow decide: nothing overflows
+PASS  narrow decide: right to left
+PASS  narrow ledger: on screen with words  (1 boxes, 296 text runs)
+PASS  narrow ledger: no untranslated string
+PASS  narrow ledger: nothing overflows
+PASS  narrow ledger: right to left
+PASS  narrow chat strip with a hold waiting: on screen with words  (1 boxes, 4 text runs)
+PASS  narrow chat strip with a hold waiting: no untranslated string
+PASS  narrow chat strip with a hold waiting: nothing overflows
+PASS  narrow chat strip with a hold waiting: right to left
+PASS  narrow decide: the asker sees one approve control
+PASS  narrow marked user words all come from the service
+PASS  narrow no page errors, no outside request
+PASS  narrow moe: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  narrow decide as moe: on screen with words  (1 boxes, 49 text runs)
+PASS  narrow decide as moe: no untranslated string
+PASS  narrow decide as moe: nothing overflows
+PASS  narrow decide as moe: right to left
+PASS  narrow moe: the door refuses the approve as well  (409)
+PASS  narrow vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  narrow decide as vic: on screen with words  (1 boxes, 49 text runs)
+PASS  narrow decide as vic: no untranslated string
+PASS  narrow decide as vic: nothing overflows
+PASS  narrow decide as vic: right to left
+PASS  narrow vic: the door refuses the approve as well  (409)
+PASS  wide ar omar ask: shown, nothing overflows
+PASS  wide ar omar work: shown, nothing overflows
+PASS  wide ar omar decide: shown, nothing overflows
+PASS  wide ar omar ledger: shown, nothing overflows
+PASS  wide ar omar settings: shown, nothing overflows
+PASS  wide ar omar people: shown, nothing overflows
+PASS  wide ar omar groups: shown, nothing overflows
+PASS  wide ar omar agents: shown, nothing overflows
+PASS  wide ar omar meetings: shown, nothing overflows
+COUNT  wide omar, 9 windows: strings still in Latin letters (names, data, and untranslated words) 446
+PASS  wide ar omar: no page errors, no outside request
+PASS  wide en omar ask: shown, nothing overflows
+PASS  wide en omar work: shown, nothing overflows
+PASS  wide en omar decide: shown, nothing overflows
+PASS  wide en omar ledger: shown, nothing overflows
+PASS  wide en omar settings: shown, nothing overflows
+PASS  wide en omar people: shown, nothing overflows
+PASS  wide en omar groups: shown, nothing overflows
+PASS  wide en omar agents: shown, nothing overflows
+PASS  wide en omar meetings: shown, nothing overflows
+PASS  wide en omar: no page errors, no outside request
+PASS  narrow ar omar ask: shown, nothing overflows
+PASS  narrow ar omar work: shown, nothing overflows
+PASS  narrow ar omar decide: shown, nothing overflows
+PASS  narrow ar omar ledger: shown, nothing overflows
+PASS  narrow ar omar settings: shown, nothing overflows
+PASS  narrow ar omar people: shown, nothing overflows
+PASS  narrow ar omar groups: shown, nothing overflows
+PASS  narrow ar omar agents: shown, nothing overflows
+PASS  narrow ar omar meetings: shown, nothing overflows
+COUNT  narrow omar, 9 windows: strings still in Latin letters (names, data, and untranslated words) 446
+PASS  narrow ar omar: no page errors, no outside request
+PASS  narrow en omar ask: shown, nothing overflows
+PASS  narrow en omar work: shown, nothing overflows
+PASS  narrow en omar decide: shown, nothing overflows
+PASS  narrow en omar ledger: shown, nothing overflows
+PASS  narrow en omar settings: shown, nothing overflows
+PASS  narrow en omar people: shown, nothing overflows
+PASS  narrow en omar groups: shown, nothing overflows
+PASS  narrow en omar agents: shown, nothing overflows
+PASS  narrow en omar meetings: shown, nothing overflows
+PASS  narrow en omar: no page errors, no outside request
+0 failed
+## languages checked at 207 s
+g5_all arabic: exit 0

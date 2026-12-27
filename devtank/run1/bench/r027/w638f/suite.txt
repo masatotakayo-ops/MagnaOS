@@ -1,0 +1,49 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+.....................................................F..F.....ssssssssss [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 58%]
+........................................................................ [ 67%]
+........................................................................ [ 75%]
+........................................................................ [ 84%]
+........................................................................ [ 92%]
+................................................................         [100%]
+=================================== FAILURES ===================================
+__________________ test_every_named_part_has_a_checked_design __________________
+
+    def test_every_named_part_has_a_checked_design():
+>       assert problems() == []
+E       AssertionError: assert ['airgap: cos...file has 129'] == []
+E         
+E         Left contains 2 more items, first extra item: 'airgap: cost counts 54 lines in aurora_slice/egress.py, file has 129'
+E         Use -v to get more diff
+
+tests/test_designs.py:181: AssertionError
+__________________ test_the_generator_reproduces_the_designs ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-18/test_the_generator_reproduces_0')
+
+    def test_the_generator_reproduces_the_designs(tmp_path):
+        r = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", "make_designs.py"), str(tmp_path)], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        for slug in required(arch())[0]:
+>           assert (tmp_path / slug / "design.md").read_text() == doc(slug), slug
+E           AssertionError: airgap
+E           assert '# Implementa...s stand-in.\n' == '# Implementa...s stand-in.\n'
+E             
+E             Skipping 2205 identical leading characters in diff, use -v to show
+E             - gress.py` 54 lines.
+E             ?           ^^
+E             + gress.py` 129 lines.
+E             ?           ^^^
+E               - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code....
+E             
+E             ...Full output truncated (7 lines hidden), use '-vv' to show
+
+tests/test_designs.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_designs.py::test_every_named_part_has_a_checked_design - As...
+FAILED tests/test_designs.py::test_the_generator_reproduces_the_designs - Ass...
+2 failed, 844 passed, 10 skipped, 14 deselected in 374.63s (0:06:14)

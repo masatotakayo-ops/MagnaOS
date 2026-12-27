@@ -1,0 +1,11 @@
+door off (token only, as E0130)      RED test_keycloak_failing_half_way_still_fails_closed_after_a_restart, test_old_token_is_refused_and_new_one_taken, test_the_change_survives_a_restart, test_wizard_people_keep_their_names_and_the_door_reads_the_subject
+no skew margin                       RED test_old_token_is_refused_and_new_one_taken
+record not saved to the Ledger       RED test_keycloak_failing_half_way_still_fails_closed_after_a_restart
+delegated admin allowed              RED test_only_an_admin_role_changes_roles[who0], test_only_an_admin_role_changes_roles[who1], test_only_an_admin_role_changes_roles[who2]
+Owner row offered                    RED test_the_owner_is_never_offered_a_change
+demoted asker keeps the request      RED test_a_demoted_asker_loses_the_request
+second person ignored                RED test_second_person_setting_is_obeyed
+people by Keycloak subject, not name RED test_the_roster_follows_the_role, test_wizard_people_keep_their_names_and_the_door_reads_the_subject
+set_role by name, not subject        RED test_wizard_people_keep_their_names_and_the_door_reads_the_subject
+roster keeps the old role            RED test_the_roster_follows_the_role
+plants: 10 blind: 0

@@ -1,22 +1,18 @@
 [
  {
-  "line": "Two merged changes that ask for one value keep one store; a derived screen keeps none: decide the item and see it leave both.",
-  "from": "E0123"
+  "line": "Put a mode's rule where every client must pass (the process's connect), read the one holder there, and grep for calls outside engine locks.",
+  "from": "E0122"
  },
  {
-  "line": "A screen shows the server's value after a read; change the source with the window open and check the served page.",
-  "from": "E0128"
+  "line": "A setting counts only if read where it acts, at use; flip it on and off on one running stack and watch the far end, not the status text.",
+  "from": "E0129"
  },
  {
-  "line": "Plant one break per guard on a copy or in the browser, then run the unbroken tree.",
+  "line": "Plant one break per guard on a copy, then run the unbroken tree; run the unchanged base through the same live check as the control.",
   "from": "E0092"
  },
  {
-  "line": "A refusal counts only with its reason, read per desktop and per person; others may hold their own items, so assert what must be absent.",
-  "from": "E0098"
- },
- {
-  "line": "Under load, wait for the named thing, not a count the old state also satisfies, and give each live check its own timeout.",
+  "line": "A refusal counts only with its reason, read per desktop, and with an assert of what must be absent: zero connections, not zero answers.",
   "from": "E0098"
  }
 ]
