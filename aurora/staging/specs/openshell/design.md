@@ -44,11 +44,11 @@ Gateway not run here.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A command runs without a yes | exec is an outside write and is held | `test_adapters.py::test_openshell` |
-| A sandbox is left running after a job ends | sweep stops it | `todo test_sandbox_sweep` |
-| Policy allows outside network | deny all but the AURORA port | `todo test_egress_deny` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A command runs without a yes | exec is an outside write and is held | now: refusal `aurora_contracts/gate.py:Gate.pass_through`; seen by: caller | `test_adapters.py::test_openshell` |
+| A sandbox is left running after a job ends | sweep stops it | to build: event `sandbox.orphan`; seen by: operator | `todo test_sandbox_sweep` |
+| Policy allows outside network | deny all but the AURORA port | to build: check `sandbox_egress_open`; seen by: operator | `todo test_egress_deny` |
 
 ## Cost
 

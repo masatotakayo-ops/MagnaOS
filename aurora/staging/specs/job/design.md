@@ -50,16 +50,16 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A caller marks a job done without evidence | refused; only check() reaches done | `test_job.py::test_no_shortcut_to_done` |
-| A kill between two writes | replay from the Ledger ends as the unbroken run | `test_r14_crash.py::test_a_kill_at_any_write_ends_the_same` |
-| Two desktops run jobs at once | each job is locked on its own; one Ledger writer | `todo test_concurrent_desktops` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A caller marks a job done without evidence | refused; only check() reaches done | now: refusal `aurora_contracts/job.py:Job.check`; seen by: caller | `test_job.py::test_no_shortcut_to_done` |
+| A kill between two writes | replay from the Ledger ends as the unbroken run | now: event `admin.action` in `aurora_slice/core.py:Slice._restore`; seen by: admin | `test_r14_crash.py::test_a_kill_at_any_write_ends_the_same` |
+| Two desktops run jobs at once | each job is locked on its own; one Ledger writer | to build: check `ledger_writer_conflict`; seen by: operator | `todo test_concurrent_desktops` |
 
 ## Cost
 
 - Running: not measured; no load test has run for this part.
-- Already written (shared files are counted in each design that uses them): `aurora_contracts/job.py` 169 lines, `aurora_slice/restore.py` 40 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/job.py` 169 lines, `aurora_slice/restore.py` 41 lines.
 - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan

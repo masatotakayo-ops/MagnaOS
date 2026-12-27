@@ -8,6 +8,7 @@ if [ ! -f .env ]; then
     for n in DB_PASSWORD REDIS_PASSWORD BUZZ_RELAY_KEY BUZZ_HOOK_SECRET KC_ADMIN_PASSWORD STAGING_PASSWORD LIVEKIT_SECRET AURORA_BUZZ_SEED; do
       echo "$n=$(rnd)"
     done > .env
+    echo "AURORA_SECOND_PERSON=${AURORA_SECOND_PERSON:-off}" >> .env
     if [ "$(uname)" = Darwin ]; then
       printf 'AURORA_MODEL_UPSTREAM=http://host.docker.internal:11434\nAURORA_MODEL=%s\n' "${AURORA_MODEL:?on the Mac set AURORA_MODEL to a name from: ollama list}" >> .env
     fi ) || { rm -f .env; exit 1; }

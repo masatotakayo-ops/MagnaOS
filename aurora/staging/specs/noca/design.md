@@ -48,12 +48,12 @@ Sealed desktops need KVM and a GPU: not run here.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| NOCA pauses before tool calls, not effects | the whole run is held, and the jail holds unasked effects | `test_adapters.py::test_noca_never_approves_all_tools` |
-| A failed resume is reported as running | reported as it is | `test_adapters.py::test_noca_refusal_and_failed_resume_are_not_reported_as_running` |
-| A new NOCA version changes a command | its own parser must accept ours | `test_drift.py::test_nocas_own_parser_accepts_every_command_we_build` |
-| GPL archives end up in our package | fetched at install only | `todo test_package_has_no_gpl` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| NOCA pauses before tool calls, not effects | the whole run is held, and the jail holds unasked effects | now: refusal `aurora_contracts/adapters/base.py:Adapter.call`; seen by: caller | `test_adapters.py::test_noca_never_approves_all_tools` |
+| A failed resume is reported as running | reported as it is | now: refusal `aurora_contracts/adapters/noca.py:NocaBridge.decide`; seen by: caller | `test_adapters.py::test_noca_refusal_and_failed_resume_are_not_reported_as_running` |
+| A new NOCA version changes a command | its own parser must accept ours | build: check `test_drift.py::test_nocas_own_parser_accepts_every_command_we_build`; seen by: developer | `test_drift.py::test_nocas_own_parser_accepts_every_command_we_build` |
+| GPL archives end up in our package | fetched at install only | to build: check `package_licence_scan`; seen by: developer | `todo test_package_has_no_gpl` |
 
 ## Cost
 

@@ -45,11 +45,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| Retention deletes held data | hold wins | `todo test_hold_beats_retention` |
-| An export skips a source | export lists every source and its count | `todo test_export_counts` |
-| Retention breaks the chain | the Ledger keeps hashes; only bodies in other stores are deleted | `todo test_chain_survives_retention` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| Retention deletes held data | hold wins | to build: event `compliance.hold_kept`; seen by: admin | `todo test_hold_beats_retention` |
+| An export skips a source | export lists every source and its count | to build: event `compliance.export_partial`; seen by: admin | `todo test_export_counts` |
+| Retention breaks the chain | the Ledger keeps hashes; only bodies in other stores are deleted | to build: check `ledger_verify_after_retention`; seen by: admin | `todo test_chain_survives_retention` |
 
 ## Cost
 

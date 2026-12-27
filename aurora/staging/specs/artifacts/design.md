@@ -46,16 +46,16 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A dangling link writes outside the project | refused by the file adapter | `test_front.py::test_a_link_out_of_the_project_is_refused_before_cloudd` |
-| A summary of confidential data goes to an open group | class follows sources | `test_permissions.py::test_classification_follows_data` |
-| An external link never expires | expiry is required | `todo test_external_link_expires` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A dangling link writes outside the project | refused by the file adapter | now: refusal `aurora_contracts/adapters/agentverse.py:safe_path`; seen by: caller | `test_front.py::test_a_link_out_of_the_project_is_refused_before_cloudd` |
+| A summary of confidential data goes to an open group | class follows sources | now: refusal `aurora_contracts/permissions.py:check`; seen by: caller | `test_permissions.py::test_classification_follows_data` |
+| An external link never expires | expiry is required | to build: refusal `artifacts.no_expiry`; seen by: caller | `todo test_external_link_expires` |
 
 ## Cost
 
 - Running: not measured; no load test has run for this part.
-- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/agentverse.py` 71 lines, `aurora_contracts/permissions.py` 145 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/agentverse.py` 71 lines, `aurora_contracts/permissions.py` 161 lines.
 - To build: about 600 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan

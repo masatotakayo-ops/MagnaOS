@@ -29,20 +29,32 @@ def test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_re
     s = core.Slice(core.load_story(), str(tmp_path))
     me = person(s.story)
     admin = perm.Principal("ada", "Admin", desktops=frozenset({"plant"}))
+    second = perm.Principal("bo", "Admin", desktops=frozenset({"plant"}))
     with pytest.raises(perm.Refused):
         s.set_budget("plant", 0, me)
     for bad in (-1, float("nan"), "9", True):
         with pytest.raises(perm.Refused):
             s.set_budget("plant", bad, admin)
-    s.set_budget("plant", 0, admin)
+    lift = lambda amount: s.approve(s.set_budget("plant", amount, admin), second)
+    held = s.set_budget("plant", 0, admin)
+    assert s.caps == {} and s.board.decide[held]["effect"] == "access"      # held: nothing changed
+    assert s.set_budget("plant", 0, admin) == held                           # asked twice, held once
+    for who in (me, perm.Principal("vic", "Viewer", desktops=me.desktops)):
+        with pytest.raises(perm.Refused):
+            s.approve(held, who)
+    assert s.caps == {}
+    s.approve(held, second)
+    assert s.caps == {"plant": 0.0}
+    with pytest.raises(perm.Refused, match="nothing to decide"):
+        s.approve(held, second)                                               # one yes, once
     s.say(s.story["request"], me)
     with pytest.raises(perm.Refused, match="nothing was run"):
         s.say("approve the start", me)
-    assert s.board.decide["D1"]["body"].startswith("Stopped by budget: desktop budget")
+    assert s.board.decide["D2"]["body"].startswith("Stopped by budget: desktop budget")
     s = core.Slice(core.load_story(), str(tmp_path))          # the lowered budget survives
     with pytest.raises(perm.Refused, match="nothing was run"):
         s.say("approve the start", me)
-    s.set_budget("plant", 5, admin)
+    lift(5)
     s.say("approve the start", me)
     s.say("approve the send", me)
     assert s.jobs["J1"].state == "done" and check_folder(s.folder, state=True)[0] == []
@@ -65,3 +77,34 @@ def test_a_meeting_token_is_for_an_agent_and_its_own_desktop():
         meeting.agent_token("k", "s" * 32, agent, "plant", "finance-x")
     with pytest.raises(perm.Refused):
         meeting.agent_token("k", "s" * 32, perm.Principal("lena", "Member", desktops=agent.desktops), "plant", "plant-x")
+
+def test_the_group_is_set_up_only_after_one_admin_yes_and_survives_a_restart_while_held(tmp_path):
+    from aurora_contracts.adapters.buzz import plan_group
+    s = core.Slice(core.load_story(), str(tmp_path))
+    me = person(s.story)
+    admin = perm.Principal("ada", "Admin", desktops=frozenset({"plant"}))
+    second = perm.Principal("bo", "Admin", desktops=frozenset({"plant"}))
+    cid = "00000000-0000-0000-0000-000000000001"
+    plan = plan_group([(admin, "ada"), (me, "lena"), (s.agent_for(me), "yield-analyst")], "plant",
+                      name="Plant leads", channel=cid)
+    held = s.set_up_group(admin, cid, plan)
+    with pytest.raises(perm.Refused):
+        s.approve(held, me)
+    assert s.buzz_mock.log == []                                    # nothing reached Buzz
+    s = core.Slice(core.load_story(), str(tmp_path))                # killed while held
+    assert s.set_up_group(admin, cid, plan) == held
+    s.approve(held, second)
+    assert [e["kind"] for e in s.buzz_mock.log] == [9007, 9000, 9000, 9000]
+    assert s.set_up_group(admin, cid, plan) is None and check_folder(s.folder, state=True)[0] == []
+
+def test_eighty_percent_of_a_desktop_budget_warns_in_the_ledger_and_in_decide(tmp_path):
+    s = core.Slice(core.load_story(), str(tmp_path))
+    me = person(s.story)
+    admin = perm.Principal("ada", "Admin", desktops=frozenset({"plant"}))
+    second = perm.Principal("bo", "Admin", desktops=frozenset({"plant"}))
+    s.approve(s.set_budget("plant", 1.25, admin), second)            # one job of cost 1 is 80 percent
+    s.say(s.story["request"], me)
+    s.say("approve the start", me)
+    warns = [e for e in s.ledger.events if e["type"] == "budget.warn"]
+    assert [round(e["data"]["used"], 2) for e in warns] == [0.8]
+    assert [d["warning"] for d in s.board.decide.values()] == ["Budget warning: 80 percent used"]

@@ -45,11 +45,11 @@ Speech quality needs a GPU: not run here.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| The blocked package is installed | build fails | `test_adapters.py::test_livekit_agents_blocked_package` |
-| Speech models are not on the server | the agent joins as text only and says so | `todo test_no_speech_model` |
-| An agent acts on spoken words | effects go through the gate and Decide | `todo test_spoken_send_held` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| The blocked package is installed | build fails | build: check `test_adapters.py::test_livekit_agents_blocked_package`; seen by: developer | `test_adapters.py::test_livekit_agents_blocked_package` |
+| Speech models are not on the server | the agent joins as text only and says so | to build: event `meeting.text_only`; seen by: caller | `todo test_no_speech_model` |
+| An agent acts on spoken words | effects go through the gate and Decide | to build: event `decision.needed`; seen by: approver | `todo test_spoken_send_held` |
 
 ## Cost
 

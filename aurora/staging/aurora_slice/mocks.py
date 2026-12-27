@@ -106,7 +106,7 @@ class MockBuzz:
 
     def as_signer(self, pubkey):
         def transport(req):
-            if self.down and "query" not in req:
+            if self.down:
                 raise ConnectionError("mock Buzz is down")
             if "query" in req:
                 channel = req["query"][0]["#h"][0]

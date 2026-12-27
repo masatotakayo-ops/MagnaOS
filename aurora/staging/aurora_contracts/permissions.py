@@ -1,5 +1,5 @@
 """Permission model. Deny by default. Every rule here has a test in tests/test_permissions.py."""
-import time
+import os, time
 from dataclasses import dataclass
 
 ROLES = ("Owner", "Admin", "Member", "Viewer", "Guest")
@@ -7,6 +7,7 @@ CLASSES = ("open", "internal", "confidential", "restricted")
 # A label is a level ("internal") or an area and a level ("Personnel: confidential"), as the mockup writes it.
 # A level clearance never opens an area: the area label itself must be in Principal.grants.
 KINDS = ("person", "agent")
+PERSONAL = "p_"     # key prefix of a person's own desktop; nobody else reaches it
 # Effects the safety gate knows. HOLD effects wait for a person.
 EFFECTS = ("read", "write", "send", "delete", "pay", "access", "credential", "outside_write")
 HOLD = frozenset({"send", "delete", "pay", "access", "credential", "outside_write"})
@@ -16,6 +17,14 @@ _ROLE_EFFECTS = {
     "Member": frozenset(EFFECTS) - {"access"},
     "Viewer": frozenset({"read"}), "Guest": frozenset({"read", "write"}),
 }
+
+def second_person():
+    """The one setting for the second-person rule on access changes. OFF unless AURORA_SECOND_PERSON is
+    "on": the owner has not decided the rule. Any other word is an error, never a silent off."""
+    value = os.environ.get("AURORA_SECOND_PERSON") or "off"
+    if value not in ("on", "off"):
+        raise ValueError("AURORA_SECOND_PERSON must be on or off, not %r" % value)
+    return value == "on"
 
 class Refused(Exception):
     pass
@@ -137,9 +146,16 @@ def may_approve(approver, requester_id, effect, desktop):
         return False
     if approver.role == "Owner":
         return True
+    # with the setting on, an access change needs a second person: the asker's own yes never widens access
+    if effect == "access" and approver.id == requester_id and not desktop.startswith(PERSONAL) and second_person():
+        return False
     if approver.role == "Admin" or delegated(approver, desktop):
         return desktop in approver.desktops or delegated(approver, desktop)
     if approver.role == "Member":
         # a member approves their own effects, or their agent's, but never access changes
         return effect != "access" and desktop in approver.desktops and approver.id == requester_id
     return False
+
+def may_refuse(approver, requester_id, effect, desktop):
+    """A no widens nothing: an admin who may not approve their own access change may still take it back."""
+    return may_approve(approver, "" if effect == "access" else requester_id, effect, desktop)

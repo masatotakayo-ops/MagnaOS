@@ -72,7 +72,8 @@ services:
       KC_HOSTNAME: http://keycloak:8080
       STAGING_PASSWORD: ${STAGING_PASSWORD:?run deploy/up.sh}
       JAVA_OPTS_KC_HEAP: -Xms128m -Xmx512m
-    volumes: ["./staging/realm.json:/opt/keycloak/data/import/aurora-realm.json:ro"]
+    # kc keeps the signing key, so a sign-in survives down and up (E0099)
+    volumes: ["kc:/opt/keycloak/data", "./staging/realm.json:/opt/keycloak/data/import/aurora-realm.json:ro"]
     healthcheck:
       <<: *health
       retries: 72
@@ -84,6 +85,8 @@ services:
     command: ["--bind", "0.0.0.0"]
     environment:
       LIVEKIT_KEYS: "aurora: ${LIVEKIT_SECRET:?run deploy/up.sh}"
+      # LiveKit reports joins to the slice, signed with the same key.
+      LIVEKIT_CONFIG: "webhook: {api_key: aurora, urls: ['http://slice:8765/meeting/hook']}"
     healthcheck:
       <<: *health
       # Signalling only. No media call is made here.
@@ -118,6 +121,8 @@ services:
     environment:
       <<: *pyenv
       AURORA_BUZZ: live
+      # The one setting for the second-person rule on access changes: on or off. Off until the owner decides.
+      AURORA_SECOND_PERSON: ${AURORA_SECOND_PERSON:-off}
       AURORA_BUZZ_URL: http://buzz:3000
       AURORA_BUZZ_SEED: ${AURORA_BUZZ_SEED:?run deploy/up.sh}
       LIVEKIT_KEYS: "aurora: ${LIVEKIT_SECRET:?run deploy/up.sh}"
@@ -131,8 +136,14 @@ services:
       keycloak: {condition: service_healthy}
     healthcheck:
       <<: *health
+      # A broken Ledger must show in seconds, not after the 36 start-up tries.
+      start_period: 180s
+      retries: 3
+      # the check verifies every signature in plain Python, about 3 ms an entry
+      timeout: 30s
       test: ["CMD", "python", "deploy/staging/slice_service.py", "health"]
 
 volumes:
   pg:
+  kc:
   ledger:

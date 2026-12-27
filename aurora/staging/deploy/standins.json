@@ -138,7 +138,7 @@
    ],
    "mocked": "Buzz relay",
    "replace": {
-    "step": "Done in staging. Server: sign in a separate process with a vetted library, and set the group up through Buzz.call with the gate.",
+    "step": "Done in staging. Server: sign in a separate process with a vetted library, and keep the group set-up as one held access change (done in staging).",
     "check": "deploy/smoke.sh: the message is read back from the relay",
     "by": "done in G4 staging; hardening G6",
     "blocker": "plain Python signing is not constant time"
@@ -215,7 +215,7 @@
   }
  ],
  "not_connected": {
-  "LiveKit": "aurora_slice/meeting.py:agent_token (join token only); aurora_contracts/adapters/livekit.py:LiveKit room calls not wired",
+  "LiveKit": "aurora_slice/meeting.py:agent_token (join token) and hook, joined (meeting.join on the LiveKit webhook); aurora_contracts/adapters/livekit.py:LiveKit room calls not wired",
   "Freefall": "aurora_contracts/adapters/freefall.py:Freefall",
   "Hover": "aurora_contracts/adapters/hover.py:Hover",
   "NeMo Guardrails": "aurora_contracts/adapters/nemo.py",

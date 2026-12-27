@@ -45,11 +45,11 @@ Screen capture on a laptop: not run here.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A password is typed while recording | field is skipped | `todo test_password_never_recorded` |
-| Replay passes on the wrong target | checker reads the source, not the worker | `todo test_replay_checker_reads_source` |
-| An unchecked routine is scheduled | refused | `todo test_unchecked_refused` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A password is typed while recording | field is skipped | to build: event `record.discard`; seen by: caller | `todo test_password_never_recorded` |
+| Replay passes on the wrong target | checker reads the source, not the worker | to build: event `verify.fail`; seen by: owner | `todo test_replay_checker_reads_source` |
+| An unchecked routine is scheduled | refused | to build: refusal `teach.unchecked`; seen by: caller | `todo test_unchecked_refused` |
 
 ## Cost
 

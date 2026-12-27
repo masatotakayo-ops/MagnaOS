@@ -46,11 +46,11 @@ Desktop control: not run here.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| Two steps hide in one line | refused | `test_adapters.py::test_freefall_one_visible_step` |
-| Hover says block | blocked | `test_adapters.py::test_screen_can_block_a_desktop_step` |
-| The laptop drops off mid step | the job holds; no blind retry | `todo test_device_offline_holds` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| Two steps hide in one line | refused | now: refusal `aurora_contracts/adapters/freefall.py:Freefall.validate`; seen by: caller | `test_adapters.py::test_freefall_one_visible_step` |
+| Hover says block | blocked | now: refusal `aurora_contracts/gate.py:Gate.pass_through`; seen by: caller | `test_adapters.py::test_screen_can_block_a_desktop_step` |
+| The laptop drops off mid step | the job holds; no blind retry | to build: event `device.lost`; seen by: owner | `todo test_device_offline_holds` |
 
 ## Cost
 

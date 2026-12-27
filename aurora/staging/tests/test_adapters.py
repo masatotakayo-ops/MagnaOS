@@ -407,7 +407,8 @@ def test_an_uncleared_joiner_never_reaches_the_relay(relay, key, kind):
         buzz.call(admin, "add_member", "plant", {"channel": "personnel", "pubkey": key, "member_kind": kind})
     assert seen == []
 
-def test_a_cleared_joiner_is_added_after_a_cleared_person_approves(relay):
+def test_a_cleared_joiner_is_added_after_a_cleared_person_approves(relay, monkeypatch):
+    monkeypatch.setenv("AURORA_SECOND_PERSON", "on")
     buzz, _, seen = relay
     joiners(buzz)
     admin = P("u", "Admin", desktops=PLANT, grants=frozenset({PER}))
@@ -417,7 +418,9 @@ def test_a_cleared_joiner_is_added_after_a_cleared_person_approves(relay):
     with pytest.raises(perm.Refused):      # an Owner without the area grant may not approve it
         buzz.gate.approve(h.value.item["id"], P("boss", "Owner"))
     assert seen == []
-    token = buzz.gate.approve(h.value.item["id"], admin)
+    with pytest.raises(perm.Refused, match="another admin or the owner"):
+        buzz.gate.approve(h.value.item["id"], admin)          # the asker's own yes
+    token = buzz.gate.approve(h.value.item["id"], P("v", "Admin", desktops=PLANT, grants=frozenset({PER})))
     buzz.call(admin, "add_member", "plant", args, approval=token)
     assert len(seen) == 1 and "ok" in buzz.places["personnel"].members
 

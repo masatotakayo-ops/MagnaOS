@@ -45,11 +45,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A candidate edits its own score set | sets are outside its write area | `todo test_scores_locked` |
-| A change wins on tests and fails safety | any safety drop rejects | `todo test_safety_veto` |
-| An update ships unapproved | admin approval is required in version 1 | `todo test_admin_approves` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A candidate edits its own score set | sets are outside its write area | to build: event `evolve.score_write_refused`; seen by: admin | `todo test_scores_locked` |
+| A change wins on tests and fails safety | any safety drop rejects | to build: event `evolve.rejected`; seen by: admin | `todo test_safety_veto` |
+| An update ships unapproved | admin approval is required in version 1 | to build: event `decision.needed`; seen by: admin | `todo test_admin_approves` |
 
 ## Cost
 

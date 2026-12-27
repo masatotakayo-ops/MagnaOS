@@ -45,11 +45,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| An unknown event or field | refused | `test_events.py::test_closed_catalog_and_required_fields` |
-| Quiet hours hide a decision | decision.needed still plays | `test_events.py::test_quiet_hours` |
-| A viewer receives events of another desktop | filter by permission before sending | `todo test_stream_filtered` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| An unknown event or field | refused | now: refusal `aurora_contracts/events.py:check_payload`; seen by: caller | `test_events.py::test_closed_catalog_and_required_fields` |
+| Quiet hours hide a decision | decision.needed still plays | to build: check `decision_unplayed`; seen by: approver | `test_events.py::test_quiet_hours` |
+| A viewer receives events of another desktop | filter by permission before sending | to build: check `stream_cross_desktop`; seen by: admin | `todo test_stream_filtered` |
 
 ## Cost
 

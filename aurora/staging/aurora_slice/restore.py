@@ -27,9 +27,10 @@ def load(s, state):
     used = [int(e["data"]["id"][1:]) for e in s.ledger.events if e["type"] == "decision.needed"]
     used += [int(k[1:]) for k in list(s.gate.pending) + list(table(state, "slice.doing"))]
     s.gate._n = itertools.count(max(used, default=0) + 1)
-    s.settings.values.update({tuple(k.split("|")): v for k, v in table(state, "settings.values").items()})
-    s.settings.locks.update({tuple(k.split("|")): v for k, v in table(state, "settings.locks").items()})
-    s.settings.history[:] = state.get("settings.history", [])
+    if not s.shared_settings:            # a shared holder restores itself; an old copy here must not win
+        s.settings.values.update({tuple(k.split("|")): v for k, v in table(state, "settings.values").items()})
+        s.settings.locks.update({tuple(k.split("|")): v for k, v in table(state, "settings.locks").items()})
+        s.settings.history[:] = state.get("settings.history", [])
     s.words.done.update(table(state, "ask.done"))
     s.board.decide.update(state.get("board.decide", {}))     # the board is recorded whole
     s.board.evidence.update(state.get("board.evidence", {}))

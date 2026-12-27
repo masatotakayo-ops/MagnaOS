@@ -56,7 +56,8 @@ def test_someone_who_may_not_approve_learns_nothing_and_blocks_nothing():
     other = perm.Principal("zed", "Member", desktops=frozenset({"finance"}))
     with pytest.raises(perm.Refused) as e:
         s.approve("D1", other)
-    assert "budget" not in str(e.value) and feed(s) == BLOCKED[:2]
+    assert "budget" not in str(e.value) and feed(s) == BLOCKED[:2] + ["policy.block"]     # the try, recorded
+    assert "budget" not in s.ledger.feed()[-1]["data"]["rule"] and s.ledger.feed()[-1]["actor"] == "zed"
 
 def test_budget_lowered_while_the_start_is_open():
     s, me = start(cost=30, desktop_budget=40)

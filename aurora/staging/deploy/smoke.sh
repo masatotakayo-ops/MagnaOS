@@ -82,7 +82,7 @@ fi
 # 4. the live stack: real Keycloak sign-in, Buzz, and LiveKit (deploy/staging/)
 if [ -n "$A" ] && [ -f "$D/.env" ]; then
   PW=$(sed -n 's/^STAGING_PASSWORD=//p' "$D/.env")
-  for f in up_check.py live_check.py; do
+  for f in gate_check.py refusal_check.py up_check.py live_check.py meeting_check.py; do
     out=$(docker exec -e PW="$PW" -e PYTHONDONTWRITEBYTECODE=1 "$A" python "deploy/staging/$f" 2>&1); rc=$?
     printf '%s\n' "$out"
     PASS=$((PASS+$(printf '%s\n' "$out" | grep -c '^PASS ')))
@@ -91,5 +91,15 @@ if [ -n "$A" ] && [ -f "$D/.env" ]; then
       *) [ "$rc" = 0 ] && printf '%s\n' "$out" | grep -qx 'PROBE-END' || bad "$f did not finish (exit $rc)";; esac
   done
 else bad "live checks: need the slice container and deploy/.env"; fi
+# 5. desktops are a list, a send approved while Buzz is stopped, and one workspace history over them
+if [ -n "$A" ] && [ -f "$D/.env" ] && [ -z "$BUZZ_STANDIN" ]; then
+  for f in desktop_check.sh outage_check.sh workspace_check.sh; do
+    out=$(sh "$D/$f" "$P" 2>&1); rc=$?
+    printf '%s\n' "$out"
+    PASS=$((PASS+$(printf '%s\n' "$out" | grep -c '^PASS ')))
+    FAIL=$((FAIL+$(printf '%s\n' "$out" | grep -c '^FAIL ')))
+    [ "$rc" = 0 ] || printf '%s\n' "$out" | grep -q '^FAIL ' || bad "$f did not finish (exit $rc)"
+  done
+fi
 echo "smoke: $PASS passed, $FAIL failed, $SKIP skipped"
 [ "$FAIL" = 0 ] && [ "$PASS" -gt 0 ]

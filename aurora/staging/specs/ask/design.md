@@ -48,16 +48,16 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| An unclear request | changes nothing | `test_ask.py::test_unclear_or_forbidden_requests_change_nothing` |
-| A multi change request half fails | rolled back | `test_ask.py::test_a_write_that_fails_midway_is_rolled_back` |
-| A model invents an operation | closed operation list per adapter | `todo test_model_output_closed_list` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| An unclear request | changes nothing | now: refusal `aurora_contracts/ask.py:Ask.request`; seen by: caller | `test_ask.py::test_unclear_or_forbidden_requests_change_nothing` |
+| A multi change request half fails | rolled back | now: refusal `aurora_contracts/ask.py:Ask.request`; seen by: caller | `test_ask.py::test_a_write_that_fails_midway_is_rolled_back` |
+| A model invents an operation | closed operation list per adapter | now: refusal `aurora_contracts/adapters/base.py:Adapter.call`; seen by: caller | `todo test_model_output_closed_list` |
 
 ## Cost
 
 - Running: ask_intent under 0.01 ms for the fixed sentences; model routing not measured.
-- Already written (shared files are counted in each design that uses them): `aurora_contracts/ask.py` 70 lines, `aurora_slice/core.py` 737 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/ask.py` 70 lines, `aurora_slice/core.py` 871 lines.
 - To build: about 600 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan

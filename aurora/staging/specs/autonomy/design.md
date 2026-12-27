@@ -45,11 +45,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A failed check follows a good run | one level down | `test_job.py::test_trust_ladder` |
-| An agent writes its own record | level is computed from signed checker events only | `todo test_level_from_ledger` |
-| High trust releases a held effect | trust never changes the gate's HOLD set | `todo test_trust_never_relaxes_gate` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A failed check follows a good run | one level down | to build: event `autonomy.lowered`; seen by: owner | `test_job.py::test_trust_ladder` |
+| An agent writes its own record | level is computed from signed checker events only | to build: event `autonomy.record_refused`; seen by: admin | `todo test_level_from_ledger` |
+| High trust releases a held effect | trust never changes the gate's HOLD set | to build: check `trust_released_hold`; seen by: admin | `todo test_trust_never_relaxes_gate` |
 
 ## Cost
 

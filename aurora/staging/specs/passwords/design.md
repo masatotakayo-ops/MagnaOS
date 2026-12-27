@@ -44,16 +44,16 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A secret appears in the Ledger or an event | values are never payload fields | `todo test_secret_never_logged` |
-| An agent asks to read a key | credential effect is held, never relaxable | `test_permissions.py::test_effects_are_held` |
-| The server disk is copied | encryption key kept off the data volume | `todo test_key_off_volume` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A secret appears in the Ledger or an event | values are never payload fields | to build: check `secret_in_ledger`; seen by: admin | `todo test_secret_never_logged` |
+| An agent asks to read a key | credential effect is held, never relaxable | to build: event `decision.needed`; seen by: owner | `test_permissions.py::test_effects_are_held` |
+| The server disk is copied | encryption key kept off the data volume | to build: health `secret_key_location`; seen by: operator | `todo test_key_off_volume` |
 
 ## Cost
 
 - Running: not measured; no load test has run for this part.
-- Already written (shared files are counted in each design that uses them): `aurora_contracts/gate.py` 62 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/gate.py` 64 lines.
 - To build: about 400 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan

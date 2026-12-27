@@ -46,16 +46,16 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| Classified text is sent to a cloud model | refused by data class | `test_staging.py::test_a_cloud_model_gets_no_classified_data_and_nothing_while_air_gapped` |
-| Air-gapped and a cloud call is tried | refused and recorded | `test_slice.py::test_air_gapped_story_completes_and_outside_calls_are_refused_and_recorded` |
-| The model is down | the job waits and says so; no silent cloud fallback | `todo test_no_cloud_fallback` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| Classified text is sent to a cloud model | refused by data class | now: refusal `aurora_slice/model.py:Model.generate`; seen by: caller | `test_staging.py::test_a_cloud_model_gets_no_classified_data_and_nothing_while_air_gapped` |
+| Air-gapped and a cloud call is tried | refused and recorded | now: event `admin.action` in `aurora_slice/core.py:Slice.fenced`; seen by: admin | `test_slice.py::test_air_gapped_story_completes_and_outside_calls_are_refused_and_recorded` |
+| The model is down | the job waits and says so; no silent cloud fallback | now: health `model`; seen by: operator | `todo test_no_cloud_fallback` |
 
 ## Cost
 
 - Running: About 57 tokens per second for a 9B model on the owner's Mac (charter Mac results).
-- Already written (shared files are counted in each design that uses them): `aurora_slice/model.py` 26 lines, `aurora_slice/core.py` 737 lines, `aurora_slice/egress.py` 54 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_slice/model.py` 26 lines, `aurora_slice/core.py` 871 lines, `aurora_slice/egress.py` 54 lines.
 - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan

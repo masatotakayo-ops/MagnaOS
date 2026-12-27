@@ -48,22 +48,24 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A cost is too dear | nothing runs, by any sentence | `test_budget.py::test_too_dear_for_the_desktop_nothing_runs_by_any_sentence` |
-| A restart charges twice | one ref is paid once | `test_budget.py::test_contract_pays_one_ref_once` |
-| Two jobs spend one allowance at once | reserve under one lock before the first effect | `todo test_concurrent_reserve` |
-| A person raises the budget | the stopped job continues, and the budget survives a restart | `test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A cost is too dear | nothing runs, by any sentence | now: event `policy.block` in `aurora_slice/core.py:Slice._must_afford`; seen by: approver | `test_budget.py::test_too_dear_for_the_desktop_nothing_runs_by_any_sentence` |
+| A restart charges twice | one ref is paid once | to build: event `budget.duplicate_charge_ignored`; seen by: admin | `test_budget.py::test_contract_pays_one_ref_once` |
+| Two jobs spend one allowance at once | reserve under one lock before the first effect | to build: event `budget.overspent`; seen by: admin | `todo test_concurrent_reserve` |
+| A person raises the budget | the stopped job continues, and the budget survives a restart | now: event `admin.action` in `aurora_slice/core.py:Slice._run_admin`; seen by: admin | `test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart` |
+| A budget is changed without a yes | the gate holds it as an access change; one approval, once | now: event `admin.action` in `aurora_slice/core.py:Slice._run_admin`; seen by: admin | `test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart` |
+| Spending passes 80 percent unseen | budget.warn is signed into the Ledger and shown on the Decide item | now: event `budget.warn` in `aurora_contracts/job.py:Job.spend`; seen by: approver | `test_staging.py::test_eighty_percent_of_a_desktop_budget_warns_in_the_ledger_and_in_decide` |
 
 ## Cost
 
 - Running: No money is measured here: the model is a stand-in. Price per run stays 'not measured' until a real model reports tokens.
-- Already written (shared files are counted in each design that uses them): `aurora_contracts/job.py` 169 lines, `aurora_slice/core.py` 737 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/job.py` 169 lines, `aurora_slice/core.py` 871 lines.
 - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan
 
-1. Contract (runs now): `test_budget.py::test_too_dear_for_the_desktop_nothing_runs_by_any_sentence`, `test_budget.py::test_contract_pays_one_ref_once`, `test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart`.
+1. Contract (runs now): `test_budget.py::test_too_dear_for_the_desktop_nothing_runs_by_any_sentence`, `test_budget.py::test_contract_pays_one_ref_once`, `test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart`, `test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart`, `test_staging.py::test_eighty_percent_of_a_desktop_budget_warns_in_the_ledger_and_in_decide`.
 2. To write first, each failing before its code exists:
    - `todo test_concurrent_reserve`: plant 'Two jobs spend one allowance at once'; expect: reserve under one lock before the first effect
 3. Live: run the same tests against the staging stack with the real component in place of its stand-in.

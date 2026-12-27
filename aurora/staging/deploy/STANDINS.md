@@ -17,7 +17,7 @@
 
 ## Adopted parts with nothing connected in the slice
 
-- LiveKit: aurora_slice/meeting.py:agent_token (join token only); aurora_contracts/adapters/livekit.py:LiveKit room calls not wired
+- LiveKit: aurora_slice/meeting.py:agent_token (join token) and hook, joined (meeting.join on the LiveKit webhook); aurora_contracts/adapters/livekit.py:LiveKit room calls not wired
 - Freefall: aurora_contracts/adapters/freefall.py:Freefall
 - Hover: aurora_contracts/adapters/hover.py:Hover
 - NeMo Guardrails: aurora_contracts/adapters/nemo.py

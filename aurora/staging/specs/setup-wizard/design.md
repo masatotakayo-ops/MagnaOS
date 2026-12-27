@@ -45,11 +45,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A step dies half way | rerun is safe, writes are idempotent | `todo test_resume_half_step` |
-| A stranger reaches the wizard first | one time boot code printed on the server | `todo test_boot_code_required` |
-| A model file fails its fingerprint | step blocked | `todo test_fingerprint_mismatch` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A step dies half way | rerun is safe, writes are idempotent | to build: event `setup.step_resumed`; seen by: admin | `todo test_resume_half_step` |
+| A stranger reaches the wizard first | one time boot code printed on the server | to build: event `setup.code_refused`; seen by: owner | `todo test_boot_code_required` |
+| A model file fails its fingerprint | step blocked | to build: refusal `setup.bad_fingerprint`; seen by: caller | `todo test_fingerprint_mismatch` |
 
 ## Cost
 

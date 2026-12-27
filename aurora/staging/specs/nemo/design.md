@@ -44,11 +44,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| The rail errors | blocked | `test_adapters.py::test_nemo_screening_fails_closed` |
-| A rail passes an injection | sends are still held by the gate | `test_slice.py::test_poisoned_email_is_held_and_never_leaves` |
-| The rail model is missing offline | start fails loudly | `todo test_rail_model_present` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| The rail errors | blocked | now: refusal `aurora_contracts/adapters/nemo.py:screen`; seen by: caller | `test_adapters.py::test_nemo_screening_fails_closed` |
+| A rail passes an injection | sends are still held by the gate | now: event `decision.needed` in `aurora_slice/core.py:Slice._show`; seen by: approver | `test_slice.py::test_poisoned_email_is_held_and_never_leaves` |
+| The rail model is missing offline | start fails loudly | to build: health `nemo_rails_loaded`; seen by: operator | `todo test_rail_model_present` |
 
 ## Cost
 

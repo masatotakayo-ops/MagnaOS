@@ -53,6 +53,8 @@ class Gate:
         if item is None:
             raise perm.Refused("nothing to approve")
         if not perm.may_approve(approver, item["owner"], item["effect"], item["desktop"]):
+            if approver.id == item["owner"] and perm.may_refuse(approver, item["owner"], item["effect"], item["desktop"]):
+                raise perm.Refused("you asked for this access change, so another admin or the owner must approve it")
             raise perm.Refused("this person may not approve it")
         if not all(perm.cleared(approver, c) for c in item["labels"]):
             raise perm.Refused("the approver is not cleared for what this action touches")

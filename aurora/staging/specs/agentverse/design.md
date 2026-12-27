@@ -46,12 +46,12 @@ Incus projects are stand-ins until the server move.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| cloudd has no authorization | only the front reaches it | `test_front.py::test_no_caller_is_refused_before_cloudd` |
-| A standing permission skips the gate | never accepted | `test_adapters.py::test_agentverse_never_grants_a_standing_permission` |
-| cloudd changes a route | drift test against pinned routes | `test_drift.py::test_mock_routes_still_match_cloudd` |
-| Someone reaches cloudd's port directly | it sits on a network only the front joins | `todo test_cloudd_not_published` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| cloudd has no authorization | only the front reaches it | now: refusal `aurora_contracts/adapters/base.py:Adapter.call`; seen by: caller | `test_front.py::test_no_caller_is_refused_before_cloudd` |
+| A standing permission skips the gate | never accepted | now: refusal `aurora_contracts/adapters/base.py:Adapter.call`; seen by: caller | `test_adapters.py::test_agentverse_never_grants_a_standing_permission` |
+| cloudd changes a route | drift test against pinned routes | build: check `test_drift.py::test_mock_routes_still_match_cloudd`; seen by: developer | `test_drift.py::test_mock_routes_still_match_cloudd` |
+| Someone reaches cloudd's port directly | it sits on a network only the front joins | to build: check `cloudd_port_reachable`; seen by: operator | `todo test_cloudd_not_published` |
 
 ## Cost
 

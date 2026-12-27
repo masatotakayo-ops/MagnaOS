@@ -47,16 +47,16 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A removed person keeps access in one part | removal runs all parts and reports each | `todo test_remove_everywhere` |
-| A delegated admin lifts a viewer | never | `test_permissions.py::test_delegated_admin_never_lifts_a_viewer_or_guest` |
-| The last owner is removed | refused | `todo test_last_owner_kept` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A removed person keeps access in one part | removal runs all parts and reports each | to build: event `admin.removal_incomplete`; seen by: admin | `todo test_remove_everywhere` |
+| A delegated admin lifts a viewer | never | now: refusal `aurora_contracts/permissions.py:check`; seen by: caller | `test_permissions.py::test_delegated_admin_never_lifts_a_viewer_or_guest` |
+| The last owner is removed | refused | to build: refusal `admin.last_owner`; seen by: caller | `todo test_last_owner_kept` |
 
 ## Cost
 
 - Running: not measured; no load test has run for this part.
-- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/keycloak.py` 23 lines, `aurora_contracts/permissions.py` 145 lines, `aurora_contracts/settings.py` 209 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/keycloak.py` 23 lines, `aurora_contracts/permissions.py` 161 lines, `aurora_contracts/settings.py` 209 lines.
 - To build: about 1200 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan

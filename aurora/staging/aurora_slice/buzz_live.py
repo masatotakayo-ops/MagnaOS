@@ -4,7 +4,7 @@ Drop-in for mocks.MockBuzz: same .log, .keep, and .as_signer. Standard library o
 Events are signed with BIP-340 Schnorr in plain Python. It is NOT constant time: the server build
 signs in a separate process with a vetted library. Keys come from one secret seed, one per signer
 and per namespace, so an agent on Plant and the same agent on Finance are two Buzz identities."""
-import base64, hashlib, json, os, secrets, time, urllib.error, urllib.request, uuid
+import base64, hashlib, http.client, json, os, secrets, time, urllib.error, urllib.request, uuid
 
 P = 2**256 - 2**32 - 977
 N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
@@ -96,6 +96,8 @@ class LiveBuzz:
                 return r.status, json.load(r)
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode(errors="replace")
+        except (OSError, http.client.HTTPException, ValueError) as e:     # down, hung, or cut off mid answer
+            raise ConnectionError("Buzz did not answer: %s" % e) from e
 
     def as_signer(self, who):
         self.pubkey(who)        # after a restart the relay's key must still read back as this name

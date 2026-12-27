@@ -47,12 +47,12 @@ NOCA sandboxes are stand-ins through G5.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A worker acts before asking | conformance rules fail it | `test_worker_port.py::test_broken_worker_is_caught` |
-| No sandbox can be made | no worker runs | `test_hands.py::test_no_sandbox_no_worker` |
-| A world open socket file on the host | still reachable, a known limit | `test_hands.py::test_limit_a_world_open_socket_file_is_still_reachable` |
-| Real OpenShell egress is open | deny all but the port | `todo test_openshell_egress_deny` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A worker acts before asking | conformance rules fail it | build: check `test_worker_port.py::test_broken_worker_is_caught`; seen by: developer | `test_worker_port.py::test_broken_worker_is_caught` |
+| No sandbox can be made | no worker runs | now: refusal `aurora_slice/hands.py:run`; seen by: caller | `test_hands.py::test_no_sandbox_no_worker` |
+| A world open socket file on the host | still reachable, a known limit | to build: check `host_world_writable_sockets`; seen by: operator | `test_hands.py::test_limit_a_world_open_socket_file_is_still_reachable` |
+| Real OpenShell egress is open | deny all but the port | to build: check `sandbox_egress_open`; seen by: operator | `todo test_openshell_egress_deny` |
 
 ## Cost
 

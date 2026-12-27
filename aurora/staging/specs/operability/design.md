@@ -47,11 +47,11 @@ Sandbox needs KVM: not run here.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| An app updates and a route breaks | score falls and the Fully operable mark is removed | `todo test_remap_on_update` |
-| The mapper marks a delete as read | effect is confirmed by a sandbox diff before use | `todo test_effect_by_sandbox_diff` |
-| App text tries to instruct the mapper | runs sealed with no outside network | `todo test_mapper_sealed` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| An app updates and a route breaks | score falls and the Fully operable mark is removed | to build: event `operability.route_broken`; seen by: admin | `todo test_remap_on_update` |
+| The mapper marks a delete as read | effect is confirmed by a sandbox diff before use | to build: event `operability.effect_mismatch`; seen by: admin | `todo test_effect_by_sandbox_diff` |
+| App text tries to instruct the mapper | runs sealed with no outside network | to build: check `mapper_egress_open`; seen by: operator | `todo test_mapper_sealed` |
 
 ## Cost
 

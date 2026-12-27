@@ -44,11 +44,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| Hover errors or answers oddly | block | `test_adapters.py::test_hover_only_tightens` |
-| Its Allow is read as permission | the gate takes the stricter verdict | `test_permissions.py::test_outside_opinion_only_tightens` |
-| Non English risky words pass its rules | effect class decides, not words | `todo test_german_send_still_held` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| Hover errors or answers oddly | block | to build: event `hover.failed`; seen by: admin | `test_adapters.py::test_hover_only_tightens` |
+| Its Allow is read as permission | the gate takes the stricter verdict | to build: event `hover.overruled`; seen by: admin | `test_permissions.py::test_outside_opinion_only_tightens` |
+| Non English risky words pass its rules | effect class decides, not words | to build: event `decision.needed`; seen by: approver | `todo test_german_send_still_held` |
 
 ## Cost
 

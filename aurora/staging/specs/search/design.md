@@ -45,16 +45,16 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A hit leaks through snippet or count | filter before ranking and counting | `todo test_no_leak_in_counts` |
-| Deleted data stays indexed | delete events remove rows | `todo test_delete_reaches_index` |
-| A class is raised after indexing | row updated on the event | `todo test_reclass_reindexes` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A hit leaks through snippet or count | filter before ranking and counting | to build: check `search_uncleared_hit`; seen by: admin | `todo test_no_leak_in_counts` |
+| Deleted data stays indexed | delete events remove rows | to build: check `index_orphan_rows`; seen by: operator | `todo test_delete_reaches_index` |
+| A class is raised after indexing | row updated on the event | to build: check `index_label_mismatch`; seen by: admin | `todo test_reclass_reindexes` |
 
 ## Cost
 
 - Running: not measured; no load test has run for this part.
-- Already written (shared files are counted in each design that uses them): `aurora_contracts/permissions.py` 145 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_contracts/permissions.py` 161 lines.
 - To build: about 500 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan

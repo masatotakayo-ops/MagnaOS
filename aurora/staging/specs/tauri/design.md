@@ -45,11 +45,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| The webview gets shell or file access | capability test fails | `test_adapters.py::test_tauri_shell_is_least_privilege` |
-| Page content loads from outside | content security policy | `todo test_csp_blocks_remote` |
-| An old shell talks to a new server | version check at connect | `todo test_version_check` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| The webview gets shell or file access | capability test fails | build: check `test_adapters.py::test_tauri_shell_is_least_privilege`; seen by: developer | `test_adapters.py::test_tauri_shell_is_least_privilege` |
+| Page content loads from outside | content security policy | to build: event `shell.csp_violation`; seen by: operator | `todo test_csp_blocks_remote` |
+| An old shell talks to a new server | version check at connect | to build: refusal `shell.version_old`; seen by: caller | `todo test_version_check` |
 
 ## Cost
 

@@ -46,12 +46,12 @@ Vendor cloud and app approval: not run here; build against a mock first.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| Consent or token is revoked | connector pauses and tells the admin | `todo test_teams_revoked` |
-| A post leaves the company | held as a send | `todo test_teams_post_held` |
-| Rate limit | back off and keep the cursor | `todo test_teams_rate_limit` |
-| Air-gapped | connector paused | `todo test_teams_airgap_paused` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| Consent or token is revoked | connector pauses and tells the admin | to build: event `connector.paused`; seen by: admin | `todo test_teams_revoked` |
+| A post leaves the company | held as a send | to build: event `decision.needed`; seen by: approver | `todo test_teams_post_held` |
+| Rate limit | back off and keep the cursor | to build: event `connector.rate_limited`; seen by: operator | `todo test_teams_rate_limit` |
+| Air-gapped | connector paused | to build: event `connector.paused`; seen by: admin | `todo test_teams_airgap_paused` |
 
 ## Cost
 

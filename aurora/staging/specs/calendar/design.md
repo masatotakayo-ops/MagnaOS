@@ -45,11 +45,11 @@ Cloud accounts: not run here.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| Both sides changed one event | newer etag wins and the loser is kept in the Ledger | `todo test_sync_conflict` |
-| A booking sends invites | held as a send | `todo test_booking_held` |
-| Daylight saving shifts a slot | stored with time zone | `todo test_dst_slot` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| Both sides changed one event | newer etag wins and the loser is kept in the Ledger | to build: event `calendar.conflict`; seen by: owner | `todo test_sync_conflict` |
+| A booking sends invites | held as a send | to build: event `decision.needed`; seen by: approver | `todo test_booking_held` |
+| Daylight saving shifts a slot | stored with time zone | to build: check `slot_timezone_mismatch`; seen by: operator | `todo test_dst_slot` |
 
 ## Cost
 

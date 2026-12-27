@@ -3,7 +3,7 @@ and LiveKit. Every line is PASS or FAIL; the last line is PROBE-END. It also pas
   python deploy/staging/live_check.py            all checks
   python deploy/staging/live_check.py hold       leave one job held on each desktop (restart check)
   python deploy/staging/live_check.py finish     approve them and count again"""
-import base64, json, os, socket, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, hashlib, json, os, socket, sys, time, urllib.error, urllib.parse, urllib.request
 sys.path[:0] = ["/app", "/app/deploy/staging"]
 from aurora_slice import buzz_live, core, meeting
 import keycloak
@@ -47,8 +47,10 @@ def check(name, fn):
 
 def clear(d):
     """End any job an earlier run left open, so a check starts from a free desktop."""
-    for i in list(state(d)["open"]):
-        call("/decide", "ada", {"id": i, "decision": "deny", "desktop": d})
+    st = state(d)
+    for i in list(st["open"]):
+        if st["decide"][i]["job"]:               # a waiting access change is not a job
+            call("/decide", "ada", {"id": i, "decision": "deny", "desktop": d})
 
 def start(d):
     code, out = say(d, story[d]["request"])
@@ -172,10 +174,16 @@ def agent_joins():
     return "101 and listed as %s; changed signature %d, wrong secret %d" % (ids, bad, forged)
 
 # ---- slot: the budget follow-up
+def lift(amount):
+    """A budget change is held by the gate: the admin asks, then says yes in Decide."""
+    code, out = call("/budget", "ada", {"amount": amount, "desktop": "plant"})
+    need(code == 200 and out.get("held"), ("admin could not ask", code, out))
+    need(approve("plant", out["held"], "bo")[0] == 200, "a second admin could not approve")
+
 def budget():
     clear("plant")
     need(call("/budget", "lena", {"amount": 1000, "desktop": "plant"})[0] == 409, "a member set a budget")
-    need(call("/budget", "ada", {"amount": 0, "desktop": "plant"})[0] == 200, "admin could not set")
+    lift(0)
     try:
         job, item = start("plant")
         sent = state("plant")["sent"]
@@ -187,7 +195,7 @@ def budget():
         need(st["job"]["state"] == "queued" and st["sent"] == sent, st["job"])
         need("worker.started" not in [e["type"] for e in st["events"] if e.get("job") == job], "worker ran")
     finally:
-        need(call("/budget", "ada", {"amount": 1000, "desktop": "plant"})[0] == 200, "could not raise")
+        lift(1000)
     for _ in range(3):
         st = state("plant")
         if st["job"]["state"] == "done":
@@ -204,12 +212,31 @@ def counts(label):
         print("%s %s: jobs=%s open=%d ledger_entries=%d sent=%d chain_ok=%s relay_messages=%d" % (
             label, d, st["jobs"], len(st["open"]), st["entries"], st["sent"], st["chain_ok"], len(relay(d)[1])))
 
+def head(d, n=None):
+    """(entries, digest of the first n lines) of the signed Ledger file."""
+    with open("/data/%s/ledger.jsonl" % d, "rb") as f:
+        lines = f.readlines()
+    n = len(lines) if n is None else n
+    return len(lines), hashlib.sha256(b"".join(lines[:n])).hexdigest()
+
+def anchored():
+    was = json.loads(os.environ["ANCHOR"])
+    for d, (n, digest) in was["heads"].items():
+        have, now = head(d, n)
+        need(have >= n and now == digest, (d, "the ledger lost or changed history", n, have))
+    req = urllib.request.Request(S + "/state", headers={"Authorization": "Bearer " + was["token"]})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        need(r.status == 200, "old sign-in refused")
+    return "history of %d and %d entries kept; a sign-in from before the restart still works" % tuple(
+        was["heads"][d][0] for d in STORY)
+
 def hold():
     for d in STORY:
         clear(d)
         start(d)
         need(approve(d, state(d)["open"][0], USER[d])[0] == 200, "start")     # now held at the send
     counts("BEFORE")
+    print("ANCHOR " + json.dumps({"heads": {d: head(d) for d in STORY}, "token": token("lena")}))
     return "one job held at its send on each desktop"
 
 def finish():
@@ -229,6 +256,7 @@ if __name__ == "__main__":
     if mode == ["hold"]:
         check("jobs held before the restart", hold)
     elif mode == ["finish"]:
+        check("history and sign-in match the anchor kept on the host", anchored)
         check("jobs, Decide items, and Ledger survive the restart", finish)
     else:
         check("two users on two desktops at once, each held approval only for its desktop", two_jobs)

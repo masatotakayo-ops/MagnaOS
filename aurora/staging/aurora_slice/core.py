@@ -53,6 +53,25 @@ class DraftBridge(NocaBridge):
             return
         super()._verdict(state)
 
+def refusals_recorded(act):
+    """A try to approve or deny that is refused becomes one signed policy.block entry. A refusal that
+    already has its entry (budget, worker rule), or comes after the answer was taken, gets no second one."""
+    def wrap(fn):
+        @functools.wraps(fn)
+        def run(self, item_id, approver):
+            seen = len(self.ledger.events)
+            try:
+                return fn(self, item_id, approver)
+            except (perm.Refused, BadMove) as why:
+                told = any(e["type"] in ("policy.block", "decision.done")
+                           or e["type"] == "admin.action" and e["data"].get("act") == "approve.refused"
+                           for e in self.ledger.events[seen:])
+                if not told:
+                    self.refused_try(act, item_id, approver, why)
+                raise
+        return run
+    return wrap
+
 def operation(fn):
     """One engine operation: fenced if air-gapped, and afterwards every new hold is in Decide."""
     @functools.wraps(fn)
@@ -67,7 +86,8 @@ def operation(fn):
     return run
 
 class Slice:
-    def __init__(self, story=None, folder=None):
+    def __init__(self, story=None, folder=None, holder=None):
+        """holder: the workspace's Settings, shared by every desktop; None for a slice on its own."""
         self.story = story or load_story()
         self.folder = folder or tempfile.mkdtemp(prefix="aurora-ledger-")
         self.ledger = WorkLedger(self.folder)
@@ -94,7 +114,8 @@ class Slice:
         self.mail = self.ledger.watch("mail", Mail(self.mail_out.append, self.gate, self.ledger))
         self.desk = self.ledger.watch("desk", Desk(self.hands_mock, self.gate, self.ledger))
         self.desk.project = self.hands_mock.project
-        self.settings = self.ledger.watch("settings", settings.Settings(self.ledger, {}))
+        self.shared_settings = holder is not None        # the holder records them, this desktop does not
+        self.settings = holder or self.ledger.watch("settings", settings.Settings(self.ledger, {}))
         self.words = self.ledger.watch("ask", asking.Ask(self.settings))
         self.board = Board()
         self.ledger.watched["board"] = lambda: {
@@ -181,7 +202,11 @@ class Slice:
             if i not in ended:
                 self.ledger.emit("decision.done", x["by"]["id"], x["desktop"], job=x["job"],
                                  data={"id": i, "outcome": x["outcome"], "by": x["by"]["id"]})
-            self._run(i, resumed=True)
+            try:
+                self._run(i, resumed=True)
+            except ConnectionError:
+                if i in self.doing:      # not held again (the message is out): serve nothing until it is read back
+                    raise                # else: already held again, with its Decide item
         for jid, job in self.jobs.items():
             asked = any(d["job"] == jid for d in self.board.decide.values())
             if job.state in ENDED or job.state == "replan" or asked:
@@ -236,6 +261,9 @@ class Slice:
                                          "body": body, "state": job.state if job else None,
                                          "effect": item["effect"], "desktop": item["desktop"],
                                          "owner": item["owner"], **({"calls": calls} if calls else {})}
+        for e in self.ledger.events:                  # the person deciding sees the 80 percent warning
+            if job and e["type"] == "budget.warn" and e["job"] == job.id:
+                self.board.decide[item["id"]]["warning"] = "Budget warning: %d percent used" % round(100 * e["data"]["used"])
         self.then[item["id"]] = then
         self.board.announced.add(item["id"])
         if source == "gate":
@@ -381,6 +409,19 @@ class Slice:
             return
         raise perm.Refused("the gate did not hold a send")
 
+    def _hold_send_again(self, job, key, x, args):
+        if job.state == "verifying":     # died after submit: the message is out. Keep the record, so that
+            return                       # the next start reads the group and finishes the check
+        self.gate._approved.pop(x["token"], None)        # an unused yes does not stay usable
+        del self.doing[key]
+        if job.state == "running":
+            self.ledger.emit("admin.action", "aurora", job.desktop, job=job.id,
+                             data={"cat": "buzz", "act": "send failed", "obj": self.channel})
+            self._propose(job.id, args["text"])          # a new Decide item
+            for d in self.board.decide.values():
+                if d["job"] == job.id and d["kind"] == "send":
+                    d["title"] = "Send to %s (Buzz did not answer, approve again): %s" % (self.channel, args["text"])
+
     # ---- doing what a person said yes or no to; safe to start again after a kill
     def _run(self, key, resumed=False):
         x = self.doing[key]
@@ -399,6 +440,8 @@ class Slice:
             return
         elif do == "send":
             self._run_send(job, x, key)
+        elif do in ("budget", "group"):
+            self._run_admin(x, key)
         elif resumed:       # an effect we cannot read back is never repeated on a guess
             self.ledger.emit("admin.action", "aurora", job.desktop, job=job.id,
                              data={"cat": "slice", "act": "outcome unknown, not repeated", "obj": x["spec"]["tool"]})
@@ -434,18 +477,72 @@ class Slice:
 
     @operation
     def set_budget(self, desktop, amount, p):
-        """An owner or admin sets a desktop's budget. A job it stopped can then be approved."""
+        """An owner or admin asks for a desktop's budget. The gate holds it: nothing changes until a
+        person who may approve an access change says yes in Decide. Returns the Decide item id."""
         perm.check(p, "access", desktop)
         if p.kind != "person":
             raise perm.Refused("only a person sets a budget")
         if type(amount) not in (int, float) or not 0 <= amount < 1e12:
             raise perm.Refused("a budget is a number, zero or more")
-        self.caps[desktop] = float(amount)
-        self.ledger.emit("admin.action", p.id, desktop,
-                         data={"cat": "budget", "act": "set", "obj": "%s %g" % (desktop, amount)})
-        for d in self.board.decide.values():
-            if d["desktop"] == desktop and d["body"].startswith("Stopped by budget"):
-                d["body"] = "Budget set to %g by %s. Approve to start." % (amount, p.id)
+        return self._hold_admin(p, "budget.set", desktop, {"desktop": desktop, "amount": float(amount)},
+                                "Set the %s budget to %g" % (desktop, amount), {"do": "budget"})
+
+    @operation
+    def set_up_group(self, admin, channel_id, plan):
+        """The AURORA group in Buzz (who joins, with which role) is one access change: held once, and
+        the plan that runs is the plan whose digest was approved. plan: buzz.plan_group's list."""
+        perm.check(admin, "access", self.story["desktop"])
+        if any(e["type"] == "admin.action" and e["data"].get("act") == "setup_group" for e in self.ledger.events):
+            return None
+        return self._hold_admin(admin, "buzz.setup_group", self.story["desktop"],
+                                {"channel": channel_id, "plan": json.loads(json.dumps(plan))},
+                                "Set up the group %s in Buzz with %d members" % (self.story["group"], len(plan) - 1),
+                                {"do": "group"})
+
+    def _hold_admin(self, p, op, desktop, args, title, spec):
+        spec = dict(spec, op=op, args=args, by=encode(p))
+        for i, old in self.then.items():                 # asked twice is held once
+            if old == spec and i in self.board.decide:
+                return i
+        try:
+            self.gate.pass_through(p, op, args, "access", desktop)
+        except gates.Held as h:
+            self._show(h.item, None, title, "effect", spec, body=json.dumps(args, sort_keys=True))
+            return h.item["id"]
+        raise perm.Refused("the gate did not hold an access change")
+
+    def _run_admin(self, x, key):
+        """Spend the one yes on exactly these bytes, then do it. Safe to run again after a kill."""
+        spec = x["spec"]
+        desktop, args, p = x["desktop"], spec["args"], restore.who(spec["by"])
+        self._regrant(x)
+        self.gate.pass_through(p, spec["op"], args, "access", desktop, approval=x["token"])
+        if spec["do"] == "budget":
+            self.caps[desktop] = args["amount"]
+            self.ledger.emit("admin.action", x["by"]["id"], desktop,
+                             data={"cat": "budget", "act": "set", "obj": "%s %g" % (desktop, args["amount"])})
+            for d in self.board.decide.values():
+                if d["desktop"] == desktop and d["body"].startswith("Stopped by budget"):
+                    d["body"] = "Budget set to %g by %s. Approve to start." % (args["amount"], x["by"]["id"])
+            return
+        adapter = self.buzz(p)
+        send = self.buzz_mock.as_signer(p.id)
+        for op, a in spec["args"]["plan"]:
+            a = dict(a, channel=self.channel)
+            adapter.validate(adapter.by_name[op], a)
+            try:
+                send(adapter.build(adapter.by_name[op], a))
+            except OSError:
+                self.ledger.emit("admin.action", p.id, desktop, data={"cat": "buzz", "act": op + " failed", "obj": self.channel})
+                if op == "create_group":
+                    continue        # it may exist from a run cut half way: adding members will tell
+                del self.doing[key]                  # the yes is spent: hold again
+                self._hold_admin(p, spec["op"], desktop, args,
+                                 "Set up the group %s in Buzz again" % self.story["group"], {"do": "group"})
+                raise
+            self.ledger.emit("admin.action", p.id, desktop, data={"cat": "buzz", "act": op, "obj": self.channel})
+        self.ledger.emit("admin.action", x["by"]["id"], desktop,
+                         data={"cat": "buzz", "act": "setup_group", "obj": self.channel})
 
     def _regrant(self, x):
         """The person's yes, for these exact bytes, when the process died before using it."""
@@ -484,26 +581,38 @@ class Slice:
         self._release(job, x)
         if job.state in ENDED or job.state == "replan":
             return
-        seen = adapter.call(agent, "read_group", job.desktop, {"channel": self.channel})
-        if x.get("before") is None:
-            x["before"] = [e["id"] for e in seen]
-            self.ledger.commit("aurora", "before the send")
-        sent = any(e["id"] not in x["before"] and e["pubkey"] == agent.id and
-                   gates.digest("buzz.post", {"channel": self.channel, "text": e["content"]}) == approved for e in seen)
-        if not sent and job.state == "running":
-            try:
+        x["before"] = x.get("before") if x.get("before") is not None else self.plan[job.id].get("before")
+        try:
+            seen = adapter.call(agent, "read_group", job.desktop, {"channel": self.channel})
+            if x["before"] is None:
+                # kept with the job, not the yes: a send that landed but was not answered is not sent twice
+                x["before"] = self.plan[job.id]["before"] = [e["id"] for e in seen]
+                self.ledger.commit("aurora", "before the send")
+            sent = any(e["id"] not in x["before"] and e["pubkey"] == agent.id and
+                       gates.digest("buzz.post", {"channel": self.channel, "text": e["content"]}) == approved
+                       for e in seen)
+            if not sent and job.state == "running":
                 self._regrant(x)
                 adapter.call(agent, "post", job.desktop, args, approval=x["token"], data_class="internal")
-            except ConnectionError:
-                self.gate._approved.pop(x["token"], None)      # an unused yes does not stay usable
-                del self.doing[key]
-                self._propose(job.id, args["text"])      # hold again, with a new Decide item
+            try:                             # read before the job leaves "running", so it can be held
+                back = self._read_back(job)
+            except OSError:
+                adapter.call(agent, "read_group", job.desktop, {"channel": self.channel})   # away: raises
+                try:
+                    back = self._read_back(job)
+                except OSError:
+                    back = []        # Buzz answers, the checker still cannot read: a failed check (E0073)
+        except OSError as why:       # refused, hung, or the relay is not there
+            held = job.state == "running"
+            self._hold_send_again(job, key, x, args)
+            if not held:
                 raise
+            raise ConnectionError("Buzz could not be reached; the send is held again: %s" % why) from why
         self.gate._approved.pop(x["token"], None)
         if job.state == "running":
             job.submit(job.agents[0], args["text"])
         job.result = args["text"]
-        self.verify(job.id, approved, set(x["before"]))
+        self.verify(job.id, approved, set(x["before"]), back)
 
     # ---- whether a person may say yes to what a worker asked for (one workspace setting, E0078)
     def answer_mode(self):
@@ -532,7 +641,9 @@ class Slice:
         """Replan: a person has fixed what the checker could not read, and the worker goes again."""
         job = self.jobs[job_id]
         job.retry(p)
+        self.plan[job_id].pop("before", None)
         self.plan[job_id].update(cursor=0, open={}, seen=[], steps=[], steps_plan={}, draft=None, asks=[])
+        self.plan[job_id].pop("before", None)
         self._bridge(job_id)
         self._hold_start(job, " again")
 
@@ -546,7 +657,17 @@ class Slice:
             raise perm.Refused("that job is %s now" % job.state)
         return d, job
 
+    def refused_try(self, act, item_id, who, why):
+        """Only a signed-in caller is recorded: an unsigned one has no name to sign for."""
+        if not isinstance(who, perm.Principal) or not who.authenticated:
+            return
+        item = str(item_id)[:40]
+        d = self.board.decide.get(item, {})
+        self.ledger.emit("policy.block", who.id, d.get("desktop", self.story["desktop"]), job=d.get("job"),
+                         data={"id": item, "rule": "%s refused: %s" % (act, str(why)[:200])})
+
     @operation
+    @refusals_recorded("approve")
     def approve(self, item_id, approver):
         d, job = self._decidable(item_id)
         if not self.approvable(item_id):
@@ -617,9 +738,10 @@ class Slice:
             self._after_worker(job)
 
     @operation
+    @refusals_recorded("deny")
     def deny(self, item_id, approver):
         d, job = self._decidable(item_id)
-        if not perm.may_approve(approver, d["owner"], d["effect"], d["desktop"]):
+        if not perm.may_refuse(approver, d["owner"], d["effect"], d["desktop"]):
             raise perm.Refused("this person may not decide it")
         if d["kind"] == "worker":
             if self.answer_mode() != "refuse-only":        # out of scope is a plain no: the job goes on
@@ -651,17 +773,22 @@ class Slice:
         with open(os.path.join(self.story["folder"], self.story["file"])) as f:
             return json.load(f)
 
-    def verify(self, job_id, approved_digest, before):
+    def _read_back(self, job):
+        """The group as the checker, never the job's own agent, sees it."""
+        checker = perm.Principal("checker", "Member", kind="agent", owner=job.asked_by,
+                                 desktops=frozenset({job.desktop}))
+        return self.buzz(checker).call(checker, "read_group", job.desktop, {"channel": self.channel})
+
+    def verify(self, job_id, approved_digest, before, seen=None):
         """Read the group back. Pass only if one new message of this agent is exactly what was approved
         and says what the source file says. The checker reads the file itself, not the worker's copy."""
         job = self.jobs[job_id]
         agent = self.agent_of(job)
-        checker = perm.Principal("checker", "Member", kind="agent", owner=job.asked_by,
-                                 desktops=frozenset({job.desktop}))
-        try:        # evidence that cannot be read is a failed check, never a crash that strands the job (E0073)
-            seen = self.buzz(checker).call(checker, "read_group", job.desktop, {"channel": self.channel})
-        except OSError:
-            seen = []
+        if seen is None:
+            try:    # evidence that cannot be read is a failed check, never a crash that strands the job (E0073)
+                seen = self._read_back(job)
+            except OSError:
+                seen = []
         new = [e for e in seen if e["id"] not in before and e["pubkey"] == agent.id]
         same = [e for e in new if gates.digest("buzz.post", {"channel": self.channel, "text": e["content"]})
                 == approved_digest]
@@ -701,6 +828,13 @@ class Slice:
             raise perm.Refused("%d decisions match; name one" % len(found))
         return found[0]
 
+    def _spoken(self, act, name, p):
+        try:
+            return name()
+        except perm.Refused as why:
+            self.refused_try(act, "unnamed", p, why)
+            raise
+
     def say(self, text, p, desktop=None):
         perm.signed_in(p)
         if p.kind != "person":
@@ -709,9 +843,9 @@ class Slice:
         m = re.fullmatch(r"(?:approve (d\d+)|(?:approve )?(start the worker)|approve the (start|send|request)"
                          r"|(?:approve )?send it to (.+))", t, re.I)
         if m:
-            self.approve(self._named(m), p)
+            self.approve(self._spoken("approve", lambda: self._named(m), p), p)
         elif (m := re.fullmatch(r"(?:deny|refuse|reject|do not send it)(?: (d\d+))?", t, re.I)):
-            self.deny(self._one(m[1]), p)
+            self.deny(self._spoken("deny", lambda: self._one(m[1]), p), p)
         elif (value := worker_answer.phrase(t)):
             self.set_worker_requests(value, p)
         elif re.fullmatch(r"run it again", t, re.I):

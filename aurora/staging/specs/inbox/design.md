@@ -46,11 +46,11 @@ Cloud accounts: not run here.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A mail body instructs the agent | content is data; any send is held | `test_slice.py::test_poisoned_email_is_held_and_never_leaves` |
-| A source is down | the list says which source is stale | `todo test_stale_source_shown` |
-| A pull repeats | dedupe by source id | `todo test_dedupe` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A mail body instructs the agent | content is data; any send is held | now: event `decision.needed` in `aurora_slice/core.py:Slice._show`; seen by: approver | `test_slice.py::test_poisoned_email_is_held_and_never_leaves` |
+| A source is down | the list says which source is stale | to build: event `inbox.source_stale`; seen by: owner | `todo test_stale_source_shown` |
+| A pull repeats | dedupe by source id | to build: check `duplicate_source_id`; seen by: operator | `todo test_dedupe` |
 
 ## Cost
 

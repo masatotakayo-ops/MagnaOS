@@ -4,6 +4,8 @@ import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tests"))
 from test_designs import symbol
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from detections import D as DETECT
 C, S, A = "aurora_contracts/", "aurora_slice/", "aurora_contracts/adapters/"
 D = {}
 def d(slug, title, summary, deps, store, built, plan, data, fail, est, cost="", live="", gates=""):
@@ -23,10 +25,16 @@ d("job", "Job model", "The one unit of work. State changes are events; only the 
    "Two desktops run jobs at once > each job is locked on its own; one Ledger writer > concurrent_desktops"], 250)
 d("ledger", "Work Ledger", "Signed, hash-chained record of every step; the single source for Activity, Decide, and audit.",
   "Ed25519 (ours), optional outside witness; Buzz audit log is the planned second copy", "ledger.jsonl, head.json, ledger.key (mode 600)",
+  S+"workspace.py:Workspace.anchor "+S+"workspace.py:Workspace.admit "+S+"workspace.py:problems "+
   S+"ledger.py:WorkLedger.emit "+S+"ledger.py:WorkLedger.commit "+S+"ledger.py:check_folder "+S+"witness.py:Witness.note "+C+"events.py:Ledger.check",
   ["ledger:WorkLedger.export(self, since, classes)", "ledger:WorkLedger.rotate_key(self, new_key)", "ledger:mirror_to_buzz(entry, relay)"],
   ["Entry fields: seq, type, ts, actor, desktop, job, data, prev, sig", "Head record: count, head hash, signature; witness holds the same notes on another account"],
-  ["An entry is edited, removed, or reordered > the ledger refuses to open > test_slice.py::test_tamper_suite_refuses_all",
+  ["A desktop chain is deleted or put back older > not opened, health red, other desktops served > test_workspace.py::test_an_older_or_deleted_desktop_is_refused",
+   "A desktop chain is rewritten with its own key > the workspace chain no longer matches > test_workspace.py::test_a_history_rewritten_with_the_desktops_own_key_is_refused",
+   "Killed after a desktop write, before the anchor > allowed; those entries are not yet covered > test_workspace.py::test_entries_written_after_the_last_anchor_are_allowed_and_not_yet_covered",
+   "Both chains are put back together > seen only by an anchor outside the server > test_workspace.py::test_putting_back_both_chains_together_needs_an_outside_anchor",
+   "The workspace chain is changed > no desktop is served until it is repaired > test_workspace.py::test_a_changed_workspace_chain_stops_the_start",
+   "An entry is edited, removed, or reordered > the ledger refuses to open > test_slice.py::test_tamper_suite_refuses_all",
    "An older copy is put back > the witness refuses start > test_witness.py::test_the_slice_refuses_to_start_on_a_rolled_back_ledger",
    "Power loss leaves a torn line > refused, a person repairs > test_r13.py::test_a_torn_ledger_line_is_refused",
    "The signing key is stolen > witness limits rollback only; rotation is not built > key_rotation"], 300,
@@ -36,7 +44,8 @@ d("decide", "Decide", "One queue of everything waiting on a person, with evidenc
   S+"core.py:Slice.approve "+S+"core.py:Slice.deny "+S+"core.py:Slice.approvable "+C+"gate.py:Gate.approve "+C+"permissions.py:may_approve",
   ["decide:Queue.items(self, principal)", "decide:Queue.expire(self, now)", "decide:Queue.undo(self, item_id, principal)", "decide:Queue.add_from(self, source, evidence)"],
   ["Item: id, job, title, body, kind, source, effect, desktop, requester, owner, digest, labels, undo window"],
-  ["The wrong person approves > refused, the item stays > test_slice.py::test_who_may_not_approve",
+  ["The wrong person approves > refused, the item stays, and the try is a signed refusal in the Ledger > test_slice.py::test_who_may_not_approve",
+   "A refused try leaves no trace > every refused approve and deny is one signed policy.block entry naming the person > test_refusals.py::test_every_refused_try_is_one_signed_entry",
    "One yes is used twice > the token is popped on first use > test_slice_carried.py::test_an_approval_is_spent_once",
    "The job dies while an item is open > the held effect cannot be released > test_r14.py::test_a_dead_jobs_held_effects_cannot_be_released",
    "An item waits past its undo or expiry time > no expiry is built yet; expiry must deny, never allow > expiry_denies"], 350,
@@ -47,7 +56,8 @@ d("safety-gate", "Safety gate", "Every effect passes one verdict: allow, hold, o
   ["safety_gate:five_questions(step, screen, previous)", "safety_gate:classify_effect(capability)"],
   ["Effects: read, write, send, delete, pay, access, credential, outside_write; pay, access, and credential may never be relaxed",
    "Question 1 target and 5 one clear target come from the capability card, 2 from the effect, 3 from NeMo, 4 from the checker"],
-  ["A rule tries to relax money, access, or credentials > the gate refuses to start > test_permissions.py::test_rules_may_relax_send_but_never_money_access_or_credentials",
+  ["With the second-person setting on (off by default, the owner has not decided), an admin approves the access change they asked for > refused on both doors, another admin or the owner must say yes > test_second_person.py::test_the_asker_cannot_approve_an_access_change",
+   "A rule tries to relax money, access, or credentials > the gate refuses to start > test_permissions.py::test_rules_may_relax_send_but_never_money_access_or_credentials",
    "An outside screen says Allow to a held effect > ignored, only tightening counts > test_permissions.py::test_outside_opinion_only_tightens",
    "A worker acts without asking > the jail leaves one port that holds it > test_hands.py::test_every_unasked_effect_is_held_and_nothing_happens",
    "An effect is wrongly labelled read > effect must come from the declared capability, not the label > effect_from_capability"], 300,
@@ -60,7 +70,9 @@ d("budgets", "Budget Economy", "Money and request limits per job and desktop, on
   ["A cost is too dear > nothing runs, by any sentence > test_budget.py::test_too_dear_for_the_desktop_nothing_runs_by_any_sentence",
    "A restart charges twice > one ref is paid once > test_budget.py::test_contract_pays_one_ref_once",
    "Two jobs spend one allowance at once > reserve under one lock before the first effect > concurrent_reserve",
-   "A person raises the budget > the stopped job continues, and the budget survives a restart > test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart"], 250,
+   "A person raises the budget > the stopped job continues, and the budget survives a restart > test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart",
+   "A budget is changed without a yes > the gate holds it as an access change; one approval, once > test_staging.py::test_a_budget_stop_shows_in_decide_and_only_an_admin_can_lift_it_across_a_restart",
+   "Spending passes 80 percent unseen > budget.warn is signed into the Ledger and shown on the Decide item > test_staging.py::test_eighty_percent_of_a_desktop_budget_warns_in_the_ledger_and_in_decide"], 250,
   "No money is measured here: the model is a stand-in. Price per run stays 'not measured' until a real model reports tokens.")
 d("autonomy", "Earned autonomy", "Trust per agent and routine: Propose, Act with review, Act and report.",
   "Job model, Ledger", "derived from verify.pass and verify.fail events; never stored as a free value",
@@ -281,14 +293,24 @@ adapter("buzz", "Buzz", "Buzz plan_group", "People and groups; AURORA adds label
   ["A group type refuses agents or a DM passes 9 people > mapped to a private stream > test_adapters.py::test_a_group_with_an_agent_maps_to_a_buzz_type_that_takes_agents",
    "An uncleared joiner is added > never reaches the relay > test_adapters.py::test_an_uncleared_joiner_never_reaches_the_relay",
    "A label is lowered later > recorded once, cannot be lowered > test_adapters.py::test_a_new_groups_label_is_recorded_once_and_cannot_be_lowered",
-   "A client posts to the relay directly and skips the gate > relay is reachable only through AURORA > relay_not_published"], 700,
-  ["buzz:subscribe(channels, since)"], live="Staging signs events to aurora/buzz:82f5941 and reads them back (deploy/smoke.sh).", gates="Voice module with GPL espeak-ng is not used.", extra=" "+S+"buzz_live.py:LiveBuzz.as_signer")
+   "A client posts to the relay directly and skips the gate > relay is reachable only through AURORA > relay_not_published",
+   "The checker loses one read back after a send > it reads again; the job ends done, not replan, and nothing is posted twice > test_outage.py::test_one_lost_read_back_is_read_again_and_the_job_is_done",
+   "A group is set up without a yes > the whole plan is one held access change; it runs once, on the approved bytes > test_staging.py::test_the_group_is_set_up_only_after_one_admin_yes_and_survives_a_restart_while_held",
+   "The relay is gone when an approved send runs > the unused yes is dropped, the send is held again, and it lands once when the relay is back > test_desktops.py::test_a_relay_that_is_gone_holds_the_send_again_and_sends_once",
+   "Buzz is down when a held send is approved > the job is held again with a new Decide item and a Ledger entry, the caller gets 503, and it is sent once after a later yes > test_outage.py::test_buzz_down_holds_the_send_again_and_it_goes_out_once",
+   "The relay stores the message but its reply or the read back is lost > held again; the next yes finds the message and does not post it twice > test_outage.py::test_a_lost_reply_never_posts_twice",
+   "The slice dies after a send and before the job ends, Buzz away at the next start > the record is kept, the desktop waits, the check finishes when Buzz is back > test_verify_kill.py::test_kill_before_read_back_then_relay_away",
+   "The slice restarts during the outage with an approved send > it starts, holds the send again, and waits for a yes > test_outage.py::test_a_restart_during_the_outage_starts_and_holds_the_send"], 700,
+  ["buzz:subscribe(channels, since)"], live="Staging signs events to aurora/buzz:82f5941 and reads them back (deploy/smoke.sh).", gates="Voice module with GPL espeak-ng is not used.", extra=" "+S+"buzz_live.py:LiveBuzz.as_signer "+S+"core.py:Slice.set_up_group")
 adapter("livekit", "LiveKit", "LiveKit.validate LiveKit.build", "Meetings and huddles over the RoomService API.",
   "LiveKit server; recordings in project storage", ["Ops: start_meeting, who_is_there, remove, send_note, set_permission, end_meeting"],
   ["A hidden agent listens > refused > hidden_participant_refused",
    "An uncleared person joins a classified room > place labels apply > test_adapters.py::test_meetings_use_the_same_places",
-   "Recording starts without consent > blocked until every join has seen the notice > consent_before_record"], 700,
-  ["livekit:person_token(principal, room)", "livekit:record(room, consent)"], live="An agent joins livekit-server v1.14.1 with its own token (deploy/smoke.sh); media is not sent.", extra=" "+S+"meeting.py:agent_token")
+   "Recording starts without consent > blocked until every join has seen the notice > consent_before_record",
+   "Someone else posts a join to AURORA > the signature is checked and nothing is written > test_meeting_hook.py::test_what_livekit_did_not_sign_is_refused",
+   "LiveKit delivers one join twice > one Ledger entry > test_meeting_hook.py::test_one_entry_per_join_also_after_a_restart",
+   "AURORA is down when an agent joins > LiveKit retries, then drops it: the join is missing from the Ledger > join_lost_while_down"], 700,
+  ["livekit:person_token(principal, room)", "livekit:record(room, consent)"], live="An agent joins livekit-server v1.14.1 with its own token (deploy/smoke.sh); a media connection from Chromium writes meeting.join (deploy/join_live.py).", extra=" "+S+"meeting.py:agent_token "+S+"meeting.py:hook "+S+"meeting.py:joined")
 adapter("livekit-agents", "LiveKit agents", "check_packages", "Agents that attend meetings, take notes, and answer.",
   "notes saved as artifacts", ["Package list is checked; the local inference package is never installed"],
   ["The blocked package is installed > build fails > test_adapters.py::test_livekit_agents_blocked_package",
@@ -299,7 +321,8 @@ adapter("keycloak", "Keycloak", "Keycloak.build", "Sign-in broker and directory 
   "Keycloak's database", ["Ops: list_people, add_person, change_person, sign_out, add_to_group"],
   ["A person is added without a yes > held as an access effect > test_adapters.py::test_keycloak",
    "Directory sync removes many people at once > held above a limit for an owner > mass_removal_held",
-   "The realm drifts from the Admin API file > run against the real container > realm_routes_live"], 250,
+   "The realm drifts from the Admin API file > run against the real container > realm_routes_live",
+   "A realm group or role names another person's desktop > personal desktop keys are reserved, and only their owner resolves to them > test_desktops.py::test_no_realm_group_or_role_opens_another_persons_desktop"], 250,
   ["keycloak:import_realm(path)"], live="Run the five operations against keycloak 26.8.4; routes rest on documentation today.")
 adapter("tauri", "Tauri", "Tauri.capability Tauri.build", "Desktop shell with the least permissions.",
   "none", ["Commands: title, show, hide, focus, emit; capability file lists only these"],
@@ -341,7 +364,7 @@ def write(slug, x, out):
         else:
             todo.append(("todo test_" + test, mode, what))
             test = "todo test_" + test
-        rows.append("| %s | %s | `%s` |" % (mode, what, test))
+        rows.append("| %s | %s | %s | `%s` |" % (mode, what, DETECT[slug].get(mode) or DETECT[slug][test.replace("todo test_", "")], test))
     counts = ", ".join("`%s` %d lines" % (p, sum(1 for _ in open(os.path.join(ROOT, p)))) for p in files)
     text = ["# Implementation Plan: %s" % x["title"], "", "**Branch**: `%s` | **Date**: 2026-12-26 | **Design gate**: G4" % slug, "",
       "## Summary", "", x["summary"], "",
@@ -355,7 +378,7 @@ def write(slug, x, out):
       "## Project Structure", "", "Built code stays where it is. New code goes in `services/` (one module per service) with its tests in `tests/`.", "",
       "## Complexity Tracking", "", x["gates"] or "No violation of the constitution to justify.", "",
       "## Interfaces", ""] + built + plan + ["", "## Data", ""] + ["- " + s for s in x["data"]] + [
-      "", "## Failure modes", "", "| What breaks | What AURORA does | Test |", "|---|---|---|"] + rows + [
+      "", "## Failure modes", "", "| What breaks | What AURORA does | Detected by | Test |", "|---|---|---|---|"] + rows + [
       "", "## Cost", "",
       "- Running: " + (x["cost"] or "not measured; no load test has run for this part."),
       "- Already written (shared files are counted in each design that uses them): " + counts + ".",

@@ -1,71 +1,73 @@
 """The slice as a service: one engine and one signed Ledger per desktop, signed in by the real
-Keycloak, posting to the real Buzz relay. A token opens only the desktops it names.
+Keycloak, posting to the real Buzz relay. Desktops come from the realm groups in the token, plus one
+personal desktop per person (aurora_slice/desktops.py).
 Still stand-ins: worker, draft text, mail, tool hands, network policy, jail (deploy/STANDINS.md)."""
 import json, os, sys, threading, time, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 sys.path[:0] = ["/app", "/app/deploy/staging"]
 from aurora_contracts import identity, permissions as perm
-from aurora_contracts.adapters.buzz import plan_group
 from aurora_contracts.job import BadMove
-from aurora_slice import core, meeting, mocks, model, server, verify
+from aurora_slice import core, desktops, meeting, mocks, model, server, verify, workspace
 import keycloak
 
 DATA = os.environ.get("AURORA_DATA", "/data")
-STORIES = {"plant": "story.json", "finance": "story_finance.json"}
 HOSTS = ("127.0.0.1", "localhost", "slice")
 LIVE = os.environ.get("AURORA_BUZZ") != "stand-in"
 
-def load(desktop):
-    story = core.load_story(os.path.join(core.CONFIG, STORIES[desktop]))
-    folder = os.path.join(DATA, desktop)
+EVERY = ("show every desktop", "status everywhere", "show status everywhere")
+
+def load(desktop, story, folder, top):
+    """One engine for one desktop. Desktops.get calls this under its own lock, one at a time."""
+    top.admit(desktop)
     if LIVE:
         from aurora_slice import buzz_live
         mocks.MockBuzz = lambda: buzz_live.LiveBuzz(namespace=desktop)
-    return core.Slice(story, folder)
-
-def make_group(app):
-    """The AURORA group in Buzz: a private stream, the person as member, the agent as bot.
-    Buzz's own 'group' type refuses agents, and a direct message stops at 9 people."""
-    buzz = app.buzz_mock
-    done = os.path.join(app.folder, "buzz-group.json")
-    if os.path.exists(done):
-        return
-    person = perm.Principal(app.story["person"]["id"], "Member", desktops=frozenset({app.story["desktop"]}))
-    agent = app.agent_for(person)
-    # only an admin may make a group (permissions: "access"), so the workspace admin is its creator
-    admin = perm.Principal("ada", "Admin", desktops=person.desktops)
-    plan = plan_group([(admin, admin.id), (person, person.id), (agent, agent.id)], app.story["desktop"],
-                      name=app.story["group"], channel=buzz.channel(app.channel))
-    # AURORA's checker reads the group back before a job is Done, so it has to be a member too
-    plan.append(("add_member", {"channel": plan[0][1]["channel"], "pubkey": "checker", "member_kind": "agent"}))
-    buzz.pubkey("checker")
-    for op, args in plan:
-        # the same operations the adapter offers, written by the workspace itself at set-up
-        kinds = {"create_group": 9007, "add_member": 9000}
-        if op == "create_group":
-            tags = [["h", app.channel], ["name", args["name"]], ["channel_type", args["type"]],
-                    ["visibility", args["visibility"]]]
-            req = {"kind": kinds[op], "tags": tags, "content": ""}
-        else:
-            role = {"agent": "bot", "service": "admin"}.get(args["member_kind"], "member")
-            req = {"kind": kinds[op], "tags": [["h", app.channel], ["p", args["pubkey"]], ["role", role]],
-                   "content": ""}
-            if args["member_kind"] == "agent":
-                req["signer"] = "aurora-service"
-        buzz.as_signer(admin.id)(req)
-    with open(done, "w") as f:
-        json.dump({"channel": buzz.channel(app.channel), "type": "stream", "visibility": "private",
-                   "agent_pubkey": buzz.pubkey(agent.id)}, f)
+    return core.Slice(story, folder, holder=top.settings)
 
 def main():
+    print("second person for access changes:", "on" if perm.second_person() else "off", flush=True)
     mocks.MOCKED = tuple(m for m in mocks.MOCKED
                          if not m.startswith("Keycloak") and not (LIVE and m.startswith("Buzz")))
-    apps, locks = {}, {}
-    for d in STORIES:
-        apps[d], locks[d] = load(d), threading.RLock()
-        if LIVE:
-            make_group(apps[d])
+    top = workspace.Workspace(DATA)
+    boards, asked_setup = desktops.Desktops(DATA, lambda d, s, f: load(d, s, f, top)), set()
+    for d in boards.saved():          # a restart finds every desktop that ever held something
+        try:
+            top.anchor(d, boards.get(d)[0].ledger)
+        except OSError as e:          # relay away or history broken: tried again on its next visit
+            print("desktop", d, "not opened yet:", e, flush=True)
+
+    def offer_group(app, lock, p, desktop):
+        """The first time an admin of a desktop comes by, the group set-up is held in their name.
+        Once per process: a no is asked again only after a restart."""
+        if not LIVE or desktop in asked_setup:
+            return
+        try:
+            perm.check(p, "access", desktop)
+        except perm.Refused:
+            return
+        with lock:
+            desktops.set_up_group(app, p)
+            asked_setup.add(desktop)
+        top.anchor(desktop, app.ledger)
+
+    def everywhere(p):
+        """One answer across the desktops this person may read, each asked under its own lock and
+        refused or left out by the same rule as its own door. Each figure is anchored first."""
+        seen = {}
+        for d in sorted(list(boards.apps)):
+            try:
+                q, _key = desktops.resolve(p, d, known=tuple(boards.apps))
+            except perm.Refused:
+                continue
+            app, lock = boards.get(d)
+            with lock:
+                top.anchor(d, app.ledger)
+                seen[d] = {"jobs": {j.id: j.state for j in app.jobs.values()}, "open": len(app.board.decide),
+                           "airgapped": bool(app.airgapped()), "worker_answer": app.answer_mode(),
+                           "entries": len(app.ledger.events), "head": app.ledger.head()}
+        return {"desktops": seen, "workspace_head": top.ledger.head()}
+
     keys = keycloak.keys()[1]
 
     class H(BaseHTTPRequestHandler):
@@ -92,29 +94,62 @@ def main():
                                           keycloak.ISSUER, keycloak.AUDIENCE, time.time())
             except perm.Refused as e:
                 return self._json(401, {"error": str(e)})
-            desktop = asked or next((d for d in sorted(apps) if d in p.desktops), "plant")
             try:
-                if p.kind != "person":
-                    raise perm.Refused("people only")
-                if desktop not in apps:
-                    raise perm.Refused("no such desktop")
-                perm.check(p, "read", desktop, data_class="internal")
+                return desktops.resolve(p, asked, known=tuple(boards.apps))
             except perm.Refused as e:
                 return self._json(403, {"error": str(e)})
-            return p, desktop
+
+        def _record_outsider(self, a, desktop):
+            """A signed-in person turned away from another desktop's Decide: that desktop's Ledger says so.
+            Runs BEFORE the 403 goes out, so the entry is on disk when the caller has the answer."""
+            act = a.get("decision") if self.path == "/decide" else None
+            if self.path == "/say":
+                t = str(a.get("text", "")).strip().lower()
+                act = next((v for k, v in (("approve", "approve"), ("deny", "deny"), ("refuse", "deny"),
+                                           ("reject", "deny")) if t.startswith(k)), None)
+            if desktop not in boards.apps or act not in ("approve", "deny"):
+                return
+            scheme, _, tok = self.headers.get("Authorization", "").partition(" ")
+            try:
+                p = identity.authenticate(tok if scheme == "Bearer" else "", keys,
+                                          keycloak.ISSUER, keycloak.AUDIENCE, time.time())
+            except perm.Refused:
+                return                                  # no name to sign for
+            try:
+                desktops.resolve(p, desktop, known=tuple(boards.apps))
+            except perm.Refused as why:
+                app, lock = boards.get(desktop)
+                with lock:
+                    app.refused_try(act, a.get("id", "unnamed"), p, why)
+                top.anchor(desktop, app.ledger)
 
         def do_GET(self):
             u = urlparse(self.path)
             q = parse_qs(u.query)
+            if u.path == "/workspace":
+                who = self._who(None)
+                if who is None:
+                    return
+                try:
+                    return self._json(200, everywhere(who[0]))
+                except OSError as e:
+                    return self._json(503, {"error": str(e)})
             who = self._who(q.get("desktop", [None])[0])
             if who is None:
                 return
-            app = apps[who[1]]
+            if u.path == "/desktops":
+                own = desktops.personal_key(who[0])
+                return self._json(200, {"desktops": desktops.group_desktops(who[0]) + ([desktops.MINE] if own else [])})
             if u.path == "/":
                 return self._send(200, server.page(os.path.join(server.HERE, "mockup.html")), "text/html")
             if u.path != "/state":
                 return self._json(404, {"error": "no such path"})
-            with locks[who[1]]:
+            try:
+                app, lock = boards.get(who[1])
+                offer_group(app, lock, *who)
+            except (OSError, ConnectionError) as e:
+                return self._json(503, {"error": str(e)})
+            with lock:
                 job = next(reversed(app.jobs.values()), None)
                 after = int(q.get("after", ["-1"])[0])
                 self._json(200, {
@@ -124,11 +159,38 @@ def main():
                     "decide": app.board.decide,
                     "refuse_only": [i for i in app.board.decide if not app.approvable(i)],
                     "sent": len(app.buzz_mock.log), "chain_ok": app.ledger.check(),
+                    "budget": {"spent": sum(j.spent_money for j in app.jobs.values()),
+                               "limit": app.caps.get(who[1], app.story.get("desktop_budget", app.story.get("budget")))},
+                    "warnings": [dict(e["data"], seq=e["seq"]) for e in app.ledger.events
+                                 if e["type"] == "budget.warn" and e["desktop"] == who[1]],
                     "entries": len(app.ledger.events),
                     "events": [e for e in app.ledger.feed()
                                if e["seq"] > after and e["desktop"] in (who[1], "workspace")]})
 
+        def _meeting_hook(self):
+            """LiveKit's door: no person signs in here, the meeting server's signature does."""
+            size = int(self.headers.get("Content-Length") or 0)
+            if not 0 < size <= 65536:
+                return self._json(400, {"error": "bad size"})
+            key, _, secret = os.environ["LIVEKIT_KEYS"].partition(":")
+            try:
+                got = meeting.hook(key.strip(), secret.strip(), self.headers.get("Authorization", ""),
+                                   self.rfile.read(size))
+            except perm.Refused as e:
+                return self._json(401, {"error": str(e)})
+            except (ValueError, KeyError, TypeError):
+                return self._json(400, {"error": "not a meeting event"})
+            if got is None or got[0] not in boards.apps:
+                return self._json(200, {"recorded": False})
+            app, lock = boards.get(got[0])
+            with lock:
+                done = meeting.joined(app.ledger, *got)
+                top.anchor(got[0], app.ledger)
+            self._json(200, {"recorded": done})
+
         def do_POST(self):
+            if self.path == "/meeting/hook":
+                return self._meeting_hook()
             if self.headers.get("Content-Type") != "application/json":
                 return self._json(403, {"error": "JSON only"})
             try:
@@ -138,12 +200,17 @@ def main():
                     raise ValueError("desktop")
             except (ValueError, AttributeError):
                 return self._json(400, {"error": "not a JSON object"})
+            self._record_outsider(a, asked)
             who = self._who(asked)
             if who is None:
                 return
             p, desktop = who
-            app, reply = apps[desktop], {}
+            reply, app = {}, None
             try:
+                if self.path == "/say" and str(a.get("text", "")).strip().rstrip(".!").lower() in EVERY:
+                    return self._json(200, everywhere(p))
+                app, lock = boards.get(desktop)
+                offer_group(app, lock, p, desktop)
                 if self.path == "/meeting/token":
                     key, _, secret = os.environ["LIVEKIT_KEYS"].partition(":")
                     reply = {"token": meeting.agent_token(key.strip(), secret.strip(), app.agent_for(p),
@@ -151,19 +218,22 @@ def main():
                 elif self.path == "/model/ask":
                     reply = {"said": model.Model().generate(p, desktop, str(a["text"]))}
                 else:
-                    with locks[desktop]:
+                    with lock:
                         if self.path == "/say":
                             reply = {"said": app.say(a["text"], p, desktop)}
                         elif self.path == "/decide":
                             {"approve": app.approve, "deny": app.deny}[a["decision"]](a["id"], p)
                         elif self.path == "/budget":
-                            app.set_budget(desktop, a["amount"], p)
+                            reply = {"held": app.set_budget(desktop, a["amount"], p)}
                         else:
                             return self._json(404, {"error": "no such path"})
             except (perm.Refused, BadMove, KeyError, TypeError, ValueError) as e:
                 return self._json(409, {"error": str(e)})
             except (OSError, ConnectionError) as e:
                 return self._json(503, {"error": str(e)})
+            finally:                        # before any answer: what the caller is told of is anchored
+                if app is not None:
+                    top.anchor(desktop, app.ledger)
             self._json(200, reply)
 
     ThreadingHTTPServer(("0.0.0.0", 8765), H).serve_forever()
@@ -176,7 +246,13 @@ def health():
     except urllib.error.HTTPError as e:
         if e.code != 401:
             return 1
-    return max(verify.main([os.path.join(DATA, d)]) for d in STORIES)
+    bad = workspace.problems(DATA)
+    for why in bad:
+        print("FAILED:", why)
+    saved = desktops.Desktops(DATA).saved()
+    if os.path.exists(os.path.join(DATA, workspace.FOLDER, "ledger.jsonl")):
+        saved.append(workspace.FOLDER)
+    return max([verify.main([os.path.join(DATA, d)]) for d in saved] + [1 if bad else 0])
 
 if __name__ == "__main__":
     sys.exit(health() if sys.argv[1:] == ["health"] else main())

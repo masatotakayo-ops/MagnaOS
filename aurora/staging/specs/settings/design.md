@@ -48,12 +48,12 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A write to the owning part fails | nothing changes | `test_settings.py::test_a_failed_write_changes_nothing` |
-| Someone turns the gate off | fixed value | `test_settings.py::test_the_safety_gate_cannot_be_turned_off` |
-| Undo after a later change | refused | `test_settings.py::test_undo_refuses_when_changed_since` |
-| The owning part changes a value behind AURORA | read from the owner, no copy kept | `test_settings.py::test_get_reads_the_owning_part_and_keeps_no_copy` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A write to the owning part fails | nothing changes | to build: event `setting.write_failed`; seen by: admin | `test_settings.py::test_a_failed_write_changes_nothing` |
+| Someone turns the gate off | fixed value | now: refusal `aurora_contracts/settings.py:Settings.admit`; seen by: caller | `test_settings.py::test_the_safety_gate_cannot_be_turned_off` |
+| Undo after a later change | refused | now: refusal `aurora_contracts/settings.py:Settings.undoable`; seen by: caller | `test_settings.py::test_undo_refuses_when_changed_since` |
+| The owning part changes a value behind AURORA | read from the owner, no copy kept | now: refusal `aurora_contracts/settings.py:Settings.get`; seen by: caller | `test_settings.py::test_get_reads_the_owning_part_and_keeps_no_copy` |
 
 ## Cost
 

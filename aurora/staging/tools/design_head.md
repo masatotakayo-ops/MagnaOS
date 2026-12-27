@@ -1,8 +1,11 @@
 # AURORA OS: design at gate G4
 
 This is the one design document. It merges E0086 (slice and contracts), E0088 (stand-in register),
-E0091 (smoke command), E0092 (staging stack), and E0093 (designs per service), and it closes the four
-open slots of round 17. Paths are relative to this folder.
+E0091 (smoke command), E0092 (staging stack), E0093 (designs per service), and E0094 (the last master),
+and it carries in E0095 to E0099, then E0106, E0107, E0109, and E0110. It routes the two access changes
+through the safety gate. A second-person rule for them is built but OFF by default, because the owner
+has not decided it (section 3a). It also carries E0114 and E0115.
+Paths are relative to this folder.
 
 ## 1. Shape
 
@@ -38,48 +41,127 @@ Calls of the slice service (all need a Keycloak token; the token's desktops deci
 
 | Call | Body | Refusals |
 |---|---|---|
-| GET /state?desktop=D | | 401 no token, 403 other desktop |
+| GET /state?desktop=D (also gives `budget` and `warnings`) | | 401 no token, 403 other desktop |
 | POST /say | text, desktop | 409 not understood, not allowed, or budget |
 | POST /decide | id, decision, desktop | 403 other desktop, 409 may not decide |
-| POST /budget | amount, desktop | 409 unless a person who is owner, admin, or delegated admin |
+| POST /budget | amount, desktop | returns `held`: the Decide item id. 409 unless a person who is owner, admin, or delegated admin |
 | POST /meeting/token | room, desktop | 403 other desktop, 409 room of another desktop |
 | POST /model/ask | text, desktop | 409 not allowed, 503 model down |
 
 Data: volume `ledger` holds per desktop `ledger.jsonl`, `head.json`, the signing key, the budget a person
-set (as Ledger state), the stand-in worker's files, and `buzz-group.json`. Volume `pg` holds Buzz events.
+set (as Ledger state), and the stand-in worker's files. Volume `pg` holds Buzz events. Volume `kc` keeps
+Keycloak's data, so a sign-in survives a restart.
 
 Buzz object used for an AURORA group: a **private stream**. Buzz's own group type refuses agents, and a
 direct message stops at 9 people. The workspace admin creates it, the person is a member, the agent and
-AURORA's checker are bot members, and each desktop has its own keys and channel. The message is posted
+AURORA's checker are bot members, and each desktop has its own keys and channel. The set-up is one held
+access change (below); the relay gets nothing before the yes. The message is posted
 and read back through the slice's Buzz adapter, and read again from the relay as the person.
 
-| What breaks | What happens | Proof |
+| What breaks | What happens | Noticed while running by, and who sees it | Proof |
+|---|---|---|---|
+| A new process forgets which relay key is which agent | the job goes to replan; found by the first restart run and fixed | now: event `verify.fail` in the Ledger feed; admin | `tests/test_staging.py`, `live_breaks.py` |
+| A budget is too low | nothing runs, Decide shows the reason, an admin asks to raise it and approves, the job continues | now: event `policy.block`, and the Decide item; approver | smoke, unit test |
+| The stack goes down | jobs, Decide items, and the signed chain survive; held jobs complete after approval | to build: nothing tells a person the stack is down; only `docker compose ps` shows it; operator | `deploy/restart_check.sh` |
+| Buzz is stopped or hung when a yes is given | 503 to the approver, the send is held again with a note, and it goes exactly once when Buzz is back | now: the 503, the note on the Decide item, and `admin.action` "send failed"; approver and admin. The slice stays healthy in Docker | `deploy/outage_check.sh`, `tests/test_outage.py` |
+| The checker loses one read back after a send, or the reply to a post is lost | read again, or held again; the next yes finds the message and does not post it twice | now: `admin.action` "send failed" when held again; admin | `tests/test_outage.py` (stand-in relay; not injected on the real one) |
+| The ledger volume is lost but PostgreSQL is kept | the set-up is held again; on a yes a refused create is recorded and the members are added; not tested | to build: no alarm for a new, empty Ledger on a used relay; operator | open |
+| The slice dies after a send and before the job ends, and Buzz is away at the next start | the desktop answers 503 and keeps the record; when Buzz is back the check finishes, with one message | now: the 503; nothing is pushed to a person | `deploy/verify_kill_check.sh`, `tests/test_verify_kill.py` |
+| Nobody approves the group set-up | the group does not exist; a job's send is refused by the relay and held again | now: the set-up item stays in Decide; approver | first smoke run of an earlier cell: 503, not a channel member |
+| A person without the right tries to approve or deny | refused, nothing moves | now: one signed `policy.block` naming the person and the item; admin | `deploy/staging/refusal_check.py`, `tests/test_refusals.py` |
+| No admin of a desktop has visited it yet | no set-up is asked for; the send is held again until an admin opens the desktop and a yes is given | now: the held send item; approver | not tested live |
+| Setting on: the asker tries to approve their own access change | refused on both doors, nothing moves | now: one signed `policy.block`; admin | `deploy/staging/gate_check.py`, `tests/test_second_person.py` |
+| Setting on: a desktop has one admin and no Owner | its access changes wait for ever; only the asker's no is accepted | now: the item stays in Decide; approver | open decision, section 5 |
+
+## 3a. The two access changes and the gate
+
+Setting up a desktop's Buzz group and changing a desktop budget are effects of kind `access`
+(`Slice.set_up_group`, `Slice.set_budget`). Asking creates one Decide item and changes nothing. Only a
+person who may approve an access change on that desktop (owner, admin, or delegated admin) can say yes,
+once; the yes is bound to a digest of the exact plan or amount, then spent. Each step is in the signed
+Ledger.
+
+**Who may say yes is one setting, `AURORA_SECOND_PERSON` (`permissions.second_person`), OFF by default,
+because the owner has not decided the rule.** It is set in `deploy/.env` (or the shell) before the slice
+starts; no screen or Ask sentence changes it, and a word other than `on` or `off` stops the slice.
+
+| Setting | The asker's own yes to an access change | Another admin or the Owner |
 |---|---|---|
-| A new process forgets which relay key is which agent | the job goes to replan; found by the first restart run and fixed | `tests/test_staging.py`, `live_breaks.py` |
-| A budget is too low | nothing runs, Decide shows the reason, an admin raises it, the job continues | smoke, unit test |
-| The stack goes down | jobs, Decide items, and the signed chain survive; held jobs complete after approval | `deploy/restart_check.sh` |
-| The relay is down during a send | the approval is dropped and the send is held again | `test_slice.py` with the mock relay; not run on the real one |
-| The ledger volume is lost but PostgreSQL is kept | the slice would try to make the same channel again; not tested | open |
+| off (default) | accepted, if they are an owner, admin, or delegated admin | accepted |
+| on | refused (the asker may still deny). Excepted: the Owner, and a person on their own personal desktop | accepted |
+
+The first time an admin of a desktop comes by, the slice asks for the group set-up in their name.
+`deploy/smoke.sh` reads the setting from the slice container: off, `ada` approves her own; on, her own yes
+is refused and the second staging admin `bo` gives it.
+
+Live, `deploy/staging/gate_check.py` inside the stack (first smoke run of a fresh stack):
+
+| What | Result |
+|---|---|
+| Relay channels in PostgreSQL | 0 before any yes, 2 after the two approvals |
+| Members of each desktop's group | 0 before, 5 after one yes |
+| Tries refused, then accepted (people without the right) | 22 refused, 10 accepted (each accepted yes refused when repeated) |
+| The asker's own yes | setting off: 6 of 6 accepted; setting on: 12 refused (`/decide` and `/say`, nothing moved), then 6 accepted from a second admin |
+| Same desktop, no right | `mo` (member who did not ask) and `vic` (viewer): approve and deny refused on the start and the send; with `lena`, also on the access changes |
+| 80 percent warning | desktop budget 2.50, spent 2: one `budget.warn` with used=0.80, signed in the Ledger, and on the Decide item `Budget warning: 80 percent used`; none at 50 percent |
+
+The warning is shown in the `/state` Decide item and `warnings`; the browser page was not checked for it.
+Planted breaks, without Docker (`plants.py` beside the master): 6 of 6 fail a test.
+
+## 3b. Desktops are a list
+
+`aurora_slice/desktops.py` holds no desktop names. A group desktop exists because a verified token names
+its realm group (lower case letters, digits, and `_`; a hyphen is not allowed, because a meeting room is
+named `<desktop>-<name>`). It gets its own engine, signed Ledger, Decide, and Buzz identities on first
+use, and is opened again after a restart from its folder. A story file in `config/` may name it;
+otherwise `story_default.json` is used. Every Owner, Admin, and Member also has one `personal` desktop
+and is its admin. Its key is made from the Keycloak subject, the prefix `p_` is reserved, and no other
+person, the workspace Admin included, resolves to it (on the server, someone who controls Keycloak or
+the disk still can). `deploy/desktop_check.sh` runs three jobs at once, then makes a fourth group and
+person in the running Keycloak and runs four.
+
+## 3c. One Work Ledger over one chain per desktop
+
+The Work Ledger of the workspace is a top chain (`aurora_slice/workspace.py`, folder `_workspace`) over
+the desktop chains, not one chain filtered by desktop: each desktop engine replays its own whole chain as
+its state and keeps its own lock. The top chain holds the settings that belong to no single desktop (their
+one holder) and, per desktop, the entry count and digest of its chain, noted before a request is answered.
+A desktop that is deleted, older, or rewritten behind that point is not opened and turns the health check
+red; other desktops keep working. `GET /workspace`, or `show every desktop`, answers across the desktops
+the caller may read, with the digests it anchors. `deploy/workspace_check.sh` shows this on the stack.
 
 ## 4. Tests
 
-- One command against a running stack: `sh deploy/smoke.sh NAME`. Result here, twice on one stack:
-  **33 passed, 0 failed, 0 skipped** (8 service checks, Redis, PostgreSQL, the Buzz image, 9 checks inside
-  the stack, 9 sign-in and story checks, 4 live checks). It needs only `sh` and `docker` on the host, so it
-  is the same command on the Mac; **the Mac run has not been done**.
+- One command against a running stack: `sh deploy/smoke.sh NAME`. Result here: **57 passed, 0 failed, 0 skipped** on two
+  fresh stacks with the second-person setting off and one with it on. It needs only `sh` and `docker` on the host, so it is the same
+  command on the Mac; **the Mac run has not been done**.
+- Refusals: 20 refused approve and deny tries by people without the right give 20 signed `policy.block`
+  entries (12 Plant, 8 Finance).
+- Outage (part of smoke): Buzz stopped under a held send; two yeses get 503 and a new held item; after
+  Buzz returns the relay goes up by exactly one message. A frozen relay was not rerun on this tree.
+- Meeting join: `python3 deploy/join_live.py NAME` on a running stack (Linux; needs Node Playwright on the host).
+  Result on each stack: 9 passed, 0 failed. A token or a signal socket records nothing, a media join writes
+  one signed `meeting.join`, a report signed with another secret gets 401, a redelivery adds nothing.
 - Two jobs at once: lena on Plant and pete on Finance; each is refused (403) on the other's state, Ledger
   feed, Decide items, and approvals; both finish.
 - An agent joins LiveKit 1.14.1 with its own token (101 and listed as `agent:plant:yield-analyst`); a changed
   signature and a wrong secret get 401. No audio or video is sent.
-- Restart: `sh deploy/restart_check.sh NAME`.
+- Restart: `sh deploy/restart_check.sh NAME`, after smoke (on a stack with no group set up it fails).
+- A kill after a send with Buzz away at the next start: `sh deploy/verify_kill_check.sh NAME`.
+
+Counts from an earlier run of this check:
 
 | Desktop | Before down | After up | After approval |
 |---|---|---|---|
-| plant | 7 jobs (1 held), 1 open, 294 entries, 6 messages | 7 (1 held), 1 open, 295 entries, 6 | 7 done, 0 open, 308 entries, 7 |
-| finance | 3 jobs (1 held), 1 open, 120 entries, 2 messages | 3 (1 held), 1 open, 121 entries, 2 | 3 done, 0 open, 134 entries, 3 |
+| plant | 10 jobs (1 held), 1 open, 530 entries, 8 messages | 10 (1 held), 1 open, 531 entries, 8 | 10 done or cancelled, 0 open, 545 entries, 9 |
+| finance | 5 jobs (1 held), 1 open, 203 entries, 3 messages | 5 (1 held), 1 open, 204 entries, 3 | 5 done or cancelled, 0 open, 218 entries, 4 |
 
-  The chain verified at all three points. The one extra entry after up records the restore.
-- Full suite on this tree: 705 passed, 10 skipped, 354 s. Planted breaks on the live stack: 6 of 6 caught.
+  A verifying chain alone is not proof (E0099: an older copy still verifies). So the restart check keeps an
+  anchor on the host, outside every volume: the entry count and digest of each Ledger, and a sign-in token.
+  After up, the old history is an unchanged prefix and the old token is still accepted. The one extra entry
+  after up records the restore.
+- Full test files on this tree: 753 passed, 10 skipped, 0 failed (763 collected, run in two parts: 338 and 10 skipped, and 415). `test.sh`, which also plants a break per contract, was not run
+  here. Live planted breaks of earlier rounds were not rerun.
 
 ## 5. Cost, build plan, and open items
 
@@ -89,14 +171,32 @@ and read back through the slice's Buzz adapter, and read again from the relay as
 - Test plan for the build, per service: contract tests first, then each `todo` test written failing before
   its code, then the same tests against the real part in staging, then on the server.
 - Not real yet: NOCA sandboxes, AgentVerse projects, the model, mail, tool hands, the firewall, the witness.
-- Open: the group is made by the workspace at start and not through a gated adapter call; setting a budget
-  is permission-checked and recorded but does not pass the safety gate; Buzz signing is plain Python and not
-  constant time; `core.cloud_model` is not routed through `model.Model`; drafting is still a template; an
-  outsider's Buzz query returns an empty list, not a refusal; settings are per desktop engine, so a
-  workspace-wide setting is not yet shared between engines; the worker jail does not run in the alpine
-  image (E0088), which matters only when a worker runs code.
+- Open decision for the owner (in the register): **who may approve an access change?** Not decided, so the
+  second-person rule is off. Choices: (a) turn it on as built: any other admin or delegated admin of that
+  desktop, or the Owner, with the Owner and personal desktops excepted; (b) also let a sole admin approve
+  their own; (c) second person only above a limit; (d) no exception for the Owner or for personal budgets;
+  (e) keep it off. With the rule on, a new server needs an Owner or two admins per desktop.
+- Open: the Mac run; most failure modes have no live signal yet (section 5b); a signed-in person can add
+  refusal entries to another desktop's Ledger without limit (a rate limit is needed; not built); unsigned
+  callers are not recorded; a join while the slice is down past LiveKit's retries is lost; people's joins
+  and meeting end are not recorded; Buzz signing is plain Python and not constant time;
+  `core.cloud_model` is not routed through `model.Model`; drafting is still a template; an outsider's Buzz
+  query returns an empty list, not a refusal; the workspace chain anchors each desktop chain
+  only up to its last request, and putting back both together is seen only by an anchor kept outside the
+  server; a setting held in a desktop chain from before the workspace chain is not carried over, so set it
+  again, air-gapped mode first; the witness folder (`AURORA_WITNESS`) still serves one chain only; settings
+  changes no longer appear in a desktop's event feed; the worker jail does not
+  run in the alpine image (E0088), which matters only when a worker runs code; buzz relay membership is
+  not required and the agent add policy is not set to owner_only (E0096).  A person who joins a desktop after its group was
+  set up is not added to the group. Meeting rooms of a personal desktop are named by its key.
 
 ## 5a. Where entries disagreed
+
+- E0107 is the base. Folded in: the signed refusals of E0106, the meeting join of E0110, and from E0109 the
+  read back before the job leaves running and the start during an outage. E0108 and E0107 both build the
+  desktop list; E0107's `desktops.py` is kept (it refuses hyphenated group names, so one desktop cannot open
+  another's rooms). The role test of E0104 is carried. E0104 counted no Ledger entry on a refused
+  try as correct; now each refused try writes exactly one.
 
 - E0091 names the AURORA service `aurora` and tests a fixture; E0092 names it `slice` and runs the real
   images. Kept E0092's stack, because it was run with the real parts, and E0091's checks, pointed at it.
@@ -106,3 +206,10 @@ and read back through the slice's Buzz adapter, and read again from the relay as
   architecture document.
 - E0088 found no model adapter. `aurora_slice/model.py` adds one; the AgentVerse adapter gap stays.
 
+- E0095 to E0098 solve, in separate copies, what E0094 already solves: agent token (`meeting.py`, not
+  `livekit_token.py`), real Buzz transport (`buzz_live.py`, not `buzz_relay.py`), one engine per desktop
+  (in `slice_service.py`, not `workspace.py`). Kept E0094's files, which its restart and two-desktop checks
+  cover. Carried in from them: the same-desktop colleague and viewer who may not approve (E0097, E0098).
+  Their own counts (E0097 87 of 87 checks; E0098 8 of 8 and 11 of 11) are for their code, not this tree.
+- E0099 keeps Keycloak's data on a volume and an anchor outside the Ledger; both are carried in. E0094 had
+  neither, so a sign-in from before a restart was refused there.

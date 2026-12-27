@@ -45,11 +45,11 @@ Needs Apple silicon and macOS 27: not run here; the Mac was on 26.3.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| Tool names drift | list is checked against the app's source | `test_adapters.py::test_skyfall_tools_match_the_app` |
-| open gets an app and a URL | refused | `todo test_open_one_target` |
-| The Mac runs an older macOS | say so at pairing; fall back to Freefall | `todo test_old_macos_refused` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| Tool names drift | list is checked against the app's source | build: check `test_adapters.py::test_skyfall_tools_match_the_app`; seen by: developer | `test_adapters.py::test_skyfall_tools_match_the_app` |
+| open gets an app and a URL | refused | now: refusal `aurora_contracts/adapters/base.py:Adapter.call`; seen by: caller | `todo test_open_one_target` |
+| The Mac runs an older macOS | say so at pairing; fall back to Freefall | to build: refusal `skyfall.old_macos`; seen by: caller | `todo test_old_macos_refused` |
 
 ## Cost
 

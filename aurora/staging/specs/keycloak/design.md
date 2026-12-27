@@ -44,11 +44,12 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A person is added without a yes | held as an access effect | `test_adapters.py::test_keycloak` |
-| Directory sync removes many people at once | held above a limit for an owner | `todo test_mass_removal_held` |
-| The realm drifts from the Admin API file | run against the real container | `todo test_realm_routes_live` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A person is added without a yes | held as an access effect | now: refusal `aurora_contracts/gate.py:Gate.pass_through`; seen by: caller | `test_adapters.py::test_keycloak` |
+| Directory sync removes many people at once | held above a limit for an owner | to build: event `decision.needed`; seen by: owner | `todo test_mass_removal_held` |
+| The realm drifts from the Admin API file | run against the real container | to build: health `keycloak_admin_routes`; seen by: operator | `todo test_realm_routes_live` |
+| A realm group or role names another person's desktop | personal desktop keys are reserved, and only their owner resolves to them | now: refusal `aurora_slice/desktops.py:resolve`; seen by: caller | `test_desktops.py::test_no_realm_group_or_role_opens_another_persons_desktop` |
 
 ## Cost
 
@@ -58,7 +59,7 @@ No violation of the constitution to justify.
 
 ## Test plan
 
-1. Contract (runs now): `test_adapters.py::test_keycloak`.
+1. Contract (runs now): `test_adapters.py::test_keycloak`, `test_desktops.py::test_no_realm_group_or_role_opens_another_persons_desktop`.
 2. To write first, each failing before its code exists:
    - `todo test_mass_removal_held`: plant 'Directory sync removes many people at once'; expect: held above a limit for an owner
    - `todo test_realm_routes_live`: plant 'The realm drifts from the Admin API file'; expect: run against the real container

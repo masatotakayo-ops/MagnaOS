@@ -45,11 +45,11 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A control event alone paints a held glow | only worker events do | `test_l3.py::test_control_events_alone_do_not_glow` |
-| A screen drifts from the mockup | capture diff fails the release | `todo test_capture_diff` |
-| Fonts load from the internet | air-gap test with network off | `todo test_offline_fonts` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A control event alone paints a held glow | only worker events do | build: check `test_l3.py::test_control_events_alone_do_not_glow`; seen by: developer | `test_l3.py::test_control_events_alone_do_not_glow` |
+| A screen drifts from the mockup | capture diff fails the release | to build: check `screen_drift`; seen by: developer | `todo test_capture_diff` |
+| Fonts load from the internet | air-gap test with network off | to build: check `blocked_font_load`; seen by: developer | `todo test_offline_fonts` |
 
 ## Cost
 

@@ -2222,7 +2222,7 @@
    "role": "EXP",
    "round": 16,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy under project r16ref91: 15 passed, 0 failed, 1 skipped on both clean runs, 7 of 7 faults caught, 0 containers left, as claimed; my own read of the PASS lines shows LiveKit room create, list, and delete plus a forged token refused, but no agent participant token (V5 half), Keycloak tokens checked only directly while the slice story uses its mock Keycloak (V3 half), and Buzz "
   },
@@ -2246,7 +2246,7 @@
    "role": "THEO",
    "round": 16,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 3,
    "reason": "Re-ran up.sh on a copy under r16ref92: 8 of 8 healthy in 33 s, up_check 9 of 9 (real Keycloak token read, changed signature refused 401, finance member refused plant 403), and health_breaks 10 of 10, as claimed; my own check ran docker compose config (valid, 8 of 8 images pinned, 8 of 8 health checks, no published ports) and E0089's stackprobe over the same file (8 of 8 checks go red with no servi"
   },
@@ -2270,7 +2270,7 @@
    "role": "THEO",
    "round": 16,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran pytest on tests/test_designs.py and tests/test_specs.py on a copy: 10 passed, 40 designs, and my own recount of failure rows gives 27 designs with 3 and 13 with 4, which is 133, matching counts.txt (57 existing tests, 76 todo); as my own perturbation I removed specs/budgets/design.md and the test failed (2 failed), so the architecture-driven list holds, and each failure row names a handling"
   },
@@ -2322,7 +2322,7 @@
    "role": "MICRO",
    "round": 17,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh (1 min 56 s): 21 passed 0 failed on the repaired master, 18 passed 3 failed with the wrong-secret plant, up_check 9 of 9, and 4 passed 7 failed on the unchanged E0092 stack, all as claimed; my own change, an Admin raising the budget to 25 for a cost-30 job, keeps the job stopped (Decide says 'cost 30, left 25', start refused), so the raise is not a blanket release; closes slot 4 (V5 "
   },
@@ -2347,7 +2347,7 @@
    "role": "EXP",
    "round": 17,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh (3 min 8 s): base stack 0 kind-9 events in the relay, changed stack 1 event, private stream with 2 bot members, group type refuses the bot with 400 'members must be people', a 10-person DM refused with 400, smoke 21 passed 0 failed, and the checker-not-member plant ends the job 'replan' (8 of 9); offline test_buzz_relay.py passes 2 of 2 under a changed hash seed (7); closes slot 1 (V"
   },
@@ -2370,7 +2370,7 @@
    "role": "EXP",
    "round": 17,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh (2 min 32 s): 8 of 8 services healthy, old up_check 9 of 9, two_desktops_check 87 of 87 on both passes of one stack, health still green after; with a changed hash seed (7) the local mode still gives 88 of 88; closes slot 2 (V6) with real Keycloak users, though it overlaps E0098 in this batch and uses two Ledgers, not the one Work Ledger the architecture names."
   },
@@ -2394,7 +2394,7 @@
    "role": "THEO",
    "round": 17,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (project rf17d, 1 min 36 s): 8 of 8 and 11 of 11 in both rounds with a slice restart between, all 7 calls 403 for pete, lena, and ina at the wrong door, older check 9 of 9, and shared_engine.py prints LEAK (a finance principal's status returns plant job J1), which is a real isolation hole in the E0086 engine; overlaps E0097 on slot 2, so its distinct gain is the leak law an"
   },
@@ -2417,7 +2417,7 @@
    "role": "THEO",
    "round": 17,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran plants.py and the stack restart on a copy (project rf17e, 1 min 35 s): 12 of 12 checks, 142 entries before down, 143 after up, 159 after approval, 3 jobs, 2 open Decide items, 1 then 2 messages, chain verified throughout, and the rolled-back ledger still passes R2 while failing 9 other checks, as claimed; but one of its own plants, 'front door desktop check removed only', is not caught (fai"
   },
@@ -2441,7 +2441,7 @@
    "role": "MICRO",
    "round": 18,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran test_designs.py and test_specs.py on a copy: 10 passed, and my own count of the 40 design tables gives 133 rows (46 now, 7 build, 80 to build), as claimed; my own plant (a blank detection cell in livekit, not the author's budgets row) fails 2 tests naming that row, so slot 1 is closed, but 80 of 133 detections are still only planned and the 224 to 18 s live run was not repeated by me."
   },
@@ -2470,7 +2470,7 @@
    "role": "MICRO",
    "round": 18,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran up.sh, one smoke.sh, and restart_check.sh on a fresh stack: 36 passed, 0 failed, group gate 0 members while held, 3 refused, then 5, budget raise 0 until one yes, second yes 409, and restart counts matched (214 then 215) even with one smoke run instead of the author's two; it carries E0095 to E0099 numbers (142, 21 of 21, 87 of 87) with no contradiction found, but still lacks the detection col"
   },
@@ -2495,7 +2495,7 @@
    "role": "EXP",
    "round": 18,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran the master probe on my own fresh stack: relay 0 channels after a refused member (409) and other-desktop (403) attempt and an unapproved budget 0 (job still started, 200), then 1 channel with 5 members, 1 set-up and 1 budget entry, second approval 409, and a later start refused with 'cost 1, left 0', as claimed; this closes slot 4 on its own, though both masters this round carry the same gating"
   },
@@ -2543,7 +2543,7 @@
    "role": "THEO",
    "round": 18,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran run.sh in roles mode (role check twice on one live stack, instead of the author's smoke run): refused 120 (member 40, viewer 40, other-desktop admin 40) with no change, accepted 10 (6 approve, 4 deny), identical both times, and test_roles.py gives 3 passed; this closes slot 3 more fully than E0105's 22 refusals, though refused attempts leave no Ledger entry."
   },
@@ -2599,7 +2599,7 @@
    "role": "MICRO",
    "round": 19,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh smoke outage on a copy: smoke 38 passed, 0 failed (22 refused and 10 accepted carried from E0105, 12 plus 8 signed refusals), outage 5 passed, 0 failed with Buzz stopped and frozen; plants.py 8 of 8 caught, test_outage plus test_refusals 8 passed, and my own count of the design tables gives 138 rows, 0 blank, 51 'now'. My own variations: on a fresh stack with only the group set-up ap"
   },
@@ -2649,7 +2649,7 @@
    "role": "EXP",
    "round": 19,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy: 6 of 6 live checks pass (3 jobs at once on plant, finance, and ~lena, 4 people refused on 4 routes each, fourth desktop 'quality' with no restart and Owner olga refused, both held jobs back after a slice restart, 4 Ledgers verified); plants.py 7 of 7 caught and test_desktops 13 passed. My own check, from reading desktops.py: unlike E0107 it accepts hyphenated group names ("
   },
@@ -2674,7 +2674,7 @@
    "role": "EXP",
    "round": 19,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh master smoke on a copy: outage 9 passed, 0 failed over two stop and start rounds (relay 0 to 1, then 1 to 2, second yes 409, slice restarted during the outage keeps J2 held), and smoke 36 passed, 0 failed; test_outage 5 passed. My own cross-check: the relay counts add up to exactly 2 messages for 2 jobs across both rounds, and E0106's frozen-relay run, the hung case this candidate li"
   },
@@ -2697,7 +2697,7 @@
    "role": "THEO",
    "round": 19,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh smoke on a copy: smoke 38 passed, 0 failed and join_live 9 passed, 0 failed (token and signal socket give 0 meeting.join, unsigned report 401, plant 1 and finance 1, redelivery adds nothing, rejoin gives 2); the LiveKit clone confirms participant_joined is sent from ParticipantActive (pkg/telemetry/events.go:121 to 125, 'joined only when they become active'). My own variation: I ran "
   },
@@ -2802,7 +2802,7 @@
    "role": "EXP",
    "round": 20,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran tests/test_verify_kill.py on copies: red 1 failed, fixed master 1 passed, and with my changed input of 5 refused restarts while Buzz is away instead of 2 it still passes; saved green.log shows 10 of 10 live PASS lines and red.log the 409 stranding, so it refutes the E0107 master's outage handling, and the same test fails on E0112's master, so the next merge must carry this 2-line fix (E0113 al"
   },
@@ -2827,7 +2827,7 @@
    "role": "MICRO",
    "round": 21,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh master up check time down on a copy: 9 of 9 PASS, health exit 0 in 1.32 s at 101 entries across 4 ledgers, and 7 of 7 plants CAUGHT, suite parts sum to 748 passed, 10 skipped, as claimed; my own check cut the last 1, 4, and 12 entries from finance (anchored at 37) and health failed all three times, then passed again once the full copy was back, so the top chain closes the open slot f"
   },
@@ -2854,7 +2854,7 @@
    "role": "MICRO",
    "round": 22,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh off up smoke kill down on a copy: smoke 57 passed, 0 failed, kill check 5 of 5 (503, 503, relay 8 to 9, next job 200), and the full suite 750 passed, 10 skipped, as claimed; my own check, removing its extra send condition in restore, turns test_verify_kill red (1 failed, 4 passed), so the third condition is load-bearing; carries E0112 refusals and joins, E0115 workspace chain (6 work"
   },
@@ -2880,7 +2880,7 @@
    "role": "MICRO",
    "round": 22,
    "gate": "G4",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh up smoke kill on a copy: smoke 57 passed, 0 failed, slice log 'second person for access changes: off', kill check 5 of 5, and the full suite 753 passed, 10 skipped, as claimed; my own checks: removing its third line in recover turns test_verify_kill red (1 failed, 7 passed), and AURORA_SECOND_PERSON=yes raises ValueError rather than silently off; LEAD: this master should lead, becaus"
   }

@@ -50,22 +50,23 @@ Warn at 80 or past 80 percent is recorded as an owner confirmation still open on
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| The wrong person approves | refused, the item stays | `test_slice.py::test_who_may_not_approve` |
-| One yes is used twice | the token is popped on first use | `test_slice_carried.py::test_an_approval_is_spent_once` |
-| The job dies while an item is open | the held effect cannot be released | `test_r14.py::test_a_dead_jobs_held_effects_cannot_be_released` |
-| An item waits past its undo or expiry time | no expiry is built yet; expiry must deny, never allow | `todo test_expiry_denies` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| The wrong person approves | refused, the item stays, and the try is a signed refusal in the Ledger | now: event `policy.block` in `aurora_slice/core.py:Slice.refused_try`; seen by: admin | `test_slice.py::test_who_may_not_approve` |
+| A refused try leaves no trace | every refused approve and deny is one signed policy.block entry naming the person | now: event `policy.block` in `aurora_slice/core.py:Slice.refused_try`; seen by: admin | `test_refusals.py::test_every_refused_try_is_one_signed_entry` |
+| One yes is used twice | the token is popped on first use | now: event `policy.block` in `aurora_slice/core.py:Slice.refused_try`; seen by: admin | `test_slice_carried.py::test_an_approval_is_spent_once` |
+| The job dies while an item is open | the held effect cannot be released | now: event `policy.block` in `aurora_slice/core.py:Slice.refused_try`; seen by: admin | `test_r14.py::test_a_dead_jobs_held_effects_cannot_be_released` |
+| An item waits past its undo or expiry time | no expiry is built yet; expiry must deny, never allow | to build: event `decision.expired`; seen by: approver | `todo test_expiry_denies` |
 
 ## Cost
 
 - Running: not measured; no load test has run for this part.
-- Already written (shared files are counted in each design that uses them): `aurora_slice/core.py` 737 lines, `aurora_contracts/gate.py` 62 lines, `aurora_contracts/permissions.py` 145 lines.
+- Already written (shared files are counted in each design that uses them): `aurora_slice/core.py` 871 lines, `aurora_contracts/gate.py` 64 lines, `aurora_contracts/permissions.py` 161 lines.
 - To build: about 350 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
 
 ## Test plan
 
-1. Contract (runs now): `test_slice.py::test_who_may_not_approve`, `test_slice_carried.py::test_an_approval_is_spent_once`, `test_r14.py::test_a_dead_jobs_held_effects_cannot_be_released`.
+1. Contract (runs now): `test_slice.py::test_who_may_not_approve`, `test_refusals.py::test_every_refused_try_is_one_signed_entry`, `test_slice_carried.py::test_an_approval_is_spent_once`, `test_r14.py::test_a_dead_jobs_held_effects_cannot_be_released`.
 2. To write first, each failing before its code exists:
    - `todo test_expiry_denies`: plant 'An item waits past its undo or expiry time'; expect: no expiry is built yet; expiry must deny, never allow
 3. Live: run the same tests against the staging stack with the real component in place of its stand-in.

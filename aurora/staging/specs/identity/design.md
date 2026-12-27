@@ -48,12 +48,12 @@ No violation of the constitution to justify.
 
 ## Failure modes
 
-| What breaks | What AURORA does | Test |
-|---|---|---|
-| A forged or expired token | refused before any adapter | `test_identity.py::test_refused_before_any_adapter_call` |
-| A request with no token reaches cloudd | refused at the front | `test_front.py::test_no_caller_is_refused_before_cloudd` |
-| Keycloak rotates its key | unknown thumbprint is refused until pinned by an admin | `todo test_key_rotation_pin` |
-| A removed person holds a live token | short token life plus sign out | `todo test_removed_person_signed_out` |
+| What breaks | What AURORA does | Detected by | Test |
+|---|---|---|---|
+| A forged or expired token | refused before any adapter | now: refusal `aurora_contracts/identity.py:authenticate`; seen by: caller | `test_identity.py::test_refused_before_any_adapter_call` |
+| A request with no token reaches cloudd | refused at the front | now: refusal `aurora_contracts/adapters/base.py:Adapter.call`; seen by: caller | `test_front.py::test_no_caller_is_refused_before_cloudd` |
+| Keycloak rotates its key | unknown thumbprint is refused until pinned by an admin | now: refusal `aurora_contracts/identity.py:load_jwks`; seen by: caller | `todo test_key_rotation_pin` |
+| A removed person holds a live token | short token life plus sign out | to build: event `identity.removed_token_used`; seen by: admin | `todo test_removed_person_signed_out` |
 
 ## Cost
 
