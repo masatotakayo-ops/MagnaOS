@@ -136,3 +136,8 @@
 - 2026-12-27 01:29  leading master set to E0117 by the orchestrator
 - 2026-12-27 01:36  round 22 settled: +2 accepted, 0 rejected, 3 retired, score 100.0 - GATE DUE
 - 2026-12-27 01:54  gate G4 review 2: PASSED (8/8)
+- 2026-12-27 01:58  purpose test at G5: 1 met, 2 open, 3 met
+- 2026-12-27 01:58  sealed checks for G5: 4 lab, 8 validation, 8 sealed
+- 2026-12-27 01:58  charter amended: G5 opened: base E0117, screen-by-screen build order, open self-approval decision
+- 2026-12-27 01:58  framed gate G5 BUILD
+- 2026-12-27 01:58  round 23 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}

@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 4,
- "round": 22,
- "gate_round": 0,
- "phase": "frame",
+ "round": 23,
+ "gate_round": 1,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -370,7 +370,7 @@
   }
  ],
  "explore_left": 0,
- "charter_sha": "d421d7a99baf9b22",
+ "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [],
  "gate_fails": 0,
  "next_id": 118,
@@ -444,6 +444,24 @@
    },
    {
     "check": "Every stand-in (NOCA sandboxes, AgentVerse Incus projects, the cloud model) is listed with the adapter it sits behind and the plan to replace it on the server",
+    "id": "L4"
+   }
+  ],
+  "G5": [
+   {
+    "check": "The AURORA interface is served by the staging stack itself (not opened from a file), and loads in headless Chromium with no console errors and no request to any outside host.",
+    "id": "L1"
+   },
+   {
+    "check": "A screen inventory lists every screen and panel of the mockup (bench/spec/mockup.html) against the 55 features, and for each one says which service API backs it on the staging stack, or that it is a stand-in, with the reason.",
+    "id": "L2"
+   },
+   {
+    "check": "Ask on the live stack: a person types a request, a job starts, the answer comes back from the model service through the gate, and the job shows in Work with its Ledger entry.",
+    "id": "L3"
+   },
+   {
+    "check": "The build keeps the brand rules on every screen it serves: Inter 500 and 600 for text, DM Mono for data, no em dashes, no slashes in copy, and fonts served locally.",
     "id": "L4"
    }
   ]
@@ -534,6 +552,28 @@
      "rule": 3,
      "verdict": "met",
      "why": "licences unchanged; NOCA review deferred to the end by the owner"
+    }
+   ]
+  },
+  {
+   "gate": "G5",
+   "round": 22,
+   "when": "2026-12-27 01:58",
+   "verdicts": [
+    {
+     "rule": 1,
+     "verdict": "met",
+     "why": "G4 passed 8 of 8 on the real staging stack (Keycloak, LiveKit, Buzz from source), with safety, outage, and restart proven live"
+    },
+    {
+     "rule": 2,
+     "verdict": "open",
+     "why": "the interface is still the mockup; G5 must wire every screen to the live services"
+    },
+    {
+     "rule": 3,
+     "verdict": "met",
+     "why": "licences unchanged; NOCA review deferred to the end by the owner; self-approval rule held off pending the owner"
     }
    ]
   }

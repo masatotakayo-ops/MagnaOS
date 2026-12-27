@@ -21,3 +21,8 @@ The three pillars, judged before round 1, at the end of every gate and whenever 
 1. Transformative Impact: **MET**. the slice runs end to end with the gate, Ledger, Decide, and interface
 2. Scientific and Technological Feasibility: **MET**. G1 to G3 passed; staging in Docker proves the adopted services together
 3. Commercial Value and Market Opportunity: **MET**. licences unchanged; NOCA review deferred to the end by the owner
+
+## 2026-12-27 01:58, gate G5, round 22
+1. Transformative Impact: **MET**. G4 passed 8 of 8 on the real staging stack (Keycloak, LiveKit, Buzz from source), with safety, outage, and restart proven live
+2. Scientific and Technological Feasibility: **OPEN**. the interface is still the mockup; G5 must wire every screen to the live services
+3. Commercial Value and Market Opportunity: **MET**. licences unchanged; NOCA review deferred to the end by the owner; self-approval rule held off pending the owner

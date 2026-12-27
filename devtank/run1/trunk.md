@@ -1,4 +1,4 @@
-# Trunk - gate G5 BUILD, after round 22
+# Trunk - gate G5 BUILD, after round 23
 
 The swarm's shared canon: the 20 most valuable accepted entries, rebuilt every round, plus 4 open slots. Everything else accepted is on the whiteboard.
 
