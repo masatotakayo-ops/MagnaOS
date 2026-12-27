@@ -2924,7 +2924,7 @@
    "role": "MICRO",
    "round": 23,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran check.py on a copy: 94 screens, 5 live, 1 live-input, 88 stand-in, 0 problems, and 7 of 7 planted breaks caught. Re-ran drift.py: the page said J1 done at 20 s while the server still held J1 queued with D1 open. The drift holds, but the time changes with load (20 s here, against the claimed 61 s and 133 s). This is the screen inventory V1 needs, and it gives a concrete false-state bug for t"
   },
@@ -2946,7 +2946,7 @@
    "role": "EXP",
    "round": 23,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran sh live.sh browser on a fresh r23c3 stack: 17 of 17 PASS, 47 apps, 12 themes, 20 requests, 0 outside hosts, token renewal 200, and 0 containers left. Variation: E0121's DOM check finds 7 of 47 ids (work, aurora, huddles, orgchart, admin, compliance, admincenter) open no window under their own id. This check passes them because it reads st.wins, so 'every app window opens' is weaker than it "
   },
@@ -2992,7 +2992,7 @@
    "role": "THEO",
    "round": 23,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh up ask browser on a copy: 3 API PASS (J1 done with 6 Ledger events, vic 409, pete 403, lena 409, J3 answered while J2 waited) and 5 browser PASS (J4, typed markup ran nowhere), and test_ask_answer.py gave 42 passed. Variation: I fed 10 new sentences to answer.question. 'kindly approve D1' and 'go ahead and send it' became questions sent to the model and were not executed. That is the"
   },
@@ -3014,7 +3014,7 @@
    "role": "THEO",
    "round": 23,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran stage.sh on a copy (project r23ref6): 111 screens, 25438 strings (the claim had 25752), 0 outside, 0 off-brand families or weights, 0 em dashes, slashes, Oxford, and glyph misses, 4 image 404s, and 0 containers left. Variation: the door is 28 fixed string patches plus a weight clamp. An em dash I planted in new copy passed through brand() untouched, and the Oxford count of 0 is after a 17-i"
   },
@@ -3069,7 +3069,7 @@
    "role": "MICRO",
    "round": 24,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran live.sh screens on a copy (project r24ref2) with my own change, the drift wait raised from 65 s to 140 s, past E0119's 133 s drift: 15 of 15 pass, server queued and page waiting, Ledger 34 on screen and 34 served; test_screens and test_brand 9 passed. Step forward over E0117, but it loses mockup controls (List and Board toggle, new work order, pause, and resume do nothing or are gone), so E"
   },
@@ -3092,7 +3092,7 @@
    "role": "EXP",
    "round": 24,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran run.sh on a copy (project r24ref3, 189 s): Keycloak went from 0 users to 3 (1 Owner, 2 Members) and from 0 groups to 3 desktops, pete and omar each saw only their own desktops in the switcher and on /desktops, the model service was asked for stand-in-large, a second setup was refused (409), 4 of 4 live plants went red, and unit_plants.py gave 12 of 12 red. That closes the wizard slot and mo"
   },
@@ -3114,7 +3114,7 @@
    "role": "EXP",
    "round": 24,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran settings_live.sh main on a copy (project r24ref5): failed=0, 4 of 4 desktops air-gapped on stand-in-b with no restart and again after a full down and up, setting.changed held once in the workspace chain and 0 times in 4 desktop chains, and the stack ended with 0 containers and 0 volumes; test_settings_screen gave 5 passed. My own check, planting holder=None in a copy, kept test_settings_scr"
   },
@@ -3142,7 +3142,7 @@
    "role": "THEO",
    "round": 24,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran plants.py on a copy: 4 of 4 planted breaks RED and the unbroken tree green (test_cards 1 passed in 6.6 s); the live suites were not re-run, but live4.txt shows the 20 checks. Step forward over E0117 and consistent with the other masters, but its own limit says sample cards remain on Work, Decide, and Ledger, which E0124 and E0125 removed (both verified live here), so it should not lead. Sti"
   },
@@ -3166,7 +3166,7 @@
    "role": "THEO",
    "round": 24,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran live.py master full on a copy (project r24ref4) with my own change, the personal desktop read as pete instead of lena: 0 failed in 126 s, 9 of 9 desktop effects after the change with no restart and 9 of 9 after a full down and up, 3 setting.changed entries in the workspace chain and 0 in the desktop chains, and 409 for member, unknown model, and unconnected setting; test_settings_api gave 7"
   },
@@ -3217,7 +3217,7 @@
    "role": "MICRO",
    "round": 25,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 3,
    "reason": "Re-ran run.sh team on a copy (project r25ref131): 29 PASS, team_check 0 failed, 0 containers left (group as private Buzz stream after Decide, agent post with verified signature, LiveKit room with a real media join and signed meeting.join Ledger entry 61, Buzz stopped shows unavailable then recovers); plants.py gave 8 of 8 RED. Varied check: fed the official BIP-340 test vectors 0 and 1 to team.sch"
   },
@@ -3322,7 +3322,7 @@
    "role": "THEO",
    "round": 25,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran live.sh arabic on a copy (r25ref135): 106 PASS, 0 failed, 0 containers left; local.py check 91 PASS; plants.py rights gave 4 red (Member and Viewer, wide and phone). Varied check: phone width 360 by 740 instead of 390 by 844 gives 85 PASS and 5 FAIL, the Arabic title bar ('اسأل AURORA...') overflows on Ask, Work, Decide, and both Member views, so the no-overflow claim holds only at 390; the"
   },
@@ -3372,7 +3372,7 @@
    "role": "MICRO",
    "round": 26,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran live.sh master both.js on a copy: changed tree 12 of 12 PASS, unchanged E0130 base 12 of 12 FAIL, exit 0, down -v clean, and plants.py 13 of 13 red, as claimed; the probe moves V1 for three more screens that were mockup data (ask the GET, no sample, empty when blocked, recover). Limits stand: mail, chat, and calendars are drop-file stand-ins and sidebar counts and desktop widgets still show"
   },
@@ -3394,7 +3394,7 @@
    "role": "EXP",
    "round": 26,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran outage_live.sh on a copy with shots redirected: 66 PASS, outage_browser 0 failed, each planted break red on its named rule and the no-timeout plant green only under 503 as designed; my own times were 8.9 to 10.2 s for kill and pause (claim 8.3 to 10.0, slightly over the stated top) and 1.2 to 2.0 s for 503, recovery 1.3 to 2.9 s. Closes open slot 1 and moves V1 for Work, Decide, and Ledger;"
   },
@@ -3464,7 +3464,7 @@
    "role": "THEO",
    "round": 26,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran admin_check.sh on a copy from an empty stack: every check PASS, exit 0, demoted Admin's token (277 s left) refused 401 on 7 of 7 doors at once and after a slice restart, budget 0 refuses 3 of 3 jobs with 0 model calls, and the door-off plant returns 200 on 6 of 7 with the seventh 409, as claimed; plants.py 7 of 7 red and test_admin.py 12 passed. Closes open slot 2 and moves V7 (Admin center"
   },
@@ -3562,7 +3562,7 @@
    "role": "EXP",
    "round": 27,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran admin_check.sh live on a fresh copy (r27ref3): 40 PASS, 0 FAIL. The demoted Admin's old token got 401 on 18 of 18 doors, also after a restart. A renewed Viewer got roomkey 409 and model 409, a 0 budget refused 3 of 3 jobs with 0 model asks, and a stopped Keycloak gave 503 with 0 rows and then recovered. plants.py gave 10 of 10 red. My own check: diffing against E0142's master confirms its adde"
   },
@@ -3586,7 +3586,7 @@
    "role": "THEO",
    "round": 27,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran live_airgap.py master on a copy (r27ref2): 22 PASS, 0 FAIL in 124 s, and the outside listener got 0 connections while air-gapped. plants.py gave 8 of 8 red. My own check: on egress.py alone, a fresh non-engine thread under the guard was refused for TCP to 203.0.113.5, UDP to 198.51.100.7, and a DNS lookup of example.org, with all 3 recorded. All 3 passed again once the toggle was turned off, w"
   },
@@ -3612,7 +3612,7 @@
    "role": "THEO",
    "round": 27,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran local.sh on master (11 checks, 0 failed) and on base (8 failed, 354 sample hits, versus the claimed 282). The live run of wizard then truth on a copy (r27ref6) gave 12 of 12 PASS, 0 painted sample hits, and 10 windows drawn with 36 not connected. My own check: the sample data is still in the served bytes (for example 'Line yield' 6 times in mockup.html), hidden by one inlined style, so it is u"
   },
@@ -3664,7 +3664,7 @@
    "role": "MICRO",
    "round": 28,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Ran run.sh up, walk, base, and down on a fresh stack and got 231 PASS, 0 failed, with 0 distinct Latin strings and 0 layout faults on the tree. As my own recount, the unchanged E0142 base gave 467 Latin strings and 95 faults (claimed 478 and 95), so the gap holds. I skipped the planted breaks for time. This moves V8 for Settings and the Admin center and finds a real fault: the role option has no v"
   },
@@ -3710,7 +3710,7 @@
    "role": "EXP",
    "round": 28,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran harness.py tree with arabic_windows.js (no Docker) and got 72 PASS, 0 failed, with 0 Latin UI strings. Plants.py gave 3 of 3 red. As my own check, the same walk on unchanged E0142, a base the author did not run, gives 900 Latin strings and 39 failed. So the change translates People, Groups, Agents, Meetings, Inbox, Calendar, Files, and Search, the windows E0148 leaves in English, which move"
   },
@@ -3733,7 +3733,7 @@
    "role": "THEO",
    "round": 28,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran local.py tree with check.js (no Docker) and got 0 failed, with 0 untranslated strings on 35 phone screens. Phone overflow stays at 28 screens in Arabic against 29 in English, as stated. Plants.py gave 4 of 4 red. As my recount, the unchanged base gives 1,812 untranslated wide and 1,801 phone (claimed 1,753 and 1,801), so the control holds. The live walk was not re-run. This covers chrome th"
   },
@@ -3759,7 +3759,7 @@
    "role": "THEO",
    "round": 28,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran local.py tree walk.js at 320 px in English and Arabic and got 48 of 48 clean in both. The base gives 15 of 48 at 320 in English, and plants.py gave 4 of 4 red. As my changed input, I added an untested 340 by 600 view, which also gives 48 of 48 in both languages, so the rule is not tuned to one width. This closes E0148's stated gap (the 47-window walk at 320 px was not rerun) for the layout "
   },
@@ -3788,7 +3788,7 @@
    "role": "MICRO",
    "round": 29,
    "gate": "G5",
-   "status": "active",
+   "status": "canon",
    "gain": 2,
    "reason": "Re-ran the wizard and full stages on a fresh copy and empty stack (ended with down -v, 0 containers and 0 volumes left): 52 PASS, 0 FAIL, exactly the saved 43 plus 9, with the Arabic walk at 0 Latin UI strings, 0 left to right, and 0 layout faults on 16 wizard surfaces and on 68, 69, and 70 surfaces at 320, 360, and 1280 (string counts 1168, 1211, and 1352 against the saved 1151, 1194, and 1430, l"
   }

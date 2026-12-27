@@ -82,3 +82,8 @@ Contracts pass on the owner's Mac (M4 Max, 36 GB). A local 9B model runs at abou
 - Keep the G4 Docker rules: shared images only, a unique compose project name per cell, no fixed host ports, one full stack per cell at a time, and every run ends with `down -v` in the same command.
 - Brand on every served screen: Inter 500 and 600, DM Mono for data, no em dashes, no slashes in copy, the Oxford comma, and fonts served by the stack (no outside font hosts).
 - The Mac run of the staging stack has not happened yet; keep the model service one setting (stand-in here, Ollama on the Mac).
+
+## G5 result (28 December 2026)
+- G5 passed 7 of 8. Master E0154 (`bench/r029/w6478/master`, copied to `/home/user/MagnaOS/aurora/build/`).
+- Carried to G6: the desktop switcher changes only the label; `/board` calls name no desktop, so a screen labelled Plant can show Finance's numbers. Fix first in G6.
+- Owner decision (staging): G6 hardening runs on the Hetzner server, not in Docker here. G6 is waiting for the server.
