@@ -2902,7 +2902,9 @@
    "role": "MICRO",
    "round": 23,
    "gate": "G5",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "redundant with E0119. Re-ran judge.py and test_judge.py on a copy against the saved measurement: 0 failures, then 8 failures in broken mode, then 10 passed, and 128 rows split 8 mixed and 120 stand-in, as claimed (live run.sh not repeated). My own check: the mockup's Ctrl+K palette (#cmdIn, mockup.html line 19235) also calls answer(), which bridge.js line 43 sends to POST /say, so 'only the home Ask bar reaches /say' m"
   },
   "E0119": {
    "id": "E0119",
@@ -2922,7 +2924,9 @@
    "role": "MICRO",
    "round": 23,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran check.py on a copy: 94 screens, 5 live, 1 live-input, 88 stand-in, 0 problems, and 7 of 7 planted breaks caught. Re-ran drift.py: the page said J1 done at 20 s while the server still held J1 queued with D1 open. The drift holds, but the time changes with load (20 s here, against the claimed 61 s and 133 s). This is the screen inventory V1 needs, and it gives a concrete false-state bug for t"
   },
   "E0120": {
    "id": "E0120",
@@ -2942,7 +2946,9 @@
    "role": "EXP",
    "round": 23,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran sh live.sh browser on a fresh r23c3 stack: 17 of 17 PASS, 47 apps, 12 themes, 20 requests, 0 outside hosts, token renewal 200, and 0 containers left. Variation: E0121's DOM check finds 7 of 47 ids (work, aurora, huddles, orgchart, admin, compliance, admincenter) open no window under their own id. This check passes them because it reads st.wins, so 'every app window opens' is weaker than it "
   },
   "E0121": {
    "id": "E0121",
@@ -2962,7 +2968,9 @@
    "role": "EXP",
    "round": 23,
    "gate": "G5",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "redundant with E0120. Re-ran sh run.sh r23ref4: 16 up codes PASS, two sessions with 17 requests each, 0 outside hosts, 0 console or page errors, 40 of 47 apps opened, 503 twice while Keycloak was stopped, 303 after it came back, codes exit 0 0 0, and 0 containers left. It is the same L1 change as E0120 (sign-in cookie, local fonts, CSP) without token renewal. Its extra value is the Keycloak outage codes and the stricte"
   },
   "E0122": {
    "id": "E0122",
@@ -2984,7 +2992,9 @@
    "role": "THEO",
    "round": 23,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran run.sh up ask browser on a copy: 3 API PASS (J1 done with 6 Ledger events, vic 409, pete 403, lena 409, J3 answered while J2 waited) and 5 browser PASS (J4, typed markup ran nowhere), and test_ask_answer.py gave 42 passed. Variation: I fed 10 new sentences to answer.question. 'kindly approve D1' and 'go ahead and send it' became questions sent to the model and were not executed. That is the"
   },
   "E0123": {
    "id": "E0123",
@@ -3004,7 +3014,9 @@
    "role": "THEO",
    "round": 23,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran stage.sh on a copy (project r23ref6): 111 screens, 25438 strings (the claim had 25752), 0 outside, 0 off-brand families or weights, 0 em dashes, slashes, Oxford, and glyph misses, 4 image 404s, and 0 containers left. Variation: the door is 28 fixed string patches plus a weight clamp. An em dash I planted in new copy passed through brand() untouched, and the Oxford count of 0 is after a 17-i"
   }
  },
  "notes": [

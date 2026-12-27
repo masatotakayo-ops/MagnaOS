@@ -142,3 +142,6 @@
 - 2026-12-27 01:58  framed gate G5 BUILD
 - 2026-12-27 01:58  round 23 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
 - 2026-12-27 03:02  round 23 collected: 6 candidates pending, 0 cells silent
+- 2026-12-27 03:12  round 23 verdicts applied: +4 accepted, 2 rejected, 0 retired
+- 2026-12-27 03:15  round 23 settled: +4 accepted, 2 rejected, 0 retired, score 31.2
+- 2026-12-27 03:15  round 24 planned: {'EXP': 2, 'MICRO': 2, 'THEO': 2, 'PRED': 0}
