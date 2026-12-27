@@ -6,7 +6,7 @@ Goal of the gate: Build the services and the interface to the level this bench a
 
 Read `charter.md`, the canon of earlier gates (`gates/G1-canon.md`, `gates/G2-canon.md`, `gates/G3-canon.md`, `gates/G4-canon.md`) and `gates/G5-active.md` (every entry under review now). The full text and evidence of each entry is in `board/entries/<id>.md`, and the scripts they cite are under `bench/`. Re-run scripts on a copy in /tmp, never in place, one at a time; the machine has 4 processor core(s).
 
-This gate ends in one build branch. The artifact under review is the newest accepted MASTER entry: E0136, files under `bench/r026/w25b9/out/4_arabic.txt`. Judge that single artifact against every check; the other entries are supporting evidence only, and something that exists only in another entry does not count as being in it.
+This gate ends in one build branch. The artifact under review is the newest accepted MASTER entry: E0154, files under `bench/r029/w6478/out/full.txt`. Judge that single artifact against every check; the other entries are supporting evidence only, and something that exists only in another entry does not count as being in it.
 
 ## Sealed checks
 

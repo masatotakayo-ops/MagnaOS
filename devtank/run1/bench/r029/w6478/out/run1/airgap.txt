@@ -1,0 +1,39 @@
+--- air-gapped: a listener outside the compose network
+PASS  air-gapped set to False from Settings, no restart  [(200, {'changed': False, 'value': False})]
+=== A. the slice's model setting points at http://outside:11434
+proxy variables in slice: 0
+PASS  control, air-gap off: the outside listener gets the prompt  [(200, {'said': 'OUTSIDE-ANSWER', 'job': 'J12'}, (1, 1))]
+PASS  air-gapped set to True from Settings, no restart  [(200, {'changed': True, 'value': True})]
+PASS  sign-in still works (Keycloak is inside)  []
+PASS  air-gap on: Ask on plant is refused with its reason  [(503, {'error': 'J13: Refused: air-gapped: outside is outside this server'})]
+PASS  air-gap on: Ask on finance is refused with its reason  [(503, {'error': 'J2: Refused: air-gapped: outside is outside this server'})]
+PASS  air-gap on: /model/ask is refused  [(409, {'error': 'air-gapped: outside is outside this server'})]
+PASS  air-gap on: Settings still opens and says the model is unreachable  [(200, {'key': 'sys.model', 'label': 'Model', 'type': 'str', 'value': 'stand-in', 'scope': 'workspace', 'may_change': True, 'options': ['', 'stand-in'], 'default_name': 'stand-in', 'reachable': False})]
+PASS  air-gap on: the listener got NOTHING, not one connection  [((1, 1), (1, 1))]
+PASS  each of the 4 refused calls is in a Ledger  [[('_workspace', 'outside'), ('_workspace', 'outside'), ('_workspace', 'outside'), ('_workspace', 'outside')]]
+PASS  air-gap on: /team still served from inside the stack  [(200, {'desktop': 'plant', 'me': 'omar', 'groups': [{'slug': 'keep-zq7', 'name': 'Keep zq7', 'channel': 'a68e67b2-c036-5f38-9edd-6429b184277e', 'private': True, 'type': 'stream', 'members': [{'id': 'yield-analyst', 'name': 'Yield ]
+PASS  air-gap on: /meetings still served from inside the stack  [(200, {'desktop': 'plant', 'rooms': [{'room': 'plant-standup-zq7', 'joins': [{'id': 'yield-analyst', 'name': 'Yield Analyst', 'at': 1798396574.277, 'seq': 167}], 'invited': [{'id': 'yield-analyst', 'by': 'omar', 'seq': 166}], 'pen]
+holds: [('D29', 'Make the private group Airgap zq7 in Buzz with 3 members', True)]
+PASS  air-gap on: an approved Buzz group set-up goes through (E0127 found Buzz refused)  [('D29', 200, {})]
+PASS  air-gap on: the group is then read back from Buzz  [('airgap-zq7', [{'slug': 'airgap-zq7', 'name': 'Airgap zq7', 'channel': 'aa7d6276-e604-5f77-8314-4b360e293d05', 'private': True, 'type': 'stream', 'members': [{'id': 'yield-analyst', 'name': 'Yield Analyst', 'kind': 'agent', 'role]
+PASS  air-gap on: still nothing outside  [((1, 1), (1, 1))]
+PASS  air-gapped set to False from Settings, no restart  [(200, {'changed': True, 'value': False})]
+PASS  control, off again: the same running slice reaches the listener  [(200, (3, 2))]
+## part A done at 26 s
+=== B. the model service's upstream points at http://172.20.0.2:11434 (an address, no name)
+PASS  control, air-gap off: the listener gets the forwarded prompt  [(200, {'said': 'OUTSIDE-ANSWER', 'job': 'J15'}, (14, 3))]
+PASS  air-gapped set to True from Settings, no restart  [(200, {'changed': True, 'value': True})]
+PASS  air-gap on, after a slice restart: Ask through the model service is refused  [(503, {'error': 'J16: Refused: air-gapped: 172.20.0.2 is outside this server'})]
+PASS  air-gap on: the listener got NOTHING from the model service  [((14, 3), (14, 3))]
+PASS  the model service's 2 refusals are in the Ledger  [[('_workspace', '172.20.0.2'), ('_workspace', '172.20.0.2')]]
+refusals per chain: {'_workspace': 7}
+PASS  every signed Ledger verifies  [es (17 events, 8 state records): VERIFIED
+499 entries (220 events, 279 state records): VERIFIED
+28 entries (18 events, 10 state records): VERIFIED
+154 entries (19 events, 135 state records): VERIFIED
+]
+## part B done at 93 s
+PASS  air-gapped set to False from Settings, no restart  [(200, {'changed': True, 'value': False})]
+TOTAL 24 PASS, 0 FAIL in 111 s
+## air-gap checked at 111 s
+g5_all airgap: exit 0

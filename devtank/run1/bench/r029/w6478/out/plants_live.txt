@@ -1,0 +1,4 @@
+plant [four windows off the paint list] exit 1: FAIL  wide: no overflow, overlap, covered or squeezed words  (2: projects: the window body is blank | evolve: the window body is blank)
+plant [one word unlisted] exit 1: FAIL  wide: 14 surfaces, right to left, 0 Latin-letter UI strings  (1 Latin, 0 left to right)
+plant [no phone rule for desktop menu] exit 1: FAIL  tiny: no overflow, overlap, covered or squeezed words  (4: panel desktop menu outside: مشترك +17 in button.wk-card>span.wk-cd; ومهامك +8 in button.wk-card>span.wk-cd; الخاصة +39 in button.wk-card>span.wk-cd | panel desktop menu offscreen
+plant [no phone rule for bell] exit 1: FAIL  tiny: no overflow, overlap, covered or squeezed words  (1: panel bell offscreen: window -185..90)

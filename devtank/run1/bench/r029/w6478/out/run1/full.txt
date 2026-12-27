@@ -1,0 +1,23 @@
+--- every served window in Arabic at 320 px, 360 px, and 1280 by 800
+COUNT  tiny: {"surfaces":68,"strings":1171,"arabic":1093,"latin":0,"layout":0,"ltr":0}
+PASS  tiny: 68 surfaces, right to left, 0 Latin-letter UI strings  (0 Latin, 0 left to right)
+PASS  tiny: no overflow, overlap, covered or squeezed words  (0: )
+PASS  no page errors
+COUNT  windows opened 47, distinct untranslated UI strings 0, distinct Latin data strings (marked data-user) 15
+0 failed
+## full walk tiny at 89 s
+COUNT  narrow: {"surfaces":70,"strings":1184,"arabic":1105,"latin":0,"layout":0,"ltr":0}
+PASS  narrow: 70 surfaces, right to left, 0 Latin-letter UI strings  (0 Latin, 0 left to right)
+PASS  narrow: no overflow, overlap, covered or squeezed words  (0: )
+PASS  no page errors
+COUNT  windows opened 47, distinct untranslated UI strings 0, distinct Latin data strings (marked data-user) 15
+0 failed
+## full walk narrow at 183 s
+COUNT  wide: {"surfaces":71,"strings":1425,"arabic":1284,"latin":0,"layout":0,"ltr":0}
+PASS  wide: 71 surfaces, right to left, 0 Latin-letter UI strings  (0 Latin, 0 left to right)
+PASS  wide: no overflow, overlap, covered or squeezed words  (0: )
+PASS  no page errors
+COUNT  windows opened 47, distinct untranslated UI strings 0, distinct Latin data strings (marked data-user) 15
+0 failed
+## full walk wide at 288 s
+g5_all full: exit 0

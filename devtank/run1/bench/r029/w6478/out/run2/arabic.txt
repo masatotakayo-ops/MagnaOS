@@ -1,0 +1,296 @@
+--- English and Arabic at 1280 by 800, 360 px, and 320 px
+PASS  wide signin: on screen with words  (1 boxes, 3 text runs)
+PASS  wide signin: no untranslated string
+PASS  wide signin: nothing overflows
+PASS  wide signin: right to left
+PASS  wide signin refused: on screen with words  (1 boxes, 4 text runs)
+PASS  wide signin refused: no untranslated string
+PASS  wide signin refused: nothing overflows
+PASS  wide signin refused: right to left
+PASS  wide gate: on screen with words  (1 boxes, 11 text runs)
+PASS  wide gate: no untranslated string
+PASS  wide gate: nothing overflows
+PASS  wide gate: right to left
+PASS  wide bar, dock, and chat strip: on screen with words  (3 boxes, 7 text runs)
+PASS  wide bar, dock, and chat strip: no untranslated string
+PASS  wide bar, dock, and chat strip: nothing overflows
+PASS  wide bar, dock, and chat strip: right to left
+PASS  wide ask: on screen with words  (1 boxes, 34 text runs)
+PASS  wide ask: no untranslated string
+PASS  wide ask: nothing overflows
+PASS  wide ask: right to left
+PASS  wide work: on screen with words  (1 boxes, 102 text runs)
+PASS  wide work: no untranslated string
+PASS  wide work: nothing overflows
+PASS  wide work: right to left
+PASS  wide decide: on screen with words  (1 boxes, 56 text runs)
+PASS  wide decide: no untranslated string
+PASS  wide decide: nothing overflows
+PASS  wide decide: right to left
+PASS  wide ledger: on screen with words  (1 boxes, 310 text runs)
+PASS  wide ledger: no untranslated string
+PASS  wide ledger: nothing overflows
+PASS  wide ledger: right to left
+PASS  wide chat strip with a hold waiting: on screen with words  (1 boxes, 1 text runs)
+PASS  wide chat strip with a hold waiting: no untranslated string
+PASS  wide chat strip with a hold waiting: nothing overflows
+PASS  wide chat strip with a hold waiting: right to left
+PASS  wide decide: the asker sees one approve control
+PASS  wide marked user words all come from the service
+PASS  wide no page errors, no outside request
+PASS  Arabic face is fetched from the stack  (200 DejaVuSans-Bold.ttf 200 DejaVuSans-Bold.ttf 200 DejaVuSans.ttf)
+PASS  Inter 500 and 600 draw Arabic from a served face  ([["U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFF loaded"],["U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFF loaded"]])
+PASS  switching back gives English, left to right  (Ask AURORANowListBoardMainAskInboxDecide1ArtifactsPeopleAgentsGroupsMeetingsCalendarActivityNow1LiveScheduled8DoneImprov)
+PASS  the choice is kept after a reload
+PASS  wide moe: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  wide decide as moe: on screen with words  (1 boxes, 57 text runs)
+PASS  wide decide as moe: no untranslated string
+PASS  wide decide as moe: nothing overflows
+PASS  wide decide as moe: right to left
+PASS  wide moe: the door refuses the approve as well  (409)
+PASS  wide vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  wide decide as vic: on screen with words  (1 boxes, 57 text runs)
+PASS  wide decide as vic: no untranslated string
+PASS  wide decide as vic: nothing overflows
+PASS  wide decide as vic: right to left
+PASS  wide vic: the door refuses the approve as well  (409)
+PASS  narrow signin: on screen with words  (1 boxes, 3 text runs)
+PASS  narrow signin: no untranslated string
+PASS  narrow signin: nothing overflows
+PASS  narrow signin: right to left
+PASS  narrow signin refused: on screen with words  (1 boxes, 4 text runs)
+PASS  narrow signin refused: no untranslated string
+PASS  narrow signin refused: nothing overflows
+PASS  narrow signin refused: right to left
+PASS  narrow gate: on screen with words  (1 boxes, 11 text runs)
+PASS  narrow gate: no untranslated string
+PASS  narrow gate: nothing overflows
+PASS  narrow gate: right to left
+PASS  narrow bar, dock, and chat strip: on screen with words  (3 boxes, 3 text runs)
+PASS  narrow bar, dock, and chat strip: no untranslated string
+PASS  narrow bar, dock, and chat strip: nothing overflows
+PASS  narrow bar, dock, and chat strip: right to left
+PASS  narrow ask: on screen with words  (1 boxes, 30 text runs)
+PASS  narrow ask: no untranslated string
+PASS  narrow ask: nothing overflows
+PASS  narrow ask: right to left
+PASS  narrow work: on screen with words  (1 boxes, 98 text runs)
+PASS  narrow work: no untranslated string
+PASS  narrow work: nothing overflows
+PASS  narrow work: right to left
+PASS  narrow decide: on screen with words  (1 boxes, 49 text runs)
+PASS  narrow decide: no untranslated string
+PASS  narrow decide: nothing overflows
+PASS  narrow decide: right to left
+PASS  narrow ledger: on screen with words  (1 boxes, 308 text runs)
+PASS  narrow ledger: no untranslated string
+PASS  narrow ledger: nothing overflows
+PASS  narrow ledger: right to left
+PASS  narrow chat strip with a hold waiting: on screen with words  (1 boxes, 1 text runs)
+PASS  narrow chat strip with a hold waiting: no untranslated string
+PASS  narrow chat strip with a hold waiting: nothing overflows
+PASS  narrow chat strip with a hold waiting: right to left
+PASS  narrow decide: the asker sees one approve control
+PASS  narrow marked user words all come from the service
+PASS  narrow no page errors, no outside request
+PASS  narrow moe: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  narrow decide as moe: on screen with words  (1 boxes, 49 text runs)
+PASS  narrow decide as moe: no untranslated string
+PASS  narrow decide as moe: nothing overflows
+PASS  narrow decide as moe: right to left
+PASS  narrow moe: the door refuses the approve as well  (409)
+PASS  narrow vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  narrow decide as vic: on screen with words  (1 boxes, 49 text runs)
+PASS  narrow decide as vic: no untranslated string
+PASS  narrow decide as vic: nothing overflows
+PASS  narrow decide as vic: right to left
+PASS  narrow vic: the door refuses the approve as well  (409)
+PASS  tiny signin: on screen with words  (1 boxes, 3 text runs)
+PASS  tiny signin: no untranslated string
+PASS  tiny signin: nothing overflows
+PASS  tiny signin: right to left
+PASS  tiny signin refused: on screen with words  (1 boxes, 4 text runs)
+PASS  tiny signin refused: no untranslated string
+PASS  tiny signin refused: nothing overflows
+PASS  tiny signin refused: right to left
+PASS  tiny gate: on screen with words  (1 boxes, 11 text runs)
+PASS  tiny gate: no untranslated string
+PASS  tiny gate: nothing overflows
+PASS  tiny gate: right to left
+PASS  tiny bar, dock, and chat strip: on screen with words  (3 boxes, 3 text runs)
+PASS  tiny bar, dock, and chat strip: no untranslated string
+PASS  tiny bar, dock, and chat strip: nothing overflows
+PASS  tiny bar, dock, and chat strip: right to left
+PASS  tiny ask: on screen with words  (1 boxes, 30 text runs)
+PASS  tiny ask: no untranslated string
+PASS  tiny ask: nothing overflows
+PASS  tiny ask: right to left
+PASS  tiny work: on screen with words  (1 boxes, 98 text runs)
+PASS  tiny work: no untranslated string
+PASS  tiny work: nothing overflows
+PASS  tiny work: right to left
+PASS  tiny decide: on screen with words  (1 boxes, 49 text runs)
+PASS  tiny decide: no untranslated string
+PASS  tiny decide: nothing overflows
+PASS  tiny decide: right to left
+PASS  tiny ledger: on screen with words  (1 boxes, 309 text runs)
+PASS  tiny ledger: no untranslated string
+PASS  tiny ledger: nothing overflows
+PASS  tiny ledger: right to left
+PASS  tiny chat strip with a hold waiting: on screen with words  (1 boxes, 1 text runs)
+PASS  tiny chat strip with a hold waiting: no untranslated string
+PASS  tiny chat strip with a hold waiting: nothing overflows
+PASS  tiny chat strip with a hold waiting: right to left
+PASS  tiny decide: the asker sees one approve control
+PASS  tiny marked user words all come from the service
+PASS  tiny no page errors, no outside request
+PASS  tiny moe: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  tiny decide as moe: on screen with words  (1 boxes, 49 text runs)
+PASS  tiny decide as moe: no untranslated string
+PASS  tiny decide as moe: nothing overflows
+PASS  tiny decide as moe: right to left
+PASS  tiny moe: the door refuses the approve as well  (409)
+PASS  tiny vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  tiny decide as vic: on screen with words  (1 boxes, 49 text runs)
+PASS  tiny decide as vic: no untranslated string
+PASS  tiny decide as vic: nothing overflows
+PASS  tiny decide as vic: right to left
+PASS  tiny vic: the door refuses the approve as well  (409)
+PASS  wide ar omar ask: shown, nothing overflows
+PASS  wide ar omar work: shown, nothing overflows
+PASS  wide ar omar decide: shown, nothing overflows
+PASS  wide ar omar ledger: shown, nothing overflows
+PASS  wide ar omar settings: shown, nothing overflows
+PASS  wide ar omar people: shown, nothing overflows
+PASS  wide ar omar groups: shown, nothing overflows
+PASS  wide ar omar agents: shown, nothing overflows
+PASS  wide ar omar meetings: shown, nothing overflows
+COUNT  wide omar, 9 windows: strings still in Latin letters (names, data, and untranslated words) 3
+PASS  wide ar omar: no page errors, no outside request
+PASS  wide en omar ask: shown, nothing overflows
+PASS  wide en omar work: shown, nothing overflows
+PASS  wide en omar decide: shown, nothing overflows
+PASS  wide en omar ledger: shown, nothing overflows
+PASS  wide en omar settings: shown, nothing overflows
+PASS  wide en omar people: shown, nothing overflows
+PASS  wide en omar groups: shown, nothing overflows
+PASS  wide en omar agents: shown, nothing overflows
+PASS  wide en omar meetings: shown, nothing overflows
+PASS  wide en omar: no page errors, no outside request
+PASS  narrow ar omar ask: shown, nothing overflows
+PASS  narrow ar omar work: shown, nothing overflows
+PASS  narrow ar omar decide: shown, nothing overflows
+PASS  narrow ar omar ledger: shown, nothing overflows
+PASS  narrow ar omar settings: shown, nothing overflows
+PASS  narrow ar omar people: shown, nothing overflows
+PASS  narrow ar omar groups: shown, nothing overflows
+PASS  narrow ar omar agents: shown, nothing overflows
+PASS  narrow ar omar meetings: shown, nothing overflows
+COUNT  narrow omar, 9 windows: strings still in Latin letters (names, data, and untranslated words) 3
+PASS  narrow ar omar: no page errors, no outside request
+PASS  narrow en omar ask: shown, nothing overflows
+PASS  narrow en omar work: shown, nothing overflows
+PASS  narrow en omar decide: shown, nothing overflows
+PASS  narrow en omar ledger: shown, nothing overflows
+PASS  narrow en omar settings: shown, nothing overflows
+PASS  narrow en omar people: shown, nothing overflows
+PASS  narrow en omar groups: shown, nothing overflows
+PASS  narrow en omar agents: shown, nothing overflows
+PASS  narrow en omar meetings: shown, nothing overflows
+PASS  narrow en omar: no page errors, no outside request
+PASS  tiny ar omar ask: shown, nothing overflows
+PASS  tiny ar omar work: shown, nothing overflows
+PASS  tiny ar omar decide: shown, nothing overflows
+PASS  tiny ar omar ledger: shown, nothing overflows
+PASS  tiny ar omar settings: shown, nothing overflows
+PASS  tiny ar omar people: shown, nothing overflows
+PASS  tiny ar omar groups: shown, nothing overflows
+PASS  tiny ar omar agents: shown, nothing overflows
+PASS  tiny ar omar meetings: shown, nothing overflows
+COUNT  tiny omar, 9 windows: strings still in Latin letters (names, data, and untranslated words) 3
+PASS  tiny ar omar: no page errors, no outside request
+PASS  tiny en omar ask: shown, nothing overflows
+PASS  tiny en omar work: shown, nothing overflows
+PASS  tiny en omar decide: shown, nothing overflows
+PASS  tiny en omar ledger: shown, nothing overflows
+PASS  tiny en omar settings: shown, nothing overflows
+PASS  tiny en omar people: shown, nothing overflows
+PASS  tiny en omar groups: shown, nothing overflows
+PASS  tiny en omar agents: shown, nothing overflows
+PASS  tiny en omar meetings: shown, nothing overflows
+PASS  tiny en omar: no page errors, no outside request
+0 failed
+## languages checked at 297 s
+--- People to Search: every string Arabic, right to left, 360 px and 1280 by 800
+PASS  wide people: shown, no Latin-letter UI string  (37 text runs)
+PASS  wide people: no overflow, no overlap
+PASS  wide groups: shown, no Latin-letter UI string  (67 text runs)
+PASS  wide groups: no overflow, no overlap
+PASS  wide groups chosen: shown, no Latin-letter UI string  (67 text runs)
+PASS  wide groups chosen: no overflow, no overlap
+PASS  wide agents: shown, no Latin-letter UI string  (34 text runs)
+PASS  wide agents: no overflow, no overlap
+PASS  wide meetings: shown, no Latin-letter UI string  (37 text runs)
+PASS  wide meetings: no overflow, no overlap
+PASS  wide inbox: shown, no Latin-letter UI string  (43 text runs)
+PASS  wide inbox: no overflow, no overlap
+PASS  wide calendar: shown, no Latin-letter UI string  (40 text runs)
+PASS  wide calendar: no overflow, no overlap
+PASS  wide calendar times found: shown, no Latin-letter UI string  (48 text runs)
+PASS  wide calendar times found: no overflow, no overlap
+PASS  wide calendar booking refused: shown, no Latin-letter UI string  (49 text runs)
+PASS  wide calendar booking refused: no overflow, no overlap
+PASS  wide files: shown, no Latin-letter UI string  (31 text runs)
+PASS  wide files: no overflow, no overlap
+PASS  wide files other project: shown, no Latin-letter UI string  (31 text runs)
+PASS  wide files other project: no overflow, no overlap
+PASS  wide projects: shown, no Latin-letter UI string  (29 text runs)
+PASS  wide projects: no overflow, no overlap
+PASS  wide wall: shown, no Latin-letter UI string  (26 text runs)
+PASS  wide wall: no overflow, no overlap
+PASS  wide flows: shown, no Latin-letter UI string  (26 text runs)
+PASS  wide flows: no overflow, no overlap
+PASS  wide evolve: shown, no Latin-letter UI string  (26 text runs)
+PASS  wide evolve: no overflow, no overlap
+PASS  wide search: shown, no Latin-letter UI string  (1 text runs)
+PASS  wide search: no overflow, no overlap
+PASS  wide no page error, no outside request
+PASS  wide right to left
+PASS  narrow people: shown, no Latin-letter UI string  (33 text runs)
+PASS  narrow people: no overflow, no overlap
+PASS  narrow groups: shown, no Latin-letter UI string  (63 text runs)
+PASS  narrow groups: no overflow, no overlap
+PASS  narrow groups chosen: shown, no Latin-letter UI string  (63 text runs)
+PASS  narrow groups chosen: no overflow, no overlap
+PASS  narrow agents: shown, no Latin-letter UI string  (30 text runs)
+PASS  narrow agents: no overflow, no overlap
+PASS  narrow meetings: shown, no Latin-letter UI string  (33 text runs)
+PASS  narrow meetings: no overflow, no overlap
+PASS  narrow inbox: shown, no Latin-letter UI string  (39 text runs)
+PASS  narrow inbox: no overflow, no overlap
+PASS  narrow calendar: shown, no Latin-letter UI string  (36 text runs)
+PASS  narrow calendar: no overflow, no overlap
+PASS  narrow calendar times found: shown, no Latin-letter UI string  (44 text runs)
+PASS  narrow calendar times found: no overflow, no overlap
+PASS  narrow calendar booking refused: shown, no Latin-letter UI string  (45 text runs)
+PASS  narrow calendar booking refused: no overflow, no overlap
+PASS  narrow files: shown, no Latin-letter UI string  (27 text runs)
+PASS  narrow files: no overflow, no overlap
+PASS  narrow files other project: shown, no Latin-letter UI string  (27 text runs)
+PASS  narrow files other project: no overflow, no overlap
+PASS  narrow projects: shown, no Latin-letter UI string  (25 text runs)
+PASS  narrow projects: no overflow, no overlap
+PASS  narrow wall: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow wall: no overflow, no overlap
+PASS  narrow flows: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow flows: no overflow, no overlap
+PASS  narrow evolve: shown, no Latin-letter UI string  (22 text runs)
+PASS  narrow evolve: no overflow, no overlap
+PASS  narrow search: shown, no Latin-letter UI string  (1 text runs)
+PASS  narrow search: no overflow, no overlap
+PASS  narrow no page error, no outside request
+PASS  narrow right to left
+COUNT  Latin-letter UI strings over every screen checked: 0
+0 failed
+## windows checked at 407 s
+g5_all arabic: exit 0

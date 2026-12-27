@@ -1,0 +1,12 @@
+{
+ "verdicts": [
+  {
+   "id": "E0154",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0148"],
+   "reason": "Re-ran the wizard and full stages on a fresh copy and empty stack (ended with down -v, 0 containers and 0 volumes left): 52 PASS, 0 FAIL, exactly the saved 43 plus 9, with the Arabic walk at 0 Latin UI strings, 0 left to right, and 0 layout faults on 16 wizard surfaces and on 68, 69, and 70 surfaces at 320, 360, and 1280 (string counts 1168, 1211, and 1352 against the saved 1151, 1194, and 1430, live data differs); my own check added two widths the author never walked, 412 by 915 and 1024 by 768, and both held at 0 Latin, 0 left to right, and 0 layout faults on 69 and 71 surfaces; plants.py gave 17 of 17 red, and the saved stage files add up to 641 PASS, 0 FAIL as claimed, carrying E0148's stages (admin 28, airgap 24, deny 61, outage 62, places 40) and folding E0149, E0151, E0152, and E0153 with no contradiction found; it moves V8 and closes the Arabic open slot, so it replaces E0148; not re-run by me: restart, truth, work, arabic, places, deny, airgap, admin, and outage stages and the 400 s unit suite (saved 901 passed); still missing: the Keycloak and Buzz outage windows slot, the table-driven live check, the changed-model rerun, native-speaker review, one command per stage, and the Mac."
+  }
+ ]
+}

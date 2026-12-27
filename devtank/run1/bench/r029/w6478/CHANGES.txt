@@ -1,0 +1,20 @@
+Base: E0148 (bench/r028/w76f5/master). master/ is that tree with E0149, E0151, E0152, E0153, E0150 (Arabic words only) folded in, plus repairs. Copy master/ whole.
+changed aurora_slice/admin_screen.js  fold and repair
+changed aurora_slice/arabic.js  fold and repair
+added aurora_slice/arabic_admin.js  Arabic fold
+added aurora_slice/arabic_windows.js  Arabic fold
+added aurora_slice/arabic_work.js  Arabic fold
+changed aurora_slice/brand.py  fold and repair
+changed aurora_slice/bridge.js  fold and repair
+changed aurora_slice/places_screen.js  fold and repair
+changed aurora_slice/settings_screen.js  fold and repair
+changed aurora_slice/team.js  fold and repair
+changed aurora_slice/truth.css  fold and repair
+changed aurora_slice/truth.js  fold and repair
+added deploy/arabic_full.js  Arabic fold
+added deploy/arabic_windows.js  Arabic fold
+changed deploy/g5_all.sh  stage and walk
+changed tests/test_arabic.py  allow list test
+added tests/test_arabic_admin.py  Arabic fold
+added tests/test_arabic_windows.py  Arabic fold
+changed tests/test_truth.py  allow list test

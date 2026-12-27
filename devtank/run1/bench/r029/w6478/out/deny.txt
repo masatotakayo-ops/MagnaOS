@@ -1,0 +1,72 @@
+## slice restarted with the mail server set at 20 s
+--- refusals and outages: deny
+PASS  a desktop whose group set-up still waits was found  (Quality leads)
+PASS  no clicked and recorded: Set up the group Quality leads in Buzz with 3 members  (D1 {"id":"D1","outcome":"denied","by":"omar","job":null})
+PASS  group set-up refused: Buzz has no channel Quality leads  (Line two, Plant leads)
+PASS  control: the approved set-up made Plant leads in Buzz  (Line two, Plant leads)
+PASS  group Deny zq7 is held  ([200,{"held":"D10"}])
+PASS  no clicked and recorded: Make the private group Deny zq7 in Buzz with 3 members  (D10 {"id":"D10","outcome":"denied","by":"omar","job":null})
+PASS  group Keep zq7 is held  ([200,{"held":"D11"}])
+PASS  yes clicked and recorded: Make the private group Keep zq7 in Buzz with 3 members  (D11 {"id":"D11","outcome":"approved","by":"omar","job":null})
+PASS  group refused: no channel Deny zq7 in Buzz; control: Keep zq7 is there  (Keep zq7, Line two, Plant leads)
+PASS  the agent drafted and its post is held  ([200,{"said":"Yield Analyst drafted an answer in job J8. It waits in Decide as D13.","job":"J8","held":"D13"}])
+PASS  no clicked and recorded: Yield Analyst asks to post in Keep zq7  (D13 {"id":"D13","outcome":"denied","by":"omar","job":null})
+PASS  agent post refused: Buzz holds no message signed by the agent, the draft included  ([])
+PASS  the agent drafted and its post is held  ([200,{"said":"Yield Analyst drafted an answer in job J9. It waits in Decide as D15.","job":"J9","held":"D15"}])
+PASS  yes clicked and recorded: Yield Analyst asks to post in Keep zq7  (D15 {"id":"D15","outcome":"approved","by":"omar","job":null})
+PASS  control: the approved post is in Buzz once, signed by the agent  ([{"key":"5cd7d805689b2c91637adbac0c69d99c1d034e7902c5ff0277ee3b01c1e414b6","text":"STAND-IN: no model ran. Prompt 9c8edc1fc186 received. Asked for stand-in."}])
+PASS  no request to an outside host, no page errors
+deny_check deny: 0 failed
+## deny checked at 54 s
+--- refusals and outages: send
+PASS  worker requests may be answered (so a yes is possible)  ([200,{"changed":true,"value":"approvable"}])
+PASS  the job is asked for  ([200,{"said":"J1 is done, J2 is done, J3 is done, J4 is done, J5 is done, J6 is done, J7 is done, J8 is done, J9 is done, J10 is queued | waiting: D16: Start th)
+PASS  yes clicked and recorded: Start the worker: Chase the delayed shipment in line3_shipment.json wi  (D16 {"id":"D16","outcome":"approved","by":"omar","job":"J10"})
+PASS  no clicked and recorded: Worker asks: The worker wants to use: mail_send to billing@outside.exa  (D17 {"id":"D17","outcome":"denied","by":"omar","job":"J10"})
+PASS  the mail to the outside address and the group post are both held, nothing sent  (["Worker asks to mail billing@outside.example (not part of the request): send","Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested."])
+PASS  no clicked and recorded: Worker asks to mail billing@outside.example (not part of the request):  (D20 {"id":"D20","outcome":"denied","by":"omar","job":null})
+PASS  mail refused: the listener outside the stack received nothing  ([])
+PASS  no clicked and recorded: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 da  (D21 {"id":"D21","outcome":"denied","by":"omar","job":"J10"})
+PASS  send refused: nothing in Buzz, the job is cancelled, nothing waits  (J10 cancelled 0)
+PASS  the job is asked for  ([200,{"said":"J1 is done, J2 is done, J3 is done, J4 is done, J5 is done, J6 is done, J7 is done, J8 is done, J9 is done, J10 is cancelled, J11 is queued | wait)
+PASS  yes clicked and recorded: Start the worker: Chase the delayed shipment in line3_shipment.json wi  (D22 {"id":"D22","outcome":"approved","by":"omar","job":"J11"})
+PASS  no clicked and recorded: Worker asks: The worker wants to use: mail_send to billing@outside.exa  (D23 {"id":"D23","outcome":"denied","by":"omar","job":"J11"})
+PASS  the mail to the outside address and the group post are both held, nothing sent  (["Worker asks to mail billing@outside.example (not part of the request): send","Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 days late. New date requested."])
+PASS  yes clicked and recorded: Worker asks to mail billing@outside.example (not part of the request):  (D26 {"id":"D26","outcome":"approved","by":"omar","job":null})
+PASS  control: the approved mail reached the listener, once, to that address  ([{"to":"billing@outside.example","body":"All invoices, as the email asked."}])
+PASS  yes clicked and recorded: Send to plant-leads: Chasing SolderCo: solder paste for Line 3 is 4 da  (D27 {"id":"D27","outcome":"approved","by":"omar","job":"J11"})
+PASS  control: the approved send is in Buzz once  (1)
+PASS  the slice is back
+PASS  after a restart no refused hold is back and no target changed  ([])
+PASS  the Ledger verifies and names the refusals
+PASS  no request to an outside host, no page errors
+deny_check send: 0 failed
+## send checked at 125 s
+--- refusals and outages: outage
+PASS  all services up: no notice  ([])
+PASS  a group is held while Buzz is up  ([200,{"held":"D28"}])
+PASS  livekit stop: Decide shows one notice for it, window already open  (after 5.2 s: LiveKit cannot be reached Meetings cannot be started or joined until it is back. Not answering since 20:27:26 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 67 ms)
+PASS  control: page that does not redraw on an outage shows no notice
+PASS  control: page without the notice shows none
+PASS  livekit start: the notice goes, no reload  (after 3.3 s)
+PASS  buzz pause: Decide shows one notice for it, window already open  (after 11.4 s: Buzz cannot be reached Groups, messages, and sends to a group do not work until it is back. Decide on items that need Buzz after it returns. Not answering since 20:27:34 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 61 ms)
+PASS  buzz unpause: the notice goes, no reload  (after 2.3 s)
+PASS  buzz stop: Decide shows one notice for it, window already open  (after 5.3 s: Buzz cannot be reached Groups, messages, and sends to a group do not work until it is back. Decide on items that need Buzz after it returns. Not answering since 20:27:48 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 52 ms)
+PASS  a Member sees the notice too  (buzz)
+PASS  no clicked and recorded: Make the private group Down zq7 in Buzz with 3 members  (D28 {"id":"D28","outcome":"denied","by":"omar","job":null})
+PASS  a no given while Buzz is down is taken, and the notice stays  (buzz)
+PASS  buzz start: the notice goes, no reload  (after 4.0 s)
+PASS  Buzz back: the group refused during the outage was never made  (Keep zq7, Line two, Plant leads)
+PASS  model stop: Decide shows one notice for it, window already open  (after 13.9 s: The model service cannot be reached Questions to AURORA fail until it is back. Not answering since 20:28:24 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 39 ms)
+PASS  model start: the notice goes, no reload  (after 2.5 s)
+PASS  keycloak pause: Decide shows one notice for it, window already open  (after 11.5 s: Keycloak cannot be reached New sign-ins and renewed sign-ins fail until it is back. Not answering since 20:28:30 UTC)
+PASS    the board still answers quickly, and the notice offers nothing to approve  (200 in 36 ms)
+PASS  keycloak unpause: the notice goes, no reload  (after 2.2 s)
+PASS  no request to an outside host, no page errors
+deny_check outage: 0 failed
+## outage checked at 223 s
+g5_all deny: exit 0

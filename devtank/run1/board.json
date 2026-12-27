@@ -3640,9 +3640,10 @@
    "role": "MICRO",
    "round": 28,
    "gate": "G5",
-   "status": "active",
+   "status": "retired",
    "gain": 3,
-   "reason": "Re-ran plants.py on a copy (16 of 16 red) and, on one fresh wizard-built stack, the wizard, truth, deny, undeny, airgap, admin, and outage stages (restart, work, arabic, and places skipped to save time) and got 222 of 223 live PASS: wizard 36, paint law 12, airgap 24, admin 28 (plus the planted red), outage 62 with 0 containers left. My one change of input was skipping the restart stage, which lea"
+   "reason": "refuted or replaced by E0154",
+   "retired_round": 29
   },
   "E0149": {
    "id": "E0149",
@@ -3761,19 +3762,38 @@
    "status": "active",
    "gain": 2,
    "reason": "Re-ran local.py tree walk.js at 320 px in English and Arabic and got 48 of 48 clean in both. The base gives 15 of 48 at 320 in English, and plants.py gave 4 of 4 red. As my changed input, I added an untested 340 by 600 view, which also gives 48 of 48 in both languages, so the rule is not tuned to one width. This closes E0148's stated gap (the 47-window walk at 320 px was not rerun) for the layout "
+  },
+  "E0154": {
+   "id": "E0154",
+   "kind": "data",
+   "title": "MASTER: Arabic on every served window, 320 to 1280, live",
+   "statement": "E0148 plus E0149, E0151, E0152, E0153, and E0150's Arabic words: on one wizard-built stack, started empty and ended with down -v, 641 live checks pass, 0 fail; the Arabic walk of the wizard page (16 surfaces) and of sign-in, gate, home, 47 windows, Settings, Admin, and popups (68 to 70 surfaces) finds 0 Latin UI strings, 0 left to right, and 0 layout faults at 320, 360, and 1280, outside a listed set of proper names, units, and identifiers. The fold had faults the entries' checks did not show: Live, Scheduled, Improved, and Projects were blank (paint list) while E0151's check passed them, the command bar still listed the mockup's demo commands, /setup showed invented widgets, and phone popups ran off screen; all repaired. 901 tests pass, 10 skipped; smoke.sh 63 of 63; 17 of 17 unit plants and 4 of 4 live plants go red. Limits: stand-in model, worker, media, and connectors; 15 Latin data strings (server and user data) stay as written; one command per stage, not one command; Mac not run; Arabic not reviewed by a native speaker.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r029/w6478/out/full.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r029/w6478; T=$(mktemp -d); cp -r master $T/m; cd $T/m; export SHOTS=$T/shots; one command per stage under a 600 s limit, in order: for s in wizard restart truth work arabic full places deny undeny airgap admin outage; do sh deploy/g5_all.sh r29ref $s; done (about 36 min; outage ends with down -v). Arabic walk is deploy/arabic_full.js (stages wizard and full). Unit: python3 -m pytest -q -p no:cacheprovider tests (about 400 s); python3 -B plants.py. Saved: out/*.txt, out/plants_live.txt, out/smoke.txt."
+   },
+   "builds_on": [
+    "E0148",
+    "E0149",
+    "E0151",
+    "E0152",
+    "E0153",
+    "E0150"
+   ],
+   "challenges": [
+    "E0148"
+   ],
+   "cell": "c001",
+   "role": "MICRO",
+   "round": 29,
+   "gate": "G5",
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran the wizard and full stages on a fresh copy and empty stack (ended with down -v, 0 containers and 0 volumes left): 52 PASS, 0 FAIL, exactly the saved 43 plus 9, with the Arabic walk at 0 Latin UI strings, 0 left to right, and 0 layout faults on 16 wizard surfaces and on 68, 69, and 70 surfaces at 320, 360, and 1280 (string counts 1168, 1211, and 1352 against the saved 1151, 1194, and 1430, l"
   }
  },
  "notes": [
-  {
-   "round": 22,
-   "role": "MICRO",
-   "text": "Merger: copy bench/r022/wa514/master whole. Owner still to decide who may approve access changes (rule is off). Next: outside anchor, hung relay, Mac run."
-  },
-  {
-   "round": 22,
-   "role": "MICRO",
-   "text": "Merger: copy bench/r022/we0c1/master whole (CHANGES.txt). Owner still to decide AURORA_SECOND_PERSON. Next: restart check on a fresh stack, outside anchor, Mac run."
-  },
   {
    "round": 23,
    "role": "MICRO",
@@ -3953,6 +3973,11 @@
    "round": 28,
    "role": "THEO",
    "text": "Merger: copy bench/r028/w6ce1/tree/aurora_slice/brand.py onto E0142 (CHANGES.txt). Not run: live walk of 32 windows on the final edit (load 20 to 35, stack not up in time), Mac."
+  },
+  {
+   "round": 29,
+   "role": "MICRO",
+   "text": "Merger: copy bench/r029/w6478/master whole. Next: Mac run, native Arabic review, wizard step contents are still mockup stand-ins; test-server narrow Arabic walk is 47 of 48 (deskagent sample list, not painted live)."
   }
  ]
 }

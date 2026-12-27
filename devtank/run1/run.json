@@ -8,7 +8,7 @@
  "gate": 4,
  "round": 29,
  "gate_round": 3,
- "phase": "dispatch",
+ "phase": "gate",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -457,18 +457,33 @@
    "retired": 1,
    "score": 87.5,
    "explore": false
+  },
+  {
+   "round": 29,
+   "gate": "G5",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 1,
+   "rejected": 0,
+   "retired": 1,
+   "score": 93.8,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [
-  "In the current master, the Arabic walk covers sign-in, gate, bar, Ask, Work, Decide, Ledger, People, Groups, Agents, Meetings, and Settings, but it leaves out Inbox, Calendar, Files, and the Admin center, and the translator file in the master is small. Other entries translated those windows and the rest of the 47 apps on older bases. Bring that translation work onto the current master, and on a wizard-built live stack, show 0 untranslated strings and no overflow in Arabic at 1280 by 800 and at phone width for every served window, including toasts.",
-  "The Admin center reads people and roles from Keycloak, but the current master never shows what that window does when Keycloak is stopped or paused. An older entry did this on a different base. On the current master's live stack, stop Keycloak and show the Admin center turns to a labelled unavailable state with 0 rows and no old data, then recovers with no reload. Do the same for the People and Agents windows when Buzz is stopped. Report the counts and the time each notice took.",
-  "The current master checks most live windows one at a time. Write one table-driven check that reads the screen inventory, and for every window marked live, changes its data through the service API and sees the window follow, then blocks or stops the backing service and sees a labelled unavailable state with no rows. Run it on a wizard-built live stack and give the count per window, plus any window marked live that the table cannot drive.",
-  "The current master runs its stages as 11 separate commands on one stack and has not been run on the Mac. Show the full stage set once more from an empty stack with the model service set to a different value through its one setting (for example, a second stand-in model name or an Ollama address), and show every stage still passes with that one change, with no code edited. Report the pass and fail counts per stage and the total time."
+  "In the current master, the unavailable notice is shown for Work, Decide, Ledger, Inbox, Calendar, and Files, and Decide shows a banner when Keycloak or Buzz goes down, but the Admin center window itself is never shown with Keycloak stopped, and People, Groups, and Agents are never shown with Buzz stopped. On the current master's wizard-built live stack, stop and then pause each backing service and show each of those windows turns to a labelled unavailable state with 0 rows and no old data, then recovers with no reload. Report counts and the time each notice took.",
+  "The current master proves that windows follow their service one window at a time, in separate stages. Write one table-driven check that reads the screen inventory and, for every window marked live, changes its data through the service API and sees the window follow, then blocks the backing service and sees a labelled unavailable state with no rows. Run it on a wizard-built live stack, give the count per window, and list any window marked live that the table cannot drive and why.",
+  "The current master runs its checks as 12 separate stage commands and has never run with the model service pointed anywhere but the stand-in. From an empty stack, run the full stage set with the model setting changed to a different value through its one setting (a second stand-in model name or an Ollama address on the compose network), with no code edited, and report pass and fail counts per stage, total time, and any stage that reads the model from somewhere other than that setting.",
+  "The Arabic walk in the current master reports 0 untranslated strings, but its exception list of proper names, units, identifiers, and 15 Latin data strings was written by the same cells that wrote the translator. Audit that list: for every allowed Latin string, show where it comes from (server data, user data, product name, or AURORA copy), and move any AURORA copy into the translator. Also check that Arabic search matches Arabic labels on the live stack, and report counts before and after."
  ],
  "gate_fails": 1,
- "next_id": 154,
+ "next_id": 155,
  "lab": {
   "G1": [
    {
@@ -673,10 +688,31 @@
    ]
   }
  ],
- "late": [],
+ "late": [
+  {
+   "round": 29,
+   "cell": "c002"
+  },
+  {
+   "round": 29,
+   "cell": "c003"
+  },
+  {
+   "round": 29,
+   "cell": "c004"
+  },
+  {
+   "round": 29,
+   "cell": "c005"
+  },
+  {
+   "round": 29,
+   "cell": "c006"
+  }
+ ],
  "deferred_at": 28,
  "deferred_why": "one merge cell: fold the Arabic entries E0149, E0150, E0151, E0152, and E0153 into E0148",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0148"
+ "lead_master": "E0154"
 }

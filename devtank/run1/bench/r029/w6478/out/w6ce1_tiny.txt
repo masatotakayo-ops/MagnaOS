@@ -1,0 +1,2 @@
+{"tiny en":{"windows":48,"clean":48,"missing":0,"broken":0,"outside":0,"overlap":0,"covered":0,"behind":0,"controls":0,"squeezed":0,"offscreen":0,"latin":4807,"screens":336,"cut":592},"tiny ar":{"windows":48,"clean":48,"missing":0,"broken":0,"outside":0,"overlap":0,"covered":0,"behind":0,"controls":0,"squeezed":0,"offscreen":0,"latin":1568,"screens":323,"cut":602}}
+page errors 0 []

@@ -1,0 +1,2 @@
+{"narrow en":{"windows":48,"clean":48,"missing":0,"broken":0,"outside":0,"overlap":0,"covered":0,"behind":0,"controls":0,"squeezed":0,"offscreen":0,"latin":4792,"screens":276,"cut":544},"narrow ar":{"windows":48,"clean":47,"missing":0,"broken":0,"outside":2,"overlap":0,"covered":0,"behind":0,"controls":0,"squeezed":0,"offscreen":0,"latin":1569,"screens":274,"cut":530}}
+page errors 0 []
