@@ -1,0 +1,35 @@
+{
+ "validation": {
+  "V1": 0.5,
+  "V2": 1,
+  "V3": 1,
+  "V4": 0.5,
+  "V5": 0.5,
+  "V6": 0.5,
+  "V7": 0,
+  "V8": 0.5
+ },
+ "reran": [
+  {
+   "entry": "E0130",
+   "what": "python3 -B plants.py on a copy of bench/r025/wd3dd (merge plants: wizard model, setting read at use, lock key, setup code)",
+   "got": "4"
+  },
+  {
+   "entry": "E0130",
+   "what": "pytest -q tests/test_[a-l]*.py on a copy of bench/r025/wd3dd/master",
+   "got": "387"
+  },
+  {
+   "entry": "E0130",
+   "what": "count of PASS lines in live_screens.txt and grep of master for an unavailable state, a deny check, and a stopped-service check (bridge.js, screens_check.js)",
+   "got": "36"
+  }
+ ],
+ "open_questions": [
+  "The leading build's Work, Decide, and Ledger windows draw from the server, but nothing shows what a person sees when the service behind a window stops. Stop the board or slice service on a live staging stack and prove each live window turns to a clear, labelled unavailable state within one read, never stale cards or mockup samples, and recovers when the service returns. Add a planted break that keeps old data and show it goes red.",
+  "No work yet covers the Admin center on the live stack. Build a served Admin window that lists users and roles read from Keycloak, desktops, and per-desktop budgets from the services, and lets an Admin change a role or a budget there. Prove on a live stack that the change is enforced by the API at once (a demoted person is refused, a lowered budget stops the next job), with codes and counts saved.",
+  "Buzz groups, agent posts with signatures, and LiveKit meetings with an agent join (E0131), plus approve controls drawn only for people who may approve (E0135), are proven on older trees, not in the leading build with the wizard and Settings. Fold them into one tree, rerun their live checks on a wizard-built stack, and show deny as well as approve changing what happens downstream, with a Member refused by the API.",
+  "The language switch turns the page right to left, yet only 5 of 47 app windows are fully Arabic and about 3421 English strings remain. On the leading build, translate every served core screen (sign-in, wizard, Settings, Ask, Work, Decide, Ledger, People, Groups, Meetings), scan toasts too, and prove 0 untranslated strings and 0 overflow at 1280 by 800 and at phone width in Arabic and English."
+ ]
+}

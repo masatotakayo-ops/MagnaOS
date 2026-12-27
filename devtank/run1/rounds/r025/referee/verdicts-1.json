@@ -1,0 +1,52 @@
+{
+ "verdicts": [
+  {
+   "id": "E0130",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": ["E0124"],
+   "reason": "Re-ran g5_live.sh settings on a copy (r25ref130): wizard from empty, then 12 of 12 desktop effects as set by the wizard, after the change, and after full down and up, workspace chain check PASS, exit 0, 0 containers left; g5_live.sh screens on a wizard-built stack gave 36 PASS, screens_check 0 failed with the planted Done and sample decision caught; pytest 387 plus 450 = 837 passed, 10 skipped, as claimed. Varied check: E0134's test_one_model.py run against this tree fails only because the wizard record keeps a dead copy of the first model (model in force is the Settings value m2, nothing reads the copy), so no override bug. LEAD: this master should lead, it carries E0124, E0126, E0127's lock fix, and E0129 and is the only merge whose screens check was run on a wizard-built workspace. Still missing: one full smoke.sh run on one stack, the stale model copy in the setup record (E0134), air-gapped sends refused (E0127), E0131 and E0135 not folded, Mac not run."
+  },
+  {
+   "id": "E0131",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 3,
+   "kills": [],
+   "reason": "Re-ran run.sh team on a copy (project r25ref131): 29 PASS, team_check 0 failed, 0 containers left (group as private Buzz stream after Decide, agent post with verified signature, LiveKit room with a real media join and signed meeting.join Ledger entry 61, Buzz stopped shows unavailable then recovers); plants.py gave 8 of 8 RED. Varied check: fed the official BIP-340 test vectors 0 and 1 to team.schnorr_ok, both verify True and a one-byte change to each signature gives False, so the signature check is real. Moves V5 and V6 together on the live stack; limits remain the stand-in model, a headless media runner, and private streams only."
+  },
+  {
+   "id": "E0132",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Ran the three named test files on a copy: 30 passed, and its setup, settings, and one-model check set gives 155 passed (the shared one-model test from E0134 fails only on the dead record copy, as in E0130); live.sh not re-run by me, saved live.txt shows 12 of 12 after down and up and 2 of 2 live plants red. Same merge as E0130 (server, first_run, and model service differ only in small lines), which leads because it also ran the screens and smoke checks on the merged tree; still missing smoke.sh, wizard brand walk, and Mac."
+  },
+  {
+   "id": "E0133",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Ran plants.py on a copy: 3 of 3 planted breaks RED (wizard model apart, lock under wrong key, unread setting saved), and setup plus settings tests give 155 passed with E0134's one-model test failing only on the dead record copy; live wizard run not re-run by me. Same merge as E0130 with a lighter live check (8 person and desktop pairs against E0130's 12 of 12 desktop effects, which I reproduced), so E0130 leads; still missing one full smoke.sh run, air-gapped sends refused, Mac."
+  },
+  {
+   "id": "E0134",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 1,
+   "kills": [],
+   "reason": "Ran unit_plants.sh on a copy: no_write, own_copy, and wizard_wins each 1 failed, unbroken 155 passed, as claimed. Varied check: ran its test_one_model.py on E0130, E0132, and E0133, and all three fail only on the 'model not in record' clause while model.Model().name is the Settings value m2 after restart, so the claimed silent override does not occur in the other merges, only a dead copy remains; the law is a hygiene refinement of the same merge E0130 already delivers, so gain 1."
+  },
+  {
+   "id": "E0135",
+   "reproduced": true,
+   "redundant_with": null,
+   "gain": 2,
+   "kills": [],
+   "reason": "Re-ran live.sh arabic on a copy (r25ref135): 106 PASS, 0 failed, 0 containers left; local.py check 91 PASS; plants.py rights gave 4 red (Member and Viewer, wide and phone). Varied check: phone width 360 by 740 instead of 390 by 844 gives 85 PASS and 5 FAIL, the Arabic title bar ('اسأل AURORA...') overflows on Ask, Work, Decide, and both Member views, so the no-overflow claim holds only at 390; the approve-control law (no control for Member and Viewer, 409 at the door) survives at 360 and moves V4, while V8 is only partly moved (5 of 47 windows in Arabic)."
+  }
+ ]
+}

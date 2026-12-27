@@ -6,9 +6,9 @@
  "mode": "full",
  "cells": 6,
  "gate": 4,
- "round": 25,
- "gate_round": 3,
- "phase": "referee",
+ "round": 26,
+ "gate_round": 4,
+ "phase": "dispatch",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -397,15 +397,30 @@
    "retired": 0,
    "score": 37.5,
    "explore": false
+  },
+  {
+   "round": 25,
+   "gate": "G5",
+   "roles": {
+    "EXP": 2,
+    "MICRO": 2,
+    "THEO": 2,
+    "PRED": 0
+   },
+   "accepted": 5,
+   "rejected": 1,
+   "retired": 1,
+   "score": 56.2,
+   "explore": false
   }
  ],
  "explore_left": 0,
  "charter_sha": "e77d2e7b45fb7d73",
  "open_questions": [
-  "On the leading build, Work, Decide, and Ledger read GET /board, but no screen shows what happens when the service behind it stops. Stop the slice or a backing service mid-session and show, in the browser, that each live screen turns to a clear unavailable state with no stale or invented data, then recovers. Also count how many of the remaining screens still show mockup sample data and wire the next most used one to its API.",
-  "The wizard (E0126) and the one-place Settings screen (E0127, E0129) were each shown on separate copies, not in the leading build, which has no /setup or /settings route. Fold both into one tree on the current master and show, on one fresh stack, wizard from empty, a second person signing in to only their desktops, and a Settings change that reaches every desktop and survives a full down and up.",
-  "There is no Admin center screen anywhere on the board. Build one served screen that lists users, desktops, roles, and budgets read from Keycloak and the services on the live stack, make one role change and one budget change there, and show the API enforces each at once (a refused call before, an accepted call after, or the reverse), with a planted break that turns the check red.",
-  "No entry shows the served interface in Arabic. Add an English and Arabic switch that reaches every served screen, with right to left layout in Arabic, and check in Chromium at 1280 by 800 and at phone width that core screens have no untranslated strings and no element overflows, with Arabic set in a font the stack serves. Also show, for a Member without approval rights, that Decide shows no approve control."
+  "The leading build's Work, Decide, and Ledger windows draw from the server, but nothing shows what a person sees when the service behind a window stops. Stop the board or slice service on a live staging stack and prove each live window turns to a clear, labelled unavailable state within one read, never stale cards or mockup samples, and recovers when the service returns. Add a planted break that keeps old data and show it goes red.",
+  "No work yet covers the Admin center on the live stack. Build a served Admin window that lists users and roles read from Keycloak, desktops, and per-desktop budgets from the services, and lets an Admin change a role or a budget there. Prove on a live stack that the change is enforced by the API at once (a demoted person is refused, a lowered budget stops the next job), with codes and counts saved.",
+  "Buzz groups, agent posts with signatures, and LiveKit meetings with an agent join (E0131), plus approve controls drawn only for people who may approve (E0135), are proven on older trees, not in the leading build with the wizard and Settings. Fold them into one tree, rerun their live checks on a wizard-built stack, and show deny as well as approve changing what happens downstream, with a Member refused by the API.",
+  "The language switch turns the page right to left, yet only 5 of 47 app windows are fully Arabic and about 3421 English strings remain. On the leading build, translate every served core screen (sign-in, wizard, Settings, Ask, Work, Decide, Ledger, People, Groups, Meetings), scan toasts too, and prove 0 untranslated strings and 0 overflow at 1280 by 800 and at phone width in Arabic and English."
  ],
  "gate_fails": 0,
  "next_id": 136,
@@ -618,8 +633,5 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0124",
- "_round_problems": [
-  "1 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
- ]
+ "lead_master": "E0130"
 }

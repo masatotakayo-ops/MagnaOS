@@ -3,20 +3,21 @@
  "traits": {
   "boldness": 1.0,
   "build": 1.0,
-  "depth": 0.4864,
-  "rigor": 0.5116,
-  "abstraction": 0.4924,
-  "novelty": 0.4772,
+  "depth": 0.4865,
+  "rigor": 0.5115,
+  "abstraction": 0.4925,
+  "novelty": 0.4774,
   "synthesis": 0.495,
-  "skepticism": 0.4848
+  "skepticism": 0.485
  },
  "wins": {
-  "EXP": 12.8587,
+  "EXP": 13.5728,
   "MICRO": 0.0,
   "THEO": 0.0,
   "PRED": 0.0
  },
  "roles": [
+  "EXP",
   "EXP",
   "EXP",
   "EXP",
@@ -62,7 +63,8 @@
   "E0102",
   "E0108",
   "E0120",
-  "E0126"
+  "E0126",
+  "E0132"
  ],
  "idle": 0
 }

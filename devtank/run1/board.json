@@ -3042,9 +3042,10 @@
    "role": "MICRO",
    "round": 24,
    "gate": "G5",
-   "status": "active",
+   "status": "retired",
    "gain": 2,
-   "reason": "Re-ran run.sh screens on a copy (project r24ref1): 19 PASS, 0 failed, 4 of 4 browser plants caught, Ledger 34 on screen and 34 served; my own change, smoke with an 800 s limit instead of 400 s, finished at 63 passed, 0 failed, so the cut smoke run holds in full; board and brand tests 5 passed. LEAD: this master should lead, because it matches E0125 on smoke (63 of 63) and adds live workspace, rest"
+   "reason": "refuted or replaced by E0130",
+   "retired_round": 25
   },
   "E0125": {
    "id": "E0125",
@@ -3192,7 +3193,9 @@
    "role": "MICRO",
    "round": 25,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran g5_live.sh settings on a copy (r25ref130): wizard from empty, then 12 of 12 desktop effects as set by the wizard, after the change, and after full down and up, workspace chain check PASS, exit 0, 0 containers left; g5_live.sh screens on a wizard-built stack gave 36 PASS, screens_check 0 failed with the planted Done and sample decision caught; pytest 387 plus 450 = 837 passed, 10 skipped, as"
   },
   "E0131": {
    "id": "E0131",
@@ -3213,7 +3216,9 @@
    "role": "MICRO",
    "round": 25,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 3,
+   "reason": "Re-ran run.sh team on a copy (project r25ref131): 29 PASS, team_check 0 failed, 0 containers left (group as private Buzz stream after Decide, agent post with verified signature, LiveKit room with a real media join and signed meeting.join Ledger entry 61, Buzz stopped shows unavailable then recovers); plants.py gave 8 of 8 RED. Varied check: fed the official BIP-340 test vectors 0 and 1 to team.sch"
   },
   "E0132": {
    "id": "E0132",
@@ -3238,7 +3243,9 @@
    "role": "EXP",
    "round": 25,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran the three named test files on a copy: 30 passed, and its setup, settings, and one-model check set gives 155 passed (the shared one-model test from E0134 fails only on the dead record copy, as in E0130); live.sh not re-run by me, saved live.txt shows 12 of 12 after down and up and 2 of 2 live plants red. Same merge as E0130 (server, first_run, and model service differ only in small lines), whic"
   },
   "E0133": {
    "id": "E0133",
@@ -3264,7 +3271,9 @@
    "role": "EXP",
    "round": 25,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Ran plants.py on a copy: 3 of 3 planted breaks RED (wizard model apart, lock under wrong key, unread setting saved), and setup plus settings tests give 155 passed with E0134's one-model test failing only on the dead record copy; live wizard run not re-run by me. Same merge as E0130 with a lighter live check (8 person and desktop pairs against E0130's 12 of 12 desktop effects, which I reproduced), "
   },
   "E0134": {
    "id": "E0134",
@@ -3286,7 +3295,9 @@
    "role": "THEO",
    "round": 25,
    "gate": "G5",
-   "status": "pending"
+   "status": "rejected",
+   "gain": 1,
+   "reason": "Ran unit_plants.sh on a copy: no_write, own_copy, and wizard_wins each 1 failed, unbroken 155 passed, as claimed. Varied check: ran its test_one_model.py on E0130, E0132, and E0133, and all three fail only on the 'model not in record' clause while model.Model().name is the Settings value m2 after restart, so the claimed silent override does not occur in the other merges, only a dead copy remains; "
   },
   "E0135": {
    "id": "E0135",
@@ -3308,7 +3319,9 @@
    "role": "THEO",
    "round": 25,
    "gate": "G5",
-   "status": "pending"
+   "status": "active",
+   "gain": 2,
+   "reason": "Re-ran live.sh arabic on a copy (r25ref135): 106 PASS, 0 failed, 0 containers left; local.py check 91 PASS; plants.py rights gave 4 red (Member and Viewer, wide and phone). Varied check: phone width 360 by 740 instead of 390 by 844 gives 85 PASS and 5 FAIL, the Arabic title bar ('اسأل AURORA...') overflows on Ask, Work, Decide, and both Member views, so the no-overflow claim holds only at 390; the"
   }
  },
  "notes": [
