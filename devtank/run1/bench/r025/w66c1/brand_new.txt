@@ -1,0 +1,17 @@
+PASS  Settings window {"n":10,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 0 (shown welcome) {"n":60,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 1 (shown who) {"n":48,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 2 (shown ws) {"n":51,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 3 (shown owner) {"n":53,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 4 (shown server) {"n":63,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 5 (shown signin) {"n":62,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 6 (shown desks) {"n":76,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 7 (shown models) {"n":72,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 8 (shown team) {"n":81,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 9 (shown conns) {"n":59,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 10 (shown apps) {"n":92,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 11 (shown safety) {"n":68,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 12 (shown backup) {"n":61,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 13 (shown devices) {"n":57,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+PASS  setup step 14 (shown review) {"n":114,"fam":["Inter","DM Mono"],"w":["600","500"],"dash":[],"slash":[]}
+page errors 0, outside requests 0, failed screens 0 [] []

@@ -1,0 +1,5 @@
+keycloak users: 0
+keycloak groups: []
+workspace ledger: entries=1 problems=[]
+setup record: {}
+setup finished events: 0

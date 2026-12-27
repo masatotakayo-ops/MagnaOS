@@ -1,0 +1,28 @@
+{
+ "cell": "c006",
+ "round": 25,
+ "role": "THEO",
+ "genome": [
+  {"line": "Judge a setting or a right by what each person's screen offers and what the door does, not by what the server holds: a refused door can sit under an offered button.", "from": "E0042"},
+  {"line": "Plant each break on the live code and check only its own column turns red; a plant that stays green means the check is blind, so fix the check.", "from": "E0084"},
+  {"line": "After adding code, run the whole old suite in parts under 300 s and regenerate design documents.", "from": "E0030"},
+  {"line": "A served page starts behind the mockup's gate overlay; enter and type as a person does, in every input that looks like Ask.", "from": "E0123"},
+  {"line": "Translate at the display from a closed list; words a person wrote are marked data, and every unlisted AURORA word stays visible to be counted.", "from": "E0122"}
+ ],
+ "read": ["E0124", "E0125", "E0128", "E0123", "E0122", "E0120"],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "Translate only AURORA's words; offer approve only to who may",
+   "statement": "Display law on E0124: the server and Ledger stay English, one in-page translator changes only AURORA's words from a closed list (user words are marked and left), and an approve control is drawn only if the board says this person may approve (on E0124 a Member who did not ask saw 1 Approve button, refused 409 on use). Live staging stack at 1280 by 800 and 390 by 844: 106 checks pass, 0 fail, for sign-in, gate, bar, Ask window, Work, Decide, and Ledger (no untranslated string, no overflow, Arabic in a served DejaVu Sans face, Member and Viewer see no approve control), the old screens check is 19 of 19, and 5 of 5 planted breaks turn only their own column red. Limits: the switch turns all 47 app windows right to left but only 5 are fully Arabic (3421 English strings left); toasts not scanned; Arabic wording not reviewed by a native speaker; stand-in model; Mac not run; and the floating chat bar, unchanged, sends nothing to the server (mockup sample replies).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r025/w5684/live_arabic.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r025/w5684 && sh live.sh arabic (project r25c6, ends with down -v); sh live.sh screens (live_screens.txt). No Docker, about 2 to 3 min each: python3 -B local.py master $PWD/arabic_check.js $PWD/shots (local_run.txt, has the 47-app count); python3 -B plants.py word|rights|font|layout|wrap (plants_a.txt, plants_b.txt); python3 -B local.py base $PWD/base_check.js (base_check.txt, the two faults on unchanged E0124). cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-b]*.py, then test_[c-k]*.py, test_l*.py, test_[m-r]*.py, test_[s-z]*.py: 810 passed, 10 skipped over the parts (brand, L3, and Arabic parts rerun after the last edit: 22 passed). Changes: CHANGES.txt, change.diff."
+   },
+   "builds_on": ["E0124", "E0123", "E0122"],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply CHANGES.txt from bench/r025/w5684/master (base E0124). Next: wire the floating chat bar to /say (it sends nothing today); phone side list takes half the width."
+}

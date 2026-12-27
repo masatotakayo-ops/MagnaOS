@@ -1,0 +1,36 @@
+PASS  Buzz group set-up is held; setting off, the asker's own yes is taken (plant: 0 members before, 5 after one yes; finance: 0 members before, 5 after one yes)
+PASS  a budget change is held; setting off, the asker's own yes is taken (held D2; 3 members and viewers cannot ask or decide; applied once after the asker's own yes)
+PASS  80 percent warning, and same-desktop people without the right cannot decide (J2: desktop budget 2.50, spent 2, warn used=0.80 in the signed Ledger, Decide says 'Budget warning: 80 percent used')
+COUNT refused=22 accepted=10
+COUNT second_person=off own_yes_refused=0 second_admin_accepted=0 own_yes_accepted=6
+PROBE-END
+gate_check.py exit 0
+PASS  meeting: a token and a signal socket are not a join (token issued and socket open, meeting.join count stays 0)
+PASS  meeting: an unsigned join report is refused (401, nothing written)
+PROBE-END
+meeting_check.py exit 0
+PASS  Ask: a question becomes a done job, answered by the model service, in the Ledger (J3 done, 6 Ledger events)
+PASS  Ask: a Viewer, another desktop's member, and a command word make no job (vic 409, pete 403, lena 409)
+PASS  Ask: an answer job runs beside a held send and releases nothing (J5 answered while J4 waited in Decide)
+PROBE-END
+ask_check.py exit 0
+PASS  web: the door for a browser (sign-in page to a browser, 401 to calls, fonts local)
+PASS  web: a wrong password (refusal names the rule)
+PASS  web: the sign-in cookie (signed in by cookie, renewed, signed out)
+PROBE-END
+web_check.py exit 0
+PASS  three desktops from realm groups and the token, three jobs at once (3 jobs open at once on plant, finance, personal, all done, one new relay message each)
+PASS  each desktop, the personal one too, is closed to everyone else (17 calls refused with 403)
+desktop_check.sh exit 124
+PASS  a job is held at its send (J8 is held at its send)
+buzz stopped
+PASS  approved while Buzz is stopped: held again, nothing lost (D17 answered 503, D18 answered 503; still held with a new Decide item, nothing sent)
+buzz healthy again
+PASS  Buzz back: the send completes exactly once (done; the relay went from 5 to 6 messages)
+outage_check.sh exit 0
+PASS  one holder for a workspace setting (set once on plant, in force on plant, finance, and a personal desktop, then off)
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+PASS  cross-desktop query keeps desktops apart (lena 2, pete 1, ada 3 desktops; no personal desktop shown to another; Ask gives the same)
+PASS  one history anchors each desktop (3 desktops match their anchor; top chain 99 entries, no request text)
+PASS  a setting and a desktop move before the fault (kept a finance copy of 122 entries; finance then grew to 134)
+workspace_check.sh exit 124

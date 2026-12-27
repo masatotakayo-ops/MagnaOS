@@ -1,0 +1,6 @@
+PASS  three desktops from realm groups and the token, three jobs at once (3 jobs open at once on plant, finance, personal, all done, one new relay message each)
+PASS  each desktop, the personal one too, is closed to everyone else (17 calls refused with 403)
+PASS  a desktop added in Keycloak while the stack runs works with no code change (4 jobs open at once on quality, plant, finance, personal, all done, one new relay message each)
+PASS  the new desktop is closed to the others (lena, pete, and ada get 403)
+PASS  the slice service was not restarted for the fourth desktop
+desktop_check exit 0

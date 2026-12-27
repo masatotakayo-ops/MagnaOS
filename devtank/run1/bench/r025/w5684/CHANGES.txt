@@ -1,0 +1,10 @@
+aurora_slice/arabic.js: added, the Arabic translator
+aurora_slice/brand.py: changed, Arabic face, script, RTL rules
+aurora_slice/bridge.js: changed, rights, marked words
+aurora_slice/board.py: changed, per-person approve flags
+aurora_slice/server.py: changed, board gets person
+deploy/staging/slice_service.py: changed, board gets person
+aurora_slice/fonts/DejaVuSans.ttf: added, Arabic letters 500
+aurora_slice/fonts/DejaVuSans-Bold.ttf: added, Arabic letters 600
+aurora_slice/fonts/LICENSE-dejavu.txt: added, font licence
+tests/test_arabic.py: added, rights and copy

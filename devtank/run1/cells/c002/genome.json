@@ -1,26 +1,26 @@
 [
  {
-  "line": "Run each new check on the unchanged base first and report what already passes, so green sits beside red.",
+  "line": "Run the new browser walk on the unchanged master first: E0124 fails the first Groups check and stops, so the green means something.",
   "from": "E0086"
  },
  {
-  "line": "A screen is backed only if it shows server data that two data-blocked controls do not; a route existing proves nothing.",
+  "line": "A screen is backed only if blocking its GET (and stopping the service behind it) empties it; test both.",
   "from": "E0117"
  },
  {
-  "line": "Do not repaint a mockup card with server state; make its fields read-only views of the server, so no demo timer can write them.",
+  "line": "Replace a mockup window's body with its own data attributes, so no sample handler or timer can write into it.",
   "from": "E0119"
  },
  {
-  "line": "A script opens the desktop it means by name: an admin in two groups lands on the first one, not the one under test.",
-  "from": "E0115"
- },
- {
-  "line": "A rule the owner has not decided stays at its default-off setting; checks must not depend on it.",
-  "from": "E0116"
- },
- {
-  "line": "After merging, delete each plant's guard and see red; a guard that stays green is redundant or the check looks in the wrong place.",
+  "line": "Delete each guard in a copy and want red; two guards for one rule need both deleted, and a wrapper check the gate repeats goes.",
   "from": "E0119"
+ },
+ {
+  "line": "Read the outcome from the component by a second path (relay query, Ledger entry number), not from the screen's own endpoint.",
+  "from": "E0124"
+ },
+ {
+  "line": "Under load, a run cut by an outer timeout leaves containers up; trap TERM, and run long suites in pieces.",
+  "from": "E0124"
  }
 ]

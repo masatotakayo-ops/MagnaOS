@@ -8,7 +8,7 @@
  "gate": 4,
  "round": 25,
  "gate_round": 3,
- "phase": "dispatch",
+ "phase": "referee",
  "config": {
   "accept_gain_min": 2,
   "max_candidates": 1,
@@ -408,7 +408,7 @@
   "No entry shows the served interface in Arabic. Add an English and Arabic switch that reaches every served screen, with right to left layout in Arabic, and check in Chromium at 1280 by 800 and at phone width that core screens have no untranslated strings and no element overflows, with Arabic set in a font the stack serves. Also show, for a Member without approval rights, that Decide shows no approve control."
  ],
  "gate_fails": 0,
- "next_id": 130,
+ "next_id": 136,
  "lab": {
   "G1": [
    {
@@ -618,5 +618,8 @@
  "deferred_why": "merge E0114 and E0115 into E0112; self-approval behind a setting, off by default",
  "handover_round": 15,
  "handovers": 3,
- "lead_master": "E0124"
+ "lead_master": "E0124",
+ "_round_problems": [
+  "1 genome lines dropped as unearned (they named no accepted entry of that cell or its line of work)"
+ ]
 }

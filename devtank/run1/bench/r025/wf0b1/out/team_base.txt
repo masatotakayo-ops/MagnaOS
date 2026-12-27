@@ -1,0 +1,7 @@
+FAIL  Groups is the live screen, with no mockup people or messages
+FAIL  the walk stopped  (TimeoutError: page.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-t-in="gname"]')[22m
+)
+exit team 1
+left: 0 containers

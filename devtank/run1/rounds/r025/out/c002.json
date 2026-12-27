@@ -1,0 +1,58 @@
+{
+ "cell": "c002",
+ "round": 25,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Run the new browser walk on the unchanged master first: E0124 fails the first Groups check and stops, so the green means something.",
+   "from": "E0086"
+  },
+  {
+   "line": "A screen is backed only if blocking its GET (and stopping the service behind it) empties it; test both.",
+   "from": "E0117"
+  },
+  {
+   "line": "Replace a mockup window's body with its own data attributes, so no sample handler or timer can write into it.",
+   "from": "E0119"
+  },
+  {
+   "line": "Open the desktop by name in every browser check; a person refused there gets no page, so give each their own.",
+   "from": "E0115"
+  },
+  {
+   "line": "Delete each guard in a copy and want red; two guards for one rule need both deleted, and a wrapper check the gate repeats goes.",
+   "from": "E0119"
+  },
+  {
+   "line": "Read the outcome from the component by a second path (relay query, Ledger entry number), not from the screen's own endpoint.",
+   "from": "E0124"
+  },
+  {
+   "line": "Under load, a run cut by an outer timeout leaves containers up; trap TERM, and run long suites in pieces.",
+   "from": "E0124"
+  }
+ ],
+ "read": [
+  "E0124",
+  "E0122",
+  "E0119"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "People, Groups, Agents on Buzz and LiveKit Meetings, live",
+   "statement": "On E0124, a group made in the interface is a private Buzz stream after a Decide yes, an agent's post waits in Decide and then shows with a checked BIP-340 signature, and a meeting started on screen shows an agent's real media join with its Ledger entry: browser walk 29 PASS, 0 failed (E0124 unchanged fails at the first Groups check). Screens check 19 PASS, smoke 63 of 63 (in 3 pieces), 8 of 8 deleted guards turn a unit test red, and the suite gives 816 passed, 10 skipped after regenerating the designs. Limits: stand-in model, the agent's media client is a headless Chromium runner, no human audio or video, private streams only (the mockup's threads, reactions, DMs, and forums are gone from these windows), Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r025/wf0b1/out/team.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r025/wf0b1 && sh run.sh team (29 checks, down -v); sh run.sh team base (red on E0124); python3 plants.py; sh run.sh screens; sh run.sh smoke (cut at 46 PASS by a 595 s limit here, the rest: sh run.sh rest, REST=workspace_check.sh sh run.sh rest). Change list: CHANGES.txt, change.diff. In out/smoke.txt the FAIL lines after the 46th PASS come from my teardown running under the cut script; suite_al.txt's 2 failures are stale design line counts, rerun green in final_unit.txt."
+   },
+   "builds_on": [
+    "E0124",
+    "E0122"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Merger: apply CHANGES.txt from bench/r025/wf0b1/master, then regenerate designs. Next: a real agent media process (LiveKit Agents), human media (CSP connect-src), threads and DMs, job-less Buzz reads under air-gap."
+}

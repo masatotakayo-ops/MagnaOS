@@ -1,0 +1,26 @@
+Base: master E0124 (bench/r024/w55d5/master). master/ is that tree plus E0126, E0127 locks, and E0129. Copy master/ whole.
+added aurora_slice/first_run.py: E0126 setup service; writes model to sys.model
+added aurora_slice/first_run.js: E0126 served wizard
+added aurora_slice/settings_api.py: E0129 settings door
+added aurora_slice/settings_screen.js: E0129 live window
+changed aurora_slice/server.py: no bridge at /setup
+changed aurora_slice/model.py: reads chosen model
+changed aurora_slice/workspace.py: E0127 locks survive
+changed aurora_slice/restore.py: E0127 locks survive
+changed aurora_contracts/settings.py: sys.model setting added
+changed deploy/staging/slice_service.py: setup and settings routes
+added deploy/staging/keycloak_setup.py: Keycloak admin port
+added deploy/staging/realm_empty.json: empty start realm
+changed deploy/staging/model.py: two names, asked list
+changed deploy/compose.yaml: setup code, realm
+changed deploy/up.sh: setup secrets, realm
+added deploy/g5_live.sh: one-command live proof
+added deploy/g5_browser.js: wizard, settings checks
+changed deploy/screens_check.js: admin name settable
+changed deploy/screens_check.py: password settable
+changed deploy/INVENTORY.md: setup, settings rows
+added tests/test_setup.py: E0126 plus model test
+added tests/test_settings_api.py: E0129 door tests
+added tests/test_locks.py: E0127 lock tests
+changed tests/test_settings.py: one added key
+changed specs/: regenerated design docs

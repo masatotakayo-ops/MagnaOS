@@ -1,0 +1,14 @@
+FAIL  two users on two desktops at once, each held approval only for its desktop: AssertionError the other desktop moved
+FAIL  real Buzz: the AURORA group's message is read back from the relay: AssertionError the agent's message is not on the relay: 0 events
+PASS  an agent joins a LiveKit room with its own token; a wrong signature is refused (101 and listed as ['agent:plant:yield-analyst']; changed signature 401, wrong secret 401)
+FAIL  budget stops a job before its first effect and raising it lets it continue: AssertionError ['D3', 'D5']
+PROBE-END
+live_check.py exit 0
+PASS  one holder for a workspace setting (set once on plant, in force on plant, finance, and a personal desktop, then off)
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+PASS  cross-desktop query keeps desktops apart (lena 2, pete 1, ada 2 desktops; no personal desktop shown to another; Ask gives the same)
+PASS  one history anchors each desktop (2 desktops match their anchor; top chain 21 entries, no request text)
+FAIL  a setting and a desktop move before the fault: AssertionError ('finance', 409, {'error': 'one job at a time in this slice'})
+FAIL  could not swap a ledger
+workspace_check.sh exit 1
+left: 0 containers

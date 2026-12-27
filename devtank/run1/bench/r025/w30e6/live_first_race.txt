@@ -1,0 +1,46 @@
+## stack up, empty realm at 146 s
+keycloak users: 0
+keycloak groups: []
+workspace ledger: entries=1 problems=[]
+setup record: {}
+setup finished events: 0
+browser checks failed: 0
+wizard: 17 PASS, 0 FAIL, exit 0
+## wizard and three sign-ins at 195 s
+keycloak users: 3
+   lena id=6abed2b4-c798-4e29-9182-fc3af545895d roles=['Member'] groups=['plant']
+   omar id=d5b1d6ba-7de8-448a-9b89-ce5d1f848ed8 roles=['Owner'] groups=['finance', 'plant', 'quality']
+   pete id=5ac5ea48-d1ba-4f9e-ae9a-7544325fabb9 roles=['Member'] groups=['finance']
+keycloak groups: ['finance', 'plant', 'quality']
+workspace ledger: entries=8 problems=[]
+setup record: {"desktops": {"finance": "Finance", "plant": "Plant", "quality": "Quality"}, "done": true, "model": "stand-in-large", "owner": "d5b1d6ba-7de8-448a-9b89-ce5d1f848ed8", "people": 3, "started": true, "workspace": "Acme Robotics"}
+setup finished events: 1
+## after setup, before change: 12 of 12 desktop effects as set
+FAIL  a second person sees it with no reload, controls off  ({"sys.airgap":["true",false],"sys.model":["stand-in-b",false],"aur.worker_answer":["in-scope",false],"aur.warn":["80",true]})
+## after change, no restart: 12 of 12 desktop effects as set
+browser checks failed: 1
+change: 16 PASS, 1 FAIL, exit 1
+## settings changed at 218 s
+   chain _workspace   setting.changed ['sys.model', 'sys.airgap', 'sys.model', 'aur.worker_answer']
+   chain finance      setting.changed []
+   chain p_7a7d2af329 setting.changed []
+   chain plant        setting.changed []
+   chain quality      setting.changed []
+PASS  workspace chain holds setup's choice and each change once, desktop chains none, all verify
+full down: 0 containers left, volumes kept
+## up again at 364 s
+## read: 12 of 12 desktop effects as set
+browser checks failed: 0
+after_up: 7 PASS, 0 FAIL, exit 0
+browser checks failed: 0
+signin_after_up: 13 PASS, 0 FAIL, exit 0
+   chain _workspace   setting.changed ['sys.model', 'sys.airgap', 'sys.model', 'aur.worker_answer']
+   chain finance      setting.changed []
+   chain p_7a7d2af329 setting.changed []
+   chain plant        setting.changed []
+   chain quality      setting.changed []
+PASS  workspace chain holds setup's choice and each change once, desktop chains none, all verify
+PASS  health: every ledger verifies
+## clean run done, exit 1 at 422 s
+clean run failed, plants skipped
+left: 0 containers, 0 volumes

@@ -1,0 +1,10 @@
+const {chromium}=require('playwright'); const T=JSON.parse(process.env.TOKS), B=process.env.BASE;
+(async()=>{ const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1280,height:800},extraHTTPHeaders:{Authorization:'Bearer '+T.lena}}); const p=await c.newPage();
+ p.on('request',r=>{ if(r.method()==='POST') console.log('POST',r.url(),r.postData()); }); p.on('response',async r=>{ if(r.request().method()==='POST') console.log(r.status(),await r.text()); });
+ await p.goto(B+'/'); await p.waitForTimeout(1200); await p.click('#gate .btn'); await p.waitForTimeout(2500); await p.click('#dock [data-dock="aurora"]'); await p.waitForTimeout(1200);
+ console.log(await p.evaluate(()=>[...document.querySelectorAll('#cbar input,#cbar textarea')].map(e=>e.outerHTML)));
+ await p.locator('#cbar input, #cbar textarea').first().fill('Chase the delayed shipment in line3_shipment.json with SolderCo and tell Plant leads'); await p.keyboard.press('Enter'); await p.waitForTimeout(3500);
+ console.log(await p.evaluate(()=>document.querySelector('#cbar').innerHTML.slice(0,4000)));
+ console.log(await p.evaluate(async()=>JSON.stringify((await (await fetch('/board')).json()).decide)));
+ console.log(await p.evaluate(()=>[...document.querySelectorAll('[data-approve]')].map(e=>(e.closest('[id],.win')||{}).id+' '+e.parentElement.parentElement.innerText.slice(0,150))));
+ await b.close(); })();

@@ -1,0 +1,32 @@
+stack up in 173 s
+PASS  Ask: a question becomes a done job, answered by the model service, in the Ledger (J1 done, 6 Ledger events)
+PASS  Ask: a Viewer, another desktop's member, and a command word make no job (vic 409, pete 403, lena 409)
+PASS  Ask: an answer job runs beside a held send and releases nothing (J3 answered while J2 waited in Decide)
+PROBE-END
+exit ask_check.py 0
+PASS  web: the door for a browser (sign-in page to a browser, 401 to calls, fonts local)
+PASS  web: a wrong password (refusal names the rule)
+PASS  web: the sign-in cookie (signed in by cookie, renewed, signed out)
+PROBE-END
+exit web_check.py 0
+PASS  three desktops from realm groups and the token, three jobs at once (3 jobs open at once on plant, finance, personal, all done, one new relay message each)
+PASS  each desktop, the personal one too, is closed to everyone else (17 calls refused with 403)
+PASS  a desktop added in Keycloak while the stack runs works with no code change (4 jobs open at once on quality, plant, finance, personal, all done, one new relay message each)
+PASS  the new desktop is closed to the others (lena, pete, and ada get 403)
+PASS  the slice service was not restarted for the fourth desktop
+exit desktop_check.sh 0
+PASS  a job is held at its send (J6 is held at its send)
+buzz stopped
+PASS  approved while Buzz is stopped: held again, nothing lost (D9 answered 503, D10 answered 503; still held with a new Decide item, nothing sent)
+buzz healthy again
+PASS  Buzz back: the send completes exactly once (done; the relay went from 3 to 4 messages)
+exit outage_check.sh 0
+PASS  one holder for a workspace setting (set once on plant, in force on plant, finance, and a personal desktop, then off)
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+PASS  cross-desktop query keeps desktops apart (lena 2, pete 1, ada 3 desktops; no personal desktop shown to another; Ask gives the same)
+PASS  one history anchors each desktop (3 desktops match their anchor; top chain 53 entries, no request text)
+PASS  a setting and a desktop move before the fault (kept a finance copy of 119 entries; finance then grew to 131)
+PASS  the setting survives the restart (after a restart every desktop reads refuse-only)
+PASS  an older copy of finance is refused (health says 'FAILED: desktop finance has 119 entries, the workspace saw 131'; finance 503, plant served)
+exit workspace_check.sh 124
+left: 0 containers, 0 volumes

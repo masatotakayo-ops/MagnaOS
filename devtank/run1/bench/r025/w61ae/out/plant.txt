@@ -1,0 +1,16 @@
+PASS  omar switcher shows only their desktops  (["Finance","Plant","Quality","Personal"])
+PASS  omar /desktops gives the same  (["finance","plant","quality","personal"])
+FAIL  omar on finance does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+FAIL  omar on plant does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+FAIL  omar on personal does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+PASS  lena switcher shows only their desktops  (["Plant","Personal"])
+PASS  lena /desktops gives the same  (["plant","personal"])
+FAIL  lena on plant does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+FAIL  lena on personal does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+PASS  lena is refused on finance  ([403,"no such desktop"])
+PASS  lena cannot change a workspace setting  ([409,{"error":"only an admin changes this"}])
+PASS  setup cannot run twice  ([409,{"error":"setup refused: this workspace is already set up"}])
+desktop effects as set: 15 of 20
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 5

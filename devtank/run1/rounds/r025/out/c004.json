@@ -1,0 +1,68 @@
+{
+ "cell": "c004",
+ "round": 25,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Name the expected codes first (401, 409, 200, 503) and assert each, the outage too.",
+   "from": "E0034"
+  },
+  {
+   "line": "Stop the outside service with docker stop, assert still exited after the checks, then start it.",
+   "from": "E0070"
+  },
+  {
+   "line": "Test a restart by reading each kind of saved state back through its own lookup.",
+   "from": "E0114"
+  },
+  {
+   "line": "No published port: put a loopback forwarder in the browser script to the container address.",
+   "from": "E0120"
+  },
+  {
+   "line": "On a loaded machine split live runs into fresh-stack phases, each ending in down -v.",
+   "from": "E0097"
+  },
+  {
+   "line": "Merge by three-way (git merge-file) from each entry's own base; test after each one.",
+   "from": "E0126"
+  },
+  {
+   "line": "When two entries add the same setting, keep one holder that readers ask at use.",
+   "from": "E0127"
+  }
+ ],
+ "read": [
+  "E0124",
+  "E0125",
+  "E0126",
+  "E0127",
+  "E0128",
+  "E0129",
+  "E0120",
+  "E0122"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: wizard and Settings merged; fresh stack survives down and up",
+   "statement": "E0124 plus E0126, E0127's lock repairs, and E0129's Settings, with one model setting shared by wizard, Settings, and Ask: from 0 Keycloak users the wizard makes 3 users and 3 desktops, and a Settings change acts on 8 of 8 person and desktop pairs, also after a full down and up (codes 401, 409, 200, 503). pytest 836 passed, 10 skipped (plus 1 later test); screens check 19 PASS; smoke checks 63 passed in three runs, not one; 3 of 3 planted breaks red. Limits: the live Settings window drops the mockup's other Settings pages, approved sends are refused while air-gapped (E0127, not fixed), stand-in model and worker, Mac not run.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r025/w66c1/master/MASTER.md",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r025/w66c1 && sh live.sh wizard (live_wizard.txt, about 9 min under load, ends with down -v); sh live.sh screens; sh live.sh smoke, rest, workspace; python3 -B brand_new.py; python3 -B plants.py; cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-c]*.py, then [d-l], then [m-z]"
+   },
+   "builds_on": [
+    "E0124",
+    "E0126",
+    "E0127",
+    "E0129"
+   ],
+   "challenges": [
+    "E0124",
+    "E0127"
+   ]
+  }
+ ],
+ "note": "Merger: copy bench/r025/w66c1/master whole; slot 2 closed. Next: restore the mockup's other Settings pages, air-gap host list, Admin center, Arabic, outage screens."
+}

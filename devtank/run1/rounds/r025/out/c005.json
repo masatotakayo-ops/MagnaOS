@@ -1,0 +1,57 @@
+{
+ "cell": "c005",
+ "round": 25,
+ "role": "THEO",
+ "genome": [
+  {
+   "line": "Two merged changes that ask for one value keep one store; write the test that separates them.",
+   "from": "E0123"
+  },
+  {
+   "line": "A setting counts only when read at use; a name passed as an argument silently beats it.",
+   "from": "E0129"
+  },
+  {
+   "line": "A screen shows the server's value after a read; check it on the served page.",
+   "from": "E0128"
+  },
+  {
+   "line": "Plant one break per guard on a copy (the live one by restarting the slice), then run the unbroken tree.",
+   "from": "E0092"
+  },
+  {
+   "line": "A refusal counts only with its reason, read per desktop and per person.",
+   "from": "E0098"
+  },
+  {
+   "line": "Under load, give each live check its own timeout and keep smoke.sh order; a cut run can dirty the next check.",
+   "from": "E0098"
+  }
+ ],
+ "read": [
+  "E0124",
+  "E0126",
+  "E0127",
+  "E0128",
+  "E0129"
+ ],
+ "candidates": [
+  {
+   "kind": "law",
+   "title": "MASTER-ready: wizard and Settings share one value, read at use",
+   "statement": "A value the wizard asks for is written through the same store Settings writes, and the wizard keeps no copy (E0126's merge note, passing setup.record's model by name, would silently override every later Settings change). On one fresh stack built on E0124: wizard from 0 users, a second person sees only Plant and Personal, and 3 Settings changes give 20 of 20 effects on 5 desktop views both before and after a full down and up, while the planted two-store service gives 15 of 20. 385+450 tests pass after design regeneration (10 skipped; the only 2 failures before it were the design line counts, rerun 4 of 4), 3 of 3 unit plants go red, and 63 distinct smoke checks each passed at least once across 5 partial runs (some runs were cut or had failures from running checks out of order); no single full smoke.sh run passed.",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r025/w61ae/live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r025/w61ae && timeout 590 sh live.sh (about 9 min at load 20; ends with down -v); sh unit_plants.sh (no Docker, 1 min). Saved: live.txt, out/plant.txt, unit_plants.txt, suite_al.txt, suite_mz.txt, smoke.txt, smoke_rest*.txt. Merge list: CHANGES.txt; diff: change.diff (base bench/r024/w55d5/master)."
+   },
+   "builds_on": [
+    "E0124",
+    "E0126",
+    "E0129"
+   ],
+   "challenges": []
+  }
+ ],
+ "note": "Slot 2 done; merger: apply CHANGES.txt from bench/r025/w61ae/master (base E0124). Not included: E0127's lock-restart fix, INVENTORY.md rows, Mac run."
+}

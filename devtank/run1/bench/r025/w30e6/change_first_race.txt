@@ -1,0 +1,20 @@
+PASS  the model chosen in the wizard is the Settings value  ({"sys.airgap":"false","sys.model":"stand-in-large","aur.worker_answer":"in-scope"})
+PASS  after setup, before change: plant does 3 of 3  ({"sys.airgap":"false","sys.model":"stand-in-large","aur.worker_answer":"in-scope"})
+PASS  after setup, before change: finance does 3 of 3  ({"sys.airgap":"false","sys.model":"stand-in-large","aur.worker_answer":"in-scope"})
+PASS  after setup, before change: personal does 3 of 3  ({"sys.airgap":"false","sys.model":"stand-in-large","aur.worker_answer":"in-scope"})
+PASS  after setup, before change: quality does 3 of 3  ({"sys.airgap":"false","sys.model":"stand-in-large","aur.worker_answer":"in-scope"})
+## after setup, before change: 12 of 12 desktop effects as set
+PASS  owner changes sys.airgap on the served screen  (200 {"changed":true,"value":true})
+PASS  owner changes sys.model on the served screen  (200 {"changed":true,"value":"stand-in-b"})
+PASS  owner changes aur.worker_answer on the served screen  (200 {"changed":true,"value":"refuse-only"})
+FAIL  a second person sees it with no reload, controls off  ({"sys.airgap":["true",false],"sys.model":["stand-in-b",false],"aur.worker_answer":["in-scope",false],"aur.warn":["80",true]})
+PASS  a member is refused by the named rule  ([409,{"error":"only an admin changes this"}])
+PASS  after change, no restart: plant does 3 of 3  ({"sys.airgap":"true","sys.model":"stand-in-b","aur.worker_answer":"refuse-only"})
+PASS  after change, no restart: finance does 3 of 3  ({"sys.airgap":"true","sys.model":"stand-in-b","aur.worker_answer":"refuse-only"})
+PASS  after change, no restart: personal does 3 of 3  ({"sys.airgap":"true","sys.model":"stand-in-b","aur.worker_answer":"refuse-only"})
+PASS  after change, no restart: quality does 3 of 3  ({"sys.airgap":"true","sys.model":"stand-in-b","aur.worker_answer":"refuse-only"})
+## after change, no restart: 12 of 12 desktop effects as set
+PASS  change: Settings window keeps Inter 500 or 600, DM Mono, no em dash or slash  ([])
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 1

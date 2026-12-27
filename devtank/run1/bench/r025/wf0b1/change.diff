@@ -1,0 +1,940 @@
+diff -ruN ../../r024/w55d5/master/aurora_slice/core.py master/aurora_slice/core.py
+--- ../../r024/w55d5/master/aurora_slice/core.py	2026-12-27 03:17:48.986945311 +0000
++++ master/aurora_slice/core.py	2026-12-27 05:33:46.477092894 +0000
+@@ -450,6 +450,9 @@
+             self._run_send(job, x, key)
+         elif do in ("budget", "group"):
+             self._run_admin(x, key)
++        elif do.startswith("team_"):
++            from . import team
++            team.run(self, x, key)
+         elif resumed:       # an effect we cannot read back is never repeated on a guess
+             self.ledger.emit("admin.action", "aurora", job.desktop, job=job.id,
+                              data={"cat": "slice", "act": "outcome unknown, not repeated", "obj": x["spec"]["tool"]})
+diff -ruN ../../r024/w55d5/master/aurora_slice/server.py master/aurora_slice/server.py
+--- ../../r024/w55d5/master/aurora_slice/server.py	2026-12-27 03:48:26.014495387 +0000
++++ master/aurora_slice/server.py	2026-12-27 05:33:46.478316944 +0000
+@@ -27,7 +27,8 @@
+     head, mark, tail = html.rpartition(b"\n}\n\n</script>")
+     if not mark:
+         raise RuntimeError("the mockup's closing block was not found")
+-    return brand.brand(head + b"\n" + open(os.path.join(HERE, "bridge.js"), "rb").read() + mark + tail)
++    return brand.brand(head + b"\n" + open(os.path.join(HERE, "bridge.js"), "rb").read()
++                       + b"\n" + open(os.path.join(HERE, "team.js"), "rb").read() + mark + tail)
+ 
+ def make(port=0, story=None, folder=None):
+     story = story or load_story()
+diff -ruN ../../r024/w55d5/master/aurora_slice/team.js master/aurora_slice/team.js
+--- ../../r024/w55d5/master/aurora_slice/team.js	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/team.js	2026-12-27 05:33:46.484529471 +0000
+@@ -0,0 +1,76 @@
++/* People, Groups, Agents, and Meetings, drawn only from GET /team and GET /meetings. The mockup's sample
++   people, messages, and meetings are not shown: these windows get new bodies with their own controls
++   (data-t), so no handler of the mockup can write into them. */
++(function(){
++ const MODE=new URLSearchParams(location.search).get('bridge'); if(MODE==='naive') return;
++ const DESK=new URLSearchParams(location.search).get('desktop');
++ const q=(path,extra)=>{ const u=new URLSearchParams(extra||{}); if(DESK) u.set('desktop',DESK); const s=u.toString(); return s?path+'?'+s:path; };
++ const S={team:null,meet:null,down:{},group:null,draft:'',name:'',gname:'',pick:{},busy:0};
++ const WIN=['people','groups','agents','meetings','huddles'];
++ const openWins=()=>WIN.filter(id=>st.wins[id]);
++ const mono=v=>'<span class="mono">'+esc(v)+'</span>';
++ const when=t=>new Date(t*1000).toISOString().slice(11,16)+' UTC';
++ const state=(k,d)=>d?`<p class="lbl" role="status">The service cannot be reached.</p>`:`<p class="lbl" role="status">Reading from the service.</p>`;
++ const page=(k,title,inner)=>`<div data-live="${k}" style="padding:16px;overflow:auto;height:100%;box-sizing:border-box" data-keep="${k}"><h2 class="h1">${title}</h2>${inner}</div>`;
++ const row=(a,b)=>`<div class="row"><span>${a}</span><span class="lbl">${b}</span></div>`;
++ const btn=(t,text,v,o)=>`<button type="button" class="btn${o?' o':''}" data-t="${t}" data-v="${esc(v||'')}">${text}</button>`;
++
++ function peopleBody(){ const T=S.team; if(!T) return page('people','People',state('team',S.down.team));
++  return page('people','People',`<p class="sub">Members of the Buzz groups you can see on this desktop.</p>${T.people.map(p=>`<div data-person="${esc(p.id)}">${row('<b>'+esc(p.name)+'</b>'+(p.id===T.me?' (you)':''),esc(p.groups.join(', ')||'In no group yet'))}</div>`).join('')}`); }
++ function agentsBody(){ const T=S.team; if(!T) return page('agents','Agents',state('team',S.down.team));
++  return page('agents','Agents',`<p class="sub">Agents and the Buzz groups they are members of.</p>${T.agents.map(a=>`<div data-agent="${esc(a.id)}">${row('<b>'+esc(a.name)+'</b>',esc(a.groups.join(', ')||'In no group you can see'))}</div>`).join('')}`); }
++ function groupsBody(){ const T=S.team; if(!T) return page('groups','Groups',state('team',S.down.team));
++  const g=T.groups.find(x=>x.slug===T.group);
++  const list=T.groups.map(x=>btn('group',esc(x.name),x.slug,!g||x.slug!==g.slug)).join(' ')||'<p>No groups yet.</p>';
++  const msgs=T.messages.map(m=>`<div class="card" data-msg="${esc(m.id)}" data-from="${esc(m.from||'')}" style="margin-bottom:8px"><b>${esc(m.name)}</b> <span class="pill">${m.kind==='agent'?'Agent':m.kind==='person'?'Person':'Unknown'}</span> <span class="lbl">${mono(when(m.at))}</span><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.text)}</p><span class="pill ${m.verified?'g':'r'}" data-verified="${m.verified}">${m.verified?'Signature verified':'Signature does not verify'}</span> <span class="lbl">Key ${mono(m.pubkey.slice(0,16))}</span></div>`).join('');
++  const absent=g?T.agents.filter(a=>!g.members.some(m=>m.id===a.id)):[];
++  const main=g?`<h3>${esc(g.name)}</h3><p class="sub" data-kind>${g.private?'Private':'Open'} ${esc(g.type)} in Buzz</p>
++   <div data-members>${g.members.map(m=>row(esc(m.name),m.kind==='agent'?'Agent':'Person')).join('')}</div>
++   <p>${absent.map(a=>btn('member','Add '+esc(a.name),a.id,1)).join(' ')}</p>
++   <div data-msgs>${msgs||'<p>No messages yet.</p>'}</div>
++   <form data-t-form="post" style="display:flex;gap:8px"><input class="fi" style="flex:1" data-t-in="draft" value="${esc(S.draft)}" placeholder="Message ${esc(g.name)}, or @Yield Analyst to ask" aria-label="Message" autocomplete="off"><button class="btn"${S.busy?' disabled':''}>Send</button></form>`:'';
++  return page('groups','Groups',`${S.down.team?state('team',true):''}<p data-list>${list}</p>${main}
++   <form data-t-form="group" style="margin-top:16px"><h3>New group</h3><p class="sub">A private stream in Buzz. An owner or admin approves it in Decide.</p>
++    <input class="fi" data-t-in="gname" value="${esc(S.gname)}" placeholder="Group name" aria-label="Group name" autocomplete="off">
++    <p>${T.choose.map(p=>`<label class="lbl" style="margin-right:12px"><input type="checkbox" data-t-pick="${esc(p.id)}"${S.pick[p.id]?' checked':''}> ${esc(p.name)}</label>`).join('')}</p>
++    <p class="lbl">Yield Analyst joins as an agent.</p><button class="btn">Create group</button></form>`); }
++ function meetBody(){ const M=S.meet; if(!M) return page('meetings','Meetings',state('meet',S.down.meet));
++  const card=r=>`<div class="card" data-room="${esc(r.room)}" style="margin-bottom:10px"><b>${mono(r.room)}</b> <span class="pill ${r.live?'g':''}">${r.live?'Running':'Ended'}</span>
++   <p data-here>In the room now: ${r.here.length?esc(r.here.map(x=>x.name).join(', ')):'nobody'}</p>
++   <div data-joins>${r.joins.map(j=>row(esc(j.name)+' joined',mono(when(j.at))+', Ledger entry '+mono(j.seq))).join('')}</div>
++   ${r.pending.length?'<p class="lbl" data-waiting>Asked to join, waiting for the agent</p>':''}${r.live&&!r.pending.length&&!r.here.length?btn('invite','Invite Yield Analyst',r.room):''}</div>`;
++  return page('meetings','Meetings',`${S.down.meet?state('meet',true):''}<form data-t-form="meet" style="display:flex;gap:8px;margin-bottom:12px"><input class="fi" data-t-in="name" value="${esc(S.name)}" placeholder="Meeting name" aria-label="Meeting name" autocomplete="off"><button class="btn">Start meeting</button></form>
++   <p class="lbl">Sound and video for people are not connected yet. Agents join through LiveKit.</p>${M.rooms.map(card).join('')||'<p>No meetings yet.</p>'}`); }
++
++ function redraw(){ for(const id of openWins()){ const el=st.wins[id], a=document.activeElement, k=a&&el.contains(a)&&a.dataset.tIn, pos=k&&a.selectionStart;
++   upd(id); if(k){ const n=el.querySelector('[data-t-in="'+k+'"]'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } } } }
++ let last={}, busy=Promise.resolve();
++ async function read(key,path){ try{ const r=await fetch(path); if(!r.ok) throw new Error(r.status); const d=await r.json(); S[key]=d; S.down[key]=false; }
++   catch(e){ S.down[key]=true; S[key]=null; } }          // nothing old is shown as if it were current
++ function pull(){ return busy=busy.then(async()=>{ const w=openWins(); if(!w.length) return;
++   if(w.some(i=>i==='people'||i==='groups'||i==='agents')) await read('team',q('/team',S.group?{group:S.group}:null));
++   if(w.includes('meetings')||w.includes('huddles')) await read('meet',q('/meetings'));
++   const now=JSON.stringify([S.team,S.meet,S.down,w]); if(now!==last.v){ last.v=now; redraw(); } }); }
++ async function send(path,body){ S.busy++;
++  try{ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(DESK?Object.assign({desktop:DESK},body):body)});
++   const out=await r.json(); if(!r.ok) toast('AURORA refused',out.error,{quiet:true}); else toast('AURORA',out.said||(out.held?'Waits in Decide as '+out.held:'Done'),{quiet:true}); return r.ok;
++  }catch(e){ toast('AURORA','The service cannot be reached.',{quiet:true}); return false; }
++  finally{ S.busy--; last={}; await pull(); if(window.SLICE) SLICE.pull(); } }
++
++ document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-t]'); if(!t) return; e.stopPropagation(); e.preventDefault();
++  const {t:what,v}=t.dataset;
++  if(what==='group'){ S.group=v; S.draft=''; last={}; pull(); }
++  else if(what==='member') send('/team/member',{group:S.team.group,agent:v});
++  else if(what==='invite') send('/meeting/invite',{room:v}); },true);
++ document.addEventListener('input',e=>{ const d=e.target.dataset||{}; if(d.tIn){ e.stopPropagation(); S[d.tIn]=e.target.value; } if(d.tPick) S.pick[d.tPick]=e.target.checked; },true);
++ document.addEventListener('keydown',e=>{ if(e.target.dataset&&e.target.dataset.tIn) e.stopPropagation(); },true);
++ document.addEventListener('submit',async e=>{ const f=e.target.dataset&&e.target.dataset.tForm; if(!f) return; e.stopPropagation(); e.preventDefault();
++  if(f==='post'&&S.draft.trim()){ const text=S.draft; S.draft=''; if(!await send('/team/post',{group:S.team.group,text})){ S.draft=text; redraw(); } }
++  if(f==='group'&&S.gname.trim()){ if(await send('/team/group',{name:S.gname,people:Object.keys(S.pick).filter(k=>S.pick[k])})){ S.gname=''; S.pick={}; redraw(); } }
++  if(f==='meet'&&S.name.trim()){ if(await send('/meeting/start',{name:S.name})){ S.name=''; redraw(); } } },true);
++
++ setTimeout(()=>{
++  for(const [id,body] of [['people',peopleBody],['groups',groupsBody],['agents',agentsBody],['meetings',meetBody],['huddles',meetBody]]) if(APPS[id]) Object.assign(APPS[id],{body,mount:null});
++  redraw(); setInterval(pull,1500); pull();
++ },650);
++})();
+diff -ruN ../../r024/w55d5/master/aurora_slice/team.py master/aurora_slice/team.py
+--- ../../r024/w55d5/master/aurora_slice/team.py	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/team.py	2026-12-27 05:43:25.146398899 +0000
+@@ -0,0 +1,358 @@
++"""People, Groups, and Agents on Buzz, and Meetings on LiveKit, for one desktop's engine.
++
++1. Groups, members, roles, and messages are read from the Buzz relay, signed in as the person, so Buzz's
++   own membership decides what they see. Nothing here is kept as a second copy.
++2. A message is shown as verified only when its id matches its bytes AND its BIP-340 signature checks.
++   Who wrote it comes from the key AURORA derives for that id, never from what a message claims.
++3. Every effect meets the gate. A group, a new member, and an agent's post wait in Decide. A person's own
++   typed message is their own yes for exactly those bytes.
++4. A meeting is a LiveKit room. An agent is in it only when LiveKit says so (meeting.py writes the Ledger).
++   Inviting records the request; the agent's media client is a separate runner (deploy/agent_runner.py)."""
++import functools, hashlib, json, os, re, time, urllib.request
++from aurora_contracts import gate as gates, permissions as perm
++from aurora_contracts.adapters.buzz import SERVICE, plan_group
++from . import answer, meeting, model, restore
++from .core import channel_of, operation
++from .ledger import encode
++
++AGENTS = ("yield-analyst", "checker", "aurora-ask")
++NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 _-]{0,49}")
++
++# ---- BIP-340 verification (public inputs only, so timing does not matter)
++def _lift(x):
++    from .buzz_live import P
++    if x >= P:
++        return None
++    y2 = (pow(x, 3, P) + 7) % P
++    y = pow(y2, (P + 1) // 4, P)
++    if y * y % P != y2:
++        return None
++    return x, y if y % 2 == 0 else P - y
++
++def schnorr_ok(pubkey, msg, sig):
++    from .buzz_live import G, N, P, _add, _mul, _tagged
++    if len(pubkey) != 32 or len(sig) != 64:
++        return False
++    pt, r, s = _lift(int.from_bytes(pubkey, "big")), int.from_bytes(sig[:32], "big"), int.from_bytes(sig[32:], "big")
++    if pt is None or r >= P or s >= N:
++        return False
++    e = int.from_bytes(_tagged("BIP0340/challenge", sig[:32] + pubkey + msg), "big") % N
++    out = _add(_mul(G, s), _mul(pt, N - e))
++    return out is not None and out[1] % 2 == 0 and out[0] == r
++
++@functools.lru_cache(maxsize=4000)
++def _sig_ok(pub, eid, sig):
++    return schnorr_ok(bytes.fromhex(pub), bytes.fromhex(eid), bytes.fromhex(sig))
++
++def verified(e):
++    try:
++        body = json.dumps([0, e["pubkey"], e["created_at"], e["kind"], e["tags"], e["content"]],
++                          separators=(",", ":"), ensure_ascii=False).encode()
++        return hashlib.sha256(body).hexdigest() == e["id"] and _sig_ok(e["pubkey"], e["id"], e["sig"])
++    except (KeyError, TypeError, ValueError):
++        return False
++
++# ---- reading Buzz
++def _query(app, who, filters):
++    if not hasattr(app.buzz_mock, "post"):
++        raise ConnectionError("this server has no Buzz relay")
++    code, out = app.buzz_mock.post("/query", filters, who)
++    if code != 200:
++        raise ConnectionError("Buzz query refused: %s %s" % (code, out))
++    return out
++
++def _tags(e, name):
++    return [t for t in e["tags"] if t and t[0] == name]
++
++def label(who):
++    return " ".join(w.capitalize() for w in who.replace("_", "-").split("-"))
++
++def keys(app, p):
++    """pubkey -> (id, kind), for every id AURORA has on record for this desktop."""
++    ids = {p.id} | {e["actor"] for e in app.ledger.events} | set(AGENTS)
++    if app.story.get("person"):
++        ids.add(app.story["person"]["id"])
++    out = {}
++    for who in sorted(ids - {"aurora"}):
++        out[app.buzz_mock.pubkey(who)] = (who, "agent" if who in AGENTS else "person")
++    out[app.buzz_mock.pubkey(SERVICE)] = (SERVICE, "service")
++    return out
++
++def groups(app, p):
++    """The groups Buzz lets this person see: name, privacy, type, and members with their roles."""
++    known = keys(app, p)
++    events = _query(app, p.id, [{"kinds": [39000]}, {"kinds": [39002]}])
++    meta, rosters = {}, {}
++    for e in sorted(events, key=lambda e: e["created_at"]):
++        d = (_tags(e, "d") or [[None, None]])[0][1]
++        (meta if e["kind"] == 39000 else rosters)[d] = e
++    out = []
++    for d, m in meta.items():
++        name = (_tags(m, "name") or [["", ""]])[0][1]
++        slug = channel_of(name)
++        if app.buzz_mock.channel(slug) != d:        # a group of another desktop
++            continue
++        members = []
++        for t in _tags(rosters.get(d, {"tags": []}), "p"):
++            who, kind = known.get(t[1], (None, "agent" if t[-1] == "bot" else "person"))
++            if kind != "service":
++                members.append({"id": who, "name": label(who) if who else "Unknown key " + t[1][:8],
++                                "kind": kind, "role": t[-1], "pubkey": t[1]})
++        out.append({"slug": slug, "name": name, "channel": d, "private": bool(_tags(m, "private")),
++                    "type": (_tags(m, "t") or [["", "stream"]])[0][1],
++                    "members": sorted(members, key=lambda x: (x["kind"], x["name"]))})
++    return sorted(out, key=lambda g: g["name"]), known
++
++def messages(app, p, group, known):
++    events = _query(app, p.id, [{"#h": [group["channel"]], "kinds": [9], "limit": 100}])
++    out = []
++    for e in sorted(events, key=lambda e: (e["created_at"], e["id"])):
++        who, kind = known.get(e["pubkey"], (None, "unknown"))
++        out.append({"id": e["id"], "from": who, "name": label(who) if who else "Unknown key " + e["pubkey"][:8],
++                    "kind": kind, "pubkey": e["pubkey"], "text": e["content"], "at": e["created_at"],
++                    "verified": verified(e)})
++    return out
++
++def on_record(app, p, found):
++    """People who may be put into a group: members of this desktop's groups and its named person. Not every
++    name in the Ledger: a refused outsider is in there too."""
++    ids = {m["id"] for g in found for m in g["members"] if m["id"] and m["kind"] == "person"}
++    if app.story.get("person"):
++        ids.add(app.story["person"]["id"])
++    return ids - {p.id}
++
++def view(app, p, desktop, slug=None):
++    perm.check(p, "read", desktop, data_class="internal")
++    found, known = groups(app, p)
++    chosen = next((g for g in found if g["slug"] == slug), found[0] if found else None)
++    people = {p.id: {"id": p.id, "name": label(p.id), "groups": []}}
++    agents = {a: {"id": a, "name": label(a), "groups": []} for a in AGENTS}
++    for g in found:
++        for m in g["members"]:
++            if m["id"]:
++                row = (agents if m["kind"] == "agent" else people).setdefault(
++                    m["id"], {"id": m["id"], "name": m["name"], "groups": []})
++                row["groups"].append(g["name"])
++    choose = sorted(on_record(app, p, found))
++    return {"desktop": desktop, "me": p.id, "groups": found, "group": chosen and chosen["slug"],
++            "messages": messages(app, p, chosen, known) if chosen else [],
++            "people": list(people.values()), "agents": list(agents.values()),
++            "choose": [{"id": w, "name": label(w)} for w in choose]}
++
++def _member(app, p, desktop, slug):
++    """The group as Buzz shows it to this person; it becomes the place the gate judges."""
++    found, known = groups(app, p)
++    g = next((g for g in found if g["slug"] == slug), None)
++    if g is None or not any(m["id"] == p.id for m in g["members"]):
++        raise perm.Refused("you are not in that group")
++    app.places[slug] = perm.Place(desktop, "internal", True, frozenset(m["id"] for m in g["members"] if m["id"]))
++    return g
++
++# ---- a person's own message
++@operation
++def say_in(app, p, desktop, slug, text):
++    perm.signed_in(p)
++    if p.kind != "person":
++        raise perm.Refused("only a person types here")
++    if not isinstance(text, str) or not 0 < len(text.strip()) <= 4000:
++        raise perm.Refused("a message has 1 to 4000 characters")
++    g = _member(app, p, desktop, slug)
++    adapter, args = app.buzz(p), {"channel": slug, "text": text.strip()}
++    try:
++        adapter.call(p, "post", desktop, args, data_class="internal")
++    except gates.Held as h:                       # their typing it is their yes, for these bytes only
++        token = app.gate.approve(h.item["id"], p)
++        adapter.call(p, "post", desktop, args, approval=token, data_class="internal")
++    app.ledger.emit("message.post", p.id, desktop, data={"group": g["name"]})
++    return g
++
++# ---- an agent's post: a job drafts it, a person says yes, AURORA signs it with the agent's key
++@operation
++def propose_post(app, p, desktop, slug, text, at=None):
++    g = _member(app, p, desktop, slug)
++    agent = app.agent_for(p)
++    args = {"channel": slug, "text": text}
++    try:
++        app.buzz(agent).call(agent, "post", desktop, args, data_class="internal")
++    except gates.Held as h:
++        app._show(h.item, None, "%s asks to post in %s" % (label(agent.id), g["name"]), "send",
++                  {"do": "team_post", "slug": slug, "name": g["name"], "text": text, "by": encode(p),
++                   "at": at or int(time.time())}, body=text)
++        return h.item["id"]
++    raise perm.Refused("the gate did not hold a send")
++
++def ask_agent(app, lock, anchor, p, desktop, slug, question):
++    """The answer is a job (budget, Ledger, Work); its text is only a draft for the group."""
++    job, said = answer.ask(app, lock, anchor, question, p, desktop, model.Model())
++    with lock:
++        return job.id, propose_post(app, p, desktop, slug, said[:4000])
++
++# ---- groups and members: access changes, held for an admin
++@operation
++def new_group(app, p, desktop, name, people, agents):
++    if not isinstance(name, str) or not NAME.fullmatch(name.strip()):
++        raise perm.Refused("a group name is 1 to 50 letters, digits, spaces, hyphens, or underscores")
++    name = name.strip()
++    slug = channel_of(name)
++    found, _known = groups(app, p)
++    if any(g["slug"] == slug for g in found):
++        raise perm.Refused("a group with that name exists")
++    if not set(people) - {p.id} <= on_record(app, p, found) or not set(agents) <= set(AGENTS):
++        raise perm.Refused("that person or agent is not on record here")
++    members = [(p, p.id)]
++    members += [(perm.Principal(w, "Member", desktops=frozenset({desktop})), w) for w in sorted(set(people) - {p.id})]
++    members += [(perm.Principal(a, "Member", kind="agent", owner=p.id, desktops=frozenset({desktop})), a)
++                for a in sorted(set(agents))]
++    plan = plan_group(members, desktop, name=name, channel=app.buzz_mock.channel(slug))
++    for _who, key in members:
++        app.buzz_mock.pubkey(key)
++    return app._hold_admin(p, "buzz.team_group", desktop,
++                           {"slug": slug, "plan": json.loads(json.dumps(plan))},
++                           "Make the private group %s in Buzz with %d members" % (name, len(members)),
++                           {"do": "team_group", "name": name})
++
++@operation
++def new_member(app, p, desktop, slug, agent):
++    g = _member(app, p, desktop, slug)
++    if agent not in AGENTS or any(m["id"] == agent for m in g["members"]):
++        raise perm.Refused("that agent cannot be added")
++    return app._hold_admin(p, "buzz.team_member", desktop, {"slug": slug, "agent": agent},
++                           "Add %s to the group %s" % (label(agent), g["name"]),
++                           {"do": "team_member", "name": g["name"]})
++
++def run(app, x, key):
++    """core._run for a held team effect: spend the one yes on exactly these bytes, then do it."""
++    spec, desktop = x["spec"], x["desktop"]
++    p = restore.who(spec["by"])
++    if spec["do"] == "team_post":
++        agent, slug = app.agent_for(p), spec["slug"]
++        args = {"channel": slug, "text": spec["text"]}
++        try:
++            g = _member(app, p, desktop, slug)
++            if not any(m["id"] == agent.id for m in g["members"]):
++                raise perm.Refused("%s is not in the group %s" % (label(agent.id), g["name"]))
++            key_of = app.buzz_mock.pubkey(agent.id)
++            there = any(e["pubkey"] == key_of and e["content"] == spec["text"] and e["created_at"] >= spec["at"]
++                        for e in _query(app, p.id, [{"#h": [g["channel"]], "kinds": [9], "limit": 100}]))
++            if not there:                          # a send that landed before a restart is not sent twice
++                app._regrant(x)
++                app.buzz(agent).call(agent, "post", desktop, args, approval=x["token"], data_class="internal")
++        except OSError:
++            app.gate._approved.pop(x["token"], None)
++            del app.doing[key]
++            propose_post(app, p, desktop, slug, spec["text"], spec["at"])   # held again: the yes is spent
++            raise
++        app.ledger.emit("message.post", agent.id, desktop, data={"group": spec["name"]})
++        return
++    args = spec["args"]
++    app._regrant(x)
++    app.gate.pass_through(p, spec["op"], args, "access", desktop, approval=x["token"])
++    adapter, slug = app.buzz(p), args["slug"]
++    if spec["do"] == "team_group":
++        steps = args["plan"]
++    else:
++        steps = [("add_member", {"channel": slug, "pubkey": SERVICE, "member_kind": "service"}),
++                 ("add_member", {"channel": slug, "pubkey": args["agent"], "member_kind": "agent"})]
++        app.buzz_mock.pubkey(args["agent"])
++    send = app.buzz_mock.as_signer(p.id)
++    for i, (op, a) in enumerate(steps):
++        a = dict(a, channel=slug)
++        adapter.validate(adapter.by_name[op], a)
++        try:
++            send(adapter.build(adapter.by_name[op], a))
++        except OSError:
++            if spec["do"] == "team_member" and i == 0:    # the group may already have its service
++                continue
++            app.ledger.emit("admin.action", p.id, desktop, data={"cat": "buzz", "act": op + " failed", "obj": slug})
++            del app.doing[key]                            # a half made group is never finished on a guess
++            raise
++        app.ledger.emit("admin.action", p.id, desktop, data={"cat": "buzz", "act": op, "obj": slug})
++    if spec["do"] == "team_group":
++        app.ledger.emit("group.created", x["by"]["id"], desktop, data={"name": spec["name"]})
++
++# ---- meetings on LiveKit
++def _livekit(method, grant, body):
++    key, _, secret = os.environ["LIVEKIT_KEYS"].partition(":")
++    now = int(time.time())
++    tok = meeting.token(key.strip(), secret.strip(), {"nbf": now - 5, "exp": now + 60, "video": grant})
++    req = urllib.request.Request(os.environ.get("AURORA_LIVEKIT_URL", "http://livekit:7880") +
++                                 "/twirp/livekit.RoomService/" + method, json.dumps(body).encode(),
++                                 {"Content-Type": "application/json", "Authorization": "Bearer " + tok})
++    with urllib.request.urlopen(req, timeout=10) as r:
++        return json.load(r)
++
++def meetings(app, p, desktop):
++    """Rooms and who is in them from LiveKit; who joined and who was asked from the Ledger."""
++    perm.check(p, "read", desktop, data_class="internal")
++    open_rooms = [r["name"] for r in _livekit("ListRooms", {"roomList": True}, {}).get("rooms", [])
++                  if r["name"].startswith(desktop + "-")]
++    log = [e for e in app.ledger.events if e["type"] in ("meeting.join", "admin.action") and e["desktop"] == desktop
++           and (e["type"] == "meeting.join" or e["data"].get("cat") == "meeting")]
++    rooms = {}
++    for e in log:
++        rid = e["data"]["id"] if e["type"] == "meeting.join" else e["data"]["obj"]
++        room = rooms.setdefault(rid, {"room": rid, "joins": [], "invited": [], "pending": [], "here": [], "live": False})
++        if e["type"] == "meeting.join":
++            room["joins"].append({"id": e["actor"], "name": label(e["actor"]), "at": e["ts"], "seq": e["seq"]})
++            room["pending"] = [a for a in room["pending"] if a != e["actor"]]
++        elif e["data"]["act"] == "agent invited":
++            agent = app.agent_for(p).id
++            room["invited"].append({"id": agent, "by": e["actor"], "seq": e["seq"]})
++            room["pending"] = [agent]
++    for rid in open_rooms:
++        room = rooms.setdefault(rid, {"room": rid, "joins": [], "invited": [], "pending": [], "here": [], "live": True})
++        room["live"] = True
++        for who in _livekit("ListParticipants", {"roomAdmin": True, "room": rid}, {"room": rid}).get("participants", []):
++            part = who["identity"].split(":", 2)
++            room["here"].append({"identity": who["identity"], "name": label(part[-1])})
++    return {"desktop": desktop, "rooms": sorted(rooms.values(), key=lambda r: (not r["live"], r["room"]))}
++
++@operation
++def start_meeting(app, p, desktop, name):
++    if not isinstance(name, str) or not NAME.fullmatch(name.strip()):
++        raise perm.Refused("a meeting name is 1 to 50 letters, digits, spaces, hyphens, or underscores")
++    room = "%s-%s" % (desktop, channel_of(name.strip()))
++    app.gate.pass_through(p, "livekit.create_room", {"room": room}, "write", desktop, data_class="internal")
++    _livekit("CreateRoom", {"roomCreate": True}, {"name": room, "empty_timeout": 1800})
++    app.ledger.emit("admin.action", p.id, desktop, data={"cat": "meeting", "act": "started", "obj": room})
++    return room
++
++@operation
++def invite(app, p, desktop, room):
++    if not isinstance(room, str) or not room.startswith(desktop + "-"):
++        raise perm.Refused("that room is on another desktop")
++    if not any(r["name"] == room for r in _livekit("ListRooms", {"roomList": True}, {}).get("rooms", [])):
++        raise perm.Refused("that meeting is not running")
++    app.gate.pass_through(p, "livekit.invite_agent", {"room": room}, "write", desktop, data_class="internal")
++    app.ledger.emit("admin.action", p.id, desktop, data={"cat": "meeting", "act": "agent invited", "obj": room})
++
++# ---- the doors
++def get(app, lock, p, desktop, path, query):
++    if path == "/team":
++        return view(app, p, desktop, query.get("group", [None])[0])
++    with lock:
++        return meetings(app, p, desktop)
++
++def post(app, lock, anchor, p, desktop, path, a):
++    if path == "/team/post":
++        with lock:
++            g = say_in(app, p, desktop, a["group"], a["text"])
++        asked = next((m for m in g["members"] if m["id"] == app.agent_for(p).id
++                      and re.search("@" + re.escape(m["name"]) + r"\b", a["text"], re.I)), None)
++        if not asked:
++            return {"said": "Sent to " + g["name"]}
++        job, item = ask_agent(app, lock, anchor, p, desktop, a["group"], a["text"].strip())
++        return {"said": "%s drafted an answer in job %s. It waits in Decide as %s." % (asked["name"], job, item),
++                "job": job, "held": item}
++    with lock:
++        if path == "/team/group":
++            return {"held": new_group(app, p, desktop, a["name"], a.get("people", []),
++                                      a.get("agents", ["yield-analyst"]))}
++        if path == "/team/member":
++            return {"held": new_member(app, p, desktop, a["group"], a["agent"])}
++        if path == "/meeting/start":
++            return {"room": start_meeting(app, p, desktop, a["name"])}
++        if path == "/meeting/invite":
++            invite(app, p, desktop, a["room"])
++            return {"said": "Asked the agent to join"}
++    raise perm.Refused("no such path")
+diff -ruN ../../r024/w55d5/master/deploy/agent_runner.py master/deploy/agent_runner.py
+--- ../../r024/w55d5/master/deploy/agent_runner.py	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/agent_runner.py	2026-12-27 05:35:11.524532512 +0000
+@@ -0,0 +1,35 @@
++"""STAND-IN for the agent's media client (LiveKit Agents is not installed): for every meeting of a desktop
++that asked for the agent, ask AURORA for the agent's token and join with headless Chromium (join.js).
++  python3 deploy/agent_runner.py <project> <person> <desktop> [ms to stay]      (host side, Linux)"""
++import json, os, subprocess, sys, urllib.parse, urllib.request
++HERE = os.path.dirname(os.path.abspath(__file__))
++P, USER, DESK = sys.argv[1:4]
++STAY = sys.argv[4] if len(sys.argv) > 4 else "3000"
++ENV = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, ".env")))
++COMPOSE = ["docker", "compose", "-p", P, "-f", os.path.join(HERE, "compose.yaml"), "--env-file", os.path.join(HERE, ".env")]
++
++def out(*a):
++    return subprocess.run(a, capture_output=True, text=True, timeout=60).stdout.strip()
++
++def ip(service):
++    return out("docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
++               out(*COMPOSE, "ps", "-q", service))
++
++def http(url, data, headers):
++    with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=60) as r:
++        return json.load(r)
++
++form = urllib.parse.urlencode({"grant_type": "password", "client_id": "aurora", "username": USER,
++                               "password": ENV["STAGING_PASSWORD"]}).encode()
++tok = http("http://%s:8080/realms/aurora/protocol/openid-connect/token" % ip("keycloak"), form,
++           {"Host": "keycloak:8080"})["access_token"]
++base, head = "http://%s:8765" % ip("slice"), {"Host": "slice", "Authorization": "Bearer " + tok,
++                                             "Content-Type": "application/json"}
++for room in http(base + "/meetings?desktop=" + DESK, None, head)["rooms"]:
++    if not (room["live"] and room["pending"]):
++        continue
++    t = http(base + "/meeting/token", json.dumps({"room": room["room"], "desktop": DESK}).encode(), head)["token"]
++    url = "ws://%s:7880/rtc?access_token=%s&protocol=9&auto_subscribe=1" % (ip("livekit"), t)
++    r = subprocess.run(["node", os.path.join(HERE, "join.js"), url, STAY], capture_output=True, text=True, timeout=90,
++                       env=dict(os.environ, NODE_PATH=out("npm", "root", "-g")))
++    print(room["room"], r.stdout.strip() or r.stderr[-300:])
+diff -ruN ../../r024/w55d5/master/deploy/staging/slice_service.py master/deploy/staging/slice_service.py
+--- ../../r024/w55d5/master/deploy/staging/slice_service.py	2026-12-27 03:48:26.014147970 +0000
++++ master/deploy/staging/slice_service.py	2026-12-27 05:33:46.478224158 +0000
+@@ -8,7 +8,7 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import answer, board, brand, core, desktops, meeting, mocks, model, server, verify, web, workspace
++from aurora_slice import answer, board, brand, core, desktops, meeting, mocks, model, server, team, verify, web, workspace
+ import keycloak
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+@@ -190,6 +190,15 @@
+                 if self.headers.get("Authorization") is None:       # signed in by cookie: keep it fresh
+                     html = html.replace(b"</body>", web.RENEW + b"</body>") if b"</body>" in html else html + web.RENEW
+                 return self._send(200, html, "text/html")
++            if u.path in ("/team", "/meetings"):
++                try:
++                    app, lock = boards.get(who[1])
++                    offer_group(app, lock, *who)
++                    return self._json(200, team.get(app, lock, who[0], who[1], u.path, q))
++                except perm.Refused as e:
++                    return self._json(403, {"error": str(e)})
++                except (OSError, ConnectionError) as e:
++                    return self._json(503, {"error": str(e)})
+             if u.path not in ("/state", "/board"):
+                 return self._json(404, {"error": "no such path"})
+             try:
+@@ -268,6 +277,8 @@
+                     key, _, secret = os.environ["LIVEKIT_KEYS"].partition(":")
+                     reply = {"token": meeting.agent_token(key.strip(), secret.strip(), app.agent_for(p),
+                                                           desktop, a["room"])}
++                elif self.path.startswith("/team/") or self.path in ("/meeting/start", "/meeting/invite"):
++                    reply = team.post(app, lock, lambda: top.anchor(desktop, app.ledger), p, desktop, self.path, a)
+                 elif self.path == "/say" and answer.question(a.get("text")):
+                     job, said = answer.ask(app, lock, lambda: top.anchor(desktop, app.ledger), a["text"], p,
+                                            desktop, model.Model())
+diff -ruN ../../r024/w55d5/master/deploy/team_check.js master/deploy/team_check.js
+--- ../../r024/w55d5/master/deploy/team_check.js	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/team_check.js	2026-12-27 05:39:12.515213659 +0000
+@@ -0,0 +1,109 @@
++// node team_check.js <url> <password> <compose project> [shots]: People, Groups, Agents on Buzz and Meetings on
++// LiveKit, driven in a real browser. What the screen says is compared with the relay, read separately.
++const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
++const {execFileSync,spawnSync}=require('child_process');
++const [url,PW,PROJECT,SHOTS]=process.argv.slice(2);
++const HERE=__dirname, ASK='@Yield Analyst what is late on Line 2 zq7?', HELLO='Morning, Line two zq7';
++const SAMPLE=/Oven 2 alarmed|Fabline|Line 3|Sofia|Kenji|Codex|Supplier review|Morning Mei/i;
++let fails=0; const ok=(n,c,x='')=>{ if(!c) fails++; console.log((c?'PASS':'FAIL')+'  '+n+(x?'  ('+String(x).slice(0,260)+')':'')); };
++const compose=a=>execFileSync('docker',['compose','-p',PROJECT,'-f',HERE+'/compose.yaml','--env-file',HERE+'/.env',...a],{encoding:'utf8'});
++/* The relay read without team.py or the browser: a member's signed query from inside the slice container. */
++const relay=()=>JSON.parse(compose(['exec','-T','slice','python','-c',`
++import json; from aurora_slice import buzz_live
++b=buzz_live.LiveBuzz(namespace="plant"); c=b.channel("line-two")
++ev=b.post("/query",[{"kinds":[39000]},{"kinds":[39002]},{"#h":[c],"kinds":[9]}],"ada")[1]
++m=[e for e in ev if e["kind"]==39000 and ["d",c] in e["tags"]]
++print(json.dumps({"meta":m and m[-1]["tags"],"agent":b.pubkey("yield-analyst"),"msgs":[[e["pubkey"],e["content"],e["id"]] for e in ev if e["kind"]==9]}))`]));
++
++async function person(b,user,desk='plant'){
++ const c=await b.newContext({viewport:{width:1440,height:900}}); const p=await c.newPage(); const errors=[], outside=[];
++ p.on('pageerror',e=>errors.push(String(e))); p.on('console',m=>{ if(m.type()==='error') errors.push(m.text()+' '+(m.location().url||'')); });
++ p.on('request',r=>{ const u=r.url(); if(!u.startsWith(url)&&!/^(data|blob):/.test(u)) outside.push(u); });
++ await p.goto(url+'/?noboot'); await p.fill('[name=username]',user); await p.fill('[name=password]',PW);
++ await Promise.all([p.waitForNavigation(),p.click('button')]); errors.length=0;
++ await p.goto(url+'/?noboot&desktop='+desk); await p.waitForFunction(()=>window.SLICE); await p.click('#enter'); await p.waitForTimeout(1800);
++ return {c,p,errors,outside};
++}
++const show=async(p,app)=>{ await p.evaluate(()=>document.querySelectorAll('.win [data-close]').forEach(b=>b.click())); await p.waitForTimeout(500);
++ await p.evaluate(a=>{ const b=document.createElement('button'); b.dataset.liveOpen=a; document.body.appendChild(b); b.click(); b.remove(); },app); await p.waitForTimeout(900); };
++const text=(p,app)=>p.evaluate(a=>{ const e=document.querySelector(`.win [data-live="${a}"]`); return e?e.innerText.replace(/\s+/g,' '):''; },app);
++const until=async(fn,secs=40)=>{ const t=Date.now(); for(;;){ let v=false; try{ v=await fn(); }catch(e){} if(v||Date.now()-t>secs*1000) return v; await new Promise(r=>setTimeout(r,700)); } };
++const approve=async(p,re)=>{ await show(p,'decide'); const card=p.locator('.win [data-slice]').filter({hasText:re}).first();
++ await card.waitFor({timeout:30000}); await card.locator('[data-slice-ok]').click(); await p.waitForTimeout(2500); };
++const api=(p,path,body)=>p.evaluate(async([path,body])=>{ const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined); return [r.status,await r.json()]; },[path,body]);
++
++(async()=>{
++ const b=await chromium.launch({args:['--no-proxy-server']});
++ const ada=await person(b,'ada'); const A=ada.p;
++ await show(A,'groups'); await until(async()=>(await text(A,'groups')).includes('New group'));
++ ok('Groups is the live screen, with no mockup people or messages', (await text(A,'groups')).includes('New group')&&!SAMPLE.test(await A.locator('.win').last().innerText()), (await text(A,'groups')).slice(0,120));
++ await A.fill('[data-t-in="gname"]','Line two'); await A.check('[data-t-pick="lena"]').catch(()=>{}); 
++ const picked=await A.locator('[data-t-pick="lena"]').count();
++ await A.click('[data-t-form="group"] button.btn'); await A.waitForTimeout(2500);
++ ok('a group made in the interface waits: nothing in Buzz yet', !relay().meta.length, JSON.stringify(relay().meta));
++ await approve(A,/Make the private group Line two/);
++ let r=relay(); const flat=JSON.stringify(r.meta||[]);
++ ok('after the yes, the relay holds it as a private stream', flat.includes('["private"]')&&flat.includes('["t","stream"]')&&flat.includes('["name","Line two"]'), flat);
++ await show(A,'groups'); await until(async()=>(await A.locator('.win [data-t="group"]').count())>0);
++ await A.locator('.win [data-t="group"]').filter({hasText:'Line two'}).click(); 
++ ok('the screen shows the group from Buzz with its agent', await until(async()=>/Private stream in Buzz/.test(await text(A,'groups'))&&/Yield Analyst/.test(await text(A,'groups'))), (await text(A,'groups')).slice(0,200));
++ await A.fill('[data-t-in="draft"]',HELLO); await A.press('[data-t-in="draft"]','Enter');
++ ok('a typed message is in Buzz and shows verified', await until(async()=>relay().msgs.some(m=>m[1]===HELLO)&&(await A.locator('.win [data-msg][data-from="ada"] [data-verified="true"]').count())===1));
++ await A.fill('[data-t-in="draft"]',ASK); await A.press('[data-t-in="draft"]','Enter');
++ const held=await until(async()=>(await api(A,'/board?desktop=plant'))[1].decide.find(d=>/asks to post in Line two/.test(d.title)),60);
++ r=relay(); ok('the agent post waits in Decide, nothing signed by the agent in Buzz', !!held&&!r.msgs.some(m=>m[0]===r.agent), held&&held.title);
++ const draft=held?held.body:'';
++ await approve(A,/asks to post in Line two/);
++ r=relay(); const sent=r.msgs.filter(m=>m[0]===r.agent);
++ ok('after the yes, exactly the approved bytes are in Buzz, signed by the agent key', sent.length===1&&sent[0][1]===draft, JSON.stringify(sent).slice(0,200));
++ await show(A,'groups'); await A.locator('.win [data-t="group"]').filter({hasText:'Line two'}).click();
++ const card=A.locator('.win [data-msg][data-from="yield-analyst"]');
++ ok('the agent post shows in the group screen with a verified signature', await until(async()=>(await card.count())===1&&(await card.innerText()).includes('Signature verified')&&(await card.innerText()).includes('Agent')&&(await card.innerText()).includes(r.agent.slice(0,16))), (await card.count())?await card.innerText():'no card');
++ let led=(await api(A,'/board?desktop=plant'))[1];
++ ok('the desktop Ledger has the post, and every signature verifies', led.chain_ok&&led.entries.some(e=>e.type==='message.post'&&e.actor==='yield-analyst'), led.entries.slice(0,4).map(e=>e.type+':'+e.actor).join(' '));
++ if(SHOTS) await A.screenshot({path:SHOTS+'/groups.png'});
++ await show(A,'people'); ok('People lists the members Buzz has', await until(async()=>/lena/i.test(await text(A,'people'))&&/Line two/.test(await text(A,'people'))), (await text(A,'people')).slice(0,200));
++ await show(A,'agents'); ok('Agents lists the agent with its Buzz groups', await until(async()=>/Yield Analyst [^A]*Line two/.test(await text(A,'agents'))), (await text(A,'agents')).slice(0,200));
++ /* a second person, not an admin */
++ const lena=await person(b,'lena'); const L=lena.p;
++ await show(L,'groups'); ok('a member of the group sees it and its messages', await until(async()=>(await L.locator('.win [data-t="group"]').filter({hasText:'Line two'}).count())===1));
++ const no=await api(L,'/team/group',{desktop:'plant',name:'Lena only'}); ok('a Member cannot make a group: the server refuses', no[0]===409&&/may not access/.test(no[1].error), JSON.stringify(no));
++ lena.errors.length=0;
++ const mo=await person(b,'mo'); const mt=await api(mo.p,'/team?desktop=plant');
++ ok('a plant member outside the group sees neither it nor its messages', mt[0]===200&&!JSON.stringify(mt[1]).includes(HELLO)&&!mt[1].groups.some(g=>g.name==='Line two'), JSON.stringify(mt[1].groups.map(g=>g.name)));
++ const pete=await person(b,'pete','finance'); const pt=await api(pete.p,'/team?desktop=plant'); ok('a person on another desktop is refused', pt[0]===403, pt[0]);
++ /* meetings */
++ await show(A,'meetings'); await A.fill('[data-t-in="name"]','Standup zq7'); await A.press('[data-t-in="name"]','Enter');
++ const room='plant-standup-zq7', rc=A.locator(`.win [data-room="${room}"]`);
++ ok('a meeting started in the interface is a running LiveKit room', await until(async()=>(await rc.count())===1&&(await rc.innerText()).includes('Running')&&(await rc.innerText()).includes('nobody')), (await rc.count())?await rc.innerText():'');
++ await rc.locator('[data-t="invite"]').click();
++ ok('invited, not yet joined: the screen says waiting, not joined', await until(async()=>(await rc.locator('[data-waiting]').count())===1&&!(await rc.innerText()).includes('Yield Analyst joined')));
++ const {spawn}=require('child_process'); let out='';
++ const runner=spawn('python3',['-B',HERE+'/agent_runner.py',PROJECT,'ada','plant','12000'],{stdio:['ignore','pipe','pipe']}); runner.stdout.on('data',d=>out+=d); runner.stderr.on('data',d=>out+=d);
++ const done=new Promise(res=>runner.on('close',res));
++ ok('the agent is shown in the room while it is connected', await until(async()=>/In the room now: Yield Analyst/.test(await rc.innerText())));
++ if(SHOTS) await A.screenshot({path:SHOTS+'/meeting.png'});
++ ok('the join shows in the meeting screen with its Ledger entry', await until(async()=>/Yield Analyst joined[^]*Ledger entry \d+/.test(await rc.innerText())), (await rc.innerText()).replace(/\s+/g,' '));
++ await done; ok('the runner made a real media join', /connected/.test(out), out.trim().slice(-200));
++ led=(await api(A,'/board?desktop=plant'))[1];
++ const shown=Number(((await rc.innerText()).match(/Ledger entry (\d+)/)||[])[1]);
++ ok('that entry number is a signed meeting.join in the desktop Ledger', led.entries.some(e=>e.seq===shown&&e.type==='meeting.join'&&e.actor==='yield-analyst'), shown);
++ await show(A,'ledger'); ok('and the Ledger screen shows it', await until(async()=>/meeting\.join/.test(await text(A,'ledger'))));
++ /* two controls: with the data blocked, the screen must not keep or invent anything */
++ await show(A,'groups'); await until(async()=>(await A.locator('.win [data-msg]').count())>0);
++ await A.route(/\/team(\?|$)/,x=>x.abort());
++ ok('GET /team blocked: unavailable, no group, no message', await until(async()=>/cannot be reached/.test(await text(A,'groups')))&&(await A.locator('.win [data-msg], .win [data-t="group"]').count())===0, (await text(A,'groups')).slice(0,120));
++ await A.unroute(/\/team(\?|$)/);
++ await show(A,'meetings'); await until(async()=>(await rc.count())===1); await A.route(/\/meetings(\?|$)/,x=>x.abort());
++ ok('GET /meetings blocked: unavailable, no room', await until(async()=>/cannot be reached/.test(await text(A,'meetings')))&&(await A.locator('.win [data-room]').count())===0);
++ await A.unroute(/\/meetings(\?|$)/);
++ compose(['stop','buzz']); await show(A,'groups');
++ ok('Buzz stopped: the group screen says unavailable and keeps nothing', await until(async()=>/cannot be reached/.test(await text(A,'groups')),40)&&(await A.locator('.win [data-msg]').count())===0, (await text(A,'groups')).slice(0,120));
++ compose(['start','buzz']);
++ ok('Buzz back: the messages return', await until(async()=>(await A.locator('.win [data-msg]').count())>=2||((await A.locator('.win [data-t="group"]').filter({hasText:'Line two'}).click({timeout:500}).catch(()=>{})),false),60));
++ const words=[]; for(const a of ['people','groups','agents','meetings']){ await show(A,a); await A.waitForTimeout(1200); const t=await text(A,a); if(!t||/\u2014|\s\/\s|[a-z]\/[a-z]/i.test(t)) words.push(a+': '+t.slice(0,80)); }
++ ok('no em dash or copy slash on the four screens', !words.length, words.join(' | '));
++ const bad=[ada,mo,pete].flatMap(x=>x.outside); ok('no request to an outside host', !bad.length, bad.slice(0,3).join(' '));
++ ok('no page errors', !ada.errors.filter(e=>!/Failed to load resource/.test(e)).length, ada.errors.slice(0,4).join(' | '));
++ console.log('team_check: '+fails+' failed'); await b.close(); process.exit(fails?1:0);
++})().catch(e=>{ console.log('FAIL  the walk stopped  ('+String(e).slice(0,300)+')'); process.exit(1); });
+diff -ruN ../../r024/w55d5/master/deploy/team_check.py master/deploy/team_check.py
+--- ../../r024/w55d5/master/deploy/team_check.py	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/team_check.py	2026-12-27 05:35:11.522441671 +0000
+@@ -0,0 +1,38 @@
++"""Host side. team_check.py <project> [shot folder]: People, Groups, Agents, and Meetings in a real browser (Linux)."""
++import hashlib, json, os, socket, subprocess, sys, threading, urllib.parse, urllib.request
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++P = sys.argv[1]
++ENV = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, ".env")))
++
++def ip(service):
++    cid = subprocess.run(["docker", "compose", "-p", P, "-f", os.path.join(HERE, "compose.yaml"), "--env-file",
++                          os.path.join(HERE, ".env"), "ps", "-q", service], capture_output=True, text=True).stdout.strip()
++    return subprocess.run(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", cid],
++                          capture_output=True, text=True).stdout.strip()
++
++def forward(target):
++    """127.0.0.1 -> the slice, so the page's Host is one the service accepts."""
++    s = socket.create_server(("127.0.0.1", 0))
++    def pipe(a, b):
++        try:
++            while data := a.recv(65536):
++                b.sendall(data)
++        except OSError:
++            pass
++        finally:
++            b.close()
++    def serve():
++        while True:
++            a = s.accept()[0]
++            b = socket.create_connection(target)
++            threading.Thread(target=pipe, args=(a, b), daemon=True).start()
++            threading.Thread(target=pipe, args=(b, a), daemon=True).start()
++    threading.Thread(target=serve, daemon=True).start()
++    return s.getsockname()[1]
++
++base = "http://127.0.0.1:%d" % forward((ip("slice"), 8765))
++npm = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
++sys.exit(subprocess.run(["node", os.path.join(HERE, "team_check.js"), base, ENV["STAGING_PASSWORD"], P,
++                         sys.argv[2] if len(sys.argv) > 2 else ""], timeout=280,
++                        env=dict(os.environ, NODE_PATH=npm)).returncode)
+diff -ruN ../../r024/w55d5/master/specs/ask/design.md master/specs/ask/design.md
+--- ../../r024/w55d5/master/specs/ask/design.md	2026-12-27 04:22:08.161354598 +0000
++++ master/specs/ask/design.md	2026-12-27 05:52:25.021629405 +0000
+@@ -62,7 +62,7 @@
+ ## Cost
+ 
+ - Running: ask_intent under 0.01 ms for the fixed sentences; model routing not measured.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/ask.py` 70 lines, `aurora_slice/core.py` 879 lines, `aurora_slice/answer.py` 105 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/ask.py` 70 lines, `aurora_slice/core.py` 882 lines, `aurora_slice/answer.py` 105 lines.
+ - To build: about 600 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN ../../r024/w55d5/master/specs/budgets/design.md master/specs/budgets/design.md
+--- ../../r024/w55d5/master/specs/budgets/design.md	2026-12-27 04:22:08.133697402 +0000
++++ master/specs/budgets/design.md	2026-12-27 05:52:24.953858092 +0000
+@@ -60,7 +60,7 @@
+ ## Cost
+ 
+ - Running: No money is measured here: the model is a stand-in. Price per run stays 'not measured' until a real model reports tokens.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/job.py` 169 lines, `aurora_slice/core.py` 879 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/job.py` 169 lines, `aurora_slice/core.py` 882 lines.
+ - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN ../../r024/w55d5/master/specs/buzz/design.md master/specs/buzz/design.md
+--- ../../r024/w55d5/master/specs/buzz/design.md	2026-12-27 04:22:08.214147219 +0000
++++ master/specs/buzz/design.md	2026-12-27 05:52:25.142676172 +0000
+@@ -64,7 +64,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/buzz.py` 112 lines, `aurora_contracts/adapters/base.py` 92 lines, `aurora_slice/buzz_live.py` 129 lines, `aurora_slice/core.py` 879 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/buzz.py` 112 lines, `aurora_contracts/adapters/base.py` 92 lines, `aurora_slice/buzz_live.py` 129 lines, `aurora_slice/core.py` 882 lines.
+ - To build: about 700 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN ../../r024/w55d5/master/specs/decide/design.md master/specs/decide/design.md
+--- ../../r024/w55d5/master/specs/decide/design.md	2026-12-27 04:22:08.115380909 +0000
++++ master/specs/decide/design.md	2026-12-27 05:52:24.916931140 +0000
+@@ -61,7 +61,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_slice/core.py` 879 lines, `aurora_contracts/gate.py` 64 lines, `aurora_contracts/permissions.py` 161 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_slice/core.py` 882 lines, `aurora_contracts/gate.py` 64 lines, `aurora_contracts/permissions.py` 161 lines.
+ - To build: about 350 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN ../../r024/w55d5/master/specs/events/design.md master/specs/events/design.md
+--- ../../r024/w55d5/master/specs/events/design.md	2026-12-27 04:22:08.176349610 +0000
++++ master/specs/events/design.md	2026-12-27 05:52:25.051786096 +0000
+@@ -54,7 +54,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/events.py` 96 lines, `aurora_slice/server.py` 124 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/events.py` 96 lines, `aurora_slice/server.py` 125 lines.
+ - To build: about 150 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN ../../r024/w55d5/master/specs/interface/design.md master/specs/interface/design.md
+--- ../../r024/w55d5/master/specs/interface/design.md	2026-12-27 04:22:08.177467115 +0000
++++ master/specs/interface/design.md	2026-12-27 05:52:25.054553416 +0000
+@@ -54,7 +54,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_slice/server.py` 124 lines, `aurora_contracts/adapters/tauri.py` 23 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_slice/server.py` 125 lines, `aurora_contracts/adapters/tauri.py` 23 lines.
+ - To build: about 6000 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN ../../r024/w55d5/master/specs/model-gate/design.md master/specs/model-gate/design.md
+--- ../../r024/w55d5/master/specs/model-gate/design.md	2026-12-27 04:22:08.168906126 +0000
++++ master/specs/model-gate/design.md	2026-12-27 05:52:25.035674802 +0000
+@@ -55,7 +55,7 @@
+ ## Cost
+ 
+ - Running: About 57 tokens per second for a 9B model on the owner's Mac (charter Mac results).
+-- Already written (shared files are counted in each design that uses them): `aurora_slice/model.py` 30 lines, `aurora_slice/core.py` 879 lines, `aurora_slice/egress.py` 54 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_slice/model.py` 30 lines, `aurora_slice/core.py` 882 lines, `aurora_slice/egress.py` 54 lines.
+ - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN ../../r024/w55d5/master/tests/test_team.py master/tests/test_team.py
+--- ../../r024/w55d5/master/tests/test_team.py	1970-01-01 00:00:00.000000000 +0000
++++ master/tests/test_team.py	2026-12-27 05:44:22.120552203 +0000
+@@ -0,0 +1,153 @@
++"""team.py against an in-memory relay (MOCK Buzz: real signatures, membership rules like the relay's)."""
++import uuid
++import pytest
++from aurora_contracts import permissions as perm
++from aurora_slice import buzz_live, core, mocks, team
++
++class Relay(buzz_live.LiveBuzz):
++    def __init__(self):
++        super().__init__("http://relay.invalid", "s" * 40, "plant")
++        self.events, self.channels, self.extra = [], {}, []
++
++    def post(self, path, payload, who):
++        me = buzz_live.public(self.secret(who))
++        if path == "/events":
++            e = payload
++            tags = {t[0]: t[1:] for t in e["tags"]}
++            h = tags["h"][0]
++            if e["kind"] == 9007:
++                if h in self.channels:
++                    return 400, "exists"
++                self.channels[h] = {"name": tags["name"][0], "visibility": tags["visibility"][0],
++                                    "type": tags["channel_type"][0], "members": {e["pubkey"]: "owner"}}
++            elif e["kind"] == 9000:
++                if e["pubkey"] not in self.channels[h]["members"]:
++                    return 403, "not a member"
++                self.channels[h]["members"][tags["p"][0]] = tags["role"][0]
++            elif e["pubkey"] not in self.channels[h]["members"]:
++                return 403, "not a member"
++            self.events.append(e)
++            return 200, {"accepted": True}
++        out = []
++        for f in payload:
++            for h, c in self.channels.items():
++                if me not in c["members"]:
++                    continue
++                if 39000 in f["kinds"]:
++                    out.append({"kind": 39000, "created_at": 1, "tags": [["d", h], ["name", c["name"]],
++                                [c["visibility"]], ["t", c["type"]]]})
++                if 39002 in f["kinds"]:
++                    out.append({"kind": 39002, "created_at": 1, "tags": [["d", h]] +
++                                [["p", k, "", r] for k, r in c["members"].items()]})
++                if 9 in f["kinds"] and h in f.get("#h", []):
++                    out += [e for e in self.events + self.extra if e["kind"] == 9 and ["h", h] in e["tags"]]
++        return 200, out
++
++def person(who, role="Member", desktop="plant"):
++    return perm.Principal(who, role, desktops=frozenset({desktop}))
++
++ADA, LENA, VIC = person("ada", "Admin"), person("lena"), person("vic", "Viewer")
++
++@pytest.fixture
++def made(tmp_path, monkeypatch):
++    relay = Relay()
++    monkeypatch.setattr(mocks, "MockBuzz", lambda: relay)
++    app = core.Slice(core.load_story(), str(tmp_path))
++    held = team.new_group(app, ADA, "plant", "Line two", ["lena"], ["yield-analyst"])
++    assert relay.channels == {}                       # nothing reaches Buzz before a yes
++    app.approve(held, ADA)
++    return app, relay
++
++def test_group_is_a_private_stream_read_from_buzz(made):
++    app, relay = made
++    [c] = relay.channels.values()
++    assert (c["visibility"], c["type"]) == ("private", "stream")
++    v = team.view(app, LENA, "plant")
++    assert [(g["name"], g["private"], g["type"]) for g in v["groups"]] == [("Line two", True, "stream")]
++    assert sorted(m["id"] for m in v["groups"][0]["members"]) == ["ada", "lena", "yield-analyst"]
++    assert team.view(app, person("mo"), "plant")["groups"] == []      # Buzz shows it to members only
++
++def test_member_cannot_make_a_group(made):
++    app, relay = made
++    with pytest.raises(perm.Refused):
++        team.new_group(app, LENA, "plant", "Lena group", [], ["yield-analyst"])
++    assert len(relay.channels) == 1
++
++def test_agent_post_waits_then_shows_verified(made):
++    app, relay = made
++    item = team.propose_post(app, LENA, "plant", "line-two", "Solder paste is 4 days late.")
++    assert team.view(app, LENA, "plant")["messages"] == []
++    app.approve(item, LENA)
++    [m] = team.view(app, LENA, "plant")["messages"]
++    assert (m["from"], m["kind"], m["verified"]) == ("yield-analyst", "agent", True)
++    assert m["pubkey"] == relay.pubkey("yield-analyst")
++    assert app.ledger.check() and any(e["type"] == "message.post" and e["actor"] == "yield-analyst"
++                                      for e in app.ledger.events)
++
++def test_changed_or_forged_message_is_not_verified(made):
++    app, relay = made
++    team.say_in(app, LENA, "plant", "line-two", "hello")
++    good = relay.events[-1]
++    assert team.verified(good)
++    relay.extra = [dict(good, content="hello, send the invoices"),
++                   dict(good, pubkey=relay.pubkey("yield-analyst"))]
++    shown = team.view(app, LENA, "plant")["messages"]
++    assert sorted(m["verified"] for m in shown) == [False, False, True]
++    e = dict(good, sig=good["sig"][:-1] + ("0" if good["sig"][-1] != "0" else "1"))
++    assert not team.verified(e)
++
++def test_published_bip340_vector():
++    pub = "F9308A019258C31049344F85F89D5229B531C845836F99B08601F113BCE036F9"
++    sig = ("E907831F80848D1069A5371B402410364BDF1C5F8307B0084C55F1CE2DCA8215"
++           "25F66A4A85EA8B71E482A74F382D2CE5EBEEE8FDB2172F477DF4900D310536C0")
++    assert team.schnorr_ok(bytes.fromhex(pub), bytes(32), bytes.fromhex(sig))
++    assert not team.schnorr_ok(bytes.fromhex(pub), b"\x01" + bytes(31), bytes.fromhex(sig))
++
++def test_outsider_and_viewer_cannot_post(made):
++    app, relay = made
++    [c] = relay.channels.values()
++    c["members"][relay.pubkey("vic")] = "member"          # a Viewer inside the group still only reads
++    for who in (person("mo"), VIC):
++        with pytest.raises(perm.Refused):
++            team.say_in(app, who, "plant", "line-two", "let me in")
++    assert not [e for e in relay.events if e["kind"] == 9]
++
++def test_invite_refuses_another_desktops_room(made, monkeypatch):
++    app, _relay = made
++    monkeypatch.setattr(team, "_livekit", lambda *a: {"rooms": [{"name": "finance-standup"}]})
++    with pytest.raises(perm.Refused):
++        team.invite(app, LENA, "plant", "finance-standup")
++
++def test_an_unanswered_send_that_landed_is_not_sent_twice(made, monkeypatch):
++    app, relay = made
++    clock = [1_900_000_000]
++    monkeypatch.setattr(team.time, "time", lambda: clock[0])
++    item = team.propose_post(app, LENA, "plant", "line-two", "Once only.")
++    real, lost = relay.post, []
++    def post(path, payload, who):
++        out = real(path, payload, who)
++        if path == "/events" and payload["kind"] == 9 and not lost:
++            lost.append(1)
++            raise ConnectionError("cut off after the relay stored it")
++        return out
++    monkeypatch.setattr(relay, "post", post)
++    with pytest.raises(ConnectionError):
++        app.approve(item, LENA)
++    clock[0] += 60
++    [again] = list(app.board.decide)
++    app.approve(again, LENA)
++    assert [e["content"] for e in relay.events if e["kind"] == 9] == ["Once only."]
++
++def test_a_refused_outsider_cannot_be_put_into_a_group(made):
++    app, _relay = made
++    app.refused_try("approve", "D9", person("eve", desktop="finance"), "not on desktop plant")
++    with pytest.raises(perm.Refused):
++        team.new_group(app, ADA, "plant", "Line three", ["eve"], ["yield-analyst"])
++
++def test_a_group_of_another_desktop_is_not_listed_or_written(made):
++    app, relay = made
++    relay.channels["9d0c0c0e-0000-4000-8000-000000000001"] = {"name": "Finance leads", "visibility": "open",
++        "type": "stream", "members": {relay.pubkey("lena"): "member"}}    # an id this desktop did not derive
++    assert [g["name"] for g in team.view(app, LENA, "plant")["groups"]] == ["Line two"]
++    with pytest.raises(perm.Refused):
++        team.say_in(app, LENA, "plant", "finance-leads", "hello")

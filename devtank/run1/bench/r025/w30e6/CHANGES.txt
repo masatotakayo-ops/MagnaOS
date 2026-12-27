@@ -1,0 +1,24 @@
+Base: master E0124 (bench/r024/w55d5/master). master/ is that tree with E0126, E0129, and E0127's lock fix folded in. Copy master/ whole, or take these:
+aurora_slice/first_run.py  added: setup writes model
+aurora_slice/first_run.js  added: wizard, no reads
+aurora_slice/settings_api.py  added: E0129 settings door
+aurora_slice/settings_screen.js  added: live Settings window
+aurora_slice/bridge.js  changed: idle on setup
+aurora_slice/model.py  changed: model.chosen hook
+aurora_slice/workspace.py  changed: locks survive restart
+aurora_slice/restore.py  changed: locks survive restart
+aurora_contracts/settings.py  changed: add sys.model
+deploy/staging/slice_service.py  changed: setup, settings routes
+deploy/staging/keycloak_setup.py  added: Keycloak admin port
+deploy/staging/realm_empty.json  added: empty realm, client
+deploy/staging/model.py  changed: three stand-in names
+deploy/compose.yaml  changed: realm, code, secret
+deploy/up.sh  changed: code, secret, realm
+tests/test_setup.py  added: setup, model setting
+tests/test_settings_api.py  added: settings door tests
+tests/test_locks_restart.py  added: two lock tests
+tests/test_settings.py  changed: ADDED key list
+specs/admin-center/design.md  regenerated: line counts
+specs/model-gate/design.md  regenerated: line counts
+specs/settings/design.md  regenerated: line counts
+specs/setup-wizard/design.md  regenerated: line counts

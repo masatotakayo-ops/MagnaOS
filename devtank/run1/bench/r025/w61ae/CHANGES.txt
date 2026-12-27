@@ -1,0 +1,21 @@
+# Base: bench/r024/w55d5/master (E0124). Folds in E0126 (wizard) and E0129 (Settings). Diff: change.diff
+aurora_slice/first_run.py  added: wizard, one model
+aurora_slice/first_run.js  added: wizard sends answers
+aurora_slice/settings_api.py  added: one settings door
+aurora_slice/settings_screen.js  added: live Settings window
+aurora_slice/model.py  changed: model.chosen hook
+aurora_contracts/settings.py  changed: add sys.model
+deploy/staging/slice_service.py  changed: setup, settings routes
+deploy/staging/model.py  changed: three stand-in names
+deploy/staging/keycloak_setup.py  added: Keycloak admin port
+deploy/staging/realm_empty.json  added: empty realm, client
+deploy/compose.yaml  changed: realm, code, secret
+deploy/up.sh  changed: code, secret, realm
+tests/test_one_model.py  added: one-store law test
+tests/test_setup.py  added: wizard unit tests
+tests/test_settings_api.py  added: door unit tests
+tests/test_settings.py  changed: ADDED list
+specs/admin-center/design.md  regenerated: line counts
+specs/model-gate/design.md  regenerated: line counts
+specs/settings/design.md  regenerated: line counts
+specs/setup-wizard/design.md  regenerated: line counts

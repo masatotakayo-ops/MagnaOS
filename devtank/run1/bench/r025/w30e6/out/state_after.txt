@@ -1,0 +1,8 @@
+keycloak users: 3
+   lena id=1dd21108-bc54-423d-ae7a-98aba6cf738a roles=['Member'] groups=['plant']
+   omar id=4a7a52e6-ea87-45b5-8c54-b3454e0dd793 roles=['Owner'] groups=['finance', 'plant', 'quality']
+   pete id=6485187b-ecd5-4f7e-beb2-9cc76f1f68f3 roles=['Member'] groups=['finance']
+keycloak groups: ['finance', 'plant', 'quality']
+workspace ledger: entries=8 problems=[]
+setup record: {"desktops": {"finance": "Finance", "plant": "Plant", "quality": "Quality"}, "done": true, "model": "stand-in-large", "owner": "4a7a52e6-ea87-45b5-8c54-b3454e0dd793", "people": 3, "started": true, "workspace": "Acme Robotics"}
+setup finished events: 1

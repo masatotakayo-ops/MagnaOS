@@ -1,0 +1,50 @@
+## stack up, empty realm at 167 s
+keycloak users: 0
+keycloak groups: []
+workspace ledger: entries=1 problems=[]
+setup record: {}
+setup finished events: 0
+browser checks failed: 0
+wizard: 17 PASS, 0 FAIL, exit 0
+## wizard and three sign-ins at 210 s
+keycloak users: 3
+   lena id=1dd21108-bc54-423d-ae7a-98aba6cf738a roles=['Member'] groups=['plant']
+   omar id=4a7a52e6-ea87-45b5-8c54-b3454e0dd793 roles=['Owner'] groups=['finance', 'plant', 'quality']
+   pete id=6485187b-ecd5-4f7e-beb2-9cc76f1f68f3 roles=['Member'] groups=['finance']
+keycloak groups: ['finance', 'plant', 'quality']
+workspace ledger: entries=8 problems=[]
+setup record: {"desktops": {"finance": "Finance", "plant": "Plant", "quality": "Quality"}, "done": true, "model": "stand-in-large", "owner": "4a7a52e6-ea87-45b5-8c54-b3454e0dd793", "people": 3, "started": true, "workspace": "Acme Robotics"}
+setup finished events: 1
+## after setup, before change: 12 of 12 desktop effects as set
+## after change, no restart: 12 of 12 desktop effects as set
+browser checks failed: 0
+change: 17 PASS, 0 FAIL, exit 0
+## settings changed at 237 s
+   chain _workspace   setting.changed ['sys.model', 'sys.airgap', 'sys.model', 'aur.worker_answer']
+   chain finance      setting.changed []
+   chain p_85b786cd9c setting.changed []
+   chain plant        setting.changed []
+   chain quality      setting.changed []
+PASS  workspace chain holds setup's choice and each change once, desktop chains none, all verify
+full down: 0 containers left, volumes kept
+## up again at 364 s
+## read: 12 of 12 desktop effects as set
+browser checks failed: 0
+after_up: 7 PASS, 0 FAIL, exit 0
+browser checks failed: 0
+signin_after_up: 13 PASS, 0 FAIL, exit 0
+   chain _workspace   setting.changed ['sys.model', 'sys.airgap', 'sys.model', 'aur.worker_answer']
+   chain finance      setting.changed []
+   chain p_85b786cd9c setting.changed []
+   chain plant        setting.changed []
+   chain quality      setting.changed []
+PASS  workspace chain holds setup's choice and each change once, desktop chains none, all verify
+PASS  health: every ledger verifies
+## clean run done, exit 0 at 407 s
+plant every_desktop_shown: RED
+FAIL  lena sees only their desktops in the switcher  (["Finance","Plant","Quality","Personal"])
+plant holder_per_desktop: RED
+FAIL  read: plant does 1 of 3  ({"sys.airgap":"false","sys.model":"stand-in-b","aur.worker_answer":"in-scope"})
+live plants red: 2 of 2
+## end at 470 s
+left: 0 containers, 0 volumes

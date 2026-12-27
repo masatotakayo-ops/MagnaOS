@@ -1,0 +1,8 @@
+signature always believed        RED  (1 failed, 9 passed in 5.08s)
+id not checked against bytes     RED  (1 failed, 9 passed in 5.43s)
+no membership refusal (both)     RED  (2 failed, 8 passed in 5.62s)
+agent posts without a yes        RED  (2 failed, 8 passed in 4.86s)
+no look before resending         RED  (1 failed, 9 passed in 5.37s)
+any person may be added          RED  (1 failed, 9 passed in 5.08s)
+another desktop's room           RED  (1 failed, 9 passed in 5.18s)
+any group visible to anyone      RED  (1 failed, 9 passed in 5.78s)

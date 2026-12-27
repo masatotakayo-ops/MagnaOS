@@ -1,0 +1,6 @@
+unbroken: 30 passed in 1.24s
+plant wizard model not written as the setting: RED
+plant setting read once, not at use: RED
+plant admin lock restored under the wrong key: RED
+plant setup runs without the code: RED
+plants red: 4 of 4

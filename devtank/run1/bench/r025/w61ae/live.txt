@@ -1,0 +1,66 @@
+## wizard from an empty realm (at 102 s)
+PASS  empty server: an unsigned browser lands on setup  (http://127.0.0.1:18765/setup)
+PASS  wrong code: the wizard shows the rule  (setup refused: the setup code is wrong)
+PASS  Finish creates the workspace and shows the sign-in page
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 0
+## Settings change by the owner (at 137 s)
+PASS  Settings shows the model the wizard chose  (stand-in-b)
+PASS  changed on the served screen: sys.airgap  ({"changed":true,"value":true})
+PASS  changed on the served screen: sys.model  ({"changed":true,"value":"stand-in-c"})
+PASS  changed on the served screen: aur.worker_answer  ({"changed":true,"value":"refuse-only"})
+PASS  Settings screen keeps the brand fonts and has no em dash  ({"bad":[],"dash":false})
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 0
+## effects after the change, no restart (at 151 s)
+PASS  omar switcher shows only their desktops  (["Finance","Plant","Quality","Personal"])
+PASS  omar /desktops gives the same  (["finance","plant","quality","personal"])
+PASS  omar on finance does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  omar on plant does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  omar on personal does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  lena switcher shows only their desktops  (["Plant","Personal"])
+PASS  lena /desktops gives the same  (["plant","personal"])
+PASS  lena on plant does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  lena on personal does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  lena is refused on finance  ([403,"no such desktop"])
+PASS  lena cannot change a workspace setting  ([409,{"error":"only an admin changes this"}])
+PASS  setup cannot run twice  ([409,{"error":"setup refused: this workspace is already set up"}])
+desktop effects as set: 20 of 20
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 0
+## live plant: model questions use the wizard's own copy (at 185 s)
+1
+plant RED
+FAIL  omar on finance does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+FAIL  omar on plant does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+FAIL  omar on personal does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+FAIL  lena on plant does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+FAIL  lena on personal does 3 of 4  ({"airgap":true,"direct":"stand-in-b","directAsked":"stand-in-b","job":"stand-in-c","worker":"refuse-only"})
+desktop effects as set: 15 of 20
+browser checks failed: 5
+## full down, volumes kept (at 254 s)
+containers after down: 0
+## effects after down and up (at 479 s)
+PASS  omar switcher shows only their desktops  (["Finance","Plant","Quality","Personal"])
+PASS  omar /desktops gives the same  (["finance","plant","quality","personal"])
+PASS  omar on finance does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  omar on plant does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  omar on personal does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  lena switcher shows only their desktops  (["Plant","Personal"])
+PASS  lena /desktops gives the same  (["plant","personal"])
+PASS  lena on plant does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  lena on personal does 4 of 4  ({"airgap":true,"direct":"stand-in-c","directAsked":"stand-in-c","job":"stand-in-c","worker":"refuse-only"})
+PASS  lena is refused on finance  ([403,"no such desktop"])
+PASS  lena cannot change a workspace setting  ([409,{"error":"only an admin changes this"}])
+PASS  setup cannot run twice  ([409,{"error":"setup refused: this workspace is already set up"}])
+desktop effects as set: 20 of 20
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 0
+PASS  health: every ledger verifies
+## done (at 544 s)
+RESULT exit 0
+left: 0 containers, 0 volumes

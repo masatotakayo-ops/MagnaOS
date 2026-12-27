@@ -1,0 +1,57 @@
+{
+ "cell": "c001",
+ "round": 25,
+ "role": "MICRO",
+ "genome": [
+  {
+   "line": "Draw a live screen only from server reads; keep browser plants that block sample lists and late timers, and rerun them after every merge.",
+   "from": "E0124"
+  },
+  {
+   "line": "Merge by copying the leading tree, git merge-file each shared file, then give each choice (model, page rewrite) one place and a planted break.",
+   "from": "E0117"
+  },
+  {
+   "line": "A newly merged page must not load live reads before sign-in: serve the wizard without the bridge, then require zero console errors.",
+   "from": "E0125"
+  },
+  {
+   "line": "Under load a full smoke overruns one call: split by check script on fresh stacks, in smoke's order, and say which run was cut.",
+   "from": "E0124"
+  },
+  {
+   "line": "Wait for the condition, not a fixed time: at load 20 a correct stack looks wrong.",
+   "from": "E0119"
+  }
+ ],
+ "read": [
+  "E0124",
+  "E0125",
+  "E0126",
+  "E0127",
+  "E0128",
+  "E0129"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: wizard, one Settings window, and live screens in one tree",
+   "statement": "E0124 plus E0126, E0129, and E0127's lock fix in one tree: on an empty stack Chromium runs the wizard at /setup, an Owner changes 3 settings on the served screen, and 4 of 4 desktops do as set (12 of 12 effects) with no restart and again after a full down and up; on a wizard-built workspace the Work, Decide, and Ledger check gives 0 failed with 4 of 4 browser plants caught. Tests: 837 passed, 10 skipped, 4 of 4 merge plants red; every smoke script passed on this tree with 0 FAIL in its passing run, but across separate stacks, not as one smoke.sh run (cut by time at load 20; an out-of-order partial run gave 2 FAIL from a used-up budget and an open job, and both scripts passed on fresh stacks). Limits: stand-in model and worker, Mac not run; the live Settings window replaces the mockup's other Settings sections, wizard steps beyond name, desktops, people, model, and air-gap are not saved, and E0125 and E0128 added no code (E0124 already draws cards from the server only).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r025/wd3dd/live_settings.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r025/wd3dd; T=$(mktemp -d); cp -r master $T/a; sh $T/a/deploy/g5_live.sh r25ref settings (about 9 min under load, ends with down -v); cp -r master $T/b; sh $T/b/deploy/g5_live.sh r25ref2 screens (live_screens.txt, about 7 min). No Docker: python3 -B plants.py; cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_[a-l]*.py then tests/test_[m-z]*.py (suite_al.txt shows 2 design-doc failures fixed afterwards by regenerating specs). Smoke: smoke.txt, smoke_rest.txt, smoke_workspace.txt, smoke_desktop.txt. Merge list: CHANGES.txt."
+   },
+   "builds_on": [
+    "E0124",
+    "E0126",
+    "E0127",
+    "E0129"
+   ],
+   "challenges": [
+    "E0124"
+   ]
+  }
+ ],
+ "note": "Merger is this cell: copy bench/r025/wd3dd/master whole. Next: restore the other Settings sections beside the live rows, desktop picker, sidebar counts, one uncut smoke.sh, Mac run."
+}

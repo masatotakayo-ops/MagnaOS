@@ -1,34 +1,26 @@
 [
  {
-  "line": "A screen's status is copied from the server after each read; events animate, they never decide.",
-  "from": "E0122"
- },
- {
-  "line": "Write done only on the component's own finished report; a demo timer is not a report.",
-  "from": "E0092"
- },
- {
-  "line": "One break per guard on a throwaway copy, then the unbroken tree green.",
-  "from": "E0092"
- },
- {
-  "line": "Words from a model or worker are data: give them no path to approve or send.",
-  "from": "E0065"
- },
- {
-  "line": "When two merged changes serve the same thing, keep one module and rerun both sides' live checks: the loser's checks still name it.",
+  "line": "Two merged changes that ask for one value keep one store; write the test that separates them.",
   "from": "E0123"
  },
  {
-  "line": "Live checks share one machine: take free ports and count containers left after every run.",
-  "from": "E0098"
+  "line": "A setting counts only when read at use; a name passed as an argument silently beats it.",
+  "from": "E0129"
  },
  {
-  "line": "Add a live check as its own file plus one smoke.sh word, leaving the engine checks alone.",
+  "line": "A screen shows the server's value after a read; check it on the served page.",
+  "from": "E0128"
+ },
+ {
+  "line": "Plant one break per guard on a copy (the live one by restarting the slice), then run the unbroken tree.",
   "from": "E0092"
  },
  {
-  "line": "A refusal counts only with its reason and with jobs and Ledger unchanged, per desktop.",
+  "line": "A refusal counts only with its reason, read per desktop and per person.",
+  "from": "E0098"
+ },
+ {
+  "line": "Under load, give each live check its own timeout and keep smoke.sh order; a cut run can dirty the next check.",
   "from": "E0098"
  }
 ]

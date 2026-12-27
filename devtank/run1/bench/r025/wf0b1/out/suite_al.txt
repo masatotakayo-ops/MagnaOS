@@ -1,0 +1,42 @@
+........................................................................ [ 18%]
+........................................................................ [ 36%]
+............................................F..F.....ssssssssss......... [ 54%]
+........................................................................ [ 72%]
+........................................................................ [ 91%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+__________________ test_every_named_part_has_a_checked_design __________________
+
+    def test_every_named_part_has_a_checked_design():
+>       assert problems() == []
+E       AssertionError: assert ['ask: cost c...has 125', ...] == []
+E         
+E         Left contains 7 more items, first extra item: 'ask: cost counts 879 lines in aurora_slice/core.py, file has 882'
+E         Use -v to get more diff
+
+tests/test_designs.py:181: AssertionError
+__________________ test_the_generator_reproduces_the_designs ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9082/test_the_generator_reproduces_0')
+
+    def test_the_generator_reproduces_the_designs(tmp_path):
+        r = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", "make_designs.py"), str(tmp_path)], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        for slug in required(arch())[0]:
+>           assert (tmp_path / slug / "design.md").read_text() == doc(slug), slug
+E           AssertionError: budgets
+E           assert '# Implementa...s stand-in.\n' == '# Implementa...s stand-in.\n'
+E             
+E             Skipping 3486 identical leading characters in diff, use -v to show
+E             Skipping 891 identical trailing characters in diff, use -v to show
+E             - core.py` 879 lines.
+E             ?           ^^
+E             + core.py` 882 lines.
+E             ?           ^^
+E               -
+
+tests/test_designs.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_designs.py::test_every_named_part_has_a_checked_design - As...
+FAILED tests/test_designs.py::test_the_generator_reproduces_the_designs - Ass...
+2 failed, 383 passed, 10 skipped in 421.71s (0:07:01)

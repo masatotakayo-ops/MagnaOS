@@ -1,0 +1,9 @@
+PASS  the Settings screen shows the 3 values  ({"sys.airgap":"true","sys.model":"stand-in-b","aur.worker_answer":"refuse-only"})
+FAIL  read: plant does 1 of 3  ({"sys.airgap":"false","sys.model":"stand-in-b","aur.worker_answer":"in-scope"})
+FAIL  read: finance does 1 of 3  ({"sys.airgap":"false","sys.model":"stand-in-b","aur.worker_answer":"in-scope"})
+FAIL  read: personal does 1 of 3  ({"sys.airgap":"false","sys.model":"stand-in-b","aur.worker_answer":"in-scope"})
+FAIL  read: quality does 1 of 3  ({"sys.airgap":"false","sys.model":"stand-in-b","aur.worker_answer":"in-scope"})
+## read: 4 of 12 desktop effects as set
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 4

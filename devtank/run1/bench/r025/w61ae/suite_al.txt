@@ -1,0 +1,15 @@
+E           assert '# Implementa...s stand-in.\n' == '# Implementa...s stand-in.\n'
+E             
+E             Skipping 2423 identical leading characters in diff, use -v to show
+E             Skipping 622 identical trailing characters in diff, use -v to show
+E             - ings.py` 209 lines.
+E             ?           ^^
+E             + ings.py` 212 lines.
+E             ?           ^^
+E               -
+
+tests/test_designs.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_designs.py::test_every_named_part_has_a_checked_design - As...
+FAILED tests/test_designs.py::test_the_generator_reproduces_the_designs - Ass...
+2 failed, 383 passed, 10 skipped in 363.73s (0:06:03)

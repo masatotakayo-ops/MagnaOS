@@ -1,0 +1,9 @@
+PLANT layout -> 5 red, exit 1
+FAIL  phone ask: nothing overflows  (words wider than box span.au-crumb "الآن" | line sticks out "الآن" by 11)
+FAIL  phone work: nothing overflows  (words wider than box span.au-crumb "الآن" | line sticks out "الآن" by 11)
+FAIL  phone decide: nothing overflows  (words wider than box span.au-crumb "الآن" | line sticks out "الآن" by 11)
+FAIL  phone decide as mo: nothing overflows  (words wider than box span.au-crumb "الآن" | line sticks out "الآن" by 11)
+FAIL  phone decide as vic: nothing overflows  (words wider than box span.au-crumb "الآن" | line sticks out "الآن" by 11)
+PLANT wrap -> 2 red, exit 1
+FAIL  phone decide as mo: nothing overflows  (line sticks out "Chase the delayed shipment in " by 11)
+FAIL  phone decide as vic: nothing overflows  (line sticks out "Chase the delayed shipment in " by 11)

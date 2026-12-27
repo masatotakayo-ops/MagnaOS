@@ -1,0 +1,1164 @@
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_contracts/settings.py master/aurora_contracts/settings.py
+--- ../../r024/w55d5/master/aurora_contracts/settings.py	2026-12-27 03:17:48.966952283 +0000
++++ master/aurora_contracts/settings.py	2026-12-27 05:32:57.359848069 +0000
+@@ -12,7 +12,10 @@
+ ADDED = {"aur.worker_answer": {
+     "key": "aur.worker_answer", "label": "Answering a worker's own request", "scope": "workspace",
+     "adminOnly": True, "default": "in-scope", "lock": None, "type": "str", "owner": "AURORA", "held": "A",
+-    "options": ["approvable", "refuse-only", "in-scope"]}}
++    "options": ["approvable", "refuse-only", "in-scope"]},
++    "sys.model": {
++    "key": "sys.model", "label": "Model", "scope": "workspace", "adminOnly": True, "default": "",
++    "lock": None, "type": "str", "owner": "AURORA", "held": "A"}}
+ CATALOG.update(ADDED)
+ 
+ SCOPES = ("device", "me", "desktop", "workspace")
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_slice/brand.py master/aurora_slice/brand.py
+--- ../../r024/w55d5/master/aurora_slice/brand.py	2026-12-27 03:18:48.992455912 +0000
++++ master/aurora_slice/brand.py	2026-12-27 06:27:02.633800526 +0000
+@@ -32,6 +32,7 @@
+                           ("inter-cyrillic.woff2", CYR), ("inter-cyrillic-ext.woff2", CYREXT))]
+     faces.append(_face("DM Mono", 400, "DMMono-Regular.ttf", ""))
+     return ("<style id=\"aurora-brand\">" + "".join(faces) +
++            ":where(input,button,select,textarea){font-family:Inter,sans-serif}"
+             "body,input,button,select,textarea{font-weight:500}"
+             "b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:600!important}</style>"
+             "<link rel=\"icon\" href=\"data:,\">").encode()
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_slice/first_run.js master/aurora_slice/first_run.js
+--- ../../r024/w55d5/master/aurora_slice/first_run.js	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/first_run.js	2026-12-27 05:30:57.143156041 +0000
+@@ -0,0 +1,50 @@
++/* Served at /setup only. The mockup's wizard keeps its screens; this adds the fields the server needs
++   and sends the answers to POST /setup. Nothing is created until the server says so. */
++(function(){
++ const F={model:'',code:'',user:'',pass:'',people:[{name:'',username:'',email:'',password:'',role:'Member',desktop:''}],why:'',models:[]};
++ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++ const desks=()=>{ const Z=WIZ.state; return (Z.desks||(Z.path==='me'?['Personal','Work']:Z.tpl==='office'?['Work','Finance','Personal']:['Plant','Finance','Personal'])).filter(d=>d.trim().toLowerCase()!=='personal'); };
++ const field=(k,lab,type,v)=>`<label class="wz2-f"><span class="lbl">${lab}</span><input class="fi" type="${type||'text'}" data-srv="${k}" value="${E(v)}" autocomplete="off" aria-label="${lab}"></label>`;
++ const pick=(k,lab,opts,v)=>`<label class="wz2-f"><span class="lbl">${lab}</span><select class="fi" data-srv="${k}" aria-label="${lab}">${opts.map(o=>`<option value="${E(o)}"${o===v?' selected':''}>${E(o)}</option>`).join('')}</select></label>`;
++ function panel(step){
++  if(step==='models') return `<div class="sy-sech"><b>Model this workspace asks</b></div>${pick('model','Model on this server',F.models,F.model)}`;
++  const d=desks();
++  return `<div class="sy-sech"><b>Create on your server</b><span class="sy-dim">Sign-in accounts for the owner and your people</span></div>
++   ${field('code','Setup code from the server','password',F.code)}${field('user','Owner user name','text',F.user)}${field('pass','Owner password, 12 characters or more','password',F.pass)}
++   ${F.people.map((p,i)=>`<div class="wz2-g2" data-srvrow="${i}">${field(i+'.name','Person name','text',p.name)}${field(i+'.username','Person user name','text',p.username)}${field(i+'.email','Person email','email',p.email)}${field(i+'.password','Person password','password',p.password)}${pick(i+'.role','Role',['Member','Admin','Viewer'],p.role)}${pick(i+'.desktop','Desktop',d,p.desktop||d[0])}</div>`).join('')}
++   <button type="button" class="btn o sm" data-srvadd>Add a person</button>
++   <p role="alert" data-srvwhy style="color:#ff9a9a">${E(F.why)}</p>`;
++ }
++ function draw(){
++  const s=document.querySelector('.wz2-step'); if(!s) return; const step=s.dataset.step;
++  if((step!=='models'&&step!=='review')||s.querySelector('[data-srvbox]')) return;
++  s.insertAdjacentHTML('beforeend',`<div data-srvbox>${panel(step)}</div>`);
++ }
++ const redraw=()=>{ const b=document.querySelector('[data-srvbox]'); if(b) b.remove(); draw(); };
++ function keep(e){ const k=e.target.dataset&&e.target.dataset.srv; if(!k) return; const m=k.match(/^(\d+)\.(\w+)$/); if(m) F.people[+m[1]][m[2]]=e.target.value; else F[k]=e.target.value; }
++ document.addEventListener('input',keep); document.addEventListener('change',keep);
++ async function send(){
++  const Z=WIZ.state, d=desks();
++  const body={code:F.code,workspace:Z.name,desktops:d,model:F.model,airgap:Z.net==='airgap',
++   owner:{name:Z.owner.name,email:Z.owner.email,username:F.user,password:F.pass},
++   people:F.people.filter(p=>p.username||p.name||p.email).map(p=>({name:p.name,username:p.username,email:p.email,password:p.password,role:p.role,desktops:[p.desktop||d[0]]}))};
++  F.why='Creating the workspace'; redraw();
++  const r=await fetch('/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
++  if(r.ok){ localStorage.removeItem('aurora.setup.v2'); location.replace('/'); return; }
++  F.why=(await r.json()).error; redraw();
++ }
++ /* capture phase: the mockup's own Finish only changes the page, so it is stopped here */
++ document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-wz2="finish"],[data-srvadd]'); if(!t) return;
++  e.preventDefault(); e.stopImmediatePropagation();
++  if(t.hasAttribute('data-srvadd')){ F.people.push({name:'',username:'',email:'',password:'',role:'Member',desktop:''}); redraw(); } else send(); },true);
++ async function start(){
++  if(!window.WIZ){ setTimeout(start,100); return; }
++  /* nobody works here yet: the mockup's sample windows must not open over the wizard */
++  document.head.insertAdjacentHTML('beforeend','<style>section.win:not([data-id="setup"]){display:none!important}</style>');
++  const o=await (await fetch('/setup/options')).json(); F.models=o.models; F.model=o.models[0]||'';
++  const en=document.getElementById('enter'); if(en&&en.offsetParent!==null) en.click();
++  setTimeout(()=>{ WIZ.reset(); WIZ.state.owner.name=''; WIZ.open();
++   new MutationObserver(draw).observe(document.body,{childList:true,subtree:true}); draw(); window.__setupReady=true; },900);
++ }
++ start();
++})();
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_slice/first_run.py master/aurora_slice/first_run.py
+--- ../../r024/w55d5/master/aurora_slice/first_run.py	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/first_run.py	2026-12-27 05:33:07.699482434 +0000
+@@ -0,0 +1,175 @@
++"""First-run setup: on an empty realm, one person with the setup code creates the workspace, the first
++Owner and the other people in Keycloak, the desktops (realm groups), and the model setting. After that
++it is closed. The record lives in the workspace Ledger, so it survives a restart.
++
++kc is the Keycloak port: has_users(), add_group(name), add_user(person) -> id, delete_user(id).
++models() is what the model service offers right now."""
++import hmac, json, re, threading
++from aurora_contracts import permissions as perm
++from . import desktops
++from .ledger import replay
++from .restore import table
++
++ROLES = ("Admin", "Member", "Viewer")          # one Owner: the person who sets up. A Guest needs an end date.
++USER = re.compile(r"[a-z0-9][a-z0-9._-]{1,39}")
++MAIL = re.compile(r"[^@\s]{1,60}@[^@\s]{1,60}\.[^@\s]{2,24}")
++MIN_PASSWORD = 12
++
++def no(why):
++    return perm.Refused("setup refused: " + why)
++
++def _text(v, what, longest=40):
++    v = " ".join(v.split()) if isinstance(v, str) else ""
++    if not v or len(v) > longest or any(c in v for c in "<>\\") or not v.isprintable():
++        raise no("%s needs 1 to %d characters, without < > or backslash" % (what, longest))
++    return v
++
++def desktop_key(name):
++    """'Line 4' -> 'line_4'. None for Personal: everyone has that one already."""
++    key = "_".join(_text(name, "a desktop name", 24).lower().split())
++    if key == desktops.MINE:
++        return None
++    if not desktops.GROUP.fullmatch(key) or desktops.reserved(key):
++        raise no("desktop name %r: use letters a to z, digits, and spaces, not starting with p_" % name)
++    return key
++
++def check(a, offered):
++    """The whole request is checked before anything is created."""
++    if not isinstance(a, dict):
++        raise no("the request is not a setup")
++    name = _text(a.get("workspace"), "the workspace name")
++    named = {}
++    for n in a.get("desktops") or []:
++        key = desktop_key(n)
++        if key is None:
++            continue
++        if key in named:
++            raise no("two desktops are both called %s" % key)
++        named[key] = _text(n, "a desktop name", 24)
++    if len(named) < 2:
++        raise no("a workspace needs at least two shared desktops besides Personal")
++    model = a.get("model")
++    if model not in offered:
++        raise no("the model must be one the model service offers: %s" % ", ".join(offered))
++    people, users, mails = [], set(), set()
++    rows = [dict(a.get("owner") or {}, role="Owner", desktops=list(named.values()))] + list(a.get("people") or [])
++    for i, r in enumerate(rows):
++        user = str(r.get("username", "")).strip().lower()
++        mail = str(r.get("email", "")).strip().lower()
++        if not USER.fullmatch(user) or user.startswith("service-account"):
++            raise no("user name %r: 2 to 40 of a to z, digits, dot, dash, underscore" % user)
++        if not MAIL.fullmatch(mail):
++            raise no("%s needs an email address" % user)
++        if user in users or mail in mails:
++            raise no("%s is listed twice" % user)
++        users.add(user), mails.add(mail)
++        password = r.get("password")
++        if not isinstance(password, str) or len(password) < MIN_PASSWORD:
++            raise no("the password for %s needs at least %d characters" % (user, MIN_PASSWORD))
++        role = r.get("role", "Member")
++        if i and role not in ROLES:
++            raise no("%s can be Admin, Member, or Viewer: there is one Owner" % user)
++        groups = [k for k in (desktop_key(n) for n in r.get("desktops") or []) if k]
++        unknown = [k for k in groups if k not in named]
++        if unknown:
++            raise no("%s is put on a desktop that does not exist: %s" % (user, unknown[0]))
++        people.append({"username": user, "email": mail, "password": password, "role": role,
++                       "name": _text(r.get("name"), "the name of " + user), "desktops": sorted(set(groups))})
++    return {"workspace": name, "desktops": named, "model": model, "airgap": a.get("airgap") is True,
++            "people": people}
++
++class FirstRun:
++    def __init__(self, top, kc, code, models):
++        self.top, self.kc, self.code, self.models = top, kc, code or "", models
++        state = json.loads(json.dumps(replay(top.ledger.events)))
++        self.record = dict(table(state, "setup.record"))
++        top.ledger.watched["setup"] = lambda: {"setup.record[%s]" % k: v for k, v in self.record.items()}
++        self.lock = threading.Lock()
++
++    @property
++    def done(self):
++        return bool(self.record.get("done"))
++
++    def closed(self):
++        """Why setup cannot run, or None."""
++        if self.done:
++            return "this workspace is already set up"
++        if not self.code:
++            return "no setup code is configured on this server"
++        if not self.record.get("started") and self.kc.has_users():
++            return "the realm already has people, so this server is not empty"
++
++    def run(self, a):
++        with self.lock:
++            given = a.get("code") if isinstance(a, dict) else None
++            if not self.code or not isinstance(given, str) or not hmac.compare_digest(given.encode(), self.code.encode()):
++                raise no("the setup code is wrong")
++            why = self.closed()
++            if why:
++                raise no(why)
++            plan = check(a, self.models())
++            self._note(started=True)
++            made = []
++            try:
++                for key in plan["desktops"]:
++                    self.kc.add_group(key)
++                for person in plan["people"]:
++                    made.append(self.kc.add_user(person))
++            except Exception:
++                for uid in made:                # half a workspace is worse than none
++                    self.kc.delete_user(uid)
++                raise
++            owner = perm.Principal(made[0], "Owner")
++            if plan["airgap"]:
++                self.top.settings.set("sys.airgap", owner, True, src="settings")
++            # the wizard's choice is the same setting Settings changes, read at each question
++            self.top.settings.set("sys.model", owner, plan["model"], src="settings")
++            self._note(done=True, workspace=plan["workspace"], model=plan["model"], owner=made[0],
++                       desktops=plan["desktops"], people=len(made))
++            with self.top.ledger.lock:
++                self.top.ledger.emit("admin.action", owner.id, "workspace",
++                                     data={"cat": "setup", "act": "finished", "obj": plan["workspace"]})
++            return {"workspace": plan["workspace"], "desktops": sorted(plan["desktops"]), "people": len(made)}
++
++    def _note(self, **values):
++        with self.top.ledger.lock:
++            self.record.update(values)
++            self.top.ledger.commit("aurora", "setup")
++
++# ---- the served pages
++SPACES = re.compile(rb"const SPACES=\[\{n:'Plant'.*?\}\];")
++LOOKS = (("#34E3C2", "#1E7BE8", "plant"), ("#7C6CF2", "#3AA0FF", "finance"), ("#62B4FF", "#34E3C2", "space"),
++         ("#B57CF2", "#F25F8C", "space"))
++
++def _js(v):
++    return json.dumps(v).replace("<", "\\u003c").encode()
++
++def _before_end(html, extra):
++    head, mark, tail = html.rpartition(b"</body>")
++    return head + extra + mark + tail if mark else html + extra
++
++def home(html, run, mine):
++    """The signed-in page of a set-up workspace: its name, and only the desktops this person is on."""
++    if not run.done:
++        return html
++    named = run.record["desktops"]
++    spaces = []
++    for i, key in enumerate(mine):
++        g1, g2, glyph = LOOKS[i % len(LOOKS)]
++        if key == desktops.MINE:
++            spaces.append({"n": "Personal", "d": "Your own notes and tasks", "g": ["#FFB36B", "#F25F8C"], "gl": "personal", "st": [0, 0]})
++        else:
++            label = named.get(key, key.replace("_", " ").capitalize())
++            spaces.append({"n": label, "d": "Shared desktop", "g": [g1, g2], "gl": glyph, "st": [0, 0]})
++    html, n = SPACES.subn(lambda _m: b"const SPACES=" + _js(spaces) + b";", html)
++    if n != 1:
++        raise RuntimeError("the mockup's desktop list to replace was not found")
++    name = (b"<script>(function t(){if(window.COMPANY)COMPANY.set(" + _js(run.record["workspace"]) +
++            b",'setup');else setTimeout(t,100)})()</script>"
++            # the mockup's "New desktop" card adds one in this page only, so it is not offered
++            b"<style>.wk-new{display:none!important}</style>")
++    return _before_end(html, name)
++
++def wizard(html, script):
++    """The mockup's own wizard, with the script that sends its answers to POST /setup."""
++    return _before_end(html, b"<script>" + script + b"</script>")
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_slice/model.py master/aurora_slice/model.py
+--- ../../r024/w55d5/master/aurora_slice/model.py	2026-12-27 03:17:48.988299083 +0000
++++ master/aurora_slice/model.py	2026-12-27 05:32:57.361644725 +0000
+@@ -4,10 +4,14 @@
+ import json, os, urllib.request
+ from aurora_contracts import permissions as perm
+ 
++def chosen():
++    """The workspace's model choice, empty for the deployment default. The service points this at the holder."""
++    return ""
++
+ class Model:
+     def __init__(self, url=None, name=None, cloud=False, airgapped=lambda: False, ledger=None):
+         self.url = (url or os.environ.get("AURORA_MODEL_URL", "")).rstrip("/")
+-        self.name = name or os.environ.get("AURORA_MODEL") or "stand-in"
++        self.name = name or chosen() or os.environ.get("AURORA_MODEL") or "stand-in"
+         self.cloud, self.airgapped, self.ledger = cloud, airgapped, ledger
+ 
+     def generate(self, p, desktop, prompt, data_class="internal"):
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_slice/restore.py master/aurora_slice/restore.py
+--- ../../r024/w55d5/master/aurora_slice/restore.py	2026-12-27 03:17:48.971434391 +0000
++++ master/aurora_slice/restore.py	2026-12-27 05:32:12.522662552 +0000
+@@ -29,7 +29,7 @@
+     s.gate._n = itertools.count(max(used, default=0) + 1)
+     if not s.shared_settings:            # a shared holder restores itself; an old copy here must not win
+         s.settings.values.update({tuple(k.split("|")): v for k, v in table(state, "settings.values").items()})
+-        s.settings.locks.update({tuple(k.split("|")): v for k, v in table(state, "settings.locks").items()})
++        s.settings.locks.update(table(state, "settings.locks"))
+         s.settings.history[:] = state.get("settings.history", [])
+     s.words.done.update(table(state, "ask.done"))
+     s.board.decide.update(state.get("board.decide", {}))     # the board is recorded whole
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_slice/settings_api.py master/aurora_slice/settings_api.py
+--- ../../r024/w55d5/master/aurora_slice/settings_api.py	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/settings_api.py	2026-12-27 05:32:57.353360589 +0000
+@@ -0,0 +1,70 @@
++"""The one door for Settings. A row is offered for change only when code reads it where it acts (LIVE),
++and every reader asks the one holder at the moment of use, so a change needs no restart. Every other
++setting is counted as not connected and is refused here: a saved value nothing reads is a false switch."""
++import json, os, urllib.request
++from aurora_contracts import permissions as perm, settings
++
++AIR, MODEL, WORKER, WARN = "sys.airgap", "sys.model", "aur.worker_answer", "aur.warn"
++# key -> (label on screen, where it is read)
++LIVE = {AIR: ("Air-gapped mode", "core.Slice.airgapped"),
++        MODEL: ("Model", "model.Model, through model.chosen"),
++        WORKER: ("Answering a worker's own request", "core.Slice.answer_mode"),
++        WARN: ("My budget warning, percent", "core.Slice.ask")}
++
++def stored(holder, key):
++    """What the holder has for a workspace setting now. No caller keeps a copy."""
++    lock = holder.locks.get(key)
++    return lock["value"] if lock else holder.values.get((key, "workspace"), settings.CATALOG[key]["default"])
++
++def models():
++    """The names the model service offers now."""
++    url = os.environ.get("AURORA_MODEL_URL", "").rstrip("/")
++    if not url:
++        raise OSError("no model address is set")
++    with urllib.request.urlopen(url + "/api/tags", timeout=20) as r:
++        return [m["name"] for m in json.load(r)["models"]]
++
++def view(holder, p, offered=models):
++    try:
++        names, reachable = offered(), True
++    except OSError:
++        names, reachable = [], False
++    rows = []
++    for key, (label, _reader) in LIVE.items():
++        s = settings.CATALOG[key]
++        value = holder.get(key, p)
++        may = p.kind == "person" and (s["scope"] in settings.PERSONAL or p.role in settings.BOSSES)
++        row = {"key": key, "label": label, "type": s["type"], "value": value, "scope": s["scope"],
++               "may_change": may and key not in holder.locks}
++        if key == MODEL:
++            row["options"] = [""] + sorted(set(names) | ({value} - {""}))
++            row["default_name"] = os.environ.get("AURORA_MODEL") or "stand-in"
++            row["reachable"] = reachable
++        elif "options" in s:
++            row["options"] = s["options"]
++        if "min" in s:
++            row["min"], row["max"] = s["min"], s["max"]
++        rows.append(row)
++    return {"rows": rows, "not_connected": len(settings.CATALOG) - len(LIVE)}
++
++def change(holder, p, key, value, offered=models):
++    """One change, one setting.changed entry. Asking for the value already in force writes nothing."""
++    if key not in LIVE:
++        raise perm.Refused("that setting is not connected yet")
++    with holder.ledger.lock:          # compare and write as one step
++        holder.admit(key, p, value)
++        if key == MODEL and value and value not in offered():
++            raise perm.Refused("the model service does not offer that model")
++        if holder.get(key, p) == value:
++            return {"changed": False, "value": value}
++        holder.set(key, p, value)
++    return {"changed": True, "value": value}
++
++def page(html):
++    """The served page with the Settings window fed by this API instead of the mockup's sample rows."""
++    with open(os.path.join(os.path.dirname(__file__), "settings_screen.js"), "rb") as f:
++        script = f.read()
++    head, mark, tail = html.rpartition(b"\n}\n\n</script>")
++    if not mark:
++        raise RuntimeError("the page's closing block was not found")
++    return head + b"\n" + script + mark + tail
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_slice/settings_screen.js master/aurora_slice/settings_screen.js
+--- ../../r024/w55d5/master/aurora_slice/settings_screen.js	1970-01-01 00:00:00.000000000 +0000
++++ master/aurora_slice/settings_screen.js	2026-12-27 05:32:57.356690718 +0000
+@@ -0,0 +1,28 @@
++/* Settings window: every row comes from GET /settings and every change goes to POST /settings.
++   It replaces the mockup's sample rows. Appended after bridge.js, inside the page's own block. */
++(function(){
++ const MONO="font-family:'DM Mono',monospace;font-weight:500";
++ let note='';
++ const box=()=>document.querySelector('[data-aset]');
++ const shown=(r,o)=>r.type==='bool'?(o?'On':'Off'):r.key==='sys.model'&&!o?'Server default ('+r.default_name+')':String(o);
++ function control(r){
++  const off=r.may_change?'':' disabled';
++  const opts=r.type==='bool'?[false,true]:r.options;
++  if(!opts) return `<input type="number" data-aset-key="${r.key}" data-type="${r.type}" value="${esc(String(r.value))}" style="${MONO}"${off}>`;
++  return `<select data-aset-key="${r.key}" data-type="${r.type}" style="${MONO}"${off}>${opts.map(o=>`<option value="${esc(String(o))}"${o===r.value?' selected':''}>${esc(shown(r,o))}</option>`).join('')}</select>`; }
++ async function draw(force){
++  const el=box(); if(!el||(!force&&el.contains(document.activeElement))) return;
++  const res=await fetch('/settings'); const v=await res.json(), now=box(); if(!now) return;
++  if(!res.ok){ now.textContent=v.error; return; }
++  now.innerHTML=`<h3 style="font-weight:600">Workspace settings</h3>`+
++   v.rows.map(r=>`<div class="card" data-aset-row="${r.key}" style="display:flex;justify-content:space-between;gap:12px"><b style="font-weight:600">${esc(r.label)}</b>${control(r)}</div>`).join('')+
++   `<p data-aset-note style="font-weight:500">${esc(note)}</p><p style="font-weight:500">Settings not connected yet: <span style="${MONO}">${v.not_connected}</span></p>`; }
++ APPS.settings.body=function(){ setTimeout(()=>draw(true),0); return '<div data-aset>Loading</div>'; };
++ APPS.settings.mount=function(){ draw(true); };
++ document.addEventListener('change',async e=>{ const s=e.target.closest&&e.target.closest('[data-aset-key]'); if(!s) return;
++  const t=s.dataset.type, value=t==='bool'?s.value==='true':t==='int'?Number(s.value):s.value;
++  s.blur();
++  const res=await fetch('/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:s.dataset.asetKey,value})});
++  const out=await res.json(); note=res.ok?(out.changed?'Saved.':'No change.'):'Refused: '+out.error; draw(true); });
++ setInterval(()=>draw(false),2000);          /* a change made elsewhere shows here with no reload */
++})();
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/aurora_slice/workspace.py master/aurora_slice/workspace.py
+--- ../../r024/w55d5/master/aurora_slice/workspace.py	2026-12-27 03:17:48.972895764 +0000
++++ master/aurora_slice/workspace.py	2026-12-27 05:32:12.524613467 +0000
+@@ -33,7 +33,7 @@
+         self.at = anchors_of(state)
+         self.settings = settings.Settings(self.ledger, {})
+         self.settings.values.update({tuple(k.split("|")): v for k, v in table(state, "settings.values").items()})
+-        self.settings.locks.update({tuple(k.split("|")): v for k, v in table(state, "settings.locks").items()})
++        self.settings.locks = table(state, "settings.locks") if "settings.locks" in state else self.settings.locks
+         self.settings.history[:] = state.get("settings.history", [])
+         # both sources are in place before the first commit, or it would record them as deleted
+         self.ledger.watched["anchor"] = lambda: {"anchor.at[%s]" % d: list(v) for d, v in self.at.items()}
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/deploy/INVENTORY.md master/deploy/INVENTORY.md
+--- ../../r024/w55d5/master/deploy/INVENTORY.md	2026-12-27 04:35:49.352097121 +0000
++++ master/deploy/INVENTORY.md	2026-12-27 06:27:31.311392327 +0000
+@@ -35,30 +35,30 @@
+ | admin/licences | admincenter, compliance | stand-in |  |  | mockup data on screen; no licence route |
+ | admin/audit | admincenter, ledger | stand-in | GET /state |  | mockup data on screen; the signed Ledger is in /state and /workspace but this audit list is not filled from it |
+ | admin/orgchart | orgchart | stand-in |  | aurora_contracts/adapters/keycloak.py | mockup data on screen; no directory route |
+-| setup/0 | setup, languages, scapes | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/1 | setup, personal | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/2 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/3 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/4 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/5 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/6 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/7 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/8 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/9 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/10 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/11 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/12 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/13 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| setup/14 | setup | stand-in |  |  | mockup data on screen; the wizard writes nothing to the server |
+-| settings/me | settings, personal | stand-in |  |  | mockup data on screen; no settings read route |
+-| settings/aurora | settings, autonomy, voice | stand-in | POST /say |  | mockup data on screen; some settings change by sentence; the page does not show server values |
+-| settings/desktops | settings, desktops | stand-in | GET /desktops |  | mockup data on screen; route exists, not called |
+-| settings/comm | settings, channels | stand-in |  |  | mockup data on screen; no notification service |
+-| settings/apps | settings, store, opcap | stand-in |  | aurora_contracts/adapters/agentverse.py | mockup data on screen; no app registry served |
+-| settings/privacy | settings, airgap, compliance | stand-in | POST /say |  | mockup data on screen; air-gap changes by sentence; the toggle is not wired |
+-| settings/system | settings, updates, backups | stand-in |  |  | mockup data on screen; no system service |
+-| settings/setup | settings, setup | stand-in |  |  | mockup data on screen; wizard state is not stored |
+-| settings/workspace | settings, workspace | stand-in | GET /workspace |  | mockup data on screen; route exists, not called |
++| setup/0 | setup, languages, scapes | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/1 | setup, personal | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/2 | setup | partial | GET /setup/options, POST /setup | aurora_slice/first_run.py | served at /setup on an empty server: the workspace name goes to the server; other fields on the step are mockup data |
++| setup/3 | setup | partial | GET /setup/options, POST /setup | aurora_slice/first_run.py | served at /setup on an empty server: the owner name and email go to the server; other fields on the step are mockup data |
++| setup/4 | setup | partial | GET /setup/options, POST /setup | aurora_slice/first_run.py | served at /setup on an empty server: the air-gapped choice goes to the server; other fields on the step are mockup data |
++| setup/5 | setup | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/6 | setup | partial | GET /setup/options, POST /setup | aurora_slice/first_run.py | served at /setup on an empty server: the desktop names go to the server; other fields on the step are mockup data |
++| setup/7 | setup | partial | GET /setup/options, POST /setup | aurora_slice/first_run.py | served at /setup on an empty server: the model, offered by GET /setup/options, goes to the server; other fields on the step are mockup data |
++| setup/8 | setup | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/9 | setup | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/10 | setup | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/11 | setup | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/12 | setup | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/13 | setup | stand-in |  |  | served at /setup on an empty server; mockup data, this step is not saved |
++| setup/14 | setup | partial | GET /setup/options, POST /setup | aurora_slice/first_run.py | served at /setup on an empty server: the setup code and the accounts go to the server; other fields on the step are mockup data |
++| settings/me | settings, personal | partial | GET /settings, POST /settings | aurora_slice/settings_api.py | one served Settings window replaces the sample rows: 4 settings are live (air-gapped, model, worker answering, own budget warning), the other 90 are counted as not connected |
++| settings/aurora | settings, autonomy, voice | partial | GET /settings, POST /settings | aurora_slice/settings_api.py | one served Settings window replaces the sample rows: 4 settings are live (air-gapped, model, worker answering, own budget warning), the other 90 are counted as not connected |
++| settings/desktops | settings, desktops | stand-in | GET /desktops |  | not shown in this build: the live Settings window replaced the mockup Settings pages, so this page is gone until it is wired |
++| settings/comm | settings, channels | stand-in |  |  | not shown in this build: the live Settings window replaced the mockup Settings pages, so this page is gone until it is wired |
++| settings/apps | settings, store, opcap | stand-in |  | aurora_contracts/adapters/agentverse.py | not shown in this build: the live Settings window replaced the mockup Settings pages, so this page is gone until it is wired |
++| settings/privacy | settings, airgap, compliance | partial | GET /settings, POST /settings | aurora_slice/settings_api.py | one served Settings window replaces the sample rows: 4 settings are live (air-gapped, model, worker answering, own budget warning), the other 90 are counted as not connected |
++| settings/system | settings, updates, backups | stand-in |  |  | not shown in this build: the live Settings window replaced the mockup Settings pages, so this page is gone until it is wired |
++| settings/setup | settings, setup | stand-in |  |  | not shown in this build: the live Settings window replaced the mockup Settings pages, so this page is gone until it is wired |
++| settings/workspace | settings, workspace | partial | GET /settings, POST /settings | aurora_slice/settings_api.py | one served Settings window replaces the sample rows: 4 settings are live (air-gapped, model, worker answering, own budget warning), the other 90 are counted as not connected |
+ | store/discover | store | stand-in |  | aurora_contracts/adapters/agentverse.py | mockup data on screen; no store adapter route |
+ | store/business | store | stand-in |  | aurora_contracts/adapters/agentverse.py | mockup data on screen; no store adapter route |
+ | store/cert | store | stand-in |  | aurora_contracts/adapters/agentverse.py | mockup data on screen; no store adapter route |
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/deploy/compose.yaml master/deploy/compose.yaml
+--- ../../r024/w55d5/master/deploy/compose.yaml	2026-12-27 03:17:48.974203361 +0000
++++ master/deploy/compose.yaml	2026-12-27 05:30:57.151009660 +0000
+@@ -71,9 +71,10 @@
+       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run deploy/up.sh}
+       KC_HOSTNAME: http://keycloak:8080
+       STAGING_PASSWORD: ${STAGING_PASSWORD:?run deploy/up.sh}
++      AURORA_SETUP_SECRET: ${AURORA_SETUP_SECRET:-}
+       JAVA_OPTS_KC_HEAP: -Xms128m -Xmx512m
+     # kc keeps the signing key, so a sign-in survives down and up (E0099)
+-    volumes: ["kc:/opt/keycloak/data", "./staging/realm.json:/opt/keycloak/data/import/aurora-realm.json:ro"]
++    volumes: ["kc:/opt/keycloak/data", "${AURORA_REALM:-./staging/realm.json}:/opt/keycloak/data/import/aurora-realm.json:ro"]
+     healthcheck:
+       <<: *health
+       retries: 72
+@@ -121,6 +122,9 @@
+     environment:
+       <<: *pyenv
+       AURORA_BUZZ: live
++      # First-run setup: the code the installer types, and the service client that creates people.
++      AURORA_SETUP_CODE: ${AURORA_SETUP_CODE:-}
++      AURORA_SETUP_SECRET: ${AURORA_SETUP_SECRET:-}
+       # The one setting for the second-person rule on access changes: on or off. Off until the owner decides.
+       AURORA_SECOND_PERSON: ${AURORA_SECOND_PERSON:-off}
+       AURORA_BUZZ_URL: http://buzz:3000
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/deploy/staging/keycloak_setup.py master/deploy/staging/keycloak_setup.py
+--- ../../r024/w55d5/master/deploy/staging/keycloak_setup.py	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/staging/keycloak_setup.py	2026-12-27 05:30:57.144157644 +0000
+@@ -0,0 +1,70 @@
++"""The Keycloak port of first_run over the real admin REST API, signed in as the service client
++aurora-setup (realm-management: manage-users, view-users, view-realm). Not the master admin."""
++import json, urllib.error, urllib.parse, urllib.request
++import keycloak
++
++ADMIN = keycloak.ISSUER.replace("/realms/", "/admin/realms/")
++
++class KeycloakSetup:
++    def __init__(self, secret):
++        self.secret = secret
++
++    def _call(self, method, path, body=None):
++        form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": "aurora-setup",
++                                       "client_secret": self.secret}).encode()
++        try:
++            with urllib.request.urlopen(keycloak.ISSUER + "/protocol/openid-connect/token", form, timeout=15) as r:
++                token = json.load(r)["access_token"]
++            req = urllib.request.Request(ADMIN + path, None if body is None else json.dumps(body).encode(),
++                                         {"Authorization": "Bearer " + token, "Content-Type": "application/json"},
++                                         method=method)
++            with urllib.request.urlopen(req, timeout=20) as r:
++                raw = r.read()
++                return r.status, (json.loads(raw) if raw else None), r.headers
++        except urllib.error.HTTPError as e:
++            return e.code, None, e.headers
++
++    def _need(self, ok, method, path, body=None):
++        code, out, headers = self._call(method, path, body)
++        if code not in ok:
++            raise OSError("Keycloak answered %d to %s %s" % (code, method, path))
++        return code, out, headers
++
++    def has_users(self):
++        """People only: Keycloak leaves service accounts out of this list. No service client in the
++        realm means this server was not prepared for setup, so it counts as not empty."""
++        code, out, _ = self._call("GET", "/users?max=1")
++        if code in (400, 401, 403):
++            return True
++        if code != 200:
++            raise OSError("Keycloak answered %d to the user list" % code)
++        return bool(out)
++
++    def add_group(self, name):
++        self._need((201, 409), "POST", "/groups", {"name": name})
++
++    def add_user(self, person):
++        first, _, last = person["name"].partition(" ")
++        body = {"username": person["username"], "email": person["email"], "emailVerified": True, "enabled": True,
++                "firstName": first, "lastName": last or first, "requiredActions": [],
++                "groups": ["/" + d for d in person["desktops"]],
++                "credentials": [{"type": "password", "value": person["password"], "temporary": False}]}
++        code, _, headers = self._call("POST", "/users", body)
++        if code == 409:                  # left by a setup that stopped half way: replace it
++            _, found, _ = self._need((200,), "GET", "/users?exact=true&username=" + urllib.parse.quote(person["username"]))
++            if found:
++                self.delete_user(found[0]["id"])
++            code, _, headers = self._call("POST", "/users", body)
++        if code != 201:
++            raise OSError("Keycloak answered %d creating %s" % (code, person["username"]))
++        uid = headers["Location"].rsplit("/", 1)[1]
++        try:
++            _, role, _ = self._need((200,), "GET", "/roles/" + person["role"])
++            self._need((204,), "POST", "/users/%s/role-mappings/realm" % uid, [role])
++        except OSError:
++            self.delete_user(uid)
++            raise
++        return uid
++
++    def delete_user(self, uid):
++        self._call("DELETE", "/users/" + uid)
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/deploy/staging/model.py master/deploy/staging/model.py
+--- ../../r024/w55d5/master/deploy/staging/model.py	2026-12-27 03:17:48.993322112 +0000
++++ master/deploy/staging/model.py	2026-12-27 05:33:07.699282727 +0000
+@@ -5,6 +5,7 @@
+ 
+ UP = os.environ.get("AURORA_MODEL_UPSTREAM", "").rstrip("/")
+ NAME = os.environ.get("AURORA_MODEL") or "stand-in"
++STAND_INS = [NAME, NAME + "-large", "stand-in-b"]        # several names, so a change of model can be seen; neither is a model
+ 
+ def upstream(path, body=None):
+     with urllib.request.urlopen(urllib.request.Request(UP + path, body, {"Content-Type": "application/json"}),
+@@ -18,6 +19,8 @@
+     names = [m["name"] for m in json.loads(upstream("/api/tags"))["models"]]
+     return NAME in names or NAME + ":latest" in names
+ 
++ASKED = []          # STAND-IN only: which model each question named, for checks
++
+ class H(BaseHTTPRequestHandler):
+     def log_message(self, *a):
+         pass
+@@ -35,9 +38,11 @@
+                 ok = ready()
+                 return self._send(200 if ok else 503, json.dumps({"model": NAME, "stand_in": not UP, "ready": ok}).encode())
+             if self.path == "/api/tags":
+-                return self._send(200, upstream("/api/tags") if UP else json.dumps({"models": [{"name": NAME}]}).encode())
++                return self._send(200, upstream("/api/tags") if UP else json.dumps({"models": [{"name": n} for n in STAND_INS]}).encode())
+         except Exception as e:
+             return self._send(503, json.dumps({"error": str(e)}).encode())
++        if self.path == "/asked" and not UP:
++            return self._send(200, json.dumps(ASKED).encode())
+         self._send(404, b"{}")
+ 
+     def do_POST(self):
+@@ -45,9 +50,15 @@
+         if self.path != "/api/generate":
+             return self._send(404, b"{}")
+         try:
+-            out = upstream("/api/generate", body) if UP else json.dumps(
+-                {"model": NAME, "done": True, "response": "STAND-IN: no model ran. Prompt %s received." %
+-                 hashlib.sha256(str(json.loads(body).get("prompt")).encode()).hexdigest()[:12]}).encode()
++            if not UP:
++                ASKED.append(json.loads(body).get("model"))
++            if UP:
++                out = upstream("/api/generate", body)
++            else:      # the stand-in says which name it was asked for, and which prompt it got
++                q = json.loads(body or b"{}")
++                asked = q.get("model") or NAME
++                out = json.dumps({"model": asked, "done": True, "response": "STAND-IN: no model ran. Asked for %s. Prompt %s received." %
++                                  (asked, hashlib.sha256(str(q.get("prompt")).encode()).hexdigest()[:12])}).encode()
+         except Exception as e:
+             return self._send(503, json.dumps({"error": str(e)}).encode())
+         self._send(200, out)
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/deploy/staging/realm_empty.json master/deploy/staging/realm_empty.json
+--- ../../r024/w55d5/master/deploy/staging/realm_empty.json	1970-01-01 00:00:00.000000000 +0000
++++ master/deploy/staging/realm_empty.json	2026-12-27 05:30:57.145548218 +0000
+@@ -0,0 +1,99 @@
++{
++  "realm": "aurora",
++  "enabled": true,
++  "sslRequired": "none",
++  "roles": {
++    "realm": [
++      {
++        "name": "Owner"
++      },
++      {
++        "name": "Admin"
++      },
++      {
++        "name": "Member"
++      },
++      {
++        "name": "Viewer"
++      },
++      {
++        "name": "Guest"
++      }
++    ]
++  },
++  "groups": [],
++  "users": [
++    {
++      "username": "service-account-aurora-setup",
++      "enabled": true,
++      "serviceAccountClientId": "aurora-setup",
++      "clientRoles": {
++        "realm-management": [
++          "manage-users",
++          "view-users",
++          "view-realm"
++        ]
++      }
++    }
++  ],
++  "clients": [
++    {
++      "clientId": "aurora",
++      "enabled": true,
++      "publicClient": true,
++      "directAccessGrantsEnabled": true,
++      "standardFlowEnabled": false,
++      "protocolMappers": [
++        {
++          "name": "audience",
++          "protocol": "openid-connect",
++          "protocolMapper": "oidc-audience-mapper",
++          "config": {
++            "included.custom.audience": "aurora",
++            "access.token.claim": "true"
++          }
++        },
++        {
++          "name": "desktops",
++          "protocol": "openid-connect",
++          "protocolMapper": "oidc-group-membership-mapper",
++          "config": {
++            "claim.name": "aurora_desktops",
++            "full.path": "false",
++            "access.token.claim": "true"
++          }
++        }
++      ]
++    },
++    {
++      "clientId": "aurora-setup",
++      "enabled": true,
++      "publicClient": false,
++      "secret": "${AURORA_SETUP_SECRET}",
++      "serviceAccountsEnabled": true,
++      "standardFlowEnabled": false,
++      "directAccessGrantsEnabled": false,
++      "protocolMappers": [
++        {
++          "name": "admin-api-audience",
++          "protocol": "openid-connect",
++          "protocolMapper": "oidc-audience-mapper",
++          "config": {
++            "included.custom.audience": "http://keycloak:8080/admin/realms/aurora",
++            "access.token.claim": "true"
++          }
++        }
++      ],
++      "defaultClientScopes": [
++        "web-origins",
++        "acr",
++        "roles",
++        "profile",
++        "basic",
++        "email",
++        "service_account",
++        "kc-admin-api"
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/deploy/staging/slice_service.py master/deploy/staging/slice_service.py
+--- ../../r024/w55d5/master/deploy/staging/slice_service.py	2026-12-27 03:48:26.014147970 +0000
++++ master/deploy/staging/slice_service.py	2026-12-27 05:33:07.698745731 +0000
+@@ -8,8 +8,8 @@
+ sys.path[:0] = ["/app", "/app/deploy/staging"]
+ from aurora_contracts import identity, permissions as perm
+ from aurora_contracts.job import BadMove
+-from aurora_slice import answer, board, brand, core, desktops, meeting, mocks, model, server, verify, web, workspace
+-import keycloak
++from aurora_slice import answer, board, brand, core, desktops, first_run, meeting, mocks, model, server, settings_api, verify, web, workspace
++import keycloak, keycloak_setup
+ 
+ DATA = os.environ.get("AURORA_DATA", "/data")
+ HOSTS = ("127.0.0.1", "localhost", "slice")
+@@ -30,6 +30,7 @@
+     mocks.MOCKED = tuple(m for m in mocks.MOCKED
+                          if not m.startswith("Keycloak") and not (LIVE and m.startswith("Buzz")))
+     top = workspace.Workspace(DATA)
++    model.chosen = lambda: settings_api.stored(top.settings, settings_api.MODEL)
+     boards, asked_setup = desktops.Desktops(DATA, lambda d, s, f: load(d, s, f, top)), set()
+     for d in boards.saved():          # a restart finds every desktop that ever held something
+         try:
+@@ -70,6 +71,14 @@
+ 
+     keys = keycloak.keys()[1]
+ 
++    def offered():
++        url = os.environ.get("AURORA_MODEL_URL", "")
++        with urllib.request.urlopen(url + "/api/tags", timeout=10) as r:
++            return [m["name"] for m in json.load(r)["models"]]
++
++    setup = first_run.FirstRun(top, keycloak_setup.KeycloakSetup(os.environ.get("AURORA_SETUP_SECRET", "")),
++                               os.environ.get("AURORA_SETUP_CODE", ""), offered)
++
+     class H(BaseHTTPRequestHandler):
+         def log_message(self, *a):
+             pass
+@@ -91,6 +100,30 @@
+         def _signed_in(self, tok):
+             return identity.authenticate(tok, keys, keycloak.ISSUER, keycloak.AUDIENCE, time.time())
+ 
++        def _setup(self):
++            """The only door without a sign-in that writes: the setup code, and only while empty."""
++            if self.headers.get("Host", "").split(":")[0] not in HOSTS:
++                return self._json(403, {"error": "not this host"})
++            try:
++                if self.command == "POST":
++                    if self.headers.get("Content-Type") != "application/json":
++                        return self._json(403, {"error": "JSON only"})
++                    a = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 65536)))
++                    return self._json(200, setup.run(a))
++                why = setup.closed()
++                if why:
++                    return self._json(409, {"error": "setup refused: " + why})
++                if self.path == "/setup/options":
++                    return self._json(200, {"models": offered()})
++                with open(os.path.join(server.HERE, "first_run.js"), "rb") as f:
++                    script = f.read()
++                html = server.page(os.path.join(server.HERE, "mockup.html"))
++                return self._send(200, first_run.wizard(html, script), "text/html")
++            except (perm.Refused, ValueError) as e:
++                return self._json(409, {"error": str(e)})
++            except OSError as e:
++                return self._json(503, {"error": str(e)})
++
+         def _front_page(self):
+             """A browser without a valid sign-in gets the sign-in page, which holds no data."""
+             try:
+@@ -99,6 +132,16 @@
+                 if self.headers.get("Host", "").split(":")[0] not in HOSTS:
+                     self._json(403, {"error": "not this host"})
+                     return True
++                try:
++                    empty = setup.closed() is None
++                except OSError:
++                    empty = False
++                if empty:                                   # nobody can sign in yet
++                    self.send_response(302)
++                    self.send_header("Location", "/setup")
++                    self.send_header("Content-Length", "0")
++                    self.end_headers()
++                    return True
+                 self._send(200, web.SIGNIN, "text/html")
+                 return True
+ 
+@@ -169,6 +212,8 @@
+             got = brand.font(u.path) or web.artwork(u.path)    # fonts and artwork hold no data: no sign-in
+             if got and self.headers.get("Host", "").split(":")[0] in HOSTS:
+                 return self._send(200, *got)
++            if u.path in ("/setup", "/setup/options"):
++                return self._setup()
+             if u.path == "/" and web.is_browser(self.headers) and self._front_page():
+                 return
+             if u.path == "/workspace":
+@@ -187,9 +232,14 @@
+                 return self._json(200, {"desktops": desktops.group_desktops(who[0]) + ([desktops.MINE] if own else [])})
+             if u.path == "/":
+                 html = server.page(os.path.join(server.HERE, "mockup.html"))
++                own = desktops.personal_key(who[0])
++                html = first_run.home(html, setup, desktops.group_desktops(who[0]) + ([desktops.MINE] if own else []))
++                html = settings_api.page(html)
+                 if self.headers.get("Authorization") is None:       # signed in by cookie: keep it fresh
+                     html = html.replace(b"</body>", web.RENEW + b"</body>") if b"</body>" in html else html + web.RENEW
+                 return self._send(200, html, "text/html")
++            if u.path == "/settings":
++                return self._json(200, settings_api.view(top.settings, who[0]))
+             if u.path not in ("/state", "/board"):
+                 return self._json(404, {"error": "no such path"})
+             try:
+@@ -242,6 +292,8 @@
+         def do_POST(self):
+             if self.path == "/meeting/hook":
+                 return self._meeting_hook()
++            if self.path == "/setup":
++                return self._setup()
+             if self.path in ("/signin", "/signin/renew", "/signout"):
+                 return self._sign_in()
+             if self.headers.get("Content-Type") != "application/json":
+@@ -262,6 +314,8 @@
+             try:
+                 if self.path == "/say" and str(a.get("text", "")).strip().rstrip(".!").lower() in EVERY:
+                     return self._json(200, everywhere(p))
++                if self.path == "/settings":
++                    return self._json(200, settings_api.change(top.settings, p, a["key"], a["value"]))
+                 app, lock = boards.get(desktop)
+                 offer_group(app, lock, p, desktop)
+                 if self.path == "/meeting/token":
+@@ -273,7 +327,8 @@
+                                            desktop, model.Model())
+                     reply = {"said": said, "job": job.id}
+                 elif self.path == "/model/ask":
+-                    reply = {"said": model.Model().generate(p, desktop, str(a["text"]))}
++                    asked = model.Model()
++                    reply = {"said": asked.generate(p, desktop, str(a["text"])), "model": asked.name}
+                 else:
+                     with lock:
+                         if self.path == "/say":
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/deploy/up.sh master/deploy/up.sh
+--- ../../r024/w55d5/master/deploy/up.sh	2026-12-27 03:17:48.974218680 +0000
++++ master/deploy/up.sh	2026-12-27 05:30:57.152271312 +0000
+@@ -5,10 +5,12 @@
+ rnd() { od -An -N32 -tx1 /dev/urandom | tr -d ' \n'; }
+ if [ ! -f .env ]; then
+   ( umask 077
+-    for n in DB_PASSWORD REDIS_PASSWORD BUZZ_RELAY_KEY BUZZ_HOOK_SECRET KC_ADMIN_PASSWORD STAGING_PASSWORD LIVEKIT_SECRET AURORA_BUZZ_SEED; do
++    for n in DB_PASSWORD REDIS_PASSWORD BUZZ_RELAY_KEY BUZZ_HOOK_SECRET KC_ADMIN_PASSWORD STAGING_PASSWORD LIVEKIT_SECRET AURORA_BUZZ_SEED AURORA_SETUP_CODE AURORA_SETUP_SECRET; do
+       echo "$n=$(rnd)"
+     done > .env
+     echo "AURORA_SECOND_PERSON=${AURORA_SECOND_PERSON:-off}" >> .env
++    # An empty server with the setup wizard: AURORA_REALM=./staging/realm_empty.json sh deploy/up.sh
++    if [ -n "${AURORA_REALM:-}" ]; then echo "AURORA_REALM=$AURORA_REALM" >> .env; fi
+     if [ "$(uname)" = Darwin ]; then
+       printf 'AURORA_MODEL_UPSTREAM=http://host.docker.internal:11434\nAURORA_MODEL=%s\n' "${AURORA_MODEL:?on the Mac set AURORA_MODEL to a name from: ollama list}" >> .env
+     fi ) || { rm -f .env; exit 1; }
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/specs/admin-center/design.md master/specs/admin-center/design.md
+--- ../../r024/w55d5/master/specs/admin-center/design.md	2026-12-27 04:22:08.182227763 +0000
++++ master/specs/admin-center/design.md	2026-12-27 06:27:31.500644806 +0000
+@@ -56,7 +56,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/keycloak.py` 23 lines, `aurora_contracts/permissions.py` 161 lines, `aurora_contracts/settings.py` 209 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/adapters/keycloak.py` 23 lines, `aurora_contracts/permissions.py` 161 lines, `aurora_contracts/settings.py` 212 lines.
+ - To build: about 1200 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/specs/model-gate/design.md master/specs/model-gate/design.md
+--- ../../r024/w55d5/master/specs/model-gate/design.md	2026-12-27 04:22:08.168906126 +0000
++++ master/specs/model-gate/design.md	2026-12-27 06:27:31.472293125 +0000
+@@ -55,7 +55,7 @@
+ ## Cost
+ 
+ - Running: About 57 tokens per second for a 9B model on the owner's Mac (charter Mac results).
+-- Already written (shared files are counted in each design that uses them): `aurora_slice/model.py` 30 lines, `aurora_slice/core.py` 879 lines, `aurora_slice/egress.py` 54 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_slice/model.py` 34 lines, `aurora_slice/core.py` 879 lines, `aurora_slice/egress.py` 54 lines.
+ - To build: about 250 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/specs/settings/design.md master/specs/settings/design.md
+--- ../../r024/w55d5/master/specs/settings/design.md	2026-12-27 04:22:08.144380785 +0000
++++ master/specs/settings/design.md	2026-12-27 06:27:31.441117781 +0000
+@@ -58,7 +58,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/settings.py` 209 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/settings.py` 212 lines.
+ - To build: about 500 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/specs/setup-wizard/design.md master/specs/setup-wizard/design.md
+--- ../../r024/w55d5/master/specs/setup-wizard/design.md	2026-12-27 04:22:08.179704584 +0000
++++ master/specs/setup-wizard/design.md	2026-12-27 06:27:31.495622444 +0000
+@@ -54,7 +54,7 @@
+ ## Cost
+ 
+ - Running: not measured; no load test has run for this part.
+-- Already written (shared files are counted in each design that uses them): `aurora_contracts/settings.py` 209 lines.
++- Already written (shared files are counted in each design that uses them): `aurora_contracts/settings.py` 212 lines.
+ - To build: about 700 lines of product code and tests (estimate by this cell, not measured). Licence fee: none for AURORA code.
+ 
+ ## Test plan
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/tests/test_locks.py master/tests/test_locks.py
+--- ../../r024/w55d5/master/tests/test_locks.py	1970-01-01 00:00:00.000000000 +0000
++++ master/tests/test_locks.py	2026-12-27 05:32:12.543304750 +0000
+@@ -0,0 +1,19 @@
++"""Admin locks and unlocks survive a workspace restart (from E0127; the door it tested was replaced by E0129's)."""
++from aurora_contracts import permissions as perm
++from aurora_slice import workspace
++
++ADA = perm.Principal("ada", "Admin", desktops=frozenset({"plant"}))
++LENA = perm.Principal("lena", "Member", desktops=frozenset({"plant"}))
++
++def test_an_unlock_survives_a_restart(tmp_path):
++    top = workspace.Workspace(str(tmp_path))
++    assert "priv.retention" in top.settings.locks       # a company starts with the schema's locks
++    top.settings.unlock("priv.retention", ADA)
++    assert "priv.retention" not in workspace.Workspace(str(tmp_path)).settings.locks
++
++def test_a_lock_an_admin_set_survives_a_restart(tmp_path):
++    top = workspace.Workspace(str(tmp_path))
++    top.settings.lock("sys.airgap", ADA, True)
++    assert workspace.Workspace(str(tmp_path)).settings.get("sys.airgap", LENA) is True
++    again = workspace.Workspace(str(tmp_path)).settings
++    assert again.locks["sys.airgap"] == {"value": True, "by": "ada"} and all(isinstance(k, str) for k in again.locks)
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/tests/test_settings.py master/tests/test_settings.py
+--- ../../r024/w55d5/master/tests/test_settings.py	2026-12-27 03:17:48.973548149 +0000
++++ master/tests/test_settings.py	2026-12-27 05:32:57.764107770 +0000
+@@ -38,7 +38,7 @@
+     return next(k for k, s in sorted(CATALOG.items()) if s["owner"] != "AURORA" and s["scope"] == "me" and s["type"] == "bool")
+ 
+ def test_catalog():
+-    assert len(CATALOG) == 92 + len(ADDED) and list(ADDED) == ["aur.worker_answer"]
++    assert len(CATALOG) == 92 + len(ADDED) and list(ADDED) == ["aur.worker_answer", "sys.model"]
+     assert all(s["scope"] in SCOPES and s["owner"] in OWNERS and s["label"] and s["type"] in ("bool", "int", "float", "str")
+                for s in CATALOG.values())
+     assert all(s["owner"] == "AURORA" for s in CATALOG.values() if s["held"] == "A")
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/tests/test_settings_api.py master/tests/test_settings_api.py
+--- ../../r024/w55d5/master/tests/test_settings_api.py	1970-01-01 00:00:00.000000000 +0000
++++ master/tests/test_settings_api.py	2026-12-27 05:32:57.358093511 +0000
+@@ -0,0 +1,80 @@
++"""The Settings door: a row is offered only when something reads it, readers ask at the moment of use,
++and one change is one entry in the workspace chain."""
++import os, sys
++import pytest
++from aurora_contracts import permissions as perm
++from aurora_slice import core, desktops, model, settings_api as api, workspace
++from aurora_slice.ledger import check_folder
++
++ADA = perm.Principal("ada", "Admin", desktops=frozenset({"plant", "finance"}))
++LENA = perm.Principal("lena", "Member", desktops=frozenset({"plant"}))
++NAMES = lambda: ["stand-in", "stand-in-b"]
++
++def stack(data):
++    top = workspace.Workspace(str(data))
++    boards = desktops.Desktops(str(data), lambda d, s, f: core.Slice(s, f, holder=top.settings))
++    return top, boards
++
++def changed(folder):
++    bad, entries = check_folder(str(folder))
++    assert not bad, bad
++    return [e["data"]["key"] for e in entries if e["type"] == "setting.changed"]
++
++def set_all(top):
++    for key, value in ((api.AIR, True), (api.MODEL, "stand-in-b"), (api.WORKER, "refuse-only")):
++        assert api.change(top.settings, ADA, key, value, NAMES)["changed"]
++
++def test_change_reaches_open_and_new_desktops_and_survives_restart(tmp_path):
++    top, boards = stack(tmp_path)
++    plant = boards.get("plant")[0]                     # open before the change
++    assert not plant.airgapped() and plant.answer_mode() == "in-scope"
++    set_all(top)
++    for app in (plant, boards.get("finance")[0]):      # one already open, one opened after
++        assert app.airgapped() and app.answer_mode() == "refuse-only"
++    again, boards = stack(tmp_path)
++    for d in ("plant", "finance"):
++        app = boards.get(d)[0]
++        assert app.airgapped() and app.answer_mode() == "refuse-only"
++    assert api.stored(again.settings, api.MODEL) == "stand-in-b"
++
++def test_one_change_one_entry_and_none_on_a_desktop(tmp_path):
++    top, boards = stack(tmp_path)
++    for d in ("plant", "finance"):
++        boards.get(d)
++    set_all(top)
++    for key, value in ((api.AIR, True), (api.MODEL, "stand-in-b"), (api.WORKER, "refuse-only")):
++        assert not api.change(top.settings, ADA, key, value, NAMES)["changed"]
++    assert changed(tmp_path / workspace.FOLDER) == [api.AIR, api.MODEL, api.WORKER]
++    assert changed(tmp_path / "plant") == changed(tmp_path / "finance") == []
++
++def test_refusals_write_nothing(tmp_path):
++    top, _ = stack(tmp_path)
++    for who, key, value in ((LENA, api.AIR, True), (LENA, api.MODEL, "stand-in-b"), (ADA, api.MODEL, "nope"),
++                            (ADA, "sys.magicdns", False), (ADA, api.AIR, "yes")):
++        with pytest.raises(perm.Refused):
++            api.change(top.settings, who, key, value, NAMES)
++    assert changed(tmp_path / workspace.FOLDER) == []
++
++def test_model_reads_the_holder_at_every_call(tmp_path, monkeypatch):
++    top, _ = stack(tmp_path)
++    monkeypatch.delenv("AURORA_MODEL", raising=False)
++    monkeypatch.setattr(model, "chosen", lambda: api.stored(top.settings, api.MODEL))
++    assert model.Model("http://x").name == "stand-in"
++    api.change(top.settings, ADA, api.MODEL, "stand-in-b", NAMES)
++    assert model.Model("http://x").name == "stand-in-b"
++    api.change(top.settings, ADA, api.MODEL, "", NAMES)
++    assert model.Model("http://x").name == "stand-in"
++
++def test_view_offers_only_live_rows(tmp_path):
++    top, _ = stack(tmp_path)
++    got = api.view(top.settings, LENA, NAMES)
++    assert [r["key"] for r in got["rows"]] == list(api.LIVE)
++    assert {r["key"] for r in got["rows"] if r["may_change"]} == {api.WARN}
++    assert got["not_connected"] == len(api.settings.CATALOG) - len(api.LIVE)
++
++def test_the_staging_service_points_the_model_at_the_holder():
++    text = open(os.path.join(os.path.dirname(__file__), "..", "deploy", "staging", "slice_service.py")).read()
++    assert "model.chosen = lambda: settings_api.stored(top.settings, settings_api.MODEL)" in text
++
++def test_the_screen_is_added_to_the_served_page():
++    assert b"data-aset-key" in api.page(b"<script>{\nx\n}\n\n</script>")
+diff -ruN -x __pycache__ -x fonts ../../r024/w55d5/master/tests/test_setup.py master/tests/test_setup.py
+--- ../../r024/w55d5/master/tests/test_setup.py	1970-01-01 00:00:00.000000000 +0000
++++ master/tests/test_setup.py	2026-12-27 06:36:46.940664670 +0000
+@@ -0,0 +1,118 @@
++"""First-run setup against a stand-in for the Keycloak port (the real one is checked live)."""
++import pytest
++from aurora_contracts import permissions as perm
++from aurora_slice import first_run, workspace
++
++CODE = "c" * 64
++
++class Kc:
++    def __init__(self, users=(), fail=None):
++        self.users, self.groups, self.fail = {u: {} for u in users}, set(), fail
++    def has_users(self): return bool(self.users)
++    def add_group(self, n): self.groups.add(n)
++    def add_user(self, p):
++        if p["username"] == self.fail:
++            raise OSError("Keycloak went away")
++        uid = "id-" + p["username"]
++        self.users[uid] = p
++        return uid
++    def delete_user(self, uid): del self.users[uid]
++
++def ask(**change):
++    a = {"code": CODE, "workspace": "Acme Robotics", "desktops": ["Plant", "Finance", "Personal"], "model": "m1",
++         "owner": {"name": "Omar Haddad", "email": "omar@acme.test", "username": "omar", "password": "x" * 12},
++         "people": [{"name": "Lena F", "email": "lena@acme.test", "username": "lena", "password": "y" * 12,
++                     "role": "Member", "desktops": ["Plant"]}]}
++    a.update(change)
++    return a
++
++def make(tmp_path, kc=None, code=CODE):
++    kc = kc or Kc()
++    return first_run.FirstRun(workspace.Workspace(str(tmp_path)), kc, code, lambda: ["m1", "m2"]), kc
++
++def refused(run, a, words):
++    with pytest.raises(perm.Refused) as e:
++        run.run(a)
++    assert str(e.value).startswith("setup refused: ") and words in str(e.value), str(e.value)
++
++def test_creates_people_groups_and_record_once(tmp_path):
++    run, kc = make(tmp_path)
++    assert run.run(ask())["desktops"] == ["finance", "plant"]
++    assert kc.groups == {"plant", "finance"}
++    assert kc.users["id-omar"]["role"] == "Owner" and kc.users["id-omar"]["desktops"] == ["finance", "plant"]
++    assert kc.users["id-lena"]["desktops"] == ["plant"] and kc.users["id-lena"]["role"] == "Member"
++    done = [e for e in run.top.ledger.events if e["type"] == "admin.action" and e["data"].get("act") == "finished"]
++    assert len(done) == 1 and done[0]["actor"] == "id-omar"
++    refused(run, ask(), "already set up")
++
++def test_record_survives_restart(tmp_path):
++    run, kc = make(tmp_path)
++    run.run(ask(airgap=True))
++    again, _ = make(tmp_path, Kc())          # even with an emptied realm it stays closed
++    assert again.done and again.record["model"] == "m1" and again.record["workspace"] == "Acme Robotics"
++    assert again.top.settings.values[("sys.airgap", "workspace")] is True
++    assert run.top.ledger.check() and again.closed() == "this workspace is already set up"
++    refused(again, ask(), "already set up")
++
++@pytest.mark.parametrize("code", ["", "wrong", None, "c" * 63])
++def test_wrong_code(tmp_path, code):
++    run, kc = make(tmp_path)
++    refused(run, ask(code=code), "setup code is wrong")
++    assert not kc.users and not kc.groups
++
++def test_no_code_configured_is_closed(tmp_path):
++    run, kc = make(tmp_path, code="")
++    refused(run, ask(code=""), "setup code is wrong")
++    assert run.closed() == "no setup code is configured on this server"
++
++def test_realm_with_people_is_not_empty(tmp_path):
++    run, kc = make(tmp_path, Kc(users=["someone"]))
++    refused(run, ask(), "already has people")
++    assert set(kc.users) == {"someone"}
++
++def bad_person(**change):
++    return ask(people=[dict(ask()["people"][0], **change)])
++
++@pytest.mark.parametrize("a,words", [
++    (ask(workspace="<b>"), "workspace name"),
++    (ask(desktops=["Plant", "Personal"]), "at least two"),
++    (ask(desktops=["Plant", "plant"]), "both called"),
++    (ask(desktops=["Plant", "p_abc"]), "not starting with p_"),
++    (ask(model="gpt-9"), "one the model service offers"),
++    (bad_person(role="Owner"), "one Owner"),
++    (bad_person(password="short"), "at least 12"),
++    (bad_person(username="omar"), "listed twice"),
++    (bad_person(username="service-account-x"), "user name"),
++    (bad_person(desktops=["Lab"]), "does not exist"),
++])
++def test_refused_before_anything_is_created(tmp_path, a, words):
++    run, kc = make(tmp_path)
++    refused(run, a, words)
++    assert not kc.users and not kc.groups and not run.done
++
++def test_failure_half_way_removes_the_people_and_allows_a_retry(tmp_path):
++    run, kc = make(tmp_path, Kc(fail="lena"))
++    with pytest.raises(OSError):
++        run.run(ask())
++    assert not kc.users and not run.done
++    kc.fail = None
++    assert run.run(ask())["people"] == 2
++
++def test_home_page_lists_only_my_desktops(tmp_path):
++    run, _ = make(tmp_path)
++    page = b"x const SPACES=[{n:'Plant',g:['a'],st:[4,3]},{n:'Finance',st:[2,1]}]; y</body>"
++    assert first_run.home(page, run, ["plant", "personal"]) == page          # not set up: unchanged
++    run.run(ask(workspace="Acme Robotics"))
++    out = first_run.home(page, run, ["plant", "personal"])
++    assert b'"n": "Plant"' in out and b'"n": "Personal"' in out and b"Finance" not in out
++    assert b'COMPANY.set("Acme Robotics"' in out and b".wk-new{display:none" in out
++    with pytest.raises(RuntimeError):
++        first_run.home(b"<body></body>", run, ["plant"])
++
++def test_the_wizard_model_is_the_setting_that_settings_changes(tmp_path):
++    """Merge of E0126 and E0129: one place holds the model, and it is read from there."""
++    from aurora_slice import settings_api
++    run, _ = make(tmp_path)
++    run.run(ask(model="m2"))
++    assert settings_api.stored(run.top.settings, "sys.model") == "m2"
++    assert settings_api.stored(workspace.Workspace(str(tmp_path)).settings, "sys.model") == "m2"

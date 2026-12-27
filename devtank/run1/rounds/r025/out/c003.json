@@ -1,0 +1,61 @@
+{
+ "cell": "c003",
+ "round": 25,
+ "role": "EXP",
+ "genome": [
+  {
+   "line": "Fold separate screens into one tree by 3-way merge against each one's own base, then give shared state one home (setup writes the setting Settings shows).",
+   "from": "E0126"
+  },
+  {
+   "line": "Plant a break per rule, unit and live; restart one service per live plant on one stack. Skip plants unless the clean run passed.",
+   "from": "E0081"
+  },
+  {
+   "line": "Assert the refusal names its rule, so a second guard behind a removed one still shows red.",
+   "from": "E0087"
+  },
+  {
+   "line": "Test with accounts created at run time: their token subject is a UUID.",
+   "from": "E0102"
+  },
+  {
+   "line": "A check of a second screen's refresh must wait for every changed value, not the first one, or it races the redraw.",
+   "from": "E0127"
+  },
+  {
+   "line": "A merge onto the leading build must rerun that build's own screen and Ask checks on the seeded stack.",
+   "from": "E0120"
+  }
+ ],
+ "read": [
+  "E0124",
+  "E0125",
+  "E0126",
+  "E0127",
+  "E0128",
+  "E0129"
+ ],
+ "candidates": [
+  {
+   "kind": "data",
+   "title": "MASTER: wizard and Settings folded into the leading build",
+   "statement": "E0124 plus E0126, E0129, and E0127's lock fix in one tree; setup now writes its model into the one setting that Settings shows and Ask uses. On one stack from 0 users, the wizard makes 3 accounts, each sees only their own desktops, and 3 Settings changes give 12 of 12 desktop effects (4 desktops, 3 settings) without a restart, after full down and up, with 2 of 2 live plants red; on the seeded stack the base's screens and Ask checks give 0 failed, and 837 tests pass with 10 skipped (in chunks).",
+   "evidence": {
+    "type": "run",
+    "path": "bench/r025/w30e6/live.txt",
+    "how_to_check": "cd /home/user/MagnaOS/devtank/run1/bench/r025/w30e6 && sh live.sh NAME (empty stack, wizard, settings, down and up, 2 plants, down -v; 470 s at load 17; live.txt, out/); sh regress.sh NAME2 (seeded stack, screens_check and Ask browser; regress.txt). No Docker: cd master && python3 -B -m pytest -q -p no:cacheprovider tests/test_setup.py tests/test_settings_api.py tests/test_locks_restart.py. Merge list: CHANGES.txt, change.diff. Limits: stand-in model and worker; smoke.sh and Mac not run; air-gap effect is read from engine status; wizard page brand not walked; only wizard fields for name, desktops, model, air-gap, and people are saved."
+   },
+   "builds_on": [
+    "E0124",
+    "E0126",
+    "E0129",
+    "E0127"
+   ],
+   "challenges": [
+    "E0124"
+   ]
+  }
+ ],
+ "note": "Slot 2 done; merger: copy bench/r025/w30e6/master or CHANGES.txt. Keycloak start took over 200 s at load 24, so give up.sh 400 s."
+}

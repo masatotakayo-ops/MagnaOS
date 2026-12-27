@@ -1,0 +1,4 @@
+wizard model kept apart from Settings -> RED | 1 failed, 20 passed in 0.68s
+admin lock restored under the wrong key -> RED | 1 failed, 1 passed in 0.14s
+a setting nothing reads can be saved -> RED | 1 failed, 6 passed in 0.63s
+planted breaks red: 3 of 3

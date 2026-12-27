@@ -1,0 +1,4 @@
+tests/test_locks_restart.py:16: NameError
+=========================== short test summary info ============================
+FAILED tests/test_locks_restart.py::test_a_lock_an_admin_set_survives_a_restart
+1 failed, 39 passed in 9.85s

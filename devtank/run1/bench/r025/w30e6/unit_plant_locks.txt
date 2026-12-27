@@ -1,0 +1,4 @@
+=========================== short test summary info ============================
+FAILED tests/test_locks_restart.py::test_an_unlock_survives_a_restart - Asser...
+FAILED tests/test_locks_restart.py::test_a_lock_an_admin_set_survives_a_restart
+2 failed in 1.19s

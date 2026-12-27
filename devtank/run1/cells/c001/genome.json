@@ -1,18 +1,22 @@
 [
  {
-  "line": "Draw a live screen only from server reads; kept sample lists and later timers bring false states back, so block them and compare counts with the server.",
-  "from": "E0119"
+  "line": "Draw a live screen only from server reads; keep browser plants that block sample lists and late timers, and rerun them after every merge.",
+  "from": "E0124"
  },
  {
-  "line": "Merge accepted changes on a copy of the base, then re-run live; restart check needs the Buzz group set up first.",
+  "line": "Merge by copying the leading tree, git merge-file each shared file, then give each choice (model, page rewrite) one place and a planted break.",
   "from": "E0117"
  },
  {
-  "line": "Judge a planted page only after it has loaded the job; count the break only when that judge fails.",
-  "from": "E0119"
+  "line": "A newly merged page must not load live reads before sign-in: serve the wizard without the bridge, then require zero console errors.",
+  "from": "E0125"
  },
  {
-  "line": "Wait for the condition, not a fixed time: under 4 cells of load a correct screen looks wrong.",
+  "line": "Under load a full smoke overruns one call: split by check script on fresh stacks, in smoke's order, and say which run was cut.",
+  "from": "E0124"
+ },
+ {
+  "line": "Wait for the condition, not a fixed time: at load 20 a correct stack looks wrong.",
   "from": "E0119"
  }
 ]

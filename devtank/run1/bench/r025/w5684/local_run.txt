@@ -1,0 +1,94 @@
+PASS  wide gate: on screen with words  (1 boxes, 11 text runs)
+PASS  wide gate: no untranslated string
+PASS  wide gate: nothing overflows
+PASS  wide gate: right to left
+PASS  wide bar, dock, and chat strip: on screen with words  (3 boxes, 9 text runs)
+PASS  wide bar, dock, and chat strip: no untranslated string
+PASS  wide bar, dock, and chat strip: nothing overflows
+PASS  wide bar, dock, and chat strip: right to left
+PASS  wide ask: on screen with words  (1 boxes, 42 text runs)
+PASS  wide ask: no untranslated string
+PASS  wide ask: nothing overflows
+PASS  wide ask: right to left
+PASS  wide work: on screen with words  (1 boxes, 48 text runs)
+PASS  wide work: no untranslated string
+PASS  wide work: nothing overflows
+PASS  wide work: right to left
+PASS  wide decide: on screen with words  (1 boxes, 40 text runs)
+PASS  wide decide: no untranslated string
+PASS  wide decide: nothing overflows
+PASS  wide decide: right to left
+PASS  wide ledger: on screen with words  (1 boxes, 57 text runs)
+PASS  wide ledger: no untranslated string
+PASS  wide ledger: nothing overflows
+PASS  wide ledger: right to left
+PASS  wide chat strip with a hold waiting: on screen with words  (1 boxes, 4 text runs)
+PASS  wide chat strip with a hold waiting: no untranslated string
+PASS  wide chat strip with a hold waiting: nothing overflows
+PASS  wide chat strip with a hold waiting: right to left
+PASS  wide decide: the asker sees one approve control
+PASS  wide marked user words all come from the service
+PASS  wide no page errors, no outside request
+PASS  Arabic face is fetched from the stack  (200 DejaVuSans-Bold.ttf 200 DejaVuSans.ttf)
+PASS  Inter 500 and 600 draw Arabic from a served face  ([["U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFF loaded"],["U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFF loaded"]])
+COUNT  chat bar English strings (mockup sample chat): 0
+COUNT  apps 47, right to left 47, fully Arabic 5, English strings left 3421
+PASS  the switch reaches every app window  (47 of 47)
+PASS  switching back gives English, left to right  (Ask AURORANowListBoardMainAskInboxDecide1ArtifactsPeopleAgentsGroupsMeetingsCalendarActivityNow1LiveScheduled8DoneImprov)
+PASS  the choice is kept after a reload
+PASS  wide mo: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  wide decide as mo: on screen with words  (1 boxes, 40 text runs)
+PASS  wide decide as mo: no untranslated string
+PASS  wide decide as mo: nothing overflows
+PASS  wide decide as mo: right to left
+PASS  wide mo: the door refuses the approve as well  (409)
+PASS  wide vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  wide decide as vic: on screen with words  (1 boxes, 40 text runs)
+PASS  wide decide as vic: no untranslated string
+PASS  wide decide as vic: nothing overflows
+PASS  wide decide as vic: right to left
+PASS  wide vic: the door refuses the approve as well  (409)
+PASS  phone gate: on screen with words  (1 boxes, 11 text runs)
+PASS  phone gate: no untranslated string
+PASS  phone gate: nothing overflows
+PASS  phone gate: right to left
+PASS  phone bar, dock, and chat strip: on screen with words  (3 boxes, 8 text runs)
+PASS  phone bar, dock, and chat strip: no untranslated string
+PASS  phone bar, dock, and chat strip: nothing overflows
+PASS  phone bar, dock, and chat strip: right to left
+PASS  phone ask: on screen with words  (1 boxes, 42 text runs)
+PASS  phone ask: no untranslated string
+PASS  phone ask: nothing overflows
+PASS  phone ask: right to left
+PASS  phone work: on screen with words  (1 boxes, 48 text runs)
+PASS  phone work: no untranslated string
+PASS  phone work: nothing overflows
+PASS  phone work: right to left
+PASS  phone decide: on screen with words  (1 boxes, 37 text runs)
+PASS  phone decide: no untranslated string
+PASS  phone decide: nothing overflows
+PASS  phone decide: right to left
+PASS  phone ledger: on screen with words  (1 boxes, 66 text runs)
+PASS  phone ledger: no untranslated string
+PASS  phone ledger: nothing overflows
+PASS  phone ledger: right to left
+PASS  phone chat strip with a hold waiting: on screen with words  (1 boxes, 4 text runs)
+PASS  phone chat strip with a hold waiting: no untranslated string
+PASS  phone chat strip with a hold waiting: nothing overflows
+PASS  phone chat strip with a hold waiting: right to left
+PASS  phone decide: the asker sees one approve control
+PASS  phone marked user words all come from the service
+PASS  phone no page errors, no outside request
+PASS  phone mo: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  phone decide as mo: on screen with words  (1 boxes, 36 text runs)
+PASS  phone decide as mo: no untranslated string
+PASS  phone decide as mo: nothing overflows
+PASS  phone decide as mo: right to left
+PASS  phone mo: the door refuses the approve as well  (409)
+PASS  phone vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[false],"buttons":0,"inDom":0,"words":[]})
+PASS  phone decide as vic: on screen with words  (1 boxes, 36 text runs)
+PASS  phone decide as vic: no untranslated string
+PASS  phone decide as vic: nothing overflows
+PASS  phone decide as vic: right to left
+PASS  phone vic: the door refuses the approve as well  (409)
+0 failed

@@ -1,0 +1,29 @@
+ Container r25c003-keycloak-1 Started 
+ Container r25c003-keycloak-1 Waiting 
+ Container r25c003-livekit-1 Started 
+ Container r25c003-livekit-1 Waiting 
+ Container r25c003-postgres-1 Started 
+ Container r25c003-postgres-1 Waiting 
+ Container r25c003-model-1 Started 
+ Container r25c003-model-1 Waiting 
+ Container r25c003-redis-1 Started 
+ Container r25c003-redis-1 Waiting 
+ Container r25c003-livekit-1 Healthy 
+ Container r25c003-postgres-1 Healthy 
+ Container r25c003-redis-1 Healthy 
+ Container r25c003-buzz-1 Starting 
+ Container r25c003-buzz-1 Started 
+ Container r25c003-buzz-1 Waiting 
+ Container r25c003-model-1 Healthy 
+ Container r25c003-buzz-1 Healthy 
+ Container r25c003-keycloak-1 Error dependency keycloak failed to start
+
+keycloak-1  | JAVA_OPTS_KC_HEAP already set in environment; overriding default settings
+keycloak-1  | Updating the configuration and installing your custom providers, if any. Please wait.
+keycloak-1  | 2026-12-27 05:48:55,927 WARN  [org.keycloak.common.Profile] (build-9) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+keycloak-1  | 2026-12-27 05:50:12,872 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 110538ms
+keycloak-1  | Running the server in development mode. DO NOT use this configuration in production.
+keycloak-1  | 2026-12-27 05:50:30,022 INFO  [org.keycloak.url.HostnameV2ProviderFactory] (main) If hostname is specified, hostname-strict is effectively ignored
+keycloak-1  | 2026-12-27 05:50:30,288 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+keycloak-1  | 2026-12-27 05:50:59,853 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled
+left: 0 containers, 0 volumes

@@ -1,0 +1,10 @@
+aurora_slice/team.py : added : Buzz, LiveKit doors
+aurora_slice/team.js : added : five live windows
+aurora_slice/core.py : changed (+3 lines in _run) : run held team effects
+aurora_slice/server.py : changed (serve team.js) : load the windows
+deploy/staging/slice_service.py : changed : /team, /meetings routes
+deploy/agent_runner.py : added : stand-in agent media
+deploy/team_check.js : added : browser walk, 29 checks
+deploy/team_check.py : added : host side launcher
+tests/test_team.py : added : 10 unit tests
+specs/*/design.md : regenerate with `python3 -B tools/make_designs.py` : line counts moved

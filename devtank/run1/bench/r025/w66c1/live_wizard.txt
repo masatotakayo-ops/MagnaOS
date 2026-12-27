@@ -1,0 +1,70 @@
+stack up in 194 s
+=== state BEFORE
+keycloak users: 0
+keycloak groups: []
+workspace ledger: entries=1 problems=[]
+setup record: {}
+setup finished events: 0
+=== wizard
+PASS  empty server: an unsigned browser lands on setup  (http://127.0.0.1:18765/setup)
+PASS  wrong code: the wizard shows the rule  (setup refused: the setup code is wrong)
+PASS  Finish creates the workspace and shows the sign-in page
+PASS  lena sees only their desktops in the switcher  (["Plant","Personal"])
+PASS  lena: /desktops gives the same  (["plant","personal"])
+PASS  lena is refused on finance, by name of the rule  ([403,"no such desktop"])
+PASS  the page carries the workspace name  (["Acme Robotics",false])
+PASS  lena asks the model  ([200,{"said":"STAND-IN: no model ran. Asked for stand-in-large. Prompt 2cf24dba5fb0 received.","model":"stand-in-large"}])
+PASS  wrong code after setup: named rule  ([409,{"error":"setup refused: the setup code is wrong"}])
+PASS  setup cannot run twice  ([409,{"error":"setup refused: this workspace is already set up"}])
+PASS  pete sees only their desktops in the switcher  (["Finance","Personal"])
+PASS  pete: /desktops gives the same  (["finance","personal"])
+PASS  omar sees only their desktops in the switcher  (["Finance","Plant","Quality","Personal"])
+PASS  omar: /desktops gives the same  (["finance","plant","quality","personal"])
+PASS  no page errors
+PASS  no outside requests
+browser checks failed: 0
+=== settings change
+PASS  unsigned GET /settings is 401  (401)
+PASS  before the change: model stand-in-large and air-gap false act on every person and desktop  (8 of 8 )
+PASS  a Member change is 409  ([409,{"error":"only an admin changes this"}])
+PASS  Owner changes sys.model on the served screen: 200  ({"changed":true,"value":"stand-in-b"})
+PASS  Owner changes sys.airgap on the served screen: 200  ({"changed":true,"value":true})
+PASS  after the change, no restart: model stand-in-b and air-gap true act on every person and desktop  (8 of 8 )
+PASS  an Ask job on plant after the change is accepted  ([200,{"said":"STAND-IN: no model ran. Asked for stand-in-b. Prompt aab19d57f278 received.","job":"J1"}])
+PASS  the Ask job is done, with its ledger chain good  ({"J1":"done"})
+PASS  no page errors
+PASS  no outside requests
+browser requests: 134, failed checks: 0
+=== model service stopped
+PASS  model service stopped: a model change is 503  ([503,{"error":"<urlopen error [Errno -2] Name does not resolve>"}])
+PASS  the value is unchanged and the row says unreachable  (["stand-in-b",false])
+PASS  no page errors
+PASS  no outside requests
+browser requests: 49, failed checks: 0
+model container after the checks: exited
+=== full down (volumes kept) and up
+containers after down: 0
+new slice container
+PASS  after full down and up: model stand-in-b and air-gap true act on every person and desktop  (8 of 8 )
+PASS  setting the value in force writes nothing: 200 changed false  ([200,{"changed":false,"value":true}])
+PASS  the served Settings screen shows the saved values  ({"sys.airgap":"true","sys.model":"stand-in-b","aur.worker_answer":"in-scope","aur.warn":"80"})
+PASS  lena keeps only their desktops  (["plant","personal"])
+PASS  pete keeps only their desktops  (["finance","personal"])
+PASS  omar keeps only their desktops  (["finance","plant","quality","personal"])
+PASS  the Ask job is still done and the chain good  ({"J1":"done"})
+PASS  setup stays closed: 409  ([409,{"error":"setup refused: this workspace is already set up"}])
+PASS  no page errors
+PASS  no outside requests
+browser requests: 83, failed checks: 0
+=== state AFTER
+keycloak users: 3
+   lena id=6fbdad73-218e-424b-8b04-b2745b97de45 roles=['Member'] groups=['plant']
+   omar id=47924461-01af-45e3-b26e-b6901960f296 roles=['Owner'] groups=['finance', 'plant', 'quality']
+   pete id=15acf707-2dc5-4a97-9dee-b5925c59cb03 roles=['Member'] groups=['finance']
+keycloak groups: ['finance', 'plant', 'quality']
+workspace ledger: entries=25 problems=[]
+setup record: {"desktops": {"finance": "Finance", "plant": "Plant", "quality": "Quality"}, "done": true, "model": "stand-in-large", "owner": "47924461-01af-45e3-b26e-b6901960f296", "people": 3, "started": true, "workspace": "Acme Robotics"}
+setup finished events: 1
+PASS  health: every ledger verifies
+wizard flow exit 0, 544 s
+left: 0 containers, 0 volumes

@@ -1,0 +1,13 @@
+PASS  three desktops from realm groups and the token, three jobs at once (3 jobs open at once on plant, finance, personal, all done, one new relay message each)
+PASS  each desktop, the personal one too, is closed to everyone else (17 calls refused with 403)
+FAIL  a desktop added in Keycloak while the stack runs works with no code change: AssertionError [(200, {}), (409, {'error': 'desktop budget: cost 1, left 0.5; nothing was run'}), (200, {}), (200, {})]
+PASS  the new desktop is closed to the others (lena, pete, and ada get 403)
+PASS  the slice service was not restarted for the fourth desktop
+desktop_check exit 1
+PASS  one holder for a workspace setting (set once on plant, in force on plant, finance, and a personal desktop, then off)
+PASS  only who may change it (a member and a viewer are refused and nothing moved)
+PASS  cross-desktop query keeps desktops apart (lena 2, pete 1, ada 3 desktops; no personal desktop shown to another; Ask gives the same)
+PASS  one history anchors each desktop (3 desktops match their anchor; top chain 73 entries, no request text)
+FAIL  a setting and a desktop move before the fault: AssertionError ('finance', 409, {'error': 'one job at a time in this slice'})
+FAIL  could not swap a ledger
+workspace_check exit 1

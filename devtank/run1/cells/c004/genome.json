@@ -1,18 +1,14 @@
 [
  {
-  "line": "Name the expected status codes first (401, 409, 200, 503) and assert each, the outage too.",
+  "line": "Name the expected codes first (401, 409, 200, 503) and assert each, the outage too.",
   "from": "E0034"
  },
  {
-  "line": "Run the browser check twice on one stack (before and after down and up); count requests at the browser.",
-  "from": "E0064"
- },
- {
-  "line": "Stop the outside service with docker stop, assert it is still exited after the checks, then start it.",
+  "line": "Stop the outside service with docker stop, assert still exited after the checks, then start it.",
   "from": "E0070"
  },
  {
-  "line": "Test a restart by reading each kind of saved state back through its own lookup: restored locks had the wrong key type.",
+  "line": "Test a restart by reading each kind of saved state back through its own lookup.",
   "from": "E0114"
  },
  {
@@ -20,7 +16,15 @@
   "from": "E0120"
  },
  {
-  "line": "On a loaded machine split a live run into phases, each ending in down -v, with a trap on TERM.",
+  "line": "On a loaded machine split live runs into fresh-stack phases, each ending in down -v.",
   "from": "E0097"
+ },
+ {
+  "line": "Merge by three-way (git merge-file) from each entry's own base; test after each one.",
+  "from": "E0126"
+ },
+ {
+  "line": "When two entries add the same setting, keep one holder that readers ask at use.",
+  "from": "E0127"
  }
 ]

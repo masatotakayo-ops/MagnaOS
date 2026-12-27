@@ -1,0 +1,10 @@
+PLANT word -> 1 red, exit 1
+FAIL  wide ledger: no untranslated string  (Spend by job)
+PLANT rights -> 4 red, exit 1
+FAIL  wide mo: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[true],"buttons":2,"inDom":2,"words":["needs","btn"]})
+FAIL  wide vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[true],"buttons":2,"inDom":2,"words":["needs","btn"]})
+FAIL  phone mo: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[true],"buttons":2,"inDom":2,"words":["needs","btn"]})
+FAIL  phone vic: the hold is listed and Decide shows no approve control  ({"holds":1,"flags":[true],"buttons":2,"inDom":2,"words":["needs","btn"]})
+PLANT font -> 2 red, exit 1
+FAIL  Arabic face is fetched from the stack
+FAIL  Inter 500 and 600 draw Arabic from a served face  ([[],[]])

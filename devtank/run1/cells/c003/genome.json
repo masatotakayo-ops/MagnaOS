@@ -1,6 +1,10 @@
 [
  {
-  "line": "Plant a break per rule, unit and live; restart one service per live plant on one stack. Skip plants unless the clean run passed, or they go red for nothing.",
+  "line": "Fold separate screens into one tree by 3-way merge against each one's own base, then give shared state one home (setup writes the setting Settings shows).",
+  "from": "E0126"
+ },
+ {
+  "line": "Plant a break per rule, unit and live; restart one service per live plant on one stack. Skip plants unless the clean run passed.",
   "from": "E0081"
  },
  {
@@ -8,15 +12,15 @@
   "from": "E0087"
  },
  {
-  "line": "Click through the served page: demo windows cover panels and a redraw on change swallows clicks. Debug with a local page server before paying for a stack.",
-  "from": "E0081"
- },
- {
   "line": "Test with accounts created at run time: their token subject is a UUID.",
   "from": "E0102"
  },
  {
-  "line": "Keycloak 26.8 admin API from a service client needs the admin URL audience and the kc-admin-api scope, else 401.",
+  "line": "A check of a second screen's refresh must wait for every changed value, not the first one, or it races the redraw.",
+  "from": "E0127"
+ },
+ {
+  "line": "A merge onto the leading build must rerun that build's own screen and Ask checks on the seeded stack.",
   "from": "E0120"
  }
 ]

@@ -1,0 +1,4 @@
+no_write: 1 failed in 0.17s
+own_copy: 1 failed in 0.27s
+wizard_wins: 1 failed in 0.42s
+unbroken: 155 passed in 1.38s
